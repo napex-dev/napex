@@ -1,0 +1,473 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "contains: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "contains on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "containsAny: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "containsAny on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "containsIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "containsIgnoreCase on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "containsNone: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "containsNone on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "containsOnly: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "containsOnly on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "countMatches: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "countMatches on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "difference: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "difference on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "endsWith: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "endsWith on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "endsWithIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "endsWithIgnoreCase on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "equals: [false]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "equals on empty: [false]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "equalsIgnoreCase: [false]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "equalsIgnoreCase on empty: [false]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "compareTo: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "compareTo on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "indexOf: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "indexOf on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "lastIndexOf: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "lastIndexOf on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "remove: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "remove on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "removeEnd: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "removeEnd on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "removeEndIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "removeEndIgnoreCase on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "removeStart: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "removeStart on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "removeStartIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "removeStartIgnoreCase on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "split: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "split on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "startsWith: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "startsWith on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "startsWithIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "startsWithIgnoreCase on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "substringAfter: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "substringAfter on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "substringAfterLast: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "substringAfterLast on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "substringBefore: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "substringBefore on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "substringBeforeLast: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "substringBeforeLast on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "substringBetween: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "substringBetween on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "replace target: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "replace replacement: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "replace replacement without a match: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "replace both: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "replace on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "replaceAll target: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "replaceAll replacement: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "replaceAll replacement without a match: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "replaceAll both: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "replaceAll on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "replaceFirst target: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "replaceFirst replacement: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "replaceFirst replacement without a match: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "replaceFirst both: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "replaceFirst on empty: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "split limit: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "indexOf from: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "lastIndexOf from: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "leftPad: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "leftPad without room: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "rightPad: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "rightPad without room: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "repeat separator: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "substringBetween open: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "substringBetween close: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "isBlank: [true]"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "isEmpty: [true]"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "isNotBlank: [false]"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "isNotEmpty: [false]"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "escapeSingleQuotes: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "format: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "format empty list: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "format null list: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "join separator: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "join separator, one item: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "join separator, no items: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "valueOf: [null]"
+    }
+  ],
+  "exception": null
+}

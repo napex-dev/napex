@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "956"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "255044462d312e340a25e2e3cfd30a"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2525454f460a"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Blob[956]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.StringException: BLOB is not a valid UTF-8 string"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "/Producer(iText 2.0.8 \\(by lowagie.com\\))>>\nendobj\n"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "789"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "789"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

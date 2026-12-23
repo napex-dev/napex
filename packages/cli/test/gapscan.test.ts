@@ -25,7 +25,7 @@ const missing = (code: string) => scanGaps(project(body(code))).missing.map((m) 
 describe('missing members', () => {
   it('names a static method, an instance method, a property, a constructor and a class the registry lacks', () => {
     expect(missing('System.madeUpJob(i);')).toEqual(['System.madeUpJob']);
-    expect(missing('HttpRequest q; q.madeUpEscape(); a.madeUpCopy();')).toEqual(['HttpRequest.madeUpEscape', 'SObject.madeUpCopy']);
+    expect(missing('HttpRequest q; q.madeUpEscape();')).toEqual(['HttpRequest.madeUpEscape']);
     expect(missing('HttpRequest r = new HttpRequest(); Object x = r.madeUpName;')).toEqual(['HttpRequest.madeUpName']);
     expect(missing('Object x = System.LoggingLevel.MADE_UP;')).toEqual(['LoggingLevel.MADE_UP']);
     expect(missing('Object x = new HttpRequest(1, 2, 3);')).toEqual(['new HttpRequest(3 arguments)']);
@@ -41,8 +41,8 @@ describe('missing members', () => {
     expect(m!.examples.map((l) => l.line)).toEqual([2, 3]);
   });
 
-  it('leaves out a name Apex does not have on a String or a collection: that is a compile error (docs/explanation/design/language.md)', () => {
-    expect(missing('s.madeUpEscape(); new List<String>().madeUpCopy(); new Map<Id, Account>().madeUpCopy();')).toEqual([]);
+  it('leaves out a name Apex does not have on a String, a collection or a record: that is a compile error (docs/explanation/design/language.md)', () => {
+    expect(missing('s.madeUpEscape(); new List<String>().madeUpCopy(); new Map<Id, Account>().madeUpCopy(); a.madeUpCopy();')).toEqual([]);
   });
 
   it('is silent about what runs though the registry does not list it', () => {

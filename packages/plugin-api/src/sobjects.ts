@@ -217,8 +217,8 @@ const FIELD_TYPES: Record<string, string> = {
   datetime: 'Datetime',
   time: 'Time',
   base64: 'Blob',
-  location: 'Location',
-  address: 'Address',
+  location: 'System.Location',
+  address: 'System.Address',
 };
 
 /** The type a relationship's parent records have: the one object it points to, else SObject. */

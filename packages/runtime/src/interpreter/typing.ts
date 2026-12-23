@@ -79,14 +79,9 @@ function isBatchable(rt: Interpreter, t: A.TypeRef): boolean {
   return rt.natives.findClass(t.name)?.name.toLowerCase() === 'batchable';
 }
 
-/** System classes a failed cast names with their namespace (case sobjects/113); other system classes are unrecorded. */
-const QUALIFIED_CAST_TARGETS = new Set(['address', 'location']);
-
 /** The type named in a failed cast's message; Database.Batchable is named without its type argument (batchable/100). */
 function formatCastTarget(rt: Interpreter, t: A.TypeRef, owner: UserClass | undefined): string {
   if (isBatchable(rt, t)) return 'Database.Batchable';
-  const native = rt.natives.findClass(t.name);
-  if (native && QUALIFIED_CAST_TARGETS.has(native.name.toLowerCase())) return `${native.namespace}.${native.name}`;
   return formatTypeTight(knownType(rt, t, owner));
 }
 
@@ -184,10 +179,8 @@ export function resolveType(rt: Interpreter, t: A.TypeRef, owner: UserClass | un
   const user = lookupClass(rt, t.name, owner);
   if (user) return { user };
   const native = rt.natives.findClass(t.name);
+  if (native) return { native };
   const sobject = sobjectType(rt, t.name);
-  // A bare name that is an SObject type is the SObject, not a class of another namespace with the same name: `Document` is not `Dom.Document` (System's `Address` is the class).
-  const elsewhere = !!native?.namespace && !/^(system|schema)$/i.test(native.namespace) && !t.name.includes('.');
-  if (native && !(sobject && elsewhere)) return { native };
   if (sobject) return { sobject };
   throw new NotImplementedError(`type ${t.name}`, t.loc);
 }

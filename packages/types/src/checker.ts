@@ -17,6 +17,7 @@ import {
   isNamed,
   isPrimitive,
   named,
+  areNamesakes,
   sobjectType,
   numericRank,
   sameStatic,
@@ -58,6 +59,8 @@ export interface NativeTypeInfo {
   readOnlyFields?: Set<string>;
   /** An enum's constants: its values have `name()` and `ordinal()`, and the enum `values()` and `valueOf()`. */
   enumConstants?: readonly { native?: unknown }[];
+  /** Read-only instance properties, by lowercase name. Present means another name is a compile error. */
+  getters?: ReadonlyMap<string, { type: string }>;
   /** Public instance fields and static properties, by lowercase name. */
   fields?: ReadonlyMap<string, unknown>;
   properties?: ReadonlyMap<string, unknown>;
@@ -371,6 +374,7 @@ export class Checker {
       const other = isPrimitive(from) ? to : from;
       return ['list', 'set', 'map'].includes(other.name.toLowerCase()) ? 'no' : 'maybe';
     }
+    if (areNamesakes(from, to)) return 'no';
     return sameStatic(from, to) ? 'yes' : 'maybe';
   }
 }

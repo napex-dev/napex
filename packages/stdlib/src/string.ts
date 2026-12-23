@@ -1,5 +1,5 @@
 // The String class: its static and instance methods (cases strings/*).
-import { ApexException, NotImplementedError, boolean, definePlugin, idSuffix, integer, javaHash, nullPointer, sobjectTypeValue, string, type NativeContext, type NativeInstanceMethod, type Value } from '@napex/plugin-api';
+import { ApexException, NotImplementedError, boolean, definePlugin, idSuffix, integer, javaHash, nullArgument, sobjectTypeValue, string, type NativeContext, type NativeInstanceMethod, type Value } from '@napex/plugin-api';
 
 import { charsOf, stringOfChars } from './string-chars.ts';
 import { valueOfTemporal } from './dates.ts';
@@ -44,16 +44,9 @@ function index(ctx: NativeContext, self: Value, i: Value | undefined): number {
   return i.v;
 }
 
-/** A String argument; null is a gap until the org's behaviour is recorded. */
-function arg(ctx: NativeContext, v: Value | undefined, method: string): string {
-  if (v === null || v === undefined) throw new NotImplementedError(`String.${method} with a null argument`, ctx.loc);
-  if (v.t !== 'String') throw new Error(`String.${method}: expected a String, got ${v.t}`);
-  return v.v;
-}
-
-/** A String argument; null throws as the org does (case strings/003). */
+/** A String argument; null throws as the org does, whatever the receiver (cases strings/003, 134). */
 function nonNull(v: Value | undefined): string {
-  if (v === null || v === undefined) throw new ApexException('System.NullPointerException', 'Argument cannot be null.');
+  if (v === null || v === undefined) throw nullArgument();
   return (v as { v: string }).v;
 }
 
@@ -134,19 +127,17 @@ export const stringPlugin = definePlugin({
         isNotBlank: { params: ['String'], returns: 'Boolean', impl: (_: NativeContext, [v]: Value[]) => boolean(!(v === null || v === undefined || /^\s*$/.test(text(v)))) },
         isEmpty: { params: ['String'], returns: 'Boolean', impl: (_: NativeContext, [v]: Value[]) => boolean(v === null || v === undefined || text(v) === '') },
         isNotEmpty: { params: ['String'], returns: 'Boolean', impl: (_: NativeContext, [v]: Value[]) => boolean(!(v === null || v === undefined || text(v) === '')) },
-        escapeSingleQuotes: { params: ['String'], returns: 'String', impl: (_: NativeContext, [v]: Value[]) => {
-            if (v === null || v === undefined) throw nullPointer();
-            return string(text(v).replace(/[\\']/g, '\\$&'));
-          } },
+        escapeSingleQuotes: { params: ['String'], returns: 'String', impl: (_: NativeContext, [v]: Value[]) => string(nonNull(v).replace(/[\\']/g, '\\$&')) },
         // MessageFormat: numbers of 1000 and up get grouping, which is not recorded.
         format: { params: ['String', 'List<Object>'], returns: 'String', impl: (ctx: NativeContext, [f, args]: Value[]) => {
+            const pattern = nonNull(f);
             const items: Value[] = [];
             // A null list formats like an empty one (case strings/012).
             const it = args ? ctx.call(args, 'iterator', []) : null;
             while (it && (ctx.call(it, 'hasNext', []) as { v: boolean }).v) items.push(ctx.call(it, 'next', []));
             // An object argument is turned into text once, in order, whether or not the pattern uses it (case strings/010).
             const objects = items.map((v) => (v?.t === 'Ref' ? ctx.toString(v) : undefined));
-            return string(fillFormatPattern(text(f!), (i) => {
+            return string(fillFormatPattern(pattern, (i) => {
               const v = items[i];
               if (v === undefined) return undefined;
               if (v !== null && v.t !== 'String' && v.t !== 'Boolean' && v.t !== 'Ref' && !(v.t === 'Integer' && Math.abs(v.v) < 1000)) throw new NotImplementedError(`String.format of a ${v.t} argument`, ctx.loc);
@@ -155,14 +146,15 @@ export const stringPlugin = definePlugin({
           } },
         // tests/Tst_Batch: elements as String.valueOf prints them; a null element is an empty string (case strings/008).
         join: { params: ['Object', 'String'], returns: 'String', impl: (ctx: NativeContext, [items, sep]: Value[]) => {
-            if (items?.t !== 'Ref' || sep?.t !== 'String') throw new NotImplementedError('String.join with a null argument', ctx.loc);
+            if (items?.t !== 'Ref') throw new NotImplementedError('String.join of a null list', ctx.loc);
+            const separator = nonNull(sep);
             const parts: string[] = [];
             const it = ctx.call(items, 'iterator', []);
             while ((ctx.call(it!, 'hasNext', []) as { v: boolean }).v) {
               const item = ctx.call(it!, 'next', []);
               parts.push(item === null ? '' : ctx.toString(item));
             }
-            return string(parts.join(sep.v));
+            return string(parts.join(separator));
           } },
       },
       instance: {
@@ -185,46 +177,46 @@ export const stringPlugin = definePlugin({
         to15: { params: [], returns: 'String', impl: (_, self) => string(text(self).slice(0, 15)) },
         // strings/001
         trim: { ...s1((x) => string(x.replace(/^[\x00-\x20]+|[\x00-\x20]+$/g, ''))), returns: 'String' },
-        replace: { params: ['String', 'String'], returns: 'String', impl: (ctx, self, [a, b]) => string(text(self).split(arg(ctx, a, 'replace')).join(arg(ctx, b, 'replace'))) },
+        replace: { params: ['String', 'String'], returns: 'String', impl: (_, self, [a, b]) => string(text(self).split(nonNull(a)).join(nonNull(b))) },
         replaceAll: { params: ['String', 'String'], returns: 'String', impl: (ctx, self, [a, b]) =>
-            string(replaceMatches(ctx, translate(ctx, arg(ctx, a, 'replaceAll')), text(self), arg(ctx, b, 'replaceAll'), true)) },
+            string(replaceMatches(ctx, translate(ctx, nonNull(a)), text(self), nonNull(b), true)) },
         replaceFirst: { params: ['String', 'String'], returns: 'String', impl: (ctx, self, [a, b]) =>
-            string(replaceMatches(ctx, translate(ctx, arg(ctx, a, 'replaceFirst')), text(self), arg(ctx, b, 'replaceFirst'), false)) },
+            string(replaceMatches(ctx, translate(ctx, nonNull(a)), text(self), nonNull(b), false)) },
         split: [
-          { params: ['String'], returns: 'List<String>', impl: (ctx, self, [p]) => listOf(ctx, split(ctx, text(self), arg(ctx, p, 'split'), 0)) },
-          { params: ['String', 'Integer'], returns: 'List<String>', impl: (ctx, self, [p, n]) => listOf(ctx, split(ctx, text(self), arg(ctx, p, 'split'), count(ctx, n, 'split'))) },
+          { params: ['String'], returns: 'List<String>', impl: (ctx, self, [p]) => listOf(ctx, split(ctx, text(self), nonNull(p), 0)) },
+          { params: ['String', 'Integer'], returns: 'List<String>', impl: (ctx, self, [p, n]) => listOf(ctx, split(ctx, text(self), nonNull(p), count(ctx, n, 'split'))) },
         ],
-        contains: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(text(self).includes(arg(ctx, x, 'contains'))) },
-        containsIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(text(self).toLowerCase().includes(arg(ctx, x, 'containsIgnoreCase').toLowerCase())) },
+        contains: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).includes(nonNull(x))) },
+        containsIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).toLowerCase().includes(nonNull(x).toLowerCase())) },
         equalsIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(x?.t === 'String' && x.v.toLowerCase() === text(self).toLowerCase()) },
         equals: { params: ['Object'], returns: 'Boolean', impl: (_, self, [x]) => boolean(x?.t === 'String' && x.v === text(self)) },
         compareTo: { params: ['String'], returns: 'Integer', impl: (ctx, self, [x]) => {
-            const [a, b] = [text(self), arg(ctx, x, 'compareTo')];
+            const [a, b] = [text(self), nonNull(x)];
             for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return integer(a.charCodeAt(i) - b.charCodeAt(i));
             return integer(a.length - b.length);
           } },
         hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(text(self))) },
         toUpperCase: { params: [], returns: 'String', impl: (_, self) => string(text(self).toUpperCase()) },
         indexOf: [
-          { params: ['String'], returns: 'Integer', impl: (ctx, self, [x]) => integer(text(self).indexOf(arg(ctx, x, 'indexOf'))) },
-          { params: ['String', 'Integer'], returns: 'Integer', impl: (ctx, self, [x, i]) => integer(text(self).indexOf(arg(ctx, x, 'indexOf'), count(ctx, i, 'indexOf'))) },
+          { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).indexOf(nonNull(x))) },
+          { params: ['String', 'Integer'], returns: 'Integer', impl: (ctx, self, [x, i]) => integer(text(self).indexOf(nonNull(x), count(ctx, i, 'indexOf'))) },
         ],
-        indexOfIgnoreCase: { params: ['String'], returns: 'Integer', impl: (ctx, self, [x]) => integer(text(self).toLowerCase().indexOf(arg(ctx, x, 'indexOfIgnoreCase').toLowerCase())) },
+        indexOfIgnoreCase: { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).toLowerCase().indexOf(nonNull(x).toLowerCase())) },
         lastIndexOf: [
           { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).lastIndexOf(nonNull(x))) },
           { params: ['String', 'Integer'], returns: 'Integer', impl: (_, self, [x, i]) => {
             const needle = nonNull(x);
-            if (i?.t !== 'Integer') throw new ApexException('System.NullPointerException', 'Argument cannot be null.');
+            if (i?.t !== 'Integer') throw nullArgument();
             return integer(i.v < 0 ? -1 : text(self).lastIndexOf(needle, i.v));
           } },
         ],
-        endsWith: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(text(self).endsWith(arg(ctx, x, 'endsWith'))) },
-        endsWithIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(text(self).toLowerCase().endsWith(arg(ctx, x, 'endsWithIgnoreCase').toLowerCase())) },
-        startsWithIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(text(self).toLowerCase().startsWith(arg(ctx, x, 'startsWithIgnoreCase').toLowerCase())) },
+        endsWith: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).endsWith(nonNull(x))) },
+        endsWithIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).toLowerCase().endsWith(nonNull(x).toLowerCase())) },
+        startsWithIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).toLowerCase().startsWith(nonNull(x).toLowerCase())) },
         capitalize: { params: [], returns: 'String', impl: (_, self) => string(text(self).charAt(0).toUpperCase() + text(self).slice(1)) },
         uncapitalize: { params: [], returns: 'String', impl: (_, self) => string(text(self).charAt(0).toLowerCase() + text(self).slice(1)) },
         abbreviate: { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => {
-            if (n === null) throw new ApexException('System.NullPointerException', 'Argument cannot be null.');
+            if (n === null) throw nullArgument();
             const max = count(ctx, n, 'abbreviate');
             const t = text(self);
             // strings/020: an empty string answers whatever the width; any other string refuses a width under 4.
@@ -232,11 +224,11 @@ export const stringPlugin = definePlugin({
             return string(t.length <= max ? t : `${t.slice(0, max - 3)}...`);
           } },
         removeEnd: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [t, e] = [text(self), arg(ctx, x, 'removeEnd')];
+            const [t, e] = [text(self), nonNull(x)];
             return string(e && t.endsWith(e) ? t.slice(0, t.length - e.length) : t);
           } },
         removeStart: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [t, e] = [text(self), arg(ctx, x, 'removeStart')];
+            const [t, e] = [text(self), nonNull(x)];
             return string(e && t.startsWith(e) ? t.slice(e.length) : t);
           } },
         // The IgnoreCase pair refuses a null argument (case strings/092).
@@ -248,38 +240,38 @@ export const stringPlugin = definePlugin({
             const [t, e] = [text(self), nonNull(x)];
             return string(e && t.toLowerCase().endsWith(e.toLowerCase()) ? t.slice(0, t.length - e.length) : t);
           } },
-        remove: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => string(text(self).split(arg(ctx, x, 'remove')).join('')) },
+        remove: { params: ['String'], returns: 'String', impl: (_, self, [x]) => string(text(self).split(nonNull(x)).join('')) },
         substringBefore: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [t, sep] = [text(self), arg(ctx, x, 'substringBefore')];
+            const [t, sep] = [text(self), nonNull(x)];
             const i = t.indexOf(sep);
             return string(i < 0 ? t : t.slice(0, i));
           } },
         substringAfter: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [t, sep] = [text(self), arg(ctx, x, 'substringAfter')];
+            const [t, sep] = [text(self), nonNull(x)];
             const i = t.indexOf(sep);
             return string(i < 0 ? '' : t.slice(i + sep.length));
           } },
         substringBeforeLast: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [t, sep] = [text(self), arg(ctx, x, 'substringBeforeLast')];
+            const [t, sep] = [text(self), nonNull(x)];
             const i = t.lastIndexOf(sep);
             return string(i < 0 || !sep ? t : t.slice(0, i));
           } },
         substringAfterLast: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [t, sep] = [text(self), arg(ctx, x, 'substringAfterLast')];
+            const [t, sep] = [text(self), nonNull(x)];
             const i = t.lastIndexOf(sep);
             return string(i < 0 || !sep || i === t.length - sep.length ? '' : t.slice(i + sep.length));
           } },
         substringBetween: [
-          { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => between(text(self), nonNull(x), nonNull(x)) },
-          { params: ['String', 'String'], returns: 'String', impl: (ctx, self, [o, c]) => between(text(self), nonNull(o), nonNull(c)) },
+          { params: ['String'], returns: 'String', impl: (_, self, [x]) => between(text(self), nonNull(x), nonNull(x)) },
+          { params: ['String', 'String'], returns: 'String', impl: (_, self, [o, c]) => between(text(self), nonNull(o), nonNull(c)) },
         ],
         leftPad: [
           { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => string(text(self).padStart(count(ctx, n, 'leftPad'), ' ')) },
-          { params: ['Integer', 'String'], returns: 'String', impl: (ctx, self, [n, p]) => string(text(self).padStart(count(ctx, n, 'leftPad'), arg(ctx, p, 'leftPad') || ' ')) },
+          { params: ['Integer', 'String'], returns: 'String', impl: (ctx, self, [n, p]) => string(text(self).padStart(count(ctx, n, 'leftPad'), nonNull(p) || ' ')) },
         ],
         rightPad: [
           { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => string(text(self).padEnd(count(ctx, n, 'rightPad'), ' ')) },
-          { params: ['Integer', 'String'], returns: 'String', impl: (ctx, self, [n, p]) => string(text(self).padEnd(count(ctx, n, 'rightPad'), arg(ctx, p, 'rightPad') || ' ')) },
+          { params: ['Integer', 'String'], returns: 'String', impl: (ctx, self, [n, p]) => string(text(self).padEnd(count(ctx, n, 'rightPad'), nonNull(p) || ' ')) },
         ],
         right: { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => {
             const k = count(ctx, n, 'right');
@@ -300,7 +292,7 @@ export const stringPlugin = definePlugin({
         normalizeSpace: { params: [], returns: 'String', impl: (_, self) => string(text(self).trim().replace(/\s+/g, ' ')) },
         reverse: { params: [], returns: 'String', impl: (_, self) => string([...text(self)].reverse().join('')) },
         countMatches: { params: ['String'], returns: 'Integer', impl: (ctx, self, [x]) => {
-            const sub = arg(ctx, x, 'countMatches');
+            const sub = nonNull(x);
             return integer(sub ? text(self).split(sub).length - 1 : 0);
           } },
         isNumeric: { params: [], returns: 'Boolean', impl: (_, self) => boolean(/^[0-9]+$/.test(text(self))) },
@@ -309,12 +301,15 @@ export const stringPlugin = definePlugin({
         isWhitespace: { params: [], returns: 'Boolean', impl: (_, self) => boolean(/^\s*$/.test(text(self))) },
         isAllUpperCase: { params: [], returns: 'Boolean', impl: (_, self) => boolean(/^[A-Z]+$/.test(text(self))) },
         isAllLowerCase: { params: [], returns: 'Boolean', impl: (_, self) => boolean(/^[a-z]+$/.test(text(self))) },
-        containsAny: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean([...arg(ctx, x, 'containsAny')].some((c) => text(self).includes(c))) },
-        containsNone: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean(![...arg(ctx, x, 'containsNone')].some((c) => text(self).includes(c))) },
-        containsOnly: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [x]) => boolean([...text(self)].every((c) => arg(ctx, x, 'containsOnly').includes(c))) },
+        containsAny: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean([...nonNull(x)].some((c) => text(self).includes(c))) },
+        containsNone: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(![...nonNull(x)].some((c) => text(self).includes(c))) },
+        containsOnly: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => {
+            const allowed = nonNull(x);
+            return boolean([...text(self)].every((c) => allowed.includes(c)));
+          } },
         deleteWhitespace: { params: [], returns: 'String', impl: (_, self) => string(text(self).replace(/\s+/g, '')) },
         difference: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
-            const [a, b] = [text(self), arg(ctx, x, 'difference')];
+            const [a, b] = [text(self), nonNull(x)];
             let i = 0;
             while (i < a.length && i < b.length && a[i] === b[i]) i++;
             return string(b.slice(i));
@@ -350,22 +345,19 @@ export const stringPlugin = definePlugin({
         // dml/026, dml/241 (a null count throws; a negative count gives '')
         repeat: [
           { params: ['Integer'], returns: 'String', impl: (_, self, [n]) => {
-              if (n?.t !== 'Integer') throw new ApexException('System.NullPointerException', 'Argument cannot be null.');
+              if (n?.t !== 'Integer') throw nullArgument();
               return string(text(self).repeat(Math.max(0, n.v)));
             } },
           // strings/009: the separator goes between the copies; a null separator or count throws, a negative count gives ''.
           { params: ['String', 'Integer'], returns: 'String', impl: (_, self, [sep, n]) => {
-              if (sep === null || sep === undefined || n?.t !== 'Integer') throw new ApexException('System.NullPointerException', 'Argument cannot be null.');
+              if (sep === null || sep === undefined || n?.t !== 'Integer') throw nullArgument();
               return string(Array<string>(Math.max(0, n.v)).fill(text(self)).join(text(sep)));
             } },
         ],
         // collections/016
         toLowerCase: { params: [], returns: 'String', impl: (_, self) => string(text(self).toLowerCase()) },
         // types/027 (case-sensitive per the docs; a case-insensitive prefix still needs a case)
-        startsWith: { params: ['String'], returns: 'Boolean', impl: (ctx, self, [p]) => {
-            if (p === null || p === undefined) throw new NotImplementedError('String.startsWith(null)', ctx.loc);
-            return boolean(text(self).startsWith(text(p)));
-          } },
+        startsWith: { params: ['String'], returns: 'Boolean', impl: (_, self, [p]) => boolean(text(self).startsWith(nonNull(p))) },
       },
     });
   },

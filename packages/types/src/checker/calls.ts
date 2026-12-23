@@ -112,7 +112,10 @@ export function instanceCall(ck: Checker, t: StaticType, name: string, args: Sta
   if (t.kind !== 'named') return UNKNOWN;
   const cls = t.user;
   if (!cls) {
-    const native = ck.natives.findClass(t.name);
+    // A record has SObject's methods, whatever class shares its object's name (cases sobjects/188-190).
+    const sobject = t.sobject && ck.natives.findClass('SObject');
+    if (at && sobject && lacksMethod(ck.natives, sobject, at)) return missing(formatStatic(t)), UNKNOWN;
+    const native = t.sobject ? undefined : ck.natives.findClass(t.name);
     // A record's `get` is SObject's, an Object, so a null it gives takes an Object overload (`Date.valueOf(c.get(field))`, case dates/073).
     if (!native && t.sobject && name.toLowerCase() === 'get' && args.length === 1) return named('Object');
     if (!native) return UNKNOWN;

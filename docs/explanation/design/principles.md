@@ -8,6 +8,8 @@ Every runtime behaviour is checked against a recording from a real scratch org, 
 
 A native class does what the org does, or it stops with `not implemented`. A runtime that quietly returns null for `EventBus.publish` gives tests that pass locally and fail in the org. A save check that cannot run stops the save, because a skipped check is a false pass. Only managed packages are stubs: their behaviour is the user's to fake.
 
+The one exception is `Blob.toPdf` of markup beyond plain text, whose file has the text without the org's layout and [says so in the file](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
+
 ## Who decides an open question
 
 In this order:

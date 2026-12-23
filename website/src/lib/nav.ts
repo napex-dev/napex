@@ -55,7 +55,10 @@ export const sections: Section[] = [
   {
     title: 'Explanation',
     about: 'What happens behind a test run.',
-    pages: [['explanation/how-napex-works', 'How Napex works']],
+    pages: [
+      ['explanation/local-or-org', 'Local or in an org'],
+      ['explanation/how-napex-works', 'How Napex works'],
+    ],
   },
 ];
 

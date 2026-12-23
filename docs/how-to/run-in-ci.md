@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: napex-dev/napex-action@v1
         with:
-          version: 0.1.1
+          version: 0.1.2
           args: --all
 ```
 
@@ -31,7 +31,7 @@ Failures, Gaps and coverage show on the page of the workflow run. [The Action's 
 ### Install
 
 ```sh
-npm install --prefix ../napex-ci @napex/cli@0.1.1 --omit=optional
+npm install --prefix ../napex-ci @napex/cli@0.1.2 --omit=optional
 ```
 
 This puts Napex outside your project. `--omit=optional` leaves out what only `napex preview` needs. npm ignores it with `-g`.

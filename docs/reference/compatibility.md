@@ -23,6 +23,9 @@ These stop the test with `not implemented`:
 > [!WARNING]
 > These are skipped **without a message**: assignment, auto-response and escalation rules, entitlement processes, and Process Builder.
 
+> [!NOTE]
+> `Blob.toPdf` makes the org's own file for plain text in paragraphs. For other markup the file has the text without its layout, so its size and number of pages differ from the org's.
+
 Two things are not run by design: screen flows, and the hidden code of [managed packages](../how-to/fake-a-managed-package.md).
 
 ## Known differences

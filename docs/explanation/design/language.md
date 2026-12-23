@@ -26,9 +26,9 @@ Wherever the checker cannot tell, the type is `unknown`, and `unknown` never cau
 
 `Invalid type` is certain, because a type name is valid only when it is a platform type, an SObject of the project schema or a class in source.
 
-## Method names on List, Set, Map and String
+## Method names on List, Set, Map, String and records
 
-An instance call on these four is judged by its name: built, a Gap when the Apex Reference Guide lists it, else the org's compile error. The names are checked in (`packages/stdlib/src/documented-methods.ts`), so no run depends on the docs index; `scripts/build-method-names.ts` regenerates them. A known name with other arguments is never an error, since the guide lacks some overloads.
+An instance call on these is judged by its name: built, a Gap when the Apex Reference Guide lists it, else the org's compile error. The names are checked in (`packages/stdlib/src/documented-methods.ts`), so no run depends on the docs index; `scripts/build-method-names.ts` regenerates them. A known name with other arguments is never an error, since the guide lacks some overloads. A record's names are those of `SObject`. `Location` and `Address` list their own names, and their read-only properties, in `packages/stdlib/src/address.ts`.
 
 ## Missing native members are notes, not errors
 
@@ -55,3 +55,13 @@ More than 6 workers did not finish sooner on 12 cores.
 ## Parsing is lazy and cached on disk
 
 A class is parsed on first use of its declaration, and reachability reads only source text. Parsed files are kept one per entry, keyed by a hash of the parser, the file name and the source, so a change to the AST or its mapping invalidates all of them. AST nodes must survive a JSON round trip: no Maps, Sets, bigints or class instances. A file with a syntax error is not cached.
+
+## `Blob.toPdf` is the org's file for plain text, and marked where it is not
+
+The org's renderer refuses almost nothing, so most tests see only that there is a file. Napex makes a real PDF in one of three ways (cases encoding/022 to 028):
+
+- **The org's own file**, byte for byte but for the dates and the ID, for text in `html`, `body`, `p`, `div` and `br`, with `page-break-before` and `page-break-after: always` as the only style. Size, wrapping and pages are the org's.
+- **The text only**, for every other element or style: the same font and page, no styles, tables or images. Its size and number of pages are not the org's, though it breaks the page where an inline style or a class asks for it. The file says so where the org's names its library: `/Producer(Napex: the text only, not the layout of the org)`. It is no Gap, because a test of code that makes a PDF would then never run past it.
+- **A Gap**, where the text itself would be lost (a character that Times lacks, in markup that names Arial Unicode MS, which the org puts in the file) or where the org fails (a break after an empty first block).
+
+`PageReference.getContentAsPDF` is not part of this: a test method that calls it fails in the org.

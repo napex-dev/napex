@@ -53,7 +53,7 @@ export function noteNativeCall(ck: Checker, e: A.CallExpr, target: Target, ctx: 
   const type = target.type;
   if (type.kind === 'named' && type.user) return;
   // The org has no such method either: the compile error, not a gap.
-  const native = type.kind === 'named' && !type.sobject ? ck.natives.findClass(type.name) : undefined;
+  const native = type.kind === 'named' ? ck.natives.findClass(type.sobject ? 'SObject' : type.name) : undefined;
   note(ck, e, native && lacksMethod(ck.natives, native, e) ? 'has' : instanceVerdict(ck, type, e));
 }
 
@@ -121,7 +121,8 @@ export function noteNativeMember(ck: Checker, e: A.DotExpr, left: Target): void 
   const native = ck.natives.findClass(left.type.name);
   if (!native || native.name === 'SObject') return note(ck, e, 'unresolved');
   const lineage = ck.natives.lineage(native);
-  if (lineage.some((c) => c.fields?.has(e.name.toLowerCase()))) return note(ck, e, 'has');
+  // Where the class lists its properties, a name it lacks is the compile error, not a gap.
+  if (lineage.some((c) => c.getters || c.fields?.has(e.name.toLowerCase()))) return note(ck, e, 'has');
   // A member named by data is known only when the value is.
   note(ck, e, lineage.some((c) => c.memberLookup) || isObjectToo(ck, native) ? 'unresolved' : { missing: `${native.name}.${e.name}` });
 }

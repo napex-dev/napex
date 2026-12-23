@@ -7,9 +7,10 @@ import { REPO } from '../lib/docs.ts';
 const total = (key: 'tests' | 'pass') => projects.reduce((sum, project) => sum + project[key], 0);
 const { machine } = measured;
 ---
-<Site title="Benchmarks | Napex" description="How fast Napex runs the full test suites of open-source Apex projects, and how many tests pass.">
+<Site title="Apex test benchmarks: NPSP, EDA and more, run locally | Napex" description="How fast Napex runs the full Apex test suites of NPSP, EDA, Nebula Logger and other open-source Salesforce projects on one laptop, and how many tests pass.">
   <main id="main" class="wrap plain">
     <h1>Benchmarks</h1>
+    <p class="intro">Full Apex test suites of open-source Salesforce projects, run on one laptop without an org.</p>
     <div class="stats">
       <div><strong>{n(total('pass'))}</strong><span>of {n(total('tests'))} tests pass in {projects.length} open-source projects</span></div>
       <div><strong>0.3 s</strong><span>for one failing test, from command to answer</span></div>

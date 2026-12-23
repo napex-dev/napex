@@ -59,7 +59,7 @@ jobs:
   publish:
     name: Publish to npm
     needs: [checks, windows, package]
-    # Only a pushed tag, and only in the public repo: a tag in the private archive or in a fork publishes nothing.
+    # Only a pushed tag, and only in the public repo: a tag in a fork publishes nothing.
     if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'napex-dev/napex'
     # npm's trusted publishing takes GitHub's own runners only.
     runs-on: ubuntu-latest

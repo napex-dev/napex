@@ -6,14 +6,15 @@ import Loop from '../components/Loop.astro';
 import Preview from '../components/Preview.astro';
 import Run from '../components/Run.astro';
 import Site from '../layouts/Site.astro';
-import { demo, INSTALL, n } from '../lib/data.ts';
+import { conformance, demo, INSTALL, n, percent } from '../lib/data.ts';
+import { homeSchema } from '../lib/schema.ts';
 ---
-<Site title="Napex: run Apex tests locally" description="Run Apex tests and preview Lightning web components on your own machine. No org. No deploy.">
+<Site title="Napex: run Apex tests locally, without a Salesforce org" description="Napex is an open-source Apex test runner. Run Apex tests and preview Lightning web components on your own machine. No org. No deploy." schema={homeSchema}>
   <main id="main">
     <section class="hero">
       <div class="wrap">
         <h1>{n(demo.tests)} Apex tests in {demo.seconds} seconds</h1>
-        <p class="lead">Run Apex on your own machine. No org. No deploy.</p>
+        <p class="lead">Run Apex tests on your own machine. No org. No deploy.</p>
         <div class="act"><a class="btn" href="/tutorials/getting-started">Get started</a><button class="copy" data-copy={INSTALL}>{INSTALL} <span>Copy</span></button></div>
         <Run />
         <p class="source">The test suite of <a href="https://github.com/SalesforceFoundation/NPSP">NPSP</a> on a MacBook Pro, at real speed.</p>
@@ -37,6 +38,16 @@ import { demo, INSTALL, n } from '../lib/data.ts';
       <div class="head"><h2>Fast on real projects</h2><p>Full test suites of open-source Apex.</p></div>
       <Bars count={5} />
       <div class="act"><a class="btn quiet" href="/benchmarks">See all benchmarks</a></div>
+    </section>
+
+    <section class="wrap part">
+      <div class="head"><h2>Questions</h2></div>
+      <div class="asked">
+        <div><h3>What is Napex?</h3><p>An open-source interpreter and test runner for Salesforce Apex. It runs your classes, triggers and flows on your own machine, with an in-memory database in place of an org. <a href="/explanation/how-napex-works">How it works</a></p></div>
+        <div><h3>Can you run Apex tests without an org?</h3><p>Yes. Install Napex with npm and run <code>napex test --all</code> inside your Salesforce project. It needs no login and no deploy. <a href="/explanation/local-or-org">Local or in an org</a></p></div>
+        <div><h3>Does it behave like a real org?</h3><p>{n(conformance.pass)} of {n(conformance.cases)} behaviours recorded in real scratch orgs match ({percent(conformance.pass, conformance.cases)}). Some features are missing, so run your tests in an org before you release. <a href="/reference/compatibility">Compatibility</a></p></div>
+        <div><h3>What does it cost?</h3><p>Nothing. Napex is free under the Apache 2.0 license. It is pre-alpha and needs Node.js 24. <a href="/tutorials/getting-started">Get started</a></p></div>
+      </div>
     </section>
 
     <section class="band last">

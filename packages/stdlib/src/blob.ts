@@ -1,8 +1,9 @@
-// Blob (cases encoding/001): bytes. Blob.valueOf encodes a String as UTF-8.
+// Blob (cases encoding/001, 022 to 028): bytes. Blob.valueOf encodes a String as UTF-8, and Blob.toPdf makes a PDF file of markup.
 
-import { NotImplementedError, ApexException, blobOf, blobValue, boolean, definePlugin, integer, nullArgument, string, type NativeContext, type Value } from '@napex/plugin-api';
+import { NotImplementedError, ApexException, blobOf, blobValue, boolean, definePlugin, integer, nowMs, nullArgument, string, type NativeContext, type Value } from '@napex/plugin-api';
 import { immutableCopy } from './native-copy.ts';
-
+import { writePdf } from './pdf-file.ts';
+import { layoutPdf } from './pdf-layout.ts';
 
 /** The bytes of a Blob argument; null is the NullPointerException the org raises. */
 export function blobArg(v: Value | undefined): Uint8Array {
@@ -19,6 +20,18 @@ export function utf8Text(bytes: Uint8Array): string {
   } catch {
     throw new ApexException('System.StringException', 'BLOB is not a valid UTF-8 string');
   }
+}
+
+/** The PDF of the markup (docs/explanation/design/language.md): the org's own for plain text in blocks, the text on pages for the rest. */
+function pdfOf(ctx: NativeContext, markup: Value | undefined): Value {
+  if (markup === null || markup === undefined) throw nullArgument();
+  const html = (markup as { v: string }).v;
+  const layout = layoutPdf(html);
+  // The org fails with "PDF generation failed.  Check the page markup is valid.", which Apex cannot catch.
+  if (!layout) throw new NotImplementedError('Blob.toPdf with a page break after an empty first block, which fails in the org', ctx.loc);
+  // The org draws those characters in this font where the markup names it, and puts the font in the file.
+  if (layout.lacksCharacters && /arial unicode ms/i.test(html)) throw new NotImplementedError('Blob.toPdf with characters that need the font Arial Unicode MS', ctx.loc);
+  return blobValue(writePdf(layout, nowMs()));
 }
 
 const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -41,7 +54,7 @@ export const blobPlugin = definePlugin({
             },
           },
         ],
-        toPdf: [{ params: ['String'], returns: 'Blob', impl: (ctx: NativeContext) => { throw new NotImplementedError('Blob.toPdf', ctx.loc); } }],
+        toPdf: { params: ['String'], returns: 'Blob', impl: (ctx: NativeContext, [markup]: Value[]) => pdfOf(ctx, markup) },
       },
       instance: {
         size: { params: [], returns: 'Integer', impl: (_: NativeContext, self: Value) => integer(blobArg(self).length) },

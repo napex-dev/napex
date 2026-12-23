@@ -67,6 +67,7 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
       if (native) return { native };
     }
     const left = targetOf(ck, e.target, ctx);
+    if (e.target.kind === 'Dot' && compoundPath(ck, ck.types.get(e.target.target), e.target.name, e.loc)) return note(ck, e, { type: UNKNOWN });
     noteNativeMember(ck, e, left);
     if ('cls' in left) return note(ck, e, { type: staticMember(ck, left.cls, e.name, e.loc) });
     // `SObjectType.Nope__c`: not an object of the org (case describe/010).
@@ -114,6 +115,7 @@ export function member(ck: Checker, t: StaticType, name: string, loc: A.Loc): St
     return UNKNOWN;
   }
   const cls = t.kind === 'named' ? t.user : undefined;
+  if (t.kind === 'named' && !cls) return nativeProperty(ck, t.name, name, loc);
   if (!cls || cls.decl.typeKind !== 'class') return UNKNOWN;
   const key = name.toLowerCase();
   for (const s of ck.table.lineage(cls)) {
@@ -122,6 +124,24 @@ export function member(ck: Checker, t: StaticType, name: string, loc: A.Loc): St
   }
   if (!ck.table.foreignBase(cls)) ck.report(`Variable does not exist: ${name}`, loc);
   return UNKNOWN;
+}
+
+/** `location.latitude`: a property of a native class that lists all it has (cases sobjects/183, 186). */
+function nativeProperty(ck: Checker, type: string, name: string, loc: A.Loc): StaticType {
+  const listing = ck.natives.lineage(ck.natives.findClass(type)).flatMap((c) => c.getters ?? []);
+  const found = listing.find((g) => g.has(name.toLowerCase()))?.get(name.toLowerCase());
+  if (found) return parseSig(ck, found.type, () => undefined);
+  if (listing.length) ck.report(`Variable does not exist: ${name}`, loc);
+  return UNKNOWN;
+}
+
+/** `account.BillingAddress.City`: a compound field's parts are read from a variable of its type (case sobjects/191). */
+export function compoundPath(ck: Checker, owner: StaticType | undefined, name: string, loc: A.Loc): boolean {
+  const record = owner?.kind === 'named' ? owner.sobject : undefined;
+  const f = record && field(ck, record, name);
+  if (f?.type !== 'address' && f?.type !== 'location') return false;
+  ck.report(`A non foreign key field cannot be referenced in a path expression: ${f.name}`, loc);
+  return true;
 }
 
 export function newExpr(ck: Checker, e: A.NewExpr, ctx: Ctx): StaticType {
@@ -140,12 +160,17 @@ export function newExpr(ck: Checker, e: A.NewExpr, ctx: Ctx): StaticType {
   if (init?.kind === 'Elements') init.values.forEach((x) => ck.expr(x, ctx));
   if (init?.kind === 'Pairs') init.pairs.forEach((p) => (ck.expr(p.key, ctx), ck.expr(p.value, ctx)));
   if (init?.kind === 'Size') ck.expr(init.size, ctx);
-  const native = t.kind === 'named' && !t.user ? ck.natives.findClass(t.name) : undefined;
+  const native = t.kind === 'named' && !t.user && !t.sobject ? ck.natives.findClass(t.name) : undefined;
   if (native?.exactConstructors && native.constructors && !e.type.args.length && !init) {
     const fitsNative = native.constructors.some(
       (c) => c.params.length === args.length && c.params.every((p, i) => ck.assignable(args[i]!, parseSig(ck, p, () => undefined)) !== 'no'),
     );
-    if (!fitsNative) ck.report(`Constructor not defined: [${native.namespace ? `${native.namespace}.` : ''}${native.name}].<Constructor>(${args.map(formatStatic).join(', ')})`, e.loc);
+    if (!fitsNative) {
+      const name = `${native.namespace ? `${native.namespace}.` : ''}${native.name}`;
+      // Cases types/196, 203.
+      const fields = e.args.some((a) => a.kind === 'Assign');
+      ck.report(fields ? `Invalid constructor syntax, name=value pairs can only be used for SObjects: ${name}` : `Constructor not defined: [${name}].<Constructor>(${args.map(formatStatic).join(', ')})`, e.loc);
+    }
   }
   const cls = t.kind === 'named' ? t.user : undefined;
   if (!cls || e.type.args.length || init || cls.decl.typeKind !== 'class') return t;
@@ -200,7 +225,7 @@ export function sobjectArg(ck: Checker, d: SObjectDescribe, name: string, value:
 /** Reports an assignment to a field that is neither createable nor updateable (sobjects/032, 033). false if reported. */
 export function writeable(ck: Checker, owner: StaticType | undefined, name: string, loc: A.Loc, ctx: Ctx): boolean {
   const native = owner?.kind === 'named' && !owner.sobject && !owner.user ? ck.natives.findClass(owner.name) : undefined;
-  if (native?.readOnlyFields?.has(name.toLowerCase())) {
+  if (native && (native.readOnlyFields?.has(name.toLowerCase()) || ck.natives.lineage(native).some((c) => c.getters?.has(name.toLowerCase())))) {
     ck.report(`Variable is not visible: ${native.namespace ? `${native.namespace}.` : ''}${native.name}.${name}`, loc);
     return false;
   }

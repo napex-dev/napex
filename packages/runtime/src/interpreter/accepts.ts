@@ -35,7 +35,9 @@ function acceptsClass(rt: Interpreter, p: string, info: ClassInfo): boolean {
 
 /** `native`: the native class whose methods the object has. `own`: its type's name, lowercase. */
 function acceptsNative(rt: Interpreter, p: string, native: string, own: string): boolean {
-  if (p === 'object' || own === p) return true;
+  // A parameter written `Location` is the class; the object of that name is `Schema.Location` (case types/194).
+  if (own === p && !rt.natives.hidesObject(p)) return true;
+  if (p === 'object') return true;
   if (p.startsWith('schema.') && [own, 'object'].includes(p.slice('schema.'.length))) return true;
   // A package's code names its own objects bare (`Log__c`); the value is the object the org names `ns__Log__c`.
   return (p.includes('__') && own.endsWith(`__${p}`)) || rt.natives.typeNames(rt.natives.findClass(native)).has(p);

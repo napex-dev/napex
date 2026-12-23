@@ -43,11 +43,5 @@ export function htmlOf(doc: Doc): string {
     .replace(/<(h[23]) id="([^"]*)">([\s\S]*?)<\/\1>/g, '<$1 id="$2"><a class="anchor" href="#$2">$3</a></$1>');
 }
 
-/** The first paragraph, for search engines and link previews. */
-export function summaryOf(doc: Doc): string {
-  const text = (doc.rendered?.html.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
-  return text.length > 160 ? `${text.slice(0, 157).replace(/\s\S*$/, '')}...` : text;
-}
-
 /** The Markdown of a page, for agents: its links lead to other Markdown on this site, or to GitHub. */
 export const markdownOf = (doc: Doc) => (doc.body ?? '').replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${resolve(doc, href).replace(/^\/([^#]*)/, 'https://napex.dev/$1.md')})`);

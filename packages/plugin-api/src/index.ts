@@ -100,7 +100,7 @@ export interface NativeClassDef {
    * argument before the call, as Apex widens `1` to `1.0` in a List<Double>.
    */
   typeParams?: string[];
-  /** Other names the class answers to, e.g. "ApexPages.PageReference" for PageReference. */
+  /** Other names the class answers to, e.g. "ApexPages.PageReference" for PageReference. A class that shares its name with an object is defined as "System.Location" with the alias "Location". */
   aliases?: string[];
   /** Static methods, by name. An array declares overloads. */
   statics?: Record<string, NativeMethod | NativeMethod[]>;
@@ -159,6 +159,11 @@ export interface NativeClassDef {
   absentStatics?: string[];
   /** Every method name Apex documents for the class. Present means an instance call of a name neither listed nor built is a compile error; without it, it is a gap. */
   documentedMethods?: string[];
+  /**
+   * Every read-only property of an instance, by name: `location.latitude`. The checker takes the list as complete: assigning one is the
+   * compile error "Variable is not visible", reading another name "Variable does not exist" (cases sobjects/185, 186).
+   */
+  getters?: Record<string, { type: string; get(self: ApexObject): Value }>;
   /** Instances cannot be compared with `<`, `<=`, `>` or `>=`: a compile error. */
   noInequality?: true;
   /** Names of `fields` that Apex code may read but not assign: assigning one is the compile error "Variable is not visible". */

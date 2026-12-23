@@ -77,6 +77,14 @@ export function memberPlace(rt: Interpreter, value: Exclude<Value, null>, name: 
       const hidden = native?.writeOnlyFields?.has(name.toLowerCase());
       return { type: { name: field.type, args: [], loc }, get: () => (hidden ? null : (obj.fields.get(field.name) ?? null)), set: (v) => void obj.fields.set(field.name, convert(rt, v, field.type)) };
     }
+    // A read-only property (`location.latitude`); the checker refuses an assignment (case sobjects/185).
+    const getter = rt.natives.lineage(native).find((c) => c.getters?.has(name.toLowerCase()))?.getters?.get(name.toLowerCase());
+    if (getter) {
+      const refuse = () => {
+        throw new NotImplementedError(`assigning ${name} on ${typeNameOf(value)}`, loc);
+      };
+      return { type: { name: getter.type, args: [], loc }, get: () => getter.get(obj), set: refuse };
+    }
     // A member named by data (`SObjectType.Account.fields.Name`).
     const found = native?.memberLookup?.(nativeContext(rt, loc), obj, name);
     if (found) {

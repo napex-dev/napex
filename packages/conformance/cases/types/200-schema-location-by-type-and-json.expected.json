@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "forName bare System.Location"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "forName Schema Location"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "forName System System.Location"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "forName Address System.Address Address"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "forName Document Document dom.Document"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "getName Location System.Location dom.Document"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equal false"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "newInstance Location:{}"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "json L"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "json list L"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "json field R null"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "field 1.0"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "null object class"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type Location to System.Location"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type System.Location to Location"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "map L"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "list instanceof true false"
+    }
+  ],
+  "exception": null
+}

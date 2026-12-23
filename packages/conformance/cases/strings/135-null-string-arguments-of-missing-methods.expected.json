@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "indexOfAny: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "indexOfAnyBut: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfDifference: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "getLevenshteinDistance: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "toLowerCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "toUpperCase: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "center: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "getLevenshteinDistance threshold: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase from: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase from: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

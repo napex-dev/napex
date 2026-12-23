@@ -67,8 +67,16 @@ export function formatStatic(t: StaticType): string {
 /** A native type is one type with or without its namespace: `Schema.SObjectType` is `SObjectType` (inherit/036). */
 const bareName = (t: Extract<StaticType, { kind: 'named' }>): string => (t.user ? t.name : t.name.replace(/^\w+\./, ''));
 
+/** Whether one is an object and the other the class of its name, or both are the same collection of such: `Schema.Location` and `System.Location` (cases types/197-199). */
+export function areNamesakes(a: StaticType, b: StaticType): boolean {
+  if (a.kind !== 'named' || b.kind !== 'named' || a.user || b.user || bareName(a).toLowerCase() !== bareName(b).toLowerCase()) return false;
+  if (a.args.length) return a.args.length === b.args.length && a.args.some((x, i) => areNamesakes(x, b.args[i]!));
+  return !!a.sobject !== !!b.sobject && (a.sobject ? b : a).name.includes('.');
+}
+
 export function sameStatic(a: StaticType, b: StaticType): boolean {
   if (a.kind !== 'named' || b.kind !== 'named') return a.kind === b.kind && a.kind !== 'unknown';
+  if (areNamesakes(a, b)) return false;
   return (
     bareName(a).toLowerCase() === bareName(b).toLowerCase() && a.args.length === b.args.length && a.args.every((x, i) => sameStatic(x, b.args[i]!))
   );

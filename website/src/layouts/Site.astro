@@ -5,8 +5,8 @@ import logo from '../../../docs/assets/logo.svg?raw';
 import Menu from '../components/Menu.astro';
 import { REPO } from '../lib/docs.ts';
 
-interface Props { title: string; description: string; /** The page of the documentation this is. */ doc?: string }
-const { title, description, doc } = Astro.props;
+interface Props { title: string; description: string; /** The page of the documentation this is. */ doc?: string; /** What the page is, as schema.org data. */ schema?: object[]; /** Keeps the page out of search engines. */ hidden?: boolean }
+const { title, description, doc, schema, hidden } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
 const url = new URL(path, Astro.site);
 const image = new URL('/social-preview.png', Astro.site);
@@ -21,12 +21,14 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {doc && <link rel="alternate" type="text/markdown" href={`${path}.md`} title="This page as Markdown" />}
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Documentation for language models" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content="Napex" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
-    <meta property="og:url" content={url} /><meta property="og:image" content={image} /><meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content={doc ? 'article' : 'website'} /><meta property="og:site_name" content="Napex" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:url" content={url} /><meta property="og:image" content={image} /><meta property="og:image:width" content="1280" /><meta property="og:image:height" content="640" /><meta property="og:image:alt" content="Napex: run Apex and its tests locally, in milliseconds" /><meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replaceAll('<', '\\u003c')} />}
     <script is:inline>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   </head>
   <body>

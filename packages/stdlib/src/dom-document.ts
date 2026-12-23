@@ -144,8 +144,8 @@ export const domDocumentPlugin = definePlugin({
   register(r) {
     r.defineClass('XmlNodeType', { namespace: 'Dom', enumValues: ['COMMENT', 'ELEMENT', 'TEXT'] });
 
-    r.defineClass('Document', {
-      namespace: 'Dom',
+    // A bare `Document` is the object (case types/202), so the class has no other name; the org spells its namespace in lower case (case types/200).
+    r.defineClass('dom.Document', {
       constructors: [{ params: [], impl: (_, self) => void (self.native = { root: null } satisfies Doc) }],
       instance: {
         load: {

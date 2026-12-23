@@ -24,6 +24,8 @@ export interface NativeClass {
   constructors: NativeConstructor[];
   exactConstructors?: boolean;
   typeParams: string[];
+  /** Its other names, lowercase. */
+  aliases: string[];
   namespace?: string;
   superclass?: string;
   extensible: boolean;
@@ -42,6 +44,8 @@ export interface NativeClass {
   noInequality?: true;
   /** Fields Apex code may not assign, lowercase. */
   readOnlyFields: Set<string>;
+  /** Read-only instance properties, lowercase name → property; present when the class lists them all. */
+  getters?: Map<string, NonNullable<NativeClassDef['getters']>[string]>;
   /** Static properties, lowercase name → property. */
   properties: Map<string, NativeProperty>;
   staticLookup?: NativeClassDef['staticLookup'];
@@ -105,12 +109,15 @@ export class NativeRegistry implements Registry {
     const key = name.toLowerCase();
     let cls = this.classes.get(key);
     if (!cls) {
-      cls = { name, statics: new Map(), instance: new Map(), constructors: [], typeParams: [], extensible: false, properties: new Map(), fields: new Map(), readOnlyFields: new Set() };
+      cls = { name, aliases: [], statics: new Map(), instance: new Map(), constructors: [], typeParams: [], extensible: false, properties: new Map(), fields: new Map(), readOnlyFields: new Set() };
       this.classes.set(key, cls);
     }
     this.aliases.set(key, cls);
     if (def.namespace) this.aliases.set(`${def.namespace}.${name}`.toLowerCase(), cls);
-    for (const alias of def.aliases ?? []) this.aliases.set(alias.toLowerCase(), cls);
+    for (const alias of def.aliases ?? []) {
+      this.aliases.set(alias.toLowerCase(), cls);
+      cls.aliases.push(alias.toLowerCase());
+    }
     for (const [m, impls] of Object.entries(def.statics ?? {})) addAll(cls.statics, m, impls);
     for (const [m, impls] of Object.entries(def.instance ?? {})) addAll(cls.instance, m, impls);
     cls.constructors.push(...(def.constructors ?? []));
@@ -129,6 +136,7 @@ export class NativeRegistry implements Registry {
     if (def.memberLookup) cls.memberLookup = def.memberLookup;
     for (const [f, type] of Object.entries(def.fields ?? {})) cls.fields.set(f.toLowerCase(), { name: f, type });
     for (const f of def.readOnlyFields ?? []) cls.readOnlyFields.add(f.toLowerCase());
+    if (def.getters) cls.getters = new Map(Object.entries(def.getters).map(([p, g]) => [p.toLowerCase(), g]));
     if (def.namedArgument) cls.namedArgument = def.namedArgument;
     if (def.writeOnlyFields) cls.writeOnlyFields = new Set(def.writeOnlyFields.map((f) => f.toLowerCase()));
     for (const [p, prop] of Object.entries(def.properties ?? {})) cls.properties.set(p.toLowerCase(), prop);
@@ -161,6 +169,7 @@ export class NativeRegistry implements Registry {
     if (cls) this.assignableNames.set(cls, names);
     for (const c of this.lineage(cls)) {
       names.add(c.name.toLowerCase());
+      for (const alias of c.aliases) names.add(alias);
       if (c.namespace) names.add(`${c.namespace}.${c.name}`.toLowerCase());
     }
     // A List and a Set are Iterables (cases collections/032, 034).
@@ -174,6 +183,12 @@ export class NativeRegistry implements Registry {
     if (!cls?.namespace) return undefined;
     const qualified = `${cls.namespace}.${cls.name}`;
     return qualified.toLowerCase() === dottedName.toLowerCase() ? qualified : undefined;
+  }
+
+  /** Whether a bare name written in code is a class's and never the object's of that name: `Location` is System.Location, the object is `Schema.Location` (case types/194). */
+  hidesObject(name: string): boolean {
+    const key = name.toLowerCase();
+    return !key.includes('.') && this.findClass(key)?.name.toLowerCase() === `system.${key}`;
   }
 
   findClass(dottedName: string): NativeClass | undefined {

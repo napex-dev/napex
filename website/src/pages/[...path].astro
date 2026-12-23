@@ -3,8 +3,10 @@
 import Menu from '../components/Menu.astro';
 import Onboard from '../components/Onboard.astro';
 import Site from '../layouts/Site.astro';
-import { docs, headingsOf, htmlOf, REPO, summaryOf } from '../lib/docs.ts';
+import { docs, headingsOf, htmlOf, REPO } from '../lib/docs.ts';
 import { pagesOf, sections, urlOf } from '../lib/nav.ts';
+import { docSchema } from '../lib/schema.ts';
+import { seoOf } from '../lib/seo.ts';
 
 export function getStaticPaths() {
   return docs.map((doc) => ({ params: { path: urlOf(doc.id).slice(1) }, props: { doc } }));
@@ -17,7 +19,7 @@ const headings = headingsOf(doc);
 const html = htmlOf(doc), title = html.indexOf('</h1>') + '</h1>'.length;
 const toc = headings.filter((heading) => heading.depth === 2 || (heading.depth === 3 && headings.length < 30));
 ---
-<Site title={`${headings[0]?.text ?? pages[at]![1]} | Napex`} description={summaryOf(doc)} doc={doc.id}>
+<Site {...seoOf(doc.id)} doc={doc.id} schema={docSchema(doc.id)}>
   <div class="wrap docs">
     <nav class="side" aria-label="Documentation">
       <Menu current={doc.id} />

@@ -1,4 +1,4 @@
-// Terminal output of coverage (docs/adr/0056): a row for each class and trigger with its uncovered lines, and the verdict on a minimum.
+// Terminal output of coverage (docs/explanation/design/coverage.md): a row for each class and trigger with its uncovered lines, and the verdict on a minimum.
 
 import pc from 'picocolors';
 import type { Coverage, CoverageTotal, UnitCoverage } from './coveragereport.ts';

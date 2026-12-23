@@ -1,4 +1,4 @@
-// Checker: unknown methods — whether Apex has no instance method of a name on a native class, which makes the call a compile error rather than a gap (docs/adr/0052).
+// Checker: unknown methods — whether Apex has no instance method of a name on a native class, which makes the call a compile error rather than a gap (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import type { NativeTypeInfo, NativeTypes } from '../checker.ts';

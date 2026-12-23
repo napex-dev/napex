@@ -1,4 +1,4 @@
-// The one reader of a source folder: it walks the folder once, skips node_modules and dot folders, follows links, and hands out files by metadata kind, read when asked (docs/adr/0044).
+// The one reader of a source folder: it walks the folder once, skips node_modules and dot folders, follows links, and hands out files by metadata kind, read when asked (docs/explanation/design/project.md).
 
 import { readFileSync, readdirSync, realpathSync, statSync, type Dirent } from 'node:fs';
 import { basename, dirname, join, sep } from 'node:path';
@@ -58,7 +58,7 @@ export interface SourceFile {
   readonly folder: string;
   text(): string;
   xml(): XmlNode;
-  /** Changes when the file does, for caches kept by path (docs/adr/0018); undefined where the text cannot be told apart by it, so nothing may be kept. */
+  /** Changes when the file does, for caches kept by path (docs/explanation/design/language.md); undefined where the text cannot be told apart by it, so nothing may be kept. */
   stamp(): string | undefined;
   /** The file of this name beside this one (`X.cls-meta.xml` beside `X.cls`). */
   sibling(fileName: string): SourceFile | undefined;

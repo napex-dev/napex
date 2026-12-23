@@ -1,4 +1,4 @@
-// The mode a call runs in: system mode checks none of the running user's permissions, explicit user mode checks more (docs/adr/0034, 0036).
+// The mode a call runs in: system mode checks none of the running user's permissions, explicit user mode checks more (docs/explanation/design/access.md).
 
 import { RUN_AS_STATE, SYSTEM_MODE_STATE, USER_MODE_STATE, type NativeContext, type RunAsState } from '@napex/plugin-api';
 
@@ -17,7 +17,7 @@ function within<T>(ctx: NativeContext, key: object, fn: () => T): T {
 /** Runs `fn` in system mode, which checks no permission of the running user. */
 export const inSystemMode = <T>(ctx: NativeContext, fn: () => T): T => within(ctx, SYSTEM_MODE_STATE, fn);
 
-/** Runs `fn` in explicit user mode (`as user`, WITH USER_MODE, AccessLevel.USER_MODE), where an administrator is held to custom field permissions too (docs/adr/0036). */
+/** Runs `fn` in explicit user mode (`as user`, WITH USER_MODE, AccessLevel.USER_MODE), where an administrator is held to custom field permissions too (docs/explanation/design/access.md). */
 export const inUserMode = <T>(ctx: NativeContext, fn: () => T): T => within(ctx, USER_MODE_STATE, fn);
 
 /** Whether the call runs in system mode: `as system`, WITH SYSTEM_MODE or AccessLevel.SYSTEM_MODE. */

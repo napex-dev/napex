@@ -1,4 +1,4 @@
-// Email templates of source (`email/<Folder>/<Name>.email-meta.xml` and its `.email` HTML) as the EmailTemplate rows every test sees in an org (docs/adr/0019, docs/adr/0029).
+// Email templates of source (`email/<Folder>/<Name>.email-meta.xml` and its `.email` HTML) as the EmailTemplate rows every test sees in an org (docs/explanation/design/project.md).
 
 import type { SourceFile } from '@napex/mirror';
 

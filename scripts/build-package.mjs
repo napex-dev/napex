@@ -1,4 +1,4 @@
-// Builds and packs `@napex/cli`, the one package Napex is published as (docs/adr/0057, 0060): `npm run build:package`.
+// Builds and packs `@napex/cli`, the one package Napex is published as (docs/explanation/design/distribution.md): `npm run build:package`.
 // The CLI and every workspace package it depends on are copied in the layout of the repo, so code finds the files next
 // to it as it does in a clone. Their TypeScript becomes JavaScript by erasing the types, as Node does when it runs a clone.
 // The tarball's path is the last line printed.
@@ -145,7 +145,7 @@ for (const name of workspaces) {
 cpSync(join(root, "docs/assets"), join(stage, "docs/assets"), { recursive: true });
 cpSync(join(root, "LICENSE"), join(stage, "LICENSE"));
 
-const { version, description, license, repository, engines } = readJson(join(root, "package.json"));
+const { version, description, keywords, homepage, bugs, license, repository, engines } = readJson(join(root, "package.json"));
 
 /** The README is also the package's page on npm, where a relative link leads nowhere: each points at the version's tag instead. */
 function readmeOfPackage(readme) {
@@ -155,7 +155,7 @@ function readmeOfPackage(readme) {
 }
 writeText(join(stage, "README.md"), readmeOfPackage(readFileSync(join(root, "README.md"), "utf8")));
 
-const manifest = { name: NAME, version, description, license, repository, type: "module", bin: { napex: "packages/cli/bin/napex.js" }, engines, dependencies: required, optionalDependencies: optional };
+const manifest = { name: NAME, version, description, keywords, homepage, bugs, license, repository, type: "module", bin: { napex: "packages/cli/bin/napex.js" }, engines, dependencies: required, optionalDependencies: optional };
 writeText(join(stage, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
 const [packed] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", out], { cwd: stage, encoding: "utf8", shell: process.platform === "win32" }));

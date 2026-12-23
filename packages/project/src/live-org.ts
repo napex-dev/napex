@@ -1,4 +1,4 @@
-// The live org of a component preview: one org store kept alive across a component's calls and code edits, each call a transaction of its own (docs/adr/0051).
+// The live org of a component preview: one org store kept alive across a component's calls and code edits, each call a transaction of its own (docs/explanation/design/preview.md).
 
 import type { DebugLine } from '@napex/runtime';
 

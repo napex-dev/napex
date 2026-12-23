@@ -1,4 +1,4 @@
-// The project schema: the standard schema's objects with the source's objects, fields, picklists, record types and custom metadata records on top (docs/adr/0029).
+// The project schema: the standard schema's objects with the source's objects, fields, picklists, record types and custom metadata records on top (docs/explanation/design/project.md).
 
 import { acrossFolders, layerFolders, layerOnStandard, mirrorFromSource, platformApexTypes, sourceObjectNames, TypeNames, type FolderContents, type MirrorStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/mirror';
 import { readAssignedRecordTypes, readProfileRecordTypeDefaults, withAssignment, withProfileDefault } from './profile-record-types.ts';
@@ -11,7 +11,7 @@ import type { OrgSchema, RecordType } from '@napex/plugin-api';
 export const DEFAULT_ORG_DOMAIN = 'napex.my.salesforce.com';
 
 export interface SchemaOptions {
-  /** The source folders, in the order they would be deployed (docs/adr/0041). A library's code names its objects bare, the org names them `ns__Name__c`. */
+  /** The source folders, in the order they would be deployed (docs/explanation/design/project.md). A library's code names its objects bare, the org names them `ns__Name__c`. */
   sourceFolders: SourceFolder[];
   /** The namespace of the project's own package (`namespace` in sfdx-project.json): its source names its members bare, and its code may write them with the prefix too. */
   ownNamespace?: string;

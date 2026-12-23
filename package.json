@@ -1,7 +1,23 @@
 {
   "name": "napex",
   "version": "0.1.1",
-  "description": "Run Apex and its tests locally, against an in-memory copy of your org.",
+  "description": "Run Apex tests and preview Lightning web components on your own machine. No org, no deploy.",
+  "keywords": [
+    "salesforce",
+    "apex",
+    "sfdx",
+    "lwc",
+    "lightning-web-components",
+    "testing",
+    "unit-testing",
+    "tdd",
+    "cli",
+    "ai-agents"
+  ],
+  "homepage": "https://napex.dev",
+  "bugs": {
+    "url": "https://github.com/napex-dev/napex/issues"
+  },
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -24,7 +40,11 @@
     "build:package": "node scripts/build-package.mjs",
     "check:structure": "node scripts/check-structure.mjs",
     "check:conformance": "node scripts/check-conformance.mjs",
-    "coverage": "node scripts/coverage.mjs"
+    "coverage": "node scripts/coverage.mjs",
+    "demo": "node scripts/build-demo.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "docs": "npm run dev --prefix website",
+    "docs:build": "npm run build --prefix website"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

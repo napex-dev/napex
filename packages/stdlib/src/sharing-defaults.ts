@@ -1,4 +1,4 @@
-// The default internal access of the standard objects of a Developer Edition org (docs/adr/0035), read from the conformance scratch org: `SELECT QualifiedApiName, InternalSharingModel FROM EntityDefinition`. A project's own `<sharingModel>` in an object file replaces it.
+// The default internal access of the standard objects of a Developer Edition org (docs/explanation/design/access.md), read from the conformance scratch org: `SELECT QualifiedApiName, InternalSharingModel FROM EntityDefinition`. A project's own `<sharingModel>` in an object file replaces it.
 
 export const SHARING_DEFAULTS: Readonly<Record<string, string>> = {
   Account: 'ReadWrite',

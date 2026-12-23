@@ -45,7 +45,7 @@ function today(ctx: NativeContext): number {
 /**
  * The last day of the calendar quarter `day` is in: the CloseDate of an opportunity a conversion makes (case dml/354).
  * The org gave 31 December on 21 and on 22 December 2026, so it is no fixed number of days. The end of the month or the
- * year fits those two days as well: the quarter is a judgment (docs/adr/0032) until the case is recorded in another month.
+ * year fits those two days as well: the quarter is a judgment (docs/explanation/design/principles.md) until the case is recorded in another month.
  */
 function quarterEnd(day: number): number {
   const d = new Date(day * MS_PER_DAY);

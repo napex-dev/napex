@@ -1,4 +1,4 @@
-// Platform layer, family Share: the `__Share` object of a private or read only custom object, and the owner row the platform adds for each record of one (docs/adr/0027, docs/adr/0035).
+// Platform layer, family Share: the `__Share` object of a private or read only custom object, and the owner row the platform adds for each record of one (docs/explanation/design/saves.md, docs/explanation/design/access.md).
 //
 // | Behaviour                                                                                     | Phase                    | Org setting | Case     | Documentation |
 // | --------------------------------------------------------------------------------------------- | ------------------------ | ----------- | -------- | ------------- |

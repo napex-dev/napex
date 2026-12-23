@@ -1,4 +1,4 @@
-// The classes of a project that can answer a preview's callouts: they implement HttpCalloutMock and can be made without arguments (docs/adr/0051).
+// The classes of a project that can answer a preview's callouts: they implement HttpCalloutMock and can be made without arguments (docs/explanation/design/preview.md).
 
 import type { ClassDecl, TypeRef } from '@napex/parser';
 import type { Project } from './sources.ts';

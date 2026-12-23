@@ -1,4 +1,4 @@
-// Platform events in Apex: EventBus.publish and Test.getEventBus().deliver (docs/adr/0015, 0016; cases events/*).
+// Platform events in Apex: EventBus.publish and Test.getEventBus().deliver (docs/explanation/design/tests.md, docs/explanation/design/saves.md; cases events/*).
 // Publishing is a save through the order of execution; the queue, the Ids and the delivery are the event bus (event-bus.ts).
 
 import { NotImplementedError, definePlugin, nullPointer, sobjectOf, type ApexObject, type NativeContext, type Value } from '@napex/plugin-api';

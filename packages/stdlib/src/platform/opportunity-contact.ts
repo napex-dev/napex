@@ -1,4 +1,4 @@
-// Platform layer, family Opportunity contact: Opportunity.ContactId and the primary OpportunityContactRole are kept as one (case soql/243, docs/adr/0027).
+// Platform layer, family Opportunity contact: Opportunity.ContactId and the primary OpportunityContactRole are kept as one (case soql/243, docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                  | Phase                   | Org setting | Case     | Documentation |
 // | ------------------------------------------------------------------------------------------ | ----------------------- | ----------- | -------- | ------------- |

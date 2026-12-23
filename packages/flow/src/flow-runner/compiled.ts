@@ -7,7 +7,7 @@ import type { EntryConditions } from './entry.ts';
 import type { Fault } from './fault.ts';
 
 /**
- * The state of one flow interview. A compiled form never holds one (docs/adr/0023 rule 2): it arrives as the argument of
+ * The state of one flow interview. A compiled form never holds one (docs/explanation/design/language.md rule 2): it arrives as the argument of
  * every closure, so one compiled flow serves every run.
  */
 export interface Frame {
@@ -76,7 +76,7 @@ export interface CompiledFlow {
   start: Element | null;
   /** The entry conditions: null for a flow that starts for every row of its trigger type. */
   entry: EntryConditions | null;
-  /** The flows this one's subflow elements resolved their names to, by lowercase name; undefined for a name with no flow (docs/adr/0023 rule 4). */
+  /** The flows this one's subflow elements resolved their names to, by lowercase name; undefined for a name with no flow (docs/explanation/design/language.md rule 4). */
   bindings: ReadonlyMap<string, FlowDefinition | undefined>;
 }
 

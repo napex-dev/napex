@@ -1,4 +1,4 @@
-// What real components needed of a live org: the request's quiddity, custom setting labels, hostnames, overloads, stable setup Ids (docs/adr/0051).
+// What real components needed of a live org: the request's quiddity, custom setting labels, hostnames, overloads, stable setup Ids (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

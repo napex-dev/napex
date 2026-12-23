@@ -1,4 +1,4 @@
-// Managed packages: `package add --output` writes signatures to a named file, `fake` writes into the fakes folder of the project flags (docs/adr/0007).
+// Managed packages: `package add --output` writes signatures to a named file, `fake` writes into the fakes folder of the project flags (docs/explanation/design/project.md).
 
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

@@ -1,4 +1,4 @@
-// The LCOV file of `napex test --lcov` (docs/adr/0056), which editors, Codecov, SonarQube and `genhtml` read.
+// The LCOV file of `napex test --lcov` (docs/explanation/design/coverage.md), which editors, Codecov, SonarQube and `genhtml` read.
 
 import type { Coverage } from './coveragereport.ts';
 

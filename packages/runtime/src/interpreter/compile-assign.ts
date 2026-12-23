@@ -274,7 +274,7 @@ function staticPlaceCode(rt: Interpreter, b: Build, owner: UserClass | undefined
   };
 }
 
-/** `xs[i]` reads through `get(i)` and writes through `set(i, v)` (docs/adr/0004). */
+/** `xs[i]` reads through `get(i)` and writes through `set(i, v)` (docs/explanation/design/language.md). */
 function indexPlace(b: Build, e: A.IndexExpr, loc: A.Loc): (rt: Interpreter, f: Frame) => Place {
   const list = compileExpr(b, e.target);
   const index = compileExpr(b, e.index);

@@ -85,7 +85,7 @@ describe('an Apex action', () => {
     expect(messages(r)).toEqual(['System.FlowException']);
   });
 
-  // A managed package's class with only signatures runs as a stub (docs/adr/0007, #259); a fake with an @InvocableMethod replaces it.
+  // A managed package's class with only signatures runs as a stub (docs/explanation/design/project.md, #259); a fake with an @InvocableMethod replaces it.
   it('runs a package class that has only signatures as a stub: the inputs are accepted, no outputs, the interview goes on', () => {
     const def = flow('Stub', 'Call', 'Acme__Hook', param('names', '$Record.Name'), out('output', 'vText'));
     const rt = orgRuntime({

@@ -6,7 +6,7 @@ import { openProject } from '@napex/project';
 import { gapReport } from '../src/format.ts';
 import { scanGaps } from '../src/gapscan.ts';
 
-// The static gap scan (docs/adr/0049). Made-up members (`madeUp...`) stand for what Napex lacks, so a new stdlib method breaks no test here.
+// The static gap scan (docs/explanation/design/language.md). Made-up members (`madeUp...`) stand for what Napex lacks, so a new stdlib method breaks no test here.
 
 const CLASSES = 'force-app/main/default/classes';
 function project(classes: Record<string, string>) {
@@ -41,7 +41,7 @@ describe('missing members', () => {
     expect(m!.examples.map((l) => l.line)).toEqual([2, 3]);
   });
 
-  it('leaves out a name Apex does not have on a String or a collection: that is a compile error (docs/adr/0052)', () => {
+  it('leaves out a name Apex does not have on a String or a collection: that is a compile error (docs/explanation/design/language.md)', () => {
     expect(missing('s.madeUpEscape(); new List<String>().madeUpCopy(); new Map<Id, Account>().madeUpCopy();')).toEqual([]);
   });
 

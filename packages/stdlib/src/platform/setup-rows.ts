@@ -1,4 +1,4 @@
-// Platform layer, family Setup rows: a role makes its Groups, a user is assigned its profile's permission set, and the setup objects fill and refuse as the org does (docs/adr/0027).
+// Platform layer, family Setup rows: a role makes its Groups, a user is assigned its profile's permission set, and the setup objects fill and refuse as the org does (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                 | Phase                   | Org setting | Case                       | Documentation                          |
 // | ----------------------------------------------------------------------------------------- | ----------------------- | ----------- | -------------------------- | -------------------------------------- |

@@ -1,4 +1,4 @@
-// What a save from Apex checks of the running user's permissions before the order of execution runs: the object (read, then the verb) and the fields it sets (cases tests/Tst_FieldAccess, Tst_UserModeAccess, docs/adr/0034). System mode checks none.
+// What a save from Apex checks of the running user's permissions before the order of execution runs: the object (read, then the verb) and the fields it sets (cases tests/Tst_FieldAccess, Tst_UserModeAccess, docs/explanation/design/access.md). System mode checks none.
 
 import { ApexException, findField, sobjectOf, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import { systemByVersion } from './access-mode.ts';

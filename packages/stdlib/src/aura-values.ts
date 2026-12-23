@@ -1,4 +1,4 @@
-// Apex values as a component receives and sends them: the JSON of an @AuraEnabled method's result and arguments (docs/adr/0051). Not JSON.serialize's: not recorded.
+// Apex values as a component receives and sends them: the JSON of an @AuraEnabled method's result and arguments (docs/explanation/design/preview.md). Not JSON.serialize's: not recorded.
 
 import {
   Decimal,

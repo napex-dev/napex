@@ -1,4 +1,4 @@
-// Setup records of record visibility that source gives (docs/adr/0035): the role hierarchy (`<parentRole>`), the Groups every role has, and the members of public groups and queues (`<groupMembers>`, `<queueMembers>`).
+// Setup records of record visibility that source gives (docs/explanation/design/access.md): the role hierarchy (`<parentRole>`), the Groups every role has, and the members of public groups and queues (`<groupMembers>`, `<queueMembers>`).
 
 import type { SetupBuilder } from './setup-users.ts';
 

@@ -1,4 +1,4 @@
-// lightning-record-picker's server side over a live org: search, the chosen record, filter, and the user's access and sharing (docs/preview.md).
+// lightning-record-picker's server side over a live org: search, the chosen record, filter, and the user's access and sharing (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

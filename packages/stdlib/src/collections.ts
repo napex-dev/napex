@@ -1,4 +1,4 @@
-// List, Set and Map as native classes (docs/adr/0004). The interpreter reaches
+// List, Set and Map as native classes (docs/explanation/design/language.md). The interpreter reaches
 // them only through protocols: for-each calls iterator(), `xs[i]` calls
 // get/set, and collection creators call add/put.
 

@@ -1,0 +1,21 @@
+---
+// The timed projects and how closely Napex matches an org.
+import Bars from '../components/Bars.astro';
+import Site from '../layouts/Site.astro';
+import { conformance, measured, n, percent, projects } from '../lib/data.ts';
+import { REPO } from '../lib/docs.ts';
+const total = (key: 'tests' | 'pass') => projects.reduce((sum, project) => sum + project[key], 0);
+const { machine } = measured;
+---
+<Site title="Benchmarks | Napex" description="How fast Napex runs the full test suites of open-source Apex projects, and how many tests pass.">
+  <main id="main" class="wrap plain">
+    <h1>Benchmarks</h1>
+    <div class="stats">
+      <div><strong>{n(total('pass'))}</strong><span>of {n(total('tests'))} tests pass in {projects.length} open-source projects</span></div>
+      <div><strong>0.3 s</strong><span>for one failing test, from command to answer</span></div>
+      <div><strong>{percent(conformance.pass, conformance.cases)}</strong><span>of {n(conformance.cases)} behaviours recorded in a real org match exactly</span></div>
+    </div>
+    <Bars full />
+    <p class="fine">{machine.cpu}, {machine.cores} cores, {machine.memory} GB, Node.js {machine.node.slice(1)}. Napex {measured.version} built from source, {measured.date}. Time is the median of three runs of <code>napex test --all</code>, start to exit. The first run also fills the cache. NPSP and EDA load the packages and setup folders their own builds deploy. <a href={`${REPO}/blob/main/scripts/benchmark.mjs`}>Run it yourself</a></p>
+  </main>
+</Site>

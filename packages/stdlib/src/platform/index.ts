@@ -1,4 +1,4 @@
-// The platform layer: what Salesforce's own application layer does on a save, as save plans per object family (docs/adr/0027). This index lists the families, one per line.
+// The platform layer: what Salesforce's own application layer does on a save, as save plans per object family (docs/explanation/design/saves.md). This index lists the families, one per line.
 
 import type { PlatformFamily } from '../order-of-execution/save-plan.ts';
 import { accounts } from './accounts.ts';

@@ -1,4 +1,4 @@
-// Interpreter: a value another transaction of a live org made, rebuilt with this run's classes: enum constants by name, user objects by the fields their class declares now (docs/adr/0051).
+// Interpreter: a value another transaction of a live org made, rebuilt with this run's classes: enum constants by name, user objects by the fields their class declares now (docs/explanation/design/preview.md).
 
 import { NotImplementedError, denotedType, findField, formatType, ref, sobjectOf, sobjectTypeName, type ApexObject, type SObjectState, type Value } from '@napex/plugin-api';
 import { isStatic, type UserClass } from '@napex/types';

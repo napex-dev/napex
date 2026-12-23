@@ -1,4 +1,4 @@
-// What `napex check` finds in a project: the compile errors of `validate` and the missing metadata, what the source references that neither it nor the standard schema has (docs/adr/0029).
+// What `napex check` finds in a project: the compile errors of `validate` and the missing metadata, what the source references that neither it nor the standard schema has (docs/explanation/design/project.md).
 
 import { isAbsolute } from 'node:path';
 import { shownPath } from './shownpath.ts';

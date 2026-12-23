@@ -1,4 +1,4 @@
-// Flow definitions from metadata files: a flow's parsed, read-only definition (elements, variables, formulas, text templates, start, status), parsed once per file and shared by every run (docs/adr/0023).
+// Flow definitions from metadata files: a flow's parsed, read-only definition (elements, variables, formulas, text templates, start, status), parsed once per file and shared by every run (docs/explanation/design/language.md).
 
 import { ruleName } from './rules.ts';
 import type { SourceFile, SourceTree } from './source-tree.ts';

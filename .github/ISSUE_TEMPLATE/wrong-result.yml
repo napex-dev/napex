@@ -1,0 +1,34 @@
+name: Wrong result
+description: Napex does something else than the org, or crashes.
+labels: [bug, needs-triage]
+body:
+  - type: textarea
+    id: apex
+    attributes:
+      label: Apex or command that shows it
+      description: As short as you can make it. No code, names or data from a customer's org.
+      render: apex
+    validations:
+      required: true
+  - type: textarea
+    id: napex
+    attributes:
+      label: What Napex does
+      description: The output, with `--verbose`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: org
+    attributes:
+      label: What the org does
+      description: Say how you know, such as anonymous Apex in a scratch org.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Napex, Node.js and system
+      placeholder: Napex 0.1.1, Node.js 24, macOS
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+---
+// A page of the documentation.
+import Menu from '../components/Menu.astro';
+import Onboard from '../components/Onboard.astro';
+import Site from '../layouts/Site.astro';
+import { docs, headingsOf, htmlOf, REPO, summaryOf } from '../lib/docs.ts';
+import { pagesOf, sections, urlOf } from '../lib/nav.ts';
+
+export function getStaticPaths() {
+  return docs.map((doc) => ({ params: { path: urlOf(doc.id).slice(1) }, props: { doc } }));
+}
+const { doc } = Astro.props;
+const pages = sections.flatMap(pagesOf);
+const at = pages.findIndex(([id]) => id === doc.id);
+const before = pages[at - 1], after = pages[at + 1];
+const headings = headingsOf(doc);
+const html = htmlOf(doc), title = html.indexOf('</h1>') + '</h1>'.length;
+const toc = headings.filter((heading) => heading.depth === 2 || (heading.depth === 3 && headings.length < 30));
+---
+<Site title={`${headings[0]?.text ?? pages[at]![1]} | Napex`} description={summaryOf(doc)} doc={doc.id}>
+  <div class="wrap docs">
+    <nav class="side" aria-label="Documentation">
+      <Menu current={doc.id} />
+    </nav>
+    <main class="page" id="main">
+      <article class="prose" data-pagefind-body>
+        <div class="title">
+          <Fragment set:html={html.slice(0, title)} />
+          <button type="button" class="sheet" data-markdown={`${urlOf(doc.id)}.md`} aria-label="Copy as Markdown" title="Copy as Markdown" data-pagefind-ignore>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></g><path class="tick" d="m4 10.5 4 4 8-9" /></svg>
+          </button>
+        </div>
+        {doc.id === 'tutorials/getting-started' && <div class="agent" data-pagefind-ignore><Onboard /></div>}
+        <Fragment set:html={html.slice(title)} />
+      </article>
+      <nav class="next" aria-label="Next and previous">
+        {before && <a href={urlOf(before[0])}><span>Previous</span>{before[1]}</a>}
+        {after && <a class="after" href={urlOf(after[0])}><span>Next</span>{after[1]}</a>}
+      </nav>
+      <p class="edit"><a href={`${REPO}/edit/main/docs/${doc.id}.md`}>Edit this page</a></p>
+    </main>
+    <aside class="toc" aria-label="On this page">{toc.length > 1 && <><h2>On this page</h2><ul>{toc.map((heading) => <li><a class={`h${heading.depth}`} href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></>}</aside>
+  </div>
+  <script>
+    // Marks the section being read in the list beside the page.
+    const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+    const headings = [...links.keys()].map((id) => document.getElementById(id)!);
+    const mark = () => {
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const now = end ? headings.at(-1) : headings.findLast((heading) => heading.getBoundingClientRect().top < 140);
+      for (const [id, link] of links) link.toggleAttribute('data-now', id === now?.id);
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  </script>
+</Site>

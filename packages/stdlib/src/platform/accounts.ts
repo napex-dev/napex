@@ -1,4 +1,4 @@
-// Platform layer, family Accounts: with Person Accounts on, an Account insert with LastName is a person account and makes its person contact (docs/adr/0027).
+// Platform layer, family Accounts: with Person Accounts on, an Account insert with LastName is a person account and makes its person contact (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                                  | Phase                  | Org setting    | Case                                  | Documentation                              |
 // | ---------------------------------------------------------------------------------------------------------- | ---------------------- | -------------- | ------------------------------------- | ------------------------------------------ |

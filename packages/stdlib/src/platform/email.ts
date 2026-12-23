@@ -1,4 +1,4 @@
-// Platform layer, family Email: what the org fills on EmailMessage and EmailTemplate before the required check, the letterhead refusal of an html template, and the Task copy of an EmailMessage under Enhanced Email (docs/adr/0027).
+// Platform layer, family Email: what the org fills on EmailMessage and EmailTemplate before the required check, the letterhead refusal of an html template, and the Task copy of an EmailMessage under Enhanced Email (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                    | Phase                   | Org setting       | Case                       | Documentation                                                |
 // | ------------------------------------------------------------ | ----------------------- | ----------------- | -------------------------- | ------------------------------------------------------------ |

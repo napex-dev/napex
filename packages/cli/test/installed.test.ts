@@ -1,4 +1,4 @@
-// The packed package, installed outside the repo, as a user runs it (docs/adr/0057). By default it is built and unpacked
+// The packed package, installed outside the repo, as a user runs it (docs/explanation/design/distribution.md). By default it is built and unpacked
 // here; with NAPEX_CLI set to an installed napex folder, that install is tested instead.
 
 import { execFileSync, spawn, spawnSync } from 'node:child_process';

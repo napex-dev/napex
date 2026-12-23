@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The `napex` command of the packed package (docs/adr/0057): starts the CLI with the flags bin/napex gives it in a
+// The `napex` command of the packed package (docs/explanation/design/distribution.md): starts the CLI with the flags bin/napex gives it in a
 // clone, on any system. It runs on an old Node too, to say which versions work, so keep it plain.
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

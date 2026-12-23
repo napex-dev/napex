@@ -1,4 +1,4 @@
-// Interpreter: compiling statements — blocks, local variables, loops, try, switch, and how each ends (docs/adr/0053).
+// Interpreter: compiling statements — blocks, local variables, loops, try, switch, and how each ends (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import { ApexException, NotImplementedError, nullPointer, ref, type Value } from '@napex/plugin-api';
@@ -151,7 +151,7 @@ export function throwStmt(b: Build, s: A.ThrowStmt): Run {
   };
 }
 
-/** `for (T x : xs)` drives the value's `iterator()` (docs/adr/0004). */
+/** `for (T x : xs)` drives the value's `iterator()` (docs/explanation/design/language.md). */
 export function forEach(outer: Build, s: A.ForEachStmt): Run {
   // Coverage: the keyword and the variable's name run once there is something to loop over.
   const iterable = after(after(compileExpr(outer, s.iterable), probeOf(outer, s)), probeOf(outer, loopVariable(s)));

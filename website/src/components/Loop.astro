@@ -1,0 +1,24 @@
+---
+// The red-green loop, with what Napex printed for examples/invoices.
+---
+<ol class="loop">
+  <li class="red"><h3>Red</h3><pre tabindex="0"><span class="dim">$</span> napex test InvoiceServiceTest
+
+<span class="ok">✓</span> addsVat
+<span class="ok">✓</span> paidInvoiceLeavesTheList
+<span class="bad">✗</span> roundsToCents
+  Assertion Failed:
+  Expected: 10.02, Actual: 10.01</pre></li>
+  <li><h3>Fix</h3><pre tabindex="0"><span class="dim">InvoiceService.cls</span>
+
+  return (net * 1.25)
+<span class="bad">-   .setScale(2, RoundingMode.DOWN);</span>
+<span class="ok">+   .setScale(2, RoundingMode.HALF_UP);</span></pre></li>
+  <li class="green"><h3>Green</h3><pre tabindex="0"><span class="dim">$</span> napex test InvoiceServiceTest
+
+<span class="ok">✓</span> addsVat
+<span class="ok">✓</span> paidInvoiceLeavesTheList
+<span class="ok">✓</span> roundsToCents
+
+<span class="ok">3 pass</span> · 0 fail</pre></li>
+</ol>

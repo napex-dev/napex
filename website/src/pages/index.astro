@@ -1,0 +1,49 @@
+---
+// The landing page.
+import Bars from '../components/Bars.astro';
+import Onboard from '../components/Onboard.astro';
+import Loop from '../components/Loop.astro';
+import Preview from '../components/Preview.astro';
+import Run from '../components/Run.astro';
+import Site from '../layouts/Site.astro';
+import { demo, INSTALL, n } from '../lib/data.ts';
+---
+<Site title="Napex: run Apex tests locally" description="Run Apex tests and preview Lightning web components on your own machine. No org. No deploy.">
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>{n(demo.tests)} Apex tests in {demo.seconds} seconds</h1>
+        <p class="lead">Run Apex on your own machine. No org. No deploy.</p>
+        <div class="act"><a class="btn" href="/tutorials/getting-started">Get started</a><button class="copy" data-copy={INSTALL}>{INSTALL} <span>Copy</span></button></div>
+        <Run />
+        <p class="source">The test suite of <a href="https://github.com/SalesforceFoundation/NPSP">NPSP</a> on a MacBook Pro, at real speed.</p>
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <div class="head"><h2>TDD for agents</h2><p>A failing test comes back in 0.3 seconds.</p></div>
+      <Loop />
+      <div class="act"><Onboard /><a class="btn quiet" href="/how-to/tdd-with-an-agent">Read the guide</a></div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="head"><h2>Live component preview</h2><p>Your Lightning web components, running your real Apex.</p></div>
+        <Preview />
+      </div>
+    </section>
+
+    <section class="wrap part">
+      <div class="head"><h2>Fast on real projects</h2><p>Full test suites of open-source Apex.</p></div>
+      <Bars count={5} />
+      <div class="act"><a class="btn quiet" href="/benchmarks">See all benchmarks</a></div>
+    </section>
+
+    <section class="band last">
+      <div class="wrap">
+        <h2>Try it on your project</h2>
+        <div class="act"><a class="btn" href="/tutorials/getting-started">Get started</a><button class="copy" data-copy={INSTALL}>{INSTALL} <span>Copy</span></button></div>
+      </div>
+    </section>
+  </main>
+</Site>

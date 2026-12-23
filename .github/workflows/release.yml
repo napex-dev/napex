@@ -1,5 +1,6 @@
 # A pushed version tag publishes @napex/cli: all checks, then the package packed, installed in an empty folder and
 # tested there, and only then that same tarball is published, through npm's trusted publishing (no token is stored).
+# After that the tag gets its GitHub release.
 # Started by hand it is a dry run: everything but the publish job. npm's trusted publisher names this file.
 name: Release
 
@@ -81,3 +82,22 @@ jobs:
       # Trusted publishing needs npm 11.5.1 or newer.
       - run: npm --version
       - run: node scripts/publish-package.mjs "$RUNNER_TEMP"/dist/*.tgz
+
+  github-release:
+    name: Make the GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: ${{ runner.temp }}/dist
+      # A run started again leaves the release of the first one alone.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release view "$TAG" || gh release create "$TAG" "$RUNNER_TEMP"/dist/*.tgz --verify-tag --generate-notes --title "$TAG"

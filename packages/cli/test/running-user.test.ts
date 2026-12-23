@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { put, runCli } from './cli-process.ts';
 
-// The running user and the setup records come built in (docs/adr/0029): no org, no seed.
+// The running user and the setup records come built in (docs/explanation/design/project.md): no org, no seed.
 
 
 const META = 'force-app/main/default';
@@ -83,7 +83,7 @@ describe('the running user and setup records', () => {
     expect(r.status).toBe(0);
   });
 
-  // docs/adr/0036: an administrator is held to custom field permissions only where the org's own list gives the profile a set; source never does.
+  // docs/explanation/design/access.md: an administrator is held to custom field permissions only where the org's own list gives the profile a set; source never does.
   it('does not hold the administrator to a custom field in user mode by its source profile', () => {
     const XML = 'xmlns="http://soap.sforce.com/2006/04/metadata"';
     const fieldPermission = (field: string) => `<fieldPermissions><editable>true</editable><field>${field}</field><readable>true</readable></fieldPermissions>`;

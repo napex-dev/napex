@@ -107,7 +107,7 @@ function valueDot(b: Build, e: A.DotExpr, keep: boolean, hit: Probe | undefined)
   };
 }
 
-/** The value left of a dot, as a link. A name or a dotted name on the left meets its errors as part of the whole chain (docs/adr/0039). */
+/** The value left of a dot, as a link. A name or a dotted name on the left meets its errors as part of the whole chain (docs/explanation/design/tests.md). */
 export function leftCode(b: Build, e: A.Expr, loc: A.Loc): Code {
   if (e.kind === 'Name') return after(nameCode(b, e.name, loc), probeOf(b, e));
   if (e.kind === 'Dot') return dotCode(b, e, true);
@@ -167,7 +167,7 @@ function viaPlace(rt: Interpreter, v: Held, name: string, loc: A.Loc): Value {
   return place.get() ?? (place.parent ? NO_PARENT : null);
 }
 
-/** `xs[i]` reads through `get(i)` (docs/adr/0004). */
+/** `xs[i]` reads through `get(i)` (docs/explanation/design/language.md). */
 export function indexCode(b: Build, e: A.IndexExpr): Code {
   const list = compileExpr(b, e.target);
   const index = compileExpr(b, e.index);

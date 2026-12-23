@@ -1,4 +1,4 @@
-// Platform layer, family Campaigns: a new Campaign makes its two member statuses, and a CampaignMember takes its Status and HasResponded from them (docs/adr/0027).
+// Platform layer, family Campaigns: a new Campaign makes its two member statuses, and a CampaignMember takes its Status and HasResponded from them (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                   | Phase                   | Org setting | Case    | Documentation                             |
 // | ------------------------------------------------------------------------------------------- | ----------------------- | ----------- | ------- | ----------------------------------------- |

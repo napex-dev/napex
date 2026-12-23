@@ -1,4 +1,4 @@
-// Setup records of the users every org has besides the running user: Automated Process, an integration user, and a Guest user for each site in source (docs/adr/0033).
+// Setup records of the users every org has besides the running user: Automated Process, an integration user, and a Guest user for each site in source (docs/explanation/design/project.md).
 
 import { domainRows, pathPrefixOf, siteDomainOption, type SiteSource } from './setup-sites.ts';
 
@@ -38,7 +38,7 @@ function automatedProcess(b: SetupBuilder): Row {
   };
 }
 
-/** The active integration user, on the Salesforce Integration license and the profile Minimum Access - API Only Integrations (docs/adr/0033). */
+/** The active integration user, on the Salesforce Integration license and the profile Minimum Access - API Only Integrations (docs/explanation/design/project.md). */
 function integrationUser(b: SetupBuilder): Row {
   return {
     Id: b.idOf('005'),
@@ -111,7 +111,7 @@ export function addSites(b: SetupBuilder, sites: SiteSource[]): void {
   }
 }
 
-/** Automated Process and the integration user: every org has them (docs/adr/0033). */
+/** Automated Process and the integration user: every org has them (docs/explanation/design/project.md). */
 export function addBuiltInUsers(b: SetupBuilder): void {
   b.add('User', automatedProcess(b));
   b.add('User', integrationUser(b));

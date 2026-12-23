@@ -44,13 +44,13 @@ export const OWN_FLAGS: Record<string, OwnFlag> = {
   // A switch: the words of the command line are then the classes and triggers to cover.
   '--covering': { optional: true },
   '--include-packages': {},
-  // Coverage of a test run (docs/adr/0056): asked for by one run, so no .napexrc holds them.
+  // Coverage of a test run (docs/explanation/design/coverage.md): asked for by one run, so no .napexrc holds them.
   '--coverage': {},
   '--min-coverage': { value: true },
   '--lcov': { value: true },
   // The JUnit file of a test run: asked for by one run, like --lcov.
   '--junit': { value: true },
-  // Whether a Gap fails a test run (docs/adr/0057): a project's standing choice.
+  // Whether a Gap fails a test run (docs/explanation/design/distribution.md): a project's standing choice.
   '--allow-gaps': { rc: true },
   '--references': {},
   '--recursive': {},

@@ -1,4 +1,4 @@
-// How source layers: source folders on one another, source on the standard schema, and source's rules on an org's describe (docs/adr/0041).
+// How source layers: source folders on one another, source on the standard schema, and source's rules on an org's describe (docs/explanation/design/project.md).
 // Every attribute of the object schema has a rule in LAYER_RULES; an attribute without one fails typecheck.
 
 import type { CachePartition, CustomMetadataRecord, FieldDescribe } from '@napex/plugin-api';
@@ -41,7 +41,7 @@ export interface LayerRule<T> {
   folder: Rule<T>;
   /** Source on the standard schema. */
   standard: Rule<T>;
-  /** Source on the describe of an org, which already has all of the object but the rules of source (docs/adr/0025). */
+  /** Source on the describe of an org, which already has all of the object but the rules of source (docs/explanation/design/project.md). */
   describe: Rule<T>;
 }
 

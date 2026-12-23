@@ -1,4 +1,4 @@
-// How source layers (docs/adr/0041): one row for every attribute of the object schema, and folders read from files.
+// How source layers (docs/explanation/design/project.md): one row for every attribute of the object schema, and folders read from files.
 
 import { describe, expect, it } from 'vitest';
 import { layerFolders, layerOnStandard, rulesOnDescribe, type SObjectSchema, type FolderContents } from '@napex/mirror';

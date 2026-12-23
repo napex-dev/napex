@@ -1,4 +1,4 @@
-// A schema held in memory and read lazily: the standard schema Napex ships (docs/adr/0029), or the org data a conformance case adds to it.
+// A schema held in memory and read lazily: the standard schema Napex ships (docs/explanation/design/project.md), or the org data a conformance case adds to it.
 // There is no on-disk format of its own: whoever builds a store says how its objects and records are read.
 
 import type { MirrorIndex, SObjectSchema } from './format.ts';
@@ -40,7 +40,7 @@ export class MirrorStore {
     if (settings.personAccounts !== undefined || settings.multiCurrency !== undefined) checkSettings(settings, this.object('Account'));
   }
 
-  /** The org settings (docs/adr/0027). */
+  /** The org settings (docs/explanation/design/saves.md). */
   orgSettings(): OrgSettings {
     return settingsFrom(this.index.settings);
   }
@@ -73,7 +73,7 @@ export class MirrorStore {
     return o ? this.object(o.name) : undefined;
   }
 
-  /** The object's schema for the runtime and checker (docs/adr/0010); the same as object(). */
+  /** The object's schema for the runtime and checker (docs/explanation/design/language.md); the same as object(). */
   sobject(name: string): SObjectSchema | undefined {
     return this.object(name);
   }
@@ -88,7 +88,7 @@ export class MirrorStore {
     return (exact && this.contents.customMetadata?.(exact)) || [];
   }
 
-  /** The setup objects whose records the store holds, with them: what a test sees without SeeAllData (docs/adr/0019). The org's rows that name the user the schema was read as name `runningUser` here. */
+  /** The setup objects whose records the store holds, with them: what a test sees without SeeAllData (docs/explanation/design/project.md). The org's rows that name the user the schema was read as name `runningUser` here. */
   setupRecords(runningUser?: string): { sobject: string; rows: CustomMetadataRecord[] }[] {
     const sets = (this.index.records ?? []).map((sobject) => ({ sobject, rows: this.contents.records?.(sobject) ?? [] }));
     const named = this.index.runningUser;

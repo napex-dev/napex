@@ -20,7 +20,7 @@ function sfdx(files: Record<string, string>) {
 
 const rowsOf = (dir: string, sobject: string) => openProject(dir, {}).setupRecords('005SB1000000001AAA').find((s) => s.sobject === sobject)?.rows ?? [];
 
-describe('record visibility from source (docs/adr/0035)', () => {
+describe('record visibility from source (docs/explanation/design/access.md)', () => {
   it('gives a role its parent and its groups, and a public group its members', () => {
     const dir = sfdx({
       [`${META}/roles/Top.role-meta.xml`]: '<Role><name>Top</name></Role>',

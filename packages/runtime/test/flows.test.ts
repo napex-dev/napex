@@ -4,7 +4,7 @@ import type { SObjectDescribe } from '@napex/plugin-api';
 import { orgRuntime } from './org-runtime.ts';
 
 // The conformance case triggers/025 pins what the org does with a before-save flow. These cover what a recording cannot:
-// the gap for an element not built, a flow run in two runs with different data (docs/adr/0023), and the after-save Gap.
+// the gap for an element not built, a flow run in two runs with different data (docs/explanation/design/language.md), and the after-save Gap.
 function flowXml(name: string, triggerType: string, body: string, start = 'Set_Tag'): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -86,7 +86,7 @@ describe('an after-save flow', () => {
 });
 
 // The conformance case triggers/026 pins trigger order and ties on API name. The org orders flows without a trigger order by
-// activation date, which source does not hold, so Napex runs them by API name (docs/adr/0030): only a test can pin that.
+// activation date, which source does not hold, so Napex runs them by API name (docs/explanation/design/saves.md): only a test can pin that.
 describe('flows on one object and trigger type', () => {
   /** A before-save flow that copies `Last__c` into its own `Seen_<name>__c`, then sets `Last__c` to its name: a Seen_ field names the flow that ran just before. */
   const chained = (name: string, order?: number) => {

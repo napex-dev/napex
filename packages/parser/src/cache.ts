@@ -1,4 +1,4 @@
-// A parse cache for whole files (docs/adr/0018). Parsing is the slowest step
+// A parse cache for whole files (docs/explanation/design/language.md). Parsing is the slowest step
 // of loading a project, and the AST is plain data, so a parsed file is kept as
 // JSON, keyed by a hash of what the parse depends on: the source, its file
 // name (locations carry it) and the parser itself.
@@ -63,7 +63,7 @@ function version(): string {
 export function cached<T>(kind: string, source: string, file: string, parse: () => T): T {
   if (!cache) return parse();
   // An anonymous script runs once, so its parse is not held. A held one keeps its compiled form and the classes that
-  // form resolved (docs/adr/0053), which ran a conformance check out of heap.
+  // form resolved (docs/explanation/design/language.md), which ran a conformance check out of heap.
   if (kind === 'anonymous') return stored(kind, source, file, parse);
   // A file parsed before in this process: a run of many test classes loads the same sources for each.
   // By source first: a caller passes the same string each time, whose hash is then worked out once.

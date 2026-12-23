@@ -1,4 +1,4 @@
-// SObject values (docs/adr/0010): `new Account(Name = 'x')` and the records
+// SObject values (docs/explanation/design/language.md): `new Account(Name = 'x')` and the records
 // DML and SOQL will produce. The runtime creates them and routes field access
 // to them; the stdlib plugin gives them methods (get, put, equals...). Both
 // read and write the shape through these helpers only.
@@ -45,7 +45,7 @@ export interface SObjectState {
   eventId?: string;
   /** Fields, by lowercase name, that have a value in the org which this run cannot make: reading one is the named Gap. */
   unmade?: ReadonlyMap<string, string>;
-  /** `addError` messages: the org refuses to save the record (docs/adr/0016). */
+  /** `addError` messages: the org refuses to save the record (docs/explanation/design/saves.md). */
   errors?: { message: string; fields: string[] }[];
   /** A trigger's record that may not be changed: after triggers, and Trigger.old (case triggers/009). */
   readOnly?: true;

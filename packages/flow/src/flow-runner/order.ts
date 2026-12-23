@@ -1,4 +1,4 @@
-// Flow runner: the order the flows of one object and trigger type run in (docs/adr/0030).
+// Flow runner: the order the flows of one object and trigger type run in (docs/explanation/design/saves.md).
 
 import type { FlowDefinition } from '@napex/mirror';
 

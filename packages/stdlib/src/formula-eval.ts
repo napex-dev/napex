@@ -1,4 +1,4 @@
-// Evaluating a formula over a record (docs/adr/0021, 0024): a formula field's or a validation rule's, by @napex/formula, with the field values, parents, `$User` and `$Setup` it reads put in place.
+// Evaluating a formula over a record (docs/explanation/design/data.md, docs/explanation/design/saves.md): a formula field's or a validation rule's, by @napex/formula, with the field values, parents, `$User` and `$Setup` it reads put in place.
 
 import {
   Evaluator,

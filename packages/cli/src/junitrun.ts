@@ -1,4 +1,4 @@
-// What `napex test` does for --junit (docs/adr/0057): reads the flag and writes the report of the classes that ran, or of why none did.
+// What `napex test` does for --junit (docs/explanation/design/distribution.md): reads the flag and writes the report of the classes that ran, or of why none did.
 
 import { splitArgv } from './flags.ts';
 import { CliError, type Invocation } from './invocation.ts';

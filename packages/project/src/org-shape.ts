@@ -1,4 +1,4 @@
-// What an org adds to the objects of its source that source does not say: key prefixes, the Master record type, the lookups whose targets are the org's own objects, and the History and Share objects it makes (docs/adr/0029).
+// What an org adds to the objects of its source that source does not say: key prefixes, the Master record type, the lookups whose targets are the org's own objects, and the History and Share objects it makes (docs/explanation/design/project.md).
 
 import { idSuffix, type ChildRelationship, type RecordType } from '@napex/plugin-api';
 import type { FieldSchema, SObjectSchema } from '@napex/mirror';

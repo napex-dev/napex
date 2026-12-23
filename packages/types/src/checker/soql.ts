@@ -115,7 +115,7 @@ export function soqlRecordBind(ck: Checker, e: A.SoqlExpr, d: SObjectDescribe | 
   if (column && t?.kind === 'named' && t.sobject) ck.report(`Invalid bind expression type of ${t.sobject.name} for column of type ${column}`, e.loc);
 }
 
-/** A field the code being checked can see: a schema that marks fields hidden (`OrgSchema.hidesFields`) hides them from anonymous Apex, never from a class (docs/adr/0010). */
+/** A field the code being checked can see: a schema that marks fields hidden (`OrgSchema.hidesFields`) hides them from anonymous Apex, never from a class (docs/explanation/design/language.md). */
 export function field(ck: Checker, d: SObjectDescribe, name: string) {
   const f = findField(d, name);
   return f?.hidden && ck.hidesFields ? undefined : f;

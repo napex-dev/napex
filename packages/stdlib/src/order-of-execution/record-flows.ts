@@ -41,7 +41,7 @@ export const beforeSaveFlows: Phase = (at) => {
   const opened = rows.filter((r) => r.kind === 'delete').map((r) => sobject(r.outgoing!));
   for (const s of opened) delete s.readOnly;
   try {
-    // A record-triggered flow runs in system mode: it checks none of the running user's permissions (docs/adr/0034).
+    // A record-triggered flow runs in system mode: it checks none of the running user's permissions (docs/explanation/design/access.md).
     const failures = inSystemMode(at.ctx, () => runner.runRecordFlows(at.ctx, {
       services,
       object: at.describe,

@@ -122,7 +122,7 @@ function saveParents(ctx: NativeContext, store: OrgStore, d: SObjectDescribe, id
   const rows = ids.map((id) => record(d, new Map([['id', { name: findField(d, 'Id')!.name, value: string(id) }], ...platformRollupFields(ctx, d, id, child)])));
   const results: RowResult[] = rows.map(() => ({ id: null, errors: [] }));
   const work: AttemptWork = { kind: 'update', rows, indices: rows.map((_, i) => i), results };
-  // A parent save is a save one level deeper: its triggers run inside it (docs/adr/0028, story 18).
+  // A parent save is a save one level deeper: its triggers run inside it (docs/explanation/design/saves.md, story 18).
   nested(ctx, () => releasingRollups(store, () => saveAttempts(ctx, store, { verb: 'update', allOrNone: false, now }, work, store.records.mark(), { parentBaseline: baseline })));
   return new Map(ids.flatMap((id, i): [string, RowError[]][] => (results[i]!.errors.length ? [[id, results[i]!.errors]] : [])));
 }

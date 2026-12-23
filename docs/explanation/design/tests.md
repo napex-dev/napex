@@ -1,0 +1,35 @@
+# Tests
+
+## Each test method is a run of its own
+
+Every method runs in a new `Interpreter`, so statics, limits and plugin state start fresh. Resetting one interpreter was rejected: a missed piece of state leaks between methods.
+
+`@TestSetup` runs once. A plugin whose state should reach the methods passes `carry` to `runState`, which copies it for each. When setup throws, every method fails with setup's exception. Methods run in name order, which cannot change a result because they share nothing.
+
+## Async jobs run at `Test.stopTest`
+
+`@future` calls, Queueables and batches wait in a queue the interpreter owns. `Test.stopTest` runs them, and so does the end of the method. A job runs in the same interpreter, because the org's jobs share the test's statics, but on an empty call stack. It gets a deep copy of its arguments, made when it is queued.
+
+- A job's exception comes out of `stopTest`. Its finalizer runs first, and DML the job did before it threw stays.
+- A batch runs one `execute`; more records than the batch size is the org's error.
+- Scheduled jobs never run in a test. Anonymous Apex never runs its jobs.
+- Mixed DML is tracked per job.
+- Platform events reach their triggers at `Test.getEventBus().deliver()` and at `stopTest`, after the jobs.
+
+## A test that waits moves the clock
+
+Apex has no sleep, so tests wait by reading the clock in a loop. After one test method has read it 10,000 times, each further read moves the clock one millisecond ahead. Everything reads this clock, `nowMs()` in the plugin API; never call `Date.now()` in the runtime or standard library. The clock is never set back. Scripts and previews use the machine's.
+
+## `--covering` selects by name
+
+`napex test --covering X` runs the test classes whose own source names X, in code or a string. Selecting by reachability was rejected: in NPSP the median class is reached by 366 of 396 test classes and named by 1. A trigger is covered by the tests that name its object.
+
+The selection is partial and says so. Selecting nothing exits `1`. The classes are given and never read from git, because several agents may edit one checkout.
+
+There is no watch mode: an agent needs a command that ends with an answer.
+
+## The census is a report, not a verdict
+
+A run stops a method at its first Gap, so fixing one only moves the stop. `--census` carries on with neutral values and ranks every Gap it meets. A method that ran past a Gap went on with assumed values, so it is never a pass, and the exit code is that of the same run without the flag. Missing project data is listed apart from the platform's Gaps, because the fix is on the project's side.
+
+The collector belongs to one runtime and is passed to the places that go on past a Gap. There is no global and no environment variable.

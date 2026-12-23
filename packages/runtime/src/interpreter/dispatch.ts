@@ -1,4 +1,4 @@
-// Interpreter: dispatch — the method a run-time class runs for the overload the checker chose (docs/adr/0046): overrides and interfaces, never another signature.
+// Interpreter: dispatch — the method a run-time class runs for the overload the checker chose (docs/explanation/design/language.md): overrides and interfaces, never another signature.
 
 import type * as A from '@napex/parser';
 import { formatType } from '@napex/plugin-api';

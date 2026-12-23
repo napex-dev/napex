@@ -1,0 +1,31 @@
+---
+// The component preview, in three moments. The pictures are of examples/invoices, in the reader's theme and at the width of their screen.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/preview/*.png', { eager: true });
+const file = (name: string) => files[`../assets/preview/${name}.png`]!.default;
+const moments = [
+  ['live', 'Component', 'The invoiceList component shows four open invoices, next to the Apex call that loaded them'],
+  ['call', 'Apex calls', 'After a click on Pay, a toast says Invoice paid, three invoices are left and the panel lists the calls'],
+  ['mock', 'Mocks', 'The markPaid call is mocked with an error, and the component shows it'],
+] as const;
+---
+<div class="moments" data-now="live">
+  <div class="pick" role="group" aria-label="What to show">
+    {moments.map(([id, title]) => <button type="button" data-to={id} aria-pressed={id === 'live' ? 'true' : 'false'}>{title}</button>)}
+  </div>
+  <div class="shots">
+    {moments.map(([id, , alt]) => ['wide', 'phone'].map((size) => ['light', 'dark'].map((theme) => (
+      <Image class:list={[id, size, theme]} src={file(`${id}-${size}-${theme}`)} width={size === 'wide' ? 1600 : 804} format="webp" quality={85} alt={alt} loading="lazy" />
+    ))))}
+  </div>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.moments')) {
+    const buttons = box.querySelectorAll<HTMLElement>('[data-to]');
+    for (const button of buttons) button.onclick = () => {
+      box.dataset.now = button.dataset.to;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    };
+  }
+</script>

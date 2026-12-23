@@ -1,4 +1,4 @@
-// The gap census collector (docs/adr/0039): a run that records each Gap it meets and goes on with an assumed value. Its results are a report, never a verdict.
+// The gap census collector (docs/explanation/design/tests.md): a run that records each Gap it meets and goes on with an assumed value. Its results are a report, never a verdict.
 
 import type { NotImplementedError, SourceLoc } from './errors.ts';
 

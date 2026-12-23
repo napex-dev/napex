@@ -1,4 +1,4 @@
-// The standard schema: every standard object and field of an org variant at an API version, committed compressed with a manifest, and opened as a MirrorStore (docs/adr/0029). No customer metadata (docs/adr/0003).
+// The standard schema: every standard object and field of an org variant at an API version, committed compressed with a manifest, and opened as a MirrorStore (docs/explanation/design/project.md). No customer metadata (docs/explanation/design/principles.md).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -36,7 +36,7 @@ export function standardSchemaFiles(apiVersion: string, variant: string): { arti
 
 const isCustomName = (name: string) => name.includes('__');
 
-/** Picklists whose values the describe fills from the org it was read from: its users' email addresses and its hostname (docs/adr/0003). */
+/** Picklists whose values the describe fills from the org it was read from: its users' email addresses and its hostname (docs/explanation/design/principles.md). */
 const ORG_PICKLISTS = new Set(['EmailMessage.ValidatedFromAddress', 'OutgoingEmail.ValidatedFromAddress', 'ManagedContentChannel.Domain']);
 
 /** The standard part of an object: no custom fields or relationships to custom objects, and none of the org's own values, record types or rules; the Master record type stays, which says the object has record types. */
@@ -121,7 +121,7 @@ const schemaVariantOf = (variant: string): string => (FEATURE_VARIANTS.includes(
 
 /**
  * The standard objects with the overlay's over them: describes the conformance scratch org cannot give (`overlay-v<apiVersion>.json`,
- * whose `source` names where they came from, docs/adr/0032). An overlay object replaces the object of its name, or is added.
+ * whose `source` names where they came from, docs/explanation/design/principles.md). An overlay object replaces the object of its name, or is added.
  * `children` adds child relationships to an object the schema has, for a child object the overlay adds (`RecordType.Localization`), and
  * `fields` replaces a field of such an object with the one the org describes (`Contact.GenderIdentity`).
  */

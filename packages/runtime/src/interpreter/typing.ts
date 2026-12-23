@@ -98,7 +98,7 @@ function formatCastTarget(rt: Interpreter, t: A.TypeRef, owner: UserClass | unde
 export function conforms(rt: Interpreter, v: Exclude<Value, null>, t: A.TypeRef, owner: UserClass | undefined): boolean {
   const target = t.name.toLowerCase().replace(/^system\./, '');
   if (target === 'object') return true;
-  // An Id is a String at runtime (case dml/002, docs/adr/0011).
+  // An Id is a String at runtime (case dml/002, docs/explanation/design/data.md).
   if (target === 'id') return v.t === 'String' && isIdText(v.v);
   if (v.t !== 'Ref') {
     if (PRIMITIVES[target]) return PRIMITIVE_CONFORMS[v.t].includes(target);

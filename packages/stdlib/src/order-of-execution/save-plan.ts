@@ -1,4 +1,4 @@
-// Order of execution, the save plan value: the standard plan and its differences (a phase added before or after a named phase, phases left out, only some kept), each naming the org setting it needs and the fields it touches (docs/adr/0027).
+// Order of execution, the save plan value: the standard plan and its differences (a phase added before or after a named phase, phases left out, only some kept), each naming the org setting it needs and the fields it touches (docs/explanation/design/saves.md).
 
 import { NotImplementedError, type NativeContext, type OrgSetting, type OrgSettings, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import { PHASES, standardPlan, type PhaseName } from './plan.ts';
@@ -96,7 +96,7 @@ export interface CreatedPlans {
 
 /**
  * A field of a parent the platform keeps as a roll-up of its children, though the describe does not call it one (`Opportunity.Amount` of its
- * line items). The parent save (docs/adr/0024) saves the parent when a child moves it, with the field set to the folded value.
+ * line items). The parent save (docs/explanation/design/saves.md) saves the parent when a child moves it, with the field set to the folded value.
  */
 export interface PlatformRollup {
   /** The parent object and the field that holds the roll-up. */
@@ -135,7 +135,7 @@ export function settingOf(ctx: NativeContext, settings: OrgSettings, setting: Or
   if (value !== undefined) return value;
   const err = gap(`org setting ${setting} is not read in this run (the schema carries no value): pass its flag, on the command line or in .napexrc`, ctx);
   if (!ctx.census) throw err;
-  // A census run (docs/adr/0039) reads an unread setting as off.
+  // A census run (docs/explanation/design/tests.md) reads an unread setting as off.
   ctx.census.record(err, 'setting-false');
   return false;
 }

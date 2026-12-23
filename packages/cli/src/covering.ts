@@ -1,4 +1,4 @@
-// What `napex test --covering` runs (docs/adr/0050): the test classes that name the given classes and triggers, and what it prints about the selection.
+// What `napex test --covering` runs (docs/explanation/design/tests.md): the test classes that name the given classes and triggers, and what it prints about the selection.
 
 import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';

@@ -26,7 +26,7 @@
 //    rows and 100 fetch calls, pagination cursors 50 with 100,000 rows; async calls 200, and 51 in an async job; CPU 10,000 ms
 //    and heap 10,000,000 bytes, 60,000 ms and 25,000,000 in an async job.
 //  - Cursors (Database.getCursor) are not modelled, so their counts stay 0.
-//  - CPU time and heap size are machine values (docs/adr/0031): Limits.getCpuTime and getHeapSize report 0.
+//  - CPU time and heap size are machine values (docs/explanation/design/principles.md): Limits.getCpuTime and getHeapSize report 0.
 
 import { ApexException, NotImplementedError, integer, sobjectOf, type NativeContext, type Registry, type Value } from '@napex/plugin-api';
 import { aggregateRowsOf } from './aggregate-rows.ts';
@@ -70,7 +70,7 @@ const inJob = (ctx: NativeContext) => {
   return !!job && !job.sync;
 };
 
-/** A call of a cacheable=true method: any DML statement is past a limit of none, an uncatchable LimitException (docs/adr/0051, not recorded). */
+/** A call of a cacheable=true method: any DML statement is past a limit of none, an uncatchable LimitException (docs/explanation/design/preview.md, not recorded). */
 export function forbidDml(ctx: NativeContext): void {
   state(ctx).readOnly = true;
 }
@@ -275,7 +275,7 @@ export function defineLimits(r: Registry): void {
       getLimitApexPaginationCursorRows: { params: [], returns: 'Integer', impl: () => integer(100000) },
       getLimitCpuTime: { params: [], returns: 'Integer', impl: (ctx) => asyncLimit(ctx, 10000, 60000) },
       getLimitHeapSize: { params: [], returns: 'Integer', impl: (ctx) => asyncLimit(ctx, 10000000, 25000000) },
-      // Machine values (docs/adr/0031): only the org's hardware counts them.
+      // Machine values (docs/explanation/design/principles.md): only the org's hardware counts them.
       getCpuTime: { params: [], returns: 'Integer', impl: () => integer(0) },
       getHeapSize: { params: [], returns: 'Integer', impl: () => integer(0) },
     },

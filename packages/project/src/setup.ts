@@ -1,4 +1,4 @@
-// Setup records of a run: the default org's built-in ones, the running user shaped by flags, and the profiles, permission sets, groups, queues, roles and email templates of source, by name (docs/adr/0029).
+// Setup records of a run: the default org's built-in ones, the running user shaped by flags, and the profiles, permission sets, groups, queues, roles and email templates of source, by name (docs/explanation/design/project.md).
 
 import { layerFiles, layerProfiles, NAMESPACED, standardSetupRecords, type SourceFolder, type SourceKind } from '@napex/mirror';
 import { addCustomPermissions, addGrants, addObjectAccess, addProfilePermissionSets, rowNamed } from './setup-permissions.ts';
@@ -19,7 +19,7 @@ export interface UserFlags {
   role?: string;
   /** `--assign-perms`: permission sets (built in or in source) assigned to the user. */
   assignPerms?: string[];
-  /** `apexTestAccess.permissionSets` of sfdx-project.json: assigned when `--assign-perms` is not given, those the source lacks skipped. Taking the key for a test run is a judgment (docs/adr/0036). */
+  /** `apexTestAccess.permissionSets` of sfdx-project.json: assigned when `--assign-perms` is not given, those the source lacks skipped. Taking the key for a test run is a judgment (docs/explanation/design/access.md). */
   testAccessPerms?: string[];
   /** `--assign-psg`: permission set groups in source assigned to the user. */
   assignPsg?: string[];
@@ -131,7 +131,7 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
     add('Profile', { Id: idOf('00e'), Name: name, UserType: (license !== undefined && LICENSE_USER_TYPES[license.toLowerCase()]) || 'Standard', ...(licenseRow && { UserLicenseId: licenseRow.Id! }) });
   }
 
-  // One file for each component: a later folder's (docs/adr/0041).
+  // One file for each component: a later folder's (docs/explanation/design/project.md).
   const found = layerFiles(folders, SETUP_KINDS);
   const roleFiles: SourceXml[] = [];
   const groupFiles: SourceXml[] = [];

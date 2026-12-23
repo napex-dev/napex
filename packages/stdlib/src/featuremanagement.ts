@@ -7,7 +7,7 @@ import { parseIsoDate } from './dates.ts';
 /**
  * The org raises an UnexpectedException that no catch block can handle for a name it cannot look up (the empty string,
  * a name with a space, a new line or a carriage return, a name ending in `__`). Its message carries an Id that differs
- * on every call, so no case can pin it and the name is a loud gap rather than a synthesized error (ADR 0022).
+ * on every call, so no case can pin it and the name is a loud gap rather than a synthesized error (docs/explanation/design/principles.md).
  */
 const unlookable = (name: string): boolean => name === '' || /[ \n\r]/.test(name) || name.endsWith('__');
 

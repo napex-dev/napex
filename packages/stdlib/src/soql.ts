@@ -1,4 +1,4 @@
-// The query engine (docs/adr/0012, cases soql/*): runs a parsed query
+// The query engine (docs/explanation/design/data.md, cases soql/*): runs a parsed query
 // against the run's org store and builds the rows as SObject values, as the
 // org returns them: the selected fields in SELECT order, Id last if it was
 // not selected, parent records and child lists.
@@ -71,7 +71,7 @@ export function runQuery(ctx: NativeContext, written: Query): Value {
   validate(ctx, d, q);
   const counting = q.select.some((s) => s.kind === 'count');
   if (counting && q.select.length > 1) throw new NotImplementedError('COUNT() with other fields', ctx.loc);
-  // A user who is not an administrator reads the records sharing gives them (docs/adr/0035).
+  // A user who is not an administrator reads the records sharing gives them (docs/explanation/design/access.md).
   const candidates = accessView(ctx).readable(d, candidateRows(ctx, d, q));
   if (isAggregate(q)) return runAggregate(ctx, d, candidates, q);
   const rows = select(ctx, d, candidates, q);

@@ -1,4 +1,4 @@
-// What a live org carries from one transaction to the next: records and cached values across reloads, failed jobs, Ids (docs/adr/0051).
+// What a live org carries from one transaction to the next: records and cached values across reloads, failed jobs, Ids (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

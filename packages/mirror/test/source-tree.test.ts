@@ -1,4 +1,4 @@
-// One walk of a source folder (docs/adr/0044): the two adapters give the same tree.
+// One walk of a source folder (docs/explanation/design/project.md): the two adapters give the same tree.
 
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

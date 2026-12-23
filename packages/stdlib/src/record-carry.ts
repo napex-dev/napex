@@ -1,4 +1,4 @@
-// What a live org's transactions changed, moved over a seed and schema the source was edited into: only changed fields, values of a changed type converted where that is certain (docs/adr/0051).
+// What a live org's transactions changed, moved over a seed and schema the source was edited into: only changed fields, values of a changed type converted where that is certain (docs/explanation/design/preview.md).
 
 import {
   boolean,

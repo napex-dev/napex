@@ -97,7 +97,7 @@ function onSObject(describe: SObjectDescribe, e: A.NewExpr, named: Named): Code 
 
 /**
  * `new` on a native class. Collection creators construct with no arguments,
- * then call `add(x)` per element or `put(k, v)` per pair (docs/adr/0004);
+ * then call `add(x)` per element or `put(k, v)` per pair (docs/explanation/design/language.md);
  * `new T[n]` adds n nulls.
  */
 function onNative(rt: Interpreter, owner: UserClass | undefined, e: A.NewExpr, args: Args, given: Named, fill: ReturnType<typeof collectionCreator>): Code {

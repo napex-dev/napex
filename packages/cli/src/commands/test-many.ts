@@ -40,7 +40,7 @@ export async function testManyCommand(inv: Invocation, request?: CoverageRequest
   const discovered = all || toCover ? session.discover(inv.has('--include-packages')) : inv.args;
   const covering = toCover && selectCovering(session.project, discovered, toCover, inv.cwd);
   const named = covering?.targets ?? discovered;
-  // Test times are kept in the user cache folder, never in the project (docs/adr/0029).
+  // Test times are kept in the user cache folder, never in the project (docs/explanation/design/project.md).
   const base = session.project?.base;
   const targets = (pool || covering) && base ? slowestFirst(base, named) : named;
   if (!inv.json) {

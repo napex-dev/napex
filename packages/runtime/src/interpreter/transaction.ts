@@ -1,4 +1,4 @@
-// Interpreter: one transaction of a live org (docs/adr/0051): the run states carried in, an @AuraEnabled method found and called, and the async jobs it queued, each to run as a transaction of its own.
+// Interpreter: one transaction of a live org (docs/explanation/design/preview.md): the run states carried in, an @AuraEnabled method found and called, and the async jobs it queued, each to run as a transaction of its own.
 
 import { ApexException, type ApexType, type NativeContext, type Value } from '@napex/plugin-api';
 import { Interpreter, type DebugLine } from '../interpreter.ts';

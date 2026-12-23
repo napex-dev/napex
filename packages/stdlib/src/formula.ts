@@ -1,4 +1,4 @@
-// Formula fields (docs/adr/0021): a formula field's value, for a stored record (SOQL reads it) or an
+// Formula fields (docs/explanation/design/data.md): a formula field's value, for a stored record (SOQL reads it) or an
 // SObject value (Formula.recalculateFormulas), evaluated by formula-eval.ts from the mirror's formula text.
 
 import {

@@ -1,6 +1,6 @@
 import { ApexException } from './errors.ts';
 
-// Record Ids (docs/adr/0011). An Id is 15 case-sensitive characters, the
+// Record Ids (docs/explanation/design/data.md). An Id is 15 case-sensitive characters, the
 // first three the object's key prefix, then three that make it
 // case-insensitive: the 18-character Id Apex prints.
 

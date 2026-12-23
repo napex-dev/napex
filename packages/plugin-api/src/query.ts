@@ -1,4 +1,4 @@
-// A SOQL query as the query engine gets it (docs/adr/0012): parsed, with its
+// A SOQL query as the query engine gets it (docs/explanation/design/data.md): parsed, with its
 // bind variables already evaluated. Inline SOQL and Database.query both
 // arrive in this shape; the stdlib's engine runs it against the org store.
 
@@ -25,7 +25,7 @@ export interface Query {
   allRows?: true;
   /** WITH SYSTEM_MODE: none of the running user's permissions is checked (cases tests/Tst_FieldAccess). */
   mode?: 'system';
-  /** WITH USER_MODE: checked as any user's, an administrator's included (docs/adr/0036). */
+  /** WITH USER_MODE: checked as any user's, an administrator's included (docs/explanation/design/access.md). */
   userMode?: true;
   /** WITH SECURITY_ENFORCED: object and field permissions are checked, in a class of any API version (case tests/Tst_ApiVersionAccess). */
   securityEnforced?: true;

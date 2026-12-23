@@ -39,7 +39,7 @@ function quotedWords(source: string): Set<string> {
  * Classes and triggers the root class can reach, following every identifier
  * that names a known class. An over-approximation: a name in a local variable
  * that happens to match a class pulls the class in. A trigger is reached when
- * reached code names its object, also inside a string (docs/adr/0016).
+ * reached code names its object, also inside a string (docs/explanation/design/saves.md).
  */
 export function reachable(project: Project, root: string): SourceUnit[] {
   const cls = project.classes.get(root.toLowerCase());
@@ -60,7 +60,7 @@ export function objectOfTrigger(t: SourceTrigger): string {
   return sobject.toLowerCase().replace(/^schema\./, '');
 }
 
-/** Whether the root class's own source, its strings included, names the unit: a class by its name, a trigger by its object (docs/adr/0050). A class names itself. */
+/** Whether the root class's own source, its strings included, names the unit: a class by its name, a trigger by its object (docs/explanation/design/tests.md). A class names itself. */
 export function namesUnit(project: Project, root: string, unit: SourceUnit): boolean {
   const cls = project.classes.get(root.toLowerCase());
   if (!cls) throw new TestRunError(`no class ${root} in the project`);

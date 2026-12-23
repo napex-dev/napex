@@ -1,4 +1,4 @@
-// The errors lightning/ui*Api gives a component: a read's `body` is a list, a write's an object with `output` (docs/adr/0051).
+// The errors lightning/ui*Api gives a component: a read's `body` is a list, a write's an object with `output` (docs/explanation/design/preview.md).
 // The shape is that of failed saves and reads in public Jest test data. Which code, status and message the org gives for each failure is not recorded.
 
 import type { CallError, Json } from '../live-org.ts';

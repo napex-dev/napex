@@ -82,7 +82,7 @@ export function invokeFlow(fl: FlowRunner, ctx: NativeContext, name: string, inp
   const frame = interviewFrame(fl, ctx, def, interview.inputs, services);
   const [failure] = advance([frame], frame.flow);
   if (!failure) return { outputs: declaredOutputs(frame) };
-  // An Apex action's fault carries a made-up error number: unrecorded (docs/adr/0022).
+  // An Apex action's fault carries a made-up error number: unrecorded (docs/explanation/design/principles.md).
   if (failure.fault.code === 'APEX_FAILED') throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose Apex action fails`, ctx.loc);
   return { fault: { code: failure.fault.code, message: failure.fault.unhandled } };
 }

@@ -1,4 +1,4 @@
-// The org store's seed layer: the existing records, frozen and indexed once and shared by every store built from them (docs/adr/0026), and the keys both layers index by.
+// The org store's seed layer: the existing records, frozen and indexed once and shared by every store built from them (docs/explanation/design/data.md), and the keys both layers index by.
 
 import { lowerName, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import type { StoredRecord } from './record-store.ts';

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { censusReport, kindOf } from '../src/censusreport.ts';
 import type { ClassResult } from '../src/testrun.ts';
 
-// docs/adr/0039: the ranked list, the Gaps a method is alone with, and missing project data apart from the platform's Gaps.
+// docs/explanation/design/tests.md: the ranked list, the Gaps a method is alone with, and missing project data apart from the platform's Gaps.
 const hit = (feature: string, at = 'A.cls:1') => ({ feature, at, how: 'default' as const, count: 1 });
 const method = (name: string, ...features: string[]) => ({ name, outcome: 'Fail' as const, message: null, stackTrace: null, ms: 0, ...(features.length ? { notImplemented: `not implemented: ${features[0]}`, census: features.map((f) => hit(f)) } : {}) });
 const cls = (className: string, methods: ReturnType<typeof method>[], extra: Partial<ClassResult> = {}): ClassResult => ({ target: className, className, status: 'not-implemented', methods, compileProblem: null, error: null, ms: 0, ...extra });

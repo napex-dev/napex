@@ -1,0 +1,65 @@
+---
+// The menu of the documentation: panels that slide over each other. In a drawer it starts with the site's own pages and opens each level in place; beside a page it is the sidebar.
+import { sections, urlOf } from '../lib/nav.ts';
+interface Props { current?: string | undefined; drawer?: boolean; path?: string }
+const { current, drawer = false, path } = Astro.props;
+const groups = sections.flatMap((section) => section.pages).filter(([, , under]) => under);
+const inside = groups.find(([id, , under]) => id === current || under!.some(([child]) => child === current))?.[0];
+const start = inside ?? (current || !drawer ? 'docs' : 'root');
+const chevron = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>';
+const here = (id: string) => (id === current ? 'page' : id === inside ? 'true' : undefined);
+---
+<div class="panels" data-start={start}>
+  {drawer && (
+    <div class="panel root" data-panel="root" hidden={start !== 'root'}>
+      <ul>
+        {[['/', 'Home'], ['/features', 'Features'], ['/benchmarks', 'Benchmarks']].map(([href, name]) => <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>)}
+        <li><button type="button" class="into" data-open="docs">Docs<Fragment set:html={chevron} /></button></li>
+      </ul>
+    </div>
+  )}
+  <div class="panel" data-panel="docs" hidden={start !== 'docs'}>
+    {drawer && <button type="button" class="back" data-back="root" aria-label="Back to the main menu"><Fragment set:html={chevron} /><span>Docs</span></button>}
+    {sections.map((section) => (
+      <h2>{section.title}</h2>
+      <ul>{section.pages.map(([id, title, under]) => <li>{
+        !under ? <a href={urlOf(id)} aria-current={here(id)}>{title}</a>
+        : drawer ? <button type="button" class="into" data-open={id} aria-current={here(id)}>{title}<Fragment set:html={chevron} /></button>
+        : <a class="into" href={urlOf(id)} data-open={id} aria-current={here(id)}>{title}<Fragment set:html={chevron} /></a>
+      }</li>)}</ul>
+    ))}
+  </div>
+  {groups.map(([id, title, under]) => (
+    <div class="panel" data-panel={id} hidden={start !== id}>
+      <button type="button" class="back" data-back="docs" aria-label="Back to all pages"><Fragment set:html={chevron} /><span>{title}</span></button>
+      <ul>{[[id, 'Overview'] as const, ...under!].map(([child, name]) => <li><a href={urlOf(child)} aria-current={child === current ? 'page' : undefined}>{name}</a></li>)}</ul>
+    </div>
+  ))}
+</div>
+{!drawer && (
+  <script is:inline>
+    // The sidebar's submenu was opened by a click on the page before this one: it slides in here.
+    if (sessionStorage.submenu) { delete sessionStorage.submenu; document.querySelector('.side .panel:not([hidden])').classList.add('forward'); }
+  </script>
+)}
+<script>
+  for (const menu of document.querySelectorAll<HTMLElement>('.panels')) {
+    const panels = [...menu.querySelectorAll<HTMLElement>('.panel')];
+    const show = (name: string, way: 'forward' | 'backward') => {
+      for (const panel of panels) { panel.hidden = panel.dataset.panel !== name; panel.classList.remove('forward', 'backward'); }
+      const panel = panels.find((one) => !one.hidden)!;
+      panel.classList.add(way);
+      menu.parentElement!.scrollTop = 0;
+      (panel.querySelector<HTMLElement>('.back') ?? panel.querySelector<HTMLElement>('[data-open]'))?.focus({ preventScroll: true });
+    };
+    menu.addEventListener('click', (event) => {
+      const at = (event.target as Element).closest<HTMLElement>('[data-open], [data-back]');
+      if (!at || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (at.dataset.back) return show(at.dataset.back, 'backward');
+      // A link in the sidebar leads to the overview, unless the page is already one of the submenu's.
+      if (at.matches('a:not([aria-current])')) { sessionStorage.submenu = '1'; return; }
+      event.preventDefault();
+      show(at.dataset.open!, 'forward');
+    });
+  }
+</script>

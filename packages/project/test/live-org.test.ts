@@ -1,4 +1,4 @@
-// The live org of a component preview: calls over one store, the boundary's JSON and errors, jobs, reload and reset (docs/adr/0051).
+// The live org of a component preview: calls over one store, the boundary's JSON and errors, jobs, reload and reset (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

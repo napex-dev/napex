@@ -5,7 +5,7 @@ import type { UserClass } from '../classes.ts';
 import { PRIMITIVES, UNKNOWN, VOID, named, sameStatic, type StaticType } from '../static-type.ts';
 import { Checker, type NativeTypeInfo, hasUnknown, splitTop } from '../checker.ts';
 
-/** types/005, 020. A name no user class, native class or type of the org answers to (docs/adr/0009). */
+/** types/005, 020. A name no user class, native class or type of the org answers to (docs/explanation/design/language.md). */
 export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undefined): boolean {
   if (!ck.orgTypes || ck.invalid.has(t)) return false;
   const parts = t.name.split('.');

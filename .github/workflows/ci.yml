@@ -33,7 +33,7 @@ jobs:
       # Anything not listed here runs the checks. README.md and docs/assets are not: they ship in the npm package.
       - id: diff
         env:
-          DOCS: ^(docs/.*\.(md|json)|CLAUDE\.md|CONTRIBUTING\.md|GLOSSARY\.md)$
+          DOCS: ^(docs/.*\.(md|json)|website/.*|CLAUDE\.md|CONTRIBUTING\.md|CODE_OF_CONDUCT\.md|SECURITY\.md|\.github/(ISSUE_TEMPLATE/.*|pull_request_template\.md))$
         run: |
           code=true
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
@@ -50,9 +50,26 @@ jobs:
     with:
       node-versions: ${{ github.event_name == 'pull_request' && '[24]' || '[24, 26]' }}
 
+  # Every pull request builds the website: a dead link in the documentation stops the build.
+  website:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --prefix website
+      - run: npm run build --prefix website
+
   passed:
     name: CI passed
-    needs: [changes, linux]
+    needs: [changes, linux, website]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -62,9 +79,11 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}
           LINUX: ${{ needs.linux.result }}
+          WEBSITE: ${{ needs.website.result }}
         run: |
-          echo "changes: $CHANGES, code: $CODE, linux: $LINUX"
+          echo "changes: $CHANGES, code: $CODE, linux: $LINUX, website: $WEBSITE"
           [ "$CHANGES" = success ]
+          [ "$WEBSITE" = success ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$WEBSITE" = skipped ]; }
           [ "$LINUX" = success ] || { [ "$CODE" = false ] && [ "$LINUX" = skipped ]; }
 
   browser:

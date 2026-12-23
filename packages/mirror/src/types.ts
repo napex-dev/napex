@@ -1,5 +1,5 @@
 // Which type names exist in the org beyond its SObjects: the platform's Apex
-// types and the org's own Apex classes (docs/adr/0009). With a complete
+// types and the org's own Apex classes (docs/explanation/design/language.md). With a complete
 // mirror, a name that is none of these, nor an SObject, is certainly not a type.
 
 import type { ApexTypeNames } from './format.ts';

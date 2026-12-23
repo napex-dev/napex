@@ -22,7 +22,7 @@ const SETUP_NAMES = new Set([
   'SetupEntityAccess',
 ]);
 
-/** The objects besides mixed DML's that a test without SeeAllData sees the org's rows of: the users and profiles they point at, and what no source holds, the org-wide addresses and email templates (docs/adr/0019). */
+/** The objects besides mixed DML's that a test without SeeAllData sees the org's rows of: the users and profiles they point at, and what no source holds, the org-wide addresses and email templates (docs/explanation/design/project.md). */
 const SEEN_BY_EVERY_TEST = new Set([
   // A Group mixes with data objects, though its members do not (case tests/Tst_MixedDmlCustomSetting); the groups of the org's roles are seen by every test.
   'Group',
@@ -40,7 +40,7 @@ const SEEN_BY_EVERY_TEST = new Set([
   'EmailTemplate',
 ]);
 
-/** Whether an object is one whose seeded records every test sees, not only SeeAllData tests (docs/adr/0029): the setup objects of mixed DML, and the others a test sees in an org. */
+/** Whether an object is one whose seeded records every test sees, not only SeeAllData tests (docs/explanation/design/project.md): the setup objects of mixed DML, and the others a test sees in an org. */
 export function isSetupObject(name: string): boolean {
   return SETUP_NAMES.has(name) || SEEN_BY_EVERY_TEST.has(name);
 }

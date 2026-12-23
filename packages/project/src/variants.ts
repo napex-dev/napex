@@ -1,4 +1,4 @@
-// Which org variant's standard schema a run reads: the one a one-way setting flag needs (docs/adr/0027, docs/adr/0029).
+// Which org variant's standard schema a run reads: the one a one-way setting flag needs (docs/explanation/design/saves.md, docs/explanation/design/project.md).
 
 import { idSuffix, type RecordType } from '@napex/plugin-api';
 import type { OrgSetting } from '@napex/mirror';

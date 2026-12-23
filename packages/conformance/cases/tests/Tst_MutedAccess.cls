@@ -1,4 +1,4 @@
-// What a muting permission set takes from a custom permission and from View All and Modify All, by the ways a user can hold the muted member (docs/adr/0043).
+// What a muting permission set takes from a custom permission and from View All and Modify All, by the ways a user can hold the muted member (docs/explanation/design/access.md).
 // Sb_MuteMember grants Sb_Muted and all of Sb_Private__c, View All and Modify All included. Sb_GroupMuteRec holds it with Sb_MuteRec, which mutes Sb_Muted, View All and Modify All; Sb_GroupUnmutedRec holds it alone.
 // Observations are reported through Assert.fail so the recording carries them in the method's message.
 @IsTest

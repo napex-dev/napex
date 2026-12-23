@@ -1,4 +1,4 @@
-// AsyncApexJob, CronTrigger and CronJobDetail rows for the run's own jobs (docs/adr/0019, 0015; cases tests/Tst_Finalizer, tests/Tst_B3_AsyncJobRows).
+// AsyncApexJob, CronTrigger and CronJobDetail rows for the run's own jobs (docs/explanation/design/project.md, docs/explanation/design/tests.md; cases tests/Tst_Finalizer, tests/Tst_B3_AsyncJobRows).
 
 import { orgStore } from './org-store.ts';
 import { nextFireTime } from './cron.ts';
@@ -68,7 +68,7 @@ export function jobRecord(ctx: NativeContext, id: Value, job: Value | string, jo
 }
 
 /**
- * A future method's row in a live org, where a component may poll it: a test run makes none (docs/adr/0015). Returns
+ * A future method's row in a live org, where a component may poll it: a test run makes none (docs/explanation/design/tests.md). Returns
  * what sets its outcome, or nothing outside a live org. Not recorded.
  */
 export function futureRecord(ctx: NativeContext, className: string, method: string): ((status: 'Completed' | 'Failed') => void) | undefined {

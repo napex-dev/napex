@@ -1,4 +1,4 @@
-// Platform layer, family Standard share: the share rows of a standard object whose default access a project makes Private or Read (Account, Contact, Opportunity, Case, Lead), added to the plan the object already has, the implicit parent rows of an Account, and the share tables themselves (docs/adr/0027, docs/adr/0035).
+// Platform layer, family Standard share: the share rows of a standard object whose default access a project makes Private or Read (Account, Contact, Opportunity, Case, Lead), added to the plan the object already has, the implicit parent rows of an Account, and the share tables themselves (docs/explanation/design/saves.md, docs/explanation/design/access.md).
 //
 // | Behaviour                                                                                                                  | Phase        | Org setting | Case                | Documentation |
 // | -------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- | ------------------- | ------------- |

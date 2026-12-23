@@ -361,7 +361,7 @@ export type SoslClause =
   | { kind: 'division' }
   | { kind: 'dataCategory'; group: string }
   | { kind: 'pricebookId' }
-  /** WITH USER_MODE or WITH SYSTEM_MODE: what the running user's permissions drop from the results (docs/adr/0034). */
+  /** WITH USER_MODE or WITH SYSTEM_MODE: what the running user's permissions drop from the results (docs/explanation/design/access.md). */
   | { kind: 'mode'; mode: 'user' | 'system' }
   /** A clause not modelled (NETWORK, HIGHLIGHT, ...), as written. */
   | { kind: 'other'; text: string };

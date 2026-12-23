@@ -56,7 +56,7 @@ function storeState(ctx: NativeContext, make: () => RecordStore): OrgStore {
   );
 }
 
-/** Starts a run that has not read its records yet with a snapshot's changes over its seed (a live org after a code edit, docs/adr/0051). Returns what could not be carried. */
+/** Starts a run that has not read its records yet with a snapshot's changes over its seed (a live org after a code edit, docs/explanation/design/preview.md). Returns what could not be carried. */
 export function adoptRecords(ctx: NativeContext, snapshot: Snapshot): string[] {
   let warnings: string[] = [];
   storeState(ctx, () => {
@@ -95,7 +95,7 @@ export function rowsNamed(ctx: NativeContext, sobject: string): readonly Readonl
   return describe ? orgStore(ctx).records.rowsOf(describe) : [];
 }
 
-/** The seed layer of the run's existing records (docs/adr/0014), built once per list. */
+/** The seed layer of the run's existing records (docs/explanation/design/data.md), built once per list. */
 function seedOf(ctx: NativeContext): SeedLayer {
   return seedLayer(ctx.orgData(), (r) => {
     const describe = ctx.sobject(r.sobject);

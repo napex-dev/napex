@@ -1,4 +1,4 @@
-// Org variants of the conformance org (docs/adr/0027): the scratch-def of each variant, a case's variant header, and the recorder's check of the org's settings.
+// Org variants of the conformance org (docs/explanation/design/saves.md): the scratch-def of each variant, a case's variant header, and the recorder's check of the org's settings.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

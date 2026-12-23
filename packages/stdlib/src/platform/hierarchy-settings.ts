@@ -1,4 +1,4 @@
-// Platform layer, family Hierarchy custom settings: SetupOwnerId defaults to the organization on insert, the row gets its Name, and an owner has one row (docs/adr/0027).
+// Platform layer, family Hierarchy custom settings: SetupOwnerId defaults to the organization on insert, the row gets its Name, and an owner has one row (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                              | Phase                  | Org setting | Case                       | Documentation                                 |
 // | ---------------------------------------------------------------------- | ---------------------- | ----------- | -------------------------- | --------------------------------------------- |

@@ -1,4 +1,4 @@
-// The event bus: the write adapter for `__e` objects. It owns the queue of published events, their Ids and ReplayIds, and their delivery to the object's after insert triggers in a test (docs/adr/0015, 0016, 0028).
+// The event bus: the write adapter for `__e` objects. It owns the queue of published events, their Ids and ReplayIds, and their delivery to the object's after insert triggers in a test (docs/explanation/design/tests.md, docs/explanation/design/saves.md).
 // An event saved through the order of execution is queued, never stored in the org store. In a test it reaches the `__e` object's triggers at
 // Test.getEventBus().deliver() and at Test.stopTest(), everything queued so far as one trigger event; events a trigger publishes wait for the
 // next delivery. Outside a test (anonymous Apex) the org delivers them after the transaction, so the script sees no trigger effect (cases events/001-005).

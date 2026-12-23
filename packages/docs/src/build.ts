@@ -1,4 +1,4 @@
-// Building the docs index: downloads Salesforce's guides, converts them and writes the Markdown and index.json into the user cache folder, shared by every worktree (docs/adr/0048).
+// Building the docs index: downloads Salesforce's guides, converts them and writes the Markdown and index.json into the user cache folder, shared by every worktree (docs/explanation/design/principles.md).
 
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';

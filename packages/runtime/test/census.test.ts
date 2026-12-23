@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRuntime } from '@napex/runtime';
 import { stdlib } from '@napex/stdlib';
 
-// docs/adr/0039: a census run goes on past a Gap and reports it, and a method that did is never a pass.
+// docs/explanation/design/tests.md: a census run goes on past a Gap and reports it, and a method that did is never a pass.
 const GAP = 'Integer.valueOf of an Object that is a Ref';
 const source = `@IsTest private class T {
   @IsTest static void passes() { System.assertEquals(2, 1 + 1); }

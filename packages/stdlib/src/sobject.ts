@@ -1,5 +1,5 @@
 // SObject and Schema.SObjectType: the methods every SObject value has
-// (docs/adr/0010, cases sobjects/*). The runtime creates SObject values and
+// (docs/explanation/design/language.md, cases sobjects/*). The runtime creates SObject values and
 // handles field access; this plugin gives them get, put, equality and format.
 
 import {

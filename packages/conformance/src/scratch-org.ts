@@ -1,4 +1,4 @@
-// The scratch org a recording runs in: opened only after the org is shown to be one, and what the recorder asks of it (docs/adr/0047).
+// The scratch org a recording runs in: opened only after the org is shown to be one, and what the recorder asks of it (docs/explanation/design/principles.md).
 
 import { connectOrg, escapeXml, xmlElements, xmlText, type OrgConnection } from '@napex/org-reader';
 import type { TestMethodResult } from '@napex/runtime';

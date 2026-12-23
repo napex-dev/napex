@@ -1,4 +1,4 @@
-// The access view: the one module callers ask what the running user may do — held sets, object and field permissions, custom permissions, Apex classes and record visibility (docs/adr/0043).
+// The access view: the one module callers ask what the running user may do — held sets, object and field permissions, custom permissions, Apex classes and record visibility (docs/explanation/design/access.md).
 
 import type { FieldDescribe, NativeContext, SObjectDescribe } from '@napex/plugin-api';
 import { systemByVersion, systemMode } from './access-mode.ts';

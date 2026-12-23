@@ -4,7 +4,7 @@ import { nativeContext } from '../../plugin-api/test/org-kit.ts';
 import { accessView } from '../src/access-view.ts';
 import { orgStore } from '../src/org-store.ts';
 
-// The access view (docs/adr/0043), over setup records built here: held sets, muting, custom permissions and record access.
+// The access view (docs/explanation/design/access.md), over setup records built here: held sets, muting, custom permissions and record access.
 
 const ME = '005000000000001AAA';
 type Row = Record<string, string | boolean>;

@@ -1,4 +1,4 @@
-// Deploying to a scratch org through the Metadata API: a suite's classes and triggers, unless the org already holds them, and switched settings (docs/adr/0047).
+// Deploying to a scratch org through the Metadata API: a suite's classes and triggers, unless the org already holds them, and switched settings (docs/explanation/design/principles.md).
 
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';

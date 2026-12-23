@@ -1,4 +1,4 @@
-// Interpreter: hits — what a coverage run ran, as places in the source, and the lines of each file it hands over (docs/adr/0056).
+// Interpreter: hits — what a coverage run ran, as places in the source, and the lines of each file it hands over (docs/explanation/design/coverage.md).
 
 import type * as A from '@napex/parser';
 import { propertySpot, type Spot } from './coverage-lines.ts';

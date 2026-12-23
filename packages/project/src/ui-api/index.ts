@@ -1,4 +1,4 @@
-// The lightning/ui*Api adapters and functions a live org answers, and what the preview's own record picker asks, by `module.name` (docs/adr/0051).
+// The lightning/ui*Api adapters and functions a live org answers, and what the preview's own record picker asks, by `module.name` (docs/explanation/design/preview.md).
 
 import type { Json } from '../live-org.ts';
 import type { Args, Ui } from './context.ts';

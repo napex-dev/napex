@@ -15,7 +15,7 @@ Recording refuses any org that is not a scratch org.
 
 A scratch org allows 15 single emails a day (`sf limits api display`, `SingleEmail`), shared by every Apex send and every flow Send Email. When `sandbar-conformance-sb` has used it up, record the email cases in another default-variant scratch org. `dml/210` (a flow's Send Email) and `dml/212` (a flow's Send Email and Email Alert beside Apex sends) were recorded in `sandbar-conformance-old` for that reason: `main/` was deployed there without the four flows that call Apex actions (their classes are deployed by the cases that use them), and `Sb_Conformance` assigned. `dml/211` (Email Alert, no single emails) was recorded in `sandbar-conformance-sb`.
 
-## Org variants (docs/adr/0027)
+## Org variants (docs/explanation/design/saves.md)
 
 `variants/<name>.scratch-def.json` writes down the settings of each variant's org; `napexSettings` lists the org settings Napex reads (strip it before passing the file to `sf org create scratch -f`). `default` is the org above: every existing recording belongs to it. A case names another variant in a header line, `// variant: person-accounts`, and may name settings the recorder switches in the default org first, `// switch: productSchedules, enhancedEmail=false` (Enhanced Email, product schedules; Person Accounts, multi-currency and Contacts to Multiple Accounts are one-way and get an org of their own). `napex conformance record` reads the connected org's settings and refuses a case whose variant does not match. A case runs against the standard schema of its variant (`packages/mirror/standard/<name>/`), the source of `main/` and `variant-source/<name>/`, and `../org-data/` (below); the variant's settings come from its scratch-def, and a test checks that they agree with the standard schema's.
 
@@ -33,7 +33,7 @@ A scratch org allows 15 single emails a day (`sf limits api display`, `SingleEma
 
 - `Sb_Hier__c` (hierarchy) and `Sb_List__c` (list) custom settings, fields `Note__c`, `Count__c`
 - `Sb_Reason__c`, an Apex sharing reason of `Sb_Private__c` (case dml/301)
-- the permission sets `Sb_Sharing` (create, read, edit and delete `Sb_Private__c`, Account, Contact and Case, and Edit Tasks and Events), `Sb_ShareViewAll`, `Sb_ShareModAll` (View All and Modify All on `Sb_Private__c`) and `Sb_ShareViewAllData`, which the record visibility cases (tests/Tst_Sharing, Tst_SharingWith, docs/adr/0035) give to users they make. Not assigned to the running user. The public groups `Sb_ShRuleTo` and `Sb_ShRuleFrom` and the owner and criteria sharing rules `Sb_Rule_Owner` and `Sb_Rule_Name` of `Sb_Private__c` (cases tests/Tst_SharingRules) are in `main/default/groups` and `sharingRules`. Their classes `Sb_ShWith`, `Sb_ShWithout`, `Sb_ShInherit`, `Sb_ShNone`, `Sb_ShRestore` and `Sb_ShRestoreWithout` are in `cases/tests/classes`
+- the permission sets `Sb_Sharing` (create, read, edit and delete `Sb_Private__c`, Account, Contact and Case, and Edit Tasks and Events), `Sb_ShareViewAll`, `Sb_ShareModAll` (View All and Modify All on `Sb_Private__c`) and `Sb_ShareViewAllData`, which the record visibility cases (tests/Tst_Sharing, Tst_SharingWith, docs/explanation/design/access.md) give to users they make. Not assigned to the running user. The public groups `Sb_ShRuleTo` and `Sb_ShRuleFrom` and the owner and criteria sharing rules `Sb_Rule_Owner` and `Sb_Rule_Name` of `Sb_Private__c` (cases tests/Tst_SharingRules) are in `main/default/groups` and `sharingRules`. Their classes `Sb_ShWith`, `Sb_ShWithout`, `Sb_ShInherit`, `Sb_ShNone`, `Sb_ShRestore` and `Sb_ShRestoreWithout` are in `cases/tests/classes`
 - `Sb_OppKid__c` (`Amount__c`), a detail of Opportunity rolled up by `Opportunity.Sb_KidTotal__c`: a roll-up child that is no line item (cases/rollups/001, 002)
 - `Sb_Nest__c` (`Code__c`, `Count__c`, `Note__c`, `Multi__c` multi-select and the self-lookup `Peer__c`), for delete triggers that reach records already being deleted (cases/dml/465, 472) and a multi-select a before trigger assigns (dml/478); its access is the permission set `Sb_NpspSaves`
 - `Sb_Pick__c` (`Note__c`, `Other__c`, and `Picked__c` with a required lookup filter, both lookups to `Sb_Nest__c`), for lookup filters (cases/dml/480); access in `Sb_NpspSaves`. The filter deploys only once the field its `$Source` names exists and the deploying user may read it
@@ -119,7 +119,7 @@ Deploy additively: other recordings share the org.
 
 A case runs against the standard schema of its variant and the source of `main/`, as a user's project does. `../org-data/` holds what the org has that neither gives: `objects/` the describes of the custom objects (key prefixes, fields hidden by field-level security, the shape of events and custom settings, none of which source says), of `OpportunityLineItemSchedule`, and of the four standard objects the schedules and the custom objects change (OpportunityLineItem, Product2, ContentDocumentLink, ContentVersion); `customMetadata/` the custom metadata records with their Ids; `records/` the setup records (profiles, roles, licenses, permission sets, the user the cases run as); `variants/<name>/records/` the rows a variant's org has instead; `org.json` the org's domain and running user.
 
-After changing `main/`, read the org into an empty folder with the maintainer script (it is not a `napex` command: users' runs never read an org's schema, docs/adr/0029), then copy what changed into `org-data/`:
+After changing `main/`, read the org into an empty folder with the maintainer script (it is not a `napex` command: users' runs never read an org's schema, docs/explanation/design/project.md), then copy what changed into `org-data/`:
 
 ```
 node scripts/read-org.ts sandbar-conformance /tmp/org-reading     # writes objects/, customMetadata/, records/, org.json
@@ -127,7 +127,7 @@ node scripts/read-org.ts sandbar-conformance /tmp/org-reading     # writes objec
 
 Copy the files of the new or changed custom objects into `objects/`, custom metadata into `customMetadata/`, changed setup records into `records/`. Then run `napex conformance check`. Existing recordings must stay green.
 
-A case's rules run from `main/` itself (validation rules, duplicate rules, matching rules), as a project's run from its source folders (docs/adr/0025): the describes in `objects/` carry no rules.
+A case's rules run from `main/` itself (validation rules, duplicate rules, matching rules), as a project's run from its source folders (docs/explanation/design/project.md): the describes in `objects/` carry no rules.
 
 ## Managed package
 

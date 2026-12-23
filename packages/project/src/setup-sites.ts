@@ -1,4 +1,4 @@
-// Setup records of the sites in source: a Site and its DomainSite for each `*.site-meta.xml` (CustomSite) and `*.digitalExperienceConfig-meta.xml`, the two Domains every org lists, and the site's Guest user (docs/adr/0029, docs/adr/0033).
+// Setup records of the sites in source: a Site and its DomainSite for each `*.site-meta.xml` (CustomSite) and `*.digitalExperienceConfig-meta.xml`, the two Domains every org lists, and the site's Guest user (docs/explanation/design/project.md).
 
 import type { SourceFile } from '@napex/mirror';
 

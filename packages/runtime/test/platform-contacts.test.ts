@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { unreadSettings, type FieldDescribe, type OrgSettings, type SObjectDescribe } from '@napex/plugin-api';
 import { orgRuntime } from './org-runtime.ts';
 
-// A Contact with an Account creates its AccountContactRelation in an org with Contacts to Multiple Accounts (docs/adr/0027, case contacts/001).
+// A Contact with an Account creates its AccountContactRelation in an org with Contacts to Multiple Accounts (docs/explanation/design/saves.md, case contacts/001).
 
 const f = (name: string, extra: Partial<FieldDescribe> = {}): FieldDescribe => ({ name, type: 'string', nillable: true, ...extra });
 const account: SObjectDescribe = { name: 'Account', keyPrefix: '001', fields: [{ name: 'Id', type: 'id' }, f('Name', { createable: true })] };

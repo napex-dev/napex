@@ -1,4 +1,4 @@
-// Trigger context (docs/adr/0016, cases triggers/*): what `Trigger.new` and the
+// Trigger context (docs/explanation/design/saves.md, cases triggers/*): what `Trigger.new` and the
 // rest return while a trigger runs. DML (database.ts) sets the context up and
 // runs the triggers through NativeContext.runTriggers.
 

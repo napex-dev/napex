@@ -1,8 +1,8 @@
 // The package stub: native classes generated from a managed package's
 // signatures. Every method returns null and every constructor does nothing, as
-// docs/adr/0007 asks. A fake (the user's Apex
+// docs/explanation/design/project.md asks. A fake (the user's Apex
 // under the package's namespace) overrides the members it declares
-// (docs/adr/0007).
+// (docs/explanation/design/project.md).
 
 import { definePlugin, type NativeClassDef, type NativeConstructor, type NativeInstanceMethod, type NativeMethod, type Plugin } from '@napex/plugin-api';
 import type { ClassSignature, PackageSignatures } from './signatures.ts';

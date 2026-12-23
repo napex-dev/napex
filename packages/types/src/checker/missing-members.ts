@@ -1,4 +1,4 @@
-// Checker: missing members — the native methods, properties, constructors and classes the code uses and the registry lacks, for `napex gaps`. Never a compile error (docs/adr/0049).
+// Checker: missing members — the native methods, properties, constructors and classes the code uses and the registry lacks, for `napex gaps`. Never a compile error (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import { CUSTOM_METADATA_CLASS, CUSTOM_SETTING_CLASS } from '@napex/plugin-api';

@@ -1,4 +1,4 @@
-// The JUnit file of `napex test --junit` (docs/adr/0057), which CI systems read: class results in, XML text out.
+// The JUnit file of `napex test --junit` (docs/explanation/design/distribution.md), which CI systems read: class results in, XML text out.
 
 import { withoutInstallPaths } from './shownpath.ts';
 import type { ClassResult, MethodSummary } from './testrun.ts';

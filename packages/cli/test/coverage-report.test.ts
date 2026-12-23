@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { coverageReport, type Asked, type CoverageUnit } from '../src/coveragereport.ts';
 
-// docs/adr/0056: the report of `napex test --coverage`, from the lines that count and the lines each test class hit.
+// docs/explanation/design/coverage.md: the report of `napex test --coverage`, from the lines that count and the lines each test class hit.
 const root = '/work/app';
 const fileOf = (name: string) => `${root}/force-app/main/default/classes/${name}.cls`;
 const unit = (name: string, lines: number[], kind: CoverageUnit['kind'] = 'class'): CoverageUnit => ({ name, kind, file: fileOf(name), lines });

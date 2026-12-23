@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { SObjectDescribe, SeedRecord } from '@napex/plugin-api';
 import { orgRuntime } from './org-runtime.ts';
 
-// Evidence: recorded in a one-off sandbox send, 2026-12-19 (one-off send, docs/adr/0020), not the scratch recorder.
+// Evidence: recorded in a one-off sandbox send, 2026-12-19 (one-off send, docs/explanation/design/principles.md), not the scratch recorder.
 const owaDescribe: SObjectDescribe = {
   name: 'OrgWideEmailAddress',
   keyPrefix: '0D2',

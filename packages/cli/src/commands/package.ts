@@ -1,4 +1,4 @@
-// `napex package add` and `napex fake`: a managed package's signatures from an org into a file, and an Apex fake of one of its classes (docs/adr/0007).
+// `napex package add` and `napex fake`: a managed package's signatures from an org into a file, and an Apex fake of one of its classes (docs/explanation/design/project.md).
 
 import ora from 'ora';
 import pc from 'picocolors';
@@ -10,7 +10,7 @@ import { shownPath } from '../shownpath.ts';
 
 /**
  * Reads a managed package's signatures from an org where it is installed and writes them to a file, which
- * `--package <file>` loads as stubs (docs/adr/0007). Run again after the package is upgraded.
+ * `--package <file>` loads as stubs (docs/explanation/design/project.md). Run again after the package is upgraded.
  */
 export async function packageAddCommand(inv: Invocation): Promise<void> {
   const namespace = need(inv.args[0]);

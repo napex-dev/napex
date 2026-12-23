@@ -6,7 +6,7 @@ import { stdlib } from '@napex/stdlib';
 import { Interpreter, allClasses, buildClass } from '../src/interpreter.ts';
 import { NativeRegistry } from '../src/registry.ts';
 
-// docs/adr/0046: the checker's overload travels with the call; the run-time class only decides which override runs.
+// docs/explanation/design/language.md: the checker's overload travels with the call; the run-time class only decides which override runs.
 
 function debug(classes: string[], script: string, checkCache?: CheckCache): string[] {
   const rt = createRuntime({ plugins: stdlib, checkCache });

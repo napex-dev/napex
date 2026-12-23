@@ -1,4 +1,4 @@
-// Workflow rules and field updates from source: the `<rules>` and `<fieldUpdates>` of an object's `workflows/<Object>.workflow-meta.xml`, which the workflow rules phase runs (docs/adr/0028, cases workflow/*).
+// Workflow rules and field updates from source: the `<rules>` and `<fieldUpdates>` of an object's `workflows/<Object>.workflow-meta.xml`, which the workflow rules phase runs (docs/explanation/design/saves.md, cases workflow/*).
 
 import type { WorkflowFieldUpdate, WorkflowRule, WorkflowTask } from '@napex/plugin-api';
 import { compact } from './format.ts';

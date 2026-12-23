@@ -36,7 +36,7 @@ describe('checker stays silent where it cannot know', () => {
     expect(problems(`Object a = null; Account x; System.debug(x.Name); x.foo(1);`)).toEqual([]);
   });
 
-  it('a method name the class documents and the registry lacks, or any name where nothing is documented (docs/adr/0052)', () => {
+  it('a method name the class documents and the registry lacks, or any name where nothing is documented (docs/explanation/design/language.md)', () => {
     expect(problems(`List<String> l; l.nope();`)).toEqual([]);
     const documented: NativeTypes = { ...noNatives, findClass: (n) => (n.toLowerCase() === 'list' ? { ...list, documentedMethods: new Set(['getsobjecttype']) } : undefined) };
     const check = (script: string) => new Checker(new Map(), documented).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
@@ -111,7 +111,7 @@ describe('invalid types, with the org\'s type names', () => {
   });
 });
 
-describe('SObject fields (docs/adr/0010)', () => {
+describe('SObject fields (docs/explanation/design/language.md)', () => {
   const widget = {
     name: 'Widget__c',
     fields: [
@@ -137,7 +137,7 @@ describe('SObject fields (docs/adr/0010)', () => {
     ]);
   });
 
-  it('lets an anonymous script read a hidden field of a schema that does not hide them, as a class does (docs/adr/0029)', () => {
+  it('lets an anonymous script read a hidden field of a schema that does not hide them, as a class does (docs/explanation/design/project.md)', () => {
     expect(problemsWith(plain, `Widget__c w = new Widget__c(Secret__c = 'x');\nSystem.debug(w.Secret__c);\nSystem.debug(w.Owner__r);`)).toEqual([]);
   });
 

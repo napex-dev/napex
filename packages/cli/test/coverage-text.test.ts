@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { coverageReport, type Asked } from '../src/coveragereport.ts';
 import { coverageText, coverageVerdict, type CoverageTextOptions } from '../src/coveragetext.ts';
 
-// docs/adr/0056: what `napex test --coverage` prints.
+// docs/explanation/design/coverage.md: what `napex test --coverage` prints.
 const root = '/work/app';
 const fileOf = (name: string) => `${root}/force-app/main/default/classes/${name}.cls`;
 /** `count` lines that count from `from`, of which the last `missed` no test ran. */

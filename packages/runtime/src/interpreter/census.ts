@@ -1,4 +1,4 @@
-// Interpreter: going on past a Gap in a gap census run (docs/adr/0039) — the catch sites of statements, expressions and field initializers, and the neutral value an expression takes.
+// Interpreter: going on past a Gap in a gap census run (docs/explanation/design/tests.md) — the catch sites of statements, expressions and field initializers, and the neutral value an expression takes.
 
 import type * as A from '@napex/parser';
 import { NotImplementedError, boolean, Decimal, decimal, double, integer, long, string, type ApexType, type Value } from '@napex/plugin-api';

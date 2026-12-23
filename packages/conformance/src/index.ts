@@ -31,7 +31,7 @@ const ORG_TRIGGERS_DIR = join(ORG_SOURCE_DIR, 'default', 'triggers');
 /**
  * The user anonymous-script cases run as: Europe/Paris, da_DK. The scratch org's user is America/Los_Angeles, en_US today
  * (last modified 2026-12-17), so the script cases recorded with a Paris user (dates/002, soql/072) predate a change to that
- * user. Re-recording them removes the split with SCRATCH_TEST_USER below; until then both stay (ADR 0009).
+ * user. Re-recording them removes the split with SCRATCH_TEST_USER below; until then both stay (docs/explanation/design/language.md).
  */
 export const SCRATCH_USER = { timeZone: 'Europe/Paris', locale: 'da_DK' };
 /**
@@ -40,7 +40,7 @@ export const SCRATCH_USER = { timeZone: 'Europe/Paris', locale: 'da_DK' };
  * re-record to drop this split.
  */
 export const SCRATCH_TEST_USER = { timeZone: 'America/Los_Angeles', locale: 'en_US' };
-/** The scratch org as a run sees it, per variant and switched settings: the variant's standard schema with the org's source on top (docs/adr/0029). */
+/** The scratch org as a run sees it, per variant and switched settings: the variant's standard schema with the org's source on top (docs/explanation/design/project.md). */
 const orgs = new Map<string, ReturnType<typeof scratchSchema>>();
 /** The scratch org's custom labels, from its source (packages/conformance/org). */
 let labels: ReadonlyMap<string, string> | undefined;
@@ -91,7 +91,7 @@ export interface Case {
   coverage?: true;
 }
 
-/** `documented`: the case was checked against its documented outcome, not a recording (docs/adr/0048). */
+/** `documented`: the case was checked against its documented outcome, not a recording (docs/explanation/design/principles.md). */
 export type Outcome = { id: string; ms: number; actual: RunResult; tests?: TestMethodResult[]; documented?: true } & (
   | { status: 'pass' }
   | { status: 'fail'; diff: string[] }
@@ -238,7 +238,7 @@ export function triggerFiles(dir: string | undefined): string[] {
 /**
  * A run's record Ids replaced by `<Id 001 #1>`: key prefix, and the order the
  * Id first appeared in the run, so the same Id twice still compares equal but
- * the org's Ids and the local ones need not (docs/adr/0011).
+ * the org's Ids and the local ones need not (docs/explanation/design/data.md).
  */
 export function maskIds<T extends { debug: DebugLine[]; exception: Recording['exception'] }>(run: T): T {
   const seen = new Map<string, number>();

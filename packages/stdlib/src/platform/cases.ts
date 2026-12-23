@@ -1,4 +1,4 @@
-// Platform layer, family Case: a new Case without BusinessHoursId gets the org's default BusinessHours, before the required check (docs/adr/0027, issue #266).
+// Platform layer, family Case: a new Case without BusinessHoursId gets the org's default BusinessHours, before the required check (docs/explanation/design/saves.md, issue #266).
 //
 // | Behaviour                                                                    | Phase                   | Org setting | Case    | Documentation                           |
 // | ---------------------------------------------------------------------------- | ----------------------- | ----------- | ------- | --------------------------------------- |

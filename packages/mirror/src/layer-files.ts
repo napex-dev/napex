@@ -1,4 +1,4 @@
-// Which file of a component in several source folders the org holds (docs/adr/0041), and what a folder may name of another folder's.
+// Which file of a component in several source folders the org holds (docs/explanation/design/project.md), and what a folder may name of another folder's.
 
 import type { PicklistEntry } from './format.ts';
 import { picklistValue } from './source-objects.ts';

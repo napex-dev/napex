@@ -1,4 +1,4 @@
-// Callouts of a live org: refused, or answered by a mock class of the project (docs/adr/0051).
+// Callouts of a live org: refused, or answered by a mock class of the project (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

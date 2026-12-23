@@ -1,4 +1,4 @@
-// The synthetic org for tests: a made-up schema, or the context a native method is handed, built from only what the test states (docs/adr/0045).
+// The synthetic org for tests: a made-up schema, or the context a native method is handed, built from only what the test states (docs/explanation/design/project.md).
 
 import { unreadSettings, type NativeContext, type OrgSchema, type SObjectDescribe } from '@napex/plugin-api';
 

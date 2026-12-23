@@ -1,4 +1,4 @@
-// Platform layer, family workflow tasks: the Task a workflow rule's task action creates (docs/adr/0027, docs/adr/0040).
+// Platform layer, family workflow tasks: the Task a workflow rule's task action creates (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                                    | Phase           | Org setting | Case         | Documentation |
 // | ------------------------------------------------------------------------------------------------------------ | --------------- | ----------- | ------------ | ------------- |

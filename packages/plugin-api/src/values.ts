@@ -77,7 +77,7 @@ export interface ApexType {
 
 /**
  * An object on the Apex heap. One shape for user objects, native objects, and
- * user classes that extend native ones (see docs/adr/0004).
+ * user classes that extend native ones (see docs/explanation/design/language.md).
  */
 export interface ApexObject {
   readonly type: ApexType;

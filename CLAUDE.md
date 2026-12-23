@@ -13,7 +13,7 @@ Several agents edit this repo in parallel, so each change lands in the smallest 
 
 All other logic is a free function in the sibling folder (`interpreter/`, `checker/`, `map/`) that takes the instance first: `binaryOp(rt, e, frame)`. The first parameter is `rt` (Interpreter), `ck` (Checker) or `mp` (Mapper); Mapper functions are named `mapX`. Each module's first line states the concern it owns: read those lines (`head -1 packages/runtime/src/interpreter/*.ts`) to pick the module. Shared types and helpers (`Frame`, `Scope`, `Place`) are exported from the core file.
 
-The interpreter compiles Apex to closures that every test run shares (docs/adr/0053): a function in `interpreter/compile-*.ts` takes `b` (Build), works out what the source settles, and returns a closure that gets the run as its arguments. A closure or a cache never holds a value of a run.
+The interpreter compiles Apex to closures that every test run shares (docs/explanation/design/language.md): a function in `interpreter/compile-*.ts` takes `b` (Build), works out what the source settles, and returns a closure that gets the run as its arguments. A closure or a cache never holds a value of a run.
 
 - Split a module once it passes about 400 lines or mixes two concerns, and give the new module its own first-line concern.
 - Write lists that every feature appends to (plugin lists, registries, exports) one entry per line.
@@ -37,4 +37,4 @@ Default vocabulary: needs-triage, needs-info, ready-for-agent, ready-for-human, 
 
 ### Domain docs
 
-Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: `docs/agents/glossary.md` + `docs/explanation/design/`. See `docs/agents/domain.md`.

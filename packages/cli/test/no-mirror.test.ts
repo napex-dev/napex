@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { put, runCli } from './cli-process.ts';
 
-// There is no org mirror (docs/adr/0029): one way to get a schema, and the old setup says so.
+// There is no org mirror (docs/explanation/design/project.md): one way to get a schema, and the old setup says so.
 
 function sfdx(files: Record<string, string> = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'napex-nomirror-'));

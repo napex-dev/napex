@@ -1,4 +1,4 @@
-// Save check: unique custom fields (docs/adr/0024, case dml/139). A value another record of the object holds refuses the save and names that record; blanks never collide.
+// Save check: unique custom fields (docs/explanation/design/saves.md, case dml/139). A value another record of the object holds refuses the save and names that record; blanks never collide.
 
 import type { FieldDescribe, Value } from '@napex/plugin-api';
 import type { RowError } from './order-of-execution/index.ts';

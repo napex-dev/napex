@@ -1,4 +1,4 @@
-// Interpreter: the vocabulary of compiled Apex — closures, how a statement ends, a body's local variables as slots, and links checked against the world (docs/adr/0023, 0053).
+// Interpreter: the vocabulary of compiled Apex — closures, how a statement ends, a body's local variables as slots, and links checked against the world (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import { nullPointer, type Value } from '@napex/plugin-api';
@@ -102,9 +102,9 @@ export interface Build {
   readonly accessor?: string;
   /** A method of a script, which sees the script's own variables as they are when it runs (case dml/092). */
   readonly scriptMethod?: true;
-  /** A gap census run goes on past a Gap at every statement and expression (docs/adr/0039). */
+  /** A gap census run goes on past a Gap at every statement and expression (docs/explanation/design/tests.md). */
   readonly census: boolean;
-  /** A coverage run only: the nodes of what is being compiled that are probed (docs/adr/0056). */
+  /** A coverage run only: the nodes of what is being compiled that are probed (docs/explanation/design/coverage.md). */
   readonly marks?: Marks;
 }
 

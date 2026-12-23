@@ -39,7 +39,7 @@ describe('napex check', () => {
     expect(r.status).toBe(3);
   });
 
-  // The files a test run reads are the files check reads: one source tree per folder (docs/adr/0044).
+  // The files a test run reads are the files check reads: one source tree per folder (docs/explanation/design/project.md).
   it('takes as source what a run takes: nothing below node_modules or a dot folder, a retrieved flow included', () => {
     const flow = '<Flow xmlns="http://soap.sforce.com/2006/04/metadata"><status>Active</status><subflows><name>s</name><flowName>Gone_Sub</flowName></subflows></Flow>';
     const dir = sfdx({

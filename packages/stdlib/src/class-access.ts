@@ -1,4 +1,4 @@
-// Apex class access: whether the held sets let a user call a class, from Author Apex and the classAccesses of profiles and permission sets (docs/adr/0043, 0051).
+// Apex class access: whether the held sets let a user call a class, from Author Apex and the classAccesses of profiles and permission sets (docs/explanation/design/access.md, docs/explanation/design/preview.md).
 
 import type { NativeContext } from '@napex/plugin-api';
 import { SOURCE_PROFILE } from './access.ts';

@@ -1,4 +1,4 @@
-// Roll-up summary fields' definitions (docs/adr/0022), from the parts a Metadata API definition or a source file gives, and the shape the describe gives the field.
+// Roll-up summary fields' definitions (docs/explanation/design/data.md), from the parts a Metadata API definition or a source file gives, and the shape the describe gives the field.
 
 import type { Rollup, RollupFilter } from '@napex/plugin-api';
 import type { SObjectSchema } from './format.ts';

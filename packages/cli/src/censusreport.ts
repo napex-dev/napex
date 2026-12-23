@@ -1,4 +1,4 @@
-// The gap census report of `napex test --census` (docs/adr/0039): the Gaps the test methods ran past, ranked by the methods they block, with missing project data apart from the platform's Gaps.
+// The gap census report of `napex test --census` (docs/explanation/design/tests.md): the Gaps the test methods ran past, ranked by the methods they block, with missing project data apart from the platform's Gaps.
 
 import pc from 'picocolors';
 import type { CensusHit } from '@napex/plugin-api';

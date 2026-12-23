@@ -1,4 +1,4 @@
-// Order of execution: the one save entry. A caller passes the verb, the rows, all or none and the options; the module runs the standard plan on them and returns each row's result as plain data (docs/adr/0028).
+// Order of execution: the one save entry. A caller passes the verb, the rows, all or none and the options; the module runs the standard plan on them and returns each row's result as plain data (docs/explanation/design/saves.md).
 
 import { ApexException, NotImplementedError, datetimeValue, nowMs, type NativeContext } from '@napex/plugin-api';
 import { orgStore } from '../org-store.ts';
@@ -22,7 +22,7 @@ export type { DmlRow, Entry, RowError, RowResult, SaveOptions, SaveRequest, Verb
 
 /**
  * Saves rows as the org does and returns one result per row. Every object runs the standard plan: this is the one place a save plan
- * per object is chosen later (docs/adr/0027). Under all or none a failed row throws the DmlException and nothing is saved (cases dml/011, 014).
+ * per object is chosen later (docs/explanation/design/saves.md). Under all or none a failed row throws the DmlException and nothing is saved (cases dml/011, 014).
  * An upsert saves its new rows as inserts first, then its existing rows as updates, each with its own trigger events (case triggers/016).
  */
 export function save(ctx: NativeContext, { verb, rows, allOrNone, options, matchOn, entry }: SaveRequest): RowResult[] {

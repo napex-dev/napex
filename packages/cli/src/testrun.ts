@@ -2,7 +2,7 @@
 // process or on worker threads. Each class gets a runtime of its own, built from
 // nothing, so it starts from what a fresh `napex test` process starts from
 // (org data, statics, limits, async queues, mocks); only the read-only inputs of
-// the assembled run are shared (docs/adr/0045).
+// the assembled run are shared (docs/explanation/design/project.md).
 
 import { assembleRun, openProject, readOrgData, type OpenedProject, type ProjectFlags } from '@napex/project';
 import type { CensusHit } from '@napex/plugin-api';
@@ -14,13 +14,13 @@ import { CliError } from './invocation.ts';
 export interface SessionOptions {
   /** The folder the sfdx project is found from, walking up; the working folder when not given. */
   folder?: string;
-  /** The folder of `<SObject>.csv` files: the org's existing data (docs/adr/0014). */
+  /** The folder of `<SObject>.csv` files: the org's existing data (docs/explanation/design/data.md). */
   seedDir?: string;
   /** The flags .napexrc and the command line gave the project (resolved once, so a worker re-reads no file). */
   flags?: ProjectFlags;
-  /** A gap census run (docs/adr/0039): each method goes on past its Gaps and reports them. */
+  /** A gap census run (docs/explanation/design/tests.md): each method goes on past its Gaps and reports them. */
   census?: boolean;
-  /** A coverage run (docs/adr/0056): each class result holds the lines its tests hit. */
+  /** A coverage run (docs/explanation/design/coverage.md): each class result holds the lines its tests hit. */
   coverage?: boolean;
 }
 
@@ -49,7 +49,7 @@ export interface ClassResult {
   /** The runner's own failure (a JS exception, a stack overflow), not the test's. */
   error: { message: string; frames: string[] } | null;
   ms: number;
-  /** What the class's saves warned about, each once: a rule of the org that is not in source did not run (docs/adr/0025). */
+  /** What the class's saves warned about, each once: a rule of the org that is not in source did not run (docs/explanation/design/project.md). */
   warnings?: string[];
   /** A coverage run only: the lines hit of each source file (`TestRun.coverage`). Read into the report, and kept out of `--json`'s classes. */
   coverage?: Record<string, number[]>;
@@ -80,7 +80,7 @@ export interface Session {
   run(target: string): ClassResult;
 }
 
-/** The sfdx project around the options' folder (docs/adr/0029). */
+/** The sfdx project around the options' folder (docs/explanation/design/project.md). */
 export function projectFor(opts: Pick<SessionOptions, 'folder' | 'flags'>): OpenedProject {
   return openProject(opts.folder ?? process.cwd(), opts.flags);
 }

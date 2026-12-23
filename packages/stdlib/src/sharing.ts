@@ -1,4 +1,4 @@
-// Record visibility for a user who is not an administrator: which records a query returns and a save may change, from the object's default access, the owner, the role hierarchy, share rows, groups and View All / Modify All (docs/adr/0035, cases tests/Tst_Sharing, Tst_SharingWith).
+// Record visibility for a user who is not an administrator: which records a query returns and a save may change, from the object's default access, the owner, the role hierarchy, share rows, groups and View All / Modify All (docs/explanation/design/access.md, cases tests/Tst_Sharing, Tst_SharingWith).
 
 import type { NativeContext, SObjectDescribe } from '@napex/plugin-api';
 import { recordGrants } from './access.ts';

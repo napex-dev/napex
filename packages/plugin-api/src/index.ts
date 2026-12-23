@@ -36,11 +36,11 @@ export const RUN_AS_STATE: object = { name: 'RunAs' };
 
 /**
  * Run-state key of system mode: its `depth` is above zero while code runs with `as system`, WITH SYSTEM_MODE or
- * AccessLevel.SYSTEM_MODE, which check none of the running user's permissions (docs/adr/0034).
+ * AccessLevel.SYSTEM_MODE, which check none of the running user's permissions (docs/explanation/design/access.md).
  */
 export const SYSTEM_MODE_STATE: object = { name: 'SystemMode' };
 
-/** Run-state key of explicit user mode: its `depth` is above zero while code runs with `as user`, WITH USER_MODE or AccessLevel.USER_MODE (docs/adr/0036). */
+/** Run-state key of explicit user mode: its `depth` is above zero while code runs with `as user`, WITH USER_MODE or AccessLevel.USER_MODE (docs/explanation/design/access.md). */
 export const USER_MODE_STATE: object = { name: 'UserMode' };
 
 /** The users of the `runAs` blocks being run, outermost first. null stands for a user without an Id (an unsaved record). */
@@ -61,7 +61,7 @@ export interface Registry {
    */
   defineClass(name: string, def: NativeClassDef): void;
   /**
-   * Runs inline SOQL (docs/adr/0012): the rows as a List of the queried
+   * Runs inline SOQL (docs/explanation/design/data.md): the rows as a List of the queried
    * SObject type, or an Integer for COUNT(). One plugin provides it.
    */
   defineQueryEngine(engine: (ctx: NativeContext, query: Query) => Value): void;
@@ -133,7 +133,7 @@ export interface NativeClassDef {
   /**
    * Exception classes: fills in `native` for an exception that native code
    * raised (an ApexException without an object), when Apex code catches it.
-   * `ctx.callStack()` is the stack where it was raised (docs/adr/0005).
+   * `ctx.callStack()` is the stack where it was raised (docs/explanation/design/language.md).
    */
   raised?(ctx: NativeContext, self: ApexObject, error: ApexException): void;
   /**
@@ -212,7 +212,7 @@ export interface TriggerFailure {
   chain?: TriggerChain;
 }
 
-/** Kinds of async job that run in a test at Test.stopTest (docs/adr/0015). */
+/** Kinds of async job that run in a test at Test.stopTest (docs/explanation/design/tests.md). */
 export type AsyncKind = 'future' | 'queueable' | 'batch' | 'scheduled';
 
 /**
@@ -247,7 +247,7 @@ export interface NativeConstructor {
 export interface NativeContext {
   /** Where the call happened in Apex source. */
   readonly loc: SourceLoc;
-  /** The gap census of this run, when it is one: a place that can go on past a Gap records it here (docs/adr/0039). */
+  /** The gap census of this run, when it is one: a place that can go on past a Gap records it here (docs/explanation/design/tests.md). */
   readonly census: Census | undefined;
   /** Writes a USER_DEBUG line to the debug log. */
   debug(level: string, message: string): void;
@@ -287,9 +287,9 @@ export interface NativeContext {
   /**
    * State that lasts for one run (one anonymous script or one test method),
    * shared by every call: created by `init` on first use. An org's records
-   * live here (docs/adr/0011). `carry` copies the state a test class's
+   * live here (docs/explanation/design/data.md). `carry` copies the state a test class's
    * @TestSetup left for each of its test methods; without it, each method
-   * starts with fresh state (docs/adr/0013).
+   * starts with fresh state (docs/explanation/design/tests.md).
    */
   runState<T>(key: object, init: () => T, carry?: (state: T) => T): T;
   /**
@@ -313,20 +313,20 @@ export interface NativeContext {
   orgDomain(): string | undefined;
   /** The Platform Cache partitions the project's source defines; none without a schema. */
   cachePartitions(): readonly CachePartition[];
-  /** The org's settings the platform layer reads: each true, false or unread (docs/adr/0027). Every setting is unread without a mirror. */
+  /** The org's settings the platform layer reads: each true, false or unread (docs/explanation/design/saves.md). Every setting is unread without a mirror. */
   orgSettings(): OrgSettings;
   /** Whether the run models a building user who cannot see the schema's `hidden` fields (a recorded org's schema); without one, no field is hidden. */
   hidesFields(): boolean;
   /**
    * The org's existing records this run sees: the user's seed data for
-   * anonymous Apex and for tests with SeeAllData=true, else none (docs/adr/0014).
+   * anonymous Apex and for tests with SeeAllData=true, else none (docs/explanation/design/data.md).
    */
   orgData(): readonly SeedRecord[];
   /** Whether the user's seed data holds a record of this Id, seen or not: a save that points a lookup at it finds it, as the org does, though a test without SeeAllData cannot read it. */
   orgHolds(id: string): boolean;
   /** The running user's settings: Datetimes print in their time zone, numbers and dates in their locale. */
   user(): UserSettings;
-  /** Tells the user something about the run that is neither its result nor a gap: a rule of the org that is not in source and did not run (docs/adr/0025). */
+  /** Tells the user something about the run that is neither its result nor a gap: a rule of the org that is not in source and did not run (docs/explanation/design/project.md). */
   warn(message: string): void;
   /** The Flow runner, or undefined when the run was given no flows (spec #52). */
   flowRunner(): FlowRunnerPort | undefined;
@@ -334,7 +334,7 @@ export interface NativeContext {
   invocable(className: string): InvocableAction | undefined;
   /** Whether this run is a test method or @TestSetup (Test.isRunningTest). */
   runningTest(): boolean;
-  /** Whether this is a transaction of a live org (a component preview, docs/adr/0051): a call from a component when `asyncKind()` is null, else a job it queued. */
+  /** Whether this is a transaction of a live org (a component preview, docs/explanation/design/preview.md): a call from a component when `asyncKind()` is null, else a job it queued. */
   runningLive?(): boolean;
   /** A live org's Id counters, which no transaction's rollback rewinds; undefined in any other run. */
   idCounters?(): Map<string, number> | undefined;
@@ -345,12 +345,12 @@ export interface NativeContext {
   adopt?(v: Value, types?: Set<string>): Value;
   /** What `new T()` does on a user class: `impossible` without a no-argument constructor or for an abstract one. */
   construction?(type: ApexType): 'plain' | 'runsCode' | 'impossible';
-  /** The sharing of the class whose code made this call: `without` when the nearest class that declares its sharing says `without sharing`, `with` otherwise (docs/adr/0035). */
+  /** The sharing of the class whose code made this call: `without` when the nearest class that declares its sharing says `without sharing`, `with` otherwise (docs/explanation/design/access.md). */
   classSharing(): 'with' | 'without';
   /** The API version of the class whose code made this call; undefined for the anonymous script, a trigger, and a class whose version is not known. */
   callerApiVersion(): number | undefined;
   /**
-   * Queues an async job of this run (docs/adr/0015). In a test it runs at
+   * Queues an async job of this run (docs/explanation/design/tests.md). In a test it runs at
    * Test.stopTest or when the method ends, with a call stack of its own; in
    * anonymous Apex it never runs, as it would after the script.
    */
@@ -398,7 +398,7 @@ export interface NativeContext {
   triggerNames(sobject: string, event?: TriggerEvent): string[];
   /**
    * Runs the triggers on an SObject for one event, in the order they were
-   * loaded, each on a call stack of its own (docs/adr/0016). The plugin that
+   * loaded, each on a call stack of its own (docs/explanation/design/saves.md). The plugin that
    * calls this sets up what `Trigger.new` and the rest return. The first
    * trigger to throw stops the rest; its failure is returned, not thrown.
    * With `only`, runs just the trigger of that name.
@@ -433,7 +433,7 @@ export interface UserField {
   transient: boolean;
   /** Declared `global`. */
   global: boolean;
-  /** Annotated `@AuraEnabled`: a component sees the member (docs/adr/0051). */
+  /** Annotated `@AuraEnabled`: a component sees the member (docs/explanation/design/preview.md). */
   auraEnabled?: true;
   get(): Value;
   set(v: Value): void;
@@ -448,7 +448,7 @@ export interface FeatureParameter {
 
 /** The running user's settings that change what code prints (NativeContext.user). */
 export interface UserSettings {
-  /** The User's Id, when the run is not as the run's own user (a preview's chosen user, docs/adr/0051). */
+  /** The User's Id, when the run is not as the run's own user (a preview's chosen user, docs/explanation/design/preview.md). */
   id?: string;
   /** An IANA time zone, as User.TimeZoneSidKey: `Europe/Paris`. */
   timeZone: string;
@@ -469,7 +469,7 @@ export const CUSTOM_SETTING_CLASS = '$CustomSetting';
 
 export const DEFAULT_USER: UserSettings = { timeZone: 'GMT', locale: 'en_US' };
 
-/** A record of the org's existing data, from the user's seed files (docs/adr/0014). */
+/** A record of the org's existing data, from the user's seed files (docs/explanation/design/data.md). */
 export interface SeedRecord {
   /** The SObject's API name, as the mirror spells it. */
   sobject: string;

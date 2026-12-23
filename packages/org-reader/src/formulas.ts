@@ -1,4 +1,4 @@
-// How each custom formula field reads blank number fields (docs/adr/0021). The describe gives a
+// How each custom formula field reads blank number fields (docs/explanation/design/data.md). The describe gives a
 // formula's text but not this; the Tooling API's CustomField.Metadata has it as formulaTreatBlanksAs.
 // Metadata is read one field at a time, so only formula fields are fetched, in composite batches.
 

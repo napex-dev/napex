@@ -56,7 +56,7 @@ export function displayTypeOf(ctx: NativeContext, sobject: string, field: FieldD
   return ctx.enumValue('DisplayType', name);
 }
 
-/** The API name without the prefix of the namespace the calling code is in (`ns__Field__c` gives `Field__c` there, and stays whole elsewhere). The scratch org has no namespace to record it against: this is the documented behaviour (docs/adr/0032), as NPSP's trigger handlers use it. */
+/** The API name without the prefix of the namespace the calling code is in (`ns__Field__c` gives `Field__c` there, and stays whole elsewhere). The scratch org has no namespace to record it against: this is the documented behaviour (docs/explanation/design/principles.md), as NPSP's trigger handlers use it. */
 export function localNameOf(ctx: NativeContext, name: string): Value {
   return string(localName(name, ctx.callerNamespace()));
 }
@@ -103,7 +103,7 @@ function typeList(ctx: NativeContext, element: string, items: Value[]): Value {
   return list;
 }
 
-/** The fields a describe shows: the building user's, so not the hidden ones when the run models that user (docs/adr/0010). */
+/** The fields a describe shows: the building user's, so not the hidden ones when the run models that user (docs/explanation/design/language.md). */
 function shownFields(ctx: NativeContext, d: SObjectDescribe): FieldDescribe[] {
   if (d.partial) throw new NotImplementedError(`the fields of ${d.name}, which the schema lists only in part`, ctx.loc);
   return d.fields.filter((f) => !unseen(ctx, f));

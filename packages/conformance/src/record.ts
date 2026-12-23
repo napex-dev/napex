@@ -73,7 +73,7 @@ export async function recordCase(c: Case, org: ScratchOrg): Promise<Recording> {
   };
   writeFileSync(c.expectedPath, `${JSON.stringify(recording, null, 2)}\n`);
   dropDocumented(c);
-  // A script that does not throw commits its records; the next case must start with none (docs/adr/0011).
+  // A script that does not throw commits its records; the next case must start with none (docs/explanation/design/data.md).
   if (/^(dml|soql|triggers)\//.test(c.id) && recording.compiled && !recording.exception) {
     const clean = await runAnonymousIn(org, readFileSync(CLEAN_SCRIPT, 'utf8'));
     if (!clean.success) throw new Error(`cleaning the org after ${c.id} failed: ${clean.exceptionMessage || clean.compileProblem}`);

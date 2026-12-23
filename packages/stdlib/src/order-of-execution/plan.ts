@@ -1,4 +1,4 @@
-// Order of execution, the phases Salesforce documents by name and the standard plan: all of them, in the documented order (docs/adr/0028).
+// Order of execution, the phases Salesforce documents by name and the standard plan: all of them, in the documented order (docs/explanation/design/saves.md).
 
 import { NotImplementedError } from '@napex/plugin-api';
 import { afterTriggers } from './after-triggers.ts';
@@ -75,7 +75,7 @@ export function runPlan(at: Attempt, phases: readonly Phase[]): void {
     try {
       phase(at);
     } catch (err) {
-      // A census run (docs/adr/0039) skips a phase that met a Gap and goes on with the next.
+      // A census run (docs/explanation/design/tests.md) skips a phase that met a Gap and goes on with the next.
       if (!at.ctx.census || !(err instanceof NotImplementedError)) throw err;
       at.ctx.census.record(err, 'skip-phase');
     }

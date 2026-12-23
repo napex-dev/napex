@@ -1,4 +1,4 @@
-// A Map that takes entries until it is sealed, then refuses every change: what the store's frozen seed layer is made of (docs/adr/0026).
+// A Map that takes entries until it is sealed, then refuses every change: what the store's frozen seed layer is made of (docs/explanation/design/data.md).
 
 export class SealedMap<K, V> extends Map<K, V> {
   #sealed = false;

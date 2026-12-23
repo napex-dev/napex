@@ -1,4 +1,4 @@
-// Order of execution, records a plan creates: a platform-created record is saved through the save entry with a plan of its own, one level deeper than the save that makes it (docs/adr/0027).
+// Order of execution, records a plan creates: a platform-created record is saved through the save entry with a plan of its own, one level deeper than the save that makes it (docs/explanation/design/saves.md).
 
 import { NotImplementedError, type NativeContext, type Value } from '@napex/plugin-api';
 import { countDml } from '../limits.ts';

@@ -1,4 +1,4 @@
-// Interpreter: world — one set of loaded classes, and what has been worked out about them. What a compiled form resolved holds for one world (docs/adr/0053).
+// Interpreter: world — one set of loaded classes, and what has been worked out about them. What a compiled form resolved holds for one world (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import type { ApexObject } from '@napex/plugin-api';

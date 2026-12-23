@@ -1,4 +1,4 @@
-// Platform Cache from one transaction of a live org to the next (docs/adr/0051): a value is checked when the transaction that put it ends, and rebound to the one that reads it.
+// Platform Cache from one transaction of a live org to the next (docs/explanation/design/preview.md): a value is checked when the transaction that put it ends, and rebound to the one that reads it.
 
 import { NotImplementedError, type NativeContext, type Value } from '@napex/plugin-api';
 

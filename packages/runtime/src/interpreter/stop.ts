@@ -1,4 +1,4 @@
-// Interpreter: the stop a host on another thread can ask for while Apex runs, checked at every loop turn and method call (docs/adr/0051).
+// Interpreter: the stop a host on another thread can ask for while Apex runs, checked at every loop turn and method call (docs/explanation/design/preview.md).
 
 /** Thrown when the running work was asked to stop. No Apex catches it and no finally block runs, as it is no ApexException. */
 export class ApexStopped extends Error {

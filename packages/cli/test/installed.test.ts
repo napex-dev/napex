@@ -34,7 +34,8 @@ function install(): string {
   const modules = join(dir, 'node_modules');
   mkdirSync(modules);
   execFileSync('tar', ['-xzf', out.trim().split('\n').pop()!, '-C', modules]);
-  const installed = join(modules, 'napex');
+  const installed = join(modules, '@napex/cli');
+  mkdirSync(dirname(installed));
   renameSync(join(modules, 'package'), installed);
   const { dependencies, optionalDependencies } = manifestOf(installed);
   for (const name of Object.keys({ ...dependencies, ...optionalDependencies })) link(modules, name, join(repo, 'node_modules', name));
@@ -44,7 +45,7 @@ function install(): string {
 /** The installed package as `npm install --omit=optional` leaves it: beside its other dependencies only. */
 function withoutOptional(from: string): string {
   const modules = join(mkdtempSync(join(tmpdir(), 'napex-lean-')), 'node_modules');
-  const lean = join(modules, 'napex');
+  const lean = join(modules, '@napex/cli');
   cpSync(from, lean, { recursive: true, filter: (path) => path !== join(from, 'node_modules') });
   const paths = createRequire(join(from, 'package.json')).resolve.paths('any')!;
   for (const name of Object.keys(manifestOf(from).dependencies)) link(modules, name, paths.map((p) => join(p, name)).find((p) => existsSync(p))!);

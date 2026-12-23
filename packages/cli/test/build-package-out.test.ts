@@ -57,13 +57,13 @@ describe('build-package --out', () => {
 
   it.each([
     ['an empty folder', []],
-    ['an earlier build', ['.napex-build', 'package/old.js', 'napex-0.0.1.tgz']],
-    ['a build made before the folder was marked', ['package/package.json', 'napex-0.0.1.tgz']],
+    ['an earlier build', ['.napex-build', 'package/old.js', 'napex-cli-0.0.1.tgz']],
+    ['a build made before the folder was marked', ['package/package.json', 'napex-cli-0.0.1.tgz']],
   ])('replaces %s', (_, files) => {
     const { dir, repo } = fakeRepo();
     const out = join(dir, 'out');
     mkdirSync(out);
-    for (const file of files) put(out, file, '{"name":"napex"}');
+    for (const file of files) put(out, file, '{"name":"@napex/cli"}');
     const r = build(repo, out);
     expect(r.stderr).not.toMatch(/holds the repository|not an earlier build/);
     for (const file of files.filter((f) => f !== '.napex-build')) expect(existsSync(join(out, file))).toBe(false);

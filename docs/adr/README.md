@@ -65,6 +65,7 @@ A number such as `#123` or `issue 123` in a record, in the code or in a conforma
 | [0057](0057-one-bundled-package-a-public-repo-without-history-and-gaps-fail-a-run.md) | One bundled package, a public repo without the old history, and Gaps fail a run unless allowed |
 | [0058](0058-the-product-is-called-napex.md) | The product is called Napex, and the old name is not read |
 | [0059](0059-the-previews-interface-is-shadcn-and-built.md) | The preview's interface is React with shadcn components, and it is built |
+| [0060](0060-the-npm-package-is-napex-cli.md) | The npm package is `@napex/cli` |
 
 ## Writing a new record
 

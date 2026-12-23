@@ -10,7 +10,7 @@ This guide takes you from installing Napex to a test class running locally. It n
 
 ## Supported systems
 
-macOS, Linux and Windows, on Node.js 24 or newer. Every pull request runs typecheck, the tests and conformance on Linux and on Windows, and installs the packed package on Windows. macOS is where Napex is developed.
+macOS, Linux and Windows, on Node.js 24 or newer. Every change on `main` runs typecheck, the tests and conformance on Linux and on Windows, and installs the packed package on Windows. macOS is where Napex is developed.
 
 - Relative paths are printed with `/` on Windows too, in the output, in `--json` and in the LCOV file, so a script reads the same everywhere. Full paths are written as the system writes them.
 - Source with LF and with CRLF line endings gives the same lines and columns.
@@ -18,29 +18,29 @@ macOS, Linux and Windows, on Node.js 24 or newer. Every pull request runs typech
 
 ## 1. Install
 
-The npm package is [`napex`](https://www.npmjs.com/package/napex) and the command it gives you is `napex`:
+The npm package is [`@napex/cli`](https://www.npmjs.com/package/@napex/cli) and the command it gives you is `napex`:
 
 ```sh
-npm install -g napex
+npm install -g @napex/cli
 napex   # prints the usage
 ```
 
 To try it without installing, use `npx`, which downloads the package and runs its command:
 
 ```sh
-npx napex test AccountServiceTest
+npx @napex/cli test AccountServiceTest
 ```
 
 For a team, add it to the project as a dev dependency at a fixed version. Everyone who runs `npm ci` then gets the same Napex, and so the same results:
 
 ```sh
-npm install --save-dev --save-exact napex
+npm install --save-dev --save-exact @napex/cli
 npx napex test --all
 ```
 
 `--save-exact` writes the version without `^`. While the version is `0.x`, a release may change behaviour, so update on purpose.
 
-Write `npx napex`, not `npx napex`: outside a project that has Napex installed, the latter fetches an unrelated package of that name. That package also installs a `napex` command, so a global install of both clashes. The rest of the documentation writes `napex`; with a dev dependency, put `npx napex` in its place.
+`npx napex` works only in a project that has Napex installed: elsewhere npx looks for a package called `napex`, which is not this one, so use `npx @napex/cli` there. The rest of the documentation writes `napex`; with a dev dependency, put `npx napex` in its place.
 
 To work on Napex itself, clone the repository instead: [Contributing](../CONTRIBUTING.md). For a CI runner, see [CI](ci.md).
 

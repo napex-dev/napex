@@ -60,16 +60,16 @@ $ napex test InvoiceServiceTest
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org/) 24 or newer. Install the package [`napex`](https://www.npmjs.com/package/napex), which gives you the `napex` command:
+You need [Node.js](https://nodejs.org/) 24 or newer. Install the package [`@napex/cli`](https://www.npmjs.com/package/@napex/cli), which gives you the `napex` command:
 
 ```sh
-npm install -g napex
+npm install -g @napex/cli
 ```
 
-To try it without installing, run `npx napex test AccountServiceTest`. So that a whole team gets the same results, add it to your project as a dev dependency at a fixed version and run it with `npx napex`:
+To try it without installing, run `npx @napex/cli test AccountServiceTest`. So that a whole team gets the same results, add it to your project as a dev dependency at a fixed version and run it with `npx napex`:
 
 ```sh
-npm install --save-dev --save-exact napex
+npm install --save-dev --save-exact @napex/cli
 ```
 
 To work on Napex itself, clone it: [Contributing](CONTRIBUTING.md).

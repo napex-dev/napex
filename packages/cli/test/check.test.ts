@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 function sfdx(files: Record<string, string>) {
   const dir = mkdtempSync(join(tmpdir(), 'napex-check-'));
@@ -12,7 +10,7 @@ function sfdx(files: Record<string, string>) {
   for (const [path, body] of Object.entries(files)) put(dir, path, body);
   return dir;
 }
-const napex = (cwd: string, ...args: string[]) => spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, ...args], { cwd, encoding: 'utf8' });
+const napex = (cwd: string, ...args: string[]) => runCli(cwd, args);
 const tree = (dir: string): string[] => readdirSync(dir, { recursive: true }).map(String).sort();
 
 const CLASSES = 'force-app/main/default/classes';

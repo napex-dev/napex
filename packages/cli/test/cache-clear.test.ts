@@ -1,11 +1,9 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { projectCacheDir } from '@napex/project';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main } from './cli-process.ts';
+import { runCli } from './cli-process.ts';
 
 // The CLI keeps its caches in the user cache folder (NAPEX_CACHE_DIR here), writes nothing into the project, and `cache clear` empties this project's.
 
@@ -25,7 +23,7 @@ function sfdx(): string {
 }
 const files = (dir: string) => readdirSync(dir, { recursive: true }).map(String).sort();
 const napex = (cwd: string, ...args: string[]) =>
-  spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, ...args], { cwd, encoding: 'utf8', env: { ...process.env, NAPEX_CACHE_DIR: cacheRoot } });
+  runCli(cwd, args, { NAPEX_CACHE_DIR: cacheRoot });
 
 describe('napex cache', () => {
   it('a run writes the cache to the user cache folder, none into the project, and clear removes only this project', () => {

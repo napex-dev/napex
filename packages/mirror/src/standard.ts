@@ -138,6 +138,19 @@ function withOverlay(objects: SObjectSchema[], dir: string, apiVersion: string):
   return [...kept, ...overlay.objects];
 }
 
+/** The committed schemas this process has read, by artifact: one takes longer to unpack than most runs take. Nothing changes an object once it is read. */
+const opened = new Map<string, Artifact>();
+
+/** The artifact of a schema with the overlay and the platform's roll-ups in it. */
+function artifactOf(artifact: string, dir: string, apiVersion: string): Artifact {
+  const known = dir === STANDARD_DIR ? opened.get(artifact) : undefined;
+  if (known) return known;
+  const { settings, objects } = JSON.parse(gunzipSync(readFileSync(join(dir, artifact))).toString('utf8')) as Artifact;
+  const read = { settings, objects: withPlatformRollups(withOverlay(objects, dir, apiVersion)) };
+  if (dir === STANDARD_DIR) opened.set(artifact, read);
+  return read;
+}
+
 /** Opens the standard schema of a variant at an API version with no org. It reads like a mirror. */
 export function openStandardSchema(apiVersion: string, variant = 'default', dir = STANDARD_DIR): MirrorStore {
   const files = standardSchemaFiles(apiVersion, schemaVariantOf(variant));
@@ -145,9 +158,8 @@ export function openStandardSchema(apiVersion: string, variant = 'default', dir 
     const have = versionsOf(schemaVariantOf(variant), dir);
     throw new Error(`no standard schema for API version ${apiVersion} of the ${variant} variant (it has ${have.length ? have.join(', ') : 'none'})`);
   }
-  const artifact = JSON.parse(gunzipSync(readFileSync(join(dir, files.artifact))).toString('utf8')) as Artifact;
+  const artifact = artifactOf(files.artifact, dir, apiVersion);
   const manifest = JSON.parse(readFileSync(join(dir, files.manifest), 'utf8')) as StandardManifest;
-  artifact.objects = withPlatformRollups(withOverlay(artifact.objects, dir, apiVersion));
   const index: MirrorIndex = {
     from: { standard: variant, apiVersion },
     builtAt: manifest.builtAt,

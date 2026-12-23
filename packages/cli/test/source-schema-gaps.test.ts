@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 // What a source-first project's schema must give a test (docs/adr/0029), through the CLI: several source folders layered, namespaced libraries, objects the org derives.
 
@@ -17,7 +15,7 @@ function run(files: Record<string, string>, cls: string, sources: { folder: stri
   mkdirSync(join(dir, 'force-app'));
   for (const [path, body] of Object.entries(files)) put(dir, path, body);
   const flags = sources.flatMap((s) => ['--source', `${s.namespace ?? ''}=${join(dir, s.folder)}`]);
-  const r = spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, 'test', cls, '--json', ...flags, ...extra(dir)], { cwd: dir, encoding: 'utf8' });
+  const r = runCli(dir, ['test', cls, '--json', ...flags, ...extra(dir)]);
   const out = JSON.parse(r.stdout || '{"methods":[]}') as { methods: { outcome: string; message?: string; notImplemented?: string }[] };
   return out.methods.length ? out.methods.map((m) => (m.outcome === 'Pass' ? 'Pass' : `${m.outcome}: ${m.message ?? m.notImplemented}`)) : [r.stdout + r.stderr];
 }

@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 // There is no org mirror (docs/adr/0029): one way to get a schema, and the old setup says so.
 
@@ -14,7 +12,7 @@ function sfdx(files: Record<string, string> = {}) {
   for (const [path, body] of Object.entries(files)) put(dir, path, body);
   return dir;
 }
-const napex = (cwd: string, ...args: string[]) => spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, ...args], { cwd, encoding: 'utf8' });
+const napex = (cwd: string, ...args: string[]) => runCli(cwd, args);
 
 const CLASSES = 'force-app/main/default/classes';
 

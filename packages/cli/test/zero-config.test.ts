@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 
 function sfdx(files: Record<string, string>, sourceApiVersion = '68.0') {
@@ -15,7 +13,7 @@ function sfdx(files: Record<string, string>, sourceApiVersion = '68.0') {
 }
 
 const napex = (cwd: string, ...args: string[]) =>
-  spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, ...args], { cwd, encoding: 'utf8' });
+  runCli(cwd, args);
 
 const CLASSES = 'force-app/main/default/classes';
 const FIELD = (name: string) => `<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>${name}</fullName><label>${name}</label><type>Text</type><length>20</length></CustomField>`;

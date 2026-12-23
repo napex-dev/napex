@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 // docs/adr/0056: `napex test --coverage`, `--min-coverage` and `--lcov`. Which lines count is recorded (conformance cases coverage/*).
 
@@ -40,7 +38,7 @@ function projectOf(files: Record<string, string>): string {
 }
 
 const napex = (cwd: string, ...args: string[]) =>
-  spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, 'test', ...args], { cwd, encoding: 'utf8', env: { ...process.env, NAPEX_NO_RC: '1', NO_COLOR: '1' } });
+  runCli(cwd, ['test', ...args], { NAPEX_NO_RC: '1', NO_COLOR: '1' });
 
 const shared = projectOf(FILES);
 const rows = (coverage: { units: { name: string; kind: string; covered: number; lines: number; uncovered: number[] }[] }) =>

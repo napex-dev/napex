@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 // The running user and the setup records come built in (docs/adr/0029): no org, no seed.
 
@@ -21,7 +19,7 @@ function project(test: string, files: Record<string, string> = {}) {
 }
 
 function testOutcomes(dir: string, ...args: string[]) {
-  const r = spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, 'test', 'UserTest', '--json', ...args], { cwd: dir, encoding: 'utf8' });
+  const r = runCli(dir, ['test', 'UserTest', '--json', ...args]);
   const out = JSON.parse(r.stdout) as { methods?: { name: string; outcome: string; message: string | null }[]; error?: string };
   return out.methods?.map((m) => `${m.name}: ${m.outcome}${m.message ? ` (${m.message})` : ''}`) ?? [out.error ?? r.stderr];
 }
@@ -81,7 +79,7 @@ describe('the running user and setup records', () => {
 
   it('ignores a --seed line of .napexrc for a command that does not take it', () => {
     const dir = project(`@IsTest static void t() { System.assert(true); }`, { '.napexrc': '--seed nowhere\n' });
-    const r = spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, 'gaps', 'UserTest', '--json'], { cwd: dir, encoding: 'utf8' });
+    const r = runCli(dir, ['gaps', 'UserTest', '--json']);
     expect(r.status).toBe(0);
   });
 

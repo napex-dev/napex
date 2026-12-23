@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { put, runCli } from './cli-process.ts';
 
-// `napex test --allow-gaps` (docs/adr/0057): a team chooses whether a Gap fails its run.
+// `napex test --allow-gaps` (docs/explanation/design/distribution.md): a team chooses whether a Gap fails its run.
 
 const CLASSES = 'force-app/main/default/classes';
 

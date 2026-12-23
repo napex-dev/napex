@@ -1,4 +1,4 @@
-// Validation rules, duplicate rules and matching rules from metadata files (docs/adr/0025), in source format or a retrieve's.
+// Validation rules, duplicate rules and matching rules from metadata files (docs/explanation/design/project.md), in source format or a retrieve's.
 
 import type { DuplicateRule, MatchingRule, ValidationRule } from '@napex/plugin-api';
 import { compact, type SObjectSchema } from './format.ts';

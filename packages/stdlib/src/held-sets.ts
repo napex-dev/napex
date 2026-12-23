@@ -1,10 +1,10 @@
-// The permission sets a user holds: the profile's own, the assigned ones and the members of an assigned group, each with what mutes it. The one implementation of group expansion (docs/adr/0033, 0043).
+// The permission sets a user holds: the profile's own, the assigned ones and the members of an assigned group, each with what mutes it. The one implementation of group expansion (docs/explanation/design/project.md, docs/explanation/design/access.md).
 
 import { lowerName, type NativeContext } from '@napex/plugin-api';
 import { orgStore, rowsNamed, type StoredRecord } from './org-store.ts';
 import { stringField as text } from './order-of-execution/stored-row.ts';
 
-/** One way a set is held: the set, and the muting sets of the group it comes through. A set held several ways gives what any one of them leaves it (docs/adr/0034). */
+/** One way a set is held: the set, and the muting sets of the group it comes through. A set held several ways gives what any one of them leaves it (docs/explanation/design/access.md). */
 export interface Route {
   id: string;
   muting: readonly string[];

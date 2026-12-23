@@ -1,4 +1,4 @@
-// `napex docs <query>` and `napex docs build`: what Salesforce's guides say about a class, a member or a topic, and building the index the answer comes from (docs/adr/0048).
+// `napex docs <query>` and `napex docs build`: what Salesforce's guides say about a class, a member or a topic, and building the index the answer comes from (docs/explanation/design/principles.md).
 
 import { join } from 'node:path';
 import ora from 'ora';

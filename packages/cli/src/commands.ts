@@ -28,7 +28,7 @@ export interface Command {
   usage: string[];
 }
 
-/** The maintainer's commands: the packed package has neither their module nor packages/conformance (docs/adr/0057). */
+/** The maintainer's commands: the packed package has neither their module nor packages/conformance (docs/explanation/design/distribution.md). */
 const maintainerCommands: Command[] = existsSync(new URL(`./commands/conformance${extname(import.meta.url)}`, import.meta.url)) ? (await import('./commands/conformance.ts')).CONFORMANCE_COMMANDS : [];
 
 export const COMMANDS: Command[] = [

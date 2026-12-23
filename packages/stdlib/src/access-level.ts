@@ -1,4 +1,4 @@
-// The AccessLevel argument of the Database methods (cases dml/033-038, soql/073, tests/Tst_FieldAccess): checked; SYSTEM_MODE then runs the call without the running user's permissions (docs/adr/0022, 0034).
+// The AccessLevel argument of the Database methods (cases dml/033-038, soql/073, tests/Tst_FieldAccess): checked; SYSTEM_MODE then runs the call without the running user's permissions (docs/explanation/design/principles.md, docs/explanation/design/access.md).
 
 import { ApexException, type NativeContext, type Value } from '@napex/plugin-api';
 import { inSystemMode, inUserMode } from './access-mode.ts';
@@ -7,7 +7,7 @@ type Overload = { params: string[]; returns: string; impl: (ctx: NativeContext, 
 
 /**
  * The overloads of statics, those with an AccessLevel parameter run in system mode when it is SYSTEM_MODE: the running
- * user's permissions are not checked then. USER_MODE is what every other call is (docs/adr/0034).
+ * user's permissions are not checked then. USER_MODE is what every other call is (docs/explanation/design/access.md).
  */
 export function withAccessLevels<T extends Record<string, Overload | Overload[]>>(statics: T): T {
   const wrap = (o: Overload): Overload => {

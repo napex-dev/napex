@@ -1,4 +1,4 @@
-// A runtime with the standard library on a synthetic org, for tests (docs/adr/0045).
+// A runtime with the standard library on a synthetic org, for tests (docs/explanation/design/project.md).
 
 import type { OrgSchema, SObjectDescribe } from '@napex/plugin-api';
 import { createRuntime, type Runtime } from '@napex/runtime';

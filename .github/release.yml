@@ -1,0 +1,13 @@
+# How GitHub sorts merged pull requests into the notes of a release.
+changelog:
+  exclude:
+    labels: [dependencies]
+  categories:
+    - title: New
+      labels: [enhancement]
+    - title: Fixed
+      labels: [bug]
+    - title: Documentation
+      labels: [documentation]
+    - title: Other changes
+      labels: ["*"]

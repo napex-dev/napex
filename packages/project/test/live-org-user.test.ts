@@ -1,4 +1,4 @@
-// The user a preview runs as, and class access: who calls, what UserInfo and permissions then say, and which classes the user reaches (docs/adr/0051).
+// The user a preview runs as, and class access: who calls, what UserInfo and permissions then say, and which classes the user reaches (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

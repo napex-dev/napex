@@ -1,4 +1,4 @@
-// Test.startTest/stopTest and async jobs (docs/adr/0015, cases tests/Tst_Future,
+// Test.startTest/stopTest and async jobs (docs/explanation/design/tests.md, cases tests/Tst_Future,
 // Tst_Queueable, Tst_Batch, Tst_Schedule). Jobs queue in the run; in a test
 // they run at Test.stopTest, or when the method ends. @future calls are queued
 // by the runtime itself; this plugin queues Queueable and Batchable jobs.
@@ -41,7 +41,7 @@ interface AsyncState {
   signatures: Set<string>;
 }
 
-/** A running Queueable job, and its finalizer's run (docs/adr/0015, cases tests/Tst_Finalizer). */
+/** A running Queueable job, and its finalizer's run (docs/explanation/design/tests.md, cases tests/Tst_Finalizer). */
 interface JobScope {
   id: Value;
   /** Queueable stack depth: 1 for a job from the test method. */

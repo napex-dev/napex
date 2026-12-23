@@ -1,4 +1,4 @@
-// getRecordUi and the compound fields of object info, which the record forms of a preview read (docs/adr/0051).
+// getRecordUi and the compound fields of object info, which the record forms of a preview read (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

@@ -88,7 +88,7 @@ private class Tst_ProfileObjectAccess {
         Assert.fail(out);
     }
 
-    // The Read Only profile is not in this org (the profile list of the scratch org has none), so it is not recorded: docs/adr/0032 order 3 gives its grants.
+    // The Read Only profile is not in this org (the profile list of the scratch org has none), so it is not recorded: docs/explanation/design/principles.md gives its grants.
     @IsTest static void contractManager() { asProfile('Contract Manager', 'sbpa4'); }
     @IsTest static void marketingUser() { asProfile('Marketing User', 'sbpa5'); }
     @IsTest static void solutionManager() { asProfile('Solution Manager', 'sbpa6'); }

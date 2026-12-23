@@ -39,7 +39,7 @@ export function openOrFail(inv: Invocation): OpenedProject {
   }
 }
 
-/** The org's existing data from the seed folder (--seed), checked against the project schema (docs/adr/0014). Null, after reporting it (and telling `failed`), on a bad file. */
+/** The org's existing data from the seed folder (--seed), checked against the project schema (docs/explanation/design/data.md). Null, after reporting it (and telling `failed`), on a bad file. */
 export function loadSeed(inv: Invocation, project: OpenedProject, failed?: (reason: string) => void): SeedRecord[] | null {
   const fail = (message: string): null => {
     failed?.(message);

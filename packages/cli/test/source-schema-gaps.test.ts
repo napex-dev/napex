@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { put, runCli } from './cli-process.ts';
 
-// What a source-first project's schema must give a test (docs/adr/0029), through the CLI: several source folders layered, namespaced libraries, objects the org derives.
+// What a source-first project's schema must give a test (docs/explanation/design/project.md), through the CLI: several source folders layered, namespaced libraries, objects the org derives.
 
 const NS = 'xmlns="http://soap.sforce.com/2006/04/metadata"';
 

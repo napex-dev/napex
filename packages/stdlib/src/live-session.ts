@@ -1,4 +1,4 @@
-// What a live org puts in a transaction before its code runs: the chosen user's records and the named callout mock (docs/adr/0051).
+// What a live org puts in a transaction before its code runs: the chosen user's records and the named callout mock (docs/explanation/design/preview.md).
 
 import type { NativeContext, SeedRecord, Value } from '@napex/plugin-api';
 import { calloutState } from './callouts.ts';

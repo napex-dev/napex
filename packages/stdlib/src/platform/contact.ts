@@ -1,4 +1,4 @@
-// Platform layer, family Contact: in an org with Contacts to Multiple Accounts, a Contact with an Account has an AccountContactRelation to it, which the platform creates and keeps in step (docs/adr/0027).
+// Platform layer, family Contact: in an org with Contacts to Multiple Accounts, a Contact with an Account has an AccountContactRelation to it, which the platform creates and keeps in step (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                          | Phase                  | Org setting                | Case         | Documentation                            |
 // | -------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------- | ------------ | ---------------------------------------- |

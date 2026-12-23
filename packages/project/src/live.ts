@@ -1,4 +1,4 @@
-// Opening a live org (the contract is live-org.ts): what is committed between transactions, one call or job in each, and reload and reset (docs/adr/0051).
+// Opening a live org (the contract is live-org.ts): what is committed between transactions, one call or job in each, and reload and reset (docs/explanation/design/preview.md).
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

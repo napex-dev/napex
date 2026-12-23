@@ -1,4 +1,4 @@
-// The parent save (docs/adr/0024, cases dml/150-154): a child's change that touches what a parent's roll-ups read saves the parent, with its update triggers and save checks, and a failure there fails the child's row.
+// The parent save (docs/explanation/design/saves.md, cases dml/150-154): a child's change that touches what a parent's roll-ups read saves the parent, with its update triggers and save checks, and a failure there fails the child's row.
 
 import { findField, sobjectOf, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import type { StoredFields } from './order-of-execution/stored-row.ts';

@@ -1,4 +1,4 @@
-// The ApexTrigger, FlowDefinitionView and FlowVersionView rows of the project's source triggers and active flows, so queries for them find the metadata (as apexClassRows does for classes). Values no source holds (who last modified it, and when) are null; the Ids are made up (docs/adr/0032, level 4).
+// The ApexTrigger, FlowDefinitionView and FlowVersionView rows of the project's source triggers and active flows, so queries for them find the metadata (as apexClassRows does for classes). Values no source holds (who last modified it, and when) are null; the Ids are made up (docs/explanation/design/principles.md, level 4).
 
 import { childText, type FlowDefinition, type SourceFile } from '@napex/mirror';
 import { idFromText } from '@napex/plugin-api';

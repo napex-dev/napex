@@ -1,4 +1,4 @@
-// The project flags and where they come from: the flag registry, .napexrc files and the command line, layered into one ProjectFlags (docs/adr/0029).
+// The project flags and where they come from: the flag registry, .napexrc files and the command line, layered into one ProjectFlags (docs/explanation/design/project.md).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';

@@ -75,7 +75,7 @@ function runAs(rt: Interpreter, user: Value, loc: A.Loc, body: () => Completion)
   }
 }
 
-/** A DML statement hands its records, and an upsert's field as written, to the one static every statement saves through (docs/adr/0011). `others`: the records a merge merges. */
+/** A DML statement hands its records, and an upsert's field as written, to the one static every statement saves through (docs/explanation/design/data.md). `others`: the records a merge merges. */
 function dml(rt: Interpreter, s: A.DmlStmt, records: Value, others: Value): void {
   if (s.op === 'merge') return merge(rt, records, others, s.loc);
   // `as system` runs without the running user's permissions; `as user` is what a statement is (cases tests/Tst_DmlAccess, Tst_FieldAccess).

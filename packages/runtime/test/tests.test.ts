@@ -87,7 +87,7 @@ describe('runTests', () => {
   });
 });
 
-// Async jobs (docs/adr/0015). The org's behaviour is in tests/Tst_Future, Tst_Queueable, Tst_Batch, Tst_Schedule.
+// Async jobs (docs/explanation/design/tests.md). The org's behaviour is in tests/Tst_Future, Tst_Queueable, Tst_Batch, Tst_Schedule.
 describe('async jobs', () => {
   const JOBS = `public class Jobs {
   public static Boolean ran = false;

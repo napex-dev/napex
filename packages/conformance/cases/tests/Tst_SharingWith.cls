@@ -1,4 +1,4 @@
-// A test class declared with sharing: what its own queries see in runAs, and the standard objects Account, Contact and Task, whose defaults are the org's (docs/adr/0035).
+// A test class declared with sharing: what its own queries see in runAs, and the standard objects Account, Contact and Task, whose defaults are the org's (docs/explanation/design/access.md).
 // Observations are reported through Assert.fail so the recording carries them in the method's message.
 @IsTest
 private with sharing class Tst_SharingWith {

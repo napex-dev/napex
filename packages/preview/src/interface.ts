@@ -1,4 +1,4 @@
-// The preview's own interface, built from packages/preview/ui to packages/preview/dist. A clone builds it when it is missing or older than its source; the npm package holds it built (docs/adr/0059).
+// The preview's own interface, built from packages/preview/ui to packages/preview/dist. A clone builds it when it is missing or older than its source; the npm package holds it built (docs/explanation/design/preview.md).
 
 import { execFile } from 'node:child_process';
 import { existsSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';

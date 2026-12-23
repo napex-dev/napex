@@ -7,7 +7,7 @@ import { startTestLimits, stopTestLimits } from './limits.ts';
 export interface CalloutState {
   /** The HttpCalloutMock of Test.setMock; undefined if none was set, null if it was set to null. */
   mock: Value | undefined;
-  /** A live org's named mock class, made at the transaction's first callout (docs/adr/0051). */
+  /** A live org's named mock class, made at the transaction's first callout (docs/explanation/design/preview.md). */
   liveMock?: () => Value;
   /** Callouts made, per limit context: the method's, then Test.startTest's. */
   counts: number[];

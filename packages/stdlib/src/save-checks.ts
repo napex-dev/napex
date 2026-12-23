@@ -1,4 +1,4 @@
-// The save checks of a save attempt (docs/adr/0024): what each check is given, and the order the recordings pin for them.
+// The save checks of a save attempt (docs/explanation/design/saves.md): what each check is given, and the order the recordings pin for them.
 
 import type { NativeContext, SObjectDescribe } from '@napex/plugin-api';
 import type { StoredFields } from './order-of-execution/stored-row.ts';

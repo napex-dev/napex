@@ -1,4 +1,4 @@
-// Custom labels: reading `*.labels-meta.xml` from source folders (docs/adr/0008 keeps the mirror out of it).
+// Custom labels: reading `*.labels-meta.xml` from source folders (docs/explanation/design/project.md keeps the mirror out of it).
 
 import { PLATFORM_LABELS } from './platform-labels.ts';
 import type { SourceFolder } from '@napex/mirror';

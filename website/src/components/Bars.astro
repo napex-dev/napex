@@ -1,0 +1,20 @@
+---
+// The timed projects, the largest first.
+import { n, percent, projects, s } from '../lib/data.ts';
+const { count = projects.length, full = false } = Astro.props as { count?: number; full?: boolean };
+const longest = Math.max(...projects.map((project) => project.ms));
+---
+<table class:list={['bars', { full }]}>
+  <thead><tr><th>Project</th><th>Tests</th>{full && <th>Pass</th>}<th>Time</th>{full && <th>First run</th>}</tr></thead>
+  <tbody>
+    {projects.slice(0, count).map((project) => (
+      <tr>
+        <th scope="row"><a href={project.url}>{project.name}</a></th>
+        <td>{n(project.tests)}</td>
+        {full && <td>{percent(project.pass, project.tests)}</td>}
+        <td class="t"><i style={`--w:${project.ms / longest}`}></i><b>{s(project.ms)}</b></td>
+        {full && <td>{s(project.first)}</td>}
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,4 +1,4 @@
-// `napex test <TestClass[.method,method]>`: one test class, or some of its methods, as the org's test runner would (docs/adr/0013); several classes go to test-many.
+// `napex test <TestClass[.method,method]>`: one test class, or some of its methods, as the org's test runner would (docs/explanation/design/tests.md); several classes go to test-many.
 
 import pc from 'picocolors';
 import { assembleRun } from '@napex/project';

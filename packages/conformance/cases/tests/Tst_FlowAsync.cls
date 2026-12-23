@@ -1,4 +1,4 @@
-// The org runs no after-save flow's "Run Asynchronously" path or scheduled path in a test: the record of such a path is not there after Test.stopTest (the spec says it is: the recording wins, docs/adr/0022).
+// The org runs no after-save flow's "Run Asynchronously" path or scheduled path in a test: the record of such a path is not there after Test.stopTest (the spec says it is: the recording wins, docs/explanation/design/principles.md).
 @IsTest
 private class Tst_FlowAsync {
     static Integer tasks(String prefix, String name) {

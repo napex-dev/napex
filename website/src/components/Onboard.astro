@@ -1,0 +1,13 @@
+---
+// Copies the instructions that set an agent up with Napex. The icons are from Simple Icons (CC0).
+import claude from '../assets/agents/claude.svg?raw';
+import cursor from '../assets/agents/cursor.svg?raw';
+import openai from '../assets/agents/openai.svg?raw';
+import { AGENT } from '../lib/data.ts';
+const icons = [claude, cursor, openai].map((icon) => icon.replace('role="img"', 'aria-hidden="true"').replace(/<title>.*?<\/title>/, ''));
+---
+<button type="button" class="onboard" data-copy={AGENT}>
+  <i>{icons.map((icon) => <b set:html={icon} />)}</i>
+  <span data-label="Onboard your agent">Onboard your agent</span>
+  <svg class="sheets" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
+</button>

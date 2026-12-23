@@ -1,10 +1,10 @@
-// Platform Cache: Cache.Org, Cache.Session, their partitions, Cache.Visibility and the cache exceptions (cases cache/*, issue #184, docs/adr/0025).
+// Platform Cache: Cache.Org, Cache.Session, their partitions, Cache.Visibility and the cache exceptions (cases cache/*, issue #184, docs/explanation/design/project.md).
 // A partition exists when the project's source defines it (`*.cachePartition-meta.xml`). A cache type stores only when the partition allocates it capacity;
 // a type with none accepts every call, stores nothing and answers null, false and an empty key set, as the 0 MB org recorded (cache/001, 002).
 // Recorded (cases cache/001-013, the 0 MB org and the platform-cache variant): the argument checks and their messages, the unknown-partition and no-default-partition
 // errors, the names; in a storing partition a put keeps the reference it was given and get returns that same reference (no copy), overwriting replaces, there is no
 // item size limit in a 300 KB string, an anonymous run starts empty, a test method sees what its class's @TestSetup put and nothing another method put (tests/Tst_Cache),
-// and `isAvailable` is true for a session in a test. Judgment (docs/adr/0032): nothing is evicted or expires. `getCapacity` is 0.0 for a partition holding nothing; the
+// and `isAvailable` is true for a session in a test. Judgment (docs/explanation/design/principles.md): nothing is evicted or expires. `getCapacity` is 0.0 for a partition holding nothing; the
 // recording of a partition holding values (a percentage that does not follow the bytes put, cache/013) is a Gap.
 
 import {

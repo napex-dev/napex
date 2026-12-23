@@ -1,4 +1,4 @@
-// The org store's run layer: the records a run changed, with their indexes, and its versions: a mark costs nothing to take, a rollback what changed since (docs/adr/0026, 0055).
+// The org store's run layer: the records a run changed, with their indexes, and its versions: a mark costs nothing to take, a rollback what changed since (docs/explanation/design/data.md).
 
 import type { StoredRecord } from './record-store.ts';
 import { mastersOf, objectKey } from './record-seed.ts';

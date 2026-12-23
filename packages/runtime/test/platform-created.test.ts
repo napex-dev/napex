@@ -4,7 +4,7 @@ import { STANDARD, createdPlanFor, type PlatformFamily } from '@napex/stdlib';
 import { nativeContext } from '../../plugin-api/test/org-kit.ts';
 import { orgRuntime } from './org-runtime.ts';
 
-// Records a plan creates are saved by plans of their own (docs/adr/0027). The ContentVersion family is their first user; the conformance case order/004 is the evidence for what the org does.
+// Records a plan creates are saved by plans of their own (docs/explanation/design/saves.md). The ContentVersion family is their first user; the conformance case order/004 is the evidence for what the org does.
 
 const f = (name: string, extra: Partial<FieldDescribe> = {}): FieldDescribe => ({ name, type: 'string', nillable: true, ...extra });
 const document: SObjectDescribe = { name: 'ContentDocument', keyPrefix: '069', fields: [{ name: 'Id', type: 'id' }, f('Title'), f('LatestPublishedVersionId', { type: 'reference', referenceTo: ['ContentVersion'] }), f('ContentSize', { type: 'int' }), f('FileType'), f('FileExtension')] };

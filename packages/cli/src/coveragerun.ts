@@ -1,4 +1,4 @@
-// What `napex test` does for coverage (docs/adr/0056): reads its flags, takes the units of the opened project, and prints the report, the verdict on a minimum and the LCOV file.
+// What `napex test` does for coverage (docs/explanation/design/coverage.md): reads its flags, takes the units of the opened project, and prints the report, the verdict on a minimum and the LCOV file.
 
 import { join } from 'node:path';
 import { shownPath } from './shownpath.ts';

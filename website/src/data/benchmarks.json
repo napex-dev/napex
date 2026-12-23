@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-23",
+  "version": "0.1.1",
+  "machine": {
+    "cpu": "Apple M4 Pro",
+    "cores": 12,
+    "memory": 24,
+    "node": "v25.4.0"
+  },
+  "projects": [
+    {
+      "name": "NPSP",
+      "url": "https://github.com/SalesforceFoundation/NPSP",
+      "commit": "f5072b4",
+      "first": 18755,
+      "ms": 10171,
+      "pass": 3994,
+      "fail": 4,
+      "gaps": 1
+    },
+    {
+      "name": "EDA",
+      "url": "https://github.com/SalesforceFoundation/EDA",
+      "commit": "b311845",
+      "first": 6467,
+      "ms": 3289,
+      "pass": 2327,
+      "fail": 19,
+      "gaps": 11
+    },
+    {
+      "name": "NebulaLogger",
+      "url": "https://github.com/jongpie/NebulaLogger",
+      "commit": "b792ac8",
+      "first": 3447,
+      "ms": 1782,
+      "pass": 1447,
+      "fail": 1,
+      "gaps": 1
+    },
+    {
+      "name": "declarative-lookup-rollup-summaries",
+      "url": "https://github.com/SFDO-Community/declarative-lookup-rollup-summaries",
+      "commit": "823eb0a",
+      "first": 2940,
+      "ms": 1249,
+      "pass": 863,
+      "fail": 0,
+      "gaps": 0
+    },
+    {
+      "name": "fflib-apex-mocks",
+      "url": "https://github.com/apex-enterprise-patterns/fflib-apex-mocks",
+      "commit": "58fb017",
+      "first": 1288,
+      "ms": 665,
+      "pass": 484,
+      "fail": 0,
+      "gaps": 0
+    },
+    {
+      "name": "trigger-actions-framework",
+      "url": "https://github.com/mitchspano/trigger-actions-framework",
+      "commit": "22e2ea7",
+      "first": 1075,
+      "ms": 614,
+      "pass": 172,
+      "fail": 0,
+      "gaps": 0
+    },
+    {
+      "name": "SObjectFabricator",
+      "url": "https://github.com/mattaddy/SObjectFabricator",
+      "commit": "bdf66b2",
+      "first": 891,
+      "ms": 624,
+      "pass": 123,
+      "fail": 1,
+      "gaps": 0
+    },
+    {
+      "name": "ApexTestKit",
+      "url": "https://github.com/apexfarm/ApexTestKit",
+      "commit": "607e657",
+      "first": 1403,
+      "ms": 653,
+      "pass": 87,
+      "fail": 0,
+      "gaps": 0
+    }
+  ]
+}

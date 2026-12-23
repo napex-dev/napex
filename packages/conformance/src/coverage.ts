@@ -1,4 +1,4 @@
-// The coverage of a test case (`// coverage` in its header): the lines the org counted and covered per class and trigger, recorded beside the case and compared with a run's (docs/adr/0056).
+// The coverage of a test case (`// coverage` in its header): the lines the org counted and covered per class and trigger, recorded beside the case and compared with a run's (docs/explanation/design/coverage.md).
 
 import { writeFileSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';

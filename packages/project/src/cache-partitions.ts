@@ -1,4 +1,4 @@
-// Platform Cache partitions of source: reading `*.cachePartition-meta.xml` into the partitions a run can ask for (docs/adr/0025, docs/adr/0029).
+// Platform Cache partitions of source: reading `*.cachePartition-meta.xml` into the partitions a run can ask for (docs/explanation/design/project.md).
 
 import type { SourceTree } from '@napex/mirror';
 import type { CachePartition } from '@napex/plugin-api';

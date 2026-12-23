@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { put, runCli } from './cli-process.ts';
 
-// docs/adr/0056: `napex test --coverage`, `--min-coverage` and `--lcov`. Which lines count is recorded (conformance cases coverage/*).
+// docs/explanation/design/coverage.md: `napex test --coverage`, `--min-coverage` and `--lcov`. Which lines count is recorded (conformance cases coverage/*).
 
 const CLASSES = 'force-app/main/default/classes';
 const TRIGGERS = 'force-app/main/default/triggers';

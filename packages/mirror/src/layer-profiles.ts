@@ -1,4 +1,4 @@
-// The profile the org holds of the files of one name in several source folders: a profile deploy merges, so of each entry the file deployed last says (docs/adr/0041).
+// The profile the org holds of the files of one name in several source folders: a profile deploy merges, so of each entry the file deployed last says (docs/explanation/design/project.md).
 
 import type { SourceFolder } from './layer-files.ts';
 import { unmanagedTokens } from './namespace.ts';

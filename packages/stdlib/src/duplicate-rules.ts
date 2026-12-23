@@ -1,4 +1,4 @@
-// Save check: duplicate rules (docs/adr/0024, case dml/145). A blocking rule whose matching rule finds another record refuses the save with its alert text; what is not recorded or built stops the save.
+// Save check: duplicate rules (docs/explanation/design/saves.md, case dml/145). A blocking rule whose matching rule finds another record refuses the save with its alert text; what is not recorded or built stops the save.
 
 import { NotImplementedError, dayNumber, findField, parseFilterLogic, temporalOf, type DuplicateRule, type MatchingRule, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import type { StoredFields } from './order-of-execution/stored-row.ts';

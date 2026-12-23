@@ -15,7 +15,7 @@ import { apiVersionOf } from './setup-metadata-views.ts';
 /** What a project is made of: the source folders and the packages stubbed for it. `openProject` builds it from sfdx-project.json and the flags. */
 export interface ProjectConfig {
   sources: { path: string; namespace?: string }[];
-  /** Managed packages: their source is hidden, so they run as stubs and fakes (docs/adr/0007). */
+  /** Managed packages: their source is hidden, so they run as stubs and fakes (docs/explanation/design/project.md). */
   packages?: ManagedPackage[];
 }
 
@@ -39,7 +39,7 @@ export interface SourceClass {
   parseError: string | null;
 }
 
-/** A .trigger file of the project's sources (docs/adr/0016). */
+/** A .trigger file of the project's sources (docs/explanation/design/saves.md). */
 export interface SourceTrigger {
   kind: 'trigger';
   name: string;

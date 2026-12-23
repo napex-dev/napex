@@ -1,4 +1,4 @@
-// Platform layer, family Opportunities: IsClosed, IsWon, Probability and the forecast category of an Opportunity follow its StageName, by the OpportunityStage rows (docs/adr/0027).
+// Platform layer, family Opportunities: IsClosed, IsWon, Probability and the forecast category of an Opportunity follow its StageName, by the OpportunityStage rows (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                                     | Phase                        | Org setting | Case                      | Documentation                       |
 // | ------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------- | ------------------------- | ----------------------------------- |

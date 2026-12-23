@@ -1,4 +1,4 @@
-// Interpreter: user overloads the checker left undecided — chosen from the run-time values and what is known of the declared types (docs/adr/0006, 0046).
+// Interpreter: user overloads the checker left undecided — chosen from the run-time values and what is known of the declared types (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import { NotImplementedError, type Value } from '@napex/plugin-api';

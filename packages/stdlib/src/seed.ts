@@ -1,4 +1,4 @@
-// Seed data (docs/adr/0014): records a user exports from an org as CSV, one
+// Seed data (docs/explanation/design/data.md): records a user exports from an org as CSV, one
 // file per SObject, that a run sees as the org's existing data. Anonymous
 // Apex sees them; a test method sees them only with @IsTest(SeeAllData=true).
 
@@ -102,7 +102,7 @@ const TRUE = boolean(true);
 const FALSE = boolean(false);
 
 /**
- * Records of setup objects as the mirror holds them (docs/adr/0019): field API
+ * Records of setup objects as the mirror holds them (docs/explanation/design/project.md): field API
  * name to the REST API's JSON value. Columns of a type without a value type
  * yet (addresses, base64) are left out, as in seed files.
  */

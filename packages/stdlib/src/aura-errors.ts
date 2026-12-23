@@ -1,4 +1,4 @@
-// The body of the error a component gets from an @AuraEnabled method that threw (docs/adr/0051). None of it is recorded: the shapes are those public LWC code reads.
+// The body of the error a component gets from an @AuraEnabled method that threw (docs/explanation/design/preview.md). None of it is recorded: the shapes are those public LWC code reads.
 
 import { ApexException, NotImplementedError, type NativeContext } from '@napex/plugin-api';
 import type { AuraJson } from './aura-values.ts';

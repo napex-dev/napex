@@ -1,4 +1,4 @@
-// Flow runner: compiling a flow definition once into closures, kept by the definition for every run (docs/adr/0023).
+// Flow runner: compiling a flow definition once into closures, kept by the definition for every run (docs/explanation/design/language.md).
 
 import { childText, type FlowDefinition, type XmlNode } from '@napex/mirror';
 import type { FlowRunner } from '../flow-runner.ts';

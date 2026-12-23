@@ -1,4 +1,4 @@
-// What conformance cannot see of a coverage run (docs/adr/0056): whose hits a run returns, and which runs have none. Which lines count is recorded (cases coverage/*).
+// What conformance cannot see of a coverage run (docs/explanation/design/coverage.md): whose hits a run returns, and which runs have none. Which lines count is recorded (cases coverage/*).
 import { describe, expect, it } from 'vitest';
 import { linesThatCount, runtimeFactory } from '@napex/runtime';
 import { stdlib } from '@napex/stdlib';

@@ -1,4 +1,4 @@
-// DML against the run's in-memory org (docs/adr/0011, cases dml/*): insert,
+// DML against the run's in-memory org (docs/explanation/design/data.md, cases dml/*): insert,
 // update, upsert and delete, as statements and as Database methods, with
 // savepoints. The records a run inserts live in its run state, so every
 // anonymous script starts with an empty org, as a test method does. The save itself is the order of execution (order-of-execution/).
@@ -26,7 +26,7 @@ import { errorsOf, listOf, queryText, bindMap, resultValue, result, rowError, st
 
 import { orgStore, type Mark } from './org-store.ts';
 
-/** Reads the records of a call's argument and saves them: the verb is all a caller names (docs/adr/0028). */
+/** Reads the records of a call's argument and saves them: the verb is all a caller names (docs/explanation/design/saves.md). */
 export function dml(ctx: NativeContext, op: Verb, value: Value, allOrNone: boolean, options?: SaveOptions): RowResult[] {
   return saveChecked(ctx, { verb: op, rows: recordsOf(value), allOrNone, options });
 }

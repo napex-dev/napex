@@ -1,4 +1,4 @@
-// Roll-up summary fields (docs/adr/0022): a roll-up has no stored value; SOQL computes it from the child rows when it reads one.
+// Roll-up summary fields (docs/explanation/design/data.md): a roll-up has no stored value; SOQL computes it from the child rows when it reads one.
 
 import {
   Decimal,

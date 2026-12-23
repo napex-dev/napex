@@ -1,4 +1,4 @@
-// A batch job in a live org (docs/adr/0051): start, each scope's execute and finish are jobs of their own, so each is a transaction of its own. Not recorded.
+// A batch job in a live org (docs/explanation/design/preview.md): start, each scope's execute and finish are jobs of their own, so each is a transaction of its own. Not recorded.
 
 import type { ApexObject, NativeContext, Value } from '@napex/plugin-api';
 import type { JobProgress } from './async-jobs.ts';

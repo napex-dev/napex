@@ -1,4 +1,4 @@
-// Auto numbers and compile errors in a live org: the numbering over calls, failed calls, reload, reset and the record API (docs/adr/0051, 0052).
+// Auto numbers and compile errors in a live org: the numbering over calls, failed calls, reload, reset and the record API (docs/explanation/design/preview.md, docs/explanation/design/language.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

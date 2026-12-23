@@ -65,7 +65,7 @@ export function nativeBase(rt: Interpreter, cls: UserClass): NativeClass | undef
   const info = rt.world.info(cls);
   if (info.nativeBase === undefined) {
     const top = lineage(rt, cls).at(-1)!;
-    // A fake extends its package stub implicitly (docs/adr/0007).
+    // A fake extends its package stub implicitly (docs/explanation/design/project.md).
     const ext = top.decl.extends ?? top.stub;
     const native = ext ? rt.natives.findClass(ext.name) : undefined;
     if (ext && !native?.extensible) throw new NotImplementedError(`extending native class ${ext.name}`, ext.loc);
@@ -101,7 +101,7 @@ export function typeNames(rt: Interpreter, cls: UserClass): ReadonlySet<string> 
         visit(iface);
         continue;
       }
-      // A system interface, such as Queueable or Database.Batchable (docs/adr/0015).
+      // A system interface, such as Queueable or Database.Batchable (docs/explanation/design/tests.md).
       const native = rt.natives.findClass(i.name);
       if (!native) throw new NotImplementedError(`interface ${i.name} of ${c.name}`, i.loc);
       for (const n of rt.natives.typeNames(native)) names.add(n);

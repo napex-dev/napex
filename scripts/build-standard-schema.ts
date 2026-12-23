@@ -1,4 +1,4 @@
-// Maintainer script: builds the standard schema of an org variant at the scratch org's API version (docs/adr/0029).
+// Maintainer script: builds the standard schema of an org variant at the scratch org's API version (docs/explanation/design/project.md).
 //   node scripts/build-standard-schema.ts <scratch-org-alias> [variant]
 // Reads only. Refuses an org that is not a scratch org, or whose settings are not the variant's.
 // Writes packages/mirror/standard/<variant>/v<apiVersion>.json.gz and .manifest.json; commit both.

@@ -1,0 +1,26 @@
+name: Not implemented
+description: Napex stopped with "not implemented".
+labels: [enhancement, needs-triage]
+body:
+  - type: input
+    id: message
+    attributes:
+      label: Message
+      placeholder: "not implemented: Approval.isLocked(String)"
+    validations:
+      required: true
+  - type: textarea
+    id: apex
+    attributes:
+      label: Apex that shows it
+      description: As short as you can make it. No code, names or data from a customer's org.
+      render: apex
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Napex version
+      placeholder: 0.1.1
+    validations:
+      required: true

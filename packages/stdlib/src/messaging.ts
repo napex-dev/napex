@@ -182,7 +182,7 @@ function problem(ctx: NativeContext, m: MessageState): ErrorState | null {
   }
   if (m.orgWideEmailAddressId !== null) {
     if (!m.orgWideEmailAddressId.startsWith('0D2')) return error('INVALID_ID_FIELD', 'Invalid org-wide email address id.');
-    // An address among the visible OrgWideEmailAddress rows sends and counts like any send (docs/adr/0020).
+    // An address among the visible OrgWideEmailAddress rows sends and counts like any send (docs/explanation/design/principles.md).
     const owa = orgStore(ctx).records.get(m.orgWideEmailAddressId);
     if (!owa || owa.deleted || owa.describe.name.toLowerCase() !== 'orgwideemailaddress') return error('INVALID_ID_FIELD', 'Invalid org-wide email address id.');
     if (m.senderDisplayName !== null) throw what('sendEmail with an org-wide email address and a sender display name');
@@ -313,7 +313,7 @@ export const messagingPlugin = definePlugin({
       namespace: 'Messaging',
       instance: {
         isSuccess: { params: [], returns: 'Boolean', impl: (_c: NativeContext, self: Value) => boolean(stateOf<ResultState>(self).errors.length === 0) },
-        // Recorded in a one-off sandbox send (docs/adr/0020); a result with errors is not recorded.
+        // Recorded in a one-off sandbox send (docs/explanation/design/principles.md); a result with errors is not recorded.
         toString: {
           params: [],
           returns: 'String',

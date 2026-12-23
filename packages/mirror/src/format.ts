@@ -1,4 +1,4 @@
-// The schema format: the describe of an SObject as the standard schema, the source reader and the org reader (maintainer tooling) give it (docs/adr/0029). Schema only: no record data.
+// The schema format: the describe of an SObject as the standard schema, the source reader and the org reader (maintainer tooling) give it (docs/explanation/design/project.md). Schema only: no record data.
 // Custom metadata records are metadata, so they are in.
 
 import type { CustomMetadataRecord, FieldDescribe, PicklistValue, SObjectDescribe } from '@napex/plugin-api';
@@ -9,7 +9,7 @@ export interface MirrorIndex {
   from:
     | { org: string; apiVersion: string }
     | { source: string }
-    /** The standard schema Napex ships for an org variant (docs/adr/0029). */
+    /** The standard schema Napex ships for an org variant (docs/explanation/design/project.md). */
     | { standard: string; apiVersion: string };
   builtAt: string;
   /**
@@ -21,19 +21,19 @@ export interface MirrorIndex {
   objects: { name: string; keyPrefix?: string; custom?: true }[];
   /** Custom metadata types the store holds records of. */
   customMetadata: string[];
-  /** Setup objects the store holds records of (docs/adr/0019). */
+  /** Setup objects the store holds records of (docs/explanation/design/project.md). */
   records?: string[];
   /** The org's My Domain host (`acme.my.salesforce.com`), which `Url.getOrgDomainUrl()` answers from. Built from an org only. */
   orgDomain?: string;
   /** The Id of the user the mirror was built as: the org's own rows that name that user stand for the running user. */
   runningUser?: string;
-  /** The org settings that have a value (docs/adr/0027). Missing in a mirror built before they were read; a setting not listed is unread. */
+  /** The org settings that have a value (docs/explanation/design/saves.md). Missing in a mirror built before they were read; a setting not listed is unread. */
   settings?: Partial<Record<OrgSetting, boolean>>;
 }
 
 /**
  * types.json: the Apex type names an org has besides its SObjects. With a
- * complete mirror they make "Invalid type" certain (docs/adr/0009).
+ * complete mirror they make "Invalid type" certain (docs/explanation/design/language.md).
  */
 export interface ApexTypeNames {
   /** Platform namespace → its types (`System` → `String`, `Messaging` → `SingleEmailMessage`). */
@@ -45,7 +45,7 @@ export interface ApexTypeNames {
 /** A shape of the plugin API whose label is always there, as every stored object's and field's is. */
 type Labelled<T extends { label?: string }> = T & Required<Pick<T, 'label'>>;
 
-/** objects/<Name>.json: the describe (the plugin API's shapes, docs/adr/0042) and the facts only the project schema build reads. */
+/** objects/<Name>.json: the describe (the plugin API's shapes, docs/explanation/design/project.md) and the facts only the project schema build reads. */
 export interface SObjectSchema extends Labelled<SObjectDescribe<FieldSchema>> {
   /** Read from source: tasks and events may name a record of this object as their WhatId (enableActivities). */
   activities?: true;
@@ -80,13 +80,13 @@ export interface Mirror {
   customMetadata: Map<string, CustomMetadataRecord[]>;
   /** Built from an org only. */
   apexTypes?: ApexTypeNames;
-  /** Setup object → its records, as a test sees them without SeeAllData (docs/adr/0019). Built from an org only. */
+  /** Setup object → its records, as a test sees them without SeeAllData (docs/explanation/design/project.md). Built from an org only. */
   records?: Map<string, CustomMetadataRecord[]>;
   /** The org's My Domain host. Built from an org only. */
   orgDomain?: string;
   /** The Id of the user that built the mirror (see MirrorIndex.runningUser). */
   runningUser?: string;
-  /** The org settings (docs/adr/0027), each true, false or unread. */
+  /** The org settings (docs/explanation/design/saves.md), each true, false or unread. */
   settings?: OrgSettings;
 }
 
@@ -116,7 +116,7 @@ export const SETUP_OBJECTS = [
 
 /**
  * Setup objects the mirror keeps only some rows of, as a SOQL condition. `$USER` is the building user's Id.
- * PermissionSetAssignment: the user's own; SetupEntityAccess: the custom permission grants (docs/adr/0019).
+ * PermissionSetAssignment: the user's own; SetupEntityAccess: the custom permission grants (docs/explanation/design/project.md).
  */
 export const SETUP_FILTERS: Record<string, string> = {
   PermissionSetAssignment: "AssigneeId = '$USER'",

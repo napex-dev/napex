@@ -1,4 +1,4 @@
-// Flow formulas: a flow's formula or entry condition written with merge fields (`{!$Record.Amount__c}`), evaluated by the formula engine over a record (docs/adr/0021). A merge field may also name another formula of the flow (inlined) or read `$Flow.CurrentDate` / `CurrentDateTime`.
+// Flow formulas: a flow's formula or entry condition written with merge fields (`{!$Record.Amount__c}`), evaluated by the formula engine over a record (docs/explanation/design/data.md). A merge field may also name another formula of the flow (inlined) or read `$Flow.CurrentDate` / `CurrentDateTime`.
 
 import { MS_PER_DAY, NotImplementedError, sobjectOf, type FieldDescribe, type FlowFormula, type FlowFormulaType, type NativeContext, type SObjectDescribe } from '@napex/plugin-api';
 import type { StoredFields } from './order-of-execution/stored-row.ts';

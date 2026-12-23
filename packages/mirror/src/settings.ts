@@ -1,4 +1,4 @@
-// The org settings the platform layer reads (docs/adr/0027): one typed value, each setting true, false or unread; read from the describe or the org's settings metadata.
+// The org settings the platform layer reads (docs/explanation/design/saves.md): one typed value, each setting true, false or unread; read from the describe or the org's settings metadata.
 
 import { ORG_SETTINGS, unreadSettings, type OrgSetting, type OrgSettings } from '@napex/plugin-api';
 import { childText, parseXml } from './xml.ts';

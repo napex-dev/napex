@@ -84,11 +84,11 @@ export type StaticTypes = WeakMap<A.Expr, StaticType>;
 
 /**
  * The method or constructor a call takes, by its `CallExpr`, `NewExpr` or `CtorCallExpr`; a call the checker cannot decide has none,
- * and the interpreter chooses from the run-time values (docs/adr/0046).
+ * and the interpreter chooses from the run-time values (docs/explanation/design/language.md).
  */
 export type Choices = WeakMap<A.Expr, A.MethodDecl | A.ConstructorDecl>;
 
-/** A field the code reads or writes on an object whose describe does not list it, noted whether or not the org's message for it is known (docs/adr/0029). */
+/** A field the code reads or writes on an object whose describe does not list it, noted whether or not the org's message for it is known (docs/explanation/design/project.md). */
 export interface MissingField {
   object: string;
   field: string;
@@ -102,7 +102,7 @@ export interface CheckResult {
   problems: CompileProblem[];
   /** The fields the schema lacks that the code reaches, for `napex check`; a run reports only the problems. */
   missingFields: MissingField[];
-  /** The native members the code uses and the registry lacks, for `napex gaps` (docs/adr/0049). */
+  /** The native members the code uses and the registry lacks, for `napex gaps` (docs/explanation/design/language.md). */
   nativeUse: NativeUse;
   types: StaticTypes;
   choices: Choices;

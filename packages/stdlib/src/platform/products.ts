@@ -1,4 +1,4 @@
-// Platform layer, family Products: a line item fills its TotalPrice, makes its product's default schedules when product schedules are on, and moves its Opportunity's Amount (docs/adr/0027).
+// Platform layer, family Products: a line item fills its TotalPrice, makes its product's default schedules when product schedules are on, and moves its Opportunity's Amount (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                          | Phase               | Org setting      | Case                        | Documentation                                   |
 // | -------------------------------------------------------------------------------------------------- | ------------------- | ---------------- | --------------------------- | ----------------------------------------------- |

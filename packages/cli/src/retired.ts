@@ -1,4 +1,4 @@
-// What a run refuses before it starts: the commands and flags the setup of docs/adr/0029 retired.
+// What a run refuses before it starts: the commands and flags the setup of docs/explanation/design/project.md retired.
 
 /** The line that says what replaced a retired command or flag in `argv`, or undefined when none is used. */
 export function retired(argv: string[], words: string[]): string | undefined {

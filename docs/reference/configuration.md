@@ -1,0 +1,103 @@
+# Configuration
+
+Napex works without a config file. When your org differs from a new scratch org, say so with a flag.
+
+## `.napexrc`
+
+Put the flags you always use in a `.napexrc` next to `sfdx-project.json`, one per line:
+
+```
+# .napexrc
+--person-accounts
+--enhanced-email=off
+--locale da_DK
+--timezone Europe/Copenhagen
+--seed org-data
+```
+
+- It takes every flag on this page, and `--seed`, `--jobs`, `--target-org` and `--allow-gaps`.
+- A flag on the command line wins over the file.
+- Your own defaults can go in `~/.napexrc`. The project's file wins over it.
+- Paths are relative to the file. `NAPEX_NO_RC=1` ignores every file.
+
+## Project flags
+
+`test`, `run`, `preview`, `gaps`, `check` and `fake` take these.
+
+### Your org
+
+A switch is on when you name it. Add `=off` to turn it off.
+
+| Flag | What it says |
+| --- | --- |
+| `--person-accounts` | Person Accounts is on |
+| `--contacts-to-multiple-accounts` | A contact can belong to several accounts. Not together with `--person-accounts` |
+| `--enhanced-email` | Enhanced Email. On by default |
+| `--product-schedules` | Product schedules are on |
+| `--middle-names` | Contact, Lead and User have a `MiddleName` |
+| `--default-duplicate-rules` | The duplicate rules a new org starts with |
+| `--locale <da_DK>` | Default: `en_US` |
+| `--timezone <Europe/Copenhagen>` | Default: `GMT` |
+| `--key-prefix <Object__c>=<abc>` | The Id prefix your org gave an object. Repeatable |
+| `--multi-currency` | Not supported yet: every save is a Gap |
+| `--currency <DKK>` | Has no effect yet |
+
+### The running user
+
+Code runs as a System Administrator named `test-user@example.com`.
+
+| Flag | What it sets |
+| --- | --- |
+| `--user-name <name>` | Username and email |
+| `--role <name>` | Role |
+| `--assign-perms <a,b>` | Permission sets |
+| `--assign-psg <a,b>` | Permission set groups |
+
+Roles and permission sets come from your source. Without `--assign-perms`, Napex uses `apexTestAccess.permissionSets` in `sfdx-project.json`.
+
+### Code and packages
+
+| Flag | What it loads |
+| --- | --- |
+| `--source <namespace>=<folder>` | A library under a namespace. Repeatable |
+| `--source =<folder>` | More of your own metadata, from outside `packageDirectories` |
+| `--package <file>` | A managed package's [signatures](../how-to/fake-a-managed-package.md). Repeatable |
+| `--fakes <dir>` | Your fakes of package classes |
+
+Repeatable flags add up across files. On the command line they replace what the files say.
+
+## Seed data
+
+`SeeAllData=true` tests, scripts and the preview can read existing records. Give them a folder of CSV files, as `sf data export` writes them:
+
+```
+org-data/
+├── Account.csv
+└── Contact.csv
+```
+
+```sh
+napex run script.apex --seed org-data
+```
+
+- Headers are field API names.
+- Rows without an `Id` get one.
+- A wrong field or value stops the run and names the file and row.
+
+> [!WARNING]
+> Seed data is usually real org data. Keep the folder **out of git**.
+
+## Schema
+
+Napex ships with Salesforce's standard objects and fields, for the `sourceApiVersion` in `sfdx-project.json`. Your own objects, fields, record types and custom metadata are added from your source.
+
+Anything that exists only in your org is unknown to Napex. [`napex check`](cli/check.md) lists it.
+
+## Cache
+
+Napex remembers parsed files in `~/.cache/napex/`, never in your project. You can delete it at any time.
+
+| Variable | What it does |
+| --- | --- |
+| `NAPEX_CACHE_DIR` | Moves the cache |
+| `NAPEX_NO_CACHE=1` | Runs without it |

@@ -1,4 +1,4 @@
-// The org store's interface: a frozen seed layer shared by every run, a run layer of what the run changed, merged on read (docs/adr/0026).
+// The org store's interface: a frozen seed layer shared by every run, a run layer of what the run changed, merged on read (docs/explanation/design/data.md).
 
 import { datetimeValue, idSuffix, nowMs, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import { autoNumberCounter, keepAutoNumbers } from './auto-number.ts';

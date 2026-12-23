@@ -1,0 +1,33 @@
+# Releasing
+
+For maintainers: the npm package, and how a version gets out.
+
+## The package
+
+`npm run build:package` packs `napex`, the one npm package ([docs/explanation/design/distribution.md](../explanation/design/distribution.md)), and prints the tarball's path. A new file that is read at run time and is not under a package's `src/` is listed in `scripts/build-package.mjs`.
+
+`npm test` builds it and runs it outside the repo. To run the CLI tests against an install of your own, name its folder: `NAPEX_CLI=<folder>/node_modules/@napex/cli npx vitest run packages/cli/test`.
+
+## A release
+
+A release is one pushed version tag, which starts [release.yml](../../.github/workflows/release.yml).
+
+1. In a pull request, set the new version with `npm version <version> --no-git-tag-version`. While the version is `0.x`, a breaking change raises the middle number (`0.1.3` to `0.2.0`), and anything else raises the last one.
+2. Merge it.
+3. Tag the merged commit on `main` and push the tag: `git tag v<version> && git push origin v<version>`.
+
+The workflow runs all checks, on Linux and on Windows, packs the package, installs it in an empty folder and tests that install. Only then does it publish that same tarball, through npm's [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored anywhere. A tag that does not match the version stops it, and it publishes from `napex-dev/napex` only.
+
+For a dry run, which does everything but publish, run the Release workflow by hand (Actions → Release → Run workflow, or `gh workflow run release.yml`).
+
+Once the package is out, the workflow makes the GitHub release, with the tarball and notes from the merged pull requests. Their labels sort them (`.github/release.yml`).
+
+### Setting up trusted publishing
+
+This is done once. npm takes a trusted publisher only for a package that exists, so the first version is published by hand:
+
+1. Run a dry run on the commit to be released, download its tarball (`gh run download <run-id> --name package`), and publish that file: `npm login`, then `npm publish ./napex-cli-<version>.tgz --access public`.
+2. In the package's settings on npmjs.com, add a trusted publisher for GitHub Actions: organization `napex-dev`, repository `napex`, workflow filename `release.yml`, no environment. Under allowed actions, select `npm publish`: a new publisher is otherwise allowed only to stage a release. npm drops a publisher that has not published within 2 days of being added; add it again then.
+3. Once a tag has published, set the package's publishing access to "Require two-factor authentication and disallow tokens".
+
+The tag of the hand-published version can be pushed afterwards: the workflow leaves a version alone that npm already has from the same tarball.

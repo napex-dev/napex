@@ -1,4 +1,4 @@
-// What `napex check --fetch-missing` does: retrieves the metadata a check found missing from an org into source folders, behind a Retriever so tests never reach an org (docs/adr/0029).
+// What `napex check --fetch-missing` does: retrieves the metadata a check found missing from an org into source folders, behind a Retriever so tests never reach an org (docs/explanation/design/project.md).
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

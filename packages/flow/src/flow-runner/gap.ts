@@ -1,4 +1,4 @@
-// Flow runner: gaps, the closures an unbuilt construct compiles to and the error they raise when reached (docs/adr/0023 rule 6).
+// Flow runner: gaps, the closures an unbuilt construct compiles to and the error they raise when reached (docs/explanation/design/language.md rule 6).
 
 import { NotImplementedError } from '@napex/plugin-api';
 import type { Element, Frame } from './compiled.ts';

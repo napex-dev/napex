@@ -1,4 +1,4 @@
-// Zero-config opening: finds sfdx-project.json, reads its package directories as the source folders, and builds the project schema, the standard schema with the source on top (docs/adr/0029).
+// Zero-config opening: finds sfdx-project.json, reads its package directories as the source folders, and builds the project schema, the standard schema with the source on top (docs/explanation/design/project.md).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -25,11 +25,11 @@ const DEFAULT_RULES = join(dirname(fileURLToPath(import.meta.url)), '..', 'defau
 
 /** What a run is told on the command line; the entry point of every flag a later ticket adds. */
 export interface ProjectFlags extends UserFlags {
-  /** The org variant whose standard schema the run reads (docs/adr/0029); `default` when not named. Internal: no command line or .napexrc flag sets it, the setting flags choose the variant. */
+  /** The org variant whose standard schema the run reads (docs/explanation/design/project.md); `default` when not named. Internal: no command line or .napexrc flag sets it, the setting flags choose the variant. */
   variant?: string;
   /** Source folders given on the command line or in .napexrc, with the namespace a library's classes load under; absolute, or `~/`. */
   sources?: { path: string; namespace?: string }[];
-  /** Org settings the command line or .napexrc states; every other setting has the variant's value (docs/adr/0027). */
+  /** Org settings the command line or .napexrc states; every other setting has the variant's value (docs/explanation/design/saves.md). */
   settings?: Partial<Record<OrgSetting, boolean>>;
   /** `--currency DKK`: the org's currency (`--locale` and `--timezone` are UserFlags, as the User row has them too). */
   currency?: string;
@@ -37,7 +37,7 @@ export interface ProjectFlags extends UserFlags {
   defaultDuplicateRules?: boolean;
   /** The org has middle names on: Contact, Lead and User have MiddleName. An org enables them in its name settings, which a new org does not and source of an app seldom holds. */
   middleNames?: boolean;
-  /** Package signature files, from `napex package add --output`: each loads as stubs (docs/adr/0007); absolute, or `~/`. */
+  /** Package signature files, from `napex package add --output`: each loads as stubs (docs/explanation/design/project.md); absolute, or `~/`. */
   packages?: string[];
   /** A folder of Apex fakes, one subfolder per package namespace (`<fakes>/<ns>`); absolute, or `~/`. */
   fakes?: string;

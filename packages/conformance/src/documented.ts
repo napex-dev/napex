@@ -1,4 +1,4 @@
-// The documented outcome of a case: what Salesforce's documentation says the script does, with the page that says it, for a case no org has recorded (docs/adr/0048).
+// The documented outcome of a case: what Salesforce's documentation says the script does, with the page that says it, for a case no org has recorded (docs/explanation/design/principles.md).
 
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';

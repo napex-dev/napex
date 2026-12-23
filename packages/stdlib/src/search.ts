@@ -1,5 +1,5 @@
 // SOSL: Test.setFixedSearchResults and Search.query (cases tests/Tst_Sosl). In a test a search returns nothing, or
-// the fixed Ids, as the org does; outside a test only the recorded shape (below) is answered, the rest is a gap (docs/adr/0022).
+// the fixed Ids, as the org does; outside a test only the recorded shape (below) is answered, the rest is a gap (docs/explanation/design/principles.md).
 
 import { ApexException, NotImplementedError, definePlugin, type NativeContext, type SoslSearch, type Value } from '@napex/plugin-api';
 import { inSystemMode, inUserMode, systemByVersion } from './access-mode.ts';

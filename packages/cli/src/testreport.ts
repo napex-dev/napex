@@ -6,7 +6,7 @@ import type { ClassResult, RunSummary } from './testrun.ts';
 
 const ms = (n: number) => pc.dim(n < 1000 ? `${n} ms` : `${(n / 1000).toFixed(1)} s`);
 
-/** A failure the org gives a user without the permission: a refused object or fields (docs/adr/0034, 0036). */
+/** A failure the org gives a user without the permission: a refused object or fields (docs/explanation/design/access.md). */
 const ACCESS_DENIED = /Access to entity '|fields being inaccessible|insufficient access rights on object/;
 
 /** What to try, printed once after a run in which a test failed for lack of access: give the running user the permissions the org's has. */

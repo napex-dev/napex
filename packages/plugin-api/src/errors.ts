@@ -33,7 +33,7 @@ export class ApexException extends Error {
   /**
    * The Apex exception object. Set by `throw` in Apex code; for exceptions
    * raised by native code the runtime creates it when a catch clause needs it
-   * (docs/adr/0005). Native code never sets it.
+   * (docs/explanation/design/language.md). Native code never sets it.
    */
   object?: ApexObject;
 

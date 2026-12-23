@@ -1,4 +1,4 @@
-// The org settings a save plan can depend on (docs/adr/0027): their names and the typed value that carries them. The mirror reads them, the save reads the value.
+// The org settings a save plan can depend on (docs/explanation/design/saves.md): their names and the typed value that carries them. The mirror reads them, the save reads the value.
 
 /** Every setting Napex knows, one per line. */
 export const ORG_SETTINGS = [

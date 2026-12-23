@@ -1,4 +1,4 @@
-// Roll-up summary fields' definitions from an org (docs/adr/0022). The describe says only `calculated: true` for a
+// Roll-up summary fields' definitions from an org (docs/explanation/design/data.md). The describe says only `calculated: true` for a
 // roll-up; the Tooling API's CustomField.Metadata has summaryForeignKey, summaryOperation, summarizedField
 // and summaryFilterItems. Metadata is read one field at a time, so only roll-up candidates are fetched, in composite batches.
 

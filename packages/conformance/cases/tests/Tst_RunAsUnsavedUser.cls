@@ -1,5 +1,5 @@
 // runAs of a User that was never inserted, with the profile named by a reference, as the SOQL Lib tests do (`Profile = new Profile(Name = 'Minimum Access - Salesforce')`):
-// what that user may save and read of Task, and what a user mode query or stripInaccessible does to Task.Type (docs/adr/0034, 0035).
+// what that user may save and read of Task, and what a user mode query or stripInaccessible does to Task.Type (docs/explanation/design/access.md).
 // Task.Type is hidden from every user of this org, so no save here sets it.
 // Observations are reported through Assert.fail so the recording carries them in the method's message.
 @IsTest

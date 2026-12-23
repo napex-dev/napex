@@ -1,0 +1,449 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 483" role="img" aria-label="A terminal runs napex test --all on NPSP: 3994 pass · 4 fail · 1 not implemented  9.6 s">
+<style>
+text{font:14px ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;fill:#F6F6F2;white-space:pre}
+.title{font:500 13px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;fill:#A3A499}
+.ok{fill:#6FC598}.bad{fill:#FF8573}.gap{fill:#E0B566}.mute{fill:#A3A499}.strong{fill:#F6F6F2;font-weight:700}
+.l,.view{animation-duration:18456ms;animation-timing-function:step-end;animation-iteration-count:infinite}
+.view{transform:translateY(-8924px);animation-name:view}
+@keyframes view{0%{transform:none}37.711%{transform:translateY(-23px)}37.874%{transform:translateY(-46px)}38.687%{transform:translateY(-69px)}39.825%{transform:translateY(-92px)}40.800%{transform:translateY(-115px)}40.962%{transform:translateY(-161px)}41.125%{transform:translateY(-184px)}41.775%{transform:translateY(-207px)}42.588%{transform:translateY(-230px)}43.726%{transform:translateY(-253px)}43.888%{transform:translateY(-299px)}44.051%{transform:translateY(-322px)}44.213%{transform:translateY(-345px)}45.189%{transform:translateY(-368px)}46.001%{transform:translateY(-414px)}46.327%{transform:translateY(-460px)}46.489%{transform:translateY(-483px)}47.302%{transform:translateY(-506px)}48.115%{transform:translateY(-552px)}48.440%{transform:translateY(-598px)}48.765%{transform:translateY(-621px)}49.415%{transform:translateY(-644px)}49.903%{transform:translateY(-667px)}50.228%{transform:translateY(-690px)}50.390%{transform:translateY(-713px)}50.553%{transform:translateY(-759px)}51.041%{transform:translateY(-782px)}51.528%{transform:translateY(-805px)}51.853%{transform:translateY(-874px)}52.016%{transform:translateY(-897px)}52.178%{transform:translateY(-920px)}52.991%{transform:translateY(-966px)}53.154%{transform:translateY(-1012px)}53.316%{transform:translateY(-1035px)}53.641%{transform:translateY(-1081px)}54.292%{transform:translateY(-1104px)}54.454%{transform:translateY(-1127px)}54.617%{transform:translateY(-1150px)}54.942%{transform:translateY(-1173px)}55.104%{transform:translateY(-1219px)}55.592%{transform:translateY(-1265px)}55.754%{transform:translateY(-1288px)}56.242%{transform:translateY(-1357px)}56.567%{transform:translateY(-1426px)}56.730%{transform:translateY(-1449px)}57.055%{transform:translateY(-1472px)}57.217%{transform:translateY(-1518px)}57.380%{transform:translateY(-1564px)}57.542%{transform:translateY(-1587px)}58.030%{transform:translateY(-1702px)}58.355%{transform:translateY(-1725px)}58.680%{transform:translateY(-1771px)}58.843%{transform:translateY(-1817px)}59.005%{transform:translateY(-1840px)}59.168%{transform:translateY(-1863px)}59.331%{transform:translateY(-1886px)}59.493%{transform:translateY(-1955px)}59.656%{transform:translateY(-2001px)}59.981%{transform:translateY(-2047px)}60.143%{transform:translateY(-2093px)}60.306%{transform:translateY(-2116px)}60.468%{transform:translateY(-2185px)}60.631%{transform:translateY(-2231px)}60.793%{transform:translateY(-2277px)}60.956%{transform:translateY(-2346px)}61.119%{transform:translateY(-2438px)}61.281%{transform:translateY(-2507px)}61.444%{transform:translateY(-2576px)}61.606%{transform:translateY(-2668px)}61.769%{transform:translateY(-2714px)}61.931%{transform:translateY(-2852px)}62.094%{transform:translateY(-2921px)}62.256%{transform:translateY(-3036px)}62.419%{transform:translateY(-3174px)}62.582%{transform:translateY(-3312px)}62.744%{transform:translateY(-3404px)}62.907%{transform:translateY(-3542px)}63.069%{transform:translateY(-3703px)}63.232%{transform:translateY(-3887px)}63.394%{transform:translateY(-4002px)}63.557%{transform:translateY(-4209px)}63.719%{transform:translateY(-4508px)}63.882%{transform:translateY(-4784px)}64.044%{transform:translateY(-5198px)}64.207%{transform:translateY(-5704px)}64.370%{transform:translateY(-6417px)}64.532%{transform:translateY(-7636px)}64.695%{transform:translateY(-8809px)}64.857%{transform:translateY(-8924px)}}
+@keyframes l2{0%{opacity:0}14.599%{opacity:1}}.l2{animation-name:l2}
+@keyframes l4{0%{opacity:0}27.303%{opacity:1}}.l4{animation-name:l4}
+@keyframes l5{0%{opacity:0}27.508%{opacity:1}}.l5{animation-name:l5}
+@keyframes l6{0%{opacity:0}27.551%{opacity:1}}.l6{animation-name:l6}
+@keyframes l7{0%{opacity:0}27.576%{opacity:1}}.l7{animation-name:l7}
+@keyframes l8{0%{opacity:0}27.860%{opacity:1}}.l8{animation-name:l8}
+@keyframes l9{0%{opacity:0}32.906%{opacity:1}}.l9{animation-name:l9}
+@keyframes l10{0%{opacity:0}33.096%{opacity:1}}.l10{animation-name:l10}
+@keyframes l11{0%{opacity:0}33.656%{opacity:1}}.l11{animation-name:l11}
+@keyframes l12{0%{opacity:0}33.756%{opacity:1}}.l12{animation-name:l12}
+@keyframes l13{0%{opacity:0}33.757%{opacity:1}}.l13{animation-name:l13}
+@keyframes l14{0%{opacity:0}35.523%{opacity:1}}.l14{animation-name:l14}
+@keyframes l15{0%{opacity:0}37.476%{opacity:1}}.l15{animation-name:l15}
+@keyframes l16{0%{opacity:0}37.550%{opacity:1}}.l16{animation-name:l16}
+@keyframes c0{0%{opacity:0}3.793%{opacity:1}}.c0{animation-name:c0}
+@keyframes c1{0%{opacity:0}4.165%{opacity:1}}.c1{animation-name:c1}
+@keyframes c2{0%{opacity:0}4.538%{opacity:1}}.c2{animation-name:c2}
+@keyframes c3{0%{opacity:0}4.910%{opacity:1}}.c3{animation-name:c3}
+@keyframes c4{0%{opacity:0}5.283%{opacity:1}}.c4{animation-name:c4}
+@keyframes c5{0%{opacity:0}5.655%{opacity:1}}.c5{animation-name:c5}
+@keyframes c6{0%{opacity:0}6.028%{opacity:1}}.c6{animation-name:c6}
+@keyframes c7{0%{opacity:0}6.400%{opacity:1}}.c7{animation-name:c7}
+@keyframes c8{0%{opacity:0}6.773%{opacity:1}}.c8{animation-name:c8}
+@keyframes c9{0%{opacity:0}7.145%{opacity:1}}.c9{animation-name:c9}
+@keyframes c10{0%{opacity:0}7.518%{opacity:1}}.c10{animation-name:c10}
+@keyframes c11{0%{opacity:0}7.890%{opacity:1}}.c11{animation-name:c11}
+@keyframes c12{0%{opacity:0}8.263%{opacity:1}}.c12{animation-name:c12}
+@keyframes c13{0%{opacity:0}8.635%{opacity:1}}.c13{animation-name:c13}
+@keyframes c14{0%{opacity:0}9.008%{opacity:1}}.c14{animation-name:c14}
+@keyframes c15{0%{opacity:0}9.380%{opacity:1}}.c15{animation-name:c15}
+@media (prefers-reduced-motion:reduce){.l,.view{animation:none}}
+</style>
+<clipPath id="screen"><rect y="44" width="860" height="415"/></clipPath>
+<rect x=".5" y=".5" width="859" height="482" rx="12" fill="#1B1C16" stroke="#3A3B32"/>
+<path d="M1 44H859" stroke="#2B2C24"/>
+<circle cx="22" cy="22" r="6" fill="#FF5F57"/><circle cx="42" cy="22" r="6" fill="#FEBC2E"/><circle cx="62" cy="22" r="6" fill="#28C840"/>
+<text class="title" x="430" y="27" text-anchor="middle">NPSP</text>
+<g clip-path="url(#screen)"><g class="view">
+<text x="24" y="82" xml:space="preserve"><tspan class="mute">$ </tspan><tspan class="l c0">n</tspan><tspan class="l c1">a</tspan><tspan class="l c2">p</tspan><tspan class="l c3">e</tspan><tspan class="l c4">x</tspan><tspan class="l c5"> </tspan><tspan class="l c6">t</tspan><tspan class="l c7">e</tspan><tspan class="l c8">s</tspan><tspan class="l c9">t</tspan><tspan class="l c10"> </tspan><tspan class="l c11">-</tspan><tspan class="l c12">-</tspan><tspan class="l c13">a</tspan><tspan class="l c14">l</tspan><tspan class="l c15">l</tspan></text>
+<text xml:space="preserve" class="l l2" x="24" y="128"><tspan class="mute"> test  396 classes, 6 workers</tspan></text>
+<text xml:space="preserve" class="l l4" x="24" y="174"> <tspan class="ok">✓</tspan> BDI_AdditionalObjectService_TEST<tspan class="mute">  10 pass · 0 fail · 0 not implemented  2.0 s</tspan></text>
+<text xml:space="preserve" class="l l5" x="24" y="197"> <tspan class="ok">✓</tspan> BDI_Donations_TEST<tspan class="mute">  34 pass · 0 fail · 0 not implemented  2.1 s</tspan></text>
+<text xml:space="preserve" class="l l6" x="24" y="220"> <tspan class="ok">✓</tspan> RD2_OpportunityEvaluationService_TEST<tspan class="mute">  60 pass · 0 fail · 0 not implemented  2.1 s</tspan></text>
+<text xml:space="preserve" class="l l7" x="24" y="243"> <tspan class="ok">✓</tspan> BDI_DataImport_TEST2<tspan class="mute">  41 pass · 0 fail · 0 not implemented  2.1 s</tspan></text>
+<text xml:space="preserve" class="l l8" x="24" y="266"> <tspan class="ok">✓</tspan> ADDR_Addresses_TEST<tspan class="mute">  49 pass · 0 fail · 0 not implemented  2.1 s</tspan></text>
+<text xml:space="preserve" class="l l9" x="24" y="289"> <tspan class="ok">✓</tspan> RD2_OpportunityEvaluation_TEST<tspan class="mute">  42 pass · 0 fail · 0 not implemented  931 ms</tspan></text>
+<text xml:space="preserve" class="l l10" x="24" y="312"> <tspan class="ok">✓</tspan> RD2_DataMigration_TEST<tspan class="mute">  64 pass · 0 fail · 0 not implemented  1.0 s</tspan></text>
+<text xml:space="preserve" class="l l11" x="24" y="335"> <tspan class="ok">✓</tspan> BDI_DataImport_TEST<tspan class="mute">  39 pass · 0 fail · 0 not implemented  1.1 s</tspan></text>
+<text xml:space="preserve" class="l l12" x="24" y="358"> <tspan class="ok">✓</tspan> RLLP_OppRollup_TEST<tspan class="mute">  35 pass · 0 fail · 0 not implemented  1.1 s</tspan></text>
+<text xml:space="preserve" class="l l13" x="24" y="381"> <tspan class="ok">✓</tspan> TDTM_DMLgt200_TEST<tspan class="mute">  10 pass · 0 fail · 0 not implemented  3.2 s</tspan></text>
+<text xml:space="preserve" class="l l14" x="24" y="404"> <tspan class="ok">✓</tspan> BDI_Donations_TEST3<tspan class="mute">  33 pass · 0 fail · 0 not implemented  1.5 s</tspan></text>
+<text xml:space="preserve" class="l l15" x="24" y="427"> <tspan class="ok">✓</tspan> ADDR_Addresses_TEST2<tspan class="mute">  33 pass · 0 fail · 0 not implemented  686 ms</tspan></text>
+<text xml:space="preserve" class="l l16" x="24" y="450"> <tspan class="ok">✓</tspan> CRLP_RollupContact_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  822 ms</tspan></text>
+<text xml:space="preserve" x="24" y="473"> <tspan class="ok">✓</tspan> HH_Households_TEST<tspan class="mute">  18 pass · 0 fail · 0 not implemented  727 ms</tspan></text>
+<text xml:space="preserve" x="24" y="496"> <tspan class="ok">✓</tspan> CON_ContactMerge_TEST2<tspan class="mute">  24 pass · 0 fail · 0 not implemented  924 ms</tspan></text>
+<text xml:space="preserve" x="24" y="519"> <tspan class="ok">✓</tspan> RD_RecurringDonations_TEST2<tspan class="mute">  43 pass · 0 fail · 0 not implemented  931 ms</tspan></text>
+<text xml:space="preserve" x="24" y="542"> <tspan class="ok">✓</tspan> RLLP_OppRollup_TEST2<tspan class="mute">  25 pass · 0 fail · 0 not implemented  776 ms</tspan></text>
+<text xml:space="preserve" x="24" y="565"> <tspan class="ok">✓</tspan> BDI_ManageAdvancedMappingCtrl_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  581 ms</tspan></text>
+<text xml:space="preserve" x="24" y="588"> <tspan class="ok">✓</tspan> RD_RecurringDonations_TEST<tspan class="mute">  27 pass · 0 fail · 0 not implemented  556 ms</tspan></text>
+<text xml:space="preserve" x="24" y="611"> <tspan class="ok">✓</tspan> PMT_PaymentCreator_TEST<tspan class="mute">  21 pass · 0 fail · 0 not implemented  623 ms</tspan></text>
+<text xml:space="preserve" x="24" y="634"> <tspan class="ok">✓</tspan> RD2_RecurringDonations_TEST<tspan class="mute">  37 pass · 0 fail · 0 not implemented  668 ms</tspan></text>
+<text xml:space="preserve" x="24" y="657"> <tspan class="ok">✓</tspan> AdditionalObjectJSON_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  555 ms</tspan></text>
+<text xml:space="preserve" x="24" y="680"> <tspan class="ok">✓</tspan> GiftEntryProcessorQueue_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  525 ms</tspan></text>
+<text xml:space="preserve" x="24" y="703"> <tspan class="ok">✓</tspan> RD2_OpportunityService_TEST<tspan class="mute">  29 pass · 0 fail · 0 not implemented  524 ms</tspan></text>
+<text xml:space="preserve" x="24" y="726"> <tspan class="ok">✓</tspan> CRLP_RollupAccount_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  553 ms</tspan></text>
+<text xml:space="preserve" x="24" y="749"> <tspan class="ok">✓</tspan> RD2_ValidationService_TEST<tspan class="mute">  47 pass · 0 fail · 0 not implemented  511 ms</tspan></text>
+<text xml:space="preserve" x="24" y="772"> <tspan class="ok">✓</tspan> Gift_Test<tspan class="mute">  20 pass · 0 fail · 0 not implemented  581 ms</tspan></text>
+<text xml:space="preserve" x="24" y="795"> <tspan class="ok">✓</tspan> ALLO_Allocations_TEST<tspan class="mute">  26 pass · 0 fail · 0 not implemented  473 ms</tspan></text>
+<text xml:space="preserve" x="24" y="818"> <tspan class="ok">✓</tspan> HH_NameSpec_TEST<tspan class="mute">  16 pass · 0 fail · 0 not implemented  473 ms</tspan></text>
+<text xml:space="preserve" x="24" y="841"> <tspan class="ok">✓</tspan> HH_OppContactRoles_TEST<tspan class="mute">  22 pass · 0 fail · 0 not implemented  405 ms</tspan></text>
+<text xml:space="preserve" x="24" y="864"> <tspan class="ok">✓</tspan> BDI_DataImportService_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  333 ms</tspan></text>
+<text xml:space="preserve" x="24" y="887"> <tspan class="ok">✓</tspan> PSC_ManageSoftCredits_TEST<tspan class="mute">  16 pass · 0 fail · 0 not implemented  402 ms</tspan></text>
+<text xml:space="preserve" x="24" y="910"> <tspan class="ok">✓</tspan> CRLP_RollupSoftCredit_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  465 ms</tspan></text>
+<text xml:space="preserve" x="24" y="933"> <tspan class="ok">✓</tspan> BDI_DryRun_TEST<tspan class="mute">  20 pass · 0 fail · 0 not implemented  475 ms</tspan></text>
+<text xml:space="preserve" x="24" y="956"> <tspan class="ok">✓</tspan> GE_GiftEntryController_TEST<tspan class="mute">  34 pass · 0 fail · 0 not implemented  397 ms</tspan></text>
+<text xml:space="preserve" x="24" y="979"> <tspan class="ok">✓</tspan> CON_ContactMerge_TEST<tspan class="mute">  25 pass · 0 fail · 0 not implemented  391 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1002"> <tspan class="ok">✓</tspan> GE_Template_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  326 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1025"> <tspan class="ok">✓</tspan> ACCT_IndividualAccounts_TEST<tspan class="mute">  48 pass · 0 fail · 0 not implemented  398 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1048"> <tspan class="ok">✓</tspan> CON_ContactMergeTDTM_TEST2<tspan class="mute">  10 pass · 0 fail · 0 not implemented  447 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1071"> <tspan class="ok">✓</tspan> HH_Container_TEST<tspan class="mute">  26 pass · 0 fail · 0 not implemented  467 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1094"> <tspan class="ok">✓</tspan> CON_ChangeAccount_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  373 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1117"> <tspan class="ok">✓</tspan> OPP_CampaignMember_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  323 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1140"> <tspan class="ok">✓</tspan> OPP_OpportunityContactRoles_TEST<tspan class="mute">  25 pass · 0 fail · 0 not implemented  375 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1163"> <tspan class="ok">✓</tspan> REL_Relationships_TEST<tspan class="mute">  30 pass · 0 fail · 0 not implemented  361 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1186"> <tspan class="ok">✓</tspan> LD_LeadConvertOverride_TEST<tspan class="mute">  35 pass · 0 fail · 0 not implemented  360 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1209"> <tspan class="ok">✓</tspan> RD2_ScheduleService_TEST<tspan class="mute">  90 pass · 0 fail · 0 not implemented  329 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1232"> <tspan class="ok">✓</tspan> ADDR_Validator_Batch_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  326 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1255"> <tspan class="bad">✗</tspan> CONV_Account_Conversion_BATCH_TEST<tspan class="mute">  5 pass · 1 fail · 0 not implemented  290 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1278"> <tspan class="ok">✓</tspan> ACCT_HHAccounts_TEST<tspan class="mute">  15 pass · 0 fail · 0 not implemented  251 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1301"> <tspan class="ok">✓</tspan> BDI_DataImportAPI_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  235 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1324"> <tspan class="ok">✓</tspan> BDI_MappingServiceAdvanced_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  306 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1347"> <tspan class="ok">✓</tspan> HouseholdNamingService_TEST<tspan class="mute">  23 pass · 0 fail · 0 not implemented  281 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1370"> <tspan class="ok">✓</tspan> CON_DeleteContactOverride_TEST<tspan class="mute">  14 pass · 0 fail · 0 not implemented  206 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1393"> <tspan class="ok">✓</tspan> ALLO_AllocationsReviewService_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  229 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1416"> <tspan class="ok">✓</tspan> ALLO_AllocationsRecalculateService_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  281 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1439"> <tspan class="ok">✓</tspan> ACCT_AccountMerge_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  241 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1462"> <tspan class="ok">✓</tspan> RD2_ElevateIntegrationService_TEST<tspan class="mute">  29 pass · 0 fail · 0 not implemented  225 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1485"> <tspan class="ok">✓</tspan> MTCH_FindGifts_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  271 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1508"> <tspan class="ok">✓</tspan> ALLO_AllocationsDMLService_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  267 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1531"> <tspan class="ok">✓</tspan> CRLP_RollupAccSoftCredit_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  117 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1554"> <tspan class="ok">✓</tspan> RD2_EnablementDelegate_TEST<tspan class="mute">  29 pass · 0 fail · 0 not implemented  241 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1577"> <tspan class="ok">✓</tspan> RD_BulkTests_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  216 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1600"> <tspan class="ok">✓</tspan> CRLP_Batch_Base_TEST<tspan class="mute">  28 pass · 0 fail · 0 not implemented  254 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1623"> <tspan class="ok">✓</tspan> AFFL_Affiliations_TEST<tspan class="mute">  15 pass · 0 fail · 0 not implemented  221 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1646"> <tspan class="ok">✓</tspan> RD2_PauseForm_TEST<tspan class="mute">  21 pass · 0 fail · 0 not implemented  249 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1669"> <tspan class="ok">✓</tspan> BDI_RecurringDonations_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  340 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1692"> <tspan class="ok">✓</tspan> PSC_PartialSoftCredit_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  231 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1715"> <tspan class="ok">✓</tspan> BDI_GAUAllocationsUtil_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  200 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1738"> <tspan class="ok">✓</tspan> OPP_PrimaryContact_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  204 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1761"> <tspan class="ok">✓</tspan> STG_SettingsManager_TEST<tspan class="mute">  82 pass · 0 fail · 0 not implemented  210 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1784"> <tspan class="ok">✓</tspan> RD2_ChangeLogService_TEST<tspan class="mute">  19 pass · 0 fail · 0 not implemented  242 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1807"> <tspan class="ok">✓</tspan> ADDR_Contacts_TEST<tspan class="mute">  12 pass · 0 fail · 0 not implemented  216 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1830"> <tspan class="ok">✓</tspan> BDI_PerfLogger_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  166 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1853"> <tspan class="ok">✓</tspan> ALLO_AllocationsRetrievalService_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  153 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1876"> <tspan class="ok">✓</tspan> ALLO_PaymentSync_TEST<tspan class="mute">  19 pass · 0 fail · 0 not implemented  176 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1899"> <tspan class="ok">✓</tspan> STG_InstallScript_TEST<tspan class="mute">  19 pass · 0 fail · 0 not implemented  98 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1922"> <tspan class="ok">✓</tspan> RD2_VisualizeScheduleController_TEST<tspan class="mute">  24 pass · 0 fail · 0 not implemented  171 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1945"> <tspan class="ok">✓</tspan> RLLP_OppPartialSoftCreditRollup_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  168 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1968"> <tspan class="ok">✓</tspan> SoftCreditsView_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  95 ms</tspan></text>
+<text xml:space="preserve" x="24" y="1991"> <tspan class="ok">✓</tspan> BGE_DataImportBatchEntry_CTRL_TEST<tspan class="mute">  15 pass · 0 fail · 0 not implemented  150 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2014"> <tspan class="ok">✓</tspan> SoftCredits_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  152 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2037"> <tspan class="ok">✓</tspan> ALLO_AllocationsService_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  181 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2060"> <tspan class="ok">✓</tspan> UTIL_DMLService_TEST<tspan class="mute">  23 pass · 0 fail · 0 not implemented  130 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2083"> <tspan class="ok">✓</tspan> PMT_PaymentWizard_TEST<tspan class="mute">  16 pass · 0 fail · 0 not implemented  111 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2106"> <tspan class="bad">✗</tspan> RD2_EntryFormController_TEST<tspan class="mute">  24 pass · 1 fail · 0 not implemented  165 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2129"> <tspan class="ok">✓</tspan> BDI_DataImportCTRL_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  135 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2152"> <tspan class="ok">✓</tspan> RD2_RecurringDonationsOpp_TEST<tspan class="mute">  14 pass · 0 fail · 0 not implemented  165 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2175"> <tspan class="ok">✓</tspan> CON_ContactMergeTDTM_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  157 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2198"> <tspan class="ok">✓</tspan> ADDR_Validator_TEST<tspan class="mute">  27 pass · 0 fail · 0 not implemented  134 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2221"> <tspan class="ok">✓</tspan> OPP_OpportunityNaming_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  145 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2244"> <tspan class="ok">✓</tspan> LVL_LevelAssignBATCH_TEST<tspan class="mute">  19 pass · 0 fail · 0 not implemented  146 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2267"> <tspan class="ok">✓</tspan> CRLP_RollupGAU_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  107 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2290"> <tspan class="ok">✓</tspan> BDI_DataImportFLSService_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  151 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2313"> <tspan class="ok">✓</tspan> UTIL_PerfLogger_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  192 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2336"> <tspan class="ok">✓</tspan> UTIL_Finder_TEST<tspan class="mute">  26 pass · 0 fail · 0 not implemented  111 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2359"> <tspan class="ok">✓</tspan> RLLP_OppRollupBATCH_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  87 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2382"> <tspan class="ok">✓</tspan> PMT_Payment_TEST<tspan class="mute">  15 pass · 0 fail · 0 not implemented  112 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2405"> <tspan class="ok">✓</tspan> HouseholdDeceasedFlag_TEST<tspan class="mute">  10 pass · 0 fail · 0 not implemented  137 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2428"> <tspan class="ok">✓</tspan> CRLP_RollupProcessor_TEST<tspan class="mute">  20 pass · 0 fail · 0 not implemented  167 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2451"> <tspan class="ok">✓</tspan> BDI_Donations_TEST2<tspan class="mute">  1 pass · 0 fail · 0 not implemented  107 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2474"> <tspan class="ok">✓</tspan> ALLO_ManageAllocations_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  111 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2497"> <tspan class="ok">✓</tspan> DonationSelector_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  95 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2520"> <tspan class="ok">✓</tspan> RD2_CancelCommitmentService_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  105 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2543"> <tspan class="ok">✓</tspan> BGE_BatchGiftEntry_UTIL_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  145 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2566"> <tspan class="ok">✓</tspan> BDI_ContactService_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  108 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2589"> <tspan class="ok">✓</tspan> BDI_DataImportBatch_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  141 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2612"> <tspan class="ok">✓</tspan> ACCT_CascadeDeleteLookups_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  89 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2635"> <tspan class="ok">✓</tspan> RD2_ApiService_TEST<tspan class="mute">  30 pass · 0 fail · 0 not implemented  105 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2658"> <tspan class="ok">✓</tspan> RD2_ApiService_Extended_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  98 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2681"> <tspan class="ok">✓</tspan> CRLP_RecalculateBTN_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  82 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2704"> <tspan class="ok">✓</tspan> EP_TaskRollup_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  96 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2727"> <tspan class="ok">✓</tspan> GiftBatchService_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  66 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2750"> <tspan class="ok">✓</tspan> CRLP_DefaultConfigBuilder_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  56 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2773"> <tspan class="ok">✓</tspan> RD_AddDonationsBTN_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  61 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2796"> <tspan class="ok">✓</tspan> GiftBatch_TEST<tspan class="mute">  12 pass · 0 fail · 0 not implemented  88 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2819"> <tspan class="ok">✓</tspan> RD2_EnablementService_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  59 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2842"> <tspan class="ok">✓</tspan> BDI_SettingsUI_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  61 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2865"> <tspan class="ok">✓</tspan> EP_EngagementPlans_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  66 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2888"> <tspan class="ok">✓</tspan> ALLO_AllocationsUtil_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  44 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2911"> <tspan class="ok">✓</tspan> RD2_ERecurringDonationsSelector_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  64 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2934"> <tspan class="ok">✓</tspan> CRLP_RollupQueryBuilder_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  45 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2957"> <tspan class="ok">✓</tspan> STG_PanelHealthCheck_TEST<tspan class="mute">  18 pass · 0 fail · 0 not implemented  72 ms</tspan></text>
+<text xml:space="preserve" x="24" y="2980"> <tspan class="ok">✓</tspan> GiftView_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  61 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3003"> <tspan class="ok">✓</tspan> CRLP_RollupUI_TEST<tspan class="mute">  22 pass · 0 fail · 0 not implemented  47 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3026"> <tspan class="ok">✓</tspan> CRLP_RollupRecurringDonation_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  66 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3049"> <tspan class="ok">✓</tspan> CRLP_EnablementService_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  43 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3072"> <tspan class="ok">✓</tspan> PS_CommitmentRequest_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  53 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3095"> <tspan class="ok">✓</tspan> MTCH_Opportunity_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  58 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3118"> <tspan class="ok">✓</tspan> EP_ManageEPTemplate_CTRL_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  50 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3141"> <tspan class="ok">✓</tspan> CON_CascadeDeleteLookups_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  64 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3164"> <tspan class="ok">✓</tspan> EP_TaskDependency_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  54 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3187"> <tspan class="ok">✓</tspan> CRLP_ApiService_TEST<tspan class="mute">  16 pass · 0 fail · 0 not implemented  35 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3210"> <tspan class="ok">✓</tspan> HouseholdTests_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  46 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3233"> <tspan class="ok">✓</tspan> CONV_Account_Conversion_CTRL_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  53 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3256"> <tspan class="ok">✓</tspan> OPP_AutomatedSoftCreditsService_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  51 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3279"> <tspan class="ok">✓</tspan> UTIL_BatchJobService_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  50 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3302"> <tspan class="ok">✓</tspan> GiftDTO_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  56 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3325"> <tspan class="ok">✓</tspan> CON_DoNotContact_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  39 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3348"> <tspan class="ok">✓</tspan> BDI_PostProcess_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  42 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3371"> <tspan class="ok">✓</tspan> AllocationParent_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  40 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3394"> <tspan class="bad">✗</tspan> ERR_Notifier_TEST<tspan class="mute">  7 pass · 2 fail · 0 not implemented  42 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3417"> <tspan class="ok">✓</tspan> ADDR_CopyAddrHHObjBTN_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  41 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3440"> <tspan class="ok">✓</tspan> TDTM_Runnable_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  46 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3463"> <tspan class="ok">✓</tspan> UTIL_AbstractChunkingLDV_BATCH_TEST<tspan class="mute">  12 pass · 0 fail · 0 not implemented  35 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3486"> <tspan class="ok">✓</tspan> BDI_MigrationMappingHelper_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  37 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3509"> <tspan class="ok">✓</tspan> OrganizationAccountTests_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  37 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3532"> <tspan class="ok">✓</tspan> BGE_ConfigurationWizard_CTRL_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  41 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3555"> <tspan class="ok">✓</tspan> CRLP_ApiExecuteRollups_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  28 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3578"> <tspan class="ok">✓</tspan> ERR_RecordError_TEST<tspan class="mute">  15 pass · 0 fail · 0 not implemented  38 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3601"> <tspan class="ok">✓</tspan> OPP_SendAcknowledgmentBTN_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  40 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3624"> <tspan class="ok">✓</tspan> ERR_Handler_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  32 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3647"> <tspan class="ok">✓</tspan> BGE_BatchGiftEntryTab_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  19 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3670"> <tspan class="ok">✓</tspan> UTIL_OrgTelemetry_TEST<tspan class="mute">  14 pass · 0 fail · 0 not implemented  39 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3693"> <tspan class="ok">✓</tspan> fflib_ApexMocksTest<tspan class="mute">  73 pass · 0 fail · 0 not implemented  38 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3716"> <tspan class="ok">✓</tspan> CallableApiParameters_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  30 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3739"> <tspan class="ok">✓</tspan> Callable_API_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  34 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3762"> <tspan class="ok">✓</tspan> fflib_InOrderTest<tspan class="mute">  62 pass · 0 fail · 0 not implemented  35 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3785"> <tspan class="ok">✓</tspan> CRLP_Query_SEL_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  30 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3808"> <tspan class="ok">✓</tspan> fflib_AnyOrderTest<tspan class="mute">  49 pass · 0 fail · 0 not implemented  27 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3831"> <tspan class="ok">✓</tspan> CMT_FilterRuleEvaluation_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  28 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3854"> <tspan class="ok">✓</tspan> GiftSelector_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  19 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3877"> <tspan class="ok">✓</tspan> RelationshipsTreeGrid_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  28 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3900"> <tspan class="ok">✓</tspan> UTIL_OrgTelemetry_SObject_BATCH_TEST<tspan class="mute">  17 pass · 0 fail · 0 not implemented  47 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3923"> <tspan class="ok">✓</tspan> RD2_UpdateCommitmentBulkService_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  33 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3946"> <tspan class="ok">✓</tspan> RD_CascadeDeleteLookups_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  29 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3969"> <tspan class="ok">✓</tspan> fflib_QueryFactoryTest<tspan class="mute">  35 pass · 0 fail · 0 not implemented  17 ms</tspan></text>
+<text xml:space="preserve" x="24" y="3992"> <tspan class="ok">✓</tspan> STG_PanelPaymentMapping_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  45 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4015"> <tspan class="ok">✓</tspan> UTIL_OrderBy_TEST<tspan class="mute">  34 pass · 0 fail · 0 not implemented  35 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4038"> <tspan class="ok">✓</tspan> HH_ManageHH_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  29 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4061"> <tspan class="ok">✓</tspan> ALLO_Rollup_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  23 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4084"> <tspan class="ok">✓</tspan> fflib_ApexMocksUtilsTest<tspan class="mute">  8 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4107"> <tspan class="ok">✓</tspan> USER_UserService_TEST<tspan class="mute">  14 pass · 0 fail · 0 not implemented  15 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4130"> <tspan class="ok">✓</tspan> STG_PanelRelAuto_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  6 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4153"> <tspan class="ok">✓</tspan> OPP_PrimaryContactRoleMerge_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  36 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4176"> <tspan class="ok">✓</tspan> fflib_MatcherDefinitionsTest<tspan class="mute">  124 pass · 0 fail · 0 not implemented  25 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4199"> <tspan class="ok">✓</tspan> OPP_CascadeDeleteLookups_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  19 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4222"> <tspan class="ok">✓</tspan> CMT_MetadataAPI_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  24 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4245"> <tspan class="ok">✓</tspan> CRLP_RollupScheduler_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  41 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4268"> <tspan class="ok">✓</tspan> DeceasedBatch_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4291"> <tspan class="ok">✓</tspan> BDI_DataImportDeleteBTN_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  30 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4314"> <tspan class="ok">✓</tspan> CRLP_Rollup_SVC_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  29 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4337"> <tspan class="ok">✓</tspan> CRLP_Rollup_SEL_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  26 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4360"> <tspan class="ok">✓</tspan> ElevateBatchCapturer_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  27 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4383"> <tspan class="ok">✓</tspan> PMT_CascadeDeleteLookups_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  13 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4406"> <tspan class="ok">✓</tspan> RD2_NamingService_TEST<tspan class="mute">  20 pass · 0 fail · 0 not implemented  11 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4429"> <tspan class="ok">✓</tspan> fflib_CriteriaTest<tspan class="mute">  49 pass · 0 fail · 0 not implemented  14 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4452"> <tspan class="ok">✓</tspan> CallableDispatchService_ERR_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  22 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4475"> <tspan class="ok">✓</tspan> fflib_MatchTest<tspan class="mute">  93 pass · 0 fail · 0 not implemented  17 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4498"> <tspan class="ok">✓</tspan> HH_CampaignDedupeBTN_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  18 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4521"> <tspan class="ok">✓</tspan> TDTM_RunnableMutable_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  15 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4544"> <tspan class="ok">✓</tspan> ALLO_AllocationsSettings_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4567"> <tspan class="ok">✓</tspan> OPP_OpportunityNaming_BATCH_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  21 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4590"> <tspan class="ok">✓</tspan> PMT_RefundService_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4613"> <tspan class="ok">✓</tspan> UTIL_RecordTypeSettingsUpdate_TEST<tspan class="mute">  16 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4636"> <tspan class="ok">✓</tspan> ContactInsertTests_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  17 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4659"> <tspan class="ok">✓</tspan> STG_PanelRDHealthCheck_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  63 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4682"> <tspan class="ok">✓</tspan> UTIL_OrgTelemetry_Batch_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  20 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4705"> <tspan class="ok">✓</tspan> AN_AutoNumberService_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  14 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4728"> <tspan class="ok">✓</tspan> LVL_LevelEdit_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  13 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4751"> <tspan class="ok">✓</tspan> BDE_BatchEntry_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  20 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4774"> <tspan class="ok">✓</tspan> OPP_MatchingDonationsBTN_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4797"> <tspan class="ok">✓</tspan> RD2_ETableController_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  17 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4820"> <tspan class="ok">✓</tspan> EP_EngagementPlanTaskValidation_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4843"> <tspan class="ok">✓</tspan> TDTM_Config_API_Test<tspan class="mute">  4 pass · 0 fail · 0 not implemented  15 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4866"> <tspan class="ok">✓</tspan> fflib_SObjectSelectorTest<tspan class="mute">  9 pass · 0 fail · 0 not implemented  17 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4889"> <tspan class="ok">✓</tspan> CMT_FilterRule_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  24 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4912"> <tspan class="ok">✓</tspan> PotentialDuplicates_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4935"> <tspan class="ok">✓</tspan> RD2_OpportunityMatcher_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  11 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4958"> <tspan class="ok">✓</tspan> fflib_SObjectUnitOfWorkTest<tspan class="mute">  17 pass · 0 fail · 0 not implemented  16 ms</tspan></text>
+<text xml:space="preserve" x="24" y="4981"> <tspan class="ok">✓</tspan> PS_Request_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5004"> <tspan class="ok">✓</tspan> UTIL_Permissions_TEST<tspan class="mute">  25 pass · 0 fail · 0 not implemented  13 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5027"> <tspan class="ok">✓</tspan> BDI_MigrationMappingUtility_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5050"> <tspan class="ok">✓</tspan> TDTM_TriggerScaffolds_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5073"> <tspan class="ok">✓</tspan> RD2_Donor_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5096"> <tspan class="ok">✓</tspan> ADDR_GoogleGeoAPI_Validator_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5119"> <tspan class="ok">✓</tspan> CRLP_ResetRollupFieldsQueueable_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5142"> <tspan class="ok">✓</tspan> BDI_ProcessSelectedDIs_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5165"> <tspan class="ok">✓</tspan> UTIL_Query_TEST<tspan class="mute">  17 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5188"> <tspan class="ok">✓</tspan> BDI_MappingServiceHelpText_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  15 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5211"> <tspan class="ok">✓</tspan> GiftBatchForQueueable_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  11 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5234"> <tspan class="mute">○</tspan><tspan class="mute"> fflib_SObjectMocks</tspan><tspan class="mute">  no test methods  13 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5257"> <tspan class="ok">✓</tspan> ERR_Log_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5280"> <tspan class="ok">✓</tspan> HH_HouseholdNamingSettingValidator_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  6 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5303"> <tspan class="ok">✓</tspan> GE_LookupController_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5326"> <tspan class="ok">✓</tspan> PMT_ValidationService_TEST<tspan class="mute">  12 pass · 0 fail · 0 not implemented  6 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5349"> <tspan class="ok">✓</tspan> UTIL_Describe_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5372"> <tspan class="ok">✓</tspan> PMT_RefundController_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  11 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5395"> <tspan class="mute">○</tspan><tspan class="mute"> fflib_MyList</tspan><tspan class="mute">  no test methods  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5418"> <tspan class="ok">✓</tspan> UTIL_JobProgress_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5441"> <tspan class="ok">✓</tspan> RD2_ElevateInformation_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5464"> <tspan class="ok">✓</tspan> BDI_BatchOverride_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5487"> <tspan class="ok">✓</tspan> fflib_SObjectDomainTest<tspan class="mute">  15 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5510"> <tspan class="ok">✓</tspan> Gifts_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5533"> <tspan class="ok">✓</tspan> GS_ChecklistSetup_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5556"> <tspan class="ok">✓</tspan> GiftsSelectorForProcessing_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5579"> <tspan class="ok">✓</tspan> fflib_SecurityUtilsTest<tspan class="mute">  4 pass · 0 fail · 0 not implemented  13 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5602"> <tspan class="ok">✓</tspan> fflib_ArgumentCaptorTest<tspan class="mute">  25 pass · 0 fail · 0 not implemented  14 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5625"> <tspan class="ok">✓</tspan> STG_PanelHouseholds_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5648"> <tspan class="ok">✓</tspan> ADDR_Cicero_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5671"> <tspan class="ok">✓</tspan> STG_PanelCreatePayments_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5694"> <tspan class="ok">✓</tspan> fflib_ComparatorTest<tspan class="mute">  25 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5717"> <tspan class="ok">✓</tspan> UTIL_Typeahead_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5740"> <tspan class="ok">✓</tspan> STG_PanelLvlAssignBatch_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5763"> <tspan class="ok">✓</tspan> CRLP_ConfigBuilder_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5786"> <tspan class="ok">✓</tspan> fflib_SObjects2Test<tspan class="mute">  28 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5809"> <tspan class="ok">✓</tspan> STG_UninstallScript_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5832"> <tspan class="ok">✓</tspan> ALLO_Multicurrency_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5855"> <tspan class="ok">✓</tspan> IndividualBucketAccountTests_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5878"> <tspan class="ok">✓</tspan> ERR_LogService_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5901"> <tspan class="ok">✓</tspan> ACCT_ViewOverride_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5924"> <tspan class="ok">✓</tspan> DonationHistoryController_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  6 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5947"> <tspan class="ok">✓</tspan> USER_InActiveUser_TDTM_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5970"> <tspan class="ok">✓</tspan> HouseholdNaming_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="5993"> <tspan class="ok">✓</tspan> UTIL_Where_TEST<tspan class="mute">  45 pass · 0 fail · 0 not implemented  14 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6016"> <tspan class="ok">✓</tspan> RD2_CustomFieldMapper_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6039"> <tspan class="ok">✓</tspan> RD2_StatusAutomationService_TEST<tspan class="mute">  11 pass · 0 fail · 0 not implemented  8 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6062"> <tspan class="ok">✓</tspan> BDI_BatchNumberSettingsController_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6085"> <tspan class="ok">✓</tspan> CAM_CascadeDeleteLookups_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6108"> <tspan class="ok">✓</tspan> BDI_MatchDonations_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  6 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6131"> <tspan class="ok">✓</tspan> RD2_ChangeLog_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  11 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6154"> <tspan class="ok">✓</tspan> RD2_StatusMappingSettings_TEST<tspan class="mute">  10 pass · 0 fail · 0 not implemented  12 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6177"> <tspan class="ok">✓</tspan> ADDR_Validation_Gateway_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  13 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6200"> <tspan class="ok">✓</tspan> ERR_AddError_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6223"> <tspan class="ok">✓</tspan> fflib_DynamicDomainFactoryTest<tspan class="mute">  3 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6246"> <tspan class="ok">✓</tspan> PS_IntegrationService_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6269"> <tspan class="ok">✓</tspan> Donation_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6292"> <tspan class="ok">✓</tspan> RD2_DataMigrationEnablement_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6315"> <tspan class="ok">✓</tspan> RD2_StatusAutomationSettings_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6338"> <tspan class="ok">✓</tspan> AdvancedMappingEnablementService_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6361"> <tspan class="ok">✓</tspan> PS_GatewayService_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  9 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6384"> <tspan class="ok">✓</tspan> UTIL_DuplicateMgmt_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6407"> <tspan class="ok">✓</tspan> ERR_AsyncErrors_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6430"> <tspan class="ok">✓</tspan> fflib_ApplicationTest<tspan class="mute">  6 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6453"> <tspan class="gap">◆</tspan> BDE_BatchDataEntry_TEST<tspan class="mute">  0 pass · 0 fail · 1 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6476"> <tspan class="ok">✓</tspan> fflib_ArrayUtilsTest<tspan class="mute">  16 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6499"> <tspan class="ok">✓</tspan> fflib_AnswerTest<tspan class="mute">  14 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6522"> <tspan class="ok">✓</tspan> AggregateResultProxy_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6545"> <tspan class="ok">✓</tspan> fflib_DynamicSelectorFactoryTest<tspan class="mute">  4 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6568"> <tspan class="ok">✓</tspan> DonationService_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  11 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6591"> <tspan class="ok">✓</tspan> GiftBatchGroupedTotals_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6614"> <tspan class="ok">✓</tspan> GE_PaymentServices_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6637"> <tspan class="ok">✓</tspan> fflib_SObjectDescribeTest<tspan class="mute">  10 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6660"> <tspan class="ok">✓</tspan> PS_IntegrationServiceConfig_TEST<tspan class="mute">  12 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6683"> <tspan class="ok">✓</tspan> SfdoInstrumentationService_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6706"> <tspan class="ok">✓</tspan> fflib_DynamicServiceFactoryTest<tspan class="mute">  5 pass · 0 fail · 0 not implemented  10 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6729"> <tspan class="ok">✓</tspan> STG_PanelRel_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6752"> <tspan class="ok">✓</tspan> STG_PanelRenameHouseholds_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6775"> <tspan class="ok">✓</tspan> STG_PanelUpdatePrimaryContact_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6798"> <tspan class="ok">✓</tspan> USER_MixedDML_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  5 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6821"> <tspan class="ok">✓</tspan> UTIL_SObject_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6844"> <tspan class="ok">✓</tspan> USNonElevateCustomers_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6867"> <tspan class="mute">○</tspan><tspan class="mute"> ALLO_UnitTestHelper_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6890"> <tspan class="ok">✓</tspan> GiftBatchView_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6913"> <tspan class="ok">✓</tspan> CAO_Constants_API_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6936"> <tspan class="ok">✓</tspan> InstallationNotifications_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6959"> <tspan class="ok">✓</tspan> CRLP_RollupBatch_TEST<tspan class="mute">  13 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="6982"> <tspan class="ok">✓</tspan> CRLP_FiscalYears_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7005"> <tspan class="ok">✓</tspan> CRLP_GAU_BATCH_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7028"> <tspan class="ok">✓</tspan> Donations_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7051"> <tspan class="ok">✓</tspan> CallableApiApexDelegationService_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  6 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7074"> <tspan class="mute">○</tspan><tspan class="mute"> ElevateBatchServiceValidRequest</tspan><tspan class="mute">  no test methods  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7097"> <tspan class="mute">○</tspan><tspan class="mute"> CDL_CascadeDeleteLookups_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7120"> <tspan class="ok">✓</tspan> GiftEntryEnablement_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7143"> <tspan class="ok">✓</tspan> ERR_ExceptionHandler_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7166"> <tspan class="ok">✓</tspan> GAU_TDTM_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7189"> <tspan class="ok">✓</tspan> fflib_SObjectsTest<tspan class="mute">  9 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7212"> <tspan class="ok">✓</tspan> GiftEntryProcessorQueueFinalizer_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7235"> <tspan class="ok">✓</tspan> ERR_ExceptionData_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7258"> <tspan class="ok">✓</tspan> PS_GatewayManagement_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7281"> <tspan class="ok">✓</tspan> HouseholdNamingExclusions_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7304"> <tspan class="ok">✓</tspan> fflib_PrimitiveDomainsTest<tspan class="mute">  9 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7327"> <tspan class="ok">✓</tspan> RD2_SustainerEvaluationService_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7350"> <tspan class="ok">✓</tspan> STG_PanelMakeDefaultAllocations_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7373"> <tspan class="ok">✓</tspan> UnitOfWork_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7396"> <tspan class="ok">✓</tspan> STG_InstallScript_TEST2<tspan class="mute">  2 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7419"> <tspan class="ok">✓</tspan> STG_PanelRDBatch_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7442"> <tspan class="ok">✓</tspan> UTIL_IntegrationGateway_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7465"> <tspan class="ok">✓</tspan> UTIL_CurrencyCache_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7488"> <tspan class="ok">✓</tspan> UTIL_CurrencyConversion_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7511"> <tspan class="ok">✓</tspan> STG_PanelOppNamingBatch_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  7 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7534"> <tspan class="ok">✓</tspan> UTIL_RecordTypes_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7557"> <tspan class="ok">✓</tspan> UTIL_Profile_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7580"> <tspan class="ok">✓</tspan> UTIL_UnitTestData_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7603"> <tspan class="ok">✓</tspan> UTIL_BatchJobProgress_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7626"> <tspan class="mute">○</tspan><tspan class="mute"> ADDR_MockGoogleGeoAPIResponse_TEST</tspan><tspan class="mute">  no test methods  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7649"> <tspan class="ok">✓</tspan> AddressServiceTests_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7672"> <tspan class="ok">✓</tspan> fflib_IDGeneratorTest<tspan class="mute">  1 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7695"> <tspan class="ok">✓</tspan> ADV_Adapter_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7718"> <tspan class="ok">✓</tspan> fflib_MockSObjectUtil<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7741"> <tspan class="ok">✓</tspan> CRLP_RollupCMT_TEST<tspan class="mute">  10 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7764"> <tspan class="ok">✓</tspan> UTIL_Currency_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  4 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7787"> <tspan class="ok">✓</tspan> ElevateAuthorizedGift_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7810"> <tspan class="ok">✓</tspan> fflib_StringBuilderTest<tspan class="mute">  9 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7833"> <tspan class="ok">✓</tspan> GiftBatches_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7856"> <tspan class="ok">✓</tspan> HouseholdNamingUserControlledFields_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7879"> <tspan class="ok">✓</tspan> GiftBatchStatusGroup_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7902"> <tspan class="ok">✓</tspan> InboundGiftDTO_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7925"> <tspan class="ok">✓</tspan> HouseholdService_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7948"> <tspan class="ok">✓</tspan> fflib_QualifiedMethodTest<tspan class="mute">  5 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7971"> <tspan class="ok">✓</tspan> NPSP_Contact_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="7994"> <tspan class="ok">✓</tspan> LegacyHouseholdMembers_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8017"> <tspan class="ok">✓</tspan> OPP_CurrencySync_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8040"> <tspan class="mute">○</tspan><tspan class="mute"> PaymentSelector_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8063"> <tspan class="ok">✓</tspan> OPP_StageMappingCMT_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8086"> <tspan class="ok">✓</tspan> OPP_StageMappingUtil_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8109"> <tspan class="ok">✓</tspan> RD2_Settings_TEST<tspan class="mute">  19 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8132"> <tspan class="mute">○</tspan><tspan class="mute"> SfdoInstrumentationMock_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8155"> <tspan class="ok">✓</tspan> PS_ProductMetadata_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8178"> <tspan class="ok">✓</tspan> RD2_StatusMapper_TEST<tspan class="mute">  9 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8201"> <tspan class="ok">✓</tspan> SoftCredit_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8224"> <tspan class="ok">✓</tspan> STG_PanelOpps_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8247"> <tspan class="mute">○</tspan><tspan class="mute"> TDTM_RunnableMutableMock_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8270"> <tspan class="mute">○</tspan><tspan class="mute"> TEST_RecurringDonationBuilder</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8293"> <tspan class="mute">○</tspan><tspan class="mute"> UTIL_AdditionalObjectData_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8316"> <tspan class="ok">✓</tspan> TDTM_ObjectDataGateway_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8339"> <tspan class="ok">✓</tspan> UTIL_Address_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8362"> <tspan class="ok">✓</tspan> UTIL_FeatureEnablement_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8385"> <tspan class="ok">✓</tspan> UTIL_HtmlOutput_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8408"> <tspan class="ok">✓</tspan> UTIL_FiscalYearInfo_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8431"> <tspan class="mute">○</tspan><tspan class="mute"> ADDR_MockHttpRespGenerator_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8454"> <tspan class="ok">✓</tspan> UTIL_Jwt_TEST<tspan class="mute">  6 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8477"> <tspan class="ok">✓</tspan> UTIL_Namespace_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8500"> <tspan class="ok">✓</tspan> CRLP_Operation_TEST<tspan class="mute">  3 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8523"> <tspan class="mute">○</tspan><tspan class="mute"> CMT_UnitTestData_TEST</tspan><tspan class="mute">  no test methods  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8546"> <tspan class="mute">○</tspan><tspan class="mute"> ElevateBatchServiceInvalidRequest</tspan><tspan class="mute">  no test methods  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8569"> <tspan class="mute">○</tspan><tspan class="mute"> AllocationSelector_TEST</tspan><tspan class="mute">  no test methods  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8592"> <tspan class="mute">○</tspan><tspan class="mute"> ERR_ParentAccountUpdater_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8615"> <tspan class="mute">○</tspan><tspan class="mute"> ERR_ParentAccountUpdater2_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8638"> <tspan class="ok">✓</tspan> fflib_InheritorTest<tspan class="mute">  2 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8661"> <tspan class="ok">✓</tspan> fflib_MethodArgValuesTest<tspan class="mute">  2 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8684"> <tspan class="ok">✓</tspan> fflib_OperatorUtilsTest<tspan class="mute">  1 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8707"> <tspan class="ok">✓</tspan> fflib_ObjectsTest<tspan class="mute">  7 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8730"> <tspan class="mute">○</tspan><tspan class="mute"> fflib_Mocks</tspan><tspan class="mute">  no test methods  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8753"> <tspan class="mute">○</tspan><tspan class="mute"> MockAudienceImpl</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8776"> <tspan class="ok">✓</tspan> GS_ApplicationStatusController_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8799"> <tspan class="mute">○</tspan><tspan class="mute"> OpportunitySelector_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8822"> <tspan class="ok">✓</tspan> fflib_SystemTest<tspan class="mute">  10 pass · 0 fail · 0 not implemented  2 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8845"> <tspan class="mute">○</tspan><tspan class="mute"> TEST_ContactBuilder</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8868"> <tspan class="mute">○</tspan><tspan class="mute"> TEST_OpportunityBuilder</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8891"> <tspan class="mute">○</tspan><tspan class="mute"> TEST_SObjectGateway</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8914"> <tspan class="ok">✓</tspan> UTIL_FeatureManagement_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8937"> <tspan class="mute">○</tspan><tspan class="mute"> UTIL_OrgTelemetry_SVC_TEST</tspan><tspan class="mute">  no test methods  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8960"> <tspan class="ok">✓</tspan> UTIL_SalesforceID_TEST<tspan class="mute">  4 pass · 0 fail · 0 not implemented  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="8983"> <tspan class="mute">○</tspan><tspan class="mute"> fflib_ApexMocksConfig</tspan><tspan class="mute">  no test methods  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9006"> <tspan class="mute">○</tspan><tspan class="mute"> fflib_Inheritor</tspan><tspan class="mute">  no test methods  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9029"> <tspan class="mute">○</tspan><tspan class="mute"> fflib_MethodReturnValue</tspan><tspan class="mute">  no test methods  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9052"> <tspan class="mute">○</tspan><tspan class="mute"> UTIL_AbstractChunkingLDV_MOCK</tspan><tspan class="mute">  no test methods  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9075"> <tspan class="ok">✓</tspan> RP_YoutubeTest<tspan class="mute">  1 pass · 0 fail · 0 not implemented  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9098"> <tspan class="ok">✓</tspan> RP_GitHubTest<tspan class="mute">  1 pass · 0 fail · 0 not implemented  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9121"> <tspan class="ok">✓</tspan> fflib_QualifiedMethodAndArgValuesTest<tspan class="mute">  1 pass · 0 fail · 0 not implemented  0 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9144"> <tspan class="ok">✓</tspan> RP_GettingStartedTest<tspan class="mute">  1 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9167"> <tspan class="ok">✓</tspan> UTIL_String_TEST<tspan class="mute">  8 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9190"> <tspan class="ok">✓</tspan> UTIL_AuraEnabledCommon_TEST<tspan class="mute">  1 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9213"> <tspan class="ok">✓</tspan> UTIL_Http_TEST<tspan class="mute">  5 pass · 0 fail · 0 not implemented  1 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9236"> <tspan class="ok">✓</tspan> UTIL_IntegrationConfig_TEST<tspan class="mute">  7 pass · 0 fail · 0 not implemented  3 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9259"> <tspan class="ok">✓</tspan> STG_PanelRelReciprocal_CTRL_TEST<tspan class="mute">  2 pass · 0 fail · 0 not implemented  18 ms</tspan></text>
+<text xml:space="preserve" x="24" y="9305"><tspan class="mute"> 364/396 classes fully passing · 3 failing · 1 blocked by gaps · 28 without tests · 0 compile </tspan></text>
+<text xml:space="preserve" x="24" y="9328"><tspan class="mute">errors · 0 crashed</tspan></text>
+<text xml:space="preserve" x="24" y="9351"> methods: <tspan class="ok">3994 pass</tspan><tspan class="mute"> · 4 fail · 1 not implemented</tspan><tspan class="strong">  9.6 s</tspan></text>
+</g></g>
+</svg>

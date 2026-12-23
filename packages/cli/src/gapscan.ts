@@ -1,4 +1,4 @@
-// What `napex gaps` finds without running anything (docs/adr/0049): the unsupported syntax and the native members Napex lacks, ranked by the test classes near them.
+// What `napex gaps` finds without running anything (docs/explanation/design/language.md): the unsupported syntax and the native members Napex lacks, ranked by the test classes near them.
 
 import { gaps, namedBy, reachable, type Gap, type OpenedProject, type SourceUnit } from '@napex/project';
 import { checkSource } from './check.ts';

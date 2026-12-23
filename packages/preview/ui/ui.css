@@ -43,7 +43,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* `mark` is what is not real or not saved: mocked, unsaved, a Gap (docs/adr/0051). Red is an error and nothing else. */
+/* `mark` is what is not real or not saved: mocked, unsaved, a Gap (docs/explanation/design/preview.md). Red is an error and nothing else. */
 :root {
   color-scheme: light;
   --radius: 0.5rem;

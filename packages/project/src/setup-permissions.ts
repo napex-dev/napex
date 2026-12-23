@@ -1,4 +1,4 @@
-// Setup records of the access source grants: a CustomPermission for each file, SetupEntityAccess for what a permission set lists (custom permissions and Apex classes), and PermissionSetGroupComponent for a group's sets, which its own permission set takes the access of (docs/adr/0033).
+// Setup records of the access source grants: a CustomPermission for each file, SetupEntityAccess for what a permission set lists (custom permissions and Apex classes), and PermissionSetGroupComponent for a group's sets, which its own permission set takes the access of (docs/explanation/design/project.md).
 
 import type { LayeredFile, LayeredProfile, SourceFile } from '@napex/mirror';
 import type { SetupBuilder } from './setup-users.ts';
@@ -82,7 +82,7 @@ function blocks(xml: string, block: string): Record<string, string>[] {
 
 /**
  * ObjectPermissions and FieldPermissions rows for what each profile and permission set of source grants, its user permissions on the
- * set, and SetupEntityAccess for the classes a profile gives (docs/adr/0034, 0051). A profile is held by a permission set of its own,
+ * set, and SetupEntityAccess for the classes a profile gives (docs/explanation/design/access.md, docs/explanation/design/preview.md). A profile is held by a permission set of its own,
  * as in the org (IsOwnedByProfile). The System Administrator profile has none: it is not restricted.
  */
 export function addObjectAccess(b: SetupBuilder, files: LayeredFile[], profiles: readonly LayeredProfile[], classIds: ReadonlyMap<string, string>): void {

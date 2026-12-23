@@ -1,4 +1,4 @@
-// A direct connection to an org's HTTP APIs: the sf CLI gives the credentials once, then REST and SOAP calls go straight to the org (docs/adr/0047).
+// A direct connection to an org's HTTP APIs: the sf CLI gives the credentials once, then REST and SOAP calls go straight to the org (docs/explanation/design/principles.md).
 
 import { runSf } from '@napex/sf';
 import type { Rest } from './org.ts';

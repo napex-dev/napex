@@ -1,4 +1,4 @@
-// Record visibility of Sb_Private__c (owd Private) for users with the permission set Sb_Sharing, in a test class with no sharing keyword (docs/adr/0035). Classes Sb_ShWith, Sb_ShWithout, Sb_ShInherit, Sb_ShNone are in tests/classes.
+// Record visibility of Sb_Private__c (owd Private) for users with the permission set Sb_Sharing, in a test class with no sharing keyword (docs/explanation/design/access.md). Classes Sb_ShWith, Sb_ShWithout, Sb_ShInherit, Sb_ShNone are in tests/classes.
 // Observations are reported through Assert.fail so the recording carries them in the method's message.
 @IsTest
 private class Tst_Sharing {

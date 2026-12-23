@@ -4,7 +4,7 @@ import { isWait, type Batch, type CompiledFlow, type Element, type Entry, type F
 import type { Fault } from './fault.ts';
 import { NotImplementedError } from '@napex/plugin-api';
 
-/** An element's step. In a census run (docs/adr/0039) an element that met a Gap ends its interview. */
+/** An element's step. In a census run (docs/explanation/design/tests.md) an element that met a Gap ends its interview. */
 function runElement(iv: Running): ReturnType<Element['run']> {
   try {
     return iv.at!.run(iv.frame);

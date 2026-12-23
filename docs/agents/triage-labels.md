@@ -14,6 +14,6 @@ When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the 
 
 ## Design questions are not `ready-for-human`
 
-An issue that needs a design decision or a grilling is `ready-for-agent`. The agent decides by the order in docs/adr/0032 (recording, documentation, judgment), writes the decision on the issue, and builds it.
+An issue that needs a design decision or a grilling is `ready-for-agent`. The agent decides by the order in docs/explanation/design/principles.md (recording, documentation, judgment), writes the decision on the issue, and builds it.
 
 Edit the right-hand column to match whatever vocabulary you actually use.

@@ -1,4 +1,4 @@
-// Every line that counts gets a probe (docs/adr/0056): bodies of the conformance classes are compiled, not run, in the coverage form. A line counted and never probed would read as uncovered for ever, and no recording without that syntax would notice.
+// Every line that counts gets a probe (docs/explanation/design/coverage.md): bodies of the conformance classes are compiled, not run, in the coverage form. A line counted and never probed would read as uncovered for ever, and no recording without that syntax would notice.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';

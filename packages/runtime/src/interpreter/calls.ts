@@ -34,7 +34,7 @@ import type { Calling } from './static-types.ts';
 import { callStub, stubProviderOf, stubbed } from './stubs.ts';
 
 /**
- * A static method of a user class's native base, as a fake's stub's (docs/adr/0007).
+ * A static method of a user class's native base, as a fake's stub's (docs/explanation/design/project.md).
  * undefined if the base has no fitting one.
  */
 export function nativeStatic(rt: Interpreter, cls: UserClass, name: string, args: Value[], loc: A.Loc): Value | undefined {

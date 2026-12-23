@@ -1,4 +1,4 @@
-// Save check: validation rules (docs/adr/0024, case dml/142). A rule whose error condition formula is true refuses the save with its message; one the formula engine cannot run stops the save.
+// Save check: validation rules (docs/explanation/design/saves.md, case dml/142). A rule whose error condition formula is true refuses the save with its message; one the formula engine cannot run stops the save.
 
 import { findField, type FieldDescribe, type SObjectDescribe, type ValidationRule } from '@napex/plugin-api';
 import type { StoredFields } from './order-of-execution/stored-row.ts';

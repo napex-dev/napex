@@ -1,4 +1,4 @@
-// Custom permissions: whether the held sets grant one, from CustomPermission and SetupEntityAccess rows (docs/adr/0019, 0043).
+// Custom permissions: whether the held sets grant one, from CustomPermission and SetupEntityAccess rows (docs/explanation/design/project.md, docs/explanation/design/access.md).
 
 import type { NativeContext } from '@napex/plugin-api';
 import type { Held } from './held-sets.ts';

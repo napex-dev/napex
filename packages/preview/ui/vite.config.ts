@@ -1,4 +1,4 @@
-// Builds the preview's own interface to packages/preview/dist: one script and one stylesheet under fixed names, which the preview's server names in its pages (docs/adr/0059).
+// Builds the preview's own interface to packages/preview/dist: one script and one stylesheet under fixed names, which the preview's server names in its pages (docs/explanation/design/preview.md).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';

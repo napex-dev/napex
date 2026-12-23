@@ -1,4 +1,4 @@
-// Security.stripInaccessible and its SObjectAccessDecision (cases tests/Tst_FieldAccess, Tst_UserModeAccess; docs/adr/0034): the records without the fields the running user may not read, create or update.
+// Security.stripInaccessible and its SObjectAccessDecision (cases tests/Tst_FieldAccess, Tst_UserModeAccess; docs/explanation/design/access.md): the records without the fields the running user may not read, create or update.
 
 import { ApexException, NotImplementedError, copySObjectState, definePlugin, findField, ref, sobjectOf, string, integer, type ApexObject, type FieldDescribe, type NativeContext, type SObjectState, type Value } from '@napex/plugin-api';
 import { accessView, type AccessView } from './access-view.ts';

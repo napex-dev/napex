@@ -1,11 +1,11 @@
-// What Napex knows of an org's SObject types: a type's describe, its fields, the rules a save runs (validation, duplicate, workflow), and the schema that holds them. Each shape is declared here once (docs/adr/0042).
+// What Napex knows of an org's SObject types: a type's describe, its fields, the rules a save runs (validation, duplicate, workflow), and the schema that holds them. Each shape is declared here once (docs/explanation/design/project.md).
 
 import type { EmailAlert } from './flows.ts';
 import type { OrgSettings } from './org-settings.ts';
 
 /**
  * An SObject type. Flags that are false and values that are null are left out.
- * The mirror's object files (docs/adr/0008) have this shape and the facts only
+ * The mirror's object files (docs/explanation/design/project.md) have this shape and the facts only
  * a schema build needs, which is why the field type is a parameter.
  */
 export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
@@ -33,7 +33,7 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   updateable?: true;
   deletable?: true;
   searchable?: true;
-  /** The object's default internal access, as its source or the standard schema says: `Private`, `Read`, `ReadWrite`, `ControlledByParent`... (docs/adr/0035). */
+  /** The object's default internal access, as its source or the standard schema says: `Private`, `Read`, `ReadWrite`, `ControlledByParent`... (docs/explanation/design/access.md). */
   sharingModel?: string;
   /** The object's default access for external users, as its source says (`externalSharingModel`); the org adds `<Name>__Share` when this or `sharingModel` is Private or Read. */
   externalSharingModel?: string;
@@ -45,14 +45,14 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   fieldSets?: readonly FieldSet[];
   /** A field not listed may exist: a standard object built from source, or an object whose EntityParticle rows could not be read. */
   partial?: true;
-  /** A standard object the source customizes and the standard schema lacks: a run that reaches it is a Gap (docs/adr/0029); `check` lists it as missing. */
+  /** A standard object the source customizes and the standard schema lacks: a run that reaches it is a Gap (docs/explanation/design/project.md); `check` lists it as missing. */
   missingFromStandard?: true;
   fields: readonly F[];
   /** Only some child relationships are listed (built from source, where the platform's are unknown): a name not listed may be one. */
   partialChildren?: true;
   /** Child records by relationship name: `Contacts` on Account. */
   childRelationships?: readonly ChildRelationship[];
-  /** The object's active validation rules from the source folders, in the order the org reports their errors (docs/adr/0024). */
+  /** The object's active validation rules from the source folders, in the order the org reports their errors (docs/explanation/design/saves.md). */
   validationRules?: readonly ValidationRule[];
   /** The active duplicate rules a record of this object is checked against when it is saved. */
   duplicateRules?: readonly DuplicateRule[];
@@ -70,7 +70,7 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   recordFlows?: readonly RecordFlow[];
   /** The object's email alerts in the source folders, which a flow's Email Alert action sends. */
   emailAlerts?: readonly EmailAlert[];
-  /** The object's sharing rules from the source folders (docs/adr/0035). */
+  /** The object's sharing rules from the source folders (docs/explanation/design/access.md). */
   sharingRules?: readonly SharingRule[];
 }
 
@@ -136,7 +136,7 @@ export interface SharingParty {
   name: string;
 }
 
-/** A sharing rule of an object: an owner-based rule gives the records owned by `from` to `to` at the access level; a criteria-based one is read and not applied (docs/adr/0035). */
+/** A sharing rule of an object: an owner-based rule gives the records owned by `from` to `to` at the access level; a criteria-based one is read and not applied (docs/explanation/design/access.md). */
 export interface SharingRule {
   type: 'owner' | 'criteria';
   name: string;
@@ -152,7 +152,7 @@ export interface RecordFlow {
   on: readonly ('insert' | 'update' | 'delete')[];
 }
 
-/** An active workflow rule, as a save needs it (docs/adr/0028): when it is evaluated, its criteria (a formula, or criteria items with a filter logic) and its actions. */
+/** An active workflow rule, as a save needs it (docs/explanation/design/saves.md): when it is evaluated, its criteria (a formula, or criteria items with a filter logic) and its actions. */
 export interface WorkflowRule {
   name: string;
   /** When it is evaluated: `onCreateOnly`, `onCreateOrTriggeringUpdate` or `onAllChanges`. */
@@ -299,7 +299,7 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   updateable?: true;
   defaultedOnCreate?: true;
   calculated?: true;
-  /** A formula field's formula (docs/adr/0021). */
+  /** A formula field's formula (docs/explanation/design/data.md). */
   formula?: string;
   /**
    * How the formula reads blank number fields: as 0 or as blank. The describe does not say;
@@ -307,7 +307,7 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
    * Missing when it could not be read, which is read as BlankAsBlank, the org's default.
    */
   formulaTreatBlanksAs?: 'BlankAsZero' | 'BlankAsBlank';
-  /** A roll-up summary field (docs/adr/0022): SOQL computes its value from the child rows when it reads it. The describe says only `calculated`; the mirror reads this from the Tooling API (CustomField.Metadata.summary*) or from source. */
+  /** A roll-up summary field (docs/explanation/design/data.md): SOQL computes its value from the child rows when it reads it. The describe says only `calculated`; the mirror reads this from the Tooling API (CustomField.Metadata.summary*) or from source. */
   rollup?: Rollup;
   /** A required lookup filter: a save is refused when the record the lookup names does not meet it. The mirror reads it from source. */
   lookupFilter?: LookupFilter;
@@ -339,7 +339,7 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   /**
    * The org has the field, but the describe of the user who built the mirror
    * does not show it (field-level security, or a field the API never shows). From EntityParticle.
-   * Classes compile against it; anonymous Apex run as that user does not (docs/adr/0010).
+   * Classes compile against it; anonymous Apex run as that user does not (docs/explanation/design/language.md).
    */
   hidden?: true;
 }
@@ -365,9 +365,9 @@ export interface CachePartition {
 
 /** An org's schema: what the checker and the runtime ask of it. */
 export interface OrgSchema {
-  /** Whether a written type name may name a type of the org (an SObject, a platform type or an Apex class); false only when certain (docs/adr/0009). */
+  /** Whether a written type name may name a type of the org (an SObject, a platform type or an Apex class); false only when certain (docs/explanation/design/language.md). */
   mayBeType(name: string): boolean;
-  /** The describe of an SObject type by case-insensitive name; undefined if the org has none, or it is not known (docs/adr/0010). `describing`: the caller only describes it, so an object the standard schema lacks is no Gap. */
+  /** The describe of an SObject type by case-insensitive name; undefined if the org has none, or it is not known (docs/explanation/design/language.md). `describing`: the caller only describes it, so an object the standard schema lacks is no Gap. */
   sobject(name: string, opts?: { describing?: true }): SObjectDescribe | undefined;
   /** The API names of every SObject the org has, as far as known. */
   sobjectNames(): readonly string[];
@@ -377,10 +377,10 @@ export interface OrgSchema {
   customMetadata(type: string): readonly Readonly<CustomMetadataRecord>[];
   /** The org's My Domain host (`acme.my.salesforce.com`), if known. */
   orgDomain(): string | undefined;
-  /** The org's settings: each true, false or unread (docs/adr/0027). */
+  /** The org's settings: each true, false or unread (docs/explanation/design/saves.md). */
   orgSettings(): OrgSettings;
-  /** The Platform Cache partitions the project's source defines (docs/adr/0025). */
+  /** The Platform Cache partitions the project's source defines (docs/explanation/design/project.md). */
   cachePartitions(): readonly CachePartition[];
-  /** The schema marks the fields the building user cannot see as `hidden` and the run models that user (a recorded org's schema, conformance): anonymous Apex does not see them, and describes and required-field checks leave them out. A project's schema has no building user: its hidden marks are not applied (docs/adr/0029). */
+  /** The schema marks the fields the building user cannot see as `hidden` and the run models that user (a recorded org's schema, conformance): anonymous Apex does not see them, and describes and required-field checks leave them out. A project's schema has no building user: its hidden marks are not applied (docs/explanation/design/project.md). */
   hidesFields?: true;
 }

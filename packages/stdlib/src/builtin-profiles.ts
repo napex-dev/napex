@@ -81,7 +81,7 @@ const SOLUTION_MANAGER = standardLike('Solution Manager', [['solution', grant('r
 
 /**
  * Read Only is not recorded: the conformance org has no such profile (this org's profile list has none). It reads what the Standard User reads and changes nothing, as
- * Salesforce documents it (docs/adr/0032 order 3); NPSP's CRLP_RecalculateBTN_TEST runs a user of it.
+ * Salesforce documents it (docs/explanation/design/principles.md); NPSP's CRLP_RecalculateBTN_TEST runs a user of it.
  */
 const READ_ONLY = standardLike(
   'Read Only',

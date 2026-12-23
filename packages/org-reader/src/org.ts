@@ -34,7 +34,7 @@ export async function sfRest(targetOrg: string): Promise<{ apiVersion: string; i
   return { apiVersion, instanceUrl: result.instanceUrl, rest };
 }
 
-/** The org's Settings metadata files that carry org settings, retrieved with the sf CLI into a folder that is then removed (docs/adr/0027). */
+/** The org's Settings metadata files that carry org settings, retrieved with the sf CLI into a folder that is then removed (docs/explanation/design/saves.md). */
 export function sfSettingsFiles(targetOrg: string): () => Promise<SettingsFiles> {
   return async () => {
     const env = { ...process.env, SF_SKIP_NEW_VERSION_CHECK: 'true', SF_DISABLE_TELEMETRY: 'true' };
@@ -119,7 +119,7 @@ export async function mirrorFromOrg(
       return [];
     });
   });
-  // Fields the describe hides from the building user (docs/adr/0010). A failure leaves objects partial, not missing.
+  // Fields the describe hides from the building user (docs/explanation/design/language.md). A failure leaves objects partial, not missing.
   const particles = await particlesOf(
     described.flat().map((o) => o.name),
     rest,
@@ -127,7 +127,7 @@ export async function mirrorFromOrg(
     failed,
     (d, total) => options.progress?.({ step: 'fields', done: d, total }),
   );
-  // How formulas read blanks, which the describe does not say (docs/adr/0021).
+  // How formulas read blanks, which the describe does not say (docs/explanation/design/data.md).
   const withSettings = await withBlankSettings(
     described.flat().map((o) => withParticles(o, particles.get(o.name.toLowerCase()))),
     apiVersion,
@@ -136,10 +136,10 @@ export async function mirrorFromOrg(
     failed,
     (path) => queryAll(path, rest),
   );
-  // What each roll-up summary field computes, which the describe does not say (docs/adr/0022).
+  // What each roll-up summary field computes, which the describe does not say (docs/explanation/design/data.md).
   const objects = await withRollups(withSettings, apiVersion, rest, (items, task) => pool(items, concurrency, task), failed, (path) => queryAll(path, rest));
 
-  // The org's settings: the describe proves some; the rest come from the settings metadata, and stay unread when it cannot be read (docs/adr/0027).
+  // The org's settings: the describe proves some; the rest come from the settings metadata, and stay unread when it cannot be read (docs/explanation/design/saves.md).
   let settingsFiles: SettingsFiles = {};
   try {
     settingsFiles = (await options.settingsFiles?.()) ?? {};
@@ -161,7 +161,7 @@ export async function mirrorFromOrg(
     return [type.name, rows] as const;
   });
 
-  // The setup objects a test sees without SeeAllData (docs/adr/0019).
+  // The setup objects a test sees without SeeAllData (docs/explanation/design/project.md).
   const setup = SETUP_OBJECTS.flatMap((n) => objects.filter((o) => o.name === n && o.queryable));
   let runningUser: string | undefined;
   try {

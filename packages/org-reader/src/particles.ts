@@ -3,7 +3,7 @@
 // against every field of the org (case sobjects/041 and a deployed class). The
 // Tooling API's EntityParticle is not filtered, so the mirror adds the fields
 // only it lists, marked hidden, and takes a field as writeable when either
-// source says so (docs/adr/0010).
+// source says so (docs/explanation/design/language.md).
 
 import { fromDescribeField } from './describe.ts';
 import type { FieldSchema, SObjectSchema } from '@napex/mirror';

@@ -1,4 +1,4 @@
-// Where Napex keeps what it remembers between runs: one folder per project in the user cache folder, never in the repo (docs/adr/0029), and the parse cache that lives in it.
+// Where Napex keeps what it remembers between runs: one folder per project in the user cache folder, never in the repo (docs/explanation/design/project.md), and the parse cache that lives in it.
 
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';

@@ -44,7 +44,7 @@ export interface TestMethodResult {
   seeAllData?: true;
   ms?: number;
   debug?: DebugLine[];
-  /** A census run only (docs/adr/0039): every Gap the method ran past. Such a method is a failure, never a pass. */
+  /** A census run only (docs/explanation/design/tests.md): every Gap the method ran past. Such a method is a failure, never a pass. */
   census?: CensusHit[];
 }
 
@@ -65,7 +65,7 @@ export interface Runtime {
   /**
    * Loads a class from .cls source. Throws ApexSyntaxError on parse errors.
    * A class under a namespace also answers to "ns.Name"; under a managed
-   * package's namespace it is a fake for the package stub of that name (docs/adr/0007).
+   * package's namespace it is a fake for the package stub of that name (docs/explanation/design/project.md).
    * `apiVersion` is the class's own; a method the platform removed after it still compiles there.
    */
   loadClass(source: string, file?: string, namespace?: string, apiVersion?: number | null): void;
@@ -77,13 +77,13 @@ export interface Runtime {
   runAnonymous(source: string, file?: string): RunResult;
   /**
    * Runs a loaded test class's test methods, or only those named: each in a
-   * transaction of its own, after the class's @TestSetup (docs/adr/0013).
+   * transaction of its own, after the class's @TestSetup (docs/explanation/design/tests.md).
    * Throws if the class is not loaded or is not a test class.
    */
   runTests(className: string, methods?: string[]): TestRun;
   /** The first compile error of the loaded classes and triggers, or null. */
   compileProblem(): LoadedProblem | null;
-  /** A transaction of a live org over the states an earlier one left, or over the seed data, counting Ids in `ids`, as `user` when not the run's own (docs/adr/0051). */
+  /** A transaction of a live org over the states an earlier one left, or over the seed data, counting Ids in `ids`, as `user` when not the run's own (docs/explanation/design/preview.md). */
   transaction(states?: CarriedStates, ids?: Map<string, number>, user?: UserSettings): Transaction;
 }
 
@@ -101,15 +101,15 @@ function reached<D extends { name: string; missingFromStandard?: true } | undefi
 
 export interface RuntimeOptions {
   plugins: Plugin[];
-  /** The org's type names, from its mirror: with them, an unknown type name is a compile error (docs/adr/0009). */
+  /** The org's type names, from its mirror: with them, an unknown type name is a compile error (docs/explanation/design/language.md). */
   orgTypes?: OrgSchema;
   /**
-   * The org's existing records, from the user's seed files (docs/adr/0014).
+   * The org's existing records, from the user's seed files (docs/explanation/design/data.md).
    * Anonymous Apex sees them; a test method only with @IsTest(SeeAllData=true).
    */
   orgData?: readonly SeedRecord[];
   /**
-   * The org's setup records (docs/adr/0019): OrgWideEmailAddress, EmailTemplate.
+   * The org's setup records (docs/explanation/design/project.md): OrgWideEmailAddress, EmailTemplate.
    * Every run sees them, test methods without SeeAllData too. A seed record
    * with the same Id replaces one.
    */
@@ -124,16 +124,16 @@ export interface RuntimeOptions {
   pages?: ReadonlySet<string>;
   /** The project's active flows by lowercase API name; the order of execution runs them on a save (spec #52). Without them a save an active flow runs on stops with a Gap. */
   flows?: ReadonlyMap<string, FlowDefinition>;
-  /** Told what the user should hear about a run that is neither its result nor a gap: a rule of the org that did not run (docs/adr/0025). The same message may come more than once. */
+  /** Told what the user should hear about a run that is neither its result nor a gap: a rule of the org that did not run (docs/explanation/design/project.md). The same message may come more than once. */
   warn?: (message: string) => void;
   /**
    * The kept checks of loaded classes, shared by the runtimes a session makes one after another from the
    * same project, mirror and plugins: a class most test classes reach is then checked once, not once each.
    */
   checkCache?: CheckCache;
-  /** A gap census run (docs/adr/0039): each test method goes on past the Gaps it meets with assumed values, and reports them. */
+  /** A gap census run (docs/explanation/design/tests.md): each test method goes on past the Gaps it meets with assumed values, and reports them. */
   census?: boolean;
-  /** A coverage run (docs/adr/0056): runTests gives the lines its tests hit. Ignored in a census run, whose lines prove nothing. */
+  /** A coverage run (docs/explanation/design/coverage.md): runTests gives the lines its tests hit. Ignored in a census run, whose lines prove nothing. */
   coverage?: boolean;
 }
 
@@ -142,7 +142,7 @@ export const createRuntime = (options: RuntimeOptions): Runtime => runtimeFactor
 
 /**
  * Makes runtimes over the same plugins, schema and data. Each starts from nothing; they share what does not change with
- * a run: the native registry, the model of each class source, and what has been worked out about the classes (docs/adr/0053).
+ * a run: the native registry, the model of each class source, and what has been worked out about the classes (docs/explanation/design/language.md).
  */
 export function runtimeFactory(options: Omit<RuntimeOptions, 'warn'>): (warn?: (message: string) => void) => Runtime {
   const { orgTypes, setupData = [], user, labels, pages, featureParameters } = options;
@@ -300,7 +300,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       const hits = options.coverage && !census ? new Hits() : undefined;
       const newInterpreter = (data: readonly SeedRecord[] = []) => new Interpreter(natives, classes, { types: loaded.types, choices: loaded.choices, world: loaded.world, schema, orgData: visible(data), existingIds, test: true, triggers, user, labels, featureParameters, pages, flowRunner, census, hits, warn });
 
-      // @TestSetup runs once; each test method starts from a copy of what it left (docs/adr/0013).
+      // @TestSetup runs once; each test method starts from a copy of what it left (docs/explanation/design/tests.md).
       let setup: { states: ReturnType<Interpreter['carriedStates']> } | { failure: Omit<TestMethodResult, 'name' | 'ms'> } | undefined;
       // A census run: what @TestSetup ran past counts for every method, as it ran for each.
       let setupHits: CensusHit[] = [];
@@ -331,7 +331,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         } else {
           const interp = newInterpreter(seesData ? (options.orgData ?? []) : []);
           if (setup) interp.seedStates(setup.states);
-          // Async jobs not run by Test.stopTest run when the method ends (docs/adr/0015).
+          // Async jobs not run by Test.stopTest run when the method ends (docs/explanation/design/tests.md).
           result = runEntry(interp, () => {
             interp.runEntry(cls, m);
             interp.runQueuedJobs();
@@ -364,7 +364,7 @@ function runEntry(interp: Interpreter, fn: () => void): Omit<TestMethodResult, '
       if (e instanceof NotImplementedError) return gap(e.message);
       // Apex allows 1,000 nested calls; a tree-walker needs ~2 MB of JS stack for that.
       if (e instanceof RangeError && /call stack/i.test(e.message)) return gap('not implemented: Apex call depth beyond the JS stack (run Node with --stack-size=4000)');
-      // A census run goes on with assumed values, which can end in a loop or an error the real run never meets (docs/adr/0039).
+      // A census run goes on with assumed values, which can end in a loop or an error the real run never meets (docs/explanation/design/tests.md).
       if (interp.census && e instanceof CensusAbort) return gap(`not implemented: ${e.message}`);
       if (interp.census && e instanceof Error) return gap(`not implemented: census crash: ${e.constructor.name}: ${e.message.split('\n')[0]}`);
       throw e;

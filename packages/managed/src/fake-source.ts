@@ -1,4 +1,4 @@
-// Writes the Apex skeleton of a fake (docs/adr/0007) from package signatures:
+// Writes the Apex skeleton of a fake (docs/explanation/design/project.md) from package signatures:
 // the class with exact method signatures, each returning null as the stub
 // does, ready for the user to change the ones they care about.
 

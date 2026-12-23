@@ -1,4 +1,4 @@
-// The user a preview runs as: what can be chosen, a choice as a User of the org's records, and what is told of them (docs/adr/0051).
+// The user a preview runs as: what can be chosen, a choice as a User of the org's records, and what is told of them (docs/explanation/design/preview.md).
 
 import { idSuffix, type NativeContext, type SeedRecord, type UserSettings } from '@napex/plugin-api';
 import { ORGANIZATION_ID, RUNNING_USER_ID, accessView, heldBy, readSetupRecords, rowsNamed, type StoredRecord } from '@napex/stdlib';

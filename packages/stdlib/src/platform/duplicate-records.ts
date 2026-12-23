@@ -1,4 +1,4 @@
-// Platform layer, family Duplicate records: a DuplicateRecordSet needs its duplicate rule, and holds a record once (docs/adr/0027).
+// Platform layer, family Duplicate records: a DuplicateRecordSet needs its duplicate rule, and holds a record once (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                    | Phase                  | Org setting | Case    | Documentation |
 // | ---------------------------------------------------------------------------- | ---------------------- | ----------- | ------- | ------------- |

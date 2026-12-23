@@ -1,4 +1,4 @@
-// What the org store fills alike on every object from the describe alone: audit fields, unset checkboxes, picklist and owner defaults, a number's decimal places (docs/adr/0027).
+// What the org store fills alike on every object from the describe alone: audit fields, unset checkboxes, picklist and owner defaults, a number's decimal places (docs/explanation/design/saves.md).
 
 import { Decimal, boolean, decimal, findField, string, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import { padToScale } from './number-scale.ts';

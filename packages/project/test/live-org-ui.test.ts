@@ -1,4 +1,4 @@
-// lightning/uiRecordApi and lightning/uiObjectInfoApi over a live org: records, object info, picklists, create defaults and writes, as the user a preview runs as (docs/adr/0051).
+// lightning/uiRecordApi and lightning/uiObjectInfoApi over a live org: records, object info, picklists, create defaults and writes, as the user a preview runs as (docs/explanation/design/preview.md).
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

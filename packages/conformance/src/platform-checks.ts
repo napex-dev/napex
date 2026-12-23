@@ -1,4 +1,4 @@
-// Repository checks over the platform layer (docs/adr/0027): that its tables have the standard shape and name cases that exist (each one case), that the cases its code names are in its table, once, that no plan's probe predates a phase of the standard plan, and that every plan's differences touch only fields their org variant's mirror has. Each returns the problems, one line each; none is a test of what a plan does.
+// Repository checks over the platform layer (docs/explanation/design/saves.md): that its tables have the standard shape and name cases that exist (each one case), that the cases its code names are in its table, once, that no plan's probe predates a phase of the standard plan, and that every plan's differences touch only fields their org variant's mirror has. Each returns the problems, one line each; none is a test of what a plan does.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

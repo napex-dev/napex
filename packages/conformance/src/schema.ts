@@ -1,4 +1,4 @@
-// The schema a conformance case runs against (docs/adr/0029): the standard schema of the case's variant with the conformance org's own source on top, as a user's project is opened, plus the org data that is the scratch org's alone (org-data/).
+// The schema a conformance case runs against (docs/explanation/design/project.md): the standard schema of the case's variant with the conformance org's own source on top, as a user's project is opened, plus the org data that is the scratch org's alone (org-data/).
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -18,7 +18,7 @@ const VARIANT_SOURCE_DIR = fileURLToPath(new URL('../org/variant-source', import
 /**
  * What the scratch org has that neither the standard schema nor its source holds, as files read from the org (README in org/): `org-assigned.json` the
  * key prefixes, record type Ids and hidden fields the org gave its source's components (the project schema derives the rest of a custom object's describe
- * from source, docs/adr/0029); `objects/` the describes of what the org has beyond that: OpportunityLineItemSchedule and the schedule fields of Product2
+ * from source, docs/explanation/design/project.md); `objects/` the describes of what the org has beyond that: OpportunityLineItemSchedule and the schedule fields of Product2
  * and OpportunityLineItem (its org has product schedules on, the standard schema's off), the managed package's custom metadata type, and Sb_Formula__c,
  * whose field order is the org's creation order; `customMetadata/` the custom metadata records with their Ids; `records/` its setup records, with
  * `variants/<variant>/records/` replacing the ones of that name; `org.json`.
@@ -103,7 +103,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
     if (!built.has(key)) {
       const described = data.object(name);
       const own = schema.sobject(name);
-      // The org's describe, with the rules of source on it (docs/adr/0025).
+      // The org's describe, with the rules of source on it (docs/explanation/design/project.md).
       const o = described && own ? rulesOnDescribe(described, own as SObjectSchema) : (described ?? own);
       // The key prefix the org assigned its object, which source cannot say: the recordings show it in every Id.
       const prefix = KEY_PREFIXES[key];
@@ -161,7 +161,7 @@ function rowsOnlyInSource(fromSource: ReturnType<typeof setupRecords>): { sobjec
 
 /**
  * The permission sets whose object and field permissions come from source, as the org-data export lists none of them: Sb_Conformance, which the scratch org's running user holds
- * (docs/adr/0036), and Sb_RecordTypeDefaults, which a case gives its own users (tests/Tst_RecordTypeDefaultLanguage).
+ * (docs/explanation/design/access.md), and Sb_RecordTypeDefaults, which a case gives its own users (tests/Tst_RecordTypeDefaultLanguage).
  */
 const GRANTS_FROM_SOURCE = [
   'Sb_Conformance',

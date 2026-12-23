@@ -1,4 +1,4 @@
-// Platform layer, family Task and Event: the fields the platform fills and derives on a save, and the refusals it makes when an Event's dates disagree (docs/adr/0027).
+// Platform layer, family Task and Event: the fields the platform fills and derives on a save, and the refusals it makes when an Event's dates disagree (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                              | Phase                  | Org setting | Case                         | Documentation                                         |
 // | ---------------------------------------------------------------------- | ---------------------- | ----------- | ---------------------------- | ----------------------------------------------------- |

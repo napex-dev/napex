@@ -49,7 +49,7 @@ export const undeletePlugin = definePlugin({
           { params: ['Id', 'Boolean'], returns: 'Database.UndeleteResult', impl: (ctx, [v, flag]) => one(ctx, v, flag) },
           { params: ['List<SObject>'], returns: 'List<Database.UndeleteResult>', impl: (ctx, [v]) => many(ctx, v) },
           { params: ['List<SObject>', 'Boolean'], returns: 'List<Database.UndeleteResult>', impl: (ctx, [v, flag]) => many(ctx, v, flag) },
-          // With an AccessLevel: checked, then ignored, as the other Database methods do (case dml/262, docs/adr/0022).
+          // With an AccessLevel: checked, then ignored, as the other Database methods do (case dml/262, docs/explanation/design/principles.md).
           { params: ['SObject', 'Boolean', 'System.AccessLevel'], returns: 'Database.UndeleteResult', impl: (ctx, [v, flag, level]) => { checkAccessLevel(ctx, level, 3); return one(ctx, v, flag); } },
           { params: ['Id', 'Boolean', 'System.AccessLevel'], returns: 'Database.UndeleteResult', impl: (ctx, [v, flag, level]) => { checkAccessLevel(ctx, level, 3); return one(ctx, v, flag); } },
           { params: ['List<SObject>', 'Boolean', 'System.AccessLevel'], returns: 'List<Database.UndeleteResult>', impl: (ctx, [v, flag, level]) => { checkAccessLevel(ctx, level, 3); return many(ctx, v, flag); } },

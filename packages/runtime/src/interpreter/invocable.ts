@@ -67,7 +67,7 @@ export function invocableOf(rt: Interpreter, className: string, loc: SourceLoc):
   // A flow names a package's class `ns__Class`; the project holds it as `ns.Class`.
   const dotted = className.replace(/^([A-Za-z0-9]+)__(?=[A-Za-z])/, '$1.');
   const cls = lookupClass(rt, className, undefined) ?? lookupClass(rt, dotted, undefined);
-  // A managed package's class that has only signatures runs as a stub (docs/adr/0007): the flow's action says it is invocable, it takes the
+  // A managed package's class that has only signatures runs as a stub (docs/explanation/design/project.md): the flow's action says it is invocable, it takes the
   // inputs, gives no outputs and the interview goes on. A fake with an @InvocableMethod replaces it, being a user class found above.
   if (!cls && dotted !== className && rt.natives.findClass(dotted)) return { inputs: [], outputs: [], call: (requests) => requests.map(() => new Map()) };
   const method = cls && [...cls.methods.values()].flat().find((m) => isStatic(m) && hasAnnotation(m.annotations, 'invocablemethod'));

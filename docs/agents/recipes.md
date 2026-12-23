@@ -5,7 +5,7 @@ The steps and files for the changes made most often. Each recipe names every fil
 ## Every change
 
 1. **Worktree ready.** In a new worktree run `npm ci --ignore-scripts --prefer-offline`. It takes about a second and links `@napex/*` to this worktree's own packages. A symlink to the main checkout's `node_modules` points them at the main checkout's copy instead. Done when `npm run typecheck` passes.
-2. **Read the docs.** `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, with the page, and `not documented` where they are silent on exceptions or null (docs/adr/0048). If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of what the docs state and what they leave open.
+2. **Read the docs.** `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, with the page, and `not documented` where they are silent on exceptions or null (docs/explanation/design/principles.md). If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of what the docs state and what they leave open.
 3. **Record** what they leave open. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet:
    `npm run -s napex -- conformance record --target-org sandbar-conformance-sb <filter> <filter>...`
    A filter is a substring of the case path. Done when every case has its `*.expected.json`, or a [documented outcome](#a-documented-outcome). The recording is the spec, error text included, and wins over the docs. When the org's behaviour looks wrong, it is still the behaviour to match.
@@ -59,7 +59,7 @@ Building blocks: values come from `@napex/plugin-api` (`string`, `boolean`, `int
 
 ## What the platform does on a save
 
-Fills, refusals and records the platform creates belong to a save plan of an object family, in the platform layer (docs/adr/0027). The model to copy is `packages/stdlib/src/platform/content-version.ts`.
+Fills, refusals and records the platform creates belong to a save plan of an object family, in the platform layer (docs/explanation/design/saves.md). The model to copy is `packages/stdlib/src/platform/content-version.ts`.
 
 1. Find the family: `head -1 packages/stdlib/src/platform/*.ts`. A new family is a new file there plus one line in the `PLATFORM` list in `platform/index.ts`.
 2. A plan is the standard plan plus differences: `STANDARD.before('<phase>', fn, { touches: [...] }).after(...).pinnedBy(PROBE)`. The phases are `standardPlan` in `order-of-execution/plan.ts`: `systemValidation`, `beforeSaveFlows`, `beforeTriggers`, `customValidation`, `duplicateRules`, `write`, `afterTriggers`, ..., `afterSaveFlows`, `parentSave`, `commit`.
@@ -72,7 +72,7 @@ For a unit test, copy `packages/stdlib/test/platform-email.test.ts`: it runs pha
 ## A flow element or operator
 
 1. An element lives in its own module under `packages/flow/src/flow-runner/` (`head -1` to find it). A new element kind gets a `case` in `compileElement` in `packages/flow/src/flow-runner.ts` that calls its module. Operators live in `conditions.ts` (Decisions) and `entry.ts` (entry conditions).
-2. A flow compiles once into closures (docs/adr/0023). Run state arrives through the `Frame`, never through captured variables.
+2. A flow compiles once into closures (docs/explanation/design/language.md). Run state arrives through the `Frame`, never through captured variables.
 3. The case's flow goes in `packages/conformance/org/main/default/flows/Sb_<Name>.flow-meta.xml`, active. Put it on its own object, or gate it on a field value, so that other cases never start it. Deploy it, then record.
 
 ## A language feature
@@ -82,23 +82,23 @@ Syntax, types and statements go through all three core classes, and each gains o
 1. the AST node in `packages/parser/src/ast.ts`, mapped by a `mapX` function in `packages/parser/src/map/`;
 2. its type rules in `packages/types/src/checker/`. A compile error's text matches the recording's `compileProblem` exactly;
 3. running it in `packages/runtime/src/interpreter/`;
-4. its coverage (docs/adr/0056): which of its lines count, as a `case` in `interpreter/coverage-lines.ts` (the switches there are exhaustive), and a probe (`interpreter/probes.ts`) where the compiled form runs each of them. `packages/runtime/test/coverage-probes.test.ts` fails on a line that counts and has no probe; add the syntax to a class of `cases/coverage/`, which also records what the org counts.
+4. its coverage (docs/explanation/design/coverage.md): which of its lines count, as a `case` in `interpreter/coverage-lines.ts` (the switches there are exhaustive), and a probe (`interpreter/probes.ts`) where the compiled form runs each of them. `packages/runtime/test/coverage-probes.test.ts` fails on a line that counts and has no probe; add the syntax to a class of `cases/coverage/`, which also records what the org counts.
 
 ## The suites
 
-Napex's yardsticks (docs/adr/0032). Each runs in seconds; run them all before and after a change that could move them, with `S` set to the Napex checkout under test (a worktree) and `P` to the `private/` folder of the main checkout (it is ignored, so a worktree has none):
+Napex's yardsticks (docs/explanation/design/principles.md). Each runs in seconds; run them all before and after a change that could move them, with `S` set to the Napex checkout under test (a worktree) and `P` to the `private/` folder of the main checkout (it is ignored, so a worktree has none):
 
 - Nebula Logger: `cd <NebulaLogger clone> && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 - SOQL Lib: `cd $P/vendor/btcdev/soql-lib && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 - DML Lib: `cd $P/vendor/btcdev/dml-lib-4.0.0 && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 
-`jq '.summary.methods, .summary.gaps'` shows the counts and the Gaps ranked by methods. A behaviour question no recording settles is decided by the order in docs/adr/0032, not handed to the user.
+`jq '.summary.methods, .summary.gaps'` shows the counts and the Gaps ranked by methods. A behaviour question no recording settles is decided by the order in docs/explanation/design/principles.md, not handed to the user.
 
 ## Closing a project's Gaps
 
 Work in batches; fixing one Gap and running again shows only the next one.
 
-1. **Scan.** `napex gaps --all --json` in the project folder lists the missing members, ranked (docs/adr/0049). Take those with `direct` above 0 first; leave those with `reached` 0. Split the list by the stdlib file that owns each class, so parallel agents do not share a file.
+1. **Scan.** `napex gaps --all --json` in the project folder lists the missing members, ranked (docs/explanation/design/language.md). Take those with `direct` above 0 first; leave those with `reached` 0. Split the list by the stdlib file that owns each class, so parallel agents do not share a file.
 2. **Record the batch in one run**, then build it by [A native class or method](#a-native-class-or-method).
 3. **Census.** `napex test --all --census --json` lists the Gaps that depend on a value, all at once. Batch those the same way.
 4. Repeat from 3 while the census finds new Gaps.
@@ -106,5 +106,5 @@ Work in batches; fixing one Gap and running again shows only the next one.
 ## An issue from a real project's run
 
 1. Reproduce it first: `napex test <Class.method> --verbose` in the project folder.
-2. Names from a private org stay in `private/` (docs/adr/0003). Cases use made-up `Sb_` objects that show the same behaviour.
+2. Names from a private org stay in `private/` (docs/explanation/design/principles.md). Cases use made-up `Sb_` objects that show the same behaviour.
 3. Put the before and after counts of `napex test --all` in the PR body.

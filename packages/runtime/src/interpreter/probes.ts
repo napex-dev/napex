@@ -1,11 +1,11 @@
-// Interpreter: probes — what a coverage run's compiled code has in front of what counts, decided at compile time (docs/adr/0056).
+// Interpreter: probes — what a coverage run's compiled code has in front of what counts, decided at compile time (docs/explanation/design/coverage.md).
 
 import type * as A from '@napex/parser';
 import type { Interpreter } from '../interpreter.ts';
 import type { Build, Code } from './compiled.ts';
 import type { Spot } from './coverage-lines.ts';
 
-/** Records its lines in the run it is given. It holds only places in the source (docs/adr/0053). */
+/** Records its lines in the run it is given. It holds only places in the source (docs/explanation/design/language.md). */
 export type Probe = (rt: Interpreter) => void;
 
 const probeAt = (spots: readonly Spot[]): Probe | undefined => {

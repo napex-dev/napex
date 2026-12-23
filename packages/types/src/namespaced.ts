@@ -1,4 +1,4 @@
-// What code in a package sees by a bare name: its own classes and labels before the project's and other packages' of that name (the namespace's own members, docs/adr/0037).
+// What code in a package sees by a bare name: its own classes and labels before the project's and other packages' of that name (the namespace's own members, docs/explanation/design/project.md).
 
 import type { UserClass } from './classes.ts';
 

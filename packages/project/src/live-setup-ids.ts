@@ -1,4 +1,4 @@
-// A live org's setup records keep their Ids across reloads (docs/adr/0051): a run numbers them in source order, so a component that sorts first would move the others'.
+// A live org's setup records keep their Ids across reloads (docs/explanation/design/preview.md): a run numbers them in source order, so a component that sorts first would move the others'.
 
 import { idSuffix } from '@napex/plugin-api';
 import type { OpenedProject } from './open.ts';

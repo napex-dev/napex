@@ -22,7 +22,7 @@ export const VOID: StaticType = { kind: 'void' };
 export const named = (name: string, args: StaticType[] = [], user?: UserClass): StaticType =>
   user ? { kind: 'named', name, args, user } : { kind: 'named', name, args };
 
-/** An SObject type, with its describe from the mirror (docs/adr/0010). */
+/** An SObject type, with its describe from the mirror (docs/explanation/design/language.md). */
 export const sobjectType = (d: SObjectDescribe): StaticType => ({ kind: 'named', name: d.name, args: [], sobject: d });
 
 /** Primitive types by lowercase name, with their canonical spelling. */

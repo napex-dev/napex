@@ -182,7 +182,7 @@ describe('source setup records', () => {
   });
 });
 
-describe('custom permissions and what permission sets and groups grant (docs/adr/0033)', () => {
+describe('custom permissions and what permission sets and groups grant (docs/explanation/design/project.md)', () => {
   const GRANTING = {
     [`${META}/customPermissions/Can_Do.customPermission-meta.xml`]: '<CustomPermission><label>Can do</label><description>It lets you.</description></CustomPermission>',
     [`${META}/customPermissions/Other.customPermission-meta.xml`]: '<CustomPermission><label>Other</label></CustomPermission>',
@@ -256,7 +256,7 @@ describe('custom permissions and what permission sets and groups grant (docs/adr
   });
 });
 
-describe('the users every org has (docs/adr/0033)', () => {
+describe('the users every org has (docs/explanation/design/project.md)', () => {
   const SITE = `<CustomSite><masterLabel>Sb Site</masterLabel><siteType>Visualforce</siteType><urlPathPrefix>sbsite</urlPathPrefix><active>true</active></CustomSite>`;
   const EXPERIENCE = '<DigitalExperienceConfig><label>Portal</label><site><urlPathPrefix>portal</urlPathPrefix></site><space>site/Portal1</space></DigitalExperienceConfig>';
 

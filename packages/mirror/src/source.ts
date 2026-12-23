@@ -134,7 +134,7 @@ export function mirrorFromSource(tree: SourceTree, namespace?: string, across: A
   };
   // Duplicate rules and matching rules lie beside objects/, named after their object.
   for (const [name, rules] of duplicateRulesUnder(tree, namespace, off)) assign(name, rules);
-  // Workflow rules, field updates and tasks lie beside objects/ too: the workflow rules phase runs them (docs/adr/0028).
+  // Workflow rules, field updates and tasks lie beside objects/ too: the workflow rules phase runs them (docs/explanation/design/saves.md).
   // Each is its own component: a folder may hold an update or a task whose rule is in another.
   for (const [name, workflowRules] of workflowRulesUnder(tree, namespace, off)) assign(name, { workflowRules });
   for (const [name, workflowFieldUpdates] of workflowFieldUpdatesUnder(tree, namespace)) assign(name, { workflowFieldUpdates });
@@ -195,7 +195,7 @@ export function mirrorFromSource(tree: SourceTree, namespace?: string, across: A
     obj.fields = [...obj.fields].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     if (obj.recordTypes) obj.recordTypes = [...obj.recordTypes].sort((a, b) => a.developerName.localeCompare(b.developerName));
   }
-  // Org settings: the Settings files of the source folder (docs/adr/0027); what is not there stays unread.
+  // Org settings: the Settings files of the source folder (docs/explanation/design/saves.md); what is not there stays unread.
   const settingsFiles: SettingsFiles = {};
   for (const file of tree.files('settings')) {
     const type = SETTINGS_TYPES.find((t) => t === file.name);

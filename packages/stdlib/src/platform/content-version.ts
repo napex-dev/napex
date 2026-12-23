@@ -1,4 +1,4 @@
-// Platform layer, family ContentVersion: a version makes its ContentDocument and the link that gives its owner access, fills its own fields, and is refused without a file path (docs/adr/0027).
+// Platform layer, family ContentVersion: a version makes its ContentDocument and the link that gives its owner access, fills its own fields, and is refused without a file path (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                     | Phase                    | Org setting | Case                                          | Documentation                            |
 // | --------------------------------------------------------------------------------------------- | ------------------------ | ----------- | --------------------------------------------- | ---------------------------------------- |

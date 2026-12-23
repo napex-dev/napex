@@ -1,4 +1,4 @@
-// The DML statements (`insert x;`, `upsert xs Obj.Field;`, `undelete x;`): the one static the interpreter runs every statement through. It reads the statement's arguments and saves; a statement is all or none (docs/adr/0011, 0028, cases events/009, 010).
+// The DML statements (`insert x;`, `upsert xs Obj.Field;`, `undelete x;`): the one static the interpreter runs every statement through. It reads the statement's arguments and saves; a statement is all or none (docs/explanation/design/data.md, docs/explanation/design/saves.md, cases events/009, 010).
 
 import { NotImplementedError, definePlugin, sobjectFieldOf, type NativeContext, type Value } from '@napex/plugin-api';
 import { recordsOf } from './database.ts';

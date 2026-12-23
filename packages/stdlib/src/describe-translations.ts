@@ -1,5 +1,5 @@
 // The labels a describe gives the running user: the object's translation in the user's language (source `objectTranslations`) where there is one, else the master label.
-// An object's label is recorded in an org (case tests/Tst_TranslatedLabels); a field's is a judgment (docs/adr/0032): the Apex reference says only that the label
+// An object's label is recorded in an org (case tests/Tst_TranslatedLabels); a field's is a judgment (docs/explanation/design/principles.md): the Apex reference says only that the label
 // can be localized, and the org kept the master label of a translated custom field in every describe the case tried, so it is the part a later recording can replace.
 
 import type { NativeContext, SObjectDescribe } from '@napex/plugin-api';

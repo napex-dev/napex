@@ -93,7 +93,7 @@ for (Database.SaveResult s : rs) System.debug(s.isSuccess() + ' ' + (s.isSuccess
 try { insert new List<Widget__c>{ new Widget__c(Key__c = 'C'), new Widget__c(Key__c = 'C') }; } catch (DmlException e) { System.debug(e.getDmlIndex(0) + ' ' + e.getDmlType(0)); }
 System.debug([SELECT COUNT() FROM Widget__c]);`);
     expect(r.notImplemented).toBeNull();
-    // A save attempt runs its after triggers on the rows it stored before it is rolled back (docs/adr/0016).
+    // A save attempt runs its after triggers on the rows it stored before it is rolled back (docs/explanation/design/saves.md).
     expect(messages(r)).toEqual(['after 2', 'after 2', 'true ', 'false DUPLICATE_VALUE', 'true ', 'after 1', '1 DUPLICATE_VALUE', '2']);
   });
 

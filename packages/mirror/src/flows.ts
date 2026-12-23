@@ -1,4 +1,4 @@
-// Record-triggered flows from flow definitions: the active before-save, after-save and before-delete flows of an object, and the saves each runs on (docs/adr/0028).
+// Record-triggered flows from flow definitions: the active before-save, after-save and before-delete flows of an object, and the saves each runs on (docs/explanation/design/saves.md).
 
 import type { FlowDefinition } from './flow-definitions.ts';
 import type { RecordFlow } from '@napex/plugin-api';

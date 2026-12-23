@@ -1,4 +1,4 @@
-// Object and field permissions: who may read, create, edit and delete an object and read or edit a field, from what the held sets grant (docs/adr/0034, cases tests/Tst_FieldAccess, Tst_UserModeAccess).
+// Object and field permissions: who may read, create, edit and delete an object and read or edit a field, from what the held sets grant (docs/explanation/design/access.md, cases tests/Tst_FieldAccess, Tst_UserModeAccess).
 
 import { NotImplementedError, type FieldDescribe, type NativeContext, type SObjectDescribe } from '@napex/plugin-api';
 import { strictMode, systemMode } from './access-mode.ts';
@@ -112,7 +112,7 @@ export function restrictionOf(ctx: NativeContext, held: Held): Restriction | nul
   const { profile } = held;
   if (!profile) return null;
   const admin = profile.name === 'System Administrator';
-  // A profile is restricted when source defines it (its set carries the marker, or lists a grant) or it is a built-in one whose grants the run knows (Standard User, Minimum Access). A System Administrator is held to field permissions (docs/adr/0036) when the org's list gives its profile a set (below).
+  // A profile is restricted when source defines it (its set carries the marker, or lists a grant) or it is a built-in one whose grants the run knows (Standard User, Minimum Access). A System Administrator is held to field permissions (docs/explanation/design/access.md) when the org's list gives its profile a set (below).
   const own = rowsNamed(ctx, 'PermissionSet').find((s) => text(s, 'ProfileId') === profile.id && ((admin && text(s, 'Description') !== BUILT_IN_PROFILE_SET) || text(s, 'Description') === SOURCE_PROFILE || indexOf(ctx).sets.has(s.id)));
   const builtIn = own || admin ? null : builtInProfile(profile.name);
   if (!own && !admin && !builtIn) return null;

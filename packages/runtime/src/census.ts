@@ -1,4 +1,4 @@
-// A census run's method results (docs/adr/0039): the Gaps a method ran past, and the verdict that no such method is a pass.
+// A census run's method results (docs/explanation/design/tests.md): the Gaps a method ran past, and the verdict that no such method is a pass.
 
 import type { CensusHit } from '@napex/plugin-api';
 import type { TestMethodResult } from './index.ts';
@@ -6,7 +6,7 @@ import type { TestMethodResult } from './index.ts';
 type Result = Omit<TestMethodResult, 'name' | 'ms'>;
 
 /**
- * A method that ran past a Gap went on with values the run assumed, so what it did proves nothing (docs/adr/0022): it is a failure that names
+ * A method that ran past a Gap went on with values the run assumed, so what it did proves nothing (docs/explanation/design/principles.md): it is a failure that names
  * the first Gap, whatever the run ended in, and carries every Gap it met. A method that met none is as it ended.
  */
 export function withCensus(result: Result, hits: CensusHit[]): Result {

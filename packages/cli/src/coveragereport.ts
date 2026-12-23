@@ -1,4 +1,4 @@
-// The coverage report of `napex test --coverage` (docs/adr/0056): the hits of every test class added up over the lines that count, limited to what was asked.
+// The coverage report of `napex test --coverage` (docs/explanation/design/coverage.md): the hits of every test class added up over the lines that count, limited to what was asked.
 
 import { shownPath } from './shownpath.ts';
 

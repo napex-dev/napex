@@ -2,7 +2,7 @@
 // The names, their order and the limits are a scratch org's, recorded; a value is what the org reports at the start
 // of a transaction. 72 of the 75 are 0 in every recording. DailyApiRequests changes with every call, and
 // PermissionSets and ContentPublicationLimit count the org's data, which a run does not have: those report 0 usage,
-// the way ADR 0031 reports 0 for the machine values (case limits/017 records what holds: never negative, never above the limit).
+// the way docs/explanation/design/principles.md reports 0 for the machine values (case limits/017 records what holds: never negative, never above the limit).
 
 import { definePlugin, integer, string, type NativeContext, type Value } from '@napex/plugin-api';
 

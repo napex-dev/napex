@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "description": "Maintainer tooling: reads a connected org's schema. Not a dependency of the napex CLI, which never reads an org's schema (docs/adr/0029).",
+  "description": "Maintainer tooling: reads a connected org's schema. Not a dependency of the napex CLI, which never reads an org's schema (docs/explanation/design/project.md).",
   "exports": "./src/index.ts",
   "dependencies": {
     "@napex/mirror": "*",

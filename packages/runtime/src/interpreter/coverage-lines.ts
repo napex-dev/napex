@@ -1,4 +1,4 @@
-// Interpreter: coverage lines — which source lines count, read from the syntax tree by the recorded rules, and which node's run covers each (docs/adr/0056).
+// Interpreter: coverage lines — which source lines count, read from the syntax tree by the recorded rules, and which node's run covers each (docs/explanation/design/coverage.md).
 
 import { parseClass, parseTrigger } from '@napex/parser';
 import type * as A from '@napex/parser';

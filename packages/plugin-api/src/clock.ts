@@ -1,4 +1,4 @@
-// The clock of the runs: the machine's, ahead of it where a test waited for time to pass by reading the clock over and over (docs/adr/0054).
+// The clock of the runs: the machine's, ahead of it where a test waited for time to pass by reading the clock over and over (docs/explanation/design/tests.md).
 
 import type { NativeContext } from './index.ts';
 

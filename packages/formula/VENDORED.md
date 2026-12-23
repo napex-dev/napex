@@ -2,7 +2,7 @@
 
 Salesforce formula lexer, parser and evaluator, copied from
 [jetstreamapp/sf-formula-parser](https://github.com/jetstreamapp/sf-formula-parser)
-v3.0.0 (commit `92d9916`), MIT licensed (see `LICENSE`). See docs/adr/0021.
+v3.0.0 (commit `92d9916`), MIT licensed (see `LICENSE`). See docs/explanation/design/data.md.
 
 Napex owns this copy and changes it in place. Changes from upstream:
 

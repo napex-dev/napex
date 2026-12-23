@@ -1,4 +1,4 @@
-// Order of execution: the types of a save, its rows, its results and the attempt the phases work on (docs/adr/0028).
+// Order of execution: the types of a save, its rows, its results and the attempt the phases work on (docs/explanation/design/saves.md).
 
 import { NotImplementedError, type ApexObject, type NativeContext, type OrgSettings, type SObjectDescribe, type TriggerChain, type Value } from '@napex/plugin-api';
 import type { DuplicateFound } from '../duplicate-rules.ts';

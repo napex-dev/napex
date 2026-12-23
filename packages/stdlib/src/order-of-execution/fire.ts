@@ -1,4 +1,4 @@
-// Order of execution: running an object's Apex triggers for one event, with the context Trigger.new and the rest read (docs/adr/0016).
+// Order of execution: running an object's Apex triggers for one event, with the context Trigger.new and the rest read (docs/explanation/design/saves.md).
 
 import { ref, string, type ApexObject, type NativeContext, type SObjectDescribe } from '@napex/plugin-api';
 import { listOf } from '../database-results.ts';

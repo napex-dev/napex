@@ -1,4 +1,4 @@
-// Runs Apex: compiles the AST from @napex/parser to closures, and holds the state of a run (docs/adr/0053).
+// Runs Apex: compiles the AST from @napex/parser to closures, and holds the state of a run (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import {
@@ -126,11 +126,11 @@ export interface Origin {
 
 /** A frame of user code on the Apex call stack. */
 interface CallFrame {
-  /** As Apex prints it in stack traces; null when unknown (docs/adr/0005). */
+  /** As Apex prints it in stack traces; null when unknown (docs/explanation/design/language.md). */
   name: string | null;
   /** Where the caller was when it made the call. */
   callSite: SourceLoc;
-  /** The class whose code runs in the frame: its sharing keyword decides what record access the code has (docs/adr/0035). */
+  /** The class whose code runs in the frame: its sharing keyword decides what record access the code has (docs/explanation/design/access.md). */
   owner?: UserClass;
 }
 
@@ -163,7 +163,7 @@ export interface InterpreterOptions {
   /** The 15-character Ids of every seed record, seen by the run or not (NativeContext.orgHolds). */
   existingIds?: ReadonlySet<string>;
   test?: boolean;
-  /** A transaction of a live org (docs/adr/0051): its Id counters, which outlive it. */
+  /** A transaction of a live org (docs/explanation/design/preview.md): its Id counters, which outlive it. */
   liveIds?: Map<string, number>;
   triggers?: readonly LoadedTrigger[];
   user?: UserSettings;
@@ -174,7 +174,7 @@ export interface InterpreterOptions {
   /** The Flow runner of the project's flows (spec #52); without one, a save that an active flow runs on stops with a Gap. */
   flowRunner?: FlowRunnerPort;
   census?: Census;
-  /** A coverage run (docs/adr/0056): where what runs is recorded. */
+  /** A coverage run (docs/explanation/design/coverage.md): where what runs is recorded. */
   hits?: Hits;
   warn?: (message: string) => void;
   /** What has been worked out about the classes, shared by the runs over them; the run makes its own without it. */
@@ -219,9 +219,9 @@ export class Interpreter {
   callerFrame: CodeFrame | undefined;
   /** User code frames, outermost first. */
   readonly frames: CallFrame[] = [];
-  /** The call stack where a native-raised exception first met a source location (docs/adr/0005). */
+  /** The call stack where a native-raised exception first met a source location (docs/explanation/design/language.md). */
   readonly raisedStacks = new WeakMap<ApexException, StackFrame[]>();
-  /** Async jobs queued in this run and not yet run, in order (docs/adr/0015). */
+  /** Async jobs queued in this run and not yet run, in order (docs/explanation/design/tests.md). */
   readonly jobs: { kind: AsyncKind; run: (ctx: NativeContext) => void; loc: SourceLoc; seq: number; name?: string; failed?: (ctx: NativeContext) => void }[] = [];
   /** How many jobs this run has queued, for Database.rollback's marks. */
   jobSeq = 0;
@@ -230,18 +230,18 @@ export class Interpreter {
 
   /** Static types from the type checker; empty when the code was not checked. */
   readonly types: StaticTypes;
-  /** The overload the type checker chose for each call it could decide (docs/adr/0046). */
+  /** The overload the type checker chose for each call it could decide (docs/explanation/design/language.md). */
   readonly choices: Choices;
   /** The org's SObjects, from its mirror. Without it, SObject types are gaps. */
   readonly schema?: OrgSchema;
-  /** The org's existing records this run sees (NativeContext.orgData, docs/adr/0014). */
+  /** The org's existing records this run sees (NativeContext.orgData, docs/explanation/design/data.md). */
   readonly orgData: readonly SeedRecord[];
   readonly existingIds: ReadonlySet<string>;
   /** A test method or @TestSetup, not anonymous Apex (NativeContext.runningTest). */
   readonly test: boolean;
   /** A transaction of a live org (NativeContext.runningLive). */
   readonly liveIds?: Map<string, number>;
-  /** The loaded triggers, in load order (docs/adr/0016). */
+  /** The loaded triggers, in load order (docs/explanation/design/saves.md). */
   readonly triggers: readonly LoadedTrigger[];
   /** The API version of the trigger whose statements are running, if its meta file says it. */
   triggerVersion?: number;
@@ -255,9 +255,9 @@ export class Interpreter {
   readonly pages?: ReadonlySet<string>;
   /** The Flow runner (NativeContext.flowRunner); undefined without flows. */
   readonly flowRunner?: FlowRunnerPort;
-  /** The gap census of a census run (docs/adr/0039): a Gap is recorded and the run goes on. Absent in every other run. */
+  /** The gap census of a census run (docs/explanation/design/tests.md): a Gap is recorded and the run goes on. Absent in every other run. */
   readonly census?: Census;
-  /** What a coverage run hit (docs/adr/0056); absent in every other run. */
+  /** What a coverage run hit (docs/explanation/design/coverage.md); absent in every other run. */
   readonly hits?: Hits;
   /** Where a warning about the run goes (NativeContext.warn); nowhere when not given. */
   readonly warn?: (message: string) => void;
@@ -306,7 +306,7 @@ export class Interpreter {
 
   /**
    * Runs a static method with no arguments as the start of a transaction: a
-   * test method or a @TestSetup method (docs/adr/0013).
+   * test method or a @TestSetup method (docs/explanation/design/tests.md).
    */
   runEntry(cls: UserClass, m: A.MethodDecl): void {
     this.here = m.loc;
@@ -315,7 +315,7 @@ export class Interpreter {
 
   /**
    * Runs every queued async job, and the jobs they queue, in order: at
-   * Test.stopTest, and when a test method ends (docs/adr/0015). Each job runs
+   * Test.stopTest, and when a test method ends (docs/explanation/design/tests.md). Each job runs
    * on a call stack of its own, so a failure's stack trace shows only the job.
    */
   runQueuedJobs(): void {
@@ -349,7 +349,7 @@ export class Interpreter {
 
   /**
    * An uncaught exception as a test result reports it: "Type: message", and
-   * the stack trace, innermost frame first (docs/adr/0013).
+   * the stack trace, innermost frame first (docs/explanation/design/tests.md).
    */
   testFailure(err: ApexException): { message: string; stackTrace: string } {
     if (err.bareInTestResult) return { message: err.message, stackTrace: '' };
@@ -367,7 +367,7 @@ export class Interpreter {
   /**
    * Runs code for a node: `here` is the node while it runs. Attaches the
    * location to errors raised without one, and records the call stack of
-   * native-raised exceptions for their stack trace (docs/adr/0005).
+   * native-raised exceptions for their stack trace (docs/explanation/design/language.md).
    */
   withLoc<T>(loc: SourceLoc, fn: () => T): T {
     const outer = this.here;
@@ -544,7 +544,7 @@ export function enumConstant(obj: ApexObject): EnumConstant | undefined {
   return n && typeof n.name === 'string' && typeof n.ordinal === 'number' ? (n as EnumConstant) : undefined;
 }
 
-/** The primitive types a cast or instanceof can name, lowercase. Id is a String at runtime (docs/adr/0011). */
+/** The primitive types a cast or instanceof can name, lowercase. Id is a String at runtime (docs/explanation/design/data.md). */
 export const PRIMITIVES: Record<string, true> = { integer: true, long: true, decimal: true, double: true, string: true, boolean: true, id: true };
 
 /** Primitive types a value of each kind is an instance of (cases ops/014, 025, 026). */

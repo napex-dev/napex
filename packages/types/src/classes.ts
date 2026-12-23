@@ -17,7 +17,7 @@ export interface UserClass {
   /**
    * The package stub this class is a fake for: set when the class is Apex
    * under a managed package's namespace with the stub's qualified name
-   * (docs/adr/0007). The class then extends the stub implicitly, so methods
+   * (docs/explanation/design/project.md). The class then extends the stub implicitly, so methods
    * it does not declare fall back to the stub's.
    */
   stub?: A.TypeRef;

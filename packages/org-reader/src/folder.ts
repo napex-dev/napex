@@ -1,4 +1,4 @@
-// Writes what was read from an org to a folder, one file per object, custom metadata type and setup object, for a maintainer to copy from (conformance org data, docs/adr/0029).
+// Writes what was read from an org to a folder, one file per object, custom metadata type and setup object, for a maintainer to copy from (conformance org data, docs/explanation/design/project.md).
 //   objects/<Name>.json            one SObject's schema
 //   customMetadata/<Type>.json     one custom metadata type's records
 //   records/<Object>.json          a setup object's records

@@ -1,4 +1,4 @@
-// Source folders layer as deploying them in order would (docs/adr/0041): what a run reads of a component in two folders comes from the later file, and a library's is another component.
+// Source folders layer as deploying them in order would (docs/explanation/design/project.md): what a run reads of a component in two folders comes from the later file, and a library's is another component.
 
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

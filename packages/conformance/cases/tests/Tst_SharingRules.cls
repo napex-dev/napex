@@ -1,4 +1,4 @@
-// Sharing rules of source on Sb_Private__c: a criteria rule (Name starts with `rule`, Read to the group Sb_ShRuleTo) and an owner rule (owned by Sb_ShRuleFrom, Edit to Sb_ShRuleTo), docs/adr/0035.
+// Sharing rules of source on Sb_Private__c: a criteria rule (Name starts with `rule`, Read to the group Sb_ShRuleTo) and an owner rule (owned by Sb_ShRuleFrom, Edit to Sb_ShRuleTo), docs/explanation/design/access.md.
 // Observations are reported through Assert.fail so the recording carries them in the method's message.
 @IsTest
 private class Tst_SharingRules {

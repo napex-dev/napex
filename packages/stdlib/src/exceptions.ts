@@ -1,4 +1,4 @@
-// Exception and the System exception classes (docs/adr/0005). An exception's
+// Exception and the System exception classes (docs/explanation/design/language.md). An exception's
 // state lives in its `native` slot; user classes that extend Exception share it.
 
 import {

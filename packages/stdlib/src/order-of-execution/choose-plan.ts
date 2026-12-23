@@ -1,4 +1,4 @@
-// Order of execution, the choice of a save plan at the save entry: the plan of an object and kind from the platform layer, the standard plan for an object it does not know (docs/adr/0027).
+// Order of execution, the choice of a save plan at the save entry: the plan of an object and kind from the platform layer, the standard plan for an object it does not know (docs/explanation/design/saves.md).
 
 import { NotImplementedError, uncoveredOf, type NativeContext, type OrgSettings, type SObjectDescribe, type Value } from '@napex/plugin-api';
 import { PLATFORM } from '../platform/index.ts';

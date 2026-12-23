@@ -35,7 +35,7 @@ interface Binds {
   built?: Probe;
 }
 
-/** Inline SOQL: binds are evaluated here, the query engine plugin runs the query (docs/adr/0012). */
+/** Inline SOQL: binds are evaluated here, the query engine plugin runs the query (docs/explanation/design/data.md). */
 export function soqlCode(b: Build, e: A.SoqlExpr): Code {
   const binds = new Map<A.Expr, Code>();
   for (const expr of bindsOf(e.query)) binds.set(expr, compileExpr(b, expr));

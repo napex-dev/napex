@@ -1,0 +1,63 @@
+---
+// What Napex does: the three large things first, then the smaller ones, then what it cannot do yet. Every picture is of a real run.
+import { Image } from 'astro:assets';
+import callDark from '../assets/preview/call-wide-dark.png';
+import callLight from '../assets/preview/call-wide-light.png';
+import Site from '../layouts/Site.astro';
+import { demo, n } from '../lib/data.ts';
+import service from '../../../examples/invoices/force-app/main/default/classes/InvoiceService.cls?raw';
+
+// One bar for every test class of NPSP, as high as it has tests, in the order they finished.
+const classes = demo.run.classes as [number, string, number, number, number, string][];
+const most = Math.max(...classes.map((row) => row[2]));
+const bars = classes.map(([, , pass, fail, gap], i) => ({ x: i * 3, h: 3 + 97 * Math.sqrt(pass / most), kind: fail ? 'bad' : gap ? 'gap' : 'ok' }));
+
+// `napex test InvoiceServiceTest.addsVat --coverage`: 2 of 9 lines.
+const hit = new Set([5, 6]), missed = new Set([10, 11, 15, 16, 17, 18, 19]);
+const source = service.split('\n').map((text, i) => ({ text, line: i + 1 })).slice(3, 20);
+
+const today = ['SOQL, SOSL and DML', 'Triggers and record-triggered flows', 'Validation rules and roll-ups', 'Queueable, batch, scheduled and future', 'Sharing, object and field permissions', 'Managed packages, as stubs or fakes'];
+const missing = ['Approval processes', 'Outbound messages', 'Multi-currency orgs', 'Fuzzy duplicate matching', 'Assignment and escalation rules', 'Process Builder'];
+---
+<Site title="Features | Napex" description="Run Apex tests, preview components, measure coverage and check metadata, without a Salesforce org.">
+  <main id="main" class="wrap features">
+    <header>
+      <h1>Test, preview and check Apex before you deploy</h1>
+      <div class="act"><a class="btn" href="/tutorials/getting-started">Get started</a></div>
+    </header>
+
+    <div class="bento">
+      <section class="tile full tall">
+        <div class="say"><h2>Run every test</h2><p>All your test classes, in parallel, each test on a clean database.</p><a href="/reference/cli/test">napex test --all</a></div>
+        <figure>
+          <svg class="sky" viewBox={`0 0 ${classes.length * 3} 100`} preserveAspectRatio="none" role="img" aria-label={`${classes.length} test classes of NPSP`}>{bars.map((bar) => <rect class={bar.kind} x={bar.x} y={100 - bar.h} width="2" height={bar.h} />)}</svg>
+          <figcaption>NPSP: {classes.length} classes, {n(demo.tests)} tests, {demo.seconds} seconds</figcaption>
+        </figure>
+      </section>
+
+      <section class="tile full side-by-side">
+        <div class="say"><h2>Preview components</h2><p>Your Lightning web components in the browser, calling your real Apex. Mock a call, switch user, save and it reloads.</p><a href="/reference/cli/preview">napex preview</a></div>
+        <div class="crop"><Image class="light" src={callLight} width={1600} format="webp" quality={85} alt="The invoiceList component after a click on Pay, with the Apex calls it made" /><Image class="dark" src={callDark} width={1600} format="webp" quality={85} alt="The invoiceList component after a click on Pay, with the Apex calls it made" /></div>
+      </section>
+
+      <section class="tile wide">
+        <div class="say"><h2>See what your tests miss</h2><p>Line coverage, counted as the org counts it.</p><a href="/reference/cli/test#--coverage">napex test --coverage</a></div>
+        <pre class="cover" tabindex="0">{source.map(({ text, line }) => <span class:list={{ hit: hit.has(line), missed: missed.has(line) }}><i>{line}</i>{text || ' '}</span>)}</pre>
+      </section>
+      <section class="tile narrow">
+        <div class="say"><h2>Test only what you changed</h2><p>The tests that name your class, for a fast loop.</p><a href="/reference/cli/test#--covering">napex test --covering</a></div>
+        <div class="big"><strong>0.3 s</strong><span>for one test, from command to answer</span></div>
+      </section>
+
+      <section class="tile third"><h3>Find missing metadata</h3><p>Before a deploy finds it.</p><pre class="shell" tabindex="0"><i>$</i> napex check{'\n\n'}<s>◆</s> missing field{'\n'}  Invoice__c.Region__c</pre></section>
+      <section class="tile third"><h3>Run in CI without an org</h3><p>No login and no secrets.</p><pre class="shell" tabindex="0">steps:{'\n'}  - uses: actions/checkout@v7{'\n'}  - uses: <u>napex-dev/napex-action@v1</u></pre></section>
+      <section class="tile third"><h3>Try a script</h3><p>Anonymous Apex on your own data.</p><pre class="shell" tabindex="0"><i>$</i> napex run try.apex{'\n\n'}  1 │ 100.00{'\n'}<u>✓</u> completed</pre></section>
+    </div>
+
+    <section class="support">
+      <h2>What runs today</h2>
+      <div><ul>{today.map((item) => <li>{item}</li>)}</ul><div class="soon"><h3>Not yet</h3><ul>{missing.map((item) => <li>{item}</li>)}</ul></div></div>
+      <p class="fine">Napex is pre-alpha. A test that needs a missing feature stops with <code>not implemented</code>. Assignment and escalation rules and Process Builder are skipped without a message. <a href="/reference/compatibility">Full list</a></p>
+    </section>
+  </main>
+</Site>

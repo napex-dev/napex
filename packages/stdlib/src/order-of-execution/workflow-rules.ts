@@ -1,4 +1,4 @@
-// Order of execution, phase workflow rules: the active workflow rules of the object's source, run over the rows just saved (docs/adr/0028; the rules are in workflow/).
+// Order of execution, phase workflow rules: the active workflow rules of the object's source, run over the rows just saved (docs/explanation/design/saves.md; the rules are in workflow/).
 
 import { runWorkflowRules } from './workflow/rules.ts';
 import type { Phase } from './types.ts';

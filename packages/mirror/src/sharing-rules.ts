@@ -1,4 +1,4 @@
-// Sharing rules from source (docs/adr/0035): `sharingRules/<Object>.sharingRules-meta.xml` holds an object's criteria-based and owner-based rules, with the groups and roles they read from and share to.
+// Sharing rules from source (docs/explanation/design/access.md): `sharingRules/<Object>.sharingRules-meta.xml` holds an object's criteria-based and owner-based rules, with the groups and roles they read from and share to.
 
 import type { SharingParty, SharingRule } from '@napex/plugin-api';
 import { qualify } from './namespace.ts';

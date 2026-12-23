@@ -1,4 +1,4 @@
-// Checker: user overloads — which of a user class's methods or constructors a call takes, and keeping that choice for the interpreter (docs/adr/0046).
+// Checker: user overloads — which of a user class's methods or constructors a call takes, and keeping that choice for the interpreter (docs/explanation/design/language.md).
 
 import type * as A from '@napex/parser';
 import type { UserClass } from '../classes.ts';

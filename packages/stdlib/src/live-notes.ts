@@ -1,4 +1,4 @@
-// What a live org's transaction leaves undone or cannot know, and what the host is told: unrun events, class access and unchecked permissions (docs/adr/0051).
+// What a live org's transaction leaves undone or cannot know, and what the host is told: unrun events, class access and unchecked permissions (docs/explanation/design/preview.md).
 
 import { sobjectOf, type NativeContext } from '@napex/plugin-api';
 import { accessView } from './access-view.ts';

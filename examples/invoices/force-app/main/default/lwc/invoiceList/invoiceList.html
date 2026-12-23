@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title={title} icon-name="standard:partner_marketing_budget">
+        <ul class="slds-has-dividers_top-space slds-p-horizontal_medium">
+            <template for:each={rows} for:item="row">
+                <li key={row.Id} class="slds-item slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <div>
+                        <p class="slds-text-title_bold">{row.Customer__c}</p>
+                        <p class="slds-text-color_weak">{row.Name}, due <lightning-formatted-date-time value={row.Due__c}></lightning-formatted-date-time></p>
+                    </div>
+                    <div class="slds-grid slds-grid_vertical-align-center slds-no-flex slds-p-left_small">
+                        <span class="slds-m-right_small"><lightning-formatted-number value={row.Net__c} format-style="currency" currency-code="EUR"></lightning-formatted-number></span>
+                        <lightning-button label="Pay" data-id={row.Id} onclick={pay}></lightning-button>
+                    </div>
+                </li>
+            </template>
+        </ul>
+        <p slot="footer">{summary}</p>
+    </lightning-card>
+</template>

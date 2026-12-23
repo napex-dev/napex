@@ -1,4 +1,4 @@
-// Order of execution, phase roll-ups and the parent save: a child's change that moves a parent's roll-up saves the parent (docs/adr/0024, cases dml/150-154).
+// Order of execution, phase roll-ups and the parent save: a child's change that moves a parent's roll-up saves the parent (docs/explanation/design/saves.md, cases dml/150-154).
 
 import { liveRows, type Phase } from './types.ts';
 

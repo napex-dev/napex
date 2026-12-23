@@ -1,4 +1,4 @@
-// The run of an opened project: every input a runtime takes from it and its seed, assembled once, and a fresh runtime per root with what the root reaches loaded (docs/adr/0045).
+// The run of an opened project: every input a runtime takes from it and its seed, assembled once, and a fresh runtime per root with what the root reaches loaded (docs/explanation/design/project.md).
 
 import { DEFAULT_USER, type SeedRecord, type UserSettings } from '@napex/plugin-api';
 import { runtimeFactory, type Runtime } from '@napex/runtime';
@@ -12,13 +12,13 @@ import type { SourceUnit } from './sources.ts';
 
 /** What one command wants of a run and another does not. */
 export interface RunOptions {
-  /** The org's existing records (`readOrgData`). The setup objects' are seen by every test, the rest only by SeeAllData tests and scripts (docs/adr/0029). */
+  /** The org's existing records (`readOrgData`). The setup objects' are seen by every test, the rest only by SeeAllData tests and scripts (docs/explanation/design/project.md). */
   seed?: readonly SeedRecord[];
   /** Kept checks of loaded classes, for a caller that makes many runtimes of one run. */
   checkCache?: CheckCache;
-  /** A gap census run (docs/adr/0039). */
+  /** A gap census run (docs/explanation/design/tests.md). */
   census?: boolean;
-  /** A coverage run (docs/adr/0056). */
+  /** A coverage run (docs/explanation/design/coverage.md). */
   coverage?: boolean;
 }
 
@@ -32,7 +32,7 @@ export interface ProjectRun {
   forScript(source: string, warn: (message: string) => void): Runtime;
 }
 
-/** The org's existing data from the seed folder, checked against the project schema (docs/adr/0014). Throws on a folder or a file it cannot use. */
+/** The org's existing data from the seed folder, checked against the project schema (docs/explanation/design/data.md). Throws on a folder or a file it cannot use. */
 export function readOrgData(project: OpenedProject, seedDir?: string): { records: SeedRecord[]; files: number; warnings: string[] } {
   const files = seedFiles(seedDir);
   if (!files.length) return { records: [], files: 0, warnings: [] };
@@ -40,7 +40,7 @@ export function readOrgData(project: OpenedProject, seedDir?: string): { records
   return { records: seed.records, files: files.length, warnings: seed.warnings };
 }
 
-/** The setup objects' records of the project (built in, source, the user flags; docs/adr/0029), typed against its describes. */
+/** The setup objects' records of the project (built in, source, the user flags; docs/explanation/design/project.md), typed against its describes. */
 function readSetupData(project: OpenedProject): SeedRecord[] {
   const sets = project.setupRecords(RUNNING_USER_ID, ORGANIZATION_ID);
   return sets.length ? readSetupRecords(sets, (name) => project.schema.sobject(name)) : [];

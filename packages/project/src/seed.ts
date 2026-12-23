@@ -1,11 +1,11 @@
-// The seed folder of `--seed`: the CSV files that hold the org's existing data (docs/adr/0014).
+// The seed folder of `--seed`: the CSV files that hold the org's existing data (docs/explanation/design/data.md).
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SeedError } from '@napex/stdlib';
 
 /**
- * The seed files in a folder: `--seed` (docs/adr/0014).
+ * The seed files in a folder: `--seed` (docs/explanation/design/data.md).
  * Each `<SObject>.csv` holds that object's records. None without a folder.
  */
 export function seedFiles(override?: string): { sobject: string; file: string; text: string }[] {

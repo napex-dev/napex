@@ -97,11 +97,13 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
         dialog.showModal(); query.select();
         const file = '/pagefind/pagefind.js';
         index ??= await import(/* @vite-ignore */ file).catch(() => { none.textContent = 'Search works on the built site: npm run docs:build.'; });
+        // What was typed or pasted while the index loaded is searched for now.
+        if (index && query.value) search();
       };
       at('find').onclick = open;
       dialog.onclick = (event) => { if (event.target === dialog) dialog.close(); };
       addEventListener('keydown', (event) => { if (event.key === 'k' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); open(); } });
-      query.oninput = async () => {
+      const search = async () => {
         const found = await index?.debouncedSearch(query.value, {}, 120);
         if (!found) return;
         const results = await Promise.all(found.results.slice(0, 8).map((result: any) => result.data()));
@@ -112,6 +114,7 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
         }));
         none.hidden = results.length > 0; none.textContent = query.value ? 'Nothing found.' : 'Type a command, a flag or a topic.';
       };
+      query.oninput = search;
       query.onkeydown = (event) => { if (event.key === 'Enter') hits.querySelector('a')?.click(); };
     </script>
   </body>

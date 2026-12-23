@@ -1,11 +1,9 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 // `napex test --junit <file>`: the JUnit file a CI system reads.
 
@@ -36,7 +34,7 @@ function projectOf(files: Record<string, string>): string {
 }
 
 const napex = (cwd: string, args: string[], env: Record<string, string> = { NAPEX_NO_RC: '1' }) =>
-  spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, 'test', ...args], { cwd, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1', ...env } });
+  runCli(cwd, ['test', ...args], { NO_COLOR: '1', ...env });
 
 const shared = projectOf(FILES);
 

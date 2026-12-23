@@ -1,12 +1,11 @@
 // A project whose files end lines with CRLF, as Git for Windows checks them out and Windows editors save them: the
 // lines and columns named and counted are those of the same project with LF.
 
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cliArgs, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 const CLASSES = 'force-app/main/default/classes';
 
@@ -39,7 +38,7 @@ function projectWith(eol: string): string {
 
 function testAll(eol: string) {
   const cwd = projectWith(eol);
-  const r = spawnSync(process.execPath, [...cliArgs(), 'test', '--all', '--coverage', '--lcov', 'reports/lcov.info', '--junit', 'reports/junit.xml'], { cwd, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+  const r = runCli(cwd, ['test', '--all', '--coverage', '--lcov', 'reports/lcov.info', '--junit', 'reports/junit.xml'], { NO_COLOR: '1' });
   const report = (name: string) => readFileSync(join(cwd, 'reports', name), 'utf8');
   return { status: r.status, lcov: report('lcov.info'), junit: report('junit.xml').replace(/ time="[^"]*"/g, '').replace(/napex-eol-\w+/g, 'project') };
 }

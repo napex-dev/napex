@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main } from './cli-process.ts';
+import { runCli } from './cli-process.ts';
 
 // --default-duplicate-rules, from the command line and from .napexrc, reaches an Account insert in a run.
 
@@ -31,7 +29,7 @@ writeFileSync(
 );
 
 const run = (method: string, ...args: string[]) =>
-  spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, 'test', `DupeTest.${method}`, '--json', ...args], { cwd: dir, encoding: 'utf8', env: { ...process.env, NAPEX_NO_RC: '' } });
+  runCli(dir, ['test', `DupeTest.${method}`, '--json', ...args], { NAPEX_NO_RC: '' });
 
 describe('--default-duplicate-rules', () => {
   it('lets two identical Accounts in without the flag', () => {

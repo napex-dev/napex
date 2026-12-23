@@ -1,9 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cliArgs, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 // `napex test --allow-gaps` (docs/adr/0057): a team chooses whether a Gap fails its run.
 
@@ -25,7 +24,7 @@ function projectOf(files: Record<string, string>): string {
 }
 
 const napex = (cwd: string, args: string[], env: Record<string, string> = { NAPEX_NO_RC: '1' }) =>
-  spawnSync(process.execPath, [...cliArgs(), ...args],{ cwd, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1', ...env } });
+  runCli(cwd, args, { NO_COLOR: '1', ...env });
 
 /** An environment that reads the project's .napexrc and no file of the machine's own. */
 function rcEnv(): Record<string, string> {

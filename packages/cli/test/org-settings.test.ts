@@ -1,10 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main } from './cli-process.ts';
+import { runCli } from './cli-process.ts';
 
 
 function sfdx(files: Record<string, string>) {
@@ -17,7 +15,7 @@ function sfdx(files: Record<string, string>) {
   return dir;
 }
 
-const napex = (cwd: string, ...args: string[]) => spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, ...args], { cwd, encoding: 'utf8', env: { ...process.env, NAPEX_NO_RC: '1' } });
+const napex = (cwd: string, ...args: string[]) => runCli(cwd, args, { NAPEX_NO_RC: '1' });
 const CLASSES = 'force-app/main/default/classes';
 const test = (body: string) => `@IsTest class SettingsTest { @IsTest static void t() { ${body} } }`;
 const methods = (r: { stdout: string }) => JSON.parse(r.stdout).methods as { outcome: string; notImplemented?: string }[];

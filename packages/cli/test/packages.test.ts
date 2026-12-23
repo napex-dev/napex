@@ -1,12 +1,10 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { PackageSignatures } from '@napex/managed';
 import { writeSignatures } from '../src/packages.ts';
-import { NODE_FLAGS } from '../src/testpool.ts';
-import { main, put } from './cli-process.ts';
+import { put, runCli } from './cli-process.ts';
 
 
 const SIGS: PackageSignatures = { namespace: 'Acme', classes: [{ name: 'Svc', constructors: [], methods: [{ name: 'greet', static: true, params: [], returns: 'String' }], properties: [], inner: [] }] };
@@ -20,7 +18,7 @@ function project(rc: string) {
 }
 
 const napex = (cwd: string, ...args: string[]) =>
-  spawnSync(process.execPath, ['--stack-size=4000', ...NODE_FLAGS, main, ...args], { cwd, encoding: 'utf8' });
+  runCli(cwd, args);
 
 describe('package add --output', () => {
   it('writes the pulled signatures to the named file, with no config file', async () => {

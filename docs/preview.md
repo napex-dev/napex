@@ -15,7 +15,7 @@ It needs an install of Napex only. Run it from inside your project.
 What only the preview uses is an optional dependency of Napex: `@babel/parser`, `@lwc/compiler`, `@lwc/engine-dom`, `@lwc/synthetic-shadow`, `@salesforce-ux/design-system`, `es-module-lexer` and `lightning-base-components`. npm installs them unless told not to. A CI job that only runs tests can leave them out, which makes the install smaller:
 
 ```sh
-npm install --prefix ../napex-ci napex --omit=optional
+npm install --prefix ../napex-ci @napex/cli --omit=optional
 ```
 
 npm ignores the flag for a global install (`-g`), so [install it into a folder](ci.md#a-smaller-install). Every other command then works as before, and `napex preview` says which packages are missing. Install Napex again without the flag to get them.

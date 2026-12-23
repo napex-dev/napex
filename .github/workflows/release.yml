@@ -1,4 +1,4 @@
-# A pushed version tag publishes napex: all checks, then the package packed, installed in an empty folder and
+# A pushed version tag publishes @napex/cli: all checks, then the package packed, installed in an empty folder and
 # tested there, and only then that same tarball is published, through npm's trusted publishing (no token is stored).
 # Started by hand it is a dry run: everything but the publish job. npm's trusted publisher names this file.
 name: Release
@@ -48,7 +48,7 @@ jobs:
           cd "$RUNNER_TEMP/install"
           npm install "$RUNNER_TEMP"/dist/*.tgz
       - name: Test the install
-        run: NAPEX_CLI="$RUNNER_TEMP/install/node_modules/napex" npx vitest run packages/cli/test/installed.test.ts
+        run: NAPEX_CLI="$RUNNER_TEMP/install/node_modules/@napex/cli" npx vitest run packages/cli/test/installed.test.ts
       - uses: actions/upload-artifact@v7
         with:
           name: package

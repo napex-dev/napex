@@ -61,7 +61,7 @@ function userOf(inv: Invocation): ComponentState['user'] {
 export async function previewCommand(inv: Invocation): Promise<void> {
   const missing = missingPreviewPackages();
   if (missing.length) {
-    throw new CliError(`\`napex preview\` needs packages that are not installed: ${missing.join(', ')}. They are optional dependencies of Napex, which --omit=optional leaves out: install it again without that flag (npm install -g napex, npm install in a project that depends on it).`, 1);
+    throw new CliError(`\`napex preview\` needs packages that are not installed: ${missing.join(', ')}. They are optional dependencies of Napex, which --omit=optional leaves out: install it again without that flag (npm install -g @napex/cli, npm install in a project that depends on it).`, 1);
   }
   const name = inv.args[0]?.replace(/^c[-/]/, '');
   const state = stateOf(inv);

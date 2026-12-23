@@ -59,8 +59,8 @@ async function publish(tarball: string, held: Record<string, string>) {
         sent.push(body);
         res.end('{}');
       } else if (Object.keys(held).length) {
-        const versions = Object.fromEntries(Object.entries(held).map(([v, integrity]) => [v, { name: 'napex', version: v, dist: { integrity } }]));
-        res.end(JSON.stringify({ name: 'napex', 'dist-tags': { latest: Object.keys(held).at(-1) }, versions }));
+        const versions = Object.fromEntries(Object.entries(held).map(([v, integrity]) => [v, { name: '@napex/cli', version: v, dist: { integrity } }]));
+        res.end(JSON.stringify({ name: '@napex/cli', 'dist-tags': { latest: Object.keys(held).at(-1) }, versions }));
       } else {
         res.statusCode = 404;
         res.end('{"error":"Not found"}');
@@ -85,7 +85,7 @@ async function publish(tarball: string, held: Record<string, string>) {
 }
 
 describe('publishing the packed package', () => {
-  const tarball = tarballOf('napex', '0.2.0');
+  const tarball = tarballOf('@napex/cli', '0.2.0');
 
   it.each<[string, Record<string, string>]>([
     ['no package yet', {}],
@@ -100,14 +100,14 @@ describe('publishing the packed package', () => {
   it('sends nothing, and passes, when the registry has this tarball as this version', async () => {
     const r = await publish(tarball, { '0.2.0': integrityOf(tarball) });
     expect(r.status, r.output).toBe(0);
-    expect(r.output).toContain('napex@0.2.0 is already on npm, with these files');
+    expect(r.output).toContain('@napex/cli@0.2.0 is already on npm, with these files');
     expect(r.sent).toEqual([]);
   });
 
   it('fails when the registry has other files as this version', async () => {
     const r = await publish(tarball, { '0.2.0': 'sha512-other' });
     expect(r.status).toBe(1);
-    expect(r.output).toContain('napex@0.2.0 is already on npm, with other files');
+    expect(r.output).toContain('@napex/cli@0.2.0 is already on npm, with other files');
     expect(r.sent).toEqual([]);
   });
 });

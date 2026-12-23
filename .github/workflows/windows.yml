@@ -1,5 +1,5 @@
-# The checks on Windows: those of checks.yml, and the packed package installed there. ci.yml calls it for every pull
-# request and release.yml before it publishes. It needs no secrets and no org.
+# The checks on Windows: those of checks.yml, and the packed package installed there. ci.yml calls it for every push
+# to main and release.yml before it publishes. It needs no secrets and no org.
 name: Windows
 
 on:
@@ -33,7 +33,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run build:package -- --out "${{ runner.temp }}\dist"
-      - run: npm install --global (Resolve-Path "${{ runner.temp }}\dist\napex-*.tgz")
+      - run: npm install --global (Resolve-Path "${{ runner.temp }}\dist\napex-cli-*.tgz")
       - name: run a class with the napex command
         working-directory: ${{ runner.temp }}
         run: |
@@ -44,4 +44,4 @@ jobs:
           napex test SmokeTest
       - name: test the installed package
         shell: bash
-        run: NAPEX_CLI="$(npm root --global)/napex" npx vitest run packages/cli/test/installed.test.ts
+        run: NAPEX_CLI="$(npm root --global)/@napex/cli" npx vitest run packages/cli/test/installed.test.ts

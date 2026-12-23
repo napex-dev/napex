@@ -17,7 +17,7 @@ To use your clone as the `napex` command, link its launcher onto your PATH: `ln 
 
 ```powershell
 npm run build:package
-npm install -g (Resolve-Path dist\napex-*.tgz)
+npm install -g (Resolve-Path dist\napex-cli-*.tgz)
 ```
 
 A number such as `#123` in the code, a conformance case or a [decision record](docs/adr/) from before this repository was public refers to the private repository where Napex was first developed, not to an issue here.
@@ -66,14 +66,14 @@ Several people and agents edit this repository at the same time, so each change 
 The pages around a previewed component are a React app with [shadcn](https://ui.shadcn.com) components in `packages/preview/ui` ([ADR 0059](docs/adr/0059-the-previews-interface-is-shadcn-and-built.md)). The frame the component runs in is plain JavaScript in `packages/preview/src/client`.
 
 - `napex preview` builds the interface when it is missing or older than its source. After a change, start the preview again.
-- `npm run test:browser` drives it in Chromium (`npx playwright install chromium` once). CI runs it on every pull request.
+- `npm run test:browser` drives it in Chromium (`npx playwright install chromium` once). CI runs it on `main`, after the merge.
 - Take a control from shadcn before writing one, and a colour from the tokens in `packages/preview/ui/ui.css`.
 
 ## The package
 
 `npm run build:package` packs `napex`, the one npm package ([ADR 0057](docs/adr/0057-one-bundled-package-a-public-repo-without-history-and-gaps-fail-a-run.md)), and prints the tarball's path. A new file that is read at run time and is not under a package's `src/` is listed in `scripts/build-package.mjs`.
 
-`npm test` builds it and runs it outside the repo. To run the CLI tests against an install of your own, name its folder: `NAPEX_CLI=<folder>/node_modules/napex npx vitest run packages/cli/test`.
+`npm test` builds it and runs it outside the repo. To run the CLI tests against an install of your own, name its folder: `NAPEX_CLI=<folder>/node_modules/@napex/cli npx vitest run packages/cli/test`.
 
 ## Releases
 
@@ -91,8 +91,8 @@ For a dry run, which does everything but publish, run the Release workflow by ha
 
 This is done once. npm takes a trusted publisher only for a package that exists, so the first version is published by hand:
 
-1. Run a dry run on the commit to be released, download its tarball (`gh run download <run-id> --name package`), and publish that file: `npm login`, then `npm publish ./napex-<version>.tgz --access public`.
-2. In the package's settings on npmjs.com, add a trusted publisher for GitHub Actions: organization `napex`, repository `napex`, workflow filename `release.yml`, no environment. Under allowed actions, select `npm publish`: a new publisher is otherwise allowed only to stage a release. npm drops a publisher that has not published within 2 days of being added; add it again then.
+1. Run a dry run on the commit to be released, download its tarball (`gh run download <run-id> --name package`), and publish that file: `npm login`, then `npm publish ./napex-cli-<version>.tgz --access public`.
+2. In the package's settings on npmjs.com, add a trusted publisher for GitHub Actions: organization `napex-dev`, repository `napex`, workflow filename `release.yml`, no environment. Under allowed actions, select `npm publish`: a new publisher is otherwise allowed only to stage a release. npm drops a publisher that has not published within 2 days of being added; add it again then.
 3. Once a tag has published, set the package's publishing access to "Require two-factor authentication and disallow tokens".
 
 The tag of the hand-published version can be pushed afterwards: the workflow leaves a version alone that npm already has from the same tarball.
@@ -109,4 +109,4 @@ Never commit code, class names or data from a real customer org ([ADR 0003](docs
 
 - Keep one concern per pull request.
 - Say which conformance cases the change adds or fixes.
-- `npm run typecheck`, `npm test`, `npm run check:structure` and `npm run check:conformance` must be green. CI runs all four on Node 24 and 26.
+- `npm run typecheck`, `npm test`, `npm run check:structure` and `npm run check:conformance` must be green. The commit hook runs the typecheck and the structure check. CI runs all four on Linux with Node 24 for a pull request, unless it changes only Markdown, and adds Node 26, Windows and the browser tests on `main`.

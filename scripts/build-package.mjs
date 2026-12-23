@@ -1,4 +1,4 @@
-// Builds and packs `napex`, the one package Napex is published as (docs/adr/0057): `npm run build:package`.
+// Builds and packs `@napex/cli`, the one package Napex is published as (docs/adr/0057, 0060): `npm run build:package`.
 // The CLI and every workspace package it depends on are copied in the layout of the repo, so code finds the files next
 // to it as it does in a clone. Their TypeScript becomes JavaScript by erasing the types, as Node does when it runs a clone.
 // The tarball's path is the last line printed.
@@ -12,8 +12,9 @@ import { parseArgs } from "node:util";
 import { init, parse } from "es-module-lexer";
 import { buildInterface } from "../packages/preview/src/interface.ts";
 
-const NAME = "napex";
-const ENTRY = "@napex/cli";
+/** The published package has the name of the workspace package it is built from. */
+const NAME = "@napex/cli";
+const ENTRY = NAME;
 /** The maintainer's packages, which the package does not hold; the CLI leaves their commands out when they are missing. */
 const LEFT_OUT = new Set(["@napex/conformance"]);
 /** Files of the CLI that only serve those commands. */
@@ -31,6 +32,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const { values } = parseArgs({ options: { out: { type: "string", default: join(root, "dist") } } });
 const out = resolve(values.out);
 const stage = join(out, "package");
+/** What npm calls the tarball: the name without `@`, its `/` as `-`. */
+const TARBALL = "napex-cli-";
 /** Stands in an --out folder this script made, so that a later build may replace it. */
 const MARKER = ".napex-build";
 
@@ -72,7 +75,7 @@ function refusalOfOut() {
   if (!entries.length) return undefined;
   const manifest = join(folder, "package", "package.json");
   const built = entries.includes(MARKER) || (existsSync(manifest) && readJson(manifest).name === NAME);
-  const only = entries.every((entry) => entry === MARKER || entry === "package" || (entry.startsWith(`${NAME}-`) && entry.endsWith(".tgz")));
+  const only = entries.every((entry) => entry === MARKER || entry === "package" || (entry.startsWith(TARBALL) && entry.endsWith(".tgz")));
   return built && only ? undefined : "is not empty and is not an earlier build";
 }
 

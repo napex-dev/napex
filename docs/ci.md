@@ -3,7 +3,7 @@
 Napex runs a project's Apex tests on a CI runner with no org, no login and no secrets. The runner needs Node.js 24 or newer and your source.
 
 ```sh
-npm install --prefix ../napex-ci @napex/cli@0.1.0 --omit=optional
+npm install --prefix ../napex-ci @napex/cli@0.1.1 --omit=optional
 ../napex-ci/node_modules/.bin/napex test --all --junit reports/junit.xml --lcov reports/lcov.info
 ```
 
@@ -39,7 +39,7 @@ The number of Gaps is still printed, and the JUnit file shows each as `skipped`.
 Only [`napex preview`](preview.md#optional-dependencies) needs Napex's optional dependencies, so a test job can leave them out:
 
 ```sh
-npm install --prefix ../napex-ci @napex/cli@0.1.0 --omit=optional
+npm install --prefix ../napex-ci @napex/cli@0.1.1 --omit=optional
 ```
 
 npm ignores `--omit=optional` for a global install (`npm install -g`), which therefore gets everything. In a project's own install, `npm ci --omit=optional` leaves out the optional dependencies of every package in the project, not only Napex's. Use it only when the rest of the project does without them.
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm install --prefix "$RUNNER_TEMP/napex" @napex/cli@0.1.0 --omit=optional
+      - run: npm install --prefix "$RUNNER_TEMP/napex" @napex/cli@0.1.1 --omit=optional
       - run: '"$RUNNER_TEMP/napex/node_modules/.bin/napex" test --all --junit reports/junit.xml --lcov reports/lcov.info --allow-gaps'
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

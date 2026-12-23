@@ -1,0 +1,13 @@
+List<Double> ds = new List<Double>{1};
+ds.add(2);
+ds.add(0, 3);
+ds[1] = 4;
+System.debug(ds);
+Map<String, Double> m = new Map<String, Double>{'a' => 1};
+m.put('b', 2);
+System.debug(m);
+Set<Double> s = new Set<Double>{1};
+s.add(2);
+System.debug(s);
+Double[] arr = new Double[]{5};
+System.debug(arr);

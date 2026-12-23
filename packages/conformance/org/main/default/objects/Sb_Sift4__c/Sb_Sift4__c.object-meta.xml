@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Lookups that each have one form of lookup filter (cases/dml/541-545).</description>
+    <label>Sb Sift4</label>
+    <pluralLabel>Sb Sift4s</pluralLabel>
+    <nameField>
+        <label>Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+    <fields><fullName>Flag__c</fullName><label>Flag</label><defaultValue>false</defaultValue><type>Checkbox</type></fields>
+    <fields><fullName>Other__c</fullName><label>Other</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift4Other</relationshipName><relationshipLabel>Sift4 Other</relationshipLabel></fields>
+    <fields><fullName>Also__c</fullName><label>Also</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift4Also</relationshipName><relationshipLabel>Sift4 Also</relationshipLabel></fields>
+    <fields><fullName>Note__c</fullName><label>Note</label><length>40</length><type>Text</type></fields>
+    <fields><fullName>Usual__c</fullName><label>Usual</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift4Usual</relationshipName><relationshipLabel>Sift4 Usual</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$User.UserType</field><operation>equals</operation><value>Standard</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Guest__c</fullName><label>Guest</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift4Guest</relationshipName><relationshipLabel>Sift4 Guest</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$User.UserType</field><operation>equals</operation><value>Guest</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Firm__c</fullName><label>Firm</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>User</referenceTo><relationshipName>Sift4Firm</relationshipName><relationshipLabel>Sift4 Firm</relationshipLabel><lookupFilter><active>true</active><filterItems><field>User.CompanyName</field><operation>equals</operation><value>Sb Nowhere</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Above__c</fullName><label>Above</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift4Above</relationshipName><relationshipLabel>Sift4 Above</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Peer__r.Code__c</field><operation>equals</operation><value>ab</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Exact__c</fullName><label>Exact</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift4Exact</relationshipName><relationshipLabel>Sift4 Exact</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Id</field><operation>equals</operation><valueField>$Source.Also__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+</CustomObject>

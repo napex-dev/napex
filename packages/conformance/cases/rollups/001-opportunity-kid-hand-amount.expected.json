@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 500.00 -> 500.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount null -> null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount null -> null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "500 1 insert: amount 500.00, kids 10.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "500 2 update: amount 500.00, kids 25.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "500 3 delete: amount 500.00, kids 0.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "500 4 undelete: amount 500.00, kids 25.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "null 1 insert: amount null, kids 10.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "null 2 update: amount null, kids 25.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "null 3 delete: amount null, kids 0.00"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "null 4 undelete: amount null, kids 25.00"
+    }
+  ],
+  "exception": null
+}

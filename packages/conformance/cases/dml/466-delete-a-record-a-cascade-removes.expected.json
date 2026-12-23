@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ndc-none outer delete ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-none | before parent live 2 all 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-none | after parent live 0 all 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-none | later deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ndc-none children back 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ndc-before outer delete ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-before | before parent live 2 all 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-before | before child 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-before | after child 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-before | before parent deleted true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-before | after parent live 0 all 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-before | later deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ndc-before children back 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ndc-held outer delete ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-held | before parent live 2 all 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-held | after parent live 0 all 2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-held | after parent held deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-held | after parent held update System.DmlException: Update failed. First exception on row 0 with id <id>; first error: ENTITY_IS_DELETED, entity is deleted: []"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-held | System.DmlException: Delete failed. First exception on row 0 with id <id>; first error: ENTITY_IS_DELETED, entity is deleted: []"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ndc-held | later deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ndc-held children back 2"
+    }
+  ],
+  "exception": null
+}

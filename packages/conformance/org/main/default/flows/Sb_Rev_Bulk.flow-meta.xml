@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Is_Mode</name>
+        <locationX>50</locationX>
+        <locationY>200</locationY>
+        <label>Is Mode</label>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Mode_Fail</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>rev_bulkfail</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Plain</targetReference>
+            </connector>
+            <label>Mode Fail</label>
+        </rules>
+        <rules>
+            <name>Mode_Caught</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>rev_bulkcaught</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Caught</targetReference>
+            </connector>
+            <label>Mode Caught</label>
+        </rules>
+    </decisions>
+    <interviewLabel>Sb Rev Bulk {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Rev Bulk</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Plain</name>
+        <locationX>50</locationX>
+        <locationY>200</locationY>
+        <label>Create Plain</label>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <elementReference>$Record.Note__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Caught</name>
+        <locationX>50</locationX>
+        <locationY>200</locationY>
+        <label>Create Caught</label>
+        <faultConnector>
+            <targetReference>Note_Fault</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <elementReference>$Record.Note__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Note_Fault</name>
+        <locationX>50</locationX>
+        <locationY>200</locationY>
+        <label>Note Fault</label>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>Fault_Text</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Mode</targetReference>
+        </connector>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Fault_Text</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>fault:{!$Record.Name}</text>
+    </textTemplates>
+</Flow>

@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "std 3 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "name then std then custom 3 4 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "website before custom 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "unset 2 3 4 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "custom 3 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "number 4 3 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date 3 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "datetime 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "strings 6 4 7 8 5 2 3 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "name case A B a b"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "picklist 1 3 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "lookup 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "lookup after Department 2 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "id only 2 1"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "id differs, order kept true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "queried q3 q2 q1"
+    }
+  ],
+  "exception": null
+}

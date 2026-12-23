@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid id: 0010000000000AAAA"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "ok 001000000000001ZZZ"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid id: abc"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid id: "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.TypeException Invalid id value for this SObject type: 003000000000001AAA"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ok 001000000000001AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid id: abc"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid id: "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ok 001000000000001AAB"
+    }
+  ],
+  "exception": null
+}

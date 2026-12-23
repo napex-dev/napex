@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "change /apex/changepassword"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "confirm /apex/forgotpasswordconfirm"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "redirect false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "redirect after true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "param /apex/changepassword?token=a+b"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "case /apex/changepassword"
+    }
+  ],
+  "exception": null
+}

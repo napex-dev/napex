@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Mark</name>
+        <label>Mark</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ByFormula__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>yes</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <interviewLabel>Sb Entry Formula {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Entry Formula</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterFormula>{!$Record.Amount__c} &gt; 100 || {!$Record.Status__c} = &quot;vip&quot;</filterFormula>
+        <object>Sb_Entry__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

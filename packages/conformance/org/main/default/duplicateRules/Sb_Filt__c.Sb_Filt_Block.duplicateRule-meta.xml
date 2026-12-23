@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DuplicateRule xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionOnInsert>Block</actionOnInsert>
+    <actionOnUpdate>Block</actionOnUpdate>
+    <alertText>This Sb Filt has the same code as another.</alertText>
+    <duplicateRuleFilter>
+        <booleanFilter xsi:nil="true"/>
+        <duplicateRuleFilterItems>
+            <field>Name</field>
+            <operation>notEqual</operation>
+            <value>skip</value>
+            <sortOrder>1</sortOrder>
+            <table>Sb_Filt__c</table>
+        </duplicateRuleFilterItems>
+        <duplicateRuleFilterItems>
+            <field>Name</field>
+            <operation>notEqual</operation>
+            <value></value>
+            <sortOrder>2</sortOrder>
+            <table>Sb_Filt__c</table>
+        </duplicateRuleFilterItems>
+    </duplicateRuleFilter>
+    <duplicateRuleMatchRules>
+        <matchRuleSObjectType>Sb_Filt__c</matchRuleSObjectType>
+        <matchingRule>Sb_Filt_Code</matchingRule>
+        <objectMapping xsi:nil="true"/>
+    </duplicateRuleMatchRules>
+    <isActive>true</isActive>
+    <masterLabel>Sb Filt Block</masterLabel>
+    <securityOption>EnforceSharingRules</securityOption>
+    <sortOrder>1</sortOrder>
+</DuplicateRule>

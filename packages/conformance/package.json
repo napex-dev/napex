@@ -1,0 +1,17 @@
+{
+  "name": "@napex/conformance",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@napex/mirror": "*",
+    "@napex/org-reader": "*",
+    "@napex/parser": "*",
+    "@napex/plugin-api": "*",
+    "@napex/project": "*",
+    "@napex/runtime": "*",
+    "@napex/stdlib": "*"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "x 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "START_ARRAY"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "(1, 2, 3)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "str"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "VALUE_STRING"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "5"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "VALUE_NULL null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "n"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.JSONException: Unknown field: Item.bogus"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "START_OBJECT"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "top null"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "no token ok"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "null type System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "top"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Acme"
+    }
+  ],
+  "exception": {
+    "type": "System.JSONException",
+    "message": "Apex Type unsupported in JSON: Object",
+    "line": 50
+  }
+}

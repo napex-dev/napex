@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The object of the plan probe template (cases/order/003): a trigger, the validation rule Marker_Refused, the duplicate rule Sb_Probe_Block and the flow Sb_Probe_After_Save. No other case uses it.</description>
+    <label>Sb Probe</label>
+    <pluralLabel>Sb Probes</pluralLabel>
+    <nameField>
+        <label>Sb Probe Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "json foreign prefix 001000000000001AAA type Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "json 15 char 001000000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "contact from map 001000000000001AAA L"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "list 001000000000001AAA 003000000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "lookup foreign prefix 003000000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "assign System.TypeException Invalid id value for this SObject type: 001000000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "put ok 001000000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "bad nonsense"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update foreign System.DmlException Update failed. First exception on row 0 with id 001000000000001AAA; first error: INVALID_ID_FIELD, '001000000000001' is not a valid Salesforce ID for the type Contact: []"
+    }
+  ],
+  "exception": null
+}

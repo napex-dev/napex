@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "units": [
+    {
+      "name": "Sb_CovSetupOnly",
+      "kind": "class",
+      "covered": [3, 4],
+      "uncovered": []
+    },
+    {
+      "name": "Sb_CovShadeTrg",
+      "kind": "trigger",
+      "covered": [],
+      "uncovered": [3, 4, 5, 6, 8, 9, 10, 12, 13, 14]
+    }
+  ]
+}

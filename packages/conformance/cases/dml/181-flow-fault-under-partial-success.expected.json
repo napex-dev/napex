@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultsave p1 true id true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultsave p2 false id false | STRING_TOO_LONG We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide. ()"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultsave p3 true id true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultsave saved p1 p3 "
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultact p1 true id true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultact p2 false id false | APEX_FAILED We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: An Apex error occurred: System.IllegalArgumentException: boom x\n Error ID: X ()"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultact p3 true id true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "faultact saved p1 p3 "
+    }
+  ],
+  "exception": null
+}

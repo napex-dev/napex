@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "\"totalSize\":\"1\",\"done\":\"true\" -> 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "\"totalSize\":\"1\",\"done\":\"TRUE\" -> 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "\"totalSize\":\"1\",\"done\":\"false\" -> System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "\"totalSize\":\"1\",\"done\":\"yes\" -> System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "\"totalSize\":1,\"done\":false -> System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "\"totalSize\":1,\"done\":1 -> System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "\"totalSize\":1 -> System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    }
+  ],
+  "exception": null
+}

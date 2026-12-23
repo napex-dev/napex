@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "before"
+    }
+  ],
+  "exception": {
+    "type": "System.ListException",
+    "message": "List index out of bounds: 2",
+    "line": 3
+  }
+}

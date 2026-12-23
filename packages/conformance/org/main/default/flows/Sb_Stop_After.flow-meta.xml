@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <customErrors>
+        <name>Err_Rec</name>
+        <label>Err Rec</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <customErrorMessages>
+            <errorMessage>Stop {!$Record.Name}: note {!$Record.Note__c}, score {!$Record.Score__c}.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Err_Field</name>
+        <label>Err Field</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <customErrorMessages>
+            <errorMessage>Note is wrong</errorMessage>
+            <fieldSelection>Note__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Err_Multi</name>
+        <label>Err Multi</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <customErrorMessages>
+            <errorMessage>Score is wrong</errorMessage>
+            <fieldSelection>Score__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+        <customErrorMessages>
+            <errorMessage>The record is wrong</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+        <customErrorMessages>
+            <errorMessage>Note is wrong</errorMessage>
+            <fieldSelection>Note__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Err_Work</name>
+        <label>Err Work</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Make_Late</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Between the work</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Err_Fault</name>
+        <label>Err Fault</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Make_Bad</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Before the fault</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Err_Both</name>
+        <label>Err Both</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <customErrorMessages>
+            <errorMessage>From flow one</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>By_Mode</name>
+        <label>By Mode</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Is_Rec</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_rec</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Rec</targetReference>
+            </connector>
+            <label>Is Rec</label>
+        </rules>
+        <rules>
+            <name>Is_Field</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_field</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Field</targetReference>
+            </connector>
+            <label>Is Field</label>
+        </rules>
+        <rules>
+            <name>Is_Multi</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_multi</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Multi</targetReference>
+            </connector>
+            <label>Is Multi</label>
+        </rules>
+        <rules>
+            <name>Is_Work</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_work</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_Early</targetReference>
+            </connector>
+            <label>Is Work</label>
+        </rules>
+        <rules>
+            <name>Is_Fault</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_fault</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Fault</targetReference>
+            </connector>
+            <label>Is Fault</label>
+        </rules>
+        <rules>
+            <name>Is_Late</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_late</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Both</targetReference>
+            </connector>
+            <label>Is Late</label>
+        </rules>
+        <rules>
+            <name>Is_First</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_first</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_Bad</targetReference>
+            </connector>
+            <label>Is First</label>
+        </rules>
+        <rules>
+            <name>Is_Both</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>a_both</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Both</targetReference>
+            </connector>
+            <label>Is Both</label>
+        </rules>
+    </decisions>
+    <label>Sb Stop After</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Bad</name>
+        <label>Make Bad</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <stringValue>this mode is much longer than the forty characters of the field</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>bad</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Sb_Stop__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Make_Early</name>
+        <label>Make Early</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Err_Work</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <stringValue>plain</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>early</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Sb_Stop__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Make_Late</name>
+        <label>Make Late</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <stringValue>plain</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>late</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Sb_Stop__c</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>By_Mode</targetReference>
+        </connector>
+        <object>Sb_Stop__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1</triggerOrder>
+</Flow>

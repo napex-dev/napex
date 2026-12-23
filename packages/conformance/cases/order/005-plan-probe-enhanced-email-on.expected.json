@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EM BEFORE_INSERT Out status=null activity=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT Email: Out status=In Progress subtype=null priority=Normal what=true owner=true id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_INSERT Email: Out status=In Progress subtype=Email priority=Normal what=true owner=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EM AFTER_INSERT Out status=5 activity=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EM BEFORE_INSERT In status=null activity=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EM BEFORE_INSERT Sent status=3 activity=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT Email: In status=In Progress subtype=null priority=Normal what=true owner=true id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT Email: Sent status=Completed subtype=null priority=Normal what=true owner=true id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_INSERT Email: In status=In Progress subtype=Email priority=Normal what=true owner=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_INSERT Email: Sent status=Completed subtype=Email priority=Normal what=true owner=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EM AFTER_INSERT In status=5 activity=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EM AFTER_INSERT Sent status=3 activity=true id=true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "1 insert: statements=1, in memory status=null activity=false"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "1 read back: status=5 activity=true related=true incoming=false"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "1 tasks created 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "1 task: subject=Email: Out status=In Progress priority=Normal subtype=Email date=false closed=false what=true who=false"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "1 task description: To: b@example.com\nCC: \nBCC: \nAttachment: --none--\n\nSubject: Out\nBody:\nBody"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "1 task audit: owner me true, created by me true, modified by me true, created=modified true, is the message activity true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "2 two messages: tasks created 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "2 In: status=5 incoming=true task=Email: In/In Progress/Normal/Email"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "2 Sent: status=3 incoming=false task=Email: Sent/Completed/Normal/Email"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "3 no related record: status=5 activity=false related=false tasks created 0"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "4 partial insert: false true FIELD_CUSTOM_VALIDATION_EXCEPTION | refused by the trigger, messages 1, tasks 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "5 tasks created 3"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "5 task Email: | In Progress | To: b@example.com\nCC: \nBCC: \nAttachment: --none--\n\nSubject: [No subject]\nBody:\nHtml only"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "5 task Email: Copies | In Progress | To: b@example.com; c@example.com\nCC: d@example.com\nBCC: e@example.com\nAttachment: --none--\n\nSubject: Copies\nBody:\nLine 1\nLine 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "5 task Email: Incoming copy | In Progress | To: a@example.com\nCC: \nBCC: \nAttachment: --none--\n\nSubject: Incoming copy\nBody:\nHi"
+    }
+  ],
+  "exception": null
+}

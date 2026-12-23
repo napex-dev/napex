@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text [null] blank"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text [] blank"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text [ ] blank"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text [x] notblank"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "bool [null] blank"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "bool [true] notblank"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "bool [false] notblank"
+    }
+  ],
+  "exception": null
+}

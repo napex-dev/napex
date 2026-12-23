@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "A null null  null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "B callout:Foo/bar post {\"a\":1}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "C application/json null null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "D System.HttpRequest[Endpoint=callout:Foo/bar, Method=post]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "E text/plain"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "F System.NullPointerException Argument 2 cannot be null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "F2 System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "G System.HttpRequest[Endpoint=null, Method=null]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "H get"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "I System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "J System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "K System.NullPointerException Argument 1 cannot be null"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "apex System.DmlException Insert failed. First exception on row 0; first error: STRING_TOO_LONG, Mode: data value too large: this mode is much longer than the forty characters of the field, and longer than the eighty of the other (max length=40): [Mode__c]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "apex #0 row 0 STRING_TOO_LONG [Mode: data value too large: this mode is much longer than the forty characters of the field, and longer than the eighty of the other (max length=40)] fields (Mode__c) id null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "apex trace "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "no flow System.DmlException Insert failed. First exception on row 0; first error: STRING_TOO_LONG, Mode: data value too large: this mode is much longer than the forty characters of the field, and longer than the eighty of the other (max length=80): [Mode__c]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "no flow #0 row 0 STRING_TOO_LONG [Mode: data value too large: this mode is much longer than the forty characters of the field, and longer than the eighty of the other (max length=80)] fields (Mode__c) id null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "no flow trace "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "flow This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field, and longer than the eighty of the other (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "flow trace "
+    }
+  ],
+  "exception": null
+}

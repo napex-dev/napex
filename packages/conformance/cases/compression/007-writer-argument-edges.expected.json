@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "null name compression.ZipException: Entry name empty"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "empty name compression.ZipException: Entry name empty"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null blob ok"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "empty blob ok"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "absolute ok"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "unicode ok"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "entry [emptyblob.txt] size=0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "entry [nullblob.txt] size=0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "entry [/abs.txt] size=3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "entry [uni-æøå.txt] size=6"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,12 @@
+Boolean t = true;
+Boolean f = false;
+Boolean n = null;
+System.debug('1 ' + t.equals(true));
+System.debug('2 ' + t.equals(false));
+System.debug('3 ' + f.equals(f));
+System.debug('4 ' + t.equals(null));
+System.debug('5 ' + t.equals(n));
+Object o = true;
+System.debug('7 ' + t.equals(o));
+System.debug('8 ' + t.equals('true'));
+System.debug('9 ' + (new List<Boolean>{ true, null })[0].equals(true));

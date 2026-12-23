@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "date null<d false null>d false null<=d false null>=d false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "date d<null false d>null false d<=null false d>=null false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "date null<null false null<=null false null>=null false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "datetime null<dt false dt>null false null<=null false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "integer null<1 false 1>null false null>=1 false null<=null false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "decimal null<1.5 false 1.5>=null false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "long null<1 false 1<=null false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "sobject field null<d false d>field false ternary active"
+    }
+  ],
+  "exception": null
+}

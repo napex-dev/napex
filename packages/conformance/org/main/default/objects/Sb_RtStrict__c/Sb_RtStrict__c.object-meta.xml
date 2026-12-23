@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A restricted picklist whose default value is $RecordType.Name, with a record type whose name is one of its values and one whose name is none (cases/dml/360). The Admin profile makes Sb_StrictOne the running user's default. No other case uses it.</description>
+    <label>Sb RtStrict</label>
+    <pluralLabel>Sb RtStricts</pluralLabel>
+    <nameField>
+        <label>Sb RtStrict Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Call_Boom</name>
+        <label>Call Boom</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <actionName>Flt_Boom</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>names</name>
+            <value>
+                <stringValue>x</stringValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Is_Mode</name>
+        <label>Is Mode</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Mode_Save</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>faultsave</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Bad</targetReference>
+            </connector>
+            <label>Mode Save</label>
+        </rules>
+        <rules>
+            <name>Mode_Act</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>faultact</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Call_Boom</targetReference>
+            </connector>
+            <label>Mode Act</label>
+        </rules>
+    </decisions>
+    <label>Sb Flow Fault</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Bad</name>
+        <label>Create Bad</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>bad</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value>
+                <stringValue>this mode is much longer than the forty characters of the field</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Mode</targetReference>
+        </connector>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

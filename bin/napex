@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the napex CLI from any folder. Link it onto your PATH:
+#   ln -s "$PWD/bin/napex" /usr/local/bin/napex
+self=$(readlink -f "$0" 2>/dev/null || realpath "$0")
+root=$(cd "$(dirname "$self")/.." && pwd)
+exec node --stack-size=4000 --import "$root/packages/cli/src/preload.mjs" "$root/packages/cli/src/main.ts" "$@"

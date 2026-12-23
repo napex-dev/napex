@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "x"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": {
+    "type": "System.TypeException",
+    "message": "Invalid conversion from runtime type Account to Contact",
+    "line": 8
+  }
+}

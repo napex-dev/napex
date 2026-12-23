@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "FIELD_INTEGRITY_EXCEPTION Name already exists. Enter a unique name.: Member Status (Label)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "FIELD_INTEGRITY_EXCEPTION Name already exists. Enter a unique name.: Member Status (Label)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "saved, same id as the third true, in memory true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "saved, same id as the third true, in memory true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "saved, same id as the third true, in memory true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "saved, same id as the third false, in memory true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Sent 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Responded 2"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Sb New 8"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "a later call false"
+    }
+  ],
+  "exception": null
+}

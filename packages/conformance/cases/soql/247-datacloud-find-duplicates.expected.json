@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "success=true errors=0 duplicateResults=1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Dupe_Block allowSave=false matchResults=1 message=This Sb Dupe has the same code as another."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_Dupe_Code Sb_Dupe__c success=true size=1 records=1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Dupe__c 100.0 Sb_Dupe__c:{Name=Sb_fd kept, Id=ID}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "success=true errors=0 duplicateResults=1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Dupe_Block allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "no match success=true size=0 records=0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "by id 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "success=true errors=0 duplicateResults=1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Dupe_Block allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "no match success=true size=0 records=0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.HandledException: No duplicate rules are defined for the Sb_Parent__c object."
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.HandledException: The list of records to check is null or empty."
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.HandledException: The list of records to check is null or empty."
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.HandledException: The list of records to check is null or empty."
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.HandledException: The list of records to check is null or empty."
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "ok 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "success=true errors=0 duplicateResults=1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Dupe_Block allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "no match success=true size=0 records=0"
+    }
+  ],
+  "exception": null
+}

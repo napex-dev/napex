@@ -1,0 +1,15 @@
+System.debug(LoggingLevel.ERROR, 'e');
+System.debug(LoggingLevel.WARN, 'w');
+System.debug(LoggingLevel.INFO, 'i');
+System.debug(LoggingLevel.DEBUG, 'd');
+System.debug(LoggingLevel.FINE, 'f');
+System.debug(LoggingLevel.FINER, 'fr');
+System.debug(LoggingLevel.FINEST, 'ft');
+System.debug(LoggingLevel.NONE, 'n');
+System.debug(LoggingLevel.INTERNAL, 'x');
+System.debug(LoggingLevel.ERROR);
+System.debug(LoggingLevel.values());
+System.debug(LoggingLevel.FINE.ordinal());
+System.debug(LoggingLevel.WARN.name());
+System.debug('' + LoggingLevel.INFO);
+System.debug(LoggingLevel.DEBUG == LoggingLevel.valueOf('DEBUG'));

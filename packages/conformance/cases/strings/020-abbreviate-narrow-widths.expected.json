@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hello world -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hello world 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hello world 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hello world 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hello world 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "hello world 4: h..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "hello world 5: he..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "hello world 8: hello..."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "abc 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "abc 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "abc 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "abc 4: abc"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "empty 2: []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null width: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

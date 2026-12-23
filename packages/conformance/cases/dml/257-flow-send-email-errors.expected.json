@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "eml_owa: System.DmlException INVALID_ARGUMENT_TYPE We can't save this record because the “Sb Email Inputs” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\n Error ID: X"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "eml_owa rows 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "eml_blank: System.DmlException EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR We can't save this record because the “Sb Email Inputs” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: 0 recipients\n Error ID: X"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "eml_blank rows 0"
+    }
+  ],
+  "exception": null
+}

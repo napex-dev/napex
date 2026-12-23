@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open count 6"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open contact-task task=true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open future-1 task=false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open future-2 task=false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open open-1 task=true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open open-2 task=true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open open-3 task=true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "history count 4"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "history closed-1 task=true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "history closed-2 task=true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "history past-1 task=false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "history past-2 task=false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open desc limit 2 (open-3, open-2)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "history by date limit 1 (closed-1)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open tasks only (contact-task, open-1, open-2, open-3)"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "empty 0 0"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "contact open 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "open limit 3 3"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "after close 5 5"
+    }
+  ],
+  "exception": null
+}

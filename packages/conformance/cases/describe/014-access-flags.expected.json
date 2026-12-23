@@ -1,0 +1,153 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account queryable true updateable true createable true deletable true accessible true searchable true deprecatedAndHidden false custom false customSetting false undeletable true mergeable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Contact queryable true updateable true createable true deletable true accessible true searchable true deprecatedAndHidden false custom false customSetting false undeletable true mergeable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Task queryable true updateable true createable true deletable true accessible true searchable true deprecatedAndHidden false custom false customSetting false undeletable true mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "User queryable true updateable true createable true deletable false accessible true searchable true deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c queryable true updateable true createable true deletable true accessible true searchable false deprecatedAndHidden false custom true customSetting false undeletable true mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Setting__mdt queryable true updateable false createable false deletable false accessible true searchable false deprecatedAndHidden false custom true customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c queryable true updateable true createable true deletable true accessible true searchable true deprecatedAndHidden false custom true customSetting true undeletable true mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Event__e queryable false updateable false createable true deletable false accessible true searchable false deprecatedAndHidden false custom true customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "AccountHistory queryable true updateable false createable false deletable false accessible true searchable false deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "AccountShare queryable true updateable true createable true deletable true accessible true searchable false deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ContentVersion queryable true updateable true createable true deletable false accessible true searchable true deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "RecordType queryable true updateable false createable false deletable false accessible true searchable true deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "CronTrigger queryable true updateable false createable false deletable false accessible true searchable false deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "AsyncApexJob queryable true updateable false createable false deletable false accessible true searchable false deprecatedAndHidden false custom false customSetting false undeletable false mergeable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.Id accessible true filterable true sortable true groupable true updateable false createable false nillable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.Name accessible true filterable true sortable true groupable true updateable true createable true nillable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.Description accessible true filterable false sortable false groupable false updateable true createable true nillable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress accessible true filterable true sortable false groupable false updateable false createable false nillable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.BillingCity accessible true filterable true sortable true groupable true updateable true createable true nillable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.CreatedDate accessible true filterable true sortable true groupable false updateable false createable false nillable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.OwnerId accessible true filterable true sortable true groupable true updateable true createable true nillable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.IsDeleted accessible true filterable true sortable true groupable true updateable false createable false nillable false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue accessible true filterable true sortable true groupable false updateable true createable true nillable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account.Type accessible true filterable true sortable true groupable true updateable true createable true nillable true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Hidden__c not in map"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Score__c accessible true filterable true updateable true calculated false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Children__c accessible true filterable true updateable false calculated true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Shape__c accessible true filterable true updateable false calculated true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "global queryable more than half true"
+    }
+  ],
+  "exception": null
+}

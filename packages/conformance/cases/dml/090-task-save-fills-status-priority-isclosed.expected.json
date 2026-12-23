@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "before null null false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "after insert in memory null null false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "read back Not Started Normal false false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "closed Completed High true true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "where closed 1 Closed"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "where open 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "updated in memory false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "updated false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "closed count after 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "reclosed true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "null status System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Status]: [Status]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "bad status ok"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "bad priority ok"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "event false Busy false"
+    }
+  ],
+  "exception": null
+}

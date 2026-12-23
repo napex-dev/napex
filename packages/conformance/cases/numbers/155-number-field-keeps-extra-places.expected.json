@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "memory 49.997500249975002499750024997500200 49.997500249975002499750024997500200"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "queried 49.9975002499750024997500249975002 49.9975002499750024997500249975002 scales 31 31"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "pct == double false == decimal true num == decimal true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "where exact 1 double 0 six 0 num two 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "sum 49.997500249975005 49.997500249975005 max 49.9975002499750024997500249975002"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "string 49.9975002499750024997500249975002 json 49.9975002499750024997500249975002"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "half 1.005 queried 1.0000005 1.005"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "after update 49.9975002499750024997500249975002"
+    }
+  ],
+  "exception": null
+}

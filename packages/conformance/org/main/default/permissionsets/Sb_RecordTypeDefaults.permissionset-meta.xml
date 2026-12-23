@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to Sb_RtVal__c and Sb_RtStrict__c (cases/dml/359-362), apart from Sb_Conformance so that a deploy of one never replaces the other.</description>
+    <fieldPermissions><editable>true</editable><field>Sb_RtStrict__c.Kind__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_RtVal__c.Kind__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_RtVal__c.Marked__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_RtVal__c.Seen__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_RtVal__c.RtDev__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_RtVal__c.RtId__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_RtVal__c.RtName__c</field><readable>true</readable></fieldPermissions>
+    <label>Sb Record Type Defaults</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_RtStrict__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_RtVal__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <recordTypeVisibilities><recordType>Sb_RtStrict__c.Sb_StrictOdd</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtStrict__c.Sb_StrictOne</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtVal__c.Sb_ValCase</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtVal__c.Sb_ValMarks</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtVal__c.Sb_ValOdd</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtVal__c.Sb_ValOne</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtVal__c.Sb_ValTwo</recordType><visible>true</visible></recordTypeVisibilities>
+</PermissionSet>

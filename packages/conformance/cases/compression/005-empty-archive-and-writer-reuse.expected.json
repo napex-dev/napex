@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "empty archive size 22 hex 504b0506000000000000000000000000000000000000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "empty entries 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "after reuse entries 2 firstEntries 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "getArchive twice entries 2"
+    }
+  ],
+  "exception": null
+}

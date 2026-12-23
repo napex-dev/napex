@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(ITEM/null/50.00/A/false, ITEM/null/49.99/A/false, ITEM/null/1.00/C/false, it/null/90.00/C/false, XIT/null/90.00/C/false, ITEM/null/null/B/false, null/null/90.00/C/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(ITEM/null/50.00/A/false, ITEM/null/49.99/A/false, ITEM/null/1.00/C/false, it/null/90.00/C/false, XIT/null/90.00/C/false, ITEM/null/null/B/false, null/null/90.00/C/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ITEM/items matched/50.00/A/false, ITEM/items matched/1.00/C/false, it/items matched/90.00/C/false) old=(ITEM/null/50.00/A/false, ITEM/null/1.00/C/false, it/null/90.00/C/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ITEM/items matched/50.00/A/false, ITEM/items matched/1.00/C/false, it/items matched/90.00/C/false) old=(ITEM/null/50.00/A/false, ITEM/null/1.00/C/false, it/null/90.00/C/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1 ITEM 50 A -> items matched"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2 ITEM 49.99 A -> null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "3 ITEM 1 C -> items matched"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "4 it 90 C -> items matched"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "5 XIT 90 C -> null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "6 ITEM null B -> null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "7 null 90 C -> null"
+    }
+  ],
+  "exception": null
+}

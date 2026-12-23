@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "group by parent name"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null 1 7.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Agg Pg One 2 350.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Agg Pg Two 1 5.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "group by parent without alias"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Energy 2031-03-15 00:00:00"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Retail 2032-07-04 00:00:00"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "populated map keys"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "(Name, expr0)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "AggregateResult:{Name=Agg Pg Two, expr0=1}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "aggregate over parent field"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{m=Agg Pg Two, c=3}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "group by lookup id"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "group by date field"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true 2032-08-04 00:00:00 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true 2032-07-04 00:00:00 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true 2031-03-15 00:00:00 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true 2031-01-02 00:00:00 1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "1 3 Account Sb_Parent__c Contact"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "2 Sb Parent true true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "3 0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "4 System.InvalidParameterValueException Invalid sobject provided. The Schema.describeSObject() methods does not support the NoSuchThing__c sobject as a parameter. The sobject provided does not exist."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "5 System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "6 System.InvalidParameterValueException Invalid sobject provided. The Schema.describeSObject() methods does not support the null sobject as a parameter. The sobject provided does not exist."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "7 DEFAULT 2 Account Sb_Parent__c true true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "7 FULL 2 Account Sb_Parent__c true true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "7 DEFERRED 2 Account Sb_Parent__c true true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "8 2 Account Account"
+    }
+  ],
+  "exception": null
+}

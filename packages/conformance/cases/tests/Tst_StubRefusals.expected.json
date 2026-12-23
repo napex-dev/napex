@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "nullArguments",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nSystem.NullPointerException: Attempt to de-reference a null object\nSystem.NullPointerException: stubProvider cannot be null\nSystem.NullPointerException: stubProvider cannot be null",
+      "stackTrace": "External entry point\nClass.Tst_StubRefusals.nullArguments: line 7, column 1"
+    },
+    {
+      "name": "systemTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nString System.TypeException: Test.createStub() can only be invoked on user defined types.\nAccount System.TypeException: Test.createStub() can only be invoked on user defined types.\nInteger System.TypeException: Test.createStub() can only be invoked on user defined types.\nList System.TypeException: Test.createStub() can only be invoked on user defined types.\nMap System.TypeException: Test.createStub() can only be invoked on user defined types.\nException ok false\nDmlException System.TypeException: Test.createStub() can only be called with classes in the current namespace\nObject System.TypeException: Test.createStub() can only be invoked on user defined types.\nCallable System.TypeException: Test.createStub() can only be called with classes in the current namespace\nStubProvider System.TypeException: Test.createStub() can only be called with classes in the current namespace\nDatetime System.TypeException: Test.createStub() can only be invoked on user defined types.\nSObjectType System.TypeException: Test.createStub() can only be called with classes in the current namespace\nQueueable System.TypeException: Test.createStub() can only be called with classes in the current namespace\nComparable System.TypeException: Test.createStub() can only be called with classes in the current namespace",
+      "stackTrace": "External entry point\nClass.Tst_StubRefusals.systemTypes: line 24, column 1"
+    },
+    {
+      "name": "userTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nStb_Iface ok true\nStb_Abstract ok true\nStb_PrivateCtor System.TypeException: Classes with only private constructors cannot be mocked.\nStb_Final ok true\nStb_WithInner.Nested System.TypeException: Test.createStub() cannot be called with inner Apex classes\nStb_WithInner.VInner System.TypeException: Test.createStub() cannot be called with inner Apex classes",
+      "stackTrace": "External entry point\nClass.Tst_StubRefusals.userTypes: line 15, column 1"
+    }
+  ]
+}

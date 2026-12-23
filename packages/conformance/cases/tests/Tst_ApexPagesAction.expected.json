@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "expressionTexts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: #{save}|#{ Controller.save }|#{!save}",
+      "stackTrace": "Class.Tst_ApexPagesAction.expressionTexts: line 29, column 1"
+    },
+    {
+      "name": "listAction",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: #{List} -> null",
+      "stackTrace": "Class.Tst_ApexPagesAction.listAction: line 16, column 1"
+    },
+    {
+      "name": "listOnAPage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: #{list} -> null",
+      "stackTrace": "Class.Tst_ApexPagesAction.listOnAPage: line 40, column 1"
+    },
+    {
+      "name": "nullExpression",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed",
+      "stackTrace": "Class.Tst_ApexPagesAction.nullExpression: line 34, column 1"
+    },
+    {
+      "name": "qualifiedPageReference",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: /apex/x?a=1 /apex/x?a=1 /apex/y",
+      "stackTrace": "Class.Tst_ApexPagesAction.qualifiedPageReference: line 48, column 1"
+    }
+  ]
+}

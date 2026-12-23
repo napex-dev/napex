@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "english",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: kind Kind One, name Kind One, developer name Sb_ValOne",
+      "stackTrace": "External entry point\nClass.Tst_RecordTypeDefaultLanguage.english: line 24, column 1"
+    },
+    {
+      "name": "spanish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: kind Kind One, name Kind One, developer name Sb_ValOne",
+      "stackTrace": "External entry point\nClass.Tst_RecordTypeDefaultLanguage.spanish: line 28, column 1"
+    }
+  ]
+}

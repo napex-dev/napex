@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "f(String) String"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "f(Integer) Object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "f(String null) String"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "f(Object) Object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "g(1) Integer"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "g(1L) Long"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "g(1.5) Decimal"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "g(1.5d) Double"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "g(Integer var) Integer"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "h(List<String>) List<String>"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "h(List<Object>) List<Object>"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "h(List<Integer>) List<Object>"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "k(Account) Account"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "k(Contact) SObject"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "k(SObject var) SObject"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "m(Id) String"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "m(String) String"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "p(List) List"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "p(Set) Iterable"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "q(Set<String>) Object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "q(Set<Object>) Set<Object>"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "r(true) Boolean"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,268 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "match 0 success=true allowSave=true matchResults=1 message=Duplicate Alert"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "match 0 rule=Standard_Contact_Match_Rule_v1_1 entity=Contact success=true size=3 records=3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "match 1 success=true allowSave=true matchResults=1 message=Duplicate Alert"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "match 1 rule=Standard_Contact_Match_Rule_v1_1 entity=Contact success=true size=3 records=3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 1 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 1 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 1 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "match 2 success=true allowSave=true matchResults=1 message=Duplicate Alert"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "match 2 rule=Standard_Contact_Match_Rule_v1_1 entity=Contact success=true size=3 records=3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 2 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 2 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "match 2 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "rules listed (Standard_Contact_Duplicate_Rule)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "none 0 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "none 0 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "none 1 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "none 1 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "none 2 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "none 2 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "none 3 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "none 3 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "none 4 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "none 4 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "byId 0 success=true allowSave=true matchResults=1 message=Duplicate Alert"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "byId 0 rule=Standard_Contact_Match_Rule_v1_1 entity=Contact success=true size=2 records=2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "byId 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "byId 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "gone 0 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "gone 0 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "differ 0 success=true allowSave=false matchResults=1 message=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "differ 0 rule=none entity=Contact success=true size=0 records=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "differ 1 success=true allowSave=true matchResults=1 message=Duplicate Alert"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "differ 1 rule=Standard_Contact_Match_Rule_v1_1 entity=Contact success=true size=3 records=3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "differ 1 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "differ 1 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "differ 1 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "same id twice and another 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "order 0 success=true allowSave=true matchResults=1 message=Duplicate Alert"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "order 0 rule=Standard_Contact_Match_Rule_v1_1 entity=Contact success=true size=2 records=2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "order 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "order 0 confidence=100.0 stored=true Contact:{Email=ferdinand.sbfd@example.com, Phone=415-555-1234, Id=ID, Name=Ferdinand Sbfd Quillfeather}"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "full 100.0 (Account, Email, Id, MobilePhone, Name, Owner, Title)"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "full Account (Id, Name)"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "full Owner (Id, Name)"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "full account name Sbfd Account owner is me true"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "System.HandledException: The number of records to check is greater than the permitted batch size."
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "fifty 50"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "System.HandledException: The number of records to check is greater than the permitted batch size."
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "fiftyone ids 1"
+    }
+  ],
+  "exception": null
+}

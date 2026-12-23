@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterDmlDirectly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: writer depth 1|after dml Maximum stack depth has been reached.",
+      "stackTrace": "Class.Tst_NpspChainDepth.afterDmlDirectly: line 22, column 1"
+    },
+    {
+      "name": "childOfATriggerEnqueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: trigger run 1 rows 1 queueable true future false batch false limits 0/1|enqueued / depth 1 has max false|direct Maximum stack depth has been reached.",
+      "stackTrace": "Class.Tst_NpspChainDepth.childOfATriggerEnqueue: line 37, column 1"
+    }
+  ]
+}

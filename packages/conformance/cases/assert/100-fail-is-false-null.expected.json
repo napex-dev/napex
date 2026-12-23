@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Assert.isFalse System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Assert.isFalse msg System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Assert.isTrue System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Assert.isTrue msg System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.assert System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.assert msg System.NullPointerException Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

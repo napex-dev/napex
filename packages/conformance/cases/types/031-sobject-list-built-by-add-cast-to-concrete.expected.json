@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "empty to Account ok 0"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "empty to custom ok 0"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "empty instanceof Account true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "empty instanceof SObject true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "empty instanceof Object true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "one Account to Account ok 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "one Account to Contact ok 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "one instanceof Account true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "one instanceof Contact true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "one instanceof SObject true"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "two custom to custom ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "two custom to Account ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "mixed to Account ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "mixed to Contact ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "mixed to SObject ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contact first to Contact ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contact first to Account ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "null then Account ok 2"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "only null ok 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "added through SObject variable ok 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "add at index 0 of empty System.ListException: List index out of bounds: 0"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "add at index ok 0"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "added then removed all ok 0"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "added then cleared ok 0"
+    }
+  ],
+  "exception": null
+}

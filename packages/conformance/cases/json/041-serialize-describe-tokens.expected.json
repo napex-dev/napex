@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "serialize -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectField"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "serialize no nulls -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectField"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "serialize -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectType"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "serialize no nulls -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectType"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "serialize -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectField"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "serialize no nulls -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectField"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "serialize -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectField"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "serialize no nulls -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectField"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "serialize -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectType"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "serialize no nulls -> System.JSONException: Apex Type unsupported in JSON: Schema.SObjectType"
+    }
+  ],
+  "exception": null
+}

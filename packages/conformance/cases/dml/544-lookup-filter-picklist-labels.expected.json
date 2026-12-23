@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "equals Damp, holds wet : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notEqual Damp, holds wet : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "contains oak, holds wet : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notContain oak, holds wet : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "equals Damp, holds Damp : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notEqual Damp, holds Damp : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "contains oak, holds Damp : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notContain oak, holds Damp : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "equals Damp, holds Plain : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notEqual Damp, holds Plain : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "contains oak, holds Plain : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notContain oak, holds Plain : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "equals Damp, holds Soaked : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notEqual Damp, holds Soaked : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "contains oak, holds Soaked : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notContain oak, holds Soaked : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "equals Damp, holds null : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notEqual Damp, holds null : saved"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "contains oak, holds null : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "notContain oak, holds null : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet, holds wet : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "notEqual wet, holds wet : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet or Soaked, holds wet : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet, holds Damp : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "notEqual wet, holds Damp : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet or Soaked, holds Damp : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet, holds Plain : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "notEqual wet, holds Plain : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet or Soaked, holds Plain : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet, holds Soaked : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "notEqual wet, holds Soaked : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet or Soaked, holds Soaked : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet, holds null : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "notEqual wet, holds null : saved"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "equals wet or Soaked, holds null : FIELD_FILTER_VALIDATION_EXCEPTION"
+    }
+  ],
+  "exception": null
+}

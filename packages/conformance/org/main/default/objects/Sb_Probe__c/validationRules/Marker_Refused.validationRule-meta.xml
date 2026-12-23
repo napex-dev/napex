@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marker_Refused</fullName>
+    <active>true</active>
+    <errorConditionFormula>Marker__c = &quot;refuse&quot;</errorConditionFormula>
+    <errorDisplayField>Marker__c</errorDisplayField>
+    <errorMessage>Marker refused.</errorMessage>
+</ValidationRule>

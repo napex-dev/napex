@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "geo__c in describe true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "geo__c type LOCATION createable false updateable false scale 0 precision 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "geo__latitude__s in describe true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "geo__latitude__s type DOUBLE createable true updateable true scale 6 precision 9"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "geo__longitude__s in describe true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "geo__longitude__s type DOUBLE createable true updateable true scale 6 precision 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "latitude 55.676098"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "longitude 12.568337"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "get 55.676098"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "put false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "after put 10.5"
+    }
+  ],
+  "exception": null
+}

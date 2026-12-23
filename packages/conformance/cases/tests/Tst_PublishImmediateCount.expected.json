@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterCommitEvent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: after commit 0 true dml 1 rows 1",
+      "stackTrace": "External entry point\nClass.Tst_PublishImmediateCount.afterCommitEvent: line 20, column 1"
+    },
+    {
+      "name": "immediateEvent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start 0/150 | one 1 true | list 2 2 | empty 2 0",
+      "stackTrace": "External entry point\nClass.Tst_PublishImmediateCount.immediateEvent: line 14, column 1"
+    },
+    {
+      "name": "immediateEventDmlCounters",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: counters 0 0 1",
+      "stackTrace": "External entry point\nClass.Tst_PublishImmediateCount.immediateEventDmlCounters: line 28, column 1"
+    },
+    {
+      "name": "viaInsert",
+      "outcome": "Fail",
+      "message": "System.DmlException: Argument must be of internal sObject type. use insertAsync() or insertImmediate() instead",
+      "stackTrace": "Class.Tst_PublishImmediateCount.viaInsert: line 33, column 1"
+    }
+  ]
+}

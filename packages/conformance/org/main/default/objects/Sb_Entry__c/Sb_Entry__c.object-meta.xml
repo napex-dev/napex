@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Has the before-save flows Sb_Entry_* (trigger types and entry conditions, cases/triggers/040-046). Each flow marks one output field. No other case uses it.</description>
+    <label>Sb Entry</label>
+    <pluralLabel>Sb Entries</pluralLabel>
+    <nameField>
+        <label>Sb Entry Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

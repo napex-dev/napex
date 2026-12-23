@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "{\"errors\":null,\"id\":\"001000000000001AAA\",\"mergedRecordIds\":null,\"success\":true,\"updatedRelatedIds\":null}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "{\"errors\":[],\"id\":\"001000000000001AAA\",\"mergedRecordIds\":[\"00Q000000000001EAA\"],\"success\":true,\"updatedRelatedIds\":[\"00Q000000000001EAA\"]}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"errors\":[{\"statusCode\":\"INVALID_ID_FIELD\",\"message\":\"boom\",\"fields\":[]}],\"id\":\"001000000000001AAA\",\"mergedRecordIds\":null,\"success\":false,\"updatedRelatedIds\":null}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"leadid\":\"00Q000000000001EAA\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "{\"accountid\":\"001000000000001AAA\",\"contactid\":\"001000000000001AAA\",\"leadid\":\"00Q000000000001EAA\",\"opportunityid\":\"001000000000001AAA\",\"relatedpersonaccountid\":\"001000000000001AAA\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "{\"leadid\":\"00Q000000000001EAA\",\"success\":false,\"errors\":[{\"statusCode\":\"INVALID_ID_FIELD\",\"message\":\"boom\",\"fields\":[]}]}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":true}"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":false,\"errors\":[{\"statusCode\":\"INVALID_ID_FIELD\",\"message\":\"boom\",\"fields\":[]}]}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":true}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "{\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":true,\"errors\":[]}"
+    }
+  ],
+  "exception": null
+}

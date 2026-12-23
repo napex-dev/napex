@@ -1,0 +1,205 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "calloutAfterInsert",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "calloutAfterInsertInStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "calloutAfterStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "dmlAfterRollback",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "failedDmlThenCallout",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "insertAfterCallout",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "insertInMock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "insertInStartTestThenCallout",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "limits",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "limitsAfterStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "limitsCountFailures",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "limitsCountNoMock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mockInStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mockReturnsNull",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Cannot invoke \"common.apex.api.net.HttpResponse.toString()\" because \"response\" is null",
+      "stackTrace": "Class.Tst_Http.mockReturnsNull: line 118, column 1"
+    },
+    {
+      "name": "mockThrows",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mockThrowsCustom",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "noMockAfterInsertCaught",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "noMockCaught",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "noMockPlainUrlCaught",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullEndpoint",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullEndpointAfterInsert",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullMock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullRequest",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 1 cannot be null",
+      "stackTrace": "Class.Tst_Http.nullRequest: line 127, column 1"
+    },
+    {
+      "name": "queryOnlyThenCallout",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queryThenCallout",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "requestIdentity",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "respondsFromMock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "sameResponseObject",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "savepointInStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "savepointOnly",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "savepointSetInStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "savepointThenStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "secondMockReplaces",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

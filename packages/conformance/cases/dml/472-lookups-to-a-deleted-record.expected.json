@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after delete null null in memory true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "found by parent 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "after undelete true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "before lk-a old peer b"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "before lk-a sees lk-b peer a deleted false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "after lk-a old peer b"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "after lk-a sees lk-b peer null deleted false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "before lk-b old peer null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "before lk-b sees lk-a peer b deleted true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "after lk-b old peer null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "after lk-b sees lk-a peer null deleted true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "after lk-a peer deleted true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "row lk-a peer null deleted true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "row lk-b peer null deleted true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "undeleted lk-a peer null deleted false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "undeleted lk-b peer a deleted true"
+    }
+  ],
+  "exception": null
+}

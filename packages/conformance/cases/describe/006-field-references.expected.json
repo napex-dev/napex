@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Parent"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(Account)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Parent__r"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "(Sb_Parent__c)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Owner"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "(Group, User)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CreatedBy (User)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.ListException: List index out of bounds: 1"
+    }
+  ],
+  "exception": null
+}

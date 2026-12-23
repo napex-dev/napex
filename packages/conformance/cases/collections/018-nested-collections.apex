@@ -1,0 +1,13 @@
+Map<String, List<Integer>> m = new Map<String, List<Integer>>();
+m.put('evens', new List<Integer>{2, 4});
+m.get('evens').add(6);
+System.debug(m);
+List<List<String>> grid = new List<List<String>>{new List<String>{'a', 'b'}, new List<String>()};
+grid[1].add('c');
+System.debug(grid);
+System.debug(grid[0][1]);
+List<Set<Integer>> sets = new List<Set<Integer>>{new Set<Integer>{1}};
+System.debug(sets);
+Map<String, Map<String, Integer>> nested = new Map<String, Map<String, Integer>>{'a' => new Map<String, Integer>{'b' => 1}};
+System.debug(nested);
+System.debug(nested.get('a').get('b'));

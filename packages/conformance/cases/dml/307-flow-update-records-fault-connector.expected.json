@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "saved 1 mode caughtupd"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "task continued [null]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "task fault [The flow tried to update these records: ID. This error occurred: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "bulk rows 3 fault tasks 2 continued 2"
+    }
+  ],
+  "exception": null
+}

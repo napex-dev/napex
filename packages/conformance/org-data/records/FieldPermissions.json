@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "01kHF000027paUDYAY",
+    "ParentId": "0PSHF000001doh74AA",
+    "SobjectType": "Sb_Parent__c",
+    "Field": "Sb_Parent__c.Score__c",
+    "PermissionsEdit": false,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027paUEYAY",
+    "ParentId": "0PSHF000001doh74AA",
+    "SobjectType": "Sb_Parent__c",
+    "Field": "Sb_Parent__c.Tier__c",
+    "PermissionsEdit": true,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027pblFYAQ",
+    "ParentId": "0PSHF000001doh74AA",
+    "SobjectType": "Account",
+    "Field": "Account.Type",
+    "PermissionsEdit": false,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027sRB3YAM",
+    "ParentId": "0PSHF000001dqMa4AI",
+    "SobjectType": "Sb_Child__c",
+    "Field": "Sb_Child__c.Amount__c",
+    "PermissionsEdit": true,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027sRB4YAM",
+    "ParentId": "0PSHF000001dqMa4AI",
+    "SobjectType": "Sb_Child__c",
+    "Field": "Sb_Child__c.When__c",
+    "PermissionsEdit": false,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027sRB5YAM",
+    "ParentId": "0QMHF0000001C7B4AU",
+    "SobjectType": "Sb_Parent__c",
+    "Field": "Sb_Parent__c.Tier__c",
+    "PermissionsEdit": true,
+    "PermissionsRead": false
+  },
+  {
+    "Id": "01kHF000027sRqQYAU",
+    "ParentId": "0PSHF000001drDa4AI",
+    "SobjectType": "Sb_Parent__c",
+    "Field": "Sb_Parent__c.Score__c",
+    "PermissionsEdit": false,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027sRqRYAU",
+    "ParentId": "0PSHF000001drDa4AI",
+    "SobjectType": "Sb_Parent__c",
+    "Field": "Sb_Parent__c.Tier__c",
+    "PermissionsEdit": true,
+    "PermissionsRead": true
+  },
+  {
+    "Id": "01kHF000027sRqSYAU",
+    "ParentId": "0PSHF000001drDa4AI",
+    "SobjectType": "Account",
+    "Field": "Account.Type",
+    "PermissionsEdit": false,
+    "PermissionsRead": true
+  }
+]

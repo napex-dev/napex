@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seen__c</fullName>
+    <description>What the before-save flow Sb_RtVal_Before_Save saw of the defaults.</description>
+    <label>Seen</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

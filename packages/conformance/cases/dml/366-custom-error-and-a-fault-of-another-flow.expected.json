@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_late System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, From flow one: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_late #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () id null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_late partial success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop inner: note , score .. You can look up ExceptionCode values in the SOAP API Developer Guide.] fields ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_late partial success=true id set "
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_late trace BEFORE_INSERT Row/a_late; AFTER_INSERT Row/a_late"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_late partial trace BEFORE_INSERT Row/a_late,Other/plain; AFTER_INSERT Row/a_late,Other/plain; BEFORE_INSERT Other/plain; AFTER_INSERT Other/plain"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_first System.DmlException Insert failed. First exception on row 0; first error: STRING_TOO_LONG, We can't save this record because the “Sb Stop After” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_first #0 row 0 STRING_TOO_LONG [We can't save this record because the “Sb Stop After” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () id null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_first partial success=false id null STRING_TOO_LONG [We can't save this record because the “Sb Stop After” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow two] fields ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a_first partial success=true id set "
+    }
+  ],
+  "exception": null
+}

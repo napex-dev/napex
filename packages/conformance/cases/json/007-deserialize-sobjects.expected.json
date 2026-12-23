@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Account:{NumberOfEmployees=3, Name=x}"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account:{Name=y}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "p"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "1 c1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(Account:{Name=1}, Account:{Name=2})"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Account:{Name=z}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Account:{NumberOfEmployees=4, Name=r}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "{Name, NumberOfEmployees}"
+    }
+  ],
+  "exception": null
+}

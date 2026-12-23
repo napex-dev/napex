@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{Description=null, Name=x, NumberOfEmployees=3}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Description"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{Account=Account:{Name=x, NumberOfEmployees=3, Description=null}, LastName=L}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "{}"
+    }
+  ],
+  "exception": null
+}

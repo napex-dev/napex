@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "g.writeString(null); => System.NullPointerException: null argument for JSONGenerator.writeString()"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Integer) null); => System.NullPointerException: null argument for JSONGenerator.writeNumber()"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Long) null); => System.NullPointerException: null argument for JSONGenerator.writeNumber()"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Double) null); => System.NullPointerException: null argument for JSONGenerator.writeNumber()"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Decimal) null); => System.NullPointerException: null argument for JSONGenerator.writeNumber()"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "g.writeBoolean(null); => System.NullPointerException: null argument for JSONGenerator.writeBoolean()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "g.writeDate(null); => System.NullPointerException: null argument for JSONGenerator.writeDate()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "g.writeDateTime(null); => System.NullPointerException: null argument for JSONGenerator.writeDateTime()"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "g.writeTime(null); => System.NullPointerException: null argument for JSONGenerator.writeTime()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "g.writeId(null); => System.NullPointerException: null argument for JSONGenerator.writeId()"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "g.writeBlob(null); => System.NullPointerException: null argument for JSONGenerator.writeBlob()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "g.writeObject(null); => System.NullPointerException: null argument for JSONGenerator.writeObject()"
+    }
+  ],
+  "exception": null
+}

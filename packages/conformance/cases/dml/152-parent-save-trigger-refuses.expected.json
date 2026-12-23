@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "reject ok false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "reject FIELD_CUSTOM_VALIDATION_EXCEPTION | Thirteen is refused. | ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "reject insert FIELD_CUSTOM_VALIDATION_EXCEPTION | () | Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Thirteen is refused.: []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "reject kids stored 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectField ok false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectField FIELD_CUSTOM_VALIDATION_EXCEPTION | Thirteen is refused on the note. | (Note__c)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectField insert FIELD_CUSTOM_VALIDATION_EXCEPTION | (Note__c) | Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Thirteen is refused on the note.: [Note__c]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectField kids stored 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectAfter ok false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectAfter FIELD_CUSTOM_VALIDATION_EXCEPTION | Thirteen is refused after the save. | ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectAfter insert FIELD_CUSTOM_VALIDATION_EXCEPTION | () | Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Thirteen is refused after the save.: []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rejectAfter kids stored 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "throw ok false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "throw CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Dml_Roll: execution of BeforeUpdate\n\ncaused by: Dml_RollTrace.RollException: thirteen\n\nClass.Dml_RollTrace.roll: line 37, column 1\nTrigger.Dml_Roll: line 2, column 1 | ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "throw insert CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | () | Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_Roll: execution of BeforeUpdate\n\ncaused by: Dml_RollTrace.RollException: thirteen\n\nClass.Dml_RollTrace.roll: line 37, column 1\nTrigger.Dml_Roll: line 2, column 1: []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "throw kids stored 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "before trigger of the parent save set sum 4.00"
+    }
+  ],
+  "exception": null
+}

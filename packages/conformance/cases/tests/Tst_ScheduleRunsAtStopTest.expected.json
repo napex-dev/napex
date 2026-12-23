@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "executeCalledDirectly",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queueableRunsAtStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "scheduledRunsAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: a scheduled job runs at stopTest: Expected: 1, Actual: 0",
+      "stackTrace": "Class.Tst_ScheduleRunsAtStopTest.scheduledRunsAtStopTest: line 31, column 1"
+    },
+    {
+      "name": "scheduledRunsWithoutStartTest",
+      "outcome": "Fail",
+      "message": "System.FinalException: Testing has not started",
+      "stackTrace": "(System Code)\nClass.Tst_ScheduleRunsAtStopTest.scheduledRunsWithoutStartTest: line 37, column 1"
+    },
+    {
+      "name": "scheduledThenCronRow",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

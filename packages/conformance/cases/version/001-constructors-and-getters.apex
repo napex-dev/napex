@@ -1,0 +1,14 @@
+try { System.debug('new Version(1,2) = ' + (new Version(1,2))); } catch (Exception e) { System.debug('new Version(1,2) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,3) = ' + (new Version(1,2,3))); } catch (Exception e) { System.debug('new Version(1,2,3) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2).major() = ' + (new Version(1,2).major())); } catch (Exception e) { System.debug('new Version(1,2).major() = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2).minor() = ' + (new Version(1,2).minor())); } catch (Exception e) { System.debug('new Version(1,2).minor() = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2).patch() = ' + (new Version(1,2).patch())); } catch (Exception e) { System.debug('new Version(1,2).patch() = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,3).patch() = ' + (new Version(1,2,3).patch())); } catch (Exception e) { System.debug('new Version(1,2,3).patch() = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,0).patch() = ' + (new Version(1,2,0).patch())); } catch (Exception e) { System.debug('new Version(1,2,0).patch() = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(0,0) = ' + (new Version(0,0))); } catch (Exception e) { System.debug('new Version(0,0) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(0,0,0) = ' + (new Version(0,0,0))); } catch (Exception e) { System.debug('new Version(0,0,0) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(2147483647,2147483647,2147483647) = ' + (new Version(2147483647,2147483647,2147483647))); } catch (Exception e) { System.debug('new Version(2147483647,2147483647,2147483647) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2).toString() = ' + (new Version(1,2).toString())); } catch (Exception e) { System.debug('new Version(1,2).toString() = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('String.valueOf(new Version(1,2,3)) = ' + (String.valueOf(new Version(1,2,3)))); } catch (Exception e) { System.debug('String.valueOf(new Version(1,2,3)) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new List<Version>{new Version(2,0), new Version(1,0,5)} = ' + (new List<Version>{new Version(2,0), new Version(1,0,5)})); } catch (Exception e) { System.debug('new List<Version>{new Version(2,0), new Version(1,0,5)} = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('JSON.serialize(new Version(1,2)) = ' + (JSON.serialize(new Version(1,2)))); } catch (Exception e) { System.debug('JSON.serialize(new Version(1,2)) = ' + e.getTypeName() + ': ' + e.getMessage()); }

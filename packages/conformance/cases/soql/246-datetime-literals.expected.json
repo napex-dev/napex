@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "1 >= 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "1 < 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "2 >= 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "2 < 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "3 >= 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "3 < 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "4 >= 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "4 < 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "5 >= 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "5 < 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 >= System.QueryException: unexpected token: ':'"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 < System.QueryException: unexpected token: ':'"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7 >= System.QueryException: unexpected token: ':'"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7 < System.QueryException: unexpected token: ':'"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8 >= System.QueryException: Invalid datetime: 2020-13-01T00:00:00Z"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8 < System.QueryException: Invalid datetime: 2020-13-01T00:00:00Z"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9 >= System.QueryException: Invalid datetime: 2020-01-01T25:00:00Z"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9 < System.QueryException: Invalid datetime: 2020-01-01T25:00:00Z"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10 >= System.QueryException: value of filter criterion for field 'CreatedDate' must be of type dateTime and should not be enclosed in quotes"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10 < System.QueryException: value of filter criterion for field 'CreatedDate' must be of type dateTime and should not be enclosed in quotes"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "System.QueryException: value of filter criterion for field 'CloseDate' must be of type date and should not be enclosed in quotes"
+    }
+  ],
+  "exception": null
+}

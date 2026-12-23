@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name IN () => System.QueryException: unexpected token: 'Name IN ()'"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name NOT IN () => System.QueryException: unexpected token: 'Name NOT IN ()'"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name = 'Sb_empty' AND Name IN () => System.QueryException: unexpected token: 'Name IN ()'"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name = 'Sb_empty' OR Name IN () => System.QueryException: unexpected token: 'Name IN ()'"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name = 'Sb_empty' AND Name NOT IN () => System.QueryException: unexpected token: 'Name NOT IN ()'"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name IN ( ) => System.QueryException: unexpected token: 'Name IN ( )'"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Id IN () => System.QueryException: unexpected token: 'Id IN ()'"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Name IN ('') => 0"
+    }
+  ],
+  "exception": null
+}

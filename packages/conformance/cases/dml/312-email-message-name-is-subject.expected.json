@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "name Some subject"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "subject Some subject"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "name is name field true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "subject is name field false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "in field map true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "name by get null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "blank name [No subject]"
+    }
+  ],
+  "exception": null
+}

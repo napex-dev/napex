@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains ab : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain ab : FIELD_FILTER_VALIDATION_EXCEPTION | (Lacks__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual ab : FIELD_FILTER_VALIDATION_EXCEPTION | (Unlike__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains AB : FIELD_FILTER_VALIDATION_EXCEPTION | (Words__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain AB : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual AB : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains xaby : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain xaby : FIELD_FILTER_VALIDATION_EXCEPTION | (Lacks__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual xaby : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains cd : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain cd : FIELD_FILTER_VALIDATION_EXCEPTION | (Lacks__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual cd : FIELD_FILTER_VALIDATION_EXCEPTION | (Unlike__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains ab,cd : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain ab,cd : FIELD_FILTER_VALIDATION_EXCEPTION | (Lacks__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual ab,cd : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains zz : FIELD_FILTER_VALIDATION_EXCEPTION | (Words__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain zz : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual zz : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "contains null : FIELD_FILTER_VALIDATION_EXCEPTION | (Words__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notContain null : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "notEqual null : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "record type name, gold : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "record type name, tin : FIELD_FILTER_VALIDATION_EXCEPTION | (Typed__c)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "record type id by name, gold : saved"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "record type id by name, tin : FIELD_FILTER_VALIDATION_EXCEPTION | (Typedid__c)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "usertype standard : saved"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "usertype guest : FIELD_FILTER_VALIDATION_EXCEPTION | (Guest__c)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "company of user : FIELD_FILTER_VALIDATION_EXCEPTION | (Firm__c)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "peer code ab : saved"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "peer code AB : FIELD_FILTER_VALIDATION_EXCEPTION | (Above__c)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "no peer : FIELD_FILTER_VALIDATION_EXCEPTION | (Above__c)"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "flag and ab : saved"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "flag and AB : FIELD_FILTER_VALIDATION_EXCEPTION | (Flagged__c)"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "no flag and ab : FIELD_FILTER_VALIDATION_EXCEPTION | (Flagged__c)"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "profile contains ADMIN : FIELD_FILTER_VALIDATION_EXCEPTION | (Boss__c)"
+    }
+  ],
+  "exception": null
+}

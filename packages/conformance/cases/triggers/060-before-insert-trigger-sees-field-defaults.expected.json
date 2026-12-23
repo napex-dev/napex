@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trigger before Sb State none state Open tier standard level 5 opened today true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trigger after Sb State none state Open tier standard level 5 opened today true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trigger before Sb State null state null tier null level null opened today true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trigger after Sb State null state null tier null level null opened today true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trigger before Sb State set state Held tier gold level 9 opened today true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trigger after Sb State set state Held tier gold level 9 opened today true"
+    }
+  ],
+  "exception": null
+}

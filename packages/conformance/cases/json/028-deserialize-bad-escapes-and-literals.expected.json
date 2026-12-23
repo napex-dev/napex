@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":\"\\q\"}] System.JSONException: Unrecognized character escape 'q' (code 113) at [line:1, column:9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":\"\\u12\"}] System.JSONException: Unexpected character ('\"' (code 34)): expected a hex-digit for character escape sequence at [line:1, column:12]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":tru}] System.JSONException: Unrecognized token 'tru': was expecting  at [line:1, column:9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":nul}] System.JSONException: Unrecognized token 'nul': was expecting  at [line:1, column:9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":01}] System.JSONException: Invalid numeric value: Leading zeroes not allowed at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":+1}] System.JSONException: Unexpected character ('1' (code 49)) in numeric value: expected digit (0-9) to follow minus sign, for valid numeric value at [line:1, column:8]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1.}] System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Decimal point not followed by a digit at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":.5}] System.JSONException: Unexpected character ('.' (code 46)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":NaN}] System.JSONException: Non-standard token 'NaN': enable JsonParser.Feature.ALLOW_NON_NUMERIC_NUMBERS to allow at [line:1, column:9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":\"tab\there\"}] System.JSONException: Illegal unquoted character ((CTRL-CHAR, code 9)): has to be escaped using backslash to be included in string value at [line:1, column:11]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[\"a\",]] System.JSONException: Unexpected character (']' (code 93)): expected a value at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1,}] System.JSONException: Unexpected character ('}' (code 125)): was expecting double-quote to start field name at [line:1, column:9]"
+    }
+  ],
+  "exception": null
+}

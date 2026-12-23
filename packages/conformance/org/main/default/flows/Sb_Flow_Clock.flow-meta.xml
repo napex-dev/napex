@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Is_Clock</name>
+        <label>Is Clock</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Clock_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>clock</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_Task</targetReference>
+            </connector>
+            <label>Clock Yes</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>suffixFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Note__c}), &quot;none&quot;, &quot;n=&quot; &amp; {!$Record.Note__c})</expression>
+    </formulas>
+    <formulas>
+        <name>nameFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;Navn &quot; &amp; {!suffixFormula}</expression>
+    </formulas>
+    <formulas>
+        <name>todayFormula</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate}</expression>
+    </formulas>
+    <formulas>
+        <name>clockFormula</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!todayFormula}) &amp; &quot;|&quot; &amp; TEXT({!$Flow.CurrentDateTime})</expression>
+    </formulas>
+    <interviewLabel>Sb Flow Clock</interviewLabel>
+    <label>Sb Flow Clock</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>nameFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>clockFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Clock</targetReference>
+        </connector>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

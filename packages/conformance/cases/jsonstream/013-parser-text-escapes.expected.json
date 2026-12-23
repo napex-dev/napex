@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "START_OBJECT [{] name=[null]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [k\"ey] name=[k\"ey]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_STRING [quote \" back \\ nl \n tab \t slash / uni é € emoji 😀] name=[k\"ey]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [raw] name=[raw]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_STRING [é€😀] name=[raw]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [sp] name=[sp]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_STRING [  padded  ] name=[sp]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [num] name=[num]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_FLOAT [-0.0] name=[num]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [num2] name=[num2]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_FLOAT [1E2] name=[num2]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [num3] name=[num3]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_FLOAT [0.10] name=[num3]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FIELD_NAME [num4] name=[num4]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT [123456789012345678901234567890] name=[num4]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "END_OBJECT [}] name=[null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "START_ARRAY ["
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "END_ARRAY ]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_OBJECT {"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FIELD_NAME a"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "FIELD_NAME a"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_OBJECT }"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ARRAY ["
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "END_ARRAY ]"
+    }
+  ],
+  "exception": null
+}

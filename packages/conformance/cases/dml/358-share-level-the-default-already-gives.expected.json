@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "open Read: true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "open Edit: true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "open All: false | INVALID_ACCESS_LEVEL |  | ()"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "open Read no cause: true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "open Read owner: false | FIELD_INTEGRITY_EXCEPTION | field integrity exception: AccessLevel (trivial share level Read, for organization with default level Edit) | (AccessLevel)"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readonly Read: false | FIELD_INTEGRITY_EXCEPTION | field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) | (AccessLevel)"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readonly Edit: true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readonly All: false | INVALID_ACCESS_LEVEL |  | ()"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readonly Read owner: false | FIELD_INTEGRITY_EXCEPTION | field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) | (AccessLevel)"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "thrown: nothing"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "stored Edit"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "update to Read: false | FIELD_INTEGRITY_EXCEPTION | field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) | (AccessLevel)"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "open rows 1"
+    }
+  ],
+  "exception": null
+}

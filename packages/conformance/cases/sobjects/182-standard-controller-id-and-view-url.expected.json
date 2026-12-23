@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "id length 15 same true text false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "view true 16 redirect true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "object true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "assertEquals passes"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "from an Id only 15 16"
+    }
+  ],
+  "exception": null
+}

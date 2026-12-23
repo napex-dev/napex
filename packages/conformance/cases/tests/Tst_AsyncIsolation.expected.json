@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "dmlBeforeStartTestThenJobCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: job callout sent",
+      "stackTrace": "Class.Tst_AsyncIsolation.dmlBeforeStartTestThenJobCallout: line 78, column 1"
+    },
+    {
+      "name": "dmlInTestThenJobCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: job callout sent",
+      "stackTrace": "Class.Tst_AsyncIsolation.dmlInTestThenJobCallout: line 68, column 1"
+    },
+    {
+      "name": "jobDmlThenTestCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: job dml sent",
+      "stackTrace": "Class.Tst_AsyncIsolation.jobDmlThenTestCallout: line 97, column 1"
+    },
+    {
+      "name": "rollbackAroundEnqueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: log= jobs=",
+      "stackTrace": "Class.Tst_AsyncIsolation.rollbackAroundEnqueue: line 48, column 1"
+    },
+    {
+      "name": "rollbackAroundEnqueueOutsideStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: log= jobs=",
+      "stackTrace": "Class.Tst_AsyncIsolation.rollbackAroundEnqueueOutsideStartTest: line 58, column 1"
+    },
+    {
+      "name": "savepointInTestThenJobCallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: job callout sent",
+      "stackTrace": "Class.Tst_AsyncIsolation.savepointInTestThenJobCallout: line 88, column 1"
+    }
+  ]
+}

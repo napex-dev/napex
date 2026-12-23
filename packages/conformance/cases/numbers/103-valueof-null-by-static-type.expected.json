@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(Decimal) null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(Double) null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(Long) null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(Integer) null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(Object) null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(String): System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(NumberOfEmployees) null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(AnnualRevenue) null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(ternary) null"
+    }
+  ],
+  "exception": null
+}

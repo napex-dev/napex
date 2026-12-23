@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Guarded</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND($Setup.Sb_Hier__c.Guard__c, ISPICKVAL(Status__c, &quot;3. Closed&quot;), ISBLANK(TEXT(Kind__c)))</errorConditionFormula>
+    <errorMessage>Guarded: a closed rule needs a kind.</errorMessage>
+</ValidationRule>

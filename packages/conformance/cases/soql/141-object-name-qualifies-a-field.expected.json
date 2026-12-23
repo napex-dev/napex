@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "select 1 qual1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "order qual2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "group by 1 2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "through parent qual1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "wrong object System.QueryException Didn't understand relationship 'Contact' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "no such field System.QueryException No such column 'Nope' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

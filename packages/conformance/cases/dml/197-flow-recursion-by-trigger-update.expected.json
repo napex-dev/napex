@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "B row trgdone by trigger"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "C tasks (a:one:trgdone:by trigger, c:one:trgdone:by trigger)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT one/trg/first"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT one/trg/first"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE one/trgdone/by trigger"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE one/trgdone/by trigger"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,301 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "emptyBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "emptyUserGetsAnId",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Username, LastName, Email, Alias, TimeZoneSidKey, LocaleSidKey, EmailEncodingKey, ProfileId, LanguageLocaleKey]: [Username, LastName, Email, Alias, TimeZoneSidKey, LocaleSidKey, EmailEncodingKey, ProfileId, LanguageLocaleKey]",
+      "stackTrace": "Class.Tst_RunAs.emptyUserGetsAnId: line 488, column 1"
+    },
+    {
+      "name": "explicitOwnerIsKept",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "gettersFollowTheNewestUser",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "gettersInside",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "insertedRecordsDefaultToTheRunAsUser",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlAccountDeleteThenRole",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlAccountDeleteThenRole: line 542, column 1"
+    },
+    {
+      "name": "mixedDmlAccountInsideTheBlockAfterARole",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlAccountThenUser",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlAfterTheBlockOfAnAccountInsert",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlInsideTheBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlListOfRoles",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlListOfRoles: line 557, column 1"
+    },
+    {
+      "name": "mixedDmlNestedBlocks",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlNestedRoleInInnerBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlNotAllOrNone",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleAfterTestStart",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlRoleAfterTestStart: line 438, column 1"
+    },
+    {
+      "name": "mixedDmlRoleAfterTheBlockOfARole",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleCaughtThenContinues",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleInsideAfterAccountInsideTheSameBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleInsideTheBlockAfterAnAccount",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleInsideTheBlockThenAccountInside",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleOutsideAfterTheBlockOfAnAccount",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlRoleThenAccount",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: UserRole: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlRoleThenAccount: line 345, column 1"
+    },
+    {
+      "name": "mixedDmlRoleUpdateThenAccount",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: UserRole: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlRoleUpdateThenAccount: line 534, column 1"
+    },
+    {
+      "name": "mixedDmlSeparatedByRunAs",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlSetupObjectWithoutRunAs",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlSetupObjectWithoutRunAs: line 322, column 1"
+    },
+    {
+      "name": "mixedDmlUserFirstInsideTheBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlUserThenAccount",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlUserUpdateThenAccount",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "mixedDmlUserWithARoleAfterAnAccount",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): User, original object: Account: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlUserWithARoleAfterAnAccount: line 504, column 1"
+    },
+    {
+      "name": "mixedDmlUserWithARoleBeforeAnAccount",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: User: []",
+      "stackTrace": "Class.Tst_RunAs.mixedDmlUserWithARoleBeforeAnAccount: line 518, column 1"
+    },
+    {
+      "name": "mixedDmlUserWithoutARoleAfterARole",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nestedBlocks",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "organizationIsUnchanged",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queriedUser",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "recordsSurviveTheBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "restoredWhenAnInnerBlockThrows",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "restoredWhenTheBlockThrows",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "returnsFromAMethodInsideTheBlock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "sameUserTwice",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "uncaughtInsideTheBlock",
+      "outcome": "Fail",
+      "message": "System.IllegalArgumentException: escapes",
+      "stackTrace": "Class.Tst_RunAs.uncaughtInsideTheBlock: line 208, column 1"
+    },
+    {
+      "name": "unsavedUser",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "unsavedUserAfterTheBlock",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 0, Actual: 1",
+      "stackTrace": "Class.Tst_RunAs.unsavedUserAfterTheBlock: line 483, column 1"
+    },
+    {
+      "name": "unsavedUserGetsAnId",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "unsavedUserIsNotStored",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 0, Actual: 1",
+      "stackTrace": "Class.Tst_RunAs.unsavedUserIsNotStored: line 471, column 1"
+    },
+    {
+      "name": "unsavedUserKeepsNoId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: null, Actual: 005HF000006ZwxhYAC",
+      "stackTrace": "Class.Tst_RunAs.unsavedUserKeepsNoId: line 463, column 1"
+    },
+    {
+      "name": "updateChangesLastModifiedOnly",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "userIdInsideAndAfter",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

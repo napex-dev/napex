@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Id null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "get Id: System.SObjectException: Invalid field Id for Sb_Event__e"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "get ReplayId null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get EventUuid null true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get CreatedDate null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "get CreatedById null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "put Id: System.SObjectException: Invalid field Id for Sb_Event__e"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "isSet Id false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "populated (Note__c)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "fields (count__c, createdbyid, createddate, eventuuid, note__c, replayid)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "containsKey id false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "sobject Id from newSObject null"
+    }
+  ],
+  "exception": null
+}

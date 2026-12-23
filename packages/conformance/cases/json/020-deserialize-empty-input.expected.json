@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Item [] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Item [ ] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Item [null] ok null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Item [{}] ok Item:[a=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Item [[]] System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "List<String> [] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "List<String> [ ] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List<String> [null] ok null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "List<String> [{}] System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List<String> [[]] ok ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Account [] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Account [ ] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Account [null] ok null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Account [{}] ok Account:{}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Account [[]] System.JSONException: Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "List<Account> [] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "List<Account> [ ] System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List<Account> [null] ok null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "List<Account> [{}] System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "List<Account> [[]] ok ()"
+    }
+  ],
+  "exception": null
+}

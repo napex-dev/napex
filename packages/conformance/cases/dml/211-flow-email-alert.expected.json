@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "A one row: invocations 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "B three rows: invocations 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "C no limit after 12 more"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D invocations 0"
+    }
+  ],
+  "exception": null
+}

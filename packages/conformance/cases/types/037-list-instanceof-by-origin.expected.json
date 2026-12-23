@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "typed instanceof Account true SObject true Object true Contact false String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "typed through Object to Account ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "typed through Object to SObject ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "typed through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upcast instanceof Account true SObject true Object true Contact false String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upcast through Object to Account ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upcast through Object to SObject ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "upcast through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "added instanceof Account true SObject true Object true Contact true String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "added through Object to Account ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "added through Object to SObject ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "added through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "addedAll instanceof Account true SObject true Object true Contact true String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "addedAll through Object to Account ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "addedAll through Object to SObject ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "addedAll through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "literal instanceof Account true SObject true Object true Contact true String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "literal through Object to Account ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "literal through Object to SObject ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "literal through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objs instanceof Account false SObject false Object true Contact false String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objs through Object to Account System.TypeException: Invalid conversion from runtime type List<ANY> to List<Account>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objs through Object to SObject System.TypeException: Invalid conversion from runtime type List<ANY> to List<SObject>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objs through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsLiteral instanceof Account false SObject false Object true Contact false String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsLiteral through Object to Account System.TypeException: Invalid conversion from runtime type List<ANY> to List<Account>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsLiteral through Object to SObject System.TypeException: Invalid conversion from runtime type List<ANY> to List<SObject>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsLiteral through Object to Object ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsOfTyped instanceof Account true SObject true Object true Contact false String false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsOfTyped through Object to Account ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsOfTyped through Object to SObject ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "objsOfTyped through Object to Object ok 1"
+    }
+  ],
+  "exception": null
+}

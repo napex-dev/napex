@@ -1,0 +1,15 @@
+List<String> empty = new List<String>();
+System.debug(empty);
+List<Integer> nums = new List<Integer>{1, 2, 3};
+System.debug(nums);
+String[] sized = new String[3];
+System.debug(sized);
+String[] init = new String[]{'x', 'y'};
+System.debug(init);
+List<String> copy = new List<String>(init);
+copy.add('z');
+System.debug(init);
+System.debug(copy);
+System.debug(new List<Object>{null, 'a', 1, 2.50, true});
+System.debug(nums.size());
+System.debug(sized.size());

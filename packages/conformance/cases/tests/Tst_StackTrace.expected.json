@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "constructorCallsHelper",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Thing.helper: line 19, column 1\nClass.Tst_StackTrace.Thing.<init>: line 16, column 1\nClass.Tst_StackTrace.constructorCallsHelper: line 63, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.constructorCallsHelper: line 63, column 1"
+    },
+    {
+      "name": "constructorThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Thing.<init>: line 12, column 1\nClass.Tst_StackTrace.constructorThrows: line 58, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.constructorThrows: line 58, column 1"
+    },
+    {
+      "name": "fieldInitializerThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Initial.bad: line 40, column 1\nClass.Tst_StackTrace.Initial.<init>: line 38, column 1\nClass.Tst_StackTrace.fieldInitializerThrows: line 83, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.fieldInitializerThrows: line 83, column 1"
+    },
+    {
+      "name": "getterCallsMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Holder.inner: line 33, column 1\nClass.Tst_StackTrace.Holder.__sfdc_other: line 30, column 1\nClass.Tst_StackTrace.getterCallsMethod: line 78, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.getterCallsMethod: line 78, column 1"
+    },
+    {
+      "name": "getterThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Holder.__sfdc_prop: line 26, column 1\nClass.Tst_StackTrace.getterThrows: line 68, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.getterThrows: line 68, column 1"
+    },
+    {
+      "name": "setterThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Holder.__sfdc_prop: line 27, column 1\nClass.Tst_StackTrace.setterThrows: line 73, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.setterThrows: line 73, column 1"
+    },
+    {
+      "name": "superConstructorThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Class.Tst_StackTrace.Base.<init>: line 46, column 1\nClass.Tst_StackTrace.Derived.<init>: line 52, column 1\nClass.Tst_StackTrace.superConstructorThrows: line 88, column 1",
+      "stackTrace": "Class.Tst_StackTrace.trace: line 6, column 1\nClass.Tst_StackTrace.superConstructorThrows: line 88, column 1"
+    },
+    {
+      "name": "uncaughtInConstructor",
+      "outcome": "Fail",
+      "message": "Tst_StackTrace.BoomException: in ctor",
+      "stackTrace": "Class.Tst_StackTrace.Thing.<init>: line 12, column 1\nClass.Tst_StackTrace.uncaughtInConstructor: line 93, column 1"
+    },
+    {
+      "name": "uncaughtInGetter",
+      "outcome": "Fail",
+      "message": "Tst_StackTrace.BoomException: in get",
+      "stackTrace": "Class.Tst_StackTrace.Holder.__sfdc_prop: line 26, column 1\nClass.Tst_StackTrace.uncaughtInGetter: line 98, column 1"
+    }
+  ]
+}

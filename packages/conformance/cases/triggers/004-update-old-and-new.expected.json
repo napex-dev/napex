@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/1/first) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/1/first/id) old=null newMap={A} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(A/2/first/id) old=(A/1/first/id) newMap={A} oldMap={A}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(A/2/first/id) old=(A/1/first/id) newMap={A} oldMap={A}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(A/1/first/id) old=(A/2/first/id) newMap={A} oldMap={A}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(A/1/set before update/id) old=(A/2/first/id) newMap={A} oldMap={A}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "first"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "(Sb_Trig__c:{Count__c=1, Note__c=set before update, Id=a05HE000005eCArYAM})"
+    }
+  ],
+  "exception": null
+}

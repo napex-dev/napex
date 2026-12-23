@@ -1,0 +1,8 @@
+/* Where a published component in SLDS 1 differs from an org's forms. */
+
+/* The calendar icon of a date input: the published datepicker draws it large, twice the room it is given. */
+lightning-datepicker .slds-input__icon .slds-button_icon,
+lightning-datepicker .slds-input__icon .slds-button__icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}

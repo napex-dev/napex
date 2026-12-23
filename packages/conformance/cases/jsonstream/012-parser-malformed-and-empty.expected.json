@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[] END"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[ ] END"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\"] START_OBJECT !System.JSONException: Unexpected end-of-input within/between OBJECT entries at input location [1,9]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\":] START_OBJECT !System.JSONException: Unexpected end-of-input within/between OBJECT entries at input location [1,11]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\":1,] START_OBJECT FIELD_NAME VALUE_NUMBER_INT !System.JSONException: Unexpected end-of-input within/between OBJECT entries at input location [1,15]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\" 1}] START_OBJECT !System.JSONException: Unexpected character ('1' (code 49)): was expecting a colon to separate field name and value at input location [1,7]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{a:1}] START_OBJECT !System.JSONException: Unexpected character ('a' (code 97)): was expecting double-quote to start field name at input location [1,3]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[[1,]] START_ARRAY VALUE_NUMBER_INT !System.JSONException: Unexpected character (']' (code 93)): expected a value at input location [1,5]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[[1 2]] START_ARRAY VALUE_NUMBER_INT !System.JSONException: Unexpected character ('2' (code 50)): was expecting comma to separate ARRAY entries at input location [1,5]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[nope] !System.JSONException: Unrecognized token 'nope': was expecting  at input location [1,9]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[tru] !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[\"abc] VALUE_STRING !System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at input location [1,9]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\":\"b] START_OBJECT FIELD_NAME VALUE_STRING !System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at input location [1,15]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{,}] START_OBJECT !System.JSONException: Unexpected character (',' (code 44)): was expecting double-quote to start field name at input location [1,3]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[[,1]] START_ARRAY !System.JSONException: Unexpected character (',' (code 44)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,3]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1 2] VALUE_NUMBER_INT VALUE_NUMBER_INT END"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{}{}] START_OBJECT END_OBJECT START_OBJECT END_OBJECT END"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\":1,,\"b\":2}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT !System.JSONException: Unexpected character (',' (code 44)): was expecting double-quote to start field name at input location [1,9]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "['x'] !System.JSONException: Unexpected character (''' (code 39)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[01] !System.JSONException: Invalid numeric value: Leading zeroes not allowed at input location [1,2]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[-] !System.JSONException: Unexpected end-of-inputNo digit following minus sign at input location [1,3]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[1.] !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,5]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[.5] !System.JSONException: Unexpected character ('.' (code 46)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[nul] !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\":tru}] START_OBJECT !System.JSONException: Unrecognized token 'tru': was expecting  at input location [1,9]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[\"a\\qb\"] VALUE_STRING !System.JSONException: Unrecognized character escape 'q' (code 113) at input location [1,5]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"a\":\"\\u12\"}] START_OBJECT FIELD_NAME VALUE_STRING !System.JSONException: Unexpected character ('\"' (code 34)): expected a hex-digit for character escape sequence at input location [1,12]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null System.NullPointerException: null input to JSON parser"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.JSONException: Unexpected end-of-input within/between OBJECT entries at input location [1,15]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,233 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "selfB outer delete ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selfB | before 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selfB | before 1 self deleted false SELF_REFERENCE_FROM_TRIGGER Object (id = <id>) is currently in trigger Dml_NestRowTrg, therefore it cannot recursively delete itself"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selfB | after 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "selfB row 1 deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "selfB row 2 deleted false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "selfA outer delete ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selfA | before 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selfA | after 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selfA | after 1 self deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "selfA row 1 deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "selfA row 2 deleted false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "pairB outer delete ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairB | before 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairB | before 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairB | before 2 partner deleted false SELF_REFERENCE_FROM_TRIGGER Object (id = <id>) is currently in trigger Dml_NestRowTrg, therefore it cannot recursively delete itself"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairB | after 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairB | before 1 partner deleted true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairB | after 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pairB row 1 deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pairB row 2 deleted true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "pairA outer delete ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairA | before 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairA | after 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairA | before 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairA | after 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairA | after 2 partner deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairA | after 1 partner deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pairA row 1 deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pairA row 2 deleted true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "pairAboth outer delete ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairAboth | before 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairAboth | before 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairAboth | after 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairAboth | after 1 partner deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairAboth | after 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "pairAboth | after 2 partner deleted false ENTITY_IS_DELETED entity is deleted"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pairAboth row 1 deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "pairAboth row 2 deleted true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "updA outer delete ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "updA | before 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "updA | after 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "updA | after 1 update self System.DmlException: Update failed. First exception on row 0 with id <id>; first error: ENTITY_IS_DELETED, entity is deleted: []"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "updA row 1 deleted true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "updA row 2 deleted false"
+    }
+  ],
+  "exception": null
+}

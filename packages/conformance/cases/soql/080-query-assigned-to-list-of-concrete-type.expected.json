@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "inline custom 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "inline custom bind 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "dynamic custom 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "dynamic custom bind 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "binds custom 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "dynamic level custom 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "empty custom 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "child list 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "child getSObjects 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "inline email 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "inline email bind 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "dynamic email 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "binds email 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "addAll email 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "loop email true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "wrong type System.TypeException Invalid conversion from runtime type List<Sb_Parent__c> to List<Contact>"
+    }
+  ],
+  "exception": null
+}

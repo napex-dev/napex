@@ -1,0 +1,12 @@
+List<String> out = new List<String>();
+Sb_Entry__c a = new Sb_Entry__c(Name = 'a');
+insert a;
+Sb_Entry__c r = [SELECT OnCreate__c, OnUpdate__c, OnBoth__c FROM Sb_Entry__c WHERE Id = :a.Id];
+out.add('A insert create=' + r.OnCreate__c + ' update=' + r.OnUpdate__c + ' both=' + r.OnBoth__c);
+update new Sb_Entry__c(Id = a.Id, OnCreate__c = null, OnUpdate__c = null, OnBoth__c = null);
+r = [SELECT OnCreate__c, OnUpdate__c, OnBoth__c FROM Sb_Entry__c WHERE Id = :a.Id];
+out.add('B update create=' + r.OnCreate__c + ' update=' + r.OnUpdate__c + ' both=' + r.OnBoth__c);
+List<Sb_Entry__c> rows = new List<Sb_Entry__c>{ new Sb_Entry__c(Name = 'b1'), new Sb_Entry__c(Name = 'b2') };
+insert rows;
+for (Sb_Entry__c x : [SELECT Name, OnCreate__c, OnUpdate__c, OnBoth__c FROM Sb_Entry__c WHERE Name LIKE 'b%' ORDER BY Name]) out.add('C bulk ' + x.Name + ' create=' + x.OnCreate__c + ' update=' + x.OnUpdate__c + ' both=' + x.OnBoth__c);
+for (String s : out) System.debug(s);

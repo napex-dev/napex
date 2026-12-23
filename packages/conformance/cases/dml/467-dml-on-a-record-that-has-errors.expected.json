@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "inserted"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "after true 1 id true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false INVALID_FIELD_FOR_INSERT_UPDATE cannot specify Id in an insert call (Id)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true "
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "after partial true 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "updated"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "deleted with errors, errors true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, From flow one: []"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "refused false 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "second insert ok, errors false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Update failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, From flow one: []"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "refused update false 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "second update ok, errors false 0"
+    }
+  ],
+  "exception": null
+}

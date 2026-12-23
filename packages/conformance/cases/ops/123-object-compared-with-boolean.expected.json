@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1 == false: false | != false: true | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "true == false: false | != false: true | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "0 == false: false | != false: true | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": " == false: false | != false: true | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1.5 == false: false | != false: true | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "null == false: false | != false: true | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "true == false: false | != false: true | == true: true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "false == false: true | != false: false | == true: false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2026-01-02 00:00:00 == false: false | != false: true | == true: false"
+    }
+  ],
+  "exception": null
+}

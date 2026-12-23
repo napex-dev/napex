@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(BEGINS(Name, &quot;user:&quot;), Name &lt;&gt; &quot;user:&quot; &amp; $User.Alias)</errorConditionFormula>
+    <errorMessage>Not this user&apos;s.</errorMessage>
+</ValidationRule>

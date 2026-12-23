@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.JSONException: No such column 'Nope__c' on sobject of type Account"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.JSONException: No such column 'Nope' on sobject of type Account"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.JSONException: No such column 'Bad' on sobject of type Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ok {\"Name\": \"x\", \"attributes\": {\"type\": \"Account\"}} Account:{Name=x}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.JSONException: No such column 'Nope__r' on sobject of type Account"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.JSONException: No such column 'Zzz' on sobject of type Account"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.JSONException: No such column 'Zzz' on sobject of type Contact"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: null input to JSON parser"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.JSONException: No content to map to Object due to end of input"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

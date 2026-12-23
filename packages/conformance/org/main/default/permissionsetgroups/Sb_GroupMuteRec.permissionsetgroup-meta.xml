@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Contains Sb_MuteMember and the muting set Sb_MuteRec (tests/Tst_MutedAccess).</description>
+    <label>Sb GroupMuteRec</label>
+    <mutingPermissionSets>Sb_MuteRec</mutingPermissionSets>
+    <permissionSets>Sb_MuteMember</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

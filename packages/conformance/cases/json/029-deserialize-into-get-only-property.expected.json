@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "serialized {\"parentId\":\"p1\",\"name\":\"n\",\"label\":\"none\",\"kinds\":null,\"kindByName\":null,\"kind\":null,\"isChild\":true,\"count\":null}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "roundtrip isChild true parentId p1 name n label none count null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "get-only true over null parent false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "private set label L count 5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "strict get-only false"
+    }
+  ],
+  "exception": null
+}

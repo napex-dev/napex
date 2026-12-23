@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "start"
+    }
+  ],
+  "exception": {
+    "type": "System.LimitException",
+    "message": "Maximum stack depth reached: 1001",
+    "line": 3
+  }
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <interviewLabel>Sb Rev Async Only {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Rev Async Only</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Async</name>
+        <locationX>50</locationX>
+        <locationY>200</locationY>
+        <label>Make Async</label>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>Async_Text</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>rev_asynconly</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <name>Run_Async</name>
+            <connector>
+                <targetReference>Make_Async</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Async_Text</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>asynconly:{!$Record.Name}</text>
+    </textTemplates>
+</Flow>

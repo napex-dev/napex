@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/1/null, B/2/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=false after=false before=true insert=true delete=false size=2 newMap=null old=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/1/null/id, B/2/null/id) old=null newMap={A, B} oldMap=null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=false after=true before=false insert=true delete=false size=2 newMap={A, B} old=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_DELETE new=null old=(A/1/null/id, B/2/null/id) newMap=null oldMap={A, B}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=false after=false before=true insert=false delete=true size=2 newMap=null old=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_DELETE new=null old=(A/1/null/id, B/2/null/id) newMap=null oldMap={A, B}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=false after=true before=false insert=false delete=true size=2 newMap=null old=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 runs before undelete: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UNDELETE new=(A/1/null/id, B/2/null/id) old=null newMap={A, B} oldMap=null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=true after=true before=false insert=false delete=false size=2 newMap={A, B} old=true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 undelete: statements=1 rows=2 runs=5 ok=truetrue"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 stored 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "4 undelete of a live record: false UNDELETE_FAILED | Entity is not in the recycle bin statements=1 trigger runs=0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_DELETE new=null old=(A/1/null/id) newMap=null oldMap={A}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=false after=false before=true insert=false delete=true size=1 newMap=null old=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_DELETE new=null old=(A/1/null/id) newMap=null oldMap={A}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=false after=true before=false insert=false delete=true size=1 newMap=null old=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UNDELETE new=(A/1/null/id) old=null newMap={A} oldMap=null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "undelete flags: undelete=true after=true before=false insert=false delete=false size=1 newMap={A} old=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "5 undelete statement: statements=1 note=null"
+    }
+  ],
+  "exception": null
+}

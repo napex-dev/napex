@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "stored equals original true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "entry word/document.xml size=22 hex=<w:t>Hello World</w:t>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "entry bin/data.bin size=16 hex=000102030405060708090a0b0c0d0e0f"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "entry [Content_Types].xml size=18 hex=<Types xmlns=\"x\"/>"
+    }
+  ],
+  "exception": null
+}

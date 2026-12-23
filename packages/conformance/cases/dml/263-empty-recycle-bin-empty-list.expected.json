@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "before"
+    }
+  ],
+  "exception": {
+    "type": "System.UnexpectedException",
+    "message": "MISSING_ARGUMENT: emptyRecycleBin called with a batch of 0 ids to delete; must specify at least 1 id",
+    "line": 3
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The object of the Custom Error flows Sb_Stop_*, picked by Mode__c. No other case uses it.</description>
+    <label>Sb Stop</label>
+    <pluralLabel>Sb Stops</pluralLabel>
+    <nameField>
+        <label>Sb Stop Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

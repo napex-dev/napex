@@ -1,0 +1,14 @@
+List<String> out = new List<String>();
+Integer e0 = Limits.getEmailInvocations();
+insert new Sb_Flow__c(Name = 'one', Mode__c = 'sendemail');
+out.add('A flow send: invocations ' + (Limits.getEmailInvocations() - e0));
+Messaging.SingleEmailMessage m = new Messaging.SingleEmailMessage();
+m.setToAddresses(new List<String>{ 'sandbar-nobody@example.com' });
+m.setSubject('apex');
+m.setPlainTextBody('apex');
+Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{ m });
+out.add('B then an apex send: invocations ' + Limits.getEmailInvocations());
+Integer e2 = Limits.getEmailInvocations();
+insert new Sb_Flow__c(Name = 'other', Mode__c = 'nothing');
+out.add('C other mode: invocations ' + (Limits.getEmailInvocations() - e2));
+for (String s : out) System.debug(s);

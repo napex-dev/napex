@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "narrow == wide false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "wide == narrow false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "wide == wideAgain true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "narrow == other true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "list narrow == wide false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list wide == wideAgain true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "narrow == a false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "wide == a true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "unsaved false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "same Id different fields true false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "hash narrow == wide false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "hash narrow == other true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "hash unsaved false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "both set null true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "null assigned later false true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "queried vs set null false false false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "set of two 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "one empty vs one empty true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "set null vs empty false"
+    }
+  ],
+  "exception": null
+}

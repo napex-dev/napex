@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "insert System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "insertList System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "updateOpts System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "upsert System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "delete System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "query System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "locator System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "locatorBinds System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "queryNullLevel System.NullPointerException Argument 2 cannot be null"
+    }
+  ],
+  "exception": null
+}

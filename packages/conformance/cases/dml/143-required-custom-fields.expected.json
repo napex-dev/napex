@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 both missing REQUIRED_FIELD_MISSING | Required fields are missing: [ReqPick__c, Req__c] | (ReqPick__c, Req__c)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "2 text missing REQUIRED_FIELD_MISSING | Required fields are missing: [Req__c] | (Req__c)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "3 empty string false Required fields are missing: [Req__c]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "4 REQUIRED_FIELD_MISSING | (ReqPick__c) | Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [ReqPick__c]: [ReqPick__c]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "5 update to null false REQUIRED_FIELD_MISSING Required fields are missing: [Req__c] (Req__c)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "6 update without the field ok true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "7 required and rule together (FIELD_CUSTOM_VALIDATION_EXCEPTION Rate needed.)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "8 describe nillable false defaulted false"
+    }
+  ],
+  "exception": null
+}

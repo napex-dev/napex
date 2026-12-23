@@ -1,0 +1,23 @@
+// The Id a failed row's result carries: an insert that fails, an update that fails (Name cleared), a delete that fails, an undelete that fails.
+List<String> out = new List<String>();
+Account good = new Account(Name = 'rid1');
+insert good;
+Database.SaveResult ins = Database.insert(new Account(), false);
+out.add('insert failure ' + ins.isSuccess() + ' id null ' + (ins.getId() == null));
+good.Name = '';
+Database.SaveResult upd = Database.update(good, false);
+out.add('update failure ' + upd.isSuccess() + ' id is the record ' + (upd.getId() == good.Id));
+good.Name = 'rid1';
+Account gone = new Account(Name = 'rid2');
+insert gone;
+delete gone;
+Database.DeleteResult del = Database.delete(gone, false);
+out.add('delete failure ' + del.isSuccess() + ' id is the record ' + (del.getId() == gone.Id));
+Database.UndeleteResult und = Database.undelete(good, false);
+out.add('undelete failure ' + und.isSuccess() + ' id is the record ' + (und.getId() == good.Id));
+Database.UpsertResult ups = Database.upsert(new Account(), false);
+out.add('upsert insert failure ' + ups.isSuccess() + ' id null ' + (ups.getId() == null));
+good.Name = '';
+Database.UpsertResult ups2 = Database.upsert(good, false);
+out.add('upsert update failure ' + ups2.isSuccess() + ' id is the record ' + (ups2.getId() == good.Id));
+for (String s : out) System.debug(s);

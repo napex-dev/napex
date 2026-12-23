@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "a (anotherKey, someKey)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "b (Authorization, Accept, Cache-Control, X-Request-Id, alpha, Zed, etag, Content-Type, Beta)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "c (k1, k2, k3, k20, k30, k10)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "m keys (someKey, anotherKey)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "m values (someKey, anotherKey)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "m loop someKey"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "m loop anotherKey"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "m {anotherKey=anotherKey, someKey=someKey}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "n keys (Content-Type, Accept, X-Request-Id, Authorization, Cache-Control, etag, Zed, alpha, Beta)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "n values (Content-Type, Accept, X-Request-Id, Authorization, Cache-Control, etag, Zed, alpha, Beta)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "n {Accept=Accept, Authorization=Authorization, Beta=Beta, Cache-Control=Cache-Control, Content-Type=Content-Type, X-Request-Id=X-Request-Id, Zed=Zed, alpha=alpha, etag=etag}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "n json {\"Beta\":\"Beta\",\"alpha\":\"alpha\",\"Zed\":\"Zed\",\"etag\":\"etag\",\"Cache-Control\":\"Cache-Control\",\"Authorization\":\"Authorization\",\"X-Request-Id\":\"X-Request-Id\",\"Accept\":\"Accept\",\"Content-Type\":\"Content-Type\"}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "s keys (someKey, anotherKey, Zed, alpha, Beta)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "r keys (someKey, anotherKey, Zed)"
+    }
+  ],
+  "exception": null
+}

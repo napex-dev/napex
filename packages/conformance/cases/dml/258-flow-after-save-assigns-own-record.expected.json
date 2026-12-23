@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A success true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A dml 2"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A code afs-one"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A trg before BEFORE_INSERT one/afs"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A trg after AFTER_INSERT one/afs"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A trg before BEFORE_UPDATE one/afs-one"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "A trg after AFTER_UPDATE one/afs-one"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "B success true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "B code asg"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "B tasks (asg-done)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "B trg before BEFORE_INSERT two/asg"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "B trg after AFTER_INSERT two/asg"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "C codes (four=afs-four, three=afs-three)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "C trg before BEFORE_INSERT three/afs,four/afs"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "C trg after AFTER_INSERT three/afs,four/afs"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "C trg before BEFORE_UPDATE three/afs-three,four/afs-four"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "C trg after AFTER_UPDATE three/afs-three,four/afs-four"
+    }
+  ],
+  "exception": null
+}

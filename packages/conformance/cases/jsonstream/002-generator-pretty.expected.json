@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "{\n  \"a\" : \"x\",\n  \"arr\" : [ 1, \"two\", {\n    \"deep\" : true\n  }, [ ], { }, null ],\n  \"obj\" : {\n    \"inner\" : {\n      \"z\" : null\n    }\n  },\n  \"empty\" : { },\n  \"emptyArr\" : [ ],\n  \"map\" : {\n    \"a\" : 1,\n    \"b\" : [ 1, 2 ]\n  }\n}"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "[ 1, [ 2, [ ] ] ]"
+    }
+  ],
+  "exception": null
+}

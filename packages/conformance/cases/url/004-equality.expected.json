@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals(new Url('https://a.com/b')) = false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b') == new Url('https://a.com/b') = false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals(new Url('https://A.com/b')) = false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals(new Url('https://a.com/B')) = false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals(new Url('https://a.com/b#x')) = false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals(new Url('https://a.com:443/b')) = false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals(null) = false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b').equals('https://a.com/b') = false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Set<Url>{new Url('https://a.com/b'), new Url('https://a.com/b')}.size() = 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Map<Url, Integer>{new Url('https://a.com/b') => 1}.get(new Url('https://a.com/b')) = null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "String.valueOf(new Url('https://a.com/b')) = https://a.com/b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "'' + new Url('https://a.com/b') = https://a.com/b"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new List<Url>{new Url('https://a.com/b')} = (https://a.com/b)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "JSON.serialize(new Url('https://a.com/b')) = System.JSONException: Type unsupported in JSON: common.apex.methods.ApexUrl$URIImpl"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "JSON.serialize(new Map<String, Url>{'k' => new Url('https://a.com/b')}) = System.JSONException: Type unsupported in JSON: common.apex.methods.ApexUrl$URIImpl"
+    }
+  ],
+  "exception": null
+}

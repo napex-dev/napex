@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "message Required fields are missing: [Name]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "same message true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "fields (Name)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "statusCode REQUIRED_FIELD_MISSING"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same code true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "chained Required fields are missing: [Name]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "deleted again false ENTITY_IS_DELETED"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A row whose lookups each have one form of lookup filter (cases/dml/541-545).</description>
+    <label>Sb Sift</label>
+    <pluralLabel>Sb Sifts</pluralLabel>
+    <nameField>
+        <label>Sb Sift Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+    <fields><fullName>Key__c</fullName><label>Key</label><length>10</length><type>Text</type></fields>
+    <fields><fullName>Twin__c</fullName><label>Twin</label><length>10</length><type>Text</type></fields>
+    <fields><fullName>Note__c</fullName><label>Note</label><length>40</length><type>Text</type></fields>
+    <fields><fullName>Flag__c</fullName><label>Flag</label><defaultValue>false</defaultValue><type>Checkbox</type></fields>
+    <fields><fullName>Other__c</fullName><label>Other</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftOthers</relationshipName><relationshipLabel>Sift Others</relationshipLabel></fields>
+    <fields><fullName>Also__c</fullName><label>Also</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftAlso</relationshipName><relationshipLabel>Sift Also</relationshipLabel></fields>
+    <fields><fullName>Tied__c</fullName><label>Tied</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftTied</relationshipName><relationshipLabel>Sift Tied</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Peer__c</field><operation>equals</operation><valueField>$Source.Other__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Selfed__c</fullName><label>Selfed</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftSelfed</relationshipName><relationshipLabel>Sift Selfed</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Peer__c</field><operation>equals</operation><valueField>$Source.Id</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Rev__c</fullName><label>Rev</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftRev</relationshipName><relationshipLabel>Sift Rev</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$Source.Other__c</field><operation>equals</operation><valueField>Sb_Nest__c.Peer__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Pair__c</fullName><label>Pair</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftPair</relationshipName><relationshipLabel>Sift Pair</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$Source.Other__c</field><operation>equals</operation><valueField>$Source.Also__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Deepid__c</fullName><label>Deepid</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>SiftDeepid</relationshipName><relationshipLabel>Sift Deepid</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$Source.Other__c</field><operation>equals</operation><valueField>Sb_Nest__c.Peer__r.Id</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+</CustomObject>

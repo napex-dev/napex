@@ -1,0 +1,13 @@
+List<String> out = new List<String>();
+Auth.UserData data = new Auth.UserData('id1', 'First', 'Last', 'First Last', 'a@example.com', null, 'a@example.com', 'en_US', 'provider', null, new Map<String, String>{ 'k' => 'v' });
+out.add('default idToken ' + data.idToken);
+data.idToken = 'header.payload.signature';
+out.add('set idToken ' + data.idToken);
+data.idToken = null;
+out.add('null idToken ' + data.idToken);
+data.idToken = '';
+out.add('empty idToken [' + data.idToken + ']');
+data.attributeMap.put('k2', 'v2');
+out.add('attributes ' + data.attributeMap);
+out.add('json ' + JSON.serialize(data).contains('idToken'));
+for (String s : out) System.debug(s);

@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "assertCannotBeCaught",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: caught",
+      "stackTrace": "Class.Tst_Outcomes.assertCannotBeCaught: line 57, column 1"
+    },
+    {
+      "name": "assertEqualsFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: x should be two: Expected: 2, Actual: 1",
+      "stackTrace": "Class.Tst_Outcomes.assertEqualsFails: line 11, column 1"
+    },
+    {
+      "name": "assertFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed",
+      "stackTrace": "Class.Tst_Outcomes.assertFails: line 16, column 1"
+    },
+    {
+      "name": "customException",
+      "outcome": "Fail",
+      "message": "Tst_Outcomes.BoomException: boom",
+      "stackTrace": "Class.Tst_Outcomes.customException: line 44, column 1"
+    },
+    {
+      "name": "failsInHelper",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 0, Actual: 3",
+      "stackTrace": "Class.Tst_Outcomes.helper: line 39, column 1\nClass.Tst_Outcomes.failsInHelper: line 35, column 1"
+    },
+    {
+      "name": "failureMessageWithId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: null, Actual: 0019X00002bhxJRQAY",
+      "stackTrace": "Class.Tst_Outcomes.failureMessageWithId: line 51, column 1"
+    },
+    {
+      "name": "legacyKeyword",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "passes",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "throwsUncaught",
+      "outcome": "Fail",
+      "message": "System.ListException: List index out of bounds: 3",
+      "stackTrace": "Class.Tst_Outcomes.throwsUncaught: line 22, column 1"
+    }
+  ]
+}

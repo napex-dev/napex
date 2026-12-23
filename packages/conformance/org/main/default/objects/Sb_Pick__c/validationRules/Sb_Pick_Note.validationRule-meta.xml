@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sb_Pick_Note</fullName>
+    <active>true</active>
+    <errorConditionFormula>Note__c = "rule"</errorConditionFormula>
+    <errorMessage>The note is a rule note.</errorMessage>
+</ValidationRule>

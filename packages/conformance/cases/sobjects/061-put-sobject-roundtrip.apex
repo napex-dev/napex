@@ -1,0 +1,10 @@
+Account a = new Account(Name = 'parent');
+Contact c = new Contact(LastName = 'child');
+System.debug(c.getSObject('Account'));
+c.putSObject('Account', a);
+System.debug(c.getSObject('Account') === a);
+System.debug(c.Account.Name);
+System.debug(c.getSObject('account').get('Name'));
+System.debug(c.getPopulatedFieldsAsMap().keySet());
+c.putSObject('Account', null);
+System.debug(c.getSObject('Account'));

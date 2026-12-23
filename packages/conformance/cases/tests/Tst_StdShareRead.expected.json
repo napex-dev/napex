@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "leadOwnerChange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before (Manual/a Edit, Owner/me All) | owner b (Owner/b All) | deleted () | undeleted (Owner/b All)",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRead.leadOwnerChange: line 83, column 1"
+    },
+    {
+      "name": "leadRead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert (Owner/me All) | other user: sees 1 access true/false/false edit System.DmlException Update failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id>: [] delete System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRead.leadRead: line 48, column 1"
+    },
+    {
+      "name": "manualLeadShares",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read System.DmlException Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, field integrity exception: LeadAccessLevel (trivial share level Read, for organization with default level Read): [LeadAccessLevel] | Edit ok (Manual/a Edit, Owner/me All) | All System.DmlException Insert failed. First exception on row 0; first error: INVALID_ACCESS_LEVEL, : [] | with edit share: sees 1 access true/true/false edit ok delete System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRead.manualLeadShares: line 66, column 1"
+    }
+  ]
+}

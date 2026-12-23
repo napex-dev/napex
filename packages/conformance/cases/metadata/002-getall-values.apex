@@ -1,0 +1,14 @@
+Sb_Setting__mdt a = Sb_Setting__mdt.getAll().get('Alpha');
+System.debug(a.DeveloperName);
+System.debug(a.MasterLabel);
+System.debug(a.Label);
+System.debug(a.QualifiedApiName);
+System.debug(a.Flag__c);
+System.debug(a.Count__c);
+System.debug(a.Ratio__c);
+System.debug(a.Note__c);
+Sb_Setting__mdt g = Sb_Setting__mdt.getAll().get('Gamma_Empty');
+System.debug(g.Flag__c);
+System.debug(g.Count__c);
+System.debug(g.Ratio__c);
+System.debug(g.Note__c);

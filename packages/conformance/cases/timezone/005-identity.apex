@@ -1,0 +1,10 @@
+TimeZone a = TimeZone.getTimeZone('Europe/Copenhagen');
+TimeZone b = TimeZone.getTimeZone('Europe/Copenhagen');
+TimeZone c = a;
+System.debug('a == b: ' + (a == b));
+System.debug('a == a: ' + (a == a));
+System.debug('a == c: ' + (a == c));
+System.debug('a.equals(a): ' + a.equals(a));
+System.debug('a.equals(c): ' + a.equals(c));
+System.debug('a.hashCode() == c.hashCode(): ' + (a.hashCode() == c.hashCode()));
+System.debug('set: ' + new Set<TimeZone>{a, c}.size());

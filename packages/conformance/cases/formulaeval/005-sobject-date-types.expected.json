@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date 2024-03-01 00:00:00 json=\"2024-03-01T00:00:00.000Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "date is Date false Datetime true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "datetime 2024-02-29 10:30:00 json=\"2024-02-29T10:30:00.000Z\""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "datetime is Datetime true Date false"
+    }
+  ],
+  "exception": null
+}

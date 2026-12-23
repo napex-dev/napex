@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "orderByNullsAndOverallLimit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: overall limit Alpha accounts 0",
+      "stackTrace": "External entry point\nClass.Tst_SoslOverallLimit.orderByNullsAndOverallLimit: line 20, column 1"
+    }
+  ]
+}

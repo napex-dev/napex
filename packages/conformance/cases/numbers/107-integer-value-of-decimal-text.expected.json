@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string [123.00] 123"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "object [123.00] 123"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "long [123.00] 123"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "string [1.9] System.TypeException: Invalid integer: 1.9"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "object [1.9] System.TypeException: Invalid integer: 1.9"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "long [1.9] System.TypeException: Invalid long: 1.9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "string [-1.9] System.TypeException: Invalid integer: -1.9"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "object [-1.9] System.TypeException: Invalid integer: -1.9"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "long [-1.9] System.TypeException: Invalid long: -1.9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "string [ 12] System.TypeException: Invalid integer:  12"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "object [ 12] System.TypeException: Invalid integer:  12"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "long [ 12] System.TypeException: Invalid long:  12"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "string [1e3] System.TypeException: Invalid integer: 1e3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "object [1e3] System.TypeException: Invalid integer: 1e3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "long [1e3] System.TypeException: Invalid long: 1e3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "string [12abc] System.TypeException: Invalid integer: 12abc"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "object [12abc] System.TypeException: Invalid integer: 12abc"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "long [12abc] System.TypeException: Invalid long: 12abc"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "string [.5] System.TypeException: Invalid integer: .5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "object [.5] System.TypeException: Invalid integer: .5"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "long [.5] System.TypeException: Invalid long: .5"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string [5.] 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "object [5.] 5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "long [5.] 5"
+    }
+  ],
+  "exception": null
+}

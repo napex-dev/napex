@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Word__c</fullName>
+    <defaultValue>&quot;plain&quot;</defaultValue>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Word</label>
+    <length>40</length>
+    <type>Text</type>
+</CustomField>

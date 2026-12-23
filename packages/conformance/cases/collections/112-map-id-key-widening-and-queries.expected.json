@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sobject from accounts 2 Mik One"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "query 2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "string key from query 2 Mik Two"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "same instance as the list Mik Changed"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "keyset type 2 true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "keySet is a live view? map size 1"
+    }
+  ],
+  "exception": null
+}

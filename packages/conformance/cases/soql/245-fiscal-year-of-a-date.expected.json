@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "2033 11.0 true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "2031 16.0 true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=ID, CalendarYr=2031, t=16.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=ID, CalendarYr=2033, t=11.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=ID, CalendarYr=null, t=27.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=null, CalendarYr=null, t=27.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=ID, expr0=11.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=ID, expr0=16.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=ID, expr0=27.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{AccountId=null, expr0=27.0}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{y=2026, n=3}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{expr0=2031}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "AggregateResult:{expr0=2033}"
+    }
+  ],
+  "exception": null
+}

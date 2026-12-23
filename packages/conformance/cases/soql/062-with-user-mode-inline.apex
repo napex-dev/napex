@@ -1,0 +1,11 @@
+insert new List<Account>{ new Account(Name = 'Wm B'), new Account(Name = 'Wm A') };
+List<Account> a = [SELECT Name FROM Account WHERE Name LIKE 'Wm %' WITH USER_MODE ORDER BY Name LIMIT 5];
+System.debug('mode ' + a.size() + ' ' + a[0].Name);
+List<Account> b = [SELECT Name FROM Account WHERE Name LIKE 'Wm %' WITH USER_MODE ORDER BY Name DESC LIMIT 1];
+System.debug('user ' + b.size() + ' ' + b[0].Name);
+List<Account> c = [SELECT Name FROM Account WHERE Name LIKE 'Wm %' WITH USER_MODE LIMIT 1 FOR UPDATE];
+System.debug('update ' + c.size());
+Integer n = [SELECT COUNT() FROM Account WHERE Name LIKE 'Wm %' WITH USER_MODE];
+System.debug('count ' + n);
+List<AggregateResult> g = [SELECT Name, COUNT(Id) c FROM Account WHERE Name LIKE 'Wm %' WITH USER_MODE GROUP BY Name ORDER BY Name];
+System.debug('agg ' + g.size());

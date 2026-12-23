@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "System.MathException: Divide by 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.MathException: Divide by 0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.MathException: Scale insufficient to represent division"
+    }
+  ],
+  "exception": null
+}

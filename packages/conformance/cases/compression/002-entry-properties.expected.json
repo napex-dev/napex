@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "entry name=plain.txt uncompressed=5 compressedNonNegative=true directory=false hasModified=true comment="
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "entry name=repeat.txt uncompressed=100 compressedNonNegative=true directory=false hasModified=true comment="
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "entry name=folder/ uncompressed=0 compressedNonNegative=true directory=true hasModified=true comment="
+    }
+  ],
+  "exception": null
+}

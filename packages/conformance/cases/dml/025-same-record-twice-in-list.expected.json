@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.ListException",
+    "message": "Before Insert or Upsert list must not have two identically equal elements",
+    "line": 2
+  }
+}

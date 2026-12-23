@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Gaps and the rest">
+        <div class="slds-var-p-around_medium">
+            <lightning-input-rich-text label="Notes"></lightning-input-rich-text>
+            <p>Record wire: {recordError}</p>
+            <p>Confirm answered: <span class="answer">{answer}</span></p>
+            <lightning-button label="Confirm" onclick={handleConfirm}></lightning-button>
+            <lightning-button label="Open the card" onclick={handleOpen}></lightning-button>
+            <lightning-button label="Go away" onclick={handleAway}></lightning-button>
+            <lightning-icon icon-name="utility:check" alternative-text="check"></lightning-icon>
+            <lightning-combobox label="Pick" options={choices}></lightning-combobox>
+            <lightning-datatable key-field="id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable>
+            <lightning-formatted-date-time value="2026-03-04T10:00:00Z" year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+        </div>
+    </lightning-card>
+</template>

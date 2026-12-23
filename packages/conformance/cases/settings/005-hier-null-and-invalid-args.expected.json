@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "getInstance(null): Sb_Hier__c:{}"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "getValues(null): System.InvalidParameterValueException: Invalid SetupOwner for Custom Settings: "
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "getInstance(account id): System.InvalidParameterValueException: Invalid SetupOwner for Custom Settings: 001000000000000AAA"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "getValues(account id): System.InvalidParameterValueException: Invalid SetupOwner for Custom Settings: 001000000000000AAA"
+    }
+  ],
+  "exception": null
+}

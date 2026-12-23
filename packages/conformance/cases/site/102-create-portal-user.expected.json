@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "createPortalUser System.TypeException That operation is only allowed from within an active site."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "createPortalUser4 System.TypeException That operation is only allowed from within an active site."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "createExternalUser2 Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "createExternalUser4 Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "unsavedMinimumAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 insert task System.TypeException DML operation INSERT not allowed on Task | 2 count 0 | 3 user mode type System.QueryException No such column 'Type' on entity 'Task'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 4 user mode subject 0 | 5 strip removed {} | 6 describe true false type false subject true | 7 account System.SecurityException Access to entity 'Account' denied | 8 insert as user System.TypeException DML operation INSERT not allowed on Task",
+      "stackTrace": "External entry point\nClass.Tst_RunAsUnsavedUser.unsavedMinimumAccess: line 33, column 1"
+    },
+    {
+      "name": "unsavedNoProfile",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [ProfileId]: [ProfileId]",
+      "stackTrace": "Class.Tst_RunAsUnsavedUser.unsavedNoProfile: line 41, column 1"
+    }
+  ]
+}

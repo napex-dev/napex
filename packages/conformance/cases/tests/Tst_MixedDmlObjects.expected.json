@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "fieldPermissionsAfterAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): FieldPermissions, original object: Account",
+      "stackTrace": "Class.Tst_MixedDmlObjects.fieldPermissionsAfterAccount: line 47, column 1"
+    },
+    {
+      "name": "fieldPermissionsBeforeAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: FieldPermissions",
+      "stackTrace": "Class.Tst_MixedDmlObjects.fieldPermissionsBeforeAccount: line 59, column 1"
+    },
+    {
+      "name": "groupAfterAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ok",
+      "stackTrace": "Class.Tst_MixedDmlObjects.groupAfterAccount: line 49, column 1"
+    },
+    {
+      "name": "objectPermissionsAfterAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): ObjectPermissions, original object: Account",
+      "stackTrace": "Class.Tst_MixedDmlObjects.objectPermissionsAfterAccount: line 43, column 1"
+    },
+    {
+      "name": "objectPermissionsBeforeAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: ObjectPermissions",
+      "stackTrace": "Class.Tst_MixedDmlObjects.objectPermissionsBeforeAccount: line 55, column 1"
+    },
+    {
+      "name": "permissionSetAfterAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): PermissionSet, original object: Account",
+      "stackTrace": "Class.Tst_MixedDmlObjects.permissionSetAfterAccount: line 40, column 1"
+    },
+    {
+      "name": "permissionSetBeforeAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: PermissionSet",
+      "stackTrace": "Class.Tst_MixedDmlObjects.permissionSetBeforeAccount: line 52, column 1"
+    },
+    {
+      "name": "queueAfterAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ok",
+      "stackTrace": "Class.Tst_MixedDmlObjects.queueAfterAccount: line 50, column 1"
+    },
+    {
+      "name": "queueBeforeAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ok",
+      "stackTrace": "Class.Tst_MixedDmlObjects.queueBeforeAccount: line 61, column 1"
+    },
+    {
+      "name": "roleAfterAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: MIXED_DML_OPERATION: DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account",
+      "stackTrace": "Class.Tst_MixedDmlObjects.roleAfterAccount: line 51, column 1"
+    },
+    {
+      "name": "setupThenRunAsData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ran",
+      "stackTrace": "Class.Tst_MixedDmlObjects.setupThenRunAsData: line 68, column 1"
+    }
+  ]
+}

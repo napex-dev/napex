@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Acme, Id=0019X00002bchKOQAY})"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(Account:{Id=0019X00002bchKOQAY, Name=Acme})"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "(Account:{NumberOfEmployees=5, Name=Acme, Id=0019X00002bchKOQAY})"
+    }
+  ],
+  "exception": null
+}

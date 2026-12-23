@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "attrs Acme 001000000000001AAA Account"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "plain Acme 5 null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "sobject attrs Account Acme"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "sobject plain System.JSONException Nested object for polymorphic foreign key must have an attributes field before any other fields."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "custom attrs 3.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "custom plain 3.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "wrong attrs Account"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "unknown field Account:{}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "list 2 B"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "parent Rel"
+    }
+  ],
+  "exception": null
+}

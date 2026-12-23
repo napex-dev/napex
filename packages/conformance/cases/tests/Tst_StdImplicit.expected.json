@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "childImplicit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account owner a: opportunity 0 false/false, case 0 false/false, contact 1 true/true | b: opportunity 0 false/false, case 0 false/false, contact 0 false/false | manual share to b (Account Read, Opportunity Read, Case None): b opportunity 1 true/false, case 0 false/false, contact 1 true/false | b sees account account 1 true/false | opportunity rows (Owner/me (All)) case rows (Owner/me (All))",
+      "stackTrace": "External entry point\nClass.Tst_StdImplicit.childImplicit: line 90, column 1"
+    },
+    {
+      "name": "contactLevelOfManualShares",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read/None -> Read/None/None/Read | Read/Read -> Read/Read/None/Read | Edit/None -> Edit/None/None/Edit | Edit/Read -> Edit/Read/None/Edit | None/None System.DmlException Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Account Access: bad value for restricted picklist field: None: [AccountAccessLevel] | None/Read System.DmlException Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Account Access: bad value for restricted picklist field: None: [AccountAccessLevel] | All/None System.DmlException Insert failed. First exception on row 0; first error: INVALID_ACCESS_LEVEL, : [] | All/Read System.DmlException Insert failed. First exception on row 0; first error: INVALID_ACCESS_LEVEL, : []",
+      "stackTrace": "External entry point\nClass.Tst_StdImplicit.contactLevelOfManualShares: line 121, column 1"
+    },
+    {
+      "name": "parentImplicit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: opp owner a: account 1 true/false | case owner b: account 1 true/false | contact owner c: account 1 true/false | account rows (Owner/me (All, None, None, Edit), ImplicitParent/a (Read, None, None, None), ImplicitParent/b (Read, None, None, None), ImplicitParent/c (Read, None, None, None)) | opportunity deleted: a account 0 false/false rows (Owner/me (All, None, None, Edit), ImplicitParent/b (Read, None, None, None), ImplicitParent/c (Read, None, None, None)) | case to c: b account 0 false/false rows (Owner/me (All, None, None, Edit), ImplicitParent/c (Read, None, None, None))",
+      "stackTrace": "External entry point\nClass.Tst_StdImplicit.parentImplicit: line 71, column 1"
+    },
+    {
+      "name": "roleHierarchy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: boss: account 1 true/true, opportunity 1 true/true, case 1 true/true | rep: account 1 true/true, opportunity 1 true/true, case 1 true/true | peer: account 0 false/false, opportunity 0 false/false, case 0 false/false",
+      "stackTrace": "External entry point\nClass.Tst_StdImplicit.roleHierarchy: line 104, column 1"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Single One"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Single One"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Single One"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Single One"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type List<Account> to Contact"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has no rows for assignment to SObject"
+    }
+  ],
+  "exception": null
+}

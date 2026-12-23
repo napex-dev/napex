@@ -1,0 +1,14 @@
+Map<String, Account> accs = new Map<String, Account>{ 'a' => new Account(Name = 'x'), 'b' => new Account(Name = 'y') };
+insert accs.values();
+Map<String, Account> copy = accs.deepClone();
+System.debug(copy.size());
+System.debug(copy.keySet());
+System.debug(copy.get('a').Name + ' ' + (copy.get('a').Id == accs.get('a').Id));
+copy.get('a').Name = 'changed';
+System.debug(accs.get('a').Name);
+System.debug(copy.get('a') === accs.get('a'));
+Map<String, Account> empty = new Map<String, Account>().deepClone();
+System.debug(empty.size());
+Map<String, Account> withNull = new Map<String, Account>{ 'n' => null }.deepClone();
+System.debug(withNull.containsKey('n'));
+System.debug(withNull.get('n'));

@@ -1,0 +1,293 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [50 chars] ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [50 chars] ok"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [50 chars] ok"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [50 chars] ok"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [51 chars] cache.InvalidParamException: Failed Cache.Org operation for key 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': Invalid key: max key length is 50"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [51 chars] cache.InvalidParamException: Failed Cache.Org operation for key 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': Invalid key: max key length is 50"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [51 chars] cache.InvalidParamException: Failed Cache.Org operation for key 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': Invalid key: max key length is 50"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [51 chars] cache.InvalidParamException: Failed Cache.Org operation for key 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': Invalid key: max key length is 50"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [a-b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [a-b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [a-b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [a-b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [a b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [a b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [a b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [a b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [a_b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [a_b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [a_b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [a_b] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [A1] ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [A1] ok"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [A1] ok"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [A1] ok"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "put [ü] cache.InvalidParamException: Failed Cache.Org operation for key 'ü': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get [ü] cache.InvalidParamException: Failed Cache.Org operation for key 'ü': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains [ü] cache.InvalidParamException: Failed Cache.Org operation for key 'ü': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove [ü] cache.InvalidParamException: Failed Cache.Org operation for key 'ü': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null value cache.InvalidParamException: Value cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl null ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl 0 ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl 1 cache.Org.OrgCacheException: Failed Cache.Org.put() for key 'k': Organization Cache TTL, 1, below minimum allowed: 300 secs"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl 299 cache.Org.OrgCacheException: Failed Cache.Org.put() for key 'k': Organization Cache TTL, 299, below minimum allowed: 300 secs"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl 300 ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl 172800 ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl 172801 cache.Org.OrgCacheException: Failed Cache.Org.put() for key 'k': Organization Cache TTL, 172801, above maximum allowed: 172800 secs"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ttl -1 ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null visibility ok"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null immutable ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "get 0 keys 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "contains 0 keys 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "get 1 keys 1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "contains 1 keys 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "get 10 keys 10"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "contains 10 keys 10"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "get 11 keys cache.BulkApiKeysLimitExceededException: Failed Cache.Org get : the input keys size cannot be greater than 10"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "contains 11 keys cache.BulkApiKeysLimitExceededException: Failed Cache.Org contains : the input keys size cannot be greater than 10"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bad key in set cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "big value ok"
+    }
+  ],
+  "exception": null
+}

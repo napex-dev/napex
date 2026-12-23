@@ -1,0 +1,12 @@
+Account a = new Account(Name = 'x', NumberOfEmployees = 3);
+a.Description = null;
+System.debug(JSON.serialize(a));
+System.debug(JSON.serialize(a, true));
+insert a;
+System.debug(JSON.serialize(a).replace(a.Id, 'ID'));
+Contact c = new Contact(LastName = 'L');
+c.Account = new Account(Name = 'p');
+System.debug(JSON.serialize(c));
+System.debug(JSON.serialize(new List<Account>{ new Account(Name = 'q') }));
+Sb_Parent__c p = new Sb_Parent__c(Name = 'pp');
+System.debug(JSON.serialize(p));

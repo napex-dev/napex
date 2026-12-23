@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "new: iss null sub null aud null validity 300 claims null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "set: iss issuer sub subject aud audience validity 120 claims {a=1, b=two}"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "negative length -1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "payload keys (a, aud, b, exp, iat, iss, jti, nbf, sub) iss issuer sub subject aud audience a 1 b two"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "exp - iat -1 iat - nbf 30 jti length 36"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "payload of a new JWT {\"iat\":<time>,\"nbf\":<time>,\"exp\":<time>,\"jti\":\"<id>\"}"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "jws constructed true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "compact System.NoDataFoundException Data Not Available: The data you were trying to access could"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "compact null jwt System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "compact null cert System.NullPointerException The certificate cannot be null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "exchange constructed true grant urn:ietf:params:oauth:grant-type:jwt-bearer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "token System.NoDataFoundException Data Not Available: The data you were trying to access could"
+    }
+  ],
+  "exception": null
+}

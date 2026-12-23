@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "addErrorFailsTheTest",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Count must not be negative: []",
+      "stackTrace": "Class.Trg_Tests.addErrorFailsTheTest: line 21, column 1"
+    },
+    {
+      "name": "beforeInsertChangesAreSaved",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "uncaughtInTrigger",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Trg_Probe: execution of BeforeInsert\n\ncaused by: System.NullPointerException: Attempt to de-reference a null object\n\nClass.Trg_Handler.run: line 22, column 1\nTrigger.Trg_Probe: line 3, column 1: []",
+      "stackTrace": "Class.Trg_Tests.uncaughtInTrigger: line 15, column 1"
+    }
+  ]
+}

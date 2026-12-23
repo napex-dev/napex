@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "128 -> 16 bytes, 32 hex chars"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "192 -> 24 bytes, 48 hex chars"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "256 -> 32 bytes, 64 hex chars"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "44"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "0 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "64 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "127 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "129 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "255 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "257 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "512 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "-128 System.InvalidParameterValueException: Invalid size for AES key generation (must be 128, 192, or 256)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

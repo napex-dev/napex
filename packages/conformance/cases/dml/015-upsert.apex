@@ -1,0 +1,10 @@
+Account a = new Account(Name = 'Acme');
+upsert a;
+System.debug(a.Id != null);
+a.Name = 'Beta';
+Database.UpsertResult r = Database.upsert(a);
+System.debug(r.isCreated());
+System.debug(r.isSuccess());
+System.debug(r.getId() == a.Id);
+Database.UpsertResult n = Database.upsert(new Account(Name = 'New'));
+System.debug(n.isCreated());

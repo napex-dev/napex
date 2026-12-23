@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "count 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Role name=null dev=Sb_Role_One related=true prefix=00G email=null bosses=true sendEmail=false ownerIsOrg=true created=true sobjectType=Group"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "RoleAndSubordinatesInternal name=null dev=Sb_Role_One related=true prefix=00G email=null bosses=true sendEmail=false ownerIsOrg=true created=true sobjectType=Group"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type Role 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type RoleAndSubordinates 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type RoleAndSubordinatesInternal 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type Regular 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type Queue 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "by developer name 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "by developer name and Role 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "limit 1 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "single true"
+    }
+  ],
+  "exception": null
+}

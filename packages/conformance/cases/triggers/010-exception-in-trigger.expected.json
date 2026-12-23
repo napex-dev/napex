@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.DmlException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Trg_Probe: execution of BeforeInsert\n\ncaused by: Trg_Handler.TrgException: boom\n\nClass.Trg_Handler.run: line 19, column 1\nTrigger.Trg_Probe: line 3, column 1: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 3, column 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(B/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "(Database.Error[getFields=();getMessage=Trg_Probe: execution of BeforeInsert\n\ncaused by: Trg_Handler.TrgException: boom\n\nClass.Trg_Handler.run: line 19, column 1\nTrigger.Trg_Probe: line 3, column 1;getStatusCode=CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY;])"
+    }
+  ],
+  "exception": null
+}

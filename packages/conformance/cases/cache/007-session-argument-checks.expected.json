@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl null ok"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl 0 ok"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl 299 cache.Org.OrgCacheException: Failed Cache.Session.put() for key 'k': Session Cache TTL, 299, below minimum allowed: 300 secs"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl 300 ok"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl 28800 ok"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl 28801 cache.Org.OrgCacheException: Failed Cache.Session.put() for key 'k': Session Cache TTL, 28801, above maximum allowed: 28800 secs"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ttl 172800 cache.Org.OrgCacheException: Failed Cache.Session.put() for key 'k': Session Cache TTL, 172800, above maximum allowed: 28800 secs"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "get 10 keys 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "contains 10 keys 10"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "get 11 keys cache.BulkApiKeysLimitExceededException: Failed Cache.Session get : the input keys size cannot be greater than 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "contains 11 keys cache.BulkApiKeysLimitExceededException: Failed Cache.Session contains : the input keys size cannot be greater than 10"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "51 chars cache.InvalidParamException: Failed Cache.Session operation for key 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': Invalid key: max key length is 50"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null value cache.InvalidParamException: Value cannot be null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "umlaut cache.InvalidParamException: Failed Cache.Session operation for key 'ü': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "big value ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "sobject ok"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "list ok"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "map ok"
+    }
+  ],
+  "exception": null
+}

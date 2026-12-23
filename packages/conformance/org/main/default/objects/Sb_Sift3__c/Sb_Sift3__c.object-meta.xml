@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Lookups that each have one form of lookup filter (cases/dml/541-545).</description>
+    <label>Sb Sift3</label>
+    <pluralLabel>Sb Sift3s</pluralLabel>
+    <nameField>
+        <label>Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+    <fields><fullName>Flag__c</fullName><label>Flag</label><defaultValue>false</defaultValue><type>Checkbox</type></fields>
+    <fields><fullName>Other__c</fullName><label>Other</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Other</relationshipName><relationshipLabel>Sift3 Other</relationshipLabel></fields>
+    <fields><fullName>Also__c</fullName><label>Also</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Also</relationshipName><relationshipLabel>Sift3 Also</relationshipLabel></fields>
+    <fields><fullName>Note__c</fullName><label>Note</label><length>40</length><type>Text</type></fields>
+    <fields><fullName>Words__c</fullName><label>Words</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Words</relationshipName><relationshipLabel>Sift3 Words</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Code__c</field><operation>contains</operation><value>ab,cd</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Lacks__c</fullName><label>Lacks</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Lacks</relationshipName><relationshipLabel>Sift3 Lacks</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Code__c</field><operation>notContain</operation><value>ab,cd</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Unlike__c</fullName><label>Unlike</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Unlike</relationshipName><relationshipLabel>Sift3 Unlike</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Code__c</field><operation>notEqual</operation><value>ab,cd</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Typed__c</fullName><label>Typed</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Typed</relationshipName><relationshipLabel>Sift3 Typed</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.RecordType.Name</field><operation>equals</operation><value>Sb Gold Row</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Typedid__c</fullName><label>Typedid</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift3Typedid</relationshipName><relationshipLabel>Sift3 Typedid</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.RecordTypeId</field><operation>equals</operation><value>Sb Gold Row</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+</CustomObject>

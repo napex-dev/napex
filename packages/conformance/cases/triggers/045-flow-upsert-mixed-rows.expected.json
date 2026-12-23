@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "A result 0 created=false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "A result 1 created=true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "B fresh create=yes update=null both=yes"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "B old2 create=null update=yes both=yes"
+    }
+  ],
+  "exception": null
+}

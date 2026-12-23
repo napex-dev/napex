@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "action=hello args={}"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "hello"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "action=sum args={a=1, b=2}"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "action=null args=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "action=x args={k=null}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "x"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "action=boom args=null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: bad action"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "action=sum args=null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

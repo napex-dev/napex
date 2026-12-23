@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "noObjectAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 user mode System.SecurityException Access to entity 'Sb_Parent__c' denied | 2 plain System.SecurityException Access to entity 'Sb_Parent__c' denied | 3 system mode 1 | 4 insert as user System.SecurityException Access to entity 'Sb_Parent__c' denied | 5 database user mode System.SecurityException Access to entity 'Sb_Parent__c' denied | 6 describe accessible false createable false field false | 7 system mode insert System.SecurityException Access to entity 'Sb_Parent__c' denied | 8 database query user mode System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_UserModeAccess.noObjectAccess: line 26, column 1"
+    },
+    {
+      "name": "stripInaccessible",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: strip System.NoAccessException No access to entity",
+      "stackTrace": "External entry point\nClass.Tst_UserModeAccess.stripInaccessible: line 43, column 1"
+    }
+  ]
+}

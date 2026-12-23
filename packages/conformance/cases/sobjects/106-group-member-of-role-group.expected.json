@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ids true 011"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "member isGroup=true isUser=false Regular"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "member isGroup=true isUser=false Regular"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "members 2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "hop 1 true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "by member 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "member of role group itself 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "twice ok"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "user ok"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "members after 3"
+    }
+  ],
+  "exception": null
+}

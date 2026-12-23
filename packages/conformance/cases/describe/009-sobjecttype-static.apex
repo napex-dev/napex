@@ -1,0 +1,18 @@
+System.debug(SObjectType.Account.getName());
+System.debug(Schema.SObjectType.Account.getName());
+System.debug(SObjectType.Account.getLabel());
+System.debug(SObjectType.Account.isCustom());
+System.debug(SObjectType.Sb_Parent__c.getName());
+System.debug(SObjectType.Sb_Parent__c.isCustom());
+System.debug(SObjectType.Sb_Parent__c.getKeyPrefix().length());
+System.debug(SObjectType.Contact.getKeyPrefix());
+System.debug(SObjectType.account.getName());
+System.debug(SObjectType.Account.fields.Name.getLabel());
+System.debug(SObjectType.Account.fields.name.getName());
+System.debug(SObjectType.Account.fields.getMap().containsKey('industry'));
+System.debug(SObjectType.Sb_Parent__c.fields.Score__c.getLabel());
+System.debug(SObjectType.Sb_Child__c.fields.Parent__c.getRelationshipName());
+System.debug(SObjectType.Account.fields.Type.getPicklistValues().size());
+Schema.DescribeSObjectResult r = SObjectType.Account;
+System.debug(r.getSObjectType() == Account.SObjectType);
+System.debug(SObjectType.Account.getRecordTypeInfosByDeveloperName().keySet());

@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "plain contact=null roles=()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "given contact=a roles=(a:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "non primary contact=null roles=(b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "made primary contact=b roles=(b:true:null)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "year 2031"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "unprimary contact=null roles=(b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "deleted contact=null roles=()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "inserted primary contact=a roles=(a:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "second primary contact=b roles=(a:false:null, b:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "update ContactId contact=a roles=(a:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "set ContactId later contact=null roles=()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "roles deleted contact=null roles=()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "two primary in one insert contact=a roles=(a:true:null, b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "both updated unchanged contact=a roles=(a:true:null, b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "one of the two deleted contact=a roles=(a:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "two made primary in one update contact=b roles=(a:false:null, b:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a third primary later contact=b roles=(a:false:null, b:true:null, b:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "one of two primaries of a contact deleted contact=null roles=(a:false:null, b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "two primaries of a contact contact=b roles=(a:false:null, b:true:null, b:true:null, b:true:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "one of them made non primary contact=null roles=(a:false:null, b:false:null, b:false:null, b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "the other contact made primary contact=a roles=(a:true:null, a:true:null, b:false:null, b:false:null, b:false:null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a non primary role of the primary contact contact=a roles=(a:true:null, a:true:null, a:true:null, b:false:null, b:false:null, b:false:null)"
+    }
+  ],
+  "exception": null
+}

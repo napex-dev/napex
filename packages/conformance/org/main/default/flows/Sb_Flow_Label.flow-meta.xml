@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <formulas>
+        <name>labelFormula</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.Sb_Hello} &amp; &quot;!&quot;</expression>
+    </formulas>
+    <interviewLabel>Sb Flow Label {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Flow Label</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>$Label.Sb_Hello</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>labelText</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Make_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>label</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>labelText</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>[{!$Label.Sb_Hello}] [{!$Label.Sb_Format}] [{!labelFormula}]</text>
+    </textTemplates>
+</Flow>

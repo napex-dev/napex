@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "A System.IllegalArgumentException null is not a valid list."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "B System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "C System.ListException DML statement found null SObject at position 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "D 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "E null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "F null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "G System.NullPointerException Cannot set property saveAsActivity to NULL"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "H null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "I null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "J (null)"
+    }
+  ],
+  "exception": null
+}

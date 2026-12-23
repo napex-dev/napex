@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "allLevelToAUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: false INVALID_ACCESS_LEVEL  ()",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.allLevelToAUser: line 62, column 1"
+    },
+    {
+      "name": "everyoneInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: open Read true | readonly Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) (AccessLevel) | private Read true | open Edit true | readonly Edit true | private Edit true",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.everyoneInside: line 55, column 1"
+    },
+    {
+      "name": "internalUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: open Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Edit) (AccessLevel) | readonly Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) (AccessLevel) | private Read true | open Edit false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Edit, for organization with default level Edit) (AccessLevel) | readonly Edit true | private Edit true",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.internalUser: line 37, column 1"
+    },
+    {
+      "name": "owner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: open Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Edit) (AccessLevel) | readonly Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) (AccessLevel) | private Read false INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id () | open Edit false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Edit, for organization with default level Edit) (AccessLevel) | readonly Edit false INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id () | private Edit false INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id ()",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.owner: line 41, column 1"
+    },
+    {
+      "name": "publicGroup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: open Read true | readonly Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) (AccessLevel) | private Read true | open Edit true | readonly Edit true | private Edit true",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.publicGroup: line 45, column 1"
+    },
+    {
+      "name": "roleGroup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: open Read true | readonly Read false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) (AccessLevel) | private Read true | open Edit true | readonly Edit true | private Edit true",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.roleGroup: line 51, column 1"
+    },
+    {
+      "name": "updateDownToTheDefault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: false FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Read) (AccessLevel)",
+      "stackTrace": "External entry point\nClass.Tst_TrivialShares.updateDownToTheDefault: line 75, column 1"
+    }
+  ]
+}

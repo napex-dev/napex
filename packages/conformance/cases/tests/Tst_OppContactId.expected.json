@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "contactIdOnSave",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: One, One true null / Field is not writeable: Opportunity.ContactId",
+      "stackTrace": "Class.Tst_OppContactId.contactIdOnSave: line 58, column 1"
+    },
+    {
+      "name": "rolesMoveContactId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: none / none, One false null / One, One true null / Two, One false null, Two true null / none, One false null",
+      "stackTrace": "Class.Tst_OppContactId.rolesMoveContactId: line 41, column 1"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "This will not compile!!! -> System.FormulaValidationException: Syntax error. Extra will"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Name =  -> System.FormulaValidationException: Syntax error.  Found 'end of formula'"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UNKNOWNFUNCTION(Name) -> System.FormulaValidationException: Unknown function UNKNOWNFUNCTION. Check spelling."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NoSuchField__c = \"a\" -> System.FormulaValidationException: Could not access the following field: NoSuchField__c. Contact your administrator."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Name & 1 + -> System.FormulaValidationException: Syntax error.  Found 'end of formula'"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": " -> System.IllegalArgumentException: Formula text cannot be null or empty"
+    }
+  ],
+  "exception": null
+}

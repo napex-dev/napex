@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "size 2 id0 abc:def id1 x"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "keys {abc:def, x}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "empty string id  keys {}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "duplicate keys System.ListException Row with duplicate Id at index: 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "empty 0 {}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "valid {001000000000001AAA}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "single System.SObjectException Invalid field expr0 for AggregateResult"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "account arbitrary abc:def"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,178 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT BEFORE_INSERT Probe id=false account=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR BEFORE_INSERT account=true contact=true direct=true active=true id=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR AFTER_INSERT account=true contact=true direct=true active=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT AFTER_INSERT Probe id=true account=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT BEFORE_UPDATE Probe id=true account=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR BEFORE_UPDATE account=true contact=true direct=false active=true id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR AFTER_UPDATE account=true contact=true direct=false active=true id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR BEFORE_INSERT account=true contact=true direct=true active=true id=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR AFTER_INSERT account=true contact=true direct=true active=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT AFTER_UPDATE Probe id=true account=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT BEFORE_INSERT RefuseMe id=false account=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR BEFORE_INSERT account=true contact=true direct=true active=true id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT BEFORE_INSERT NoAccount id=false account=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT AFTER_INSERT NoAccount id=true account=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT BEFORE_UPDATE Probe id=true account=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR BEFORE_UPDATE account=true contact=true direct=false active=true id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR AFTER_UPDATE account=true contact=true direct=false active=true id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR BEFORE_UPDATE account=true contact=true direct=true active=true id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ACR AFTER_UPDATE account=true contact=true direct=true active=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT AFTER_UPDATE Probe id=true account=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CONTACT BEFORE_UPDATE Probe id=true account=false"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "1 insert: statements=1"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "1 relation: a1=true direct=true active=true roles=null created by me=true created=modified true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "2 after move: a1 direct=false active=true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "2 after move: a2 direct=true active=true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "3 refused: success=false FIELD_CUSTOM_VALIDATION_EXCEPTION | Contact refused by the relation."
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "3 contacts named RefuseMe: 0"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "4 no account: relations 0"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "5 move back: a1 direct=true active=true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "5 move back: a2 direct=false active=true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "6 account removed: success=false CANNOT_REPARENT_RECORD | Before you can make this contact private, you must remove its relationships to other accounts."
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "6 account removed: a1 direct=true active=true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "6 account removed: a2 direct=false active=true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "7 deleted contact: relations 0"
+    }
+  ],
+  "exception": null
+}

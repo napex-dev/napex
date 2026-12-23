@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Exc_AppException:[]: formatted"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Exc_AppException:[]: formatted"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Exc_AppException:[]: Script-thrown exception"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "ServiceException:[]: inner"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

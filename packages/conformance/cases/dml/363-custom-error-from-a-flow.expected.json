@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest rec System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop inner: note , score .. You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest rec #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop inner: note , score .. You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () id null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest rec rows 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "maker rec This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop caught: note , score .. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest field System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Note is wrong. You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest field #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Note is wrong. You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () id null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest field rows 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "maker field This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Note is wrong. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest multi System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Score is wrong. You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest multi #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Score is wrong. You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () id null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest multi rows 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "maker multi This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Score is wrong. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest a_rec System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop inner: note , score .. You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest a_rec #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop inner: note , score .. You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () id null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest a_rec rows 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "maker a_rec This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Stop caught: note , score .. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest a_multi System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Score is wrong. You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest a_multi #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [We can't save this record because the “Sb Stop Nest” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Score is wrong. You can look up ExceptionCode values in the SOAP API Developer Guide.] fields () id null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nest a_multi rows 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "maker a_multi This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: Score is wrong. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,15 @@
+Schema.DescribeSObjectResult d = Account.SObjectType.getDescribe();
+Map<String, Schema.SObjectField> m = d.fields.getMap();
+System.debug(m.containsKey('name'));
+System.debug(m.containsKey('Name'));
+System.debug(m.get('Name') == Account.Name);
+System.debug(m.get('name') == Account.Name);
+System.debug(m.get('nope'));
+System.debug(m.get(null));
+System.debug(m.size() > 10);
+System.debug(m.get('Type').getDescribe().getPicklistValues().size());
+Map<String, Schema.SObjectField> c = Sb_Parent__c.SObjectType.getDescribe().fields.getMap();
+System.debug(c.containsKey('score__c'));
+System.debug(c.get('Score__c').getDescribe().getLabel());
+System.debug(c.get('Score__c') == Sb_Parent__c.Score__c);
+System.debug(Sb_Child__c.SObjectType.getDescribe().fields.getMap().get('Parent__c').getDescribe().getReferenceTo()[0].getDescribe().getName());

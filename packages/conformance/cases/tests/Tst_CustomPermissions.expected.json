@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aUserOfAGroupHasThePermission",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: through the group true",
+      "stackTrace": "External entry point\nClass.Tst_CustomPermissions.aUserOfAGroupHasThePermission: line 38, column 1"
+    },
+    {
+      "name": "grantedThroughSetsAndGroups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: access Sb_Conformance/Regular/CustomPermission | access Sb_Group/Group/CustomPermission | components (Sb_Group>Sb_Conformance)",
+      "stackTrace": "External entry point\nClass.Tst_CustomPermissions.grantedThroughSetsAndGroups: line 26, column 1"
+    },
+    {
+      "name": "rowsOfACustomPermission",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: AsyncRequeue/Async Requeue/btcdev/false/Lets the user requeue failed async jobs from the record page timeline. Async.requeue() in Apex is not gated by this; only the UI action is./en_US | Sb_Perm/Sb Perm/null/false/null/en_US | count 1",
+      "stackTrace": "External entry point\nClass.Tst_CustomPermissions.rowsOfACustomPermission: line 11, column 1"
+    }
+  ]
+}

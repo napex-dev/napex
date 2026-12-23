@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).compareTo(new Version(1,2,4)) = -1"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Version(1,2,4).compareTo(new Version(1,2,3)) = 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).compareTo(new Version(1,2,3)) = 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Version(1,2).compareTo(new Version(1,2,0)) = 0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Version(1,2,0).compareTo(new Version(1,2)) = 0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Version(1,2).compareTo(new Version(1,2,1)) = 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Version(1,2,1).compareTo(new Version(1,2)) = 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).compareTo(new Version(1,2)) = 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Version(2,0).compareTo(new Version(1,9,9)) = 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Version(1,0).compareTo(new Version(2,0)) = -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "new Version(1,3).compareTo(new Version(1,10)) = -7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "new Version(10,0).compareTo(new Version(9,0)) = 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new Version(1,2) == new Version(1,2,0) = true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "new Version(1,2) == new Version(1,2) = true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "new Version(1,2).equals(new Version(1,2,0)) = true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new Version(1,2).hashCode() = 862544"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "new Version(1,2,0).hashCode() = 31914128"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).hashCode() = 31914239"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "new Version(0,0).hashCode() = 861101"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "new Version(0,0,0).hashCode() = 31860737"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "new Version(1,0).hashCode() = 862470"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "new Version(0,1).hashCode() = 861138"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "new Version(0,0,1).hashCode() = 31860774"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "new Version(2,0).hashCode() = 863839"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "new Version(3,4,5).hashCode() = 32018357"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "new Version(100,200,300).hashCode() = 37210937"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "new Version(2147483647,2147483647,2147483647).hashCode() = -2115674970"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "new Set<Version>{new Version(1,2), new Version(1,2,0)}.size() = 2"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "new Map<Version, Integer>{new Version(1,2) => 1}.get(new Version(1,2,0)) = null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "new Version(1,2).equals(new Version(1,2,1)) = true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "new Version(1,2,1).equals(new Version(1,2)) = true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).equals(new Version(1,2,4)) = false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "new Version(1,2) == new Version(1,2,1) = true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "new Version(5,0).compareTo(new Version(1,0)) = 4"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "new Version(1,9).compareTo(new Version(1,2)) = 7"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "new Version(1,2,9).compareTo(new Version(1,2,2)) = 7"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "new Version(2147483647,0).compareTo(new Version(0,0)) = 2147483647"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "new Version(0,0).compareTo(new Version(2147483647,0)) = -2147483647"
+    }
+  ],
+  "exception": null
+}

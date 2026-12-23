@@ -1,0 +1,178 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "START_OBJECT name=null text={"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT name=a text=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "START_OBJECT name=b text={"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "START_ARRAY name=x text=["
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT name=null text=1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT name=null text=2"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "START_OBJECT name=null text={"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT name=y text=3"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "END_OBJECT name=null text=}"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "END_ARRAY name=x text=]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT name=z text=4"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "END_OBJECT name=b text=}"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "VALUE_STRING name=c text=end"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "END_OBJECT name=null text=}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "START_OBJECT b"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "END_OBJECT b"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_NAME c"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "VALUE_STRING c"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "FIELD_NAME"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "VALUE_NUMBER_INT"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "START_ARRAY"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "START_OBJECT"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "END_OBJECT"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "FIELD_NAME has=true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "null has=false name=a"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "FIELD_NAME b"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "null has=false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "END_OBJECT"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "START_ARRAY"
+    }
+  ],
+  "exception": null
+}

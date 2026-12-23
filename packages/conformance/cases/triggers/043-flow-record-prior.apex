@@ -1,0 +1,13 @@
+List<String> out = new List<String>();
+Sb_Entry__c a = new Sb_Entry__c(Name = 'a', Status__c = 's1');
+insert a;
+out.add('A insert prior=' + [SELECT PriorSeen__c FROM Sb_Entry__c WHERE Id = :a.Id].PriorSeen__c);
+update new Sb_Entry__c(Id = a.Id, Status__c = 's2');
+out.add('B update prior=' + [SELECT PriorSeen__c FROM Sb_Entry__c WHERE Id = :a.Id].PriorSeen__c);
+update new Sb_Entry__c(Id = a.Id, Status__c = 's3');
+out.add('C update prior=' + [SELECT PriorSeen__c FROM Sb_Entry__c WHERE Id = :a.Id].PriorSeen__c);
+Sb_Entry__c b = new Sb_Entry__c(Name = 'b', Status__c = 'b1');
+insert b;
+update new List<Sb_Entry__c>{ new Sb_Entry__c(Id = a.Id, Status__c = 'a4'), new Sb_Entry__c(Id = b.Id, Status__c = 'b2') };
+for (Sb_Entry__c x : [SELECT Name, Status__c, PriorSeen__c FROM Sb_Entry__c ORDER BY Name]) out.add('D bulk ' + x.Name + ' ' + x.Status__c + ' prior=' + x.PriorSeen__c);
+for (String s : out) System.debug(s);

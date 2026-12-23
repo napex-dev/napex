@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "inserted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 admin System Administrator owned true active true | 2 standard Standard User owned true active true | 3 admins 1 | 4 after change Standard User owned true active true | 5 after deactivation Standard User owned true active true",
+      "stackTrace": "External entry point\nClass.Tst_ProfileAssignment.inserted: line 38, column 1"
+    },
+    {
+      "name": "profileChanged",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: rows 1 same row false admins 0",
+      "stackTrace": "External entry point\nClass.Tst_ProfileAssignment.profileChanged: line 61, column 1"
+    },
+    {
+      "name": "rolledBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: assigned after rollback []",
+      "stackTrace": "External entry point\nClass.Tst_ProfileAssignment.rolledBack: line 71, column 1"
+    },
+    {
+      "name": "unsavedRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 has id true same true | 2 assigned System Administrator owned true active true | 3 admins 1",
+      "stackTrace": "External entry point\nClass.Tst_ProfileAssignment.unsavedRunAs: line 50, column 1"
+    }
+  ]
+}

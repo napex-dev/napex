@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "setCreatedDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "setCreatedDateBadId",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "setCreatedDateNull",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "setCreatedDateNullDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "setCreatedDateOnChildAndFuture",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

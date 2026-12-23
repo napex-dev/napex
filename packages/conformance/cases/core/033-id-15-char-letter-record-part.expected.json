@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001x000xxx35tPN -> 001x000xxx35tPNAAY type Account"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "0124H000000Qkzl -> 0124H000000QkzlQAC type RecordType"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001000000000001 -> 001000000000001AAA type Account"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001AbCdEfGhIjKl System.StringException Invalid id: 001AbCdEfGhIjKl"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001zzzzzzzzzzzz System.StringException Invalid id: 001zzzzzzzzzzzz"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "0014H00002abcDE -> 0014H00002abcDEQAY type Account"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001x000xxx35tPNAAA -> 001x000xxx35tPNAAA type Account"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001x000xxx35tP System.StringException Invalid id: 001x000xxx35tP"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "put 001x000xxx35tPNAAY"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "valueOf 001x000xxx35tPNAAY"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "instanceof Id true"
+    }
+  ],
+  "exception": null
+}

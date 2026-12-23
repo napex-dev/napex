@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <interviewLabel>Sb Upd Logic {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Upd Logic</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Logic</name>
+        <label>Update Logic</label>
+        <locationX>176</locationX>
+        <locationY>187</locationY>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ult</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>a</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>b</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Note__c</field>
+            <value>
+                <stringValue>upd</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Logic</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>updlogic</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

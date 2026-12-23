@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "known 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "case 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "unknown System.SObjectException Invalid aggregate relationship Nope__r for Sb_Parent__c"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "field System.SObjectException Invalid aggregate relationship Name for Sb_Parent__c"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "not queried System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Sb_Parent__c.Children__r"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "getSObject unknown System.SObjectException Invalid relationship Nope__r for Sb_Parent__c"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "getSObject null System.NullPointerException Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

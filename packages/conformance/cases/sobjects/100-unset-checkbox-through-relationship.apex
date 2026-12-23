@@ -1,0 +1,15 @@
+List<String> out = new List<String>();
+Sb_Parent__c p = new Sb_Parent__c(Name = 'P', Score__c = 1);
+insert p;
+Sb_Child__c c = new Sb_Child__c(Parent__c = p.Id);
+insert c;
+Sb_Child__c r = [SELECT Id, Parent__r.Active__c, Parent__r.Score__c FROM Sb_Child__c WHERE Id = :c.Id];
+out.add('through relationship ' + r.Parent__r.Active__c + ' ' + (r.Parent__r.Active__c == false));
+out.add('dynamic ' + ((Sb_Child__c) Database.query('SELECT Parent__r.Active__c FROM Sb_Child__c')[0]).Parent__r.Active__c);
+p.Active__c = true;
+update p;
+out.add('after update ' + [SELECT Parent__r.Active__c FROM Sb_Child__c][0].Parent__r.Active__c);
+out.add('where ' + [SELECT COUNT() FROM Sb_Child__c WHERE Parent__r.Active__c = true] + ' ' + [SELECT COUNT() FROM Sb_Child__c WHERE Parent__r.Active__c = false]);
+Sb_Parent__c q = [SELECT Id, Active__c, (SELECT Id FROM Children__r) FROM Sb_Parent__c];
+out.add('parent ' + q.Active__c);
+for (String s : out) System.debug(s);

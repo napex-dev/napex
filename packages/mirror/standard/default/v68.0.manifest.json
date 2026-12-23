@@ -1,0 +1,5770 @@
+{
+  "variant": "default",
+  "apiVersion": "68.0",
+  "builtAt": "2026-12-20T17:38:48.397Z",
+  "settings": {
+    "personAccounts": false,
+    "multiCurrency": false,
+    "enhancedEmail": true,
+    "contactsToMultipleAccounts": false,
+    "productSchedules": false
+  },
+  "objects": [
+    {
+      "name": "AcceptedEventRelation",
+      "fields": 13
+    },
+    {
+      "name": "Account",
+      "fields": 65
+    },
+    {
+      "name": "AccountChangeEvent",
+      "fields": 124
+    },
+    {
+      "name": "AccountCleanInfo",
+      "fields": 115
+    },
+    {
+      "name": "AccountCleanInfoChangeEvent",
+      "fields": 118
+    },
+    {
+      "name": "AccountContactRole",
+      "fields": 11
+    },
+    {
+      "name": "AccountContactRoleChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "AccountFeed",
+      "fields": 17
+    },
+    {
+      "name": "AccountHistory",
+      "fields": 15
+    },
+    {
+      "name": "AccountPartner",
+      "fields": 13
+    },
+    {
+      "name": "AccountShare",
+      "fields": 11
+    },
+    {
+      "name": "ActionLinkGroupTemplate",
+      "fields": 16
+    },
+    {
+      "name": "ActionLinkTemplate",
+      "fields": 21
+    },
+    {
+      "name": "ActiveFeatureLicenseMetric",
+      "fields": 7
+    },
+    {
+      "name": "ActivePermSetLicenseMetric",
+      "fields": 9
+    },
+    {
+      "name": "ActiveProfileMetric",
+      "fields": 7
+    },
+    {
+      "name": "ActivityFieldHistory",
+      "fields": 19
+    },
+    {
+      "name": "ActivityHistory",
+      "fields": 36
+    },
+    {
+      "name": "ActorReactiveAskRespEvent",
+      "fields": 5
+    },
+    {
+      "name": "AdditionalNumber",
+      "fields": 11
+    },
+    {
+      "name": "Address",
+      "fields": 25
+    },
+    {
+      "name": "AddressChangeEvent",
+      "fields": 31
+    },
+    {
+      "name": "AddressHistory",
+      "fields": 15
+    },
+    {
+      "name": "AggregateResult",
+      "fields": 1
+    },
+    {
+      "name": "AIApplication",
+      "fields": 17
+    },
+    {
+      "name": "AIApplicationConfig",
+      "fields": 19
+    },
+    {
+      "name": "AIInsightAction",
+      "fields": 13
+    },
+    {
+      "name": "AIInsightFeedback",
+      "fields": 14
+    },
+    {
+      "name": "AIInsightReason",
+      "fields": 21
+    },
+    {
+      "name": "AIInsightValue",
+      "fields": 18
+    },
+    {
+      "name": "AiJobRun",
+      "fields": 22
+    },
+    {
+      "name": "AiJobRunShare",
+      "fields": 8
+    },
+    {
+      "name": "AIPredictionEvent",
+      "fields": 10
+    },
+    {
+      "name": "AIRecordInsight",
+      "fields": 22
+    },
+    {
+      "name": "AlternativePaymentMethod",
+      "fields": 47
+    },
+    {
+      "name": "AlternativePaymentMethodShare",
+      "fields": 8
+    },
+    {
+      "name": "AnalyticsTaskStatusEvent",
+      "fields": 18
+    },
+    {
+      "name": "AnalyticsUserAttrFuncTkn",
+      "fields": 14
+    },
+    {
+      "name": "AnalyticsUserAttrFuncTknShare",
+      "fields": 8
+    },
+    {
+      "name": "Announcement",
+      "fields": 12
+    },
+    {
+      "name": "ApexClass",
+      "fields": 19
+    },
+    {
+      "name": "ApexComponent",
+      "fields": 16
+    },
+    {
+      "name": "ApexEmailNotification",
+      "fields": 9
+    },
+    {
+      "name": "ApexLog",
+      "fields": 17
+    },
+    {
+      "name": "ApexPage",
+      "fields": 20
+    },
+    {
+      "name": "ApexPageInfo",
+      "fields": 10
+    },
+    {
+      "name": "ApexTestQueueItem",
+      "fields": 10
+    },
+    {
+      "name": "ApexTestResult",
+      "fields": 17
+    },
+    {
+      "name": "ApexTestResultLimits",
+      "fields": 20
+    },
+    {
+      "name": "ApexTestRunResult",
+      "fields": 22
+    },
+    {
+      "name": "ApexTestSuite",
+      "fields": 8
+    },
+    {
+      "name": "ApexTrigger",
+      "fields": 28
+    },
+    {
+      "name": "ApexTypeImplementor",
+      "fields": 9
+    },
+    {
+      "name": "ApiAnomalyEvent",
+      "fields": 22
+    },
+    {
+      "name": "ApiAnomalyEventStore",
+      "fields": 26
+    },
+    {
+      "name": "ApiAnomalyEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApiEvent",
+      "fields": 36
+    },
+    {
+      "name": "ApiEventStream",
+      "fields": 39
+    },
+    {
+      "name": "ApiPrtcPolicyChangeEvent",
+      "fields": 7
+    },
+    {
+      "name": "AppAnalyticsQueryRequest",
+      "fields": 24
+    },
+    {
+      "name": "AppDefinition",
+      "fields": 20
+    },
+    {
+      "name": "AppExtension",
+      "fields": 14
+    },
+    {
+      "name": "AppExtensionChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "AppMenuItem",
+      "fields": 38
+    },
+    {
+      "name": "AppointmentTopicTimeSlot",
+      "fields": 13
+    },
+    {
+      "name": "AppointmentTopicTimeSlotFeed",
+      "fields": 17
+    },
+    {
+      "name": "AppointmentTopicTimeSlotHistory",
+      "fields": 15
+    },
+    {
+      "name": "ApprovalSubmission",
+      "fields": 18
+    },
+    {
+      "name": "ApprovalSubmissionDetail",
+      "fields": 18
+    },
+    {
+      "name": "ApprovalSubmissionDetailFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApprovalSubmissionDetailHistory",
+      "fields": 15
+    },
+    {
+      "name": "ApprovalSubmissionFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApprovalSubmissionHistory",
+      "fields": 15
+    },
+    {
+      "name": "ApprovalSubmissionShare",
+      "fields": 8
+    },
+    {
+      "name": "ApprovalWorkItem",
+      "fields": 22
+    },
+    {
+      "name": "ApprovalWorkItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApprovalWorkItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ApprovalWorkItemShare",
+      "fields": 8
+    },
+    {
+      "name": "AppTabMember",
+      "fields": 6
+    },
+    {
+      "name": "ApptBundleAggrDurDnscale",
+      "fields": 15
+    },
+    {
+      "name": "ApptBundleAggrDurDnscaleFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundleAggrPolicy",
+      "fields": 24
+    },
+    {
+      "name": "ApptBundleAggrPolicyFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundleConfig",
+      "fields": 21
+    },
+    {
+      "name": "ApptBundleConfigFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundleConfigHistory",
+      "fields": 15
+    },
+    {
+      "name": "ApptBundleConfigShare",
+      "fields": 8
+    },
+    {
+      "name": "ApptBundlePolicy",
+      "fields": 22
+    },
+    {
+      "name": "ApptBundlePolicyFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundlePolicyShare",
+      "fields": 8
+    },
+    {
+      "name": "ApptBundlePolicySvcTerr",
+      "fields": 12
+    },
+    {
+      "name": "ApptBundlePolicySvcTerrFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundlePropagatePolicy",
+      "fields": 20
+    },
+    {
+      "name": "ApptBundlePropagatePolicyFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundleRestrictPolicy",
+      "fields": 16
+    },
+    {
+      "name": "ApptBundleRestrictPolicyFeed",
+      "fields": 17
+    },
+    {
+      "name": "ApptBundleSortPolicy",
+      "fields": 15
+    },
+    {
+      "name": "ApptBundleSortPolicyFeed",
+      "fields": 17
+    },
+    {
+      "name": "AppUsageAssignment",
+      "fields": 10
+    },
+    {
+      "name": "Asset",
+      "fields": 68
+    },
+    {
+      "name": "AssetAccountParticipant",
+      "fields": 17
+    },
+    {
+      "name": "AssetAccountParticipantChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "AssetAccountParticipantFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssetAccountParticipantHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssetAction",
+      "fields": 38
+    },
+    {
+      "name": "AssetActionSource",
+      "fields": 21
+    },
+    {
+      "name": "AssetAttribute",
+      "fields": 11
+    },
+    {
+      "name": "AssetAttributeChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "AssetChangeEvent",
+      "fields": 78
+    },
+    {
+      "name": "AssetContactParticipant",
+      "fields": 17
+    },
+    {
+      "name": "AssetContactParticipantChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "AssetContactParticipantFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssetContactParticipantHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssetDowntimePeriod",
+      "fields": 16
+    },
+    {
+      "name": "AssetDowntimePeriodFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssetDowntimePeriodHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssetFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssetHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssetRelationship",
+      "fields": 15
+    },
+    {
+      "name": "AssetRelationshipChangeEvent",
+      "fields": 21
+    },
+    {
+      "name": "AssetRelationshipFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssetRelationshipHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssetShare",
+      "fields": 8
+    },
+    {
+      "name": "AssetStatePeriod",
+      "fields": 22
+    },
+    {
+      "name": "AssetStatePeriodAttribute",
+      "fields": 12
+    },
+    {
+      "name": "AssetTokenEvent",
+      "fields": 15
+    },
+    {
+      "name": "AssetWarranty",
+      "fields": 25
+    },
+    {
+      "name": "AssetWarrantyChangeEvent",
+      "fields": 26
+    },
+    {
+      "name": "AssetWarrantyFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssetWarrantyHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssignedResource",
+      "fields": 16
+    },
+    {
+      "name": "AssignedResourceChangeEvent",
+      "fields": 33
+    },
+    {
+      "name": "AssignedResourceFeed",
+      "fields": 17
+    },
+    {
+      "name": "AssignedResourceHistory",
+      "fields": 15
+    },
+    {
+      "name": "AssignmentRule",
+      "fields": 10
+    },
+    {
+      "name": "AssociatedLocation",
+      "fields": 15
+    },
+    {
+      "name": "AssociatedLocationChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "AssociatedLocationHistory",
+      "fields": 15
+    },
+    {
+      "name": "AsyncApexJob",
+      "fields": 18
+    },
+    {
+      "name": "AsyncOperationEvent",
+      "fields": 7
+    },
+    {
+      "name": "AsyncOperationLog",
+      "fields": 24
+    },
+    {
+      "name": "AsyncOperationStatus",
+      "fields": 8
+    },
+    {
+      "name": "AsyncThirdPartyPaymentGatewayEvent",
+      "fields": 17
+    },
+    {
+      "name": "AttachedContentDocument",
+      "fields": 17
+    },
+    {
+      "name": "Attachment",
+      "fields": 20
+    },
+    {
+      "name": "AttributeDefinition",
+      "fields": 21
+    },
+    {
+      "name": "AttributeDefinitionChangeEvent",
+      "fields": 26
+    },
+    {
+      "name": "AttributeDefinitionFeed",
+      "fields": 17
+    },
+    {
+      "name": "AttributeDefinitionHistory",
+      "fields": 15
+    },
+    {
+      "name": "AttributeDefinitionShare",
+      "fields": 8
+    },
+    {
+      "name": "AttributePicklist",
+      "fields": 15
+    },
+    {
+      "name": "AttributePicklistChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "AttributePicklistFeed",
+      "fields": 17
+    },
+    {
+      "name": "AttributePicklistHistory",
+      "fields": 15
+    },
+    {
+      "name": "AttributePicklistShare",
+      "fields": 8
+    },
+    {
+      "name": "AttributePicklistValue",
+      "fields": 18
+    },
+    {
+      "name": "AttributePicklistValueChangeEvent",
+      "fields": 22
+    },
+    {
+      "name": "AttributePicklistValueFeed",
+      "fields": 17
+    },
+    {
+      "name": "AttributePicklistValueHistory",
+      "fields": 15
+    },
+    {
+      "name": "AuraDefinition",
+      "fields": 12
+    },
+    {
+      "name": "AuraDefinitionBundle",
+      "fields": 16
+    },
+    {
+      "name": "AuraDefinitionBundleInfo",
+      "fields": 6
+    },
+    {
+      "name": "AuraDefinitionInfo",
+      "fields": 10
+    },
+    {
+      "name": "AuthConfig",
+      "fields": 21
+    },
+    {
+      "name": "AuthConfigProviders",
+      "fields": 9
+    },
+    {
+      "name": "AuthorizationForm",
+      "fields": 16
+    },
+    {
+      "name": "AuthorizationFormChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "AuthorizationFormConsent",
+      "fields": 19
+    },
+    {
+      "name": "AuthorizationFormConsentChangeEvent",
+      "fields": 24
+    },
+    {
+      "name": "AuthorizationFormConsentHistory",
+      "fields": 15
+    },
+    {
+      "name": "AuthorizationFormConsentShare",
+      "fields": 8
+    },
+    {
+      "name": "AuthorizationFormDataUse",
+      "fields": 13
+    },
+    {
+      "name": "AuthorizationFormDataUseChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "AuthorizationFormDataUseHistory",
+      "fields": 15
+    },
+    {
+      "name": "AuthorizationFormDataUseShare",
+      "fields": 8
+    },
+    {
+      "name": "AuthorizationFormHistory",
+      "fields": 15
+    },
+    {
+      "name": "AuthorizationFormShare",
+      "fields": 8
+    },
+    {
+      "name": "AuthorizationFormText",
+      "fields": 17
+    },
+    {
+      "name": "AuthorizationFormTextChangeEvent",
+      "fields": 22
+    },
+    {
+      "name": "AuthorizationFormTextFeed",
+      "fields": 17
+    },
+    {
+      "name": "AuthorizationFormTextHistory",
+      "fields": 15
+    },
+    {
+      "name": "AuthProvider",
+      "fields": 58
+    },
+    {
+      "name": "AuthProvParamFwdAllowlist",
+      "fields": 10
+    },
+    {
+      "name": "AuthSession",
+      "fields": 17
+    },
+    {
+      "name": "BackgroundOperation",
+      "fields": 27
+    },
+    {
+      "name": "BatchApexErrorEvent",
+      "fields": 12
+    },
+    {
+      "name": "BrandingSet",
+      "fields": 16
+    },
+    {
+      "name": "BrandingSetProperty",
+      "fields": 10
+    },
+    {
+      "name": "BrandTemplate",
+      "fields": 13
+    },
+    {
+      "name": "BriefcaseAssignment",
+      "fields": 9
+    },
+    {
+      "name": "BriefcaseAssignmentChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "BriefcaseDefinition",
+      "fields": 20
+    },
+    {
+      "name": "BriefcaseDefinitionChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "BriefcaseRule",
+      "fields": 19
+    },
+    {
+      "name": "BriefcaseRuleFilter",
+      "fields": 13
+    },
+    {
+      "name": "BrowserPolicyViolation",
+      "fields": 14
+    },
+    {
+      "name": "BulkApiResultEvent",
+      "fields": 19
+    },
+    {
+      "name": "BulkApiResultEventStore",
+      "fields": 18
+    },
+    {
+      "name": "BusinessBrand",
+      "fields": 13
+    },
+    {
+      "name": "BusinessBrandChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "BusinessBrandShare",
+      "fields": 8
+    },
+    {
+      "name": "BusinessHours",
+      "fields": 26
+    },
+    {
+      "name": "BusinessProcess",
+      "fields": 17
+    },
+    {
+      "name": "Calendar",
+      "fields": 10
+    },
+    {
+      "name": "CalendarView",
+      "fields": 20
+    },
+    {
+      "name": "CalendarViewChangeEvent",
+      "fields": 28
+    },
+    {
+      "name": "CalendarViewShare",
+      "fields": 8
+    },
+    {
+      "name": "CallCenter",
+      "fields": 13
+    },
+    {
+      "name": "CallCoachingMediaProvider",
+      "fields": 10
+    },
+    {
+      "name": "Campaign",
+      "fields": 45
+    },
+    {
+      "name": "CampaignChangeEvent",
+      "fields": 67
+    },
+    {
+      "name": "CampaignFeed",
+      "fields": 17
+    },
+    {
+      "name": "CampaignHistory",
+      "fields": 15
+    },
+    {
+      "name": "CampaignMember",
+      "fields": 37
+    },
+    {
+      "name": "CampaignMemberChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "CampaignMemberStatus",
+      "fields": 12
+    },
+    {
+      "name": "CampaignMemberStatusChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "CampaignShare",
+      "fields": 8
+    },
+    {
+      "name": "CardPaymentMethod",
+      "fields": 57
+    },
+    {
+      "name": "Case",
+      "fields": 53
+    },
+    {
+      "name": "CaseChangeEvent",
+      "fields": 50
+    },
+    {
+      "name": "CaseComment",
+      "fields": 28
+    },
+    {
+      "name": "CaseContactRole",
+      "fields": 11
+    },
+    {
+      "name": "CaseFeed",
+      "fields": 17
+    },
+    {
+      "name": "CaseHistory",
+      "fields": 15
+    },
+    {
+      "name": "CaseHistory2",
+      "fields": 9
+    },
+    {
+      "name": "CaseHistory2ChangeEvent",
+      "fields": 10
+    },
+    {
+      "name": "CaseMilestone",
+      "fields": 28
+    },
+    {
+      "name": "CaseShare",
+      "fields": 8
+    },
+    {
+      "name": "CaseSolution",
+      "fields": 7
+    },
+    {
+      "name": "CaseStatus",
+      "fields": 11
+    },
+    {
+      "name": "CaseTeamMember",
+      "fields": 11
+    },
+    {
+      "name": "CaseTeamRole",
+      "fields": 9
+    },
+    {
+      "name": "CaseTeamTemplate",
+      "fields": 8
+    },
+    {
+      "name": "CaseTeamTemplateMember",
+      "fields": 9
+    },
+    {
+      "name": "CaseTeamTemplateRecord",
+      "fields": 6
+    },
+    {
+      "name": "CategoryData",
+      "fields": 9
+    },
+    {
+      "name": "CategoryNode",
+      "fields": 11
+    },
+    {
+      "name": "ChatRetirementRdyMetrics",
+      "fields": 30
+    },
+    {
+      "name": "ChatterActivity",
+      "fields": 8
+    },
+    {
+      "name": "ChatterExtension",
+      "fields": 21
+    },
+    {
+      "name": "ChatterExtensionConfig",
+      "fields": 11
+    },
+    {
+      "name": "ClientBrowser",
+      "fields": 6
+    },
+    {
+      "name": "CollaborationGroup",
+      "fields": 30
+    },
+    {
+      "name": "CollaborationGroupFeed",
+      "fields": 17
+    },
+    {
+      "name": "CollaborationGroupMember",
+      "fields": 11
+    },
+    {
+      "name": "CollaborationGroupMemberRequest",
+      "fields": 10
+    },
+    {
+      "name": "CollaborationGroupRecord",
+      "fields": 9
+    },
+    {
+      "name": "CollaborationGroupRecordChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "CollaborationInvitation",
+      "fields": 13
+    },
+    {
+      "name": "CollaborationRoom",
+      "fields": 15
+    },
+    {
+      "name": "ColorDefinition",
+      "fields": 6
+    },
+    {
+      "name": "CombinedAttachment",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscription",
+      "fields": 14
+    },
+    {
+      "name": "CommSubscriptionChangeEvent",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscriptionChannelType",
+      "fields": 16
+    },
+    {
+      "name": "CommSubscriptionChannelTypeChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "CommSubscriptionChannelTypeFeed",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscriptionChannelTypeHistory",
+      "fields": 15
+    },
+    {
+      "name": "CommSubscriptionChannelTypeShare",
+      "fields": 8
+    },
+    {
+      "name": "CommSubscriptionConsent",
+      "fields": 25
+    },
+    {
+      "name": "CommSubscriptionConsentChangeEvent",
+      "fields": 27
+    },
+    {
+      "name": "CommSubscriptionConsentFeed",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscriptionConsentHistory",
+      "fields": 15
+    },
+    {
+      "name": "CommSubscriptionConsentShare",
+      "fields": 8
+    },
+    {
+      "name": "CommSubscriptionFeed",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscriptionHistory",
+      "fields": 15
+    },
+    {
+      "name": "CommSubscriptionShare",
+      "fields": 8
+    },
+    {
+      "name": "CommSubscriptionTiming",
+      "fields": 16
+    },
+    {
+      "name": "CommSubscriptionTimingChangeEvent",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscriptionTimingFeed",
+      "fields": 17
+    },
+    {
+      "name": "CommSubscriptionTimingHistory",
+      "fields": 15
+    },
+    {
+      "name": "Community",
+      "fields": 10
+    },
+    {
+      "name": "ConcurLongRunApexErrEvent",
+      "fields": 16
+    },
+    {
+      "name": "ConferenceNumber",
+      "fields": 13
+    },
+    {
+      "name": "ConferenceNumberChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ConnectedApplication",
+      "fields": 38
+    },
+    {
+      "name": "ConsumptionRate",
+      "fields": 15
+    },
+    {
+      "name": "ConsumptionRateHistory",
+      "fields": 15
+    },
+    {
+      "name": "ConsumptionSchedule",
+      "fields": 20
+    },
+    {
+      "name": "ConsumptionScheduleFeed",
+      "fields": 17
+    },
+    {
+      "name": "ConsumptionScheduleHistory",
+      "fields": 15
+    },
+    {
+      "name": "ConsumptionScheduleShare",
+      "fields": 8
+    },
+    {
+      "name": "Contact",
+      "fields": 70
+    },
+    {
+      "name": "ContactChangeEvent",
+      "fields": 81
+    },
+    {
+      "name": "ContactCleanInfo",
+      "fields": 56
+    },
+    {
+      "name": "ContactCleanInfoChangeEvent",
+      "fields": 59
+    },
+    {
+      "name": "ContactFeed",
+      "fields": 17
+    },
+    {
+      "name": "ContactHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContactPointAddress",
+      "fields": 33
+    },
+    {
+      "name": "ContactPointAddressChangeEvent",
+      "fields": 60
+    },
+    {
+      "name": "ContactPointAddressHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContactPointAddressShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactPointConsent",
+      "fields": 24
+    },
+    {
+      "name": "ContactPointConsentChangeEvent",
+      "fields": 23
+    },
+    {
+      "name": "ContactPointConsentHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContactPointConsentShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactPointEmail",
+      "fields": 25
+    },
+    {
+      "name": "ContactPointEmailChangeEvent",
+      "fields": 25
+    },
+    {
+      "name": "ContactPointEmailHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContactPointEmailShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactPointOttSvc",
+      "fields": 32
+    },
+    {
+      "name": "ContactPointOttSvcShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactPointPhone",
+      "fields": 30
+    },
+    {
+      "name": "ContactPointPhoneChangeEvent",
+      "fields": 30
+    },
+    {
+      "name": "ContactPointPhoneHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContactPointPhoneShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactPointTypeConsent",
+      "fields": 24
+    },
+    {
+      "name": "ContactPointTypeConsentChangeEvent",
+      "fields": 24
+    },
+    {
+      "name": "ContactPointTypeConsentHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContactPointTypeConsentShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactRequest",
+      "fields": 19
+    },
+    {
+      "name": "ContactRequestShare",
+      "fields": 8
+    },
+    {
+      "name": "ContactShare",
+      "fields": 8
+    },
+    {
+      "name": "ContentAsset",
+      "fields": 14
+    },
+    {
+      "name": "ContentBody",
+      "fields": 2
+    },
+    {
+      "name": "ContentDistribution",
+      "fields": 28
+    },
+    {
+      "name": "ContentDistributionView",
+      "fields": 9
+    },
+    {
+      "name": "ContentDocument",
+      "fields": 29
+    },
+    {
+      "name": "ContentDocumentChangeEvent",
+      "fields": 29
+    },
+    {
+      "name": "ContentDocumentFeed",
+      "fields": 17
+    },
+    {
+      "name": "ContentDocumentHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContentDocumentLink",
+      "fields": 7
+    },
+    {
+      "name": "ContentDocumentLinkChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "ContentDocumentSubscription",
+      "fields": 7
+    },
+    {
+      "name": "ContentFolder",
+      "fields": 10
+    },
+    {
+      "name": "ContentFolderChangeEvent",
+      "fields": 24
+    },
+    {
+      "name": "ContentFolderItem",
+      "fields": 14
+    },
+    {
+      "name": "ContentFolderLink",
+      "fields": 5
+    },
+    {
+      "name": "ContentFolderMember",
+      "fields": 9
+    },
+    {
+      "name": "ContentNotification",
+      "fields": 8
+    },
+    {
+      "name": "ContentTagSubscription",
+      "fields": 3
+    },
+    {
+      "name": "ContentTaxonomy",
+      "fields": 10
+    },
+    {
+      "name": "ContentTaxonomyRelatedTerm",
+      "fields": 9
+    },
+    {
+      "name": "ContentTaxonomyTerm",
+      "fields": 11
+    },
+    {
+      "name": "ContentTaxonomyTermRelatedTerm",
+      "fields": 11
+    },
+    {
+      "name": "ContentTaxonomyTermRelationshipType",
+      "fields": 10
+    },
+    {
+      "name": "ContentUserSubscription",
+      "fields": 3
+    },
+    {
+      "name": "ContentVersion",
+      "fields": 48
+    },
+    {
+      "name": "ContentVersionChangeEvent",
+      "fields": 94
+    },
+    {
+      "name": "ContentVersionComment",
+      "fields": 8
+    },
+    {
+      "name": "ContentVersionHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContentVersionRating",
+      "fields": 9
+    },
+    {
+      "name": "ContentVersionRenditionContent",
+      "fields": 6
+    },
+    {
+      "name": "ContentWorkspace",
+      "fields": 20
+    },
+    {
+      "name": "ContentWorkspaceDoc",
+      "fields": 7
+    },
+    {
+      "name": "ContentWorkspaceMember",
+      "fields": 8
+    },
+    {
+      "name": "ContentWorkspacePermission",
+      "fields": 24
+    },
+    {
+      "name": "ContentWorkspaceSubscription",
+      "fields": 4
+    },
+    {
+      "name": "ContextParamMap",
+      "fields": 10
+    },
+    {
+      "name": "Contract",
+      "fields": 50
+    },
+    {
+      "name": "ContractChangeEvent",
+      "fields": 126
+    },
+    {
+      "name": "ContractContactRole",
+      "fields": 11
+    },
+    {
+      "name": "ContractFeed",
+      "fields": 17
+    },
+    {
+      "name": "ContractHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContractLineItem",
+      "fields": 27
+    },
+    {
+      "name": "ContractLineItemChangeEvent",
+      "fields": 23
+    },
+    {
+      "name": "ContractLineItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ContractLineItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContractLineOutcome",
+      "fields": 21
+    },
+    {
+      "name": "ContractLineOutcomeData",
+      "fields": 15
+    },
+    {
+      "name": "ContractLineOutcomeDataChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ContractLineOutcomeFeed",
+      "fields": 17
+    },
+    {
+      "name": "ContractLineOutcomeHistory",
+      "fields": 15
+    },
+    {
+      "name": "ContractLineOutcomeShare",
+      "fields": 8
+    },
+    {
+      "name": "ContractStatus",
+      "fields": 11
+    },
+    {
+      "name": "ConvEntryRelatedRecordCopy",
+      "fields": 12
+    },
+    {
+      "name": "ConvEntryRelatedRecordCopyShare",
+      "fields": 8
+    },
+    {
+      "name": "Conversation",
+      "fields": 15
+    },
+    {
+      "name": "ConversationApiLog",
+      "fields": 19
+    },
+    {
+      "name": "ConversationApiLogObjSum",
+      "fields": 14
+    },
+    {
+      "name": "ConversationApiLogShare",
+      "fields": 8
+    },
+    {
+      "name": "ConversationEntry",
+      "fields": 28
+    },
+    {
+      "name": "ConversationEntryCopy",
+      "fields": 22
+    },
+    {
+      "name": "ConversationEntryCopyShare",
+      "fields": 8
+    },
+    {
+      "name": "ConversationParticipant",
+      "fields": 21
+    },
+    {
+      "name": "ConvIntelligenceSignalRule",
+      "fields": 16
+    },
+    {
+      "name": "ConvIntelligenceSignalSubRule",
+      "fields": 12
+    },
+    {
+      "name": "ConvMessageSendRequest",
+      "fields": 35
+    },
+    {
+      "name": "CorsWhitelistEntry",
+      "fields": 13
+    },
+    {
+      "name": "CredentialStuffingEvent",
+      "fields": 19
+    },
+    {
+      "name": "CredentialStuffingEventStore",
+      "fields": 23
+    },
+    {
+      "name": "CredentialStuffingEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "CreditMemo",
+      "fields": 46
+    },
+    {
+      "name": "CreditMemoFeed",
+      "fields": 17
+    },
+    {
+      "name": "CreditMemoHistory",
+      "fields": 15
+    },
+    {
+      "name": "CreditMemoInvApplication",
+      "fields": 20
+    },
+    {
+      "name": "CreditMemoInvApplicationFeed",
+      "fields": 17
+    },
+    {
+      "name": "CreditMemoLine",
+      "fields": 39
+    },
+    {
+      "name": "CreditMemoLineFeed",
+      "fields": 17
+    },
+    {
+      "name": "CreditMemoLineHistory",
+      "fields": 15
+    },
+    {
+      "name": "CreditMemoShare",
+      "fields": 8
+    },
+    {
+      "name": "CronJobDetail",
+      "fields": 4
+    },
+    {
+      "name": "CronTrigger",
+      "fields": 14
+    },
+    {
+      "name": "CspTrustedSite",
+      "fields": 25
+    },
+    {
+      "name": "CuratedExpJobEvent",
+      "fields": 8
+    },
+    {
+      "name": "CuratedExpPlanEvent",
+      "fields": 7
+    },
+    {
+      "name": "CustomBrand",
+      "fields": 6
+    },
+    {
+      "name": "CustomBrandAsset",
+      "fields": 9
+    },
+    {
+      "name": "Customer",
+      "fields": 14
+    },
+    {
+      "name": "CustomerShare",
+      "fields": 8
+    },
+    {
+      "name": "CustomHelpMenuItem",
+      "fields": 11
+    },
+    {
+      "name": "CustomHelpMenuSection",
+      "fields": 14
+    },
+    {
+      "name": "CustomHttpHeader",
+      "fields": 11
+    },
+    {
+      "name": "CustomNotificationType",
+      "fields": 17
+    },
+    {
+      "name": "CustomPermission",
+      "fields": 17
+    },
+    {
+      "name": "CustomPermissionDependency",
+      "fields": 9
+    },
+    {
+      "name": "CustomReportType",
+      "fields": 16
+    },
+    {
+      "name": "DandBCompany",
+      "fields": 119
+    },
+    {
+      "name": "Dashboard",
+      "fields": 32
+    },
+    {
+      "name": "DashboardComponent",
+      "fields": 22
+    },
+    {
+      "name": "DashboardComponentFeed",
+      "fields": 17
+    },
+    {
+      "name": "DashboardFeed",
+      "fields": 17
+    },
+    {
+      "name": "DataAssessmentFieldMetric",
+      "fields": 14
+    },
+    {
+      "name": "DataAssessmentMetric",
+      "fields": 14
+    },
+    {
+      "name": "DataAssessmentValueMetric",
+      "fields": 11
+    },
+    {
+      "name": "DatacloudAddress",
+      "fields": 12
+    },
+    {
+      "name": "DatacloudCompany",
+      "fields": 44
+    },
+    {
+      "name": "DatacloudContact",
+      "fields": 21
+    },
+    {
+      "name": "DatacloudDandBCompany",
+      "fields": 120
+    },
+    {
+      "name": "DatacloudOwnedEntity",
+      "fields": 13
+    },
+    {
+      "name": "DatacloudPurchaseUsage",
+      "fields": 14
+    },
+    {
+      "name": "DataEncryptionKey",
+      "fields": 16
+    },
+    {
+      "name": "DataMaskCustomValueLibrary",
+      "fields": 16
+    },
+    {
+      "name": "DataMaskCustomValueLibraryShare",
+      "fields": 8
+    },
+    {
+      "name": "DataObjectDataChgEvent",
+      "fields": 19
+    },
+    {
+      "name": "DataStatistics",
+      "fields": 6
+    },
+    {
+      "name": "DataType",
+      "fields": 6
+    },
+    {
+      "name": "DataUseLegalBasis",
+      "fields": 13
+    },
+    {
+      "name": "DataUseLegalBasisChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "DataUseLegalBasisHistory",
+      "fields": 15
+    },
+    {
+      "name": "DataUseLegalBasisShare",
+      "fields": 8
+    },
+    {
+      "name": "DataUsePurpose",
+      "fields": 14
+    },
+    {
+      "name": "DataUsePurposeChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "DataUsePurposeHistory",
+      "fields": 15
+    },
+    {
+      "name": "DataUsePurposeShare",
+      "fields": 8
+    },
+    {
+      "name": "DataWeaveResource",
+      "fields": 17
+    },
+    {
+      "name": "DeclinedEventRelation",
+      "fields": 13
+    },
+    {
+      "name": "DeleteEvent",
+      "fields": 7
+    },
+    {
+      "name": "DevopsActivityLog",
+      "fields": 20
+    },
+    {
+      "name": "DevopsActivityLogShare",
+      "fields": 8
+    },
+    {
+      "name": "DevopsEnvDeployment",
+      "fields": 29
+    },
+    {
+      "name": "DevopsEnvDeploymentFeed",
+      "fields": 17
+    },
+    {
+      "name": "DevopsEnvDeploymentHistory",
+      "fields": 15
+    },
+    {
+      "name": "DevopsEnvDeploymentMbr",
+      "fields": 19
+    },
+    {
+      "name": "DevopsEnvDeploymentMbrFeed",
+      "fields": 17
+    },
+    {
+      "name": "DevopsEnvDeploymentMbrHistory",
+      "fields": 15
+    },
+    {
+      "name": "DevopsEnvironment",
+      "fields": 27
+    },
+    {
+      "name": "DevopsEnvironmentFeed",
+      "fields": 17
+    },
+    {
+      "name": "DevopsEnvironmentHistory",
+      "fields": 15
+    },
+    {
+      "name": "DevopsEnvironmentShare",
+      "fields": 8
+    },
+    {
+      "name": "DevopsRequestInfo",
+      "fields": 18
+    },
+    {
+      "name": "DevopsRequestInfoChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "DevopsRequestInfoEvent",
+      "fields": 13
+    },
+    {
+      "name": "DevopsRequestInfoFeed",
+      "fields": 17
+    },
+    {
+      "name": "DevopsRequestInfoHistory",
+      "fields": 15
+    },
+    {
+      "name": "DevopsRequestInfoShare",
+      "fields": 8
+    },
+    {
+      "name": "DigitalSignature",
+      "fields": 20
+    },
+    {
+      "name": "DigitalSignatureChangeEvent",
+      "fields": 26
+    },
+    {
+      "name": "DigitalWallet",
+      "fields": 41
+    },
+    {
+      "name": "Document",
+      "fields": 30
+    },
+    {
+      "name": "DocumentAttachmentMap",
+      "fields": 6
+    },
+    {
+      "name": "Domain",
+      "fields": 18
+    },
+    {
+      "name": "DomainSite",
+      "fields": 9
+    },
+    {
+      "name": "DominoAppActivityEvent",
+      "fields": 8
+    },
+    {
+      "name": "DuplicateRecordItem",
+      "fields": 10
+    },
+    {
+      "name": "DuplicateRecordSet",
+      "fields": 12
+    },
+    {
+      "name": "DuplicateRule",
+      "fields": 16
+    },
+    {
+      "name": "DynamicDataCapture",
+      "fields": 21
+    },
+    {
+      "name": "DynamicDataCaptureChangeEvent",
+      "fields": 25
+    },
+    {
+      "name": "DynamicDataCaptureFeed",
+      "fields": 17
+    },
+    {
+      "name": "DynamicDataCaptureHistory",
+      "fields": 15
+    },
+    {
+      "name": "DynamicDataCaptureShare",
+      "fields": 8
+    },
+    {
+      "name": "EmailBounceEvent",
+      "fields": 11
+    },
+    {
+      "name": "EmailCapture",
+      "fields": 15
+    },
+    {
+      "name": "EmailDomainFilter",
+      "fields": 12
+    },
+    {
+      "name": "EmailDomainKey",
+      "fields": 26
+    },
+    {
+      "name": "EmailMessage",
+      "fields": 43
+    },
+    {
+      "name": "EmailMessageChangeEvent",
+      "fields": 45
+    },
+    {
+      "name": "EmailMessageRelation",
+      "fields": 10
+    },
+    {
+      "name": "EmailRelay",
+      "fields": 21
+    },
+    {
+      "name": "EmailServicesAddress",
+      "fields": 14
+    },
+    {
+      "name": "EmailServicesFunction",
+      "fields": 21
+    },
+    {
+      "name": "EmailStatus",
+      "fields": 11
+    },
+    {
+      "name": "EmailTemplate",
+      "fields": 43
+    },
+    {
+      "name": "EmailTemplateChangeEvent",
+      "fields": 54
+    },
+    {
+      "name": "EmbeddedServiceDetail",
+      "fields": 32
+    },
+    {
+      "name": "EmbeddedServiceLabel",
+      "fields": 5
+    },
+    {
+      "name": "EngagementChannelType",
+      "fields": 12
+    },
+    {
+      "name": "EngagementChannelTypeChangeEvent",
+      "fields": 17
+    },
+    {
+      "name": "EngagementChannelTypeFeed",
+      "fields": 17
+    },
+    {
+      "name": "EngagementChannelTypeHistory",
+      "fields": 15
+    },
+    {
+      "name": "EngagementChannelTypeShare",
+      "fields": 8
+    },
+    {
+      "name": "EngmtChannelTypeSettings",
+      "fields": 13
+    },
+    {
+      "name": "EnhancedLetterhead",
+      "fields": 13
+    },
+    {
+      "name": "EnhancedLetterheadFeed",
+      "fields": 17
+    },
+    {
+      "name": "Entitlement",
+      "fields": 28
+    },
+    {
+      "name": "EntitlementChangeEvent",
+      "fields": 28
+    },
+    {
+      "name": "EntitlementContact",
+      "fields": 10
+    },
+    {
+      "name": "EntitlementFeed",
+      "fields": 17
+    },
+    {
+      "name": "EntitlementHistory",
+      "fields": 15
+    },
+    {
+      "name": "EntitlementTemplate",
+      "fields": 15
+    },
+    {
+      "name": "EntityDefinition",
+      "fields": 61
+    },
+    {
+      "name": "EntityMilestone",
+      "fields": 30
+    },
+    {
+      "name": "EntityMilestoneFeed",
+      "fields": 17
+    },
+    {
+      "name": "EntityMilestoneHistory",
+      "fields": 15
+    },
+    {
+      "name": "EntityParticle",
+      "fields": 56
+    },
+    {
+      "name": "EntitySubscription",
+      "fields": 6
+    },
+    {
+      "name": "Event",
+      "fields": 57
+    },
+    {
+      "name": "EventBusSubscriber",
+      "fields": 13
+    },
+    {
+      "name": "EventChangeEvent",
+      "fields": 58
+    },
+    {
+      "name": "EventFeed",
+      "fields": 17
+    },
+    {
+      "name": "EventLogFile",
+      "fields": 18
+    },
+    {
+      "name": "EventRelation",
+      "fields": 17
+    },
+    {
+      "name": "EventRelationChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "EventRelayConfig",
+      "fields": 19
+    },
+    {
+      "name": "EventRelayConfigChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "EventRelayFeedback",
+      "fields": 18
+    },
+    {
+      "name": "EvfPipelineSubTaskDetails",
+      "fields": 12
+    },
+    {
+      "name": "Expense",
+      "fields": 25
+    },
+    {
+      "name": "ExpenseChangeEvent",
+      "fields": 30
+    },
+    {
+      "name": "ExpenseFeed",
+      "fields": 17
+    },
+    {
+      "name": "ExpenseHistory",
+      "fields": 15
+    },
+    {
+      "name": "ExpenseReport",
+      "fields": 14
+    },
+    {
+      "name": "ExpenseReportEntry",
+      "fields": 16
+    },
+    {
+      "name": "ExpenseReportEntryFeed",
+      "fields": 17
+    },
+    {
+      "name": "ExpenseReportEntryHistory",
+      "fields": 15
+    },
+    {
+      "name": "ExpenseReportFeed",
+      "fields": 17
+    },
+    {
+      "name": "ExpenseReportHistory",
+      "fields": 15
+    },
+    {
+      "name": "ExpenseReportShare",
+      "fields": 8
+    },
+    {
+      "name": "ExpenseShare",
+      "fields": 8
+    },
+    {
+      "name": "ExpressionFilter",
+      "fields": 11
+    },
+    {
+      "name": "ExpressionFilterCriteria",
+      "fields": 13
+    },
+    {
+      "name": "ExpressionSetView",
+      "fields": 14
+    },
+    {
+      "name": "ExternalClientApplication",
+      "fields": 22
+    },
+    {
+      "name": "ExternalDataSource",
+      "fields": 35
+    },
+    {
+      "name": "ExternalDataSrcDescriptor",
+      "fields": 21
+    },
+    {
+      "name": "ExternalDataUserAuth",
+      "fields": 13
+    },
+    {
+      "name": "ExternalEncryptionRootKey",
+      "fields": 11
+    },
+    {
+      "name": "ExternalEvent",
+      "fields": 13
+    },
+    {
+      "name": "ExternalEventChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ExternalEventMapping",
+      "fields": 14
+    },
+    {
+      "name": "ExternalEventMappingShare",
+      "fields": 8
+    },
+    {
+      "name": "ExtlClntAppAndroidPushConfig",
+      "fields": 11
+    },
+    {
+      "name": "ExtlClntAppApplePushConfig",
+      "fields": 16
+    },
+    {
+      "name": "ExtlClntAppMobileSettings",
+      "fields": 14
+    },
+    {
+      "name": "ExtlClntAppMobPlcyConfig",
+      "fields": 13
+    },
+    {
+      "name": "ExtlClntAppNotifSettings",
+      "fields": 14
+    },
+    {
+      "name": "ExtlClntAppNotifType",
+      "fields": 11
+    },
+    {
+      "name": "ExtlClntAppOauthConsumer",
+      "fields": 13
+    },
+    {
+      "name": "ExtlClntAppOauthIpRange",
+      "fields": 12
+    },
+    {
+      "name": "ExtlClntAppOauthPlcyAttr",
+      "fields": 10
+    },
+    {
+      "name": "ExtlClntAppOauthPlcyCnfg",
+      "fields": 33
+    },
+    {
+      "name": "ExtlClntAppOauthPlcyCustmScp",
+      "fields": 10
+    },
+    {
+      "name": "ExtlClntAppOauthSecuritySettings",
+      "fields": 13
+    },
+    {
+      "name": "ExtlClntAppOauthSecurityTokenIpRange",
+      "fields": 11
+    },
+    {
+      "name": "ExtlClntAppOauthSetAttr",
+      "fields": 11
+    },
+    {
+      "name": "ExtlClntAppOauthSetCustmScp",
+      "fields": 11
+    },
+    {
+      "name": "ExtlClntAppOauthSettings",
+      "fields": 55
+    },
+    {
+      "name": "ExtlClntAppPlcyCnfg",
+      "fields": 21
+    },
+    {
+      "name": "ExtlClntAppPushPolicyConfig",
+      "fields": 13
+    },
+    {
+      "name": "ExtlClntAppPushSettings",
+      "fields": 16
+    },
+    {
+      "name": "ExtlRecShrStagedRecord",
+      "fields": 12
+    },
+    {
+      "name": "FeatureUsageEvent",
+      "fields": 10
+    },
+    {
+      "name": "FeedAttachment",
+      "fields": 7
+    },
+    {
+      "name": "FeedComment",
+      "fields": 23
+    },
+    {
+      "name": "FeedItem",
+      "fields": 27
+    },
+    {
+      "name": "FeedLike",
+      "fields": 7
+    },
+    {
+      "name": "FeedPollChoice",
+      "fields": 7
+    },
+    {
+      "name": "FeedPollVote",
+      "fields": 7
+    },
+    {
+      "name": "FeedRevision",
+      "fields": 11
+    },
+    {
+      "name": "FeedSignal",
+      "fields": 9
+    },
+    {
+      "name": "FeedTrackedChange",
+      "fields": 5
+    },
+    {
+      "name": "FieldDefinition",
+      "fields": 51
+    },
+    {
+      "name": "FieldMappingConfig",
+      "fields": 15
+    },
+    {
+      "name": "FieldMappingConfigItem",
+      "fields": 16
+    },
+    {
+      "name": "FieldPermissions",
+      "fields": 8
+    },
+    {
+      "name": "FieldSecurityClassification",
+      "fields": 11
+    },
+    {
+      "name": "FieldServiceMobileSettings",
+      "fields": 64
+    },
+    {
+      "name": "FieldServiceMobileSettingsChangeEvent",
+      "fields": 68
+    },
+    {
+      "name": "FieldServiceOrgSettings",
+      "fields": 20
+    },
+    {
+      "name": "FieldSvcAddlMobSettings",
+      "fields": 9
+    },
+    {
+      "name": "FileEvent",
+      "fields": 29
+    },
+    {
+      "name": "FileEventStore",
+      "fields": 31
+    },
+    {
+      "name": "FileSearchActivity",
+      "fields": 16
+    },
+    {
+      "name": "FinanceBalanceSnapshot",
+      "fields": 38
+    },
+    {
+      "name": "FinanceBalanceSnapshotChangeEvent",
+      "fields": 38
+    },
+    {
+      "name": "FinanceBalanceSnapshotShare",
+      "fields": 8
+    },
+    {
+      "name": "FinanceTransaction",
+      "fields": 54
+    },
+    {
+      "name": "FinanceTransactionChangeEvent",
+      "fields": 54
+    },
+    {
+      "name": "FinanceTransactionShare",
+      "fields": 8
+    },
+    {
+      "name": "FiscalYearSettings",
+      "fields": 15
+    },
+    {
+      "name": "FldSvcObjChg",
+      "fields": 15
+    },
+    {
+      "name": "FldSvcObjChgDtl",
+      "fields": 9
+    },
+    {
+      "name": "FlexQueueItem",
+      "fields": 5
+    },
+    {
+      "name": "FlowDebugRefreshEvent",
+      "fields": 6
+    },
+    {
+      "name": "FlowDefinitionView",
+      "fields": 34
+    },
+    {
+      "name": "FlowExecutionErrorEvent",
+      "fields": 30
+    },
+    {
+      "name": "FlowInterview",
+      "fields": 21
+    },
+    {
+      "name": "FlowInterviewLog",
+      "fields": 18
+    },
+    {
+      "name": "FlowInterviewLogEntry",
+      "fields": 15
+    },
+    {
+      "name": "FlowInterviewLogShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowInterviewShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowOrchestration",
+      "fields": 32
+    },
+    {
+      "name": "FlowOrchestrationChangeEvent",
+      "fields": 34
+    },
+    {
+      "name": "FlowOrchestrationEvent",
+      "fields": 8
+    },
+    {
+      "name": "FlowOrchestrationInstance",
+      "fields": 25
+    },
+    {
+      "name": "FlowOrchestrationInstanceLink",
+      "fields": 11
+    },
+    {
+      "name": "FlowOrchestrationInstanceLinkShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowOrchestrationInstanceShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowOrchestrationLog",
+      "fields": 21
+    },
+    {
+      "name": "FlowOrchestrationStageInstance",
+      "fields": 14
+    },
+    {
+      "name": "FlowOrchestrationStageInstanceShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowOrchestrationStepInstance",
+      "fields": 19
+    },
+    {
+      "name": "FlowOrchestrationStepInstanceShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowOrchestrationVersion",
+      "fields": 26
+    },
+    {
+      "name": "FlowOrchestrationVersionChangeEvent",
+      "fields": 27
+    },
+    {
+      "name": "FlowOrchestrationWorkItem",
+      "fields": 24
+    },
+    {
+      "name": "FlowOrchestrationWorkItemEvent",
+      "fields": 9
+    },
+    {
+      "name": "FlowOrchestrationWorkItemShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowRecord",
+      "fields": 47
+    },
+    {
+      "name": "FlowRecordChangeEvent",
+      "fields": 48
+    },
+    {
+      "name": "FlowRecordElement",
+      "fields": 12
+    },
+    {
+      "name": "FlowRecordElementChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "FlowRecordElementOccurrence",
+      "fields": 20
+    },
+    {
+      "name": "FlowRecordHistory",
+      "fields": 15
+    },
+    {
+      "name": "FlowRecordRelation",
+      "fields": 10
+    },
+    {
+      "name": "FlowRecordShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowRecordVersion",
+      "fields": 42
+    },
+    {
+      "name": "FlowRecordVersionChangeEvent",
+      "fields": 46
+    },
+    {
+      "name": "FlowRecordVersionOccurrence",
+      "fields": 21
+    },
+    {
+      "name": "FlowStageRelation",
+      "fields": 14
+    },
+    {
+      "name": "FlowTestResult",
+      "fields": 22
+    },
+    {
+      "name": "FlowTestResultShare",
+      "fields": 8
+    },
+    {
+      "name": "FlowTestView",
+      "fields": 10
+    },
+    {
+      "name": "FlowVariableView",
+      "fields": 10
+    },
+    {
+      "name": "FlowVersionView",
+      "fields": 17
+    },
+    {
+      "name": "Folder",
+      "fields": 14
+    },
+    {
+      "name": "FolderedContentDocument",
+      "fields": 15
+    },
+    {
+      "name": "FormulaFunction",
+      "fields": 7
+    },
+    {
+      "name": "FormulaFunctionAllowedType",
+      "fields": 4
+    },
+    {
+      "name": "FormulaFunctionCategory",
+      "fields": 4
+    },
+    {
+      "name": "GeolocationBasedAction",
+      "fields": 19
+    },
+    {
+      "name": "GeolocationBasedActionChangeEvent",
+      "fields": 19
+    },
+    {
+      "name": "GeolocationBasedActionFeed",
+      "fields": 17
+    },
+    {
+      "name": "GeolocationBasedActionHistory",
+      "fields": 15
+    },
+    {
+      "name": "GeolocationBasedActionShare",
+      "fields": 8
+    },
+    {
+      "name": "GisPrvdCnctrJobObjRun",
+      "fields": 18
+    },
+    {
+      "name": "GrantedByLicense",
+      "fields": 9
+    },
+    {
+      "name": "Group",
+      "fields": 16
+    },
+    {
+      "name": "GroupMember",
+      "fields": 4
+    },
+    {
+      "name": "GtwyProvPaymentMethodType",
+      "fields": 20
+    },
+    {
+      "name": "GuestUserAnomalyEvent",
+      "fields": 21
+    },
+    {
+      "name": "GuestUserAnomalyEventStore",
+      "fields": 25
+    },
+    {
+      "name": "GuestUserAnomalyEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "Holiday",
+      "fields": 22
+    },
+    {
+      "name": "IconDefinition",
+      "fields": 8
+    },
+    {
+      "name": "Idea",
+      "fields": 30
+    },
+    {
+      "name": "IdeaComment",
+      "fields": 14
+    },
+    {
+      "name": "IdentityProviderEventStore",
+      "fields": 17
+    },
+    {
+      "name": "IdentityVerificationEvent",
+      "fields": 27
+    },
+    {
+      "name": "IdpEventLog",
+      "fields": 13
+    },
+    {
+      "name": "IframeWhiteListUrl",
+      "fields": 9
+    },
+    {
+      "name": "Image",
+      "fields": 20
+    },
+    {
+      "name": "ImageFeed",
+      "fields": 17
+    },
+    {
+      "name": "ImageHistory",
+      "fields": 15
+    },
+    {
+      "name": "ImageShare",
+      "fields": 8
+    },
+    {
+      "name": "Individual",
+      "fields": 34
+    },
+    {
+      "name": "IndividualChangeEvent",
+      "fields": 34
+    },
+    {
+      "name": "IndividualHistory",
+      "fields": 15
+    },
+    {
+      "name": "IndividualShare",
+      "fields": 8
+    },
+    {
+      "name": "InstalledMobileApp",
+      "fields": 12
+    },
+    {
+      "name": "Invoice",
+      "fields": 44
+    },
+    {
+      "name": "InvoiceFeed",
+      "fields": 17
+    },
+    {
+      "name": "InvoiceHistory",
+      "fields": 15
+    },
+    {
+      "name": "InvoiceLine",
+      "fields": 43
+    },
+    {
+      "name": "InvoiceLineFeed",
+      "fields": 17
+    },
+    {
+      "name": "InvoiceLineHistory",
+      "fields": 15
+    },
+    {
+      "name": "InvoiceShare",
+      "fields": 8
+    },
+    {
+      "name": "IPAddressRange",
+      "fields": 17
+    },
+    {
+      "name": "JobProfile",
+      "fields": 12
+    },
+    {
+      "name": "JobProfileFeed",
+      "fields": 17
+    },
+    {
+      "name": "JobProfileHistory",
+      "fields": 15
+    },
+    {
+      "name": "JobProfileShare",
+      "fields": 8
+    },
+    {
+      "name": "KnowledgeableUser",
+      "fields": 5
+    },
+    {
+      "name": "Lead",
+      "fields": 65
+    },
+    {
+      "name": "LeadChangeEvent",
+      "fields": 72
+    },
+    {
+      "name": "LeadCleanInfo",
+      "fields": 80
+    },
+    {
+      "name": "LeadFeed",
+      "fields": 17
+    },
+    {
+      "name": "LeadHistory",
+      "fields": 15
+    },
+    {
+      "name": "LeadShare",
+      "fields": 8
+    },
+    {
+      "name": "LeadStatus",
+      "fields": 11
+    },
+    {
+      "name": "LegalEntity",
+      "fields": 23
+    },
+    {
+      "name": "LegalEntityFeed",
+      "fields": 17
+    },
+    {
+      "name": "LegalEntityHistory",
+      "fields": 15
+    },
+    {
+      "name": "LegalEntityShare",
+      "fields": 8
+    },
+    {
+      "name": "LicenseDefinitionCustomPermission",
+      "fields": 9
+    },
+    {
+      "name": "LightningExperienceTheme",
+      "fields": 19
+    },
+    {
+      "name": "LightningOnboardingConfig",
+      "fields": 18
+    },
+    {
+      "name": "LightningUriEvent",
+      "fields": 40
+    },
+    {
+      "name": "LightningUriEventStream",
+      "fields": 41
+    },
+    {
+      "name": "ListEmail",
+      "fields": 32
+    },
+    {
+      "name": "ListEmailChangeEvent",
+      "fields": 62
+    },
+    {
+      "name": "ListEmailIndividualRecipient",
+      "fields": 10
+    },
+    {
+      "name": "ListEmailRecipientSource",
+      "fields": 11
+    },
+    {
+      "name": "ListEmailSentResult",
+      "fields": 17
+    },
+    {
+      "name": "ListEmailSentResultChangeEvent",
+      "fields": 31
+    },
+    {
+      "name": "ListEmailShare",
+      "fields": 8
+    },
+    {
+      "name": "ListView",
+      "fields": 14
+    },
+    {
+      "name": "ListViewChart",
+      "fields": 16
+    },
+    {
+      "name": "ListViewChartInstance",
+      "fields": 16
+    },
+    {
+      "name": "ListViewEvent",
+      "fields": 33
+    },
+    {
+      "name": "ListViewEventStream",
+      "fields": 34
+    },
+    {
+      "name": "LiveAgentSession",
+      "fields": 26
+    },
+    {
+      "name": "LiveAgentSessionChangeEvent",
+      "fields": 26
+    },
+    {
+      "name": "LiveAgentSessionHistory",
+      "fields": 15
+    },
+    {
+      "name": "LiveAgentSessionShare",
+      "fields": 8
+    },
+    {
+      "name": "LiveChatSensitiveDataRule",
+      "fields": 21
+    },
+    {
+      "name": "LiveChatTranscript",
+      "fields": 44
+    },
+    {
+      "name": "LiveChatTranscriptChangeEvent",
+      "fields": 43
+    },
+    {
+      "name": "LiveChatTranscriptEvent",
+      "fields": 15
+    },
+    {
+      "name": "LiveChatTranscriptEventChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "LiveChatTranscriptFeed",
+      "fields": 17
+    },
+    {
+      "name": "LiveChatTranscriptHistory",
+      "fields": 15
+    },
+    {
+      "name": "LiveChatTranscriptShare",
+      "fields": 8
+    },
+    {
+      "name": "LiveChatVisitor",
+      "fields": 11
+    },
+    {
+      "name": "LiveChatVisitorChangeEvent",
+      "fields": 12
+    },
+    {
+      "name": "Location",
+      "fields": 39
+    },
+    {
+      "name": "LocationChangeEvent",
+      "fields": 79
+    },
+    {
+      "name": "LocationFeed",
+      "fields": 17
+    },
+    {
+      "name": "LocationGroup",
+      "fields": 15
+    },
+    {
+      "name": "LocationGroupAssignment",
+      "fields": 16
+    },
+    {
+      "name": "LocationGroupAssignmentChangeEvent",
+      "fields": 17
+    },
+    {
+      "name": "LocationGroupChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "LocationGroupFeed",
+      "fields": 17
+    },
+    {
+      "name": "LocationGroupHistory",
+      "fields": 15
+    },
+    {
+      "name": "LocationGroupShare",
+      "fields": 8
+    },
+    {
+      "name": "LocationHistory",
+      "fields": 15
+    },
+    {
+      "name": "LocationShare",
+      "fields": 8
+    },
+    {
+      "name": "LoginAnomalyEvent",
+      "fields": 20
+    },
+    {
+      "name": "LoginAnomalyEventStore",
+      "fields": 23
+    },
+    {
+      "name": "LoginAnomalyEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "LoginAsEvent",
+      "fields": 28
+    },
+    {
+      "name": "LoginAsEventStream",
+      "fields": 29
+    },
+    {
+      "name": "LoginEvent",
+      "fields": 45
+    },
+    {
+      "name": "LoginEventStream",
+      "fields": 45
+    },
+    {
+      "name": "LoginGeo",
+      "fields": 15
+    },
+    {
+      "name": "LoginHistory",
+      "fields": 26
+    },
+    {
+      "name": "LoginIp",
+      "fields": 7
+    },
+    {
+      "name": "LogoutEvent",
+      "fields": 12
+    },
+    {
+      "name": "LogoutEventStream",
+      "fields": 15
+    },
+    {
+      "name": "LookedUpFromActivity",
+      "fields": 35
+    },
+    {
+      "name": "Macro",
+      "fields": 15
+    },
+    {
+      "name": "MacroChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "MacroHistory",
+      "fields": 15
+    },
+    {
+      "name": "MacroInstruction",
+      "fields": 14
+    },
+    {
+      "name": "MacroInstructionChangeEvent",
+      "fields": 17
+    },
+    {
+      "name": "MacroShare",
+      "fields": 8
+    },
+    {
+      "name": "MacroUsage",
+      "fields": 21
+    },
+    {
+      "name": "MacroUsageShare",
+      "fields": 8
+    },
+    {
+      "name": "MailmergeTemplate",
+      "fields": 19
+    },
+    {
+      "name": "MaintenanceAsset",
+      "fields": 15
+    },
+    {
+      "name": "MaintenanceAssetChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "MaintenanceAssetFeed",
+      "fields": 17
+    },
+    {
+      "name": "MaintenanceAssetHistory",
+      "fields": 15
+    },
+    {
+      "name": "MaintenancePlan",
+      "fields": 31
+    },
+    {
+      "name": "MaintenancePlanChangeEvent",
+      "fields": 35
+    },
+    {
+      "name": "MaintenancePlanFeed",
+      "fields": 17
+    },
+    {
+      "name": "MaintenancePlanHistory",
+      "fields": 15
+    },
+    {
+      "name": "MaintenancePlanShare",
+      "fields": 8
+    },
+    {
+      "name": "MaintenanceWorkRule",
+      "fields": 20
+    },
+    {
+      "name": "MaintenanceWorkRuleChangeEvent",
+      "fields": 21
+    },
+    {
+      "name": "MaintenanceWorkRuleFeed",
+      "fields": 17
+    },
+    {
+      "name": "MaintenanceWorkRuleHistory",
+      "fields": 15
+    },
+    {
+      "name": "MaintenanceWorkRuleShare",
+      "fields": 8
+    },
+    {
+      "name": "ManagedContent",
+      "fields": 14
+    },
+    {
+      "name": "ManagedContentChangeEvent",
+      "fields": 57
+    },
+    {
+      "name": "ManagedContentChannel",
+      "fields": 23
+    },
+    {
+      "name": "ManagedContentSpace",
+      "fields": 13
+    },
+    {
+      "name": "ManagedContentVariant",
+      "fields": 19
+    },
+    {
+      "name": "ManagedContentVariantChangeEvent",
+      "fields": 44
+    },
+    {
+      "name": "MatchingInformation",
+      "fields": 14
+    },
+    {
+      "name": "MatchingRule",
+      "fields": 18
+    },
+    {
+      "name": "MatchingRuleItem",
+      "fields": 13
+    },
+    {
+      "name": "McpServerConfigurationEvent",
+      "fields": 16
+    },
+    {
+      "name": "MessagingChannel",
+      "fields": 36
+    },
+    {
+      "name": "MessagingChannelUsage",
+      "fields": 15
+    },
+    {
+      "name": "MessagingEndUser",
+      "fields": 26
+    },
+    {
+      "name": "MessagingEndUserChangeEvent",
+      "fields": 27
+    },
+    {
+      "name": "MessagingEndUserHistory",
+      "fields": 15
+    },
+    {
+      "name": "MessagingEndUserShare",
+      "fields": 8
+    },
+    {
+      "name": "MessagingSession",
+      "fields": 41
+    },
+    {
+      "name": "MessagingSessionChangeEvent",
+      "fields": 44
+    },
+    {
+      "name": "MessagingSessionClient",
+      "fields": 15
+    },
+    {
+      "name": "MessagingSessionFeed",
+      "fields": 17
+    },
+    {
+      "name": "MessagingSessionHistory",
+      "fields": 15
+    },
+    {
+      "name": "MessagingSessionMetrics",
+      "fields": 11
+    },
+    {
+      "name": "MessagingSessionShare",
+      "fields": 8
+    },
+    {
+      "name": "MilestoneType",
+      "fields": 10
+    },
+    {
+      "name": "MLEngagementEvent",
+      "fields": 23
+    },
+    {
+      "name": "MlFeatureValueMetric",
+      "fields": 12
+    },
+    {
+      "name": "MLModel",
+      "fields": 18
+    },
+    {
+      "name": "MLModelFactor",
+      "fields": 14
+    },
+    {
+      "name": "MLModelFactorComponent",
+      "fields": 18
+    },
+    {
+      "name": "MLModelMetric",
+      "fields": 18
+    },
+    {
+      "name": "MLPredictionDefinition",
+      "fields": 25
+    },
+    {
+      "name": "MLRecommendationDefinition",
+      "fields": 21
+    },
+    {
+      "name": "MobileApplicationDetail",
+      "fields": 24
+    },
+    {
+      "name": "MobilePushServiceDevice",
+      "fields": 17
+    },
+    {
+      "name": "MobileSettingsAssignment",
+      "fields": 9
+    },
+    {
+      "name": "MsgChannelAvailability",
+      "fields": 10
+    },
+    {
+      "name": "MsgChannelLanguageKeyword",
+      "fields": 19
+    },
+    {
+      "name": "MsgChannelUsageExternalOrg",
+      "fields": 10
+    },
+    {
+      "name": "MsgSessStatusChangedEvent",
+      "fields": 16
+    },
+    {
+      "name": "MutingPermissionSet",
+      "fields": 480
+    },
+    {
+      "name": "MyDomainDiscoverableLogin",
+      "fields": 13
+    },
+    {
+      "name": "Name",
+      "fields": 17
+    },
+    {
+      "name": "NamedCredential",
+      "fields": 45
+    },
+    {
+      "name": "Note",
+      "fields": 13
+    },
+    {
+      "name": "NoteAndAttachment",
+      "fields": 12
+    },
+    {
+      "name": "OauthCustomScope",
+      "fields": 14
+    },
+    {
+      "name": "OauthCustomScopeApp",
+      "fields": 10
+    },
+    {
+      "name": "OauthToken",
+      "fields": 10
+    },
+    {
+      "name": "OauthTokenExchangeHandler",
+      "fields": 22
+    },
+    {
+      "name": "OauthTokenExchHandlerApp",
+      "fields": 14
+    },
+    {
+      "name": "ObjectMilestonePauseTime",
+      "fields": 12
+    },
+    {
+      "name": "ObjectPermissions",
+      "fields": 19
+    },
+    {
+      "name": "OnboardingMetrics",
+      "fields": 10
+    },
+    {
+      "name": "OpenActivity",
+      "fields": 36
+    },
+    {
+      "name": "OperatingHours",
+      "fields": 14
+    },
+    {
+      "name": "OperatingHoursChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "OperatingHoursFeed",
+      "fields": 17
+    },
+    {
+      "name": "OperatingHoursHistory",
+      "fields": 15
+    },
+    {
+      "name": "OperatingHoursHoliday",
+      "fields": 13
+    },
+    {
+      "name": "OperatingHoursHolidayChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "OperatingHoursHolidayFeed",
+      "fields": 17
+    },
+    {
+      "name": "OperatingHoursHolidayHistory",
+      "fields": 15
+    },
+    {
+      "name": "OperatingHoursShare",
+      "fields": 8
+    },
+    {
+      "name": "Opportunity",
+      "fields": 48
+    },
+    {
+      "name": "OpportunityChangeEvent",
+      "fields": 43
+    },
+    {
+      "name": "OpportunityCompetitor",
+      "fields": 11
+    },
+    {
+      "name": "OpportunityContactRole",
+      "fields": 11
+    },
+    {
+      "name": "OpportunityContactRoleChangeEvent",
+      "fields": 11
+    },
+    {
+      "name": "OpportunityFeed",
+      "fields": 17
+    },
+    {
+      "name": "OpportunityFieldHistory",
+      "fields": 15
+    },
+    {
+      "name": "OpportunityHistory",
+      "fields": 18
+    },
+    {
+      "name": "OpportunityLineItem",
+      "fields": 26
+    },
+    {
+      "name": "OpportunityLineItemChangeEvent",
+      "fields": 35
+    },
+    {
+      "name": "OpportunityPartner",
+      "fields": 12
+    },
+    {
+      "name": "OpportunityRelatedDeleteLog",
+      "fields": 19
+    },
+    {
+      "name": "OpportunityShare",
+      "fields": 8
+    },
+    {
+      "name": "OpportunityStage",
+      "fields": 18
+    },
+    {
+      "name": "Order",
+      "fields": 57
+    },
+    {
+      "name": "OrderChangeEvent",
+      "fields": 119
+    },
+    {
+      "name": "OrderFeed",
+      "fields": 17
+    },
+    {
+      "name": "OrderHistory",
+      "fields": 15
+    },
+    {
+      "name": "OrderItem",
+      "fields": 24
+    },
+    {
+      "name": "OrderItemChangeEvent",
+      "fields": 131
+    },
+    {
+      "name": "OrderItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "OrderItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "OrderShare",
+      "fields": 8
+    },
+    {
+      "name": "OrderStatus",
+      "fields": 11
+    },
+    {
+      "name": "Organization",
+      "fields": 1346
+    },
+    {
+      "name": "OrgEmailAddressSecurity",
+      "fields": 4
+    },
+    {
+      "name": "OrgLifecycleNotification",
+      "fields": 9
+    },
+    {
+      "name": "OrgMetric",
+      "fields": 11
+    },
+    {
+      "name": "OrgMetricScanSummary",
+      "fields": 17
+    },
+    {
+      "name": "OrgWideEmailAddress",
+      "fields": 12
+    },
+    {
+      "name": "OutboundEngagementTemplate",
+      "fields": 23
+    },
+    {
+      "name": "OutboundEngagementTemplateShare",
+      "fields": 8
+    },
+    {
+      "name": "OutboundEngagementTmplView",
+      "fields": 17
+    },
+    {
+      "name": "OutboundEngmtContentRsrc",
+      "fields": 17
+    },
+    {
+      "name": "OutboundEngmtContentRsrcFeed",
+      "fields": 17
+    },
+    {
+      "name": "OutboundEngmtContentRsrcShare",
+      "fields": 8
+    },
+    {
+      "name": "OutgoingEmail",
+      "fields": 15
+    },
+    {
+      "name": "OutgoingEmailRelation",
+      "fields": 5
+    },
+    {
+      "name": "OwnedContentDocument",
+      "fields": 16
+    },
+    {
+      "name": "OwnerChangeOptionInfo",
+      "fields": 8
+    },
+    {
+      "name": "PackageConversion",
+      "fields": 15
+    },
+    {
+      "name": "PackageLicense",
+      "fields": 15
+    },
+    {
+      "name": "Participant",
+      "fields": 10
+    },
+    {
+      "name": "Partner",
+      "fields": 13
+    },
+    {
+      "name": "PartnerRole",
+      "fields": 10
+    },
+    {
+      "name": "PartyConsent",
+      "fields": 23
+    },
+    {
+      "name": "PartyConsentChangeEvent",
+      "fields": 23
+    },
+    {
+      "name": "PartyConsentFeed",
+      "fields": 17
+    },
+    {
+      "name": "PartyConsentHistory",
+      "fields": 15
+    },
+    {
+      "name": "PartyConsentShare",
+      "fields": 8
+    },
+    {
+      "name": "PayGroup",
+      "fields": 15
+    },
+    {
+      "name": "PayGroupChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "PayGroupFeed",
+      "fields": 17
+    },
+    {
+      "name": "PayGroupHistory",
+      "fields": 15
+    },
+    {
+      "name": "PayGroupShare",
+      "fields": 8
+    },
+    {
+      "name": "Payment",
+      "fields": 51
+    },
+    {
+      "name": "PaymentAuthAdjustment",
+      "fields": 29
+    },
+    {
+      "name": "PaymentAuthorization",
+      "fields": 36
+    },
+    {
+      "name": "PaymentFeed",
+      "fields": 17
+    },
+    {
+      "name": "PaymentGateway",
+      "fields": 16
+    },
+    {
+      "name": "PaymentGatewayLog",
+      "fields": 28
+    },
+    {
+      "name": "PaymentGatewayProvider",
+      "fields": 18
+    },
+    {
+      "name": "PaymentGroup",
+      "fields": 9
+    },
+    {
+      "name": "PaymentLineInvoice",
+      "fields": 25
+    },
+    {
+      "name": "PaymentLineInvoiceHistory",
+      "fields": 15
+    },
+    {
+      "name": "PaymentMethod",
+      "fields": 27
+    },
+    {
+      "name": "PaymentPageChangeEvent",
+      "fields": 7
+    },
+    {
+      "name": "PayPeriod",
+      "fields": 16
+    },
+    {
+      "name": "PayPeriodChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "PayPeriodFeed",
+      "fields": 17
+    },
+    {
+      "name": "PayPeriodHistory",
+      "fields": 15
+    },
+    {
+      "name": "PayPeriodShare",
+      "fields": 8
+    },
+    {
+      "name": "Period",
+      "fields": 11
+    },
+    {
+      "name": "PermissionSet",
+      "fields": 489
+    },
+    {
+      "name": "PermissionSetAssignment",
+      "fields": 8
+    },
+    {
+      "name": "PermissionSetEvent",
+      "fields": 29
+    },
+    {
+      "name": "PermissionSetEventStore",
+      "fields": 28
+    },
+    {
+      "name": "PermissionSetGroup",
+      "fields": 15
+    },
+    {
+      "name": "PermissionSetGroupComponent",
+      "fields": 9
+    },
+    {
+      "name": "PermissionSetLicense",
+      "fields": 489
+    },
+    {
+      "name": "PermissionSetLicenseAssign",
+      "fields": 9
+    },
+    {
+      "name": "PermissionSetLicenseDefinition",
+      "fields": 16
+    },
+    {
+      "name": "PermissionSetTabSetting",
+      "fields": 5
+    },
+    {
+      "name": "PicklistValueInfo",
+      "fields": 8
+    },
+    {
+      "name": "PlatformAction",
+      "fields": 31
+    },
+    {
+      "name": "PlatformCachePartition",
+      "fields": 14
+    },
+    {
+      "name": "PlatformCachePartitionType",
+      "fields": 14
+    },
+    {
+      "name": "PlatformEventUsageMetric",
+      "fields": 6
+    },
+    {
+      "name": "PlatformStatusAlertEvent",
+      "fields": 18
+    },
+    {
+      "name": "Pricebook2",
+      "fields": 14
+    },
+    {
+      "name": "Pricebook2ChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "Pricebook2History",
+      "fields": 15
+    },
+    {
+      "name": "PricebookEntry",
+      "fields": 16
+    },
+    {
+      "name": "PricebookEntryChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "PricebookEntryHistory",
+      "fields": 15
+    },
+    {
+      "name": "PrivacyJobSession",
+      "fields": 35
+    },
+    {
+      "name": "PrivacyJobSessionShare",
+      "fields": 8
+    },
+    {
+      "name": "PrivacyObjectSession",
+      "fields": 27
+    },
+    {
+      "name": "PrivacyObjectSessionShare",
+      "fields": 8
+    },
+    {
+      "name": "PrivacyPolicy",
+      "fields": 17
+    },
+    {
+      "name": "PrivacyPolicyDefinition",
+      "fields": 18
+    },
+    {
+      "name": "PrivacyRTBFRequest",
+      "fields": 15
+    },
+    {
+      "name": "PrivacyRTBFRequestFeed",
+      "fields": 17
+    },
+    {
+      "name": "PrivacyRTBFRequestHistory",
+      "fields": 15
+    },
+    {
+      "name": "PrivacyRTBFRequestShare",
+      "fields": 8
+    },
+    {
+      "name": "PrivacySessionRecordFailure",
+      "fields": 13
+    },
+    {
+      "name": "PrivacySessionRecordFailureShare",
+      "fields": 8
+    },
+    {
+      "name": "ProcessDefinition",
+      "fields": 14
+    },
+    {
+      "name": "ProcessException",
+      "fields": 23
+    },
+    {
+      "name": "ProcessExceptionChangeEvent",
+      "fields": 23
+    },
+    {
+      "name": "ProcessExceptionEvent",
+      "fields": 12
+    },
+    {
+      "name": "ProcessExceptionShare",
+      "fields": 8
+    },
+    {
+      "name": "ProcessFlowMigration",
+      "fields": 17
+    },
+    {
+      "name": "ProcessInstance",
+      "fields": 16
+    },
+    {
+      "name": "ProcessInstanceChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "ProcessInstanceHistory",
+      "fields": 17
+    },
+    {
+      "name": "ProcessInstanceNode",
+      "fields": 16
+    },
+    {
+      "name": "ProcessInstanceStep",
+      "fields": 13
+    },
+    {
+      "name": "ProcessInstanceStepChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ProcessInstanceWorkitem",
+      "fields": 12
+    },
+    {
+      "name": "ProcessNode",
+      "fields": 7
+    },
+    {
+      "name": "Product2",
+      "fields": 26
+    },
+    {
+      "name": "Product2ChangeEvent",
+      "fields": 77
+    },
+    {
+      "name": "Product2Feed",
+      "fields": 17
+    },
+    {
+      "name": "Product2History",
+      "fields": 15
+    },
+    {
+      "name": "ProductConsumed",
+      "fields": 26
+    },
+    {
+      "name": "ProductConsumedChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "ProductConsumedFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductConsumedHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductConsumedState",
+      "fields": 11
+    },
+    {
+      "name": "ProductConsumedStateChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "ProductConsumedStateHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductConsumptionSchedule",
+      "fields": 9
+    },
+    {
+      "name": "ProductEntitlementTemplate",
+      "fields": 6
+    },
+    {
+      "name": "ProductItem",
+      "fields": 18
+    },
+    {
+      "name": "ProductItemChangeEvent",
+      "fields": 26
+    },
+    {
+      "name": "ProductItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductItemShare",
+      "fields": 8
+    },
+    {
+      "name": "ProductItemTransaction",
+      "fields": 15
+    },
+    {
+      "name": "ProductItemTransactionChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ProductItemTransactionFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductItemTransactionHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductRequest",
+      "fields": 31
+    },
+    {
+      "name": "ProductRequestChangeEvent",
+      "fields": 34
+    },
+    {
+      "name": "ProductRequestFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductRequestHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductRequestLineItem",
+      "fields": 33
+    },
+    {
+      "name": "ProductRequestLineItemChangeEvent",
+      "fields": 36
+    },
+    {
+      "name": "ProductRequestLineItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductRequestLineItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductRequestShare",
+      "fields": 8
+    },
+    {
+      "name": "ProductRequired",
+      "fields": 16
+    },
+    {
+      "name": "ProductRequiredChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "ProductRequiredFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductRequiredHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductServiceCampaign",
+      "fields": 20
+    },
+    {
+      "name": "ProductServiceCampaignFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductServiceCampaignHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductServiceCampaignItem",
+      "fields": 16
+    },
+    {
+      "name": "ProductServiceCampaignItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductServiceCampaignItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductServiceCampaignItemStatus",
+      "fields": 11
+    },
+    {
+      "name": "ProductServiceCampaignShare",
+      "fields": 8
+    },
+    {
+      "name": "ProductServiceCampaignStatus",
+      "fields": 11
+    },
+    {
+      "name": "ProductTransfer",
+      "fields": 35
+    },
+    {
+      "name": "ProductTransferChangeEvent",
+      "fields": 32
+    },
+    {
+      "name": "ProductTransferFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductTransferHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductTransferShare",
+      "fields": 8
+    },
+    {
+      "name": "ProductTransferState",
+      "fields": 12
+    },
+    {
+      "name": "ProductTransferStateChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ProductTransferStateHistory",
+      "fields": 15
+    },
+    {
+      "name": "ProductWarrantyTerm",
+      "fields": 13
+    },
+    {
+      "name": "ProductWarrantyTermChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "ProductWarrantyTermFeed",
+      "fields": 17
+    },
+    {
+      "name": "ProductWarrantyTermHistory",
+      "fields": 15
+    },
+    {
+      "name": "Profile",
+      "fields": 493
+    },
+    {
+      "name": "Prompt",
+      "fields": 14
+    },
+    {
+      "name": "PromptAction",
+      "fields": 21
+    },
+    {
+      "name": "PromptActionShare",
+      "fields": 8
+    },
+    {
+      "name": "PromptError",
+      "fields": 13
+    },
+    {
+      "name": "PromptErrorShare",
+      "fields": 8
+    },
+    {
+      "name": "PromptVersion",
+      "fields": 55
+    },
+    {
+      "name": "Publisher",
+      "fields": 7
+    },
+    {
+      "name": "PushTopic",
+      "fields": 18
+    },
+    {
+      "name": "QueueSobject",
+      "fields": 5
+    },
+    {
+      "name": "QuickText",
+      "fields": 17
+    },
+    {
+      "name": "QuickTextChangeEvent",
+      "fields": 19
+    },
+    {
+      "name": "QuickTextHistory",
+      "fields": 15
+    },
+    {
+      "name": "QuickTextShare",
+      "fields": 8
+    },
+    {
+      "name": "QuickTextUsage",
+      "fields": 15
+    },
+    {
+      "name": "QuickTextUsageChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "QuickTextUsageShare",
+      "fields": 8
+    },
+    {
+      "name": "QuoteTemplateRichTextData",
+      "fields": 9
+    },
+    {
+      "name": "RecentlyViewed",
+      "fields": 18
+    },
+    {
+      "name": "Recommendation",
+      "fields": 21
+    },
+    {
+      "name": "RecommendationChangeEvent",
+      "fields": 21
+    },
+    {
+      "name": "RecommendationResponse",
+      "fields": 20
+    },
+    {
+      "name": "RecordAction",
+      "fields": 17
+    },
+    {
+      "name": "RecordActionHistory",
+      "fields": 16
+    },
+    {
+      "name": "RecordsetFilterCriteria",
+      "fields": 17
+    },
+    {
+      "name": "RecordsetFilterCriteriaChangeEvent",
+      "fields": 18
+    },
+    {
+      "name": "RecordsetFilterCriteriaFeed",
+      "fields": 17
+    },
+    {
+      "name": "RecordsetFilterCriteriaHistory",
+      "fields": 15
+    },
+    {
+      "name": "RecordsetFilterCriteriaRule",
+      "fields": 22
+    },
+    {
+      "name": "RecordsetFilterCriteriaRuleChangeEvent",
+      "fields": 24
+    },
+    {
+      "name": "RecordsetFilterCriteriaShare",
+      "fields": 8
+    },
+    {
+      "name": "RecordsetFltrCritMonitor",
+      "fields": 14
+    },
+    {
+      "name": "RecordsetFltrCritMonitorChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "RecordsetFltrCritMonitorFeed",
+      "fields": 17
+    },
+    {
+      "name": "RecordsetFltrCritMonitorHistory",
+      "fields": 15
+    },
+    {
+      "name": "RecordType",
+      "fields": 21
+    },
+    {
+      "name": "RedirectWhitelistUrl",
+      "fields": 13
+    },
+    {
+      "name": "Refund",
+      "fields": 42
+    },
+    {
+      "name": "RefundLinePayment",
+      "fields": 24
+    },
+    {
+      "name": "RefundLinePaymentHistory",
+      "fields": 15
+    },
+    {
+      "name": "RelatedListColumnDefinition",
+      "fields": 11
+    },
+    {
+      "name": "RelatedListDefinition",
+      "fields": 11
+    },
+    {
+      "name": "RelationshipDomain",
+      "fields": 11
+    },
+    {
+      "name": "RelationshipInfo",
+      "fields": 8
+    },
+    {
+      "name": "RemoteKeyCalloutEvent",
+      "fields": 8
+    },
+    {
+      "name": "ReplyEmailSettings",
+      "fields": 18
+    },
+    {
+      "name": "Report",
+      "fields": 19
+    },
+    {
+      "name": "ReportAnomalyEvent",
+      "fields": 17
+    },
+    {
+      "name": "ReportAnomalyEventStore",
+      "fields": 21
+    },
+    {
+      "name": "ReportAnomalyEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "ReportEvent",
+      "fields": 40
+    },
+    {
+      "name": "ReportEventStream",
+      "fields": 43
+    },
+    {
+      "name": "ReportFeed",
+      "fields": 17
+    },
+    {
+      "name": "ReportHierarchyObjectField",
+      "fields": 16
+    },
+    {
+      "name": "ResourceAbsence",
+      "fields": 27
+    },
+    {
+      "name": "ResourceAbsenceChangeEvent",
+      "fields": 38
+    },
+    {
+      "name": "ResourceAbsenceFeed",
+      "fields": 17
+    },
+    {
+      "name": "ResourceAbsenceHistory",
+      "fields": 15
+    },
+    {
+      "name": "ResourcePreference",
+      "fields": 13
+    },
+    {
+      "name": "ResourcePreferenceChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "ResourcePreferenceFeed",
+      "fields": 17
+    },
+    {
+      "name": "ResourcePreferenceHistory",
+      "fields": 15
+    },
+    {
+      "name": "RetentionStoreUsage",
+      "fields": 15
+    },
+    {
+      "name": "RetentionStoreUsageShare",
+      "fields": 8
+    },
+    {
+      "name": "ReturnOrder",
+      "fields": 36
+    },
+    {
+      "name": "ReturnOrderChangeEvent",
+      "fields": 62
+    },
+    {
+      "name": "ReturnOrderFeed",
+      "fields": 17
+    },
+    {
+      "name": "ReturnOrderHistory",
+      "fields": 15
+    },
+    {
+      "name": "ReturnOrderLineItem",
+      "fields": 31
+    },
+    {
+      "name": "ReturnOrderLineItemChangeEvent",
+      "fields": 41
+    },
+    {
+      "name": "ReturnOrderLineItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ReturnOrderLineItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ReturnOrderShare",
+      "fields": 8
+    },
+    {
+      "name": "SamlSsoConfig",
+      "fields": 36
+    },
+    {
+      "name": "SchedulingConstraint",
+      "fields": 32
+    },
+    {
+      "name": "SchedulingConstraintShare",
+      "fields": 8
+    },
+    {
+      "name": "SchedulingObjective",
+      "fields": 15
+    },
+    {
+      "name": "SchedulingObjectiveParameter",
+      "fields": 10
+    },
+    {
+      "name": "SchedulingRule",
+      "fields": 15
+    },
+    {
+      "name": "SchedulingRuleParameter",
+      "fields": 10
+    },
+    {
+      "name": "SchedulingWorkspace",
+      "fields": 15
+    },
+    {
+      "name": "SchedulingWorkspaceFeed",
+      "fields": 17
+    },
+    {
+      "name": "SchedulingWorkspaceShare",
+      "fields": 8
+    },
+    {
+      "name": "SchedulingWorkspaceTerritory",
+      "fields": 13
+    },
+    {
+      "name": "SchedulingWorkspaceTerritoryFeed",
+      "fields": 17
+    },
+    {
+      "name": "Scontrol",
+      "fields": 21
+    },
+    {
+      "name": "Scorecard",
+      "fields": 13
+    },
+    {
+      "name": "ScorecardAssociation",
+      "fields": 12
+    },
+    {
+      "name": "ScorecardMetric",
+      "fields": 12
+    },
+    {
+      "name": "ScorecardShare",
+      "fields": 8
+    },
+    {
+      "name": "SearchLayout",
+      "fields": 12
+    },
+    {
+      "name": "SearchPromotionRule",
+      "fields": 8
+    },
+    {
+      "name": "SecurityCustomBaseline",
+      "fields": 14
+    },
+    {
+      "name": "SecurityDefenseActionEvent",
+      "fields": 9
+    },
+    {
+      "name": "SecurityHealthCheckAlertRecipient",
+      "fields": 11
+    },
+    {
+      "name": "SecurityHealthCheckResult",
+      "fields": 13
+    },
+    {
+      "name": "Seller",
+      "fields": 17
+    },
+    {
+      "name": "SellerHistory",
+      "fields": 15
+    },
+    {
+      "name": "SellerShare",
+      "fields": 8
+    },
+    {
+      "name": "SerializedProduct",
+      "fields": 17
+    },
+    {
+      "name": "SerializedProductChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "SerializedProductFeed",
+      "fields": 17
+    },
+    {
+      "name": "SerializedProductHistory",
+      "fields": 15
+    },
+    {
+      "name": "SerializedProductShare",
+      "fields": 8
+    },
+    {
+      "name": "SerializedProductTransaction",
+      "fields": 13
+    },
+    {
+      "name": "SerializedProductTransactionChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "SerializedProductTransactionFeed",
+      "fields": 17
+    },
+    {
+      "name": "SerializedProductTransactionHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceAppointment",
+      "fields": 54
+    },
+    {
+      "name": "ServiceAppointmentCapacityUsage",
+      "fields": 14
+    },
+    {
+      "name": "ServiceAppointmentCapacityUsageFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceAppointmentCapacityUsageHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceAppointmentChangeEvent",
+      "fields": 93
+    },
+    {
+      "name": "ServiceAppointmentFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceAppointmentHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceAppointmentShare",
+      "fields": 8
+    },
+    {
+      "name": "ServiceAppointmentStatus",
+      "fields": 11
+    },
+    {
+      "name": "ServiceContract",
+      "fields": 51
+    },
+    {
+      "name": "ServiceContractChangeEvent",
+      "fields": 49
+    },
+    {
+      "name": "ServiceContractFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceContractHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceContractShare",
+      "fields": 8
+    },
+    {
+      "name": "ServiceCrew",
+      "fields": 12
+    },
+    {
+      "name": "ServiceCrewChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "ServiceCrewFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceCrewHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceCrewMember",
+      "fields": 15
+    },
+    {
+      "name": "ServiceCrewMemberChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ServiceCrewMemberFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceCrewMemberHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceCrewShare",
+      "fields": 8
+    },
+    {
+      "name": "ServiceReport",
+      "fields": 19
+    },
+    {
+      "name": "ServiceReportChangeEvent",
+      "fields": 21
+    },
+    {
+      "name": "ServiceReportHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceReportLayout",
+      "fields": 14
+    },
+    {
+      "name": "ServiceReportLayoutChangeEvent",
+      "fields": 21
+    },
+    {
+      "name": "ServiceResource",
+      "fields": 25
+    },
+    {
+      "name": "ServiceResourceCapacity",
+      "fields": 16
+    },
+    {
+      "name": "ServiceResourceCapacityChangeEvent",
+      "fields": 19
+    },
+    {
+      "name": "ServiceResourceCapacityFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceResourceCapacityHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceResourceChangeEvent",
+      "fields": 32
+    },
+    {
+      "name": "ServiceResourceFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceResourceHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceResourcePreference",
+      "fields": 15
+    },
+    {
+      "name": "ServiceResourcePreferenceFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceResourcePreferenceHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceResourcePreferenceShare",
+      "fields": 8
+    },
+    {
+      "name": "ServiceResourceShare",
+      "fields": 8
+    },
+    {
+      "name": "ServiceResourceSkill",
+      "fields": 15
+    },
+    {
+      "name": "ServiceResourceSkillChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "ServiceResourceSkillFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceResourceSkillHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceSetupProvisioning",
+      "fields": 15
+    },
+    {
+      "name": "ServiceTerritory",
+      "fields": 30
+    },
+    {
+      "name": "ServiceTerritoryChangeEvent",
+      "fields": 38
+    },
+    {
+      "name": "ServiceTerritoryFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceTerritoryHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceTerritoryLocation",
+      "fields": 10
+    },
+    {
+      "name": "ServiceTerritoryLocationChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "ServiceTerritoryLocationFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceTerritoryLocationHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceTerritoryMember",
+      "fields": 26
+    },
+    {
+      "name": "ServiceTerritoryMemberChangeEvent",
+      "fields": 29
+    },
+    {
+      "name": "ServiceTerritoryMemberFeed",
+      "fields": 17
+    },
+    {
+      "name": "ServiceTerritoryMemberHistory",
+      "fields": 15
+    },
+    {
+      "name": "ServiceTerritoryShare",
+      "fields": 8
+    },
+    {
+      "name": "SessionHijackingEvent",
+      "fields": 26
+    },
+    {
+      "name": "SessionHijackingEventStore",
+      "fields": 30
+    },
+    {
+      "name": "SessionHijackingEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "SessionPermSetActivation",
+      "fields": 12
+    },
+    {
+      "name": "SetupAssistantStep",
+      "fields": 10
+    },
+    {
+      "name": "SetupAuditTrail",
+      "fields": 11
+    },
+    {
+      "name": "SetupEntityAccess",
+      "fields": 6
+    },
+    {
+      "name": "SfdcPartnerSbscrOffer",
+      "fields": 54
+    },
+    {
+      "name": "SfdcPartnerSbscrOfferHistory",
+      "fields": 15
+    },
+    {
+      "name": "SfdcPartnerSbscrOfferItem",
+      "fields": 24
+    },
+    {
+      "name": "SfdcPartnerSbscrOfferItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "SfdcPartnerSbscrOfferShare",
+      "fields": 8
+    },
+    {
+      "name": "Shift",
+      "fields": 27
+    },
+    {
+      "name": "ShiftAllocationRequest",
+      "fields": 15
+    },
+    {
+      "name": "ShiftAllocationRequestFeed",
+      "fields": 17
+    },
+    {
+      "name": "ShiftAllocationRequestHistory",
+      "fields": 15
+    },
+    {
+      "name": "ShiftChangeEvent",
+      "fields": 58
+    },
+    {
+      "name": "ShiftFeed",
+      "fields": 17
+    },
+    {
+      "name": "ShiftHistory",
+      "fields": 15
+    },
+    {
+      "name": "ShiftPattern",
+      "fields": 14
+    },
+    {
+      "name": "ShiftPatternChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "ShiftPatternEntry",
+      "fields": 14
+    },
+    {
+      "name": "ShiftPatternEntryChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "ShiftPatternEntryFeed",
+      "fields": 17
+    },
+    {
+      "name": "ShiftPatternEntryHistory",
+      "fields": 15
+    },
+    {
+      "name": "ShiftPatternFeed",
+      "fields": 17
+    },
+    {
+      "name": "ShiftPatternHistory",
+      "fields": 15
+    },
+    {
+      "name": "ShiftPatternShare",
+      "fields": 8
+    },
+    {
+      "name": "ShiftShare",
+      "fields": 8
+    },
+    {
+      "name": "ShiftStatus",
+      "fields": 11
+    },
+    {
+      "name": "ShiftTemplate",
+      "fields": 21
+    },
+    {
+      "name": "ShiftTemplateChangeEvent",
+      "fields": 32
+    },
+    {
+      "name": "ShiftTemplateShare",
+      "fields": 8
+    },
+    {
+      "name": "Shipment",
+      "fields": 42
+    },
+    {
+      "name": "ShipmentChangeEvent",
+      "fields": 43
+    },
+    {
+      "name": "ShipmentFeed",
+      "fields": 17
+    },
+    {
+      "name": "ShipmentHistory",
+      "fields": 15
+    },
+    {
+      "name": "ShipmentItem",
+      "fields": 16
+    },
+    {
+      "name": "ShipmentItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "ShipmentItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "ShipmentShare",
+      "fields": 8
+    },
+    {
+      "name": "Site",
+      "fields": 61
+    },
+    {
+      "name": "SiteDetail",
+      "fields": 4
+    },
+    {
+      "name": "SiteFeed",
+      "fields": 17
+    },
+    {
+      "name": "SiteHistory",
+      "fields": 15
+    },
+    {
+      "name": "SiteIframeWhiteListUrl",
+      "fields": 9
+    },
+    {
+      "name": "SiteRedirectMapping",
+      "fields": 12
+    },
+    {
+      "name": "Skill",
+      "fields": 13
+    },
+    {
+      "name": "SkillChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "SkillRequirement",
+      "fields": 14
+    },
+    {
+      "name": "SkillRequirementChangeEvent",
+      "fields": 16
+    },
+    {
+      "name": "SkillRequirementFeed",
+      "fields": 17
+    },
+    {
+      "name": "SkillRequirementHistory",
+      "fields": 15
+    },
+    {
+      "name": "SkillType",
+      "fields": 10
+    },
+    {
+      "name": "SlackChannelRelatedRecord",
+      "fields": 11
+    },
+    {
+      "name": "SlaProcess",
+      "fields": 16
+    },
+    {
+      "name": "Solution",
+      "fields": 23
+    },
+    {
+      "name": "SolutionFeed",
+      "fields": 17
+    },
+    {
+      "name": "SolutionHistory",
+      "fields": 15
+    },
+    {
+      "name": "SolutionStatus",
+      "fields": 11
+    },
+    {
+      "name": "SourceChangeNotification",
+      "fields": 8
+    },
+    {
+      "name": "SPSamlAttributes",
+      "fields": 12
+    },
+    {
+      "name": "Stamp",
+      "fields": 10
+    },
+    {
+      "name": "StampAssignment",
+      "fields": 9
+    },
+    {
+      "name": "StaticResource",
+      "fields": 18
+    },
+    {
+      "name": "StreamingChannel",
+      "fields": 13
+    },
+    {
+      "name": "StreamingChannelShare",
+      "fields": 8
+    },
+    {
+      "name": "Swarm",
+      "fields": 26
+    },
+    {
+      "name": "SwarmFeed",
+      "fields": 17
+    },
+    {
+      "name": "SwarmHistory",
+      "fields": 15
+    },
+    {
+      "name": "SwarmMember",
+      "fields": 17
+    },
+    {
+      "name": "SwarmMemberFeed",
+      "fields": 17
+    },
+    {
+      "name": "SwarmMemberHistory",
+      "fields": 15
+    },
+    {
+      "name": "SwarmMemberShare",
+      "fields": 8
+    },
+    {
+      "name": "SwarmShare",
+      "fields": 8
+    },
+    {
+      "name": "TabDefinition",
+      "fields": 12
+    },
+    {
+      "name": "TableauHostMapping",
+      "fields": 12
+    },
+    {
+      "name": "TableauHostMappingShare",
+      "fields": 8
+    },
+    {
+      "name": "Task",
+      "fields": 47
+    },
+    {
+      "name": "TaskChangeEvent",
+      "fields": 51
+    },
+    {
+      "name": "TaskFeed",
+      "fields": 17
+    },
+    {
+      "name": "TaskPriority",
+      "fields": 11
+    },
+    {
+      "name": "TaskStatus",
+      "fields": 11
+    },
+    {
+      "name": "TenantUsageEntitlement",
+      "fields": 19
+    },
+    {
+      "name": "TestSuiteMembership",
+      "fields": 9
+    },
+    {
+      "name": "ThirdPartyAccountLink",
+      "fields": 9
+    },
+    {
+      "name": "ThreatDetectionFeedback",
+      "fields": 13
+    },
+    {
+      "name": "ThreatDetectionFeedbackFeed",
+      "fields": 17
+    },
+    {
+      "name": "TimeSheet",
+      "fields": 18
+    },
+    {
+      "name": "TimeSheetChangeEvent",
+      "fields": 26
+    },
+    {
+      "name": "TimeSheetEntry",
+      "fields": 23
+    },
+    {
+      "name": "TimeSheetEntryChangeEvent",
+      "fields": 28
+    },
+    {
+      "name": "TimeSheetEntryFeed",
+      "fields": 17
+    },
+    {
+      "name": "TimeSheetEntryHistory",
+      "fields": 15
+    },
+    {
+      "name": "TimeSheetFeed",
+      "fields": 17
+    },
+    {
+      "name": "TimeSheetHistory",
+      "fields": 15
+    },
+    {
+      "name": "TimeSheetShare",
+      "fields": 8
+    },
+    {
+      "name": "TimeSlot",
+      "fields": 16
+    },
+    {
+      "name": "TimeSlotChangeEvent",
+      "fields": 22
+    },
+    {
+      "name": "TimeSlotHistory",
+      "fields": 15
+    },
+    {
+      "name": "TodayGoal",
+      "fields": 11
+    },
+    {
+      "name": "TodayGoalChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "TodayGoalShare",
+      "fields": 8
+    },
+    {
+      "name": "Topic",
+      "fields": 8
+    },
+    {
+      "name": "TopicAssignment",
+      "fields": 9
+    },
+    {
+      "name": "TopicFeed",
+      "fields": 17
+    },
+    {
+      "name": "TopicUserEvent",
+      "fields": 5
+    },
+    {
+      "name": "TransactionSecurityPolicy",
+      "fields": 26
+    },
+    {
+      "name": "Translation",
+      "fields": 10
+    },
+    {
+      "name": "TravelMode",
+      "fields": 16
+    },
+    {
+      "name": "TravelModeFeed",
+      "fields": 17
+    },
+    {
+      "name": "TravelModeShare",
+      "fields": 8
+    },
+    {
+      "name": "UiFormulaCriterion",
+      "fields": 13
+    },
+    {
+      "name": "UiFormulaRule",
+      "fields": 14
+    },
+    {
+      "name": "UndecidedEventRelation",
+      "fields": 13
+    },
+    {
+      "name": "UnitOfMeasure",
+      "fields": 14
+    },
+    {
+      "name": "UnitOfMeasureChangeEvent",
+      "fields": 20
+    },
+    {
+      "name": "UnitOfMeasureShare",
+      "fields": 8
+    },
+    {
+      "name": "UniversalAnomalyEvent",
+      "fields": 18
+    },
+    {
+      "name": "UniversalAnomalyEventStore",
+      "fields": 21
+    },
+    {
+      "name": "UniversalAnomalyEventStoreFeed",
+      "fields": 17
+    },
+    {
+      "name": "UnstructuredStorageSpace",
+      "fields": 21
+    },
+    {
+      "name": "UnstructuredStorageSpaceShare",
+      "fields": 8
+    },
+    {
+      "name": "UriEvent",
+      "fields": 20
+    },
+    {
+      "name": "UriEventStream",
+      "fields": 21
+    },
+    {
+      "name": "User",
+      "fields": 333
+    },
+    {
+      "name": "UserAppInfo",
+      "fields": 10
+    },
+    {
+      "name": "UserAppInfoChangeEvent",
+      "fields": 14
+    },
+    {
+      "name": "UserAppMenuCustomization",
+      "fields": 10
+    },
+    {
+      "name": "UserAppMenuCustomizationShare",
+      "fields": 8
+    },
+    {
+      "name": "UserAppMenuItem",
+      "fields": 16
+    },
+    {
+      "name": "UserChangeEvent",
+      "fields": 329
+    },
+    {
+      "name": "UserDefinedLabel",
+      "fields": 14
+    },
+    {
+      "name": "UserDefinedLabelAssignment",
+      "fields": 13
+    },
+    {
+      "name": "UserDefinedLabelAssignmentShare",
+      "fields": 8
+    },
+    {
+      "name": "UserDefinedLabelShare",
+      "fields": 8
+    },
+    {
+      "name": "UserEmailPreferredPerson",
+      "fields": 11
+    },
+    {
+      "name": "UserEmailPreferredPersonChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "UserEmailPreferredPersonShare",
+      "fields": 8
+    },
+    {
+      "name": "UserEntityAccess",
+      "fields": 13
+    },
+    {
+      "name": "UserFeed",
+      "fields": 17
+    },
+    {
+      "name": "UserFieldAccess",
+      "fields": 8
+    },
+    {
+      "name": "UserHistory",
+      "fields": 15
+    },
+    {
+      "name": "UserLicense",
+      "fields": 14
+    },
+    {
+      "name": "UserListView",
+      "fields": 11
+    },
+    {
+      "name": "UserListViewCriterion",
+      "fields": 12
+    },
+    {
+      "name": "UserLocalWebServerIdentity",
+      "fields": 9
+    },
+    {
+      "name": "UserLocalWebServerIdentityShare",
+      "fields": 8
+    },
+    {
+      "name": "UserLogin",
+      "fields": 6
+    },
+    {
+      "name": "UserPackageLicense",
+      "fields": 8
+    },
+    {
+      "name": "UserPermissionAccess",
+      "fields": 472
+    },
+    {
+      "name": "UserPreference",
+      "fields": 5
+    },
+    {
+      "name": "UserProvAccount",
+      "fields": 19
+    },
+    {
+      "name": "UserProvAccountStaging",
+      "fields": 17
+    },
+    {
+      "name": "UserProvisioningConfig",
+      "fields": 23
+    },
+    {
+      "name": "UserProvisioningLog",
+      "fields": 14
+    },
+    {
+      "name": "UserProvisioningRequest",
+      "fields": 22
+    },
+    {
+      "name": "UserProvisioningRequestShare",
+      "fields": 8
+    },
+    {
+      "name": "UserProvMockTarget",
+      "fields": 13
+    },
+    {
+      "name": "UserRecordAccess",
+      "fields": 9
+    },
+    {
+      "name": "UserRole",
+      "fields": 18
+    },
+    {
+      "name": "UserSetupEntityAccess",
+      "fields": 7
+    },
+    {
+      "name": "UserShare",
+      "fields": 8
+    },
+    {
+      "name": "UserSharedFeature",
+      "fields": 3
+    },
+    {
+      "name": "VerificationHistory",
+      "fields": 19
+    },
+    {
+      "name": "VisualforceAccessMetrics",
+      "fields": 7
+    },
+    {
+      "name": "Vote",
+      "fields": 11
+    },
+    {
+      "name": "WarrantyTerm",
+      "fields": 31
+    },
+    {
+      "name": "WarrantyTermChangeEvent",
+      "fields": 33
+    },
+    {
+      "name": "WarrantyTermFeed",
+      "fields": 17
+    },
+    {
+      "name": "WarrantyTermHistory",
+      "fields": 15
+    },
+    {
+      "name": "WarrantyTermShare",
+      "fields": 8
+    },
+    {
+      "name": "WebLink",
+      "fields": 37
+    },
+    {
+      "name": "WorkAccess",
+      "fields": 10
+    },
+    {
+      "name": "WorkAccessChangeEvent",
+      "fields": 13
+    },
+    {
+      "name": "WorkAccessShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkBadge",
+      "fields": 16
+    },
+    {
+      "name": "WorkBadgeChangeEvent",
+      "fields": 19
+    },
+    {
+      "name": "WorkBadgeDefinition",
+      "fields": 20
+    },
+    {
+      "name": "WorkBadgeDefinitionChangeEvent",
+      "fields": 22
+    },
+    {
+      "name": "WorkBadgeDefinitionFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkBadgeDefinitionHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkBadgeDefinitionShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkCapacityAvailability",
+      "fields": 19
+    },
+    {
+      "name": "WorkCapacityAvailabilityFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkCapacityAvailabilityShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkCapacityLimit",
+      "fields": 31
+    },
+    {
+      "name": "WorkCapacityLimitChangeEvent",
+      "fields": 31
+    },
+    {
+      "name": "WorkCapacityLimitFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkCapacityLimitHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkCapacityLimitShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkCapacityUsage",
+      "fields": 30
+    },
+    {
+      "name": "WorkCapacityUsageFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkCapacityUsageShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkDemographic",
+      "fields": 17
+    },
+    {
+      "name": "WorkforceCapacity",
+      "fields": 17
+    },
+    {
+      "name": "WorkforceCapacityShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkforceCapacityUnit",
+      "fields": 37
+    },
+    {
+      "name": "WorkItemEvent",
+      "fields": 8
+    },
+    {
+      "name": "Workload",
+      "fields": 27
+    },
+    {
+      "name": "WorkloadShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkloadUnit",
+      "fields": 52
+    },
+    {
+      "name": "WorkOrder",
+      "fields": 71
+    },
+    {
+      "name": "WorkOrderChangeEvent",
+      "fields": 74
+    },
+    {
+      "name": "WorkOrderFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkOrderHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkOrderLineItem",
+      "fields": 59
+    },
+    {
+      "name": "WorkOrderLineItemChangeEvent",
+      "fields": 60
+    },
+    {
+      "name": "WorkOrderLineItemFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkOrderLineItemHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkOrderLineItemStatus",
+      "fields": 11
+    },
+    {
+      "name": "WorkOrderShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkOrderStatus",
+      "fields": 11
+    },
+    {
+      "name": "WorkPlan",
+      "fields": 18
+    },
+    {
+      "name": "WorkPlanChangeEvent",
+      "fields": 19
+    },
+    {
+      "name": "WorkPlanFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkPlanHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkPlanSelectionRule",
+      "fields": 21
+    },
+    {
+      "name": "WorkPlanSelectionRuleChangeEvent",
+      "fields": 21
+    },
+    {
+      "name": "WorkPlanSelectionRuleFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkPlanSelectionRuleHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkPlanSelectionRuleShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkPlanShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkPlanTemplate",
+      "fields": 14
+    },
+    {
+      "name": "WorkPlanTemplateChangeEvent",
+      "fields": 17
+    },
+    {
+      "name": "WorkPlanTemplateEntry",
+      "fields": 13
+    },
+    {
+      "name": "WorkPlanTemplateEntryChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "WorkPlanTemplateEntryFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkPlanTemplateEntryHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkPlanTemplateFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkPlanTemplateHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkPlanTemplateShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkStep",
+      "fields": 26
+    },
+    {
+      "name": "WorkStepChangeEvent",
+      "fields": 32
+    },
+    {
+      "name": "WorkStepFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkStepHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkStepStatus",
+      "fields": 11
+    },
+    {
+      "name": "WorkStepTemplate",
+      "fields": 15
+    },
+    {
+      "name": "WorkStepTemplateChangeEvent",
+      "fields": 19
+    },
+    {
+      "name": "WorkStepTemplateFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkStepTemplateHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkStepTemplateShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkThanks",
+      "fields": 11
+    },
+    {
+      "name": "WorkThanksChangeEvent",
+      "fields": 15
+    },
+    {
+      "name": "WorkThanksShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkType",
+      "fields": 19
+    },
+    {
+      "name": "WorkTypeChangeEvent",
+      "fields": 47
+    },
+    {
+      "name": "WorkTypeFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkTypeGroup",
+      "fields": 14
+    },
+    {
+      "name": "WorkTypeGroupFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkTypeGroupHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkTypeGroupMember",
+      "fields": 12
+    },
+    {
+      "name": "WorkTypeGroupMemberFeed",
+      "fields": 17
+    },
+    {
+      "name": "WorkTypeGroupMemberHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkTypeGroupShare",
+      "fields": 8
+    },
+    {
+      "name": "WorkTypeHistory",
+      "fields": 15
+    },
+    {
+      "name": "WorkTypeShare",
+      "fields": 8
+    }
+  ]
+}

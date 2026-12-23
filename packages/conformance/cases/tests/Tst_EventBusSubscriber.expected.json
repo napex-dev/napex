@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "noPublish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: none 1 (Sb_Event_Trg|Sb_Event__e|ApexTrigger|0|null|Running)",
+      "stackTrace": "External entry point\nClass.Tst_EventBusSubscriber.noPublish: line 25, column 1"
+    },
+    {
+      "name": "rowAfterDelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before 1 (Sb_Event_Trg|Sb_Event__e|ApexTrigger|0|null|Running) after 1 (Sb_Event_Trg|Sb_Event__e|ApexTrigger|0|null|Running) other 0 () trig rows 0",
+      "stackTrace": "External entry point\nClass.Tst_EventBusSubscriber.rowAfterDelivery: line 20, column 1"
+    },
+    {
+      "name": "singleRowAssignment",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: single retries 0 lastError null",
+      "stackTrace": "External entry point\nClass.Tst_EventBusSubscriber.singleRowAssignment: line 34, column 1"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+List<String> out = new List<String>();
+User me = [SELECT Id, Username, Name, Email, ProfileId FROM User WHERE Id = :UserInfo.getUserId()];
+out.add('id ' + String.valueOf(UserInfo.getUserId()).startsWith('005') + ' ' + (UserInfo.getUserId() == me.Id));
+out.add('profile ' + String.valueOf(UserInfo.getProfileId()).startsWith('00e') + ' ' + (UserInfo.getProfileId() == me.ProfileId));
+out.add('name ' + (UserInfo.getName() == me.Name) + ' ' + (UserInfo.getName() != null && UserInfo.getName().length() > 0));
+out.add('username ' + (UserInfo.getUserName() == me.Username) + ' ' + UserInfo.getUserName().contains('@'));
+out.add('email ' + (UserInfo.getUserEmail() == me.Email) + ' ' + UserInfo.getUserEmail().contains('@'));
+out.add('profile name ' + [SELECT Name FROM Profile WHERE Id = :UserInfo.getProfileId()].Name);
+out.add('stable ' + (UserInfo.getProfileId() == UserInfo.getProfileId()) + ' ' + (UserInfo.getName() == UserInfo.getName()));
+for (String s : out) System.debug(s);

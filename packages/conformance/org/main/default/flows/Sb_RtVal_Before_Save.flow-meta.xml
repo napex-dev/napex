@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <formulas>
+        <name>SeenText</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.RtName__c} &amp; "|" &amp; {!$Record.RtDev__c} &amp; "|" &amp; TEXT({!$Record.Marked__c}) &amp; "|" &amp; IF(ISBLANK({!$Record.RecordTypeId}), "no type", "type")</expression>
+    </formulas>
+    <interviewLabel>Sb RtVal Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb RtVal Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_Seen</name>
+        <label>Set Seen</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <inputAssignments>
+            <field>Seen__c</field>
+            <value>
+                <elementReference>SeenText</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Seen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>flow</stringValue>
+            </value>
+        </filters>
+        <object>Sb_RtVal__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

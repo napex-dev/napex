@@ -1,0 +1,428 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "count=75"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDurableStreamingApiEvents limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyStandardVolumePlatformEvents limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyPublishedStandardVolumePlatformEvents limit=1000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyPublishedPlatformEvents limit=250000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDeliveredPlatformEvents limit=25000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PlatformEventTriggersWithParallelProcessing limit=5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDurableGenericStreamingApiEvents limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DurableStreamingApiConcurrentClients limit=20"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PublishCallbackUsageInApex limit=5242880"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyBulkV2QueryJobs limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyBulkV2QueryFileStorageMB limit=976562"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "SingleEmail limit=15"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MassEmail limit=10"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyServiceEmailAgentforceCalls limit=5000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesRegistrations limit=700"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesOperations limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesObjects limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesObjectProperties limit=400000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesActiveOperations limit=3000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesActiveObjects limit=3000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyODataCallout limit=1000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyLongTermIdMapping limit=100000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyShortTermIdMapping limit=100000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyMetadataRetrievesWithDependencies limit=25"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PermissionSets limit=1500"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PrivateConnectOutboundCalloutHourlyLimitMB limit=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyDashboardRefreshes limit=200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyDashboardResults limit=5000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyDashboardStatuses limit=999999999"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlySyncReportRuns limit=500"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyAsyncReportRuns limit=1200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyElevateSyncReportRuns limit=500"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyElevateAsyncReportRuns limit=1200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentSyncReportRuns limit=20"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentAsyncGetReportInstances limit=200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAnalyticsDataflowJobExecutions limit=60"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAnalyticsUploadedFilesSizeMB limit=51200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AnalyticsExternalDataSizeMB limit=40960"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CdpAiInferenceApiMonthlyLimit limit=500000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryPredictionsByCDC limit=500000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MonthlyEinsteinDiscoveryStoryCreation limit=500"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryStoryCreation limit=100"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDataInsightsStoryCreation limit=1000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentEinsteinDataInsightsStoryCreation limit=5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentEinsteinDiscoveryStoryCreation limit=2"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryPredictAPICalls limit=50000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryOptimizationJobRuns limit=25"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyFieldServiceAppointmentOptimization limit=50000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentDistViewLimit limit=50000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentDistBandwidthLimitMB limit=51200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentPublicationLimit limit=200000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MaxContentDocumentsLimit limit=30000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Package2VersionCreates limit=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Package2VersionCreatesWithoutValidation limit=500"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ScheduledFlowRunLimit limit=250000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ScheduledPathRunLimit limit=250000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyTimeBasedWorkflow limit=1000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyWorkflowEmails limit=525"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAsyncApexExecutions limit=250000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAsyncApexTests limit=1320"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApexCursorLimit limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApexPCursorLimit limit=200000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApexCursorRowsLimit limit=100000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDataCloudCursorLimit limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDataCloudCursorRowsLimit limit=100000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDataCloudFlexCredits limit=2147483647"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApiRequests limit=5000000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyBulkApiBatches limit=15000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyGenericStreamingApiEvents limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "StreamingApiConcurrentClients limit=20"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyStreamingApiEvents limit=10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DataStorageMB limit=500"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FileStorageMB limit=50"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyManagedContentPublicRequests limit=50000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyFunctionsApiCallLimit limit=50000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "mapSize=75"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "mapKeys=(DailyDurableStreamingApiEvents, DailyStandardVolumePlatformEvents, HourlyPublishedStandardVolumePlatformEvents, HourlyPublishedPlatformEvents, DailyDeliveredPlatformEvents, PlatformEventTriggersWithParallelProcessing, DailyDurableGenericStreamingApiEvents, DurableStreamingApiConcurrentClients, PublishCallbackUsageInApex, DailyBulkV2QueryJobs, ...)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "sameAsList=true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "first=DailyDurableStreamingApiEvents"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "mapGet=10000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "lowercase=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "missing=null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "type=OrgLimit[DailyDurableStreamingApiEvents: consumed 0 of 10000]"
+    }
+  ],
+  "exception": null
+}

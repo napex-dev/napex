@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "manualAndApexRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before a with 0 without 0 access false/false/false b with 0 without 0 access false/false/false | shared a with 1 without 1 access true/true/false b with 1 without 1 access true/false/false | owner c: a with 0 without 0 access false/false/false b with 1 without 1 access true/false/false c with 1 without 1 access true/true/true | deleted: b with 0 without 0 access false/false/false c with 0 without 0 access false/false/false | undeleted: b with 1 without 1 access true/false/false c with 1 without 1 access true/true/true",
+      "stackTrace": "External entry point\nClass.Tst_ShareAccess.manualAndApexRows: line 43, column 1"
+    }
+  ]
+}

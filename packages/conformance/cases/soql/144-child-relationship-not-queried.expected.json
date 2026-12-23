@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "getSObjects System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Opportunities"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "property ()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "built getSObjects null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "built property ()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "selected none null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "selected none property ()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "other child System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Contacts"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "not a relationship System.SObjectException Invalid aggregate relationship Nope for Account"
+    }
+  ],
+  "exception": null
+}

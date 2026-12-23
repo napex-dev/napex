@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "call",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sub",
+      "stackTrace": "Class.Tst_NpspPrivateVirtual.call: line 8, column 1"
+    }
+  ]
+}

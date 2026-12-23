@@ -1,0 +1,27 @@
+public class Holder { public String name; public Map<String, Object> sub; public List<Map<String, Integer>> rows; }
+Map<String, Object> level3 = new Map<String, Object>{ 'q' => 1, 'c' => 2, 'x' => 3, 'a' => 4 };
+Map<String, Object> level2 = new Map<String, Object>{ 'n' => 'two', 'deep' => level3, 'b' => 5, 'z' => new List<Object>{ new Map<String, Object>{ 'y' => 1, 'e' => 2 }, 7 } };
+Map<String, Object> level1 = new Map<String, Object>{ 'top' => level2, 'k' => 'one', 'a' => new Map<String, Object>{ 'w' => 1, 'u' => 2, 'v' => 3 } };
+JSONGenerator g = JSON.createGenerator(false);
+g.writeObject(level1);
+System.debug(g.getAsString());
+System.debug(JSON.serialize(level1));
+Holder h = new Holder();
+h.name = 'h';
+h.sub = new Map<String, Object>{ 'p' => 1, 'o' => new Map<String, Object>{ 'm' => 1, 'l' => 2, 'n' => 3 }, 'r' => 3 };
+h.rows = new List<Map<String, Integer>>{ new Map<String, Integer>{ 'd' => 1, 'b' => 2, 'c' => 3 }, new Map<String, Integer>{ 'z' => 9, 'y' => 8 } };
+JSONGenerator i = JSON.createGenerator(false);
+i.writeObject(h);
+System.debug(i.getAsString());
+System.debug(JSON.serialize(h));
+JSONGenerator l = JSON.createGenerator(false);
+l.writeObject(new List<Object>{ new Map<String, Object>{ 'b' => 1, 'a' => 2, 'c' => 3 }, new Map<String, Object>{ 'y' => new Map<String, Object>{ 'j' => 1, 'i' => 2 }, 'x' => 0 } });
+System.debug(l.getAsString());
+JSONGenerator f = JSON.createGenerator(false);
+f.writeStartObject();
+f.writeObjectField('m', new Map<String, Object>{ 'b' => 1, 'a' => new Map<String, Object>{ 'd' => 1, 'c' => 2 }, 'c' => 3 });
+f.writeEndObject();
+System.debug(f.getAsString());
+JSONGenerator p = JSON.createGenerator(true);
+p.writeObject(level1);
+System.debug(p.getAsString());

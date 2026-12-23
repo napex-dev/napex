@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/1/null, B/-1/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/1/null/id, B/-1/null/id) old=null newMap={A, B} oldMap=null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Count must not be negative: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(C/1/null, D/-1/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(C/1/null/id, D/-1/null/id) old=null newMap={C, D} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(C/1/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(C/1/null/id) old=null newMap={C} oldMap=null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "true ()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "false (Database.Error[getFields=();getMessage=Count must not be negative;getStatusCode=FIELD_CUSTOM_VALIDATION_EXCEPTION;])"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

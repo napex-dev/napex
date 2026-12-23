@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "instanceof Map<Id, List<SObject>> true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "instanceof Map<Id, List<Sb_Child__c>> true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "instanceof Map<Id, List<Sb_Parent__c>> false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "instanceof Map<Id, List<Object>> true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "cast to SObject lists ok 1 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "cast to Sb_Parent__c lists System.TypeException: Invalid conversion from runtime type Map<Id,List<Sb_Child__c>> to Map<Id,List<Sb_Parent__c>>"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "cast to Object lists ok 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "add Sb_Parent__c through the SObject view System.TypeException: Collection store exception adding Sb_Parent__c to List<Sb_Child__c>"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "put a new list through the SObject view ok 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "wide instanceof Map<Id, List<Sb_Child__c>> true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "wide instanceof Map<Id, List<SObject>> true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "wide cast back ok 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "wide with two types cast back ok 2"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "empty wide cast back ok 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "forName instance cast ok 0"
+    }
+  ],
+  "exception": null
+}

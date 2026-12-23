@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "size 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "key length 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "get by 18 Msk One"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "get by 15 null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "containsKey 18 true 15 false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "keys contain id true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "values 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "widened size 2"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "empty size 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null list: System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

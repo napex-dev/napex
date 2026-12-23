@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"records\":[{\"LastName\":\"x\"}]} System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":1,\"records\":[{\"LastName\":\"x\"}]} System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"done\":true,\"records\":[{\"LastName\":\"x\"}]} size=0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":1,\"done\":true,\"records\":[{\"LastName\":\"x\"}]} size=1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":5,\"done\":true,\"records\":[{\"LastName\":\"x\"}]} size=1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":1,\"done\":false,\"records\":[{\"LastName\":\"x\"}]} System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"records\":[]} System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":0,\"records\":[]} System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":0,\"done\":true,\"records\":[]} size=0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"done\":true,\"totalSize\":1,\"records\":[{\"LastName\":\"x\"},{\"LastName\":\"y\"}]} size=2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"records\":[{\"LastName\":\"x\"}],\"totalSize\":1,\"done\":true} size=1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"done\":true,\"records\":[{\"LastName\":\"x\"}],\"totalSize\":1} size=1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":1,\"done\":true,\"nextRecordsUrl\":null,\"records\":[{\"LastName\":\"x\"}]} size=1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{\"totalSize\":1,\"done\":true,\"other\":1,\"records\":[{\"LastName\":\"x\"}]} System.JSONException: Invalid field in QueryResult: 'other'"
+    }
+  ],
+  "exception": null
+}

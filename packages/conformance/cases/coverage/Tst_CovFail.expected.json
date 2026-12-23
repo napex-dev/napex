@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "assertFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 0, Actual: 1",
+      "stackTrace": "Class.Tst_CovFail.assertFails: line 6, column 1"
+    },
+    {
+      "name": "crashes",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Sb_CovHalf.crash: line 13, column 1\nClass.Tst_CovFail.crashes: line 11, column 1"
+    }
+  ]
+}

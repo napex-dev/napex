@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <formulas>
+        <name>subjectFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;a:&quot; &amp; {!$Record.Name} &amp; &quot;:&quot; &amp; {!$Record.Mode__c} &amp; &quot;:&quot; &amp; {!$Record.Note__c}</expression>
+    </formulas>
+    <interviewLabel>Sb Rec A Tally {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Rec A Tally</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>subjectFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Make_Task</targetReference>
+        </connector>
+        <object>Sb_Rec__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

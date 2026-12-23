@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ReminderDateTime System.SObjectException: Illegal assignment from String to Datetime"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CloseDate System.SObjectException: Illegal assignment from String to Date"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees System.SObjectException: Illegal assignment from String to Integer"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsReminderSet System.SObjectException: Illegal assignment from String to Boolean"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ReminderDateTime System.SObjectException: Illegal assignment from Integer to Datetime"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "token System.SObjectException: Illegal assignment from String to Datetime"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "text datetime System.SObjectException: Illegal assignment from String to Datetime"
+    }
+  ],
+  "exception": null
+}

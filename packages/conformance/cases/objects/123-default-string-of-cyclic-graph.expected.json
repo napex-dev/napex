@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a: Node:[kids=(), name=a, other=Node:[kids=(), name=b, other=(already output)]]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "s: Node:[kids=(), name=s, other=(already output)]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "c: Node:[kids=((already output)), name=null, other=null]"
+    }
+  ],
+  "exception": null
+}

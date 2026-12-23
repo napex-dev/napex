@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title={heading} icon-name="standard:account">
+        <div class="slds-var-p-horizontal_medium">
+            <p class="headline"><img src={logo} alt="" /> {name}</p>
+            <template lwc:if={errorMessage}><p class="slds-text-color_error">{errorMessage}</p></template>
+            <lightning-input label="New name" value={draft} onchange={handleDraft}></lightning-input>
+            <div class="slds-var-m-vertical_small">
+                <lightning-button variant="brand" label="Rename" onclick={handleRename}></lightning-button>
+                <lightning-button class="slds-var-m-left_x-small" label="Count" onclick={handleClick}></lightning-button>
+                <span class="slds-var-m-left_small">Clicked <b class="clicks">{clicks}</b> times</span>
+            </div>
+            <template lwc:if={showContacts}>
+                <c-contact-list account-id={recordId}></c-contact-list>
+            </template>
+        </div>
+    </lightning-card>
+</template>

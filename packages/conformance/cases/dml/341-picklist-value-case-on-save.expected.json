@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [go] saved [Go] in memory [go]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [GO] saved [Go] in memory [GO]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [Go] saved [Go] in memory [Go]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [3. DONE] saved [3. Done] in memory [3. DONE]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [unlisted] saved [unlisted] in memory [unlisted]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [Unlisted] saved [unlisted] in memory [Unlisted]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "unrestricted [ go] saved [Go] in memory [ go]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "restricted [fixed]: System.DmlException: Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Rate needed.: [Kind__c]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "restricted [BAND] saved [Band] in memory [BAND]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "restricted [Total] saved [Total] in memory [Total]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "restricted [other]: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Kind: bad value for restricted picklist field: other: [Kind__c]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "required picklist saved [One]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "updated saved [3. Done]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "where lowercase finds 4"
+    }
+  ],
+  "exception": null
+}

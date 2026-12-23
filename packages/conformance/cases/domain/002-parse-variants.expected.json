@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "base = demo-app-0000-dev-ed.scratch"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com/some/path?x=1').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse(base + '.my.salesforce.com').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('HTTPS://' + base.toUpperCase() + '.MY.SALESFORCE.COM').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.lightning.force.com').getDomainType() = LIGHTNING_DOMAIN"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.site.com').getDomainType() = EXPERIENCE_CLOUD_SITES_DOMAIN"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce-setup.com').getDomainType() = SETUP_DOMAIN"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.file.force.com').getDomainType() = CONTENT_DOMAIN"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce-sites.com').getDomainType() = SALESFORCE_SITES_DOMAIN"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.builder.salesforce-experience.com').getDomainType() = EXPERIENCE_CLOUD_SITES_BUILDER_DOMAIN"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.content.force.com').getDomainType() = System.InvalidParameterValueException: Hostname must belong to this org"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '--c.vf.force.com').getDomainType() = VISUALFORCE_DOMAIN"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '--c.visualforce.com').getDomainType() = System.InvalidParameterValueException: Hostname must belong to this org"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.develop.my.salesforce.com').getDomainType() = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.develop.lightning.force.com').getDomainType() = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.sandbox.my.salesforce.com').getDomainType() = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.sandbox.my.salesforce.com').getSandboxName() = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.lightning.force.com').getSandboxName() = null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.site.com').getSandboxName() = null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://other-' + base + '.my.salesforce.com') = System.InvalidParameterValueException: Hostname must belong to this org"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + 'x.my.salesforce.com') = System.InvalidParameterValueException: Hostname must belong to this org"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com.evil.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://evil.com/' + base + '.my.salesforce.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://login.salesforce.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://test.salesforce.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://na1.salesforce.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://example.com') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse(' ') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('not a url') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://') = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('/' + base) = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse(base) = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse((String)null) = System.InvalidParameterValueException: Specify a hostname"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse(new Url('https://' + base + '.lightning.force.com/lightning/page/home')).getDomainType() = LIGHTNING_DOMAIN"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse(new Url('https://example.com')) = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com').equals(System.DomainParser.parse('https://' + base + '.my.salesforce.com')) = false"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com').getSandboxName() = null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.lightning.force.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.lightning.force.com').getSandboxName() = null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.site.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.site.com').getSandboxName() = null"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.file.force.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.file.force.com').getSandboxName() = null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce-setup.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce-setup.com').getSandboxName() = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce-sites.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce-sites.com').getSandboxName() = null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '--c.vf.force.com').getMyDomainName() = demo-app-0000-dev-ed"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '--c.vf.force.com').getSandboxName() = null"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + name + '.my.salesforce.com').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + name + '.lightning.force.com').getDomainType() = LIGHTNING_DOMAIN"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com:8443').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://user@' + base + '.my.salesforce.com').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com.').getDomainType() = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('  https://' + base + '.my.salesforce.com').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('http://' + base + '.my.salesforce.com').getDomainType() = ORG_MY_DOMAIN"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('ftp://' + base + '.my.salesforce.com').getDomainType() = System.InvalidParameterValueException: Hostname must be a valid Salesforce hosted domain"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.my.salesforce.com').getDomainType() == System.DomainType.ORG_MY_DOMAIN = true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.lightning.force.com').getDomainType().name() = LIGHTNING_DOMAIN"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "System.DomainParser.parse('https://' + base + '.lightning.force.com').getDomainType().ordinal() = 1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "entityName null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "recordIds ()"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "changeType null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "changeOrigin null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "transactionKey null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "sequenceNumber 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "commitTimestamp 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "commitUser null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "commitNumber 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "nulledFields ()"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "diffFields ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "changedFields ()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "same instance true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "equal to null false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "string eventbus.ChangeEventHeader[getChangedFields=();getChangeOrigin=null;getChangeType=null;getCommitNumber=0;getCommitTimestamp=0;getCommitUser=null;getDiffFields=();getEntityName=null;getNulledFields=();getRecordIds=();getSequenceNumber=0;getTransactionKey=null;]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "serialized {\"changeOrigin\":null,\"changeType\":null,\"changedFields\":[],\"commitNumber\":0,\"commitTimestamp\":0,\"commitUser\":null,\"diffFields\":[],\"entityName\":null,\"nulledFields\":[],\"recordIds\":[],\"sequenceNumber\":0,\"transactionKey\":null}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written CREATE (Name) CREATE (Name)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "bare event header null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "event type AccountChangeEvent"
+    }
+  ],
+  "exception": null
+}

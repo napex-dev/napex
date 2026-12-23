@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "badCron",
+      "outcome": "Fail",
+      "message": "System.StringException: Illegal characters for this position: 'NOT'",
+      "stackTrace": "Class.Tst_Schedule.badCron: line 20, column 1"
+    },
+    {
+      "name": "notRunAtStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "sameNameTwice",
+      "outcome": "Fail",
+      "message": "System.AsyncException: The Apex job named \"Tst twice\" is already scheduled for execution.",
+      "stackTrace": "Class.Tst_Schedule.sameNameTwice: line 26, column 1"
+    }
+  ]
+}

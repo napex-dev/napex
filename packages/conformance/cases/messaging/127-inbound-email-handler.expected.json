@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "handler got Hello from from@example.com envelope envelope@example.com"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "true handled Body"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

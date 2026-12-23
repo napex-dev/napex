@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT null=true plain null=true old null=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT null=false plain null=false old null=true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT same as stored=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE null=false plain null=false old null=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE null=false plain null=false old null=false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE same as stored=true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT null=true plain null=true old null=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT null=false plain null=false old null=true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT same as stored=true"
+    }
+  ],
+  "exception": null
+}

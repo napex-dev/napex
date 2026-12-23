@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "plain"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null 2 3.0 1 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Banking 1 7.0 30 30"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Energy 2 30.0 100 250"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Retail 2 45.0 10 50"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "nulls last desc"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Retail 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Energy 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Banking 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "having"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null 2 1.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Energy 2 350.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Retail 2 60.0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "having and or"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Banking 1 30.0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Energy 2 350.0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "order by aggregate"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Retail 45.0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Energy 30.0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Banking 7.0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "order by count limit"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Energy 2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Retail 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "offset"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Energy 2"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "group by two fields"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Energy Agg Gb A 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Retail Agg Gb C 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "null Agg Gb F 1"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "group by only"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "3"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,295 @@
+{
+  "name": "btcdev__QueueableJobSetting__mdt",
+  "label": "Queueable Job Setting",
+  "labelPlural": "Queueable Job Settings",
+  "keyPrefix": "m00",
+  "custom": true,
+  "queryable": true,
+  "fields": [
+    {
+      "name": "Id",
+      "label": "Custom Metadata Record ID",
+      "type": "id",
+      "defaultedOnCreate": true,
+      "idLookup": true
+    },
+    {
+      "name": "DeveloperName",
+      "label": "Custom Metadata Record Name",
+      "type": "string",
+      "length": 40,
+      "defaultedOnCreate": true,
+      "nameField": true
+    },
+    {
+      "name": "MasterLabel",
+      "label": "Label",
+      "type": "string",
+      "length": 40
+    },
+    {
+      "name": "Language",
+      "label": "Master Language",
+      "type": "picklist",
+      "length": 40,
+      "picklist": [
+        {
+          "value": "en_US",
+          "label": "English",
+          "active": true
+        },
+        {
+          "value": "de",
+          "label": "German",
+          "active": true
+        },
+        {
+          "value": "es",
+          "label": "Spanish",
+          "active": true
+        },
+        {
+          "value": "fr",
+          "label": "French",
+          "active": true
+        },
+        {
+          "value": "it",
+          "label": "Italian",
+          "active": true
+        },
+        {
+          "value": "ja",
+          "label": "Japanese",
+          "active": true
+        },
+        {
+          "value": "sv",
+          "label": "Swedish",
+          "active": true
+        },
+        {
+          "value": "ko",
+          "label": "Korean",
+          "active": true
+        },
+        {
+          "value": "zh_TW",
+          "label": "Chinese (Traditional)",
+          "active": true
+        },
+        {
+          "value": "zh_CN",
+          "label": "Chinese (Simplified)",
+          "active": true
+        },
+        {
+          "value": "pt_BR",
+          "label": "Portuguese (Brazil)",
+          "active": true
+        },
+        {
+          "value": "nl_NL",
+          "label": "Dutch",
+          "active": true
+        },
+        {
+          "value": "da",
+          "label": "Danish",
+          "active": true
+        },
+        {
+          "value": "th",
+          "label": "Thai",
+          "active": true
+        },
+        {
+          "value": "fi",
+          "label": "Finnish",
+          "active": true
+        },
+        {
+          "value": "ru",
+          "label": "Russian",
+          "active": true
+        },
+        {
+          "value": "es_MX",
+          "label": "Spanish (Mexico)",
+          "active": true
+        },
+        {
+          "value": "no",
+          "label": "Norwegian",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "NamespacePrefix",
+      "label": "Namespace Prefix",
+      "type": "string",
+      "length": 15,
+      "nillable": true
+    },
+    {
+      "name": "Label",
+      "label": "Label",
+      "type": "string",
+      "length": 40,
+      "nillable": true
+    },
+    {
+      "name": "QualifiedApiName",
+      "label": "Qualified API Name",
+      "type": "string",
+      "length": 70,
+      "nillable": true
+    },
+    {
+      "name": "SystemModstamp",
+      "label": "System Modstamp",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "btcdev__BackoffBaseMinutes__c",
+      "label": "Backoff Base Minutes",
+      "type": "double",
+      "precision": 2,
+      "scale": 0,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__BackoffStrategy__c",
+      "label": "Backoff Strategy",
+      "type": "string",
+      "length": 30,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__CreateResult__c",
+      "label": "Create Result",
+      "type": "boolean",
+      "defaultedOnCreate": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__IsDisabled__c",
+      "label": "Is Disabled",
+      "type": "boolean",
+      "defaultedOnCreate": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__JobSerializerClass__c",
+      "label": "Job Serializer Class",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__LoggerClass__c",
+      "label": "Logger Class",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__MaxRecordLinks__c",
+      "label": "Max Record Links",
+      "type": "double",
+      "precision": 9,
+      "scale": 0,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__MaxRetries__c",
+      "label": "Max Retries",
+      "type": "double",
+      "precision": 2,
+      "scale": 0,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__QueueableJobName__c",
+      "label": "Queueable Job Name",
+      "type": "string",
+      "length": 255,
+      "custom": true,
+      "unique": true
+    },
+    {
+      "name": "btcdev__RetryableExceptions__c",
+      "label": "Retryable Exceptions",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "custom": true
+    },
+    {
+      "name": "btcdev__StoreJobPayload__c",
+      "label": "Store Job Payload",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "Yes",
+          "label": "Yes",
+          "active": true
+        },
+        {
+          "value": "No",
+          "label": "No",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "btcdev__TrackJobProgress__c",
+      "label": "Track Job Progress",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "custom": true,
+      "picklist": [
+        {
+          "value": "Yes",
+          "label": "Yes",
+          "active": true
+        },
+        {
+          "value": "No",
+          "label": "No",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "ManageableState",
+      "label": "Manageable State",
+      "type": "picklist",
+      "length": 40,
+      "nillable": true,
+      "hidden": true
+    },
+    {
+      "name": "MasterLabelNorm",
+      "label": "Master Label Normalized",
+      "type": "string",
+      "length": 80,
+      "hidden": true
+    }
+  ]
+}

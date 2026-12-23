@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "bothDayFieldsGiven",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Support for specifying both a day-of-week AND a day-of-month parameter is not implemented.",
+      "stackTrace": "Class.Tst_CronInvalid.bothDayFieldsGiven: line 23, column 1"
+    },
+    {
+      "name": "bothDayFieldsQuestionMark",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: '?' can only be specified for Day-of-Month -OR- Day-of-Week.",
+      "stackTrace": "Class.Tst_CronInvalid.bothDayFieldsQuestionMark: line 18, column 1"
+    },
+    {
+      "name": "dayQuestionWeekdayNumber",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: scheduled",
+      "stackTrace": "Class.Tst_CronInvalid.dayQuestionWeekdayNumber: line 58, column 1"
+    },
+    {
+      "name": "dayStarWeekdayNumber",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Support for specifying both a day-of-week AND a day-of-month parameter is not implemented.",
+      "stackTrace": "Class.Tst_CronInvalid.dayStarWeekdayNumber: line 53, column 1"
+    },
+    {
+      "name": "emptyExpression",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unexpected end of expression.",
+      "stackTrace": "Class.Tst_CronInvalid.emptyExpression: line 63, column 1"
+    },
+    {
+      "name": "hourOutOfRange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Hour values must be between 0 and 23",
+      "stackTrace": "Class.Tst_CronInvalid.hourOutOfRange: line 48, column 1"
+    },
+    {
+      "name": "minuteOutOfRange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Minute and Second values must be between 0 and 59",
+      "stackTrace": "Class.Tst_CronInvalid.minuteOutOfRange: line 43, column 1"
+    },
+    {
+      "name": "neitherDayFieldQuestionMark",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Support for specifying both a day-of-week AND a day-of-month parameter is not implemented.",
+      "stackTrace": "Class.Tst_CronInvalid.neitherDayFieldQuestionMark: line 28, column 1"
+    },
+    {
+      "name": "nullExpression",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: cron expression cannot be 'null'",
+      "stackTrace": "Class.Tst_CronInvalid.nullExpression: line 68, column 1"
+    },
+    {
+      "name": "tooFewFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.StringException: Unexpected end of expression.",
+      "stackTrace": "Class.Tst_CronInvalid.tooFewFields: line 33, column 1"
+    },
+    {
+      "name": "tooManyFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: scheduled",
+      "stackTrace": "Class.Tst_CronInvalid.tooManyFields: line 38, column 1"
+    }
+  ]
+}

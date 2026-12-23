@@ -1,0 +1,16 @@
+{
+  "orgName": "sandbar-conformance-communities",
+  "edition": "Developer",
+  "features": ["Communities"],
+  "settings": {
+    "communitiesSettings": { "enableNetworksEnabled": true },
+    "experienceBundleSettings": { "enableExperienceBundleMetadata": true }
+  },
+  "napexSettings": {
+    "personAccounts": false,
+    "multiCurrency": false,
+    "enhancedEmail": true,
+    "contactsToMultipleAccounts": false,
+    "productSchedules": false
+  }
+}

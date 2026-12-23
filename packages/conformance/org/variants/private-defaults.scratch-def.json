@@ -1,0 +1,18 @@
+{
+  "orgName": "sandbar-conformance-private",
+  "edition": "Developer",
+  "objectSettings": {
+    "account": { "sharingModel": "private" },
+    "contact": { "sharingModel": "controlledByParent" },
+    "opportunity": { "sharingModel": "private" },
+    "case": { "sharingModel": "private" },
+    "lead": { "sharingModel": "read" }
+  },
+  "napexSettings": {
+    "personAccounts": false,
+    "multiCurrency": false,
+    "enhancedEmail": true,
+    "contactsToMultipleAccounts": false,
+    "productSchedules": false
+  }
+}

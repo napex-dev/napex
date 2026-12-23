@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Two record types; the Admin profile (profiles/Admin.profile-meta.xml) makes the second the running user's default (cases/dml/343). No other case uses it.</description>
+    <label>Sb RtDef</label>
+    <pluralLabel>Sb RtDefs</pluralLabel>
+    <nameField>
+        <label>Sb RtDef Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

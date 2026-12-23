@@ -1,0 +1,12 @@
+List<String> out = new List<String>();
+List<Sb_Flow__c> many = new List<Sb_Flow__c>();
+insert new Sb_Flow__c(Name = 'seedrow', Mode__c = 'seed', Note__c = 'original');
+insert new List<Task>{ new Task(Subject = 'del'), new Task(Subject = 'del'), new Task(Subject = 'keep') };
+for (Integer i = 0; i < 200; i++) many.add(new Sb_Flow__c(Name = 'run' + i, Mode__c = 'updel'));
+Integer q0 = Limits.getQueries();
+Integer d0 = Limits.getDmlStatements();
+insert many;
+out.add('A 200 rows: dml ' + (Limits.getDmlStatements() - d0) + ', queries ' + (Limits.getQueries() - q0));
+out.add('B seed note ' + [SELECT Note__c FROM Sb_Flow__c WHERE Name = 'seedrow'].Note__c);
+out.add('C tasks left ' + [SELECT COUNT() FROM Task] + ' ' + [SELECT Subject FROM Task LIMIT 1]?.Subject);
+for (String s : out) System.debug(s);

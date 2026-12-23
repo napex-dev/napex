@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_rec System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Stop Row: note , score 1.5.: []"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_rec #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop Row: note , score 1.5.] fields () id null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_rec trace BEFORE_INSERT Row/a_rec; AFTER_INSERT Row/a_rec"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_rec rows 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_field System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Note is wrong: [Note__c]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_field #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Note is wrong] fields (Note__c) id null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_field trace BEFORE_INSERT Row/a_field; AFTER_INSERT Row/a_field"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_field rows 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_multi System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Score is wrong: [Score__c]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_multi #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) id null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_multi trace BEFORE_INSERT Row/a_multi; AFTER_INSERT Row/a_multi"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_multi rows 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_both System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, From flow one: []"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_both #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () id null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_both trace BEFORE_INSERT Row/a_both; AFTER_INSERT Row/a_both"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_both rows 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_work System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Between the work: []"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_work #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Between the work] fields () id null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_work trace BEFORE_INSERT Row/a_work; AFTER_INSERT Row/a_work; BEFORE_INSERT early/plain; AFTER_INSERT early/plain; BEFORE_INSERT late/plain; AFTER_INSERT late/plain"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a_work rows 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "update System.DmlException Update failed. First exception on row 0 with id a0XHF000001d13o2AA; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Stop Up: note old, score .: []"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "update #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop Up: note old, score .] fields () id set"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "update trace BEFORE_UPDATE Up/a_rec; AFTER_UPDATE Up/a_rec"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "stored plain"
+    }
+  ],
+  "exception": null
+}

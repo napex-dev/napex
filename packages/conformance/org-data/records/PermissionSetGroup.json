@@ -1,0 +1,73 @@
+[
+  {
+    "Id": "0PGHF0000007nTp4AI",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_Group",
+    "Language": "en_US",
+    "MasterLabel": "Sb Group",
+    "NamespacePrefix": null,
+    "CreatedDate": "2026-12-19T19:52:36.000+0000",
+    "CreatedById": "005HF000006Z2LFYA0",
+    "LastModifiedDate": "2026-12-19T19:52:38.000+0000",
+    "LastModifiedById": "005HF000006Z2LFYA0",
+    "SystemModstamp": "2026-12-19T19:52:38.000+0000",
+    "Description": "Contains Sb_Conformance, for the permission set group cases.",
+    "Status": "Updated",
+    "HasActivationRequired": false
+  },
+  {
+    "Id": "0PGHF0000007oo54AA",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_GroupMuted",
+    "Language": "en_US",
+    "MasterLabel": "Sb GroupMuted",
+    "NamespacePrefix": null,
+    "Description": "Contains Sb_ObjOnly and the muting set Sb_Mute, for the muting permission set cases (tests/Tst_PermissionSetKinds).",
+    "Status": "Updated",
+    "HasActivationRequired": false
+  },
+  {
+    "Id": "0PGHF0000007oo64AA",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_GroupPlain",
+    "Language": "en_US",
+    "MasterLabel": "Sb GroupPlain",
+    "NamespacePrefix": null,
+    "Description": "Contains Sb_ObjOnly alone, for the permission set group cases (tests/Tst_PermissionSetKinds).",
+    "Status": "Updated",
+    "HasActivationRequired": false
+  },
+  {
+    "Id": "0PGHF0000007orJ4AQ",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_GroupMutedViewAll",
+    "Language": "en_US",
+    "MasterLabel": "Sb GroupMutedViewAll",
+    "NamespacePrefix": null,
+    "Description": "Contains Sb_ShareViewAllData and the muting set Sb_MuteViewAll, which mutes View All Data (tests/Tst_PermissionSetKinds).",
+    "Status": "Updated",
+    "HasActivationRequired": false
+  },
+  {
+    "Id": "0PGHF0000007pNZ4AY",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_GroupMuteRec",
+    "Language": "en_US",
+    "MasterLabel": "Sb GroupMuteRec",
+    "NamespacePrefix": null,
+    "Description": "Contains Sb_MuteMember and the muting set Sb_MuteRec (tests/Tst_MutedAccess).",
+    "Status": "Updated",
+    "HasActivationRequired": false
+  },
+  {
+    "Id": "0PGHF0000007pNa4AI",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_GroupUnmutedRec",
+    "Language": "en_US",
+    "MasterLabel": "Sb GroupUnmutedRec",
+    "NamespacePrefix": null,
+    "Description": "Contains Sb_MuteMember with nothing muted (tests/Tst_MutedAccess).",
+    "Status": "Updated",
+    "HasActivationRequired": false
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "Id": "00X9X00000OL9ldUAD",
+    "Name": "Commerce Reorder Portal: Invitation",
+    "DeveloperName": "CommerceReorderPortalInvitation",
+    "NamespacePrefix": null,
+    "OwnerId": "0059X00000t0x70QAA",
+    "FolderId": "00D5B2000000001UAA",
+    "FolderName": "Unfiled Public Classic Email Templates",
+    "BrandTemplateId": null,
+    "EnhancedLetterheadId": null,
+    "TemplateStyle": "none",
+    "IsActive": true,
+    "TemplateType": "custom",
+    "Encoding": "UTF-8",
+    "Description": "Invites a contact to a commerce reorder portal.",
+    "Subject": "Welcome to {!Community_Name}",
+    "HtmlValue": "\n            <html>\n            Dear {!Receiving_User.FirstName}\n            <p>\n            Take a closer look at this reorder portal for an easier way to place repeat orders with {!Organization.Name}. You can see your previous orders, change quantities, create new orders and see order statuses.\n            </p>\n            <p>\n            Click the link for access: <a href={!Community_URL}>{!Community_Name}</a>\n            Username: {!Receiving_User.Username}\n            </p>\n            Kind regards<br>\n            {!User.Name}\n            </html>\n        ",
+    "Body": "\n            <html>\n            Dear {!Receiving_User.FirstName}\n            <p>\n            Take a closer look at this reorder portal for an easier way to place repeat orders with {!Organization.Name}. You can see your previous orders, change quantities, create new orders and see order statuses.\n            </p>\n            <p>\n            Click the link for access: <a href={!Community_URL}>{!Community_Name}</a>\n            Username: {!Receiving_User.Username}\n            </p>\n            Kind regards<br>\n            {!User.Name}\n            </html>\n        ",
+    "TimesUsed": null,
+    "LastUsedDate": null,
+    "CreatedDate": "2026-10-13T11:50:11.000+0000",
+    "CreatedById": "0059X00000t0x70QAA",
+    "LastModifiedDate": "2026-10-13T11:50:11.000+0000",
+    "LastModifiedById": "0059X00000t0x70QAA",
+    "SystemModstamp": "2026-10-13T11:50:11.000+0000",
+    "ApiVersion": null,
+    "Markup": null,
+    "UiType": "Aloha",
+    "RelatedEntityType": null,
+    "IsBuilderContent": false
+  }
+]

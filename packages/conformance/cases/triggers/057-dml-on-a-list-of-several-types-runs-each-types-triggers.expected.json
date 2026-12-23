@@ -1,0 +1,153 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "--- insert"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT a Sb_Merge a phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT a Sb_Merge a phone null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(T/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(T/null/null/id) old=null newMap={T} oldMap=null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT b Sb_Merge b phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT c Sb_Merge c phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT b Sb_Merge b phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT c Sb_Merge c phone null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "ids true true true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- update"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_UPDATE a Sb_Merge a phone 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_UPDATE a Sb_Merge a phone 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(U/null/null/id) old=(T/null/null/id) newMap={U} oldMap={T}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(U/null/null/id) old=(T/null/null/id) newMap={U} oldMap={T}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "--- delete"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_DELETE new=null old=(U/null/null/id) newMap=null oldMap={U}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_DELETE new=null old=(U/null/null/id) newMap=null oldMap={U}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_DELETE b Sb_Merge b phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_DELETE b Sb_Merge b phone null master false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "--- all or none, the second chunk fails"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(T2/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(T2/null/null/id) old=null newMap={T2} oldMap=null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "failed: Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Company]: [Company]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "first chunk kept false count 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "--- not all or none"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(T3/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(T3/null/null/id) old=null newMap={T3} oldMap=null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "results true false"
+    }
+  ],
+  "exception": null
+}

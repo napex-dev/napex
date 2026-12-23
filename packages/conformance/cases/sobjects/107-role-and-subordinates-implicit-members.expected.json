@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "groups 4"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_Role_Child/Role -> ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_Role_Child/RoleAndSubordinatesInternal -> ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_Role_Parent/Role -> ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_Role_Parent/RoleAndSubordinatesInternal -> ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "after the move 0"
+    }
+  ],
+  "exception": null
+}

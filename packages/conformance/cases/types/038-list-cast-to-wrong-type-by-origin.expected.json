@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "built Account list to String System.TypeException: Invalid conversion from runtime type List<SObject> to List<String>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "built Account list to Id System.TypeException: Invalid conversion from runtime type List<SObject> to List<Id>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "built Account list to Set<SObject> System.TypeException: Invalid conversion from runtime type List<SObject> to Set<SObject>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "empty built list to String System.TypeException: Invalid conversion from runtime type List<SObject> to List<String>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "empty built list to Contact ok 0"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "List<Object> of Account to Account System.TypeException: Invalid conversion from runtime type List<ANY> to List<Account>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "List<Object> of Account to SObject System.TypeException: Invalid conversion from runtime type List<ANY> to List<SObject>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "List<Object> of String to String System.TypeException: Invalid conversion from runtime type List<ANY> to List<String>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "empty List<Object> to String System.TypeException: Invalid conversion from runtime type List<ANY> to List<String>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "add Contact to Account list seen as SObject System.TypeException: Collection store exception adding Contact to List<Account>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "add Contact to built list with an Account ok 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "built list after Contact added to Account ok 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "cast then add to original ok 2 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "add through the cast list ok 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "add Contact to empty typed list System.TypeException: Collection store exception adding Contact to List<Account>"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "addAll Contact to empty typed list System.TypeException: Collection store exception adding all List<Contact> to List<Account>"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accountThenGroupMember",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: account ok, regular group ok, member MIXED_DML_OPERATION",
+      "stackTrace": "Class.Tst_MixedDmlCustomSetting.accountThenGroupMember: line 56, column 1"
+    },
+    {
+      "name": "accountThenHierarchyThenQueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: account ok, hierarchy ok, queue ok",
+      "stackTrace": "Class.Tst_MixedDmlCustomSetting.accountThenHierarchyThenQueue: line 38, column 1"
+    },
+    {
+      "name": "queueThenAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: queue ok, account ok",
+      "stackTrace": "Class.Tst_MixedDmlCustomSetting.queueThenAccount: line 21, column 1"
+    },
+    {
+      "name": "queueThenHierarchy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: queue ok, hierarchy ok",
+      "stackTrace": "Class.Tst_MixedDmlCustomSetting.queueThenHierarchy: line 29, column 1"
+    },
+    {
+      "name": "queueThenList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: queue ok, list ok",
+      "stackTrace": "Class.Tst_MixedDmlCustomSetting.queueThenList: line 46, column 1"
+    },
+    {
+      "name": "queueThenRunAsThenHierarchy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: queue ok, account in runAs ok, hierarchy ok",
+      "stackTrace": "Class.Tst_MixedDmlCustomSetting.queueThenRunAsThenHierarchy: line 67, column 1"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-acc what=Acme/Account who=null/null owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-both what=Acme/Account who=Smith/Contact owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-con what=null/null who=Smith/Contact owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-custom what=Par/Sb_Parent__c who=null/null owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-lead what=null/null who=Jones/Lead owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-none what=null/null who=null/null owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "T-opp what=Deal/Opportunity who=null/null owner=true/User"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where what Acme T-acc"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where what Acme T-both"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where what Deal T-opp"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where who Smith T-both"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where who Smith T-con"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where who lastname Jones T-lead"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where what type Account T-acc"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where what type Account T-both"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where owner T-acc"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "where owner T-both"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "order asc (T-acc:Acme, T-both:Acme, T-opp:Deal, T-custom:Par)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "order desc (T-custom:Par, T-opp:Deal, T-acc:Acme, T-both:Acme)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "what instanceof Account false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "what type Name"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "opp instanceof Opportunity false false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "who instanceof Contact false false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "who instanceof Lead false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "none null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "cast System.TypeException Invalid conversion from runtime type Name to Account"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "typeof Acme"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "typeof query 4"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "event Acme/Account Smith true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "event where 1"
+    }
+  ],
+  "exception": null
+}

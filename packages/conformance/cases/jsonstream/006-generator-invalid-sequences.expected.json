@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeString in object => System.JSONException: Can not write text value, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeNumber in object => System.JSONException: Can not write number, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeNull in object => System.JSONException: Can not write null value, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeStartObject in object => System.JSONException: Can not start an object, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeStartArray in object => System.JSONException: Can not start an array, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeEndArray in object => System.JSONException: Current context not an ARRAY but OBJECT"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeEndObject at root => System.JSONException: Current context not an object but ROOT"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeEndArray at root => System.JSONException: Current context not an ARRAY but ROOT"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeEndObject in array => System.JSONException: Current context not an object but ARRAY"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeFieldName at root => System.JSONException: Can not write a field name, expecting a value"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeFieldName in array => System.JSONException: Can not write a field name, expecting a value"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeFieldName twice => System.JSONException: Can not write a field name, expecting a value"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "writeEndObject after fieldName => ok [{\"a\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeStringField at root => System.JSONException: Can not write a field name, expecting a value"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeStringField in array => System.JSONException: Can not write a field name, expecting a value"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeObject in object => System.JSONException: Can not start an array, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeBoolean in object => System.JSONException: Can not write boolean value, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeDate in object => System.JSONException: Can not write text value, expecting field name"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeStringField after fieldName => System.JSONException: Can not write a field name, expecting a value"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "writeStartObject after fieldName => ok [{\"a\":{}}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeEndArray after fieldName => System.JSONException: Current context not an ARRAY but OBJECT"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "writeNumber after close => ok [[] 1]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "writeEndObject twice => System.JSONException: Current context not an object but ROOT"
+    }
+  ],
+  "exception": null
+}

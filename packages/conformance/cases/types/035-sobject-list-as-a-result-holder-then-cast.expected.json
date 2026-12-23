@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "field filled by put ok 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "successes field ok 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "merged holders ok 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "holder never filled ok 0"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "merge of two empty ok 0"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "holder with Account and Contact ok 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "rebuilt from a query ok 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "foreach query then add ok 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "built from map values ok 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "list inside a map ok 1"
+    }
+  ],
+  "exception": null
+}

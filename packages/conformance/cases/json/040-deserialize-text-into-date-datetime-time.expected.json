@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Date [2018-8-28] 2018-08-28 00:00:00"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Datetime [2018-8-28] 2018-08-28 00:00:00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [2018-8-28] System.JSONException: Invalid format: \"2018-8-28\" is malformed at \"18-8-28\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Date [2018-08-28] 2018-08-28 00:00:00"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Datetime [2018-08-28] 2018-08-28 00:00:00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [2018-08-28] System.JSONException: Invalid format: \"2018-08-28\" is malformed at \"18-08-28\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [2018-08-28T14:24:22Z] System.JSONException: Invalid format: \"2018-08-28T14:24:22Z\" is malformed at \"T14:24:22Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Datetime [2018-08-28T14:24:22Z] 2018-08-28 14:24:22"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [2018-08-28T14:24:22Z] System.JSONException: Invalid format: \"2018-08-28T14:24:22Z\" is malformed at \"18-08-28T14:24:22Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [2018-08-28T22:24:22+08:00] System.JSONException: Invalid format: \"2018-08-28T22:24:22+08:00\" is malformed at \"T22:24:22+08:00\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Datetime [2018-08-28T22:24:22+08:00] 2018-08-28 14:24:22"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [2018-08-28T22:24:22+08:00] System.JSONException: Invalid format: \"2018-08-28T22:24:22+08:00\" is malformed at \"18-08-28T22:24:22+08:00\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [2018-08-28T14:24:22.123Z] System.JSONException: Invalid format: \"2018-08-28T14:24:22.123Z\" is malformed at \"T14:24:22.123Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Datetime [2018-08-28T14:24:22.123Z] 2018-08-28 14:24:22"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [2018-08-28T14:24:22.123Z] System.JSONException: Invalid format: \"2018-08-28T14:24:22.123Z\" is malformed at \"18-08-28T14:24:22.123Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [2018-08-28 14:24:22] System.JSONException: Invalid format: \"2018-08-28 14:24:22\" is malformed at \" 14:24:22\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Datetime [2018-08-28 14:24:22] System.JSONException: Invalid format: \"2018-08-28 14:24:22\" is malformed at \" 14:24:22\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [2018-08-28 14:24:22] System.JSONException: Invalid format: \"2018-08-28 14:24:22\" is malformed at \"18-08-28 14:24:22\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [14:24:22.123Z] System.JSONException: Invalid format: \"14:24:22.123Z\" is malformed at \":24:22.123Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Datetime [14:24:22.123Z] System.JSONException: Invalid format: \"14:24:22.123Z\" is malformed at \":24:22.123Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Time [14:24:22.123Z] 14:24:22.123Z"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [abc] System.JSONException: Invalid format: \"abc\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Datetime [abc] System.JSONException: Invalid format: \"abc\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [abc] System.JSONException: Invalid format: \"abc\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Date [] System.JSONException: Invalid format: \"\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Datetime [] System.JSONException: Invalid format: \"\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Time [] System.JSONException: Invalid format: \"\""
+    }
+  ],
+  "exception": null
+}

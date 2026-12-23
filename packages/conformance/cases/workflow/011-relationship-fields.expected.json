@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PAR/null/null/null/false, OTHER/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PAR/null/null/null/false, OTHER/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(REL/null/null/null/false, REL/null/null/null/false, REL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(REL/null/null/null/false, REL/null/null/null/false, REL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(REL/parent matched/null/null/false) old=(REL/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(REL/parent matched/null/null/false) old=(REL/null/null/null/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "formula criteria, parent PAR -> parent matched"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "formula criteria, parent OTHER -> null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "formula criteria, no parent -> null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(REL/null/null/null/false) old=(REL/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(REL/null/null/null/false) old=(REL/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(REL/parent matched/null/null/false) old=(REL/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(REL/parent matched/null/null/false) old=(REL/null/null/null/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "formula criteria after the parent is changed to PAR -> parent matched"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(RELF/null/null/null/false, RELF/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(RELF/null/null/null/false, RELF/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(RELF/parent PAR/null/null/false, RELF/parent/null/null/false) old=(RELF/null/null/null/false, RELF/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(RELF/parent PAR/null/null/false, RELF/parent/null/null/false) old=(RELF/null/null/null/false, RELF/null/null/null/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "field update formula with a parent -> parent PAR"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "field update formula without one -> parent"
+    }
+  ],
+  "exception": null
+}

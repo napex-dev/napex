@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "g.writeStringField('s', null); => System.NullPointerException: null argument for JSONGenerator.writeStringField()"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "g.writeNumberField('i', (Integer) null); => System.NullPointerException: null argument for JSONGenerator.writeNumberField()"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "g.writeNumberField('l', (Long) null); => System.NullPointerException: null argument for JSONGenerator.writeNumberField()"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "g.writeNumberField('d', (Double) null); => System.NullPointerException: null argument for JSONGenerator.writeNumberField()"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "g.writeNumberField('dec', (Decimal) null); => System.NullPointerException: null argument for JSONGenerator.writeNumberField()"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "g.writeBooleanField('b', null); => System.NullPointerException: null argument for JSONGenerator.writeBooleanField()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "g.writeDateField('date', null); => System.NullPointerException: null argument for JSONGenerator.writeDateField()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "g.writeDateTimeField('dt', null); => System.NullPointerException: null argument for JSONGenerator.writeDateTimeField()"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "g.writeTimeField('tm', null); => System.NullPointerException: null argument for JSONGenerator.writeTimeField()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "g.writeIdField('id', null); => System.NullPointerException: null argument for JSONGenerator.writeIdField()"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "g.writeBlobField('blob', null); => System.NullPointerException: null argument for JSONGenerator.writeBlobField()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "g.writeObjectField('o', null); => System.NullPointerException: null argument for JSONGenerator.writeObjectField()"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "g.writeStringField(null, 'v'); => System.NullPointerException: null argument for JSONGenerator.writeStringField()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "g.writeNumberField(null, 1); => System.NullPointerException: null argument for JSONGenerator.writeNumberField()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "g.writeNullField(null); => System.NullPointerException: null argument for JSONGenerator.writeNullField()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "g.writeBooleanField(null, true); => System.NullPointerException: null argument for JSONGenerator.writeBooleanField()"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "g.writeObjectField(null, 'v'); => System.NullPointerException: null argument for JSONGenerator.writeObjectField()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "g.writeDateField(null, Date.newInstance(2024,1,1)); => System.NullPointerException: null argument for JSONGenerator.writeDateField()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "g.writeFieldName(null); g.writeNull(); => System.NullPointerException: null argument for JSONGenerator.writeFieldName()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "g.writeStringField('', ''); => {\"\":\"\"}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "g.writeStringField('a\"b', 'v'); => {\"a\\\"b\":\"v\"}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "g.writeFieldName('uni é'); g.writeNull(); => {\"uni é\":null}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "g.writeStringField('a', 'b'); g.writeStringField('a', 'c'); => {\"a\":\"b\",\"a\":\"c\"}"
+    }
+  ],
+  "exception": null
+}

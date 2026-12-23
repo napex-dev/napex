@@ -1,0 +1,11 @@
+Integer n = null;
+System.debug(n ?? 1 + 2);
+Integer m = 10;
+System.debug(m ?? 1 + 2);
+Boolean flag = null;
+System.debug(flag ?? false ? 'yes' : 'no');
+List<Integer> xs = null;
+System.debug((xs ?? new List<Integer>{1, 2}).size());
+Map<String, String> info = null;
+Map<String, String> safe = info ?? new Map<String, String>();
+System.debug(safe);

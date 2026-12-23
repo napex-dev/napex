@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "one",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]",
+      "stackTrace": "Class.Tst_SetupFails.makeData: line 5, column 1"
+    },
+    {
+      "name": "two",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]",
+      "stackTrace": "Class.Tst_SetupFails.makeData: line 5, column 1"
+    }
+  ]
+}

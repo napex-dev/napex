@@ -1,0 +1,253 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- insert r a r a"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r1/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r1/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_INSERT a1/c1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_INSERT a1/c1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r2/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r2/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_INSERT a2/c2"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_INSERT a2/c2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ids set true true true true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "id order true true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- update r a r a"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_UPDATE r1u/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_UPDATE r1u/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_UPDATE a1u/c1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_UPDATE a1u/c1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_UPDATE r2u/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_UPDATE r2u/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_UPDATE a2u/c2"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_UPDATE a2u/c2"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- insert a r r"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_INSERT a3/c3"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_INSERT a3/c3"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r3/x/null,r4/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r3/x/null,r4/x/null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- insert r quiet r"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r5/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r5/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r6/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r6/x/null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- partial insert r a r(bad)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r7/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r7/x/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_INSERT a4/c4"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_INSERT a4/c4"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r8/afterbad/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r8/afterbad/null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "result true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "result true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "result false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "all or none: Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, after bad: []"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- all or none a r(bad)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert before BEFORE_INSERT a5/c5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Alert after AFTER_INSERT a5/c5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec before BEFORE_INSERT r9/afterbad/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Rec after AFTER_INSERT r9/afterbad/null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "rows 1 1"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "10 chunks saved 0"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "11 chunks: System.TypeException: Cannot have more than 10 chunks in a single operation. Please rearrange the data to reduce chunking."
+    }
+  ],
+  "exception": null
+}

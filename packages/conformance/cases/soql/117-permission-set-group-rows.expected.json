@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "0PG | Sb_Group | Sb Group | null | Updated | false | false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "description Contains Sb_Conformance, for the permission set group cases."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "by variable 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "unknown 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "components 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Conformance | Sb_Group | true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "in group 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in other group 0"
+    }
+  ],
+  "exception": null
+}

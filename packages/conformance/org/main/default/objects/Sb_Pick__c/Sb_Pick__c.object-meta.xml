@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A row that picks an Sb_Nest__c through a lookup with a filter (cases/dml/480).</description>
+    <label>Sb Pick</label>
+    <pluralLabel>Sb Picks</pluralLabel>
+    <nameField>
+        <label>Sb Pick Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

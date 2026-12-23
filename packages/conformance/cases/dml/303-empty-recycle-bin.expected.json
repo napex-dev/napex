@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "size 2"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "is null false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "is null false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "r true false null errors"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "r true false null errors"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "dml 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "rows 2"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "rows 2"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "rows of the third 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "undelete false UNDELETE_FAILED Entity is not in the recycle bin"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "live false true 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "live error INVALID_ID_FIELD invalid record id; no recycle bin entry found"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "twice false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "twice error INVALID_ID_FIELD invalid record id; no recycle bin entry found"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "one true true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "by ids 1 true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "contact in the bin 1"
+    }
+  ],
+  "exception": null
+}

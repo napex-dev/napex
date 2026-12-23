@@ -1,0 +1,10 @@
+System.debug(btcdev__QueueableJobSetting__mdt.getInstance('All') == null);
+System.debug(btcdev__QueueableJobSetting__mdt.getInstance('btcdev__All') == null);
+System.debug(btcdev__QueueableJobSetting__mdt.getInstance('Sb_Sub') == null);
+System.debug(btcdev__QueueableJobSetting__mdt.getInstance('btcdev__Sb_Sub') == null);
+System.debug(btcdev__QueueableJobSetting__mdt.getInstance('all') == null);
+btcdev__QueueableJobSetting__mdt s = btcdev__QueueableJobSetting__mdt.getInstance('Sb_Sub');
+System.debug(s.btcdev__QueueableJobName__c);
+System.debug(s.btcdev__MaxRetries__c);
+System.debug(s.btcdev__IsDisabled__c);
+System.debug(s.get('btcdev__QueueableJobName__c'));

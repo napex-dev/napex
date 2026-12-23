@@ -1,0 +1,13 @@
+Sb_Alert__c a = new Sb_Alert__c(Name = null);
+insert a;
+Sb_Alert__c fresh = [SELECT Id, Name FROM Sb_Alert__c WHERE Id = :a.Id];
+System.debug(fresh.Name == fresh.Id);
+System.debug(a.Name == a.Id);
+Sb_Alert__c b = new Sb_Alert__c();
+insert b;
+System.debug([SELECT Name FROM Sb_Alert__c WHERE Id = :b.Id][0].Name == b.Id);
+Sb_Alert__c c = new Sb_Alert__c(Name = 'named');
+insert c;
+c.Name = null;
+update c;
+System.debug([SELECT Name FROM Sb_Alert__c WHERE Id = :c.Id][0].Name == c.Id);

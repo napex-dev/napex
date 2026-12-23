@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "dataJobAfterSetupDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: job account ok",
+      "stackTrace": "External entry point\nClass.Tst_AsyncMixedDml.dataJobAfterSetupDml: line 27, column 1"
+    },
+    {
+      "name": "setupJobAfterDataDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: job role ok",
+      "stackTrace": "External entry point\nClass.Tst_AsyncMixedDml.setupJobAfterDataDml: line 36, column 1"
+    },
+    {
+      "name": "testDmlAfterAJobThatDidDataDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: job account ok | role ok",
+      "stackTrace": "External entry point\nClass.Tst_AsyncMixedDml.testDmlAfterAJobThatDidDataDml: line 47, column 1"
+    }
+  ]
+}

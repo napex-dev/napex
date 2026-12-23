@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert success=true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Prospecting closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Needs Analysis closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Negotiation/Review closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Negotiation/Review closed=false won=false prob=90 Pipeline/Pipeline"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Closed Won closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Closed Lost closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Open closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Open closed=false won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory closed won closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Not A Stage closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Not A Stage closed=false won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Closed Won success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Closed Lost success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Closed Won success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Needs Analysis success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Closed Lost success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Prospecting success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to CLOSED WON success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Prospecting success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Open success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Open closed=false won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Not A Stage success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Not A Stage closed=false won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Prospecting success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "to Another Unknown success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Another Unknown closed=false won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "memory after update Closed Won closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=20 Pipeline/Pipeline"
+    }
+  ],
+  "exception": null
+}

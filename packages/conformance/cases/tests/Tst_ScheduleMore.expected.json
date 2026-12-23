@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortedBeforeStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R:  end",
+      "stackTrace": "Class.Tst_ScheduleMore.abortedBeforeStopTest: line 82, column 1"
+    },
+    {
+      "name": "again",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: again scheduled=true future=false queueable=false batch=false queries=100 dml=0 triggers=2",
+      "stackTrace": "Class.Tst_ScheduleMore.again: line 56, column 1"
+    },
+    {
+      "name": "callout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: callout scheduled=true future=false queueable=false batch=false queries=100 dml=0|System.CalloutException Callout from scheduled Apex not supported.",
+      "stackTrace": "Class.Tst_ScheduleMore.callout: line 63, column 1"
+    },
+    {
+      "name": "context",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: context scheduled=true future=false queueable=false batch=false queries=100 dml=0 outside=false",
+      "stackTrace": "Class.Tst_ScheduleMore.context: line 17, column 1"
+    },
+    {
+      "name": "copyOfTheInstance",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: copy scheduled=true future=false queueable=false batch=false queries=100 dml=0",
+      "stackTrace": "Class.Tst_ScheduleMore.copyOfTheInstance: line 92, column 1"
+    },
+    {
+      "name": "enqueues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: enqueues scheduled=true future=false queueable=false batch=false queries=100 dml=0",
+      "stackTrace": "Class.Tst_ScheduleMore.enqueues: line 44, column 1"
+    },
+    {
+      "name": "futures",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: futures scheduled=true future=false queueable=false batch=false queries=100 dml=0",
+      "stackTrace": "Class.Tst_ScheduleMore.futures: line 50, column 1"
+    },
+    {
+      "name": "orderWithQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: queueable ran scheduled=false|queueable ran scheduled=false|second scheduled=true future=false queueable=false batch=false queries=100 dml=0",
+      "stackTrace": "Class.Tst_ScheduleMore.orderWithQueueable: line 73, column 1"
+    },
+    {
+      "name": "throwsCaught",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: throws scheduled=true future=false queueable=false batch=false queries=100 dml=0 caught System.IllegalArgumentException from the scheduled job",
+      "stackTrace": "Class.Tst_ScheduleMore.throwsCaught: line 31, column 1"
+    },
+    {
+      "name": "throwsUncaught",
+      "outcome": "Fail",
+      "message": "System.IllegalArgumentException: from the scheduled job",
+      "stackTrace": "Class.Sb_SchedMore.execute: line 14, column 1"
+    },
+    {
+      "name": "throwsWithoutStopTest",
+      "outcome": "Fail",
+      "message": "System.IllegalArgumentException: from the scheduled job",
+      "stackTrace": "Class.Sb_SchedMore.execute: line 14, column 1"
+    }
+  ]
+}

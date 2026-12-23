@@ -1,0 +1,18 @@
+Assert.areEqual(1, 1);
+Assert.areEqual('a', 'a', 'msg');
+Assert.areNotEqual('a', 'A');
+Assert.areNotEqual(1, 2, 'msg');
+Assert.isTrue(true);
+Assert.isTrue(true, 'msg');
+Assert.isFalse(false);
+Assert.isFalse(false, 'msg');
+Assert.isNull(null);
+Assert.isNull(null, 'msg');
+Assert.isNotNull(1);
+Assert.isNotNull(1, 'msg');
+Assert.isInstanceOfType(1, Integer.class);
+Assert.isInstanceOfType(new Account(), SObject.class, 'msg');
+Assert.isNotInstanceOfType(1, String.class);
+Assert.areEqual(new List<Integer>{ 1 }, new List<Integer>{ 1 });
+Assert.areEqual(1, 1.0);
+System.debug('ok');

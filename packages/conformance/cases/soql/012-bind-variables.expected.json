@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Acme, Id=0019X00002bd3kVQAQ}, Account:{Name=Charlie, Id=0019X00002bd3kXQAQ})"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "(Account:{Name=beta, Id=0019X00002bd3kWQAQ})"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Charlie, Id=0019X00002bd3kXQAQ})"
+    }
+  ],
+  "exception": null
+}

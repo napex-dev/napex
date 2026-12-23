@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[plain]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[it\\'s]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[say \\\"hi\\\"]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[back\\\\slash]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[a\\/b]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[line1\\nline2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[tab\\there]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[cr\\rlf]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[bs\\b ff\\f]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[\\x3c\\/script\\x3e]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[caf\\u00E9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[\\u2028]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[\\x3c\\x3e&]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[a=b;c]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[ ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.NullPointerException"
+    }
+  ],
+  "exception": null
+}

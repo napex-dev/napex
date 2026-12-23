@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "text as STRING: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as BOOLEAN: Formula result is data type (Text), incompatible with expected data type (Boolean)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as INTEGER: Formula result is data type (Text), incompatible with expected data type (Integer)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as DECIMAL: Formula result is data type (Text), incompatible with expected data type (Decimal)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as DATE: Formula result is data type (Text), incompatible with expected data type (Date)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as DATETIME: Formula result is data type (Text), incompatible with expected data type (Datetime)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as TIME: Formula result is data type (Text), incompatible with expected data type (Time)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as DOUBLE: Formula result is data type (Text), incompatible with expected data type (Double)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text as LONG: Formula result is data type (Text), incompatible with expected data type (Long)."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "text as ID: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "number as STRING: Formula result is data type (Number), incompatible with expected data type (String)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "number as BOOLEAN: Formula result is data type (Number), incompatible with expected data type (Boolean)."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "number as INTEGER: built"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "number as DECIMAL: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "number as DATE: Formula result is data type (Number), incompatible with expected data type (Date)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "number as DATETIME: Formula result is data type (Number), incompatible with expected data type (Datetime)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "number as TIME: Formula result is data type (Number), incompatible with expected data type (Time)."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "number as DOUBLE: built"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "number as LONG: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "number as ID: Formula result is data type (Number), incompatible with expected data type (Id)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as STRING: Formula result is data type (Boolean), incompatible with expected data type (String)."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "boolean as BOOLEAN: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as INTEGER: Formula result is data type (Boolean), incompatible with expected data type (Integer)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as DECIMAL: Formula result is data type (Boolean), incompatible with expected data type (Decimal)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as DATE: Formula result is data type (Boolean), incompatible with expected data type (Date)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as DATETIME: Formula result is data type (Boolean), incompatible with expected data type (Datetime)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as TIME: Formula result is data type (Boolean), incompatible with expected data type (Time)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as DOUBLE: Formula result is data type (Boolean), incompatible with expected data type (Double)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as LONG: Formula result is data type (Boolean), incompatible with expected data type (Long)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "boolean as ID: Formula result is data type (Boolean), incompatible with expected data type (Id)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as STRING: Formula result is data type (Date), incompatible with expected data type (String)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as BOOLEAN: Formula result is data type (Date), incompatible with expected data type (Boolean)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as INTEGER: Formula result is data type (Date), incompatible with expected data type (Integer)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as DECIMAL: Formula result is data type (Date), incompatible with expected data type (Decimal)."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "date as DATE: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as DATETIME: Formula result is data type (Date), incompatible with expected data type (Datetime)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as TIME: Formula result is data type (Date), incompatible with expected data type (Time)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as DOUBLE: Formula result is data type (Date), incompatible with expected data type (Double)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as LONG: Formula result is data type (Date), incompatible with expected data type (Long)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "date as ID: Formula result is data type (Date), incompatible with expected data type (Id)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as STRING: Formula result is data type (Date/Time), incompatible with expected data type (String)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as BOOLEAN: Formula result is data type (Date/Time), incompatible with expected data type (Boolean)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as INTEGER: Formula result is data type (Date/Time), incompatible with expected data type (Integer)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as DECIMAL: Formula result is data type (Date/Time), incompatible with expected data type (Decimal)."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "datetime as DATE: built"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "datetime as DATETIME: built"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as TIME: Formula result is data type (Date/Time), incompatible with expected data type (Time)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as DOUBLE: Formula result is data type (Date/Time), incompatible with expected data type (Double)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as LONG: Formula result is data type (Date/Time), incompatible with expected data type (Long)."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "datetime as ID: Formula result is data type (Date/Time), incompatible with expected data type (Id)."
+    }
+  ],
+  "exception": null
+}

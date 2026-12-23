@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.EmailException: SendEmail failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, invalid cross reference id: [targetObjectId, 005000000000099AAA]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "invocations 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.EmailException: SendEmail failed. First exception on row 1; first error: INVALID_CROSS_REFERENCE_KEY, invalid cross reference id: [targetObjectId, 005000000000099AAA]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "invocations 0"
+    }
+  ],
+  "exception": null
+}

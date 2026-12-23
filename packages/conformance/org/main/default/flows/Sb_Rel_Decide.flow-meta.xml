@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Set_Gold</name>
+        <label>Set Gold</label>
+        <locationX>50</locationX>
+        <locationY>400</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Kind__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>gold</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_High</name>
+        <label>Set High</label>
+        <locationX>250</locationX>
+        <locationY>400</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Kind__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>high</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_None</name>
+        <label>Set None</label>
+        <locationX>450</locationX>
+        <locationY>400</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Kind__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>none</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Parent_Check</name>
+        <label>Parent Check</label>
+        <locationX>250</locationX>
+        <locationY>200</locationY>
+        <defaultConnector>
+            <targetReference>Set_None</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Gold_Tier</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent__r.Tier__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>gold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Gold</targetReference>
+            </connector>
+            <label>Gold Tier</label>
+        </rules>
+        <rules>
+            <name>High_Score</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent__r.Score__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>5.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_High</targetReference>
+            </connector>
+            <label>High Score</label>
+        </rules>
+    </decisions>
+    <interviewLabel>Sb Rel Decide {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Rel Decide</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Parent_Check</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Kind__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>rel</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Child__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

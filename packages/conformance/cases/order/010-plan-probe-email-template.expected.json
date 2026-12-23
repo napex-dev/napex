@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 insert: statements=1, in memory style=null ui=null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 row: style=none ui=Aloha active=false, created by me true, modified by me true, created=modified true, modstamp=modified true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "2 a list with an html template: false FIELD_INTEGRITY_EXCEPTION | The task you attempted requires a Letterhead.: Letterhead ID / true, templates added 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "3 without Name: false REQUIRED_FIELD_MISSING | Required fields are missing: [Name]"
+    }
+  ],
+  "exception": null
+}

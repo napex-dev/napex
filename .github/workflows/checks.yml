@@ -1,0 +1,43 @@
+# Every check of Napex, as one job per check and Node version. It does not start by itself: ci.yml calls it, and a
+# release or another platform calls it the same way. It needs no secrets and no org.
+name: Checks
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: The runner label.
+        type: string
+        default: ubuntu-latest
+      node-versions:
+        description: The Node versions, as a JSON array.
+        type: string
+        default: "[24, 26]"
+      timeout-minutes:
+        description: The most one job may take. Windows runners are several times slower than Linux ones.
+        type: number
+        default: 15
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.check }} (Node ${{ matrix.node }})
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.node-versions) }}
+        check: [typecheck, test, check:structure, check:conformance]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.check }}

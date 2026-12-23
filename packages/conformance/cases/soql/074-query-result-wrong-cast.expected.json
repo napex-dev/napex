@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type List<Account> to List<Contact>"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type List<Account> to List<Contact>"
+    }
+  ],
+  "exception": null
+}

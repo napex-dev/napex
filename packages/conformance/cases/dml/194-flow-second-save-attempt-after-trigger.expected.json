@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A true ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A false (Database.Error[getFields=();getMessage=after bad;getStatusCode=FIELD_CUSTOM_VALIDATION_EXCEPTION;])"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A true ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C tasks (a:one:other:n1, a:three:other:n3, c:one:other:n1, c:three:other:n3)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT one/other/n1,two/afterbad/n2,three/other/n3"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT one/other/n1,two/afterbad/n2,three/other/n3"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT one/other/n1,three/other/n3"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT one/other/n1,three/other/n3"
+    }
+  ],
+  "exception": null
+}

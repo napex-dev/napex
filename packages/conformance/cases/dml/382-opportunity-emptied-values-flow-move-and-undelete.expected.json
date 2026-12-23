@@ -1,0 +1,253 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "-- caller empties"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "-- trigger empties without a stage change"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- caller sets, trigger empties"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=7 BestCase/Best Case"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Prospecting closed=false won=false prob=7 BestCase/Best Case"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=7 BestCase/Best Case"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "-- caller sets on a stage change, trigger empties"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Needs Analysis closed=false won=false prob=8 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Prospecting closed=false won=false prob=7 BestCase/Best Case"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Needs Analysis closed=false won=false prob=8 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Prospecting closed=false won=false prob=7 BestCase/Best Case"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Needs Analysis closed=false won=false prob=8 Forecast/Commit"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "-- insert with own values, trigger empties"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "-- trigger changes the stage and empties"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "-- trigger changes the stage and sets the values it was given"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Prospecting closed=false won=false prob=42 Forecast/Commit"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Closed Won closed=true won=true prob=42 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=42 Forecast/Commit"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "-- flow moves, then the trigger"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Closed Lost closed=false won=false prob=60 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "most likely success=false INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST | Forecast Category: bad value for restricted picklist field: Most Likely | (ForecastCategoryName)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "name in another case success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 BestCase/Best Case"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "undeleted: Needs Analysis closed=false won=false prob=8 Forecast/Commit"
+    }
+  ],
+  "exception": null
+}

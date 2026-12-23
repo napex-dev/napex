@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "after insert, same record null null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "queried standard 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "set to null null null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "given gold 9"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "after update standard"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bulk Ldi Five silver 5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "bulk Ldi Four standard 5"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "setting false false"
+    }
+  ],
+  "exception": null
+}

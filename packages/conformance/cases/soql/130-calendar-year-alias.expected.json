@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "yr 2031 true total 30.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "yr 2032 true total 5.0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "yr 2031 stage Prospecting total 30.0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "yr 2032 stage Prospecting total null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "yr 2032 stage Closed Won total 5.0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "no alias keys {expr0} 2031"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "no alias keys {expr0} 2032"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "filtered 2032 2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "having 2031 2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "having 2032 2"
+    }
+  ],
+  "exception": null
+}

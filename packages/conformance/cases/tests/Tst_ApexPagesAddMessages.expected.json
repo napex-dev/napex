@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customMessageIsSummary",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: ERROR: , Actual: ERROR: Script-thrown exception",
+      "stackTrace": "Class.Tst_ApexPagesAddMessages.customMessageIsSummary: line 20, column 1"
+    },
+    {
+      "name": "dmlExceptionDifferentRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 ERROR: Required fields are missing: [ReqPick__c, Req__c] | ERROR: Required fields are missing: [ReqPick__c]",
+      "stackTrace": "Class.Tst_ApexPagesAddMessages.dmlExceptionDifferentRows: line 49, column 1"
+    },
+    {
+      "name": "dmlExceptionOneMessagePerRow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ERROR: Required fields are missing: [ReqPick__c, Req__c]",
+      "stackTrace": "Class.Tst_ApexPagesAddMessages.dmlExceptionOneMessagePerRow: line 31, column 1"
+    },
+    {
+      "name": "dmlExceptionRowCount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 2 Required fields are missing: [ReqPick__c, Req__c]",
+      "stackTrace": "Class.Tst_ApexPagesAddMessages.dmlExceptionRowCount: line 39, column 1"
+    },
+    {
+      "name": "nullException",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 1 cannot be null",
+      "stackTrace": "Class.Tst_ApexPagesAddMessages.nullException: line 63, column 1"
+    },
+    {
+      "name": "plainException",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "twoCalls",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

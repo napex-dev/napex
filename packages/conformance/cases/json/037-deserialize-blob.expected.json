@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "bare \"VGVzdCAxIEJvZHk=\""
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "map {\"Body\":\"VGVzdCAxIEJvZHk=\"}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "list [\"VGVzdCAxIEJvZHk=\"]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "empty \"\""
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "sobject {\"attributes\":{\"type\":\"StaticResource\"},\"Name\":\"Test 1\",\"Body\":{\"asByteArray\":\"VGVzdCAxIEJvZHk=\",\"inputStream\":{},\"length\":11,\"maxToKeep\":12}}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "sobject empty body {\"attributes\":{\"type\":\"StaticResource\"},\"Name\":\"e\",\"Body\":{\"asByteArray\":\"\",\"inputStream\":{},\"length\":0,\"maxToKeep\":1}}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "sobject null body {\"attributes\":{\"type\":\"StaticResource\"},\"Name\":\"n\"}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "bare back Hello 5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "map back Hi"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "string into field System.JSONException Cannot deserialize instance of base64 from VALUE_STRING value SGk= or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "string into field later System.JSONException Cannot deserialize instance of base64 from VALUE_STRING value SGk= or request may be missing a required field at [line:1, column:12]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "round trip System.JSONException Cannot deserialize instance of base64 from START_OBJECT value { or request may be missing a required field at [line:1, column:56]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null into field ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "bad base64 System.StringException Unrecognized base64 character: %"
+    }
+  ],
+  "exception": null
+}

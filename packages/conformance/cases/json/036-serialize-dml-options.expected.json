@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "fresh {\"OptAllOrNone\":null,\"LocalizeErrors\":null,\"LocaleOptions\":null,\"EmailHeader\":{\"TriggerUserEmail\":null,\"TriggerOtherEmail\":null,\"TriggerAutoResponseEmail\":null},\"DuplicateRuleHeader\":{\"RunAsCurrentUser\":null,\"AllowSave\":null},\"AssignmentRuleHeader\":{\"UseDefaultRule\":null,\"AssignmentRuleId\":null},\"AllowFieldTruncation\":null}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "set {\"OptAllOrNone\":false,\"LocalizeErrors\":null,\"LocaleOptions\":null,\"EmailHeader\":{\"TriggerUserEmail\":null,\"TriggerOtherEmail\":null,\"TriggerAutoResponseEmail\":null},\"DuplicateRuleHeader\":{\"RunAsCurrentUser\":null,\"AllowSave\":null},\"AssignmentRuleHeader\":{\"UseDefaultRule\":null,\"AssignmentRuleId\":null},\"AllowFieldTruncation\":true}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "pretty {\n  \"OptAllOrNone\" : false,\n  \"LocalizeErrors\" : null,\n  \"LocaleOptions\" : null,\n  \"EmailHeader\" : {\n    \"TriggerUserEmail\" : null,\n    \"TriggerOtherEmail\" : null,\n    \"TriggerAutoResponseEmail\" : null\n  },\n  \"DuplicateRuleHeader\" : {\n    \"RunAsCurrentUser\" : null,\n    \"AllowSave\" : true\n  },\n  \"AssignmentRuleHeader\" : {\n    \"UseDefaultRule\" : null,\n    \"AssignmentRuleId\" : null\n  },\n  \"AllowFieldTruncation\" : true\n}"
+    }
+  ],
+  "exception": null
+}

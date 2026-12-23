@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "picklist null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "picklist is null true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "checkbox false true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "text null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "number null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "no default null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "flip: System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "cast null"
+    }
+  ],
+  "exception": null
+}

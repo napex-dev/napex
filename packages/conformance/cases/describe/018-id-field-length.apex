@@ -1,0 +1,15 @@
+Schema.DescribeFieldResult std = Account.Id.getDescribe();
+System.debug(std.getLength());
+System.debug(std.getScale());
+System.debug(std.getPrecision());
+System.debug(std.getType());
+Schema.DescribeFieldResult cust = Sb_Parent__c.Id.getDescribe();
+System.debug(cust.getLength());
+System.debug(cust.getScale());
+System.debug(cust.getPrecision());
+System.debug(cust.getType());
+Schema.DescribeFieldResult viaMap = Schema.SObjectType.Account.fields.getMap().get('Id').getDescribe();
+System.debug(viaMap.getLength());
+System.debug(Sb_Parent__c.OwnerId.getDescribe().getLength());
+System.debug(Account.OwnerId.getDescribe().getLength());
+System.debug(Account.CreatedById.getDescribe().getLength());

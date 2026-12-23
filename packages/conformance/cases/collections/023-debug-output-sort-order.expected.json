@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "{-1, 9, 10, 100}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{9=b, 10=a}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{null, B, a, b}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{1.00, 2.5, 10.0}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "{P:[v=2], P:[v=1]}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "(10, 9, 100)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{false, true}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "(3, 1, 2)"
+    }
+  ],
+  "exception": null
+}

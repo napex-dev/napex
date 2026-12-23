@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[zzunknown] System.TypeException: Managed Package corresponding to namespace prefix not found"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[System] System.TypeException: Managed Package corresponding to namespace prefix not found"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[Schema] System.TypeException: Managed Package corresponding to namespace prefix not found"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[] System.TypeException: Managed Package corresponding to namespace prefix not found"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[null] System.TypeException: Managed Package corresponding to namespace prefix not found"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[a__b] System.TypeException: Managed Package corresponding to namespace prefix not found"
+    }
+  ],
+  "exception": null
+}

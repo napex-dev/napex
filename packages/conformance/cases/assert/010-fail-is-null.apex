@@ -1,0 +1,1 @@
+Assert.isNull(1);

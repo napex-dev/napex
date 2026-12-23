@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alpha_Parent</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(BEGINS(Name, &quot;rt:&quot;), Parent__r.RecordType.DeveloperName = &quot;Sb_Alpha&quot;)</errorConditionFormula>
+    <errorDisplayField>Parent__c</errorDisplayField>
+    <errorMessage>Alpha parents take no rt rules.</errorMessage>
+</ValidationRule>

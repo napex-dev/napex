@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(RE/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(RE/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(RE/null/null/null/true) old=(RE/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(RE/null/null/null/true) old=(RE/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(RE/rule two/null/null/true) old=(RE/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(RE/rule two/null/null/true) old=(RE/null/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- with reevaluateOnChange: insert"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=6 note=rule two done=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(RE/edited/null/null/true) old=(RE/rule two/null/null/true)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(RE/edited/null/null/true) old=(RE/rule two/null/null/true)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- with reevaluateOnChange: update"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=2 note=edited done=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NORE/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NORE/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NORE/null/null/null/true) old=(NORE/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NORE/null/null/null/true) old=(NORE/null/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- without it: insert"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null done=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NORE/edited/null/null/true) old=(NORE/null/null/null/true)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NORE/edited/null/null/true) old=(NORE/null/null/null/true)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- without it: update"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=2 note=edited done=true"
+    }
+  ],
+  "exception": null
+}

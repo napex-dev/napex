@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "literal ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "literal empty ok 0"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "literal mixed ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "alias of typed ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "addAll of typed ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "copy of built list ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "clone of typed ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "clone of built ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "deepClone of built ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "returned typed ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "returned built ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "cast inside callee ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Map<Id,Account>.values ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Map<Id,SObject>.values from list ok 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Map<String,SObject>.values after put ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "empty Map<String,SObject>.values ok 0"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Type.forName List<Account> ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "JSON List<SObject> ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "JSON List<Account> ok 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "JSON empty List<SObject> ok 0"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "put1 ok abc"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2 System.SObjectException:Invalid field Nope__c for Sb_Setting__mdt"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "put3 ok abc"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "put4 ok 5"
+    }
+  ],
+  "exception": null
+}

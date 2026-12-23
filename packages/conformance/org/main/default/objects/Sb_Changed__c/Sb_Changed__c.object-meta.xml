@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The object of the IsChanged and IsNull entry-condition cases (cases/triggers/047): the after-save flows Sb_Chg_*. No other case uses it.</description>
+    <label>Sb Changed</label>
+    <pluralLabel>Sb Changeds</pluralLabel>
+    <nameField>
+        <label>Sb Changed Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "1 role insert: statements=1"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "1 role fills: access=Edit, in memory null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "1 group Role: created by me true, modified by me true, created=modified true, modstamp=modified true, owner is org true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "1 group RoleAndSubordinatesInternal: created by me true, modified by me true, created=modified true, modstamp=modified true, owner is org true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "2 role without Name: success=false REQUIRED_FIELD_MISSING | Required fields are missing: [Name], groups added 0"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "2 two roles: true true, groups added 4, statements=1"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "3 user insert: statements=1, assignments added 1"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "3 user fills: nickname null false, is User length 24, in memory null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "3 assignment: owned by profile true, active true, revoked false, modstamp true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "4 user without LastName: success=false REQUIRED_FIELD_MISSING, assignments added 0"
+    }
+  ],
+  "exception": null
+}

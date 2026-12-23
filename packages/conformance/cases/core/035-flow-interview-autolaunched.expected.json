@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "before start System.FlowException Interview not started"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "record id set true instanceof String true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "rows 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "input readable null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "typed output true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "dynamic rows 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "no input rows 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "unknown input ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "missing flow System.TypeException Invalid type: Sb_No_Such_Flow"
+    }
+  ],
+  "exception": null
+}

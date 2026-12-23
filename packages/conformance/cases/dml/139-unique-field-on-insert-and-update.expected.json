@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "same DUPLICATE_VALUE fields () | Insert failed. First exception on row 0; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: <first>: []"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "case DUPLICATE_VALUE | Insert failed. First exception on row 0; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: <first>: []"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "nulls ok"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "update DUPLICATE_VALUE | Update failed. First exception on row 0 with id <other>; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: <first>: []"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "batch true "
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "batch false DUPLICATE_VALUE () duplicate value found: Ext__c duplicates value on record with id: <id>"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "batch true "
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "all-or-none 1 row 1 DUPLICATE_VALUE | Insert failed. First exception on row 1; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: a04HF000001SnWvYAK: []"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "allornone rows 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "update to own value ok"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "final Dup-1 rows 1"
+    }
+  ],
+  "exception": null
+}

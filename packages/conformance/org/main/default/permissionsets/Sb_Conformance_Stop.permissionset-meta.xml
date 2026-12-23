@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to Sb_Stop__c and its fields (the Custom Error flow cases). Assigned to the running user; Sb_Conformance itself is not redeployed.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sb Conformance Stop</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_Stop__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Stop__c.Mode__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Stop__c.Note__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Stop__c.Score__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

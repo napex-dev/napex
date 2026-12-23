@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "units": [
+    {
+      "name": "Sb_CovHalf",
+      "kind": "class",
+      "covered": [3, 4, 11, 12, 13],
+      "uncovered": [7, 8, 14]
+    },
+    {
+      "name": "Sb_CovShadeTrg",
+      "kind": "trigger",
+      "covered": [],
+      "uncovered": [3, 4, 5, 6, 8, 9, 10, 12, 13, 14]
+    }
+  ]
+}

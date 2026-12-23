@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Record_Run</name>
+        <label>Record Run</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Seen_Cat__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Last__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Last__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Cat</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <label>Sb Ord Cat</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Record_Run</targetReference>
+        </connector>
+        <object>Sb_Order__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1500</triggerOrder>
+</Flow>

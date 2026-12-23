@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "ds VALUE_STRING date=2024-03-09 00:00:00"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "dts VALUE_STRING dt=2024-03-09 14:05:07"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "dts2 VALUE_STRING dt=2024-03-09 12:05:07"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "dts3 VALUE_STRING dt=2024-03-09 14:05:07"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "tms VALUE_STRING time=14:05:07.008Z"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "tms2 VALUE_STRING time=00:00:00.000Z"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "id VALUE_STRING id=001000000000001AAA"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "id15 VALUE_STRING id=001000000000001AAA"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "b64 VALUE_STRING blob=[hello]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "e64 VALUE_STRING blob=[]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "bad VALUE_STRING id!System.StringException:Invalid id: nope"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "nul VALUE_NULL"
+    }
+  ],
+  "exception": null
+}

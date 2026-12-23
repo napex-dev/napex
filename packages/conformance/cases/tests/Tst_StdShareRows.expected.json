@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accountRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert (Owner/me (Account=All, Opportunity=None, Case=None, Contact=Edit)) a sees 0 | manual (Manual/a (Account=Read, Opportunity=None, Case=None, Contact=Read), Owner/me (Account=All, Opportunity=None, Case=None, Contact=Edit)) a sees 1 b sees 0 | owner b (Owner/b (Account=All, Opportunity=None, Case=None, Contact=Edit)) a sees 0 b sees 1 | deleted () | undeleted (Owner/b (Account=All, Opportunity=None, Case=None, Contact=Edit)) b sees 1",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRows.accountRows: line 79, column 1"
+    },
+    {
+      "name": "caseRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert (Owner/me (Case=All)) a sees 0 | manual (Manual/a (Case=Read), Owner/me (Case=All)) a sees 1 b sees 0 | owner b (Owner/b (Case=All)) a sees 0 b sees 1 | deleted () | undeleted (Owner/b (Case=All)) b sees 1",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRows.caseRows: line 81, column 1"
+    },
+    {
+      "name": "contactRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: contact ()",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRows.contactRows: line 88, column 1"
+    },
+    {
+      "name": "opportunityRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert (Owner/me (Opportunity=All)) a sees 0 | manual (Manual/a (Opportunity=Read), Owner/me (Opportunity=All)) a sees 1 b sees 0 | owner b (Owner/b (Opportunity=All)) a sees 0 b sees 1 | deleted () | undeleted (Owner/b (Opportunity=All)) b sees 1",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRows.opportunityRows: line 80, column 1"
+    }
+  ]
+}

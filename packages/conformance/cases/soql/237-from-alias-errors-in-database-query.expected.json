@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT b.Name FROM Account a => System.QueryException: Didn't understand relationship 'b' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account a WHERE b.Name = 'x' => System.QueryException: Didn't understand relationship 'b' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account a ORDER BY b.Name => System.QueryException: Didn't understand relationship 'b' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(b.Id) FROM Account a => System.QueryException: Didn't understand relationship 'b' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Name FROM Account a GROUP BY b.Name => System.QueryException: Didn't understand relationship 'b' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.Nope__c FROM Account a => System.QueryException: No such column 'Nope__c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Nope__c FROM Account a => System.QueryException: No such column 'Nope__c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.Owner.Nope__c FROM Account a => System.QueryException: No such column 'Nope__c' on entity 'User'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.Nope__r.Name FROM Account a => System.QueryException: Didn't understand relationship 'Nope__r' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.Name, Name FROM Account a => System.QueryException: duplicate field selected: Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.Name, Account.Name FROM Account a => System.QueryException: duplicate field selected: Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.a.Name FROM Account a => System.QueryException: Didn't understand relationship 'a' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a FROM Account a => System.QueryException: No such column 'a' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Name, Name FROM Account => System.QueryException: duplicate field selected: Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id, name, NAME FROM Account => System.QueryException: duplicate field selected: Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id, Id FROM Account => System.QueryException: duplicate field selected: Id"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT LastName, Account.Name, Account.Id, account.name FROM Contact => System.QueryException: duplicate field selected: Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Contact.LastName, LastName FROM Contact => System.QueryException: duplicate field selected: LastName"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id, (SELECT LastName, LastName FROM Contacts) FROM Account => System.QueryException: duplicate field selected: LastName"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT a.Id FROM Account a, Contact c => System.QueryException: A driving SObject type has already been set, all other entity types in the FROM clause must be relationships to the initial object.  The driving object is Account."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account, Contact => System.QueryException: A driving SObject type has already been set, all other entity types in the FROM clause must be relationships to the initial object.  The driving object is Account."
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account where => System.QueryException: unexpected token: '<EOF>'"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account a WHERE => System.QueryException: unexpected token: '<EOF>'"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SELECT Contact.Name FROM Account a => System.QueryException: Didn't understand relationship 'Contact' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

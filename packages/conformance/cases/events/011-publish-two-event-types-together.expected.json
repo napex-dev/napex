@@ -1,0 +1,22 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "results 4 true true true true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "before delivery 0"
+    }
+  ],
+  "exception": {
+    "type": "System.TypeException",
+    "message": "Test.getEventBus() can only be called from test methods",
+    "line": 12
+  }
+}

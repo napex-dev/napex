@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The object of the subflow case (cases/flows/001): its after-save flow Sb_Sub_After_Save calls the subflow Sb_Sub_Child. No other case uses it.</description>
+    <label>Sb Sub</label>
+    <pluralLabel>Sb Subs</pluralLabel>
+    <nameField>
+        <label>Sb Sub Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

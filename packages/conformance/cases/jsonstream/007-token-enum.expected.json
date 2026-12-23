@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "0 NOT_AVAILABLE NOT_AVAILABLE"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1 START_OBJECT START_OBJECT"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "2 END_OBJECT END_OBJECT"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "3 START_ARRAY START_ARRAY"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "4 END_ARRAY END_ARRAY"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "5 FIELD_NAME FIELD_NAME"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "6 VALUE_EMBEDDED_OBJECT VALUE_EMBEDDED_OBJECT"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "7 VALUE_STRING VALUE_STRING"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "8 VALUE_NUMBER_INT VALUE_NUMBER_INT"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "9 VALUE_NUMBER_FLOAT VALUE_NUMBER_FLOAT"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "10 VALUE_TRUE VALUE_TRUE"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "11 VALUE_FALSE VALUE_FALSE"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "12 VALUE_NULL VALUE_NULL"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "VALUE_STRING"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.NoSuchElementException: No enum value found called nope"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    }
+  ],
+  "exception": null
+}

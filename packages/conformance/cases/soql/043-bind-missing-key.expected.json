@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.QueryException / Key 'nm' does not exist in the bindMap"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.QueryException / Key 'nm' does not exist in the bindMap"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.QueryException / Variable does not exist: nm"
+    }
+  ],
+  "exception": null
+}

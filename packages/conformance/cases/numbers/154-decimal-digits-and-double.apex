@@ -1,0 +1,34 @@
+// How many digits a quotient and its product keep, and how a long Decimal compares with the Double of the same calculation.
+Decimal amount = 50.0025;
+Decimal parent = 100.01;
+Decimal share = amount / parent;
+System.debug('share ' + share + ' scale ' + share.scale() + ' precision ' + share.precision());
+Decimal pct = share * 100;
+System.debug('pct ' + pct + ' scale ' + pct.scale() + ' precision ' + pct.precision());
+Decimal pct2 = amount / parent * 100;
+System.debug('one expression ' + pct2);
+Double asDouble = (50.0025 / 100.01) * 100;
+System.debug('double ' + asDouble);
+Double x = pct;
+System.debug('converted ' + x);
+System.debug('== ' + (asDouble == pct) + ' ' + (pct == asDouble) + ' != ' + (pct != asDouble) + ' equals ' + pct.equals(asDouble));
+System.debug('<= ' + (pct <= asDouble) + ' >= ' + (pct >= asDouble) + ' < ' + (pct < asDouble) + ' > ' + (pct > asDouble));
+try { System.assertEquals(asDouble, pct); System.debug('assertEquals passes'); } catch (Exception e) { System.debug('assertEquals ' + e.getMessage()); }
+Decimal third = 1.0 / 3;
+Double thirdD = 1.0 / 3;
+System.debug('third double ' + thirdD + ' == ' + (third == thirdD));
+Double wide = Double.valueOf('0.1');
+Decimal near = Decimal.valueOf('0.10000000000000000001');
+System.debug('near ' + (near == wide) + ' ' + (near > wide));
+System.debug('decimals ' + (near == 0.1) + ' ' + (third == 0.333333333333333));
+Object a = pct;
+Object b = asDouble;
+System.debug('objects ' + (a == b) + ' ' + a.equals(b) + ' ' + b.equals(a));
+System.debug('lists ' + (new List<Object>{ pct } == new List<Object>{ asDouble }) + ' ' + new Set<Object>{ pct }.contains(asDouble));
+Decimal other = 49.995000499950004999500049995000500;
+Double otherD = (50.0 / 100.01) * 100;
+System.debug('other ' + otherD + ' == ' + (otherD == other));
+System.debug('times ' + (third * third) + ' ' + (share * share));
+System.debug('plus ' + (pct + asDouble) + ' minus ' + (pct - asDouble));
+Object boxed = Double.valueOf('48.9');
+System.debug('int of a double ' + Integer.valueOf(boxed));

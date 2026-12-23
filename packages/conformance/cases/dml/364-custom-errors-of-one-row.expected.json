@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "next success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Second element] fields ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "next_rf success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [First element] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [Note is wrong] fields (Note__c)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "next_fr success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Score first] fields (Score__c) | FIELD_CUSTOM_VALIDATION_EXCEPTION [Second element] fields ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "next_ff success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Note is wrong] fields (Note__c)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "next_rfr success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Second element] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [Score first] fields (Score__c)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "both success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow two] fields ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trig success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a_both success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow two] fields ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a_fault success=false id null STRING_TOO_LONG [We can't save this record because the “Sb Stop After” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.] fields ()"
+    }
+  ],
+  "exception": null
+}

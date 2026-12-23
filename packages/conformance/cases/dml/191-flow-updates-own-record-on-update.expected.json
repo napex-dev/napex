@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "A dml 4"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "B row done seen caller self first"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "C tasks (a:one:self:first, c:one:self:first)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE one/self/first"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE one/self/first"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE one/done/seen"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE one/done/seen"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <formulas>
+        <name>gotFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;got:&quot; &amp; {!Get_Text.Name} &amp; &quot;/&quot; &amp; {!Get_Number.Name}</expression>
+    </formulas>
+    <interviewLabel>Sb Not Logic {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Not Logic</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>176</locationX>
+        <locationY>387</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>gotFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Number</name>
+        <label>Get Number</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Make_Task</targetReference>
+        </connector>
+        <filterLogic>1 AND NOT 2</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>nlt</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Score__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <numberValue>5.0</numberValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Sb_Flow__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Text</name>
+        <label>Get Text</label>
+        <locationX>176</locationX>
+        <locationY>187</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Number</targetReference>
+        </connector>
+        <filterLogic>1 AND NOT 2</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>nlt</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Note__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>x</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Sb_Flow__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Text</targetReference>
+        </connector>
+        <filterLogic>1 AND NOT (2 OR 3)</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>notlogic</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Note__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>skip</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Score__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <numberValue>5.0</numberValue>
+            </value>
+        </filters>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

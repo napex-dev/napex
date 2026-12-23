@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PROBE BEFORE_INSERT (a id=false created=false note=first)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PROBE AFTER_INSERT (a id=true created=true note=first)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PROBE BEFORE_INSERT (m id=false created=false note=null)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PROBE BEFORE_INSERT (d id=false created=false note=dupe)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PROBE BEFORE_UPDATE (a id=true created=true note=second)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PROBE AFTER_UPDATE (a id=true created=true note=second)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "1 insert: statements=2"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "1 audit: created by me true, modified by me true, owner me true, created=modified true, modstamp=modified true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "1 flow tasks 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "2 marker: success=false FIELD_CUSTOM_VALIDATION_EXCEPTION | Marker refused. | (Marker__c) statements=1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "2 flow tasks 0, rows 0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "3 duplicate: success=false DUPLICATES_DETECTED | This Sb Probe has the same code as another. statements=1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "3 flow tasks 0, rows 0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "4 update flow tasks 1"
+    }
+  ],
+  "exception": null
+}

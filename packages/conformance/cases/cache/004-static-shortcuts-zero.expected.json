@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [local.SbZero.k] ok"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [local.SbZero.k] null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [local.SbZero.k] false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [local.SbZero.k] false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [local.SbZero.k] ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [local.SbZero.k] null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [local.SbZero.k] false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [local.SbZero.k] false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [k] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [k] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [k] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [k] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [k] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [k] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [k] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [k] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [local.SbNope.k] cache.Org.OrgCacheException: Invalid partition - partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [local.SbNope.k] cache.Org.OrgCacheException: Invalid partition - partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [local.SbNope.k] cache.Org.OrgCacheException: Invalid partition - partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [local.SbNope.k] cache.Org.OrgCacheException: Invalid partition - partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [local.SbNope.k] cache.Session.SessionCacheException: Invalid partition: partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [local.SbNope.k] cache.Session.SessionCacheException: Invalid partition: partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [local.SbNope.k] cache.Session.SessionCacheException: Invalid partition: partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [local.SbNope.k] cache.Session.SessionCacheException: Invalid partition: partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [local.k] cache.InvalidParamException: Invalid Key, Key is not properly qualified with partition and namespace. Valid key format is <namespace>.<partition>.<key>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [null] cache.InvalidParamException: Invalid Key, Key cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [a-b] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [a-b] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [a-b] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [a-b] cache.Org.OrgCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [a-b] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [a-b] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [a-b] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [a-b] cache.Session.SessionCacheException: A default partition was not found.  To cache without partition reference, designate a partition as default."
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org put [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Org operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "org get [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Org operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "org contains [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Org operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "org remove [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Org operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "session put [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Session operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "session get [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Session operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "session contains [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Session operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session remove [local.SbZero.a-b] cache.InvalidParamException: Failed Cache.Session operation for key 'local.SbZero.a-b': Invalid key: key must be alphanumeric."
+    }
+  ],
+  "exception": null
+}

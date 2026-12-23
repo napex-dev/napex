@@ -1,0 +1,353 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c 64"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ActivityHistories:ActivityHistory.WhatId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ApprovalSubmissions:ApprovalSubmission.RelatedRecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ApprovalWorkItems:ApprovalWorkItem.RelatedRecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  AttachedContentDocuments:AttachedContentDocument.LinkedEntityId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Attachments:Attachment.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Children__r:Sb_Child__c.Parent__c cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  CombinedAttachments:CombinedAttachment.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ContactRequests:ContactRequest.WhatId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ContentDocumentLinks:ContentDocumentLink.LinkedEntityId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  DestinationFinanceTransactions:FinanceTransaction.DestinationEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  DuplicateRecordItems:DuplicateRecordItem.RecordId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Emails:EmailMessage.RelatedToId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Events:Event.WhatId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  FeedSubscriptionsForEntity:EntitySubscription.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  FinanceBalanceSnapshots:FinanceBalanceSnapshot.LegalEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  FinanceBalanceSnapshots:FinanceBalanceSnapshot.ReferenceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  FinanceTransactions:FinanceTransaction.LegalEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  FinanceTransactions:FinanceTransaction.ReferenceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  FlowOrchestrationWorkItems:FlowOrchestrationWorkItem.RelatedRecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Formulas__r:Sb_Formula__c.Parent__c cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Notes:Note.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  NotesAndAttachments:NoteAndAttachment.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  OpenActivities:OpenActivity.WhatId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ParentFinanceTransactions:FinanceTransaction.ParentReferenceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ProcessExceptions:ProcessException.AttachedToId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ProcessInstances:ProcessInstance.TargetObjectId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  ProcessSteps:ProcessInstanceHistory.TargetObjectId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  RecordActionHistories:RecordActionHistory.ParentRecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  RecordActions:RecordAction.RecordId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  RecordAssociatedGroups:CollaborationGroupRecord.RecordId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Rules__r:Sb_Rule__c.Parent__c cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Shares:Sb_Parent__Share.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  SourceFinanceTransactions:FinanceTransaction.SourceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  Tasks:Task.WhatId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  TopicAssignments:TopicAssignment.EntityId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  UserDefinedLabelAssignments:UserDefinedLabelAssignment.ItemId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:AIInsightValue.SobjectLookupValueId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:AIRecordInsight.TargetId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ActivityRecurrence2.WhatId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ActivityRecurrence2Exception.WhatId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:CollaborationGroupRecordChangeEvent.RecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ContentDistribution.RelatedRecordId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ContentDocumentLinkChangeEvent.LinkedEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ContentVersion.FirstPublishLocationId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ContentVersionChangeEvent.FirstPublishLocationId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:EmailMessageChangeEvent.RelatedToId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:EventChangeEvent.WhatId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:EventRelationChangeEvent.RelationId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FeedComment.ParentId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FeedItem.ParentId cascade true restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceBalanceSnapshotChangeEvent.LegalEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceBalanceSnapshotChangeEvent.ReferenceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceTransactionChangeEvent.DestinationEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceTransactionChangeEvent.LegalEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceTransactionChangeEvent.ParentReferenceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceTransactionChangeEvent.ReferenceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FinanceTransactionChangeEvent.SourceEntityId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FlowExecutionErrorEvent.ContextRecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:FlowRecordRelation.RelatedRecordId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:OutgoingEmail.RelatedToId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ProcessExceptionChangeEvent.AttachedToId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ProcessExceptionEvent.AttachedToId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:ProcessInstanceChangeEvent.TargetObjectId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  null:TaskChangeEvent.WhatId cascade false restricted false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Contacts child Contact field AccountId label Contact cascade true deprecated false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Account named>0 true unnamed>0 true contacts true opportunities true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Sb_Child__c (null, null, null, null, null, null, null, null, null, null, ...)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "same list twice true"
+    }
+  ],
+  "exception": null
+}

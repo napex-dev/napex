@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type String to Integer"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type Integer to String"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type Thing to String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.TypeException: Invalid conversion from runtime type Integer to Thing"
+    }
+  ],
+  "exception": null
+}

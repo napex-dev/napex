@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "empty (Sb_Parent__c:{Shape__c=none/0, TotalPlus__c=1.00, Total__c=0.00, Children__c=0, Id=a04HF000001SnI9YAK})"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one child (Sb_Parent__c:{Shape__c=some/2.25, TotalPlus__c=3.25, Total__c=2.25, Children__c=1, Id=a04HF000001SnI9YAK})"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "amount nulled (Sb_Parent__c:{Shape__c=some/0, TotalPlus__c=1.00, Total__c=0.00, Children__c=1, Id=a04HF000001SnI9YAK})"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "child deleted (Sb_Parent__c:{Shape__c=none/0, TotalPlus__c=1.00, Total__c=0.00, Children__c=0, Id=a04HF000001SnI9YAK})"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "where on the formula 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "order by the formula (Sb_Parent__c:{Shape__c=some/7, Id=a04HF000001SnI9YAK})"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "true ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "recalculated some/7 8.00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "in memory, never saved some/blank null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Id only some/7 8.00"
+    }
+  ],
+  "exception": null
+}

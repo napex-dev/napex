@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "start (Sb_Parent__c:{Children__c=2, Total__c=32.00, MaxAmount__c=25.00, MinAmount__c=7.00, FirstWhen__c=2026-02-01 00:00:00, LastAt__c=2026-05-01 08:00:00, OpenCount__c=1, BigCount__c=1, OpenTotal__c=7.00, Id=a04HF000001SnBhYAK})"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "b deleted (Sb_Parent__c:{Children__c=1, Total__c=7.00, MaxAmount__c=7.00, MinAmount__c=7.00, FirstWhen__c=2026-02-01 00:00:00, LastAt__c=2026-02-01 08:00:00, OpenCount__c=1, BigCount__c=0, OpenTotal__c=7.00, Id=a04HF000001SnBhYAK})"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "a deleted (Sb_Parent__c:{Children__c=0, Total__c=0.00, OpenCount__c=0, BigCount__c=0, OpenTotal__c=0.00, Id=a04HF000001SnBhYAK})"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "parent deleted, rows 0"
+    }
+  ],
+  "exception": null
+}

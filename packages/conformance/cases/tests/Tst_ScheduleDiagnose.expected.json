@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "dlrsShaped",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: log= accounts=0 jobs=(ScheduledApex/Queued/0) crons=(WAITING/0)",
+      "stackTrace": "Class.Tst_ScheduleDiagnose.dlrsShaped: line 47, column 1"
+    },
+    {
+      "name": "docShaped",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: log= accounts=0 jobs=(ScheduledApex/Queued/0) crons=(WAITING/0)",
+      "stackTrace": "Class.Tst_ScheduleDiagnose.docShaped: line 38, column 1"
+    },
+    {
+      "name": "insideTestWithoutStartStop",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: log= accounts=0 jobs=(ScheduledApex/Queued/0) crons=(WAITING/0)",
+      "stackTrace": "Class.Tst_ScheduleDiagnose.insideTestWithoutStartStop: line 53, column 1"
+    }
+  ]
+}

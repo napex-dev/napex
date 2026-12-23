@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "contact Lbl One account Customer - Direct / Banking"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "contact Lbl Three account null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "contact Lbl Two account null / null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "industry label Banking"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "task Lbl Task account Customer - Direct status Not Started"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "task Lbl Task none account null status Not Started"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "where label match Lbl One"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "duplicate System.QueryException duplicate field selected: Type"
+    }
+  ],
+  "exception": null
+}

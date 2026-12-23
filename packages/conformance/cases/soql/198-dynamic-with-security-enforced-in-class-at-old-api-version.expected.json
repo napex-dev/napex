@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "57 1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "60 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "63 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "65 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "66 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "67 System.QueryException: WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "script System.QueryException: WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT NumberOfEmployees > 5) -> low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT NumberOfEmployees >= 5) -> low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT NumberOfEmployees < 5) -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT NumberOfEmployees <= 5) -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT NumberOfEmployees = 1) -> blank,high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT NumberOfEmployees != 1) -> low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site > 'm') -> blank,low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site < 'm') -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site = 'a') -> blank,high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site LIKE 'a%') -> blank,high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site IN ('a')) -> blank,high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site NOT IN ('a')) -> low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT (NumberOfEmployees > 5 AND Site = 'z')) -> blank,low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT (NumberOfEmployees > 5 OR Site = 'a')) -> "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT (NOT NumberOfEmployees > 5)) -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees > 5 -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees <= 5 -> low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Site <= 'm' -> blank,low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Site >= 'm' -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Site < 'm' -> blank,low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Site > 'm' -> high"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site >= 'm') -> blank,low"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(NOT Site <= 'm') -> high"
+    }
+  ],
+  "exception": null
+}

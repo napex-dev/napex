@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "personalinfo_epim | PersonalInfo_EPIM | PersonalInfo_EPIM | Fieldset for User Field Masking | null | User"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  EmployeeNumber Employee Number false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  FirstName First Name false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Title Title false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Country Country false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Extension Extension false PHONE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Email Email false EMAIL"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  SenderName Email Sender Name false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Street Street false TEXTAREA"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  PostalCode Zip/Postal Code false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Fax Fax false PHONE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  City City false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Latitude Latitude false DOUBLE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  SenderEmail Email Sender Address false EMAIL"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Longitude Longitude false DOUBLE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  BadgeText User Photo badge text overlay false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Phone Phone false PHONE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  State State/Province false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Department Department false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  CompanyName Company Name false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  ManagerId Manager ID false REFERENCE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  MobilePhone Mobile false PHONE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Username Username false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Alias Alias false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  AboutMe About Me false TEXTAREA"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  FederationIdentifier SAML Federation ID false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  LastName Last Name false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Signature Email Signature false TEXTAREA"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Division Division false STRING"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  GeocodeAccuracy Geocode Accuracy false PICKLIST"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  Name Full Name false STRING"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "deletedLookup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: contact account insert ENTITY_IS_DELETED () entity is deleted | task what insert ENTITY_IS_DELETED () entity is deleted | custom lookup insert ENTITY_IS_DELETED () entity is deleted",
+      "stackTrace": "External entry point\nClass.Tst_LookupExists.deletedLookup: line 54, column 1"
+    },
+    {
+      "name": "unknownLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: contact account insert INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY () insufficient access rights on cross-reference id: <id15> | contact reports to insert INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY () insufficient access rights on cross-reference id: <id15> | account parent insert INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY () insufficient access rights on cross-reference id: <id15> | opportunity account insert INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY () insufficient access rights on cross-reference id: <id15> | task what insert INVALID_CROSS_REFERENCE_KEY () invalid cross reference id | task who insert INVALID_CROSS_REFERENCE_KEY () invalid cross reference id | custom lookup insert INVALID_CROSS_REFERENCE_KEY () invalid cross reference id | update INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY () insufficient access rights on cross-reference id: <id15> | partial true | partial false INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY () insufficient access rights on cross-reference id: <id15> | partial true | statement message Insert failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id15>: []",
+      "stackTrace": "External entry point\nClass.Tst_LookupExists.unknownLookups: line 39, column 1"
+    }
+  ]
+}

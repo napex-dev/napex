@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.DmlException",
+    "message": "Update failed. First exception on row 0 with id a02HE0000088czZYAQ; first error: ENTITY_IS_DELETED, entity is deleted: []",
+    "line": 6
+  }
+}

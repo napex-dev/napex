@@ -1,0 +1,27 @@
+// JSON.serialize of MergeResult, LeadConvertResult and EmptyRecycleBinResult, read back from JSON: the keys, their order and which nulls are written.
+Id acc = '001000000000001AAA';
+Id lead = '00Q000000000001EAA';
+Database.MergeResult m = (Database.MergeResult) JSON.deserialize('{"success": true, "id": "' + acc + '"}', Database.MergeResult.class);
+System.debug(JSON.serialize(m));
+Database.MergeResult m2 = (Database.MergeResult) JSON.deserialize('{"success": true, "id": "' + acc + '", "mergedRecordIds": ["' + lead + '"], "updatedRelatedIds": ["' + lead + '"], "errors": []}', Database.MergeResult.class);
+System.debug(JSON.serialize(m2));
+Database.MergeResult mf = (Database.MergeResult) JSON.deserialize('{"success": false, "id": "' + acc + '", "errors":[{"message": "boom", "statusCode": "INVALID_ID_FIELD"}]}', Database.MergeResult.class);
+System.debug(JSON.serialize(mf));
+Database.LeadConvertResult lc = (Database.LeadConvertResult) JSON.deserialize('{"success": true, "leadid": "' + lead + '"}', Database.LeadConvertResult.class);
+System.debug(JSON.serialize(lc));
+Database.LeadConvertResult lc2 = (Database.LeadConvertResult) JSON.deserialize('{"success": true, "leadid": "' + lead + '", "accountid": "' + acc + '", "contactid": "' + acc + '", "opportunityid": "' + acc + '", "relatedpersonaccountid": "' + acc + '"}', Database.LeadConvertResult.class);
+System.debug(JSON.serialize(lc2));
+Database.LeadConvertResult lcf = (Database.LeadConvertResult) JSON.deserialize('{"success": false, "leadid": "' + lead + '", "errors":[{"message": "boom", "statusCode": "INVALID_ID_FIELD"}]}', Database.LeadConvertResult.class);
+System.debug(JSON.serialize(lcf));
+Database.EmptyRecycleBinResult er = (Database.EmptyRecycleBinResult) JSON.deserialize('{"success": true, "id": "' + acc + '"}', Database.EmptyRecycleBinResult.class);
+System.debug(JSON.serialize(er));
+Database.EmptyRecycleBinResult er2 = (Database.EmptyRecycleBinResult) JSON.deserialize('{"success": true, "id": "' + acc + '", "errors": []}', Database.EmptyRecycleBinResult.class);
+System.debug(JSON.serialize(er2));
+Database.EmptyRecycleBinResult erf = (Database.EmptyRecycleBinResult) JSON.deserialize('{"success": false, "id": "' + acc + '", "errors":[{"message": "boom", "statusCode": "INVALID_ID_FIELD"}]}', Database.EmptyRecycleBinResult.class);
+System.debug(JSON.serialize(erf));
+Database.UndeleteResult u = (Database.UndeleteResult) JSON.deserialize('{"success": true, "id": "' + acc + '"}', Database.UndeleteResult.class);
+System.debug(JSON.serialize(u));
+Database.SaveResult s = (Database.SaveResult) JSON.deserialize('{"success": true}', Database.SaveResult.class);
+System.debug(JSON.serialize(s));
+Database.DeleteResult d = (Database.DeleteResult) JSON.deserialize('{"success": true, "id": "' + acc + '"}', Database.DeleteResult.class);
+System.debug(JSON.serialize(d));

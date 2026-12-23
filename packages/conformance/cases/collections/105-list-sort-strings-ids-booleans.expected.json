@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "strings (, 1, A, B, _, a, aa, b)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "strings with null (null, a, b)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ids (001000000000001AAA, 001000000000002AAA, 003000000000001AAA)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ids with null (null, 001000000000001AAA, 001000000000002AAA)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "booleans (false, true, true)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "one boolean (true)"
+    }
+  ],
+  "exception": null
+}

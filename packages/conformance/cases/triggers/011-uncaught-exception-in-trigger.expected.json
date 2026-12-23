@@ -1,0 +1,22 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "start"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/null/null) old=null newMap=null oldMap=null"
+    }
+  ],
+  "exception": {
+    "type": "System.DmlException",
+    "message": "Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Trg_Probe: execution of BeforeInsert\n\ncaused by: System.NullPointerException: Attempt to de-reference a null object\n\nClass.Trg_Handler.run: line 22, column 1\nTrigger.Trg_Probe: line 3, column 1: []",
+    "line": 3
+  }
+}

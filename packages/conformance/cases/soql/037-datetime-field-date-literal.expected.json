@@ -1,0 +1,7 @@
+{
+  "apiVersion": "68.0",
+  "compiled": false,
+  "compileProblem": "\nCOUNT() FROM Opportunity WHERE CreatedDate > 2024-01-01\n                               ^\nERROR at Row:1:Column:39\nvalue of filter criterion for field 'CreatedDate' must be of type dateTime and should not be enclosed in quotes",
+  "debug": [],
+  "exception": null
+}

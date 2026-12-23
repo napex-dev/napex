@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "A row 0 success true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "A row 1 success false"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "A row 1 error STRING_TOO_LONG We can't save this record because the “Sb Rev Bulk” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this note is much longer than the forty characters of Mode (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide."
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "A row 2 success true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "B made ok1 1, ok3 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "C rows b1 1, b2 0, b3 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "D 1 failed, first index 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "D row 1 STRING_TOO_LONG"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "E rows 0"
+    }
+  ],
+  "exception": null
+}

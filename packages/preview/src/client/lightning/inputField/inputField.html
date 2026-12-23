@@ -1,0 +1,86 @@
+<template>
+    <template lwc:if={isTextual}>
+        <lightning-input data-control type={inputType} name={fieldName} label={label} variant={inputVariant} value={text}
+            maxlength={maxLength} required={isRequired} disabled={disabled} read-only={_readOnly}
+            field-level-help={helpText} autocomplete={autocomplete} onchange={handleChange}></lightning-input>
+    </template>
+    <template lwc:if={isNumeric}>
+        <lightning-input data-control type="number" formatter={formatter} step={step} name={fieldName} label={label}
+            variant={inputVariant} value={text} required={isRequired} disabled={disabled} read-only={_readOnly}
+            field-level-help={helpText} onchange={handleChange}></lightning-input>
+    </template>
+    <template lwc:if={isCheckbox}>
+        <lightning-input data-control type="checkbox" name={fieldName} label={label} variant={inputVariant}
+            checked={checked} required={isRequired} disabled={uneditableChoice} field-level-help={helpText}
+            onchange={handleChange}></lightning-input>
+    </template>
+    <template lwc:if={isTextarea}>
+        <lightning-textarea data-control name={fieldName} label={label} variant={inputVariant} value={text}
+            max-length={maxLength} required={isRequired} disabled={disabled} read-only={_readOnly}
+            field-level-help={helpText} onchange={handleChange}></lightning-textarea>
+    </template>
+    <template lwc:if={isPicklist}>
+        <lightning-combobox data-control name={fieldName} label={label} variant={inputVariant} value={text}
+            options={comboboxOptions} required={isRequired} disabled={comboboxDisabled} read-only={_readOnly}
+            field-level-help={helpText} onchange={handleChange}></lightning-combobox>
+    </template>
+    <template lwc:if={isMultipicklist}>
+        <lightning-dual-listbox data-control name={fieldName} label={label} variant={inputVariant}
+            source-label="Available" selected-label="Chosen" options={listOptions} value={selected}
+            required={isRequired} disabled={uneditableChoice} field-level-help={helpText}
+            onchange={handleChange}></lightning-dual-listbox>
+    </template>
+    <template lwc:if={isAddress}>
+        <lightning-input-address data-control address-label={label} variant={inputVariant} street={compoundValue.street}
+            city={compoundValue.city} province={compoundValue.province} postal-code={compoundValue.postalCode}
+            country={compoundValue.country} street-label="Street" city-label="City" province-label="State/Province"
+            postal-code-label="Zip/Postal Code" country-label="Country" required={isRequired} disabled={disabled}
+            read-only={_readOnly} field-level-help={helpText} onchange={handleChange}></lightning-input-address>
+    </template>
+    <template lwc:if={isName}>
+        <lightning-input-name data-control label={label} variant={inputVariant} fields-to-display={nameFields}
+            options={salutations} salutation={compoundValue.salutation} first-name={compoundValue.firstName}
+            middle-name={compoundValue.middleName} last-name={compoundValue.lastName} suffix={compoundValue.suffix}
+            informal-name={compoundValue.informalName} required={isRequired} disabled={disabled} read-only={_readOnly}
+            field-level-help={helpText} onchange={handleChange}></lightning-input-name>
+    </template>
+    <!-- A lookup: the record picker, with a choice of object for one of a few. -->
+    <template lwc:if={hasObjectChoice}>
+        <lightning-combobox name="object" label="Object" variant={inputVariant} value={target} options={objectOptions}
+            disabled={uneditableChoice} onchange={handleObject}></lightning-combobox>
+    </template>
+    <template lwc:if={isLookup}>
+        <lightning-record-picker data-control object-api-name={target} label={label} variant={inputVariant}
+            value={state.current} required={isRequired} disabled={uneditableChoice} field-level-help={helpText}
+            onchange={handleChange}></lightning-record-picker>
+    </template>
+    <template lwc:if={isUnsupported}>
+        <div class="gap"><strong>{label}</strong> {gapText}</div>
+    </template>
+
+    <template lwc:if={isStatic}>
+        <div class={staticClass}>
+            <template lwc:if={showStaticLabel}>
+                <span class="slds-form-element__label">{label}</span>
+                <lightning-helptext lwc:if={helpText} content={helpText}></lightning-helptext>
+            </template>
+            <div class="slds-form-element__control">
+                <div class="slds-form-element__static">
+                    <lightning-formatted-text lwc:if={isStaticPlain} value={displayValue}></lightning-formatted-text>
+                    <lightning-input lwc:if={isStaticCheckbox} type="checkbox" label={label} variant="label-hidden"
+                        checked={checked} disabled></lightning-input>
+                    <lightning-formatted-lookup lwc:if={isStaticLookup} record-id={state.current}
+                        display-value={displayValue}></lightning-formatted-lookup>
+                    <lightning-formatted-rich-text lwc:if={isStaticRichText} value={state.current}></lightning-formatted-rich-text>
+                    <lightning-formatted-address lwc:if={isStaticAddress} street={compoundValue.street}
+                        city={compoundValue.city} province={compoundValue.province}
+                        postal-code={compoundValue.postalCode} country={compoundValue.country}></lightning-formatted-address>
+                    <lightning-formatted-name lwc:if={isStaticName} salutation={compoundValue.salutation}
+                        first-name={compoundValue.firstName} middle-name={compoundValue.middleName}
+                        last-name={compoundValue.lastName} suffix={compoundValue.suffix}></lightning-formatted-name>
+                </div>
+                <div lwc:if={calculated} class="slds-form-element__help"><i>This field is calculated upon save</i></div>
+            </div>
+        </div>
+    </template>
+</template>

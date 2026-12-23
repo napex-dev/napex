@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "explicitInactive",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inactive read false activeCount 0",
+      "stackTrace": "External entry point\nClass.Tst_UserDefaults.explicitInactive: line 27, column 1"
+    },
+    {
+      "name": "isActiveAndUserTypeOnInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: in memory active false type null | read active true type Standard name Sb Sbdefaults | like active 1 | standard 1",
+      "stackTrace": "External entry point\nClass.Tst_UserDefaults.isActiveAndUserTypeOnInsert: line 19, column 1"
+    },
+    {
+      "name": "userTypeAfterProfileChange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before Standard after Standard write System.SObjectException Field UserType is not editable",
+      "stackTrace": "External entry point\nClass.Tst_UserDefaults.userTypeAfterProfileChange: line 46, column 1"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to the custom fields of the lead conversion mapping (cases dml/342). Assigned to the running user; Sb_Conformance itself is not redeployed.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sb Conformance Lead</label>
+    <fieldPermissions><editable>true</editable><field>Lead.Sb_Src__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Lead.Sb_Num__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Account.Sb_Dst__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Account.Sb_Num__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Contact.Sb_Dst__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Opportunity.Sb_Dst__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

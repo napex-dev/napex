@@ -1,0 +1,12 @@
+Object o = 5;
+Integer i = (Integer) o;
+System.debug(i + 1);
+Object s = 'ABC';
+System.debug(((String) s).toLowerCase());
+Object dec = 1.50;
+System.debug((Decimal) dec);
+Object b = true;
+System.debug((Boolean) b);
+Object nothing = null;
+System.debug((String) nothing);
+System.debug((Integer) nothing);

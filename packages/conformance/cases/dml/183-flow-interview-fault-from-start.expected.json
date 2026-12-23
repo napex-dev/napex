@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "unhandled System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "unhandled vMsg [null]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "unhandled rows 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "save started"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "save vMsg [This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "save rows 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "act started"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "act vMsg [An Apex error occurred: System.IllegalArgumentException: boom x\n]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "act rows 0"
+    }
+  ],
+  "exception": null
+}

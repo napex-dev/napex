@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "held",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: email r1 u1 industry r1 u1 phone r1 u1",
+      "stackTrace": "External entry point\nClass.Tst_NpspUnheldFieldGrant.held: line 50, column 1"
+    },
+    {
+      "name": "unheld",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: email r1 u1 industry r1 u1 phone r1 u1",
+      "stackTrace": "External entry point\nClass.Tst_NpspUnheldFieldGrant.unheld: line 37, column 1"
+    }
+  ]
+}

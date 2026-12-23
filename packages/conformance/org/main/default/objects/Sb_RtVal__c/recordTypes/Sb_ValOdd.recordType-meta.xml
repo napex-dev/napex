@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sb_ValOdd</fullName>
+    <active>true</active>
+    <label>Not A Value</label>
+    <picklistValues>
+        <picklist>Kind__c</picklist>
+        <values><fullName>Kind One</fullName><default>false</default></values>
+        <values><fullName>Kind Two</fullName><default>false</default></values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Account:{Site=true, Phone=1.50, Name=5}"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "12345678901234567890"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "1e3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "7"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(Account:{Name=1}, Account:{Name=-2.0})"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cannot deserialize instance of string from START_OBJECT value { or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cannot deserialize instance of string from START_ARRAY value [line:1, column:2]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ok {\"Name\": null} Account:{Name=null}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cannot deserialize instance of int from VALUE_STRING value x or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ok {\"NumberOfEmployees\": \"5\"} Account:{NumberOfEmployees=5}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ok {\"NumberOfEmployees\": 5.5} Account:{NumberOfEmployees=5}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ok {\"IsDeleted\": \"true\"} Account:{IsDeleted=true}"
+    }
+  ],
+  "exception": null
+}

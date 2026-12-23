@@ -1,0 +1,33 @@
+// variant: default
+// An empty string saved to a text field reads back as null: Text, TextArea (short and long), Url, Phone, Email, Picklist, and a custom setting's text. Whitespace stays.
+Account a = new Account(Name = 'E', Website = '', Phone = '', Description = '', BillingStreet = '', Industry = '', AccountNumber = '', Site = '   ');
+insert a;
+Account r = [SELECT Website, Phone, Description, BillingStreet, Industry, AccountNumber, Site FROM Account WHERE Id = :a.Id];
+System.debug('in memory website ' + (a.Website == null ? 'null' : '[' + a.Website + ']'));
+System.debug('website ' + (r.Website == null ? 'null' : '[' + r.Website + ']'));
+System.debug('phone ' + (r.Phone == null ? 'null' : '[' + r.Phone + ']'));
+System.debug('description ' + (r.Description == null ? 'null' : '[' + r.Description + ']'));
+System.debug('street ' + (r.BillingStreet == null ? 'null' : '[' + r.BillingStreet + ']'));
+System.debug('industry ' + (r.Industry == null ? 'null' : '[' + r.Industry + ']'));
+System.debug('number ' + (r.AccountNumber == null ? 'null' : '[' + r.AccountNumber + ']'));
+System.debug('site spaces ' + (r.Site == null ? 'null' : '[' + r.Site + ']'));
+Contact c = new Contact(LastName = 'E', Email = '', FirstName = '');
+insert c;
+Contact rc = [SELECT Email, FirstName FROM Contact WHERE Id = :c.Id];
+System.debug('email ' + (rc.Email == null ? 'null' : '[' + rc.Email + ']'));
+System.debug('first name ' + (rc.FirstName == null ? 'null' : '[' + rc.FirstName + ']'));
+a.Website = 'http://x.com';
+a.Description = 'd';
+update a;
+a.Website = '';
+a.Description = '';
+update a;
+Account u = [SELECT Website, Description FROM Account WHERE Id = :a.Id];
+System.debug('updated website ' + (u.Website == null ? 'null' : '[' + u.Website + ']'));
+System.debug('updated description ' + (u.Description == null ? 'null' : '[' + u.Description + ']'));
+Sb_List__c s = new Sb_List__c(Name = 'k', Note__c = '');
+insert s;
+Sb_List__c rs = [SELECT Note__c FROM Sb_List__c WHERE Id = :s.Id];
+System.debug('setting note ' + (rs.Note__c == null ? 'null' : '[' + rs.Note__c + ']'));
+Sb_List__c got = Sb_List__c.getInstance('k');
+System.debug('setting getInstance ' + (got.Note__c == null ? 'null' : '[' + got.Note__c + ']'));

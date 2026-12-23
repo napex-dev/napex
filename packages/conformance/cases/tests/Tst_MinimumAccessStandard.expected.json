@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 merge System.SecurityException Access to entity 'Account' denied | 2 merge statement System.SecurityException Access to entity 'Account' denied | 3 upsert System.SecurityException Access to entity 'Account' denied | 4 update System.SecurityException Access to entity 'Account' denied | 5 insert System.SecurityException Access to entity 'Account' denied | 6 query System.SecurityException Access to entity 'Account' denied | 7 describe false false name false phone false",
+      "stackTrace": "External entry point\nClass.Tst_MinimumAccessStandard.accounts: line 53, column 1"
+    },
+    {
+      "name": "cases",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 upsert System.SecurityException Access to entity 'Case' denied | 2 insert System.SecurityException Access to entity 'Case' denied | 3 update System.SecurityException Access to entity 'Case' denied | 4 delete System.SecurityException Access to entity 'Case' denied | 5 undelete System.SecurityException Access to entity 'Case' denied | 6 database undelete System.DmlException Undelete failed. First exception on row 0; first error: INVALID_ID_FIELD, invalid record id: [] | 7 query System.SecurityException Access to entity 'Case' denied | 8 describe false false subject false false",
+      "stackTrace": "External entry point\nClass.Tst_MinimumAccessStandard.cases: line 34, column 1"
+    }
+  ]
+}

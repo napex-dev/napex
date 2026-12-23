@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.DmlException",
+    "message": "Argument must be of internal sObject type. use insertAsync() or insertImmediate() instead",
+    "line": 3
+  }
+}

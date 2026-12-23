@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "default idToken null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "set idToken header.payload.signature"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null idToken null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "empty idToken []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "attributes {k=v, k2=v2}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "json true"
+    }
+  ],
+  "exception": null
+}

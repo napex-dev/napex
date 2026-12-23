@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "null ns class Sb_OuterCalls"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "empty ns class Sb_OuterCalls"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "c ns class null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "inner Sb_OuterCalls.Field"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "system null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "schema null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "missing ns null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "missing class null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "wrong ns null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null name: System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "null name, c: System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "single arg Sb_OuterCalls"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "single arg null: System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

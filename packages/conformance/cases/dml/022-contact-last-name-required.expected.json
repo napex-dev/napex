@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.DmlException",
+    "message": "Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [LastName]: [LastName]",
+    "line": 1
+  }
+}

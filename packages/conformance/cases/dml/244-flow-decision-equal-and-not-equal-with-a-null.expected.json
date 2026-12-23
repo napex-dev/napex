@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [null] [null] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [null] [a] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [null] [A] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [null] [b] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [null] [] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [a] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [a] [a] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [a] [A] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [a] [b] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [a] [] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [A] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [A] [a] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [A] [A] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [A] [b] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [A] [] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [b] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [b] [a] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [b] [A] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [b] [b] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [b] [] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [] [a] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [] [A] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [] [b] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "text [] [] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [null] [null] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [null] [1.5] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [null] [0] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [null] [2] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [1.5] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [1.5] [1.5] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [1.5] [0] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [1.5] [2] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [0] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [0] [1.5] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [0] [0] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [0] [2] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [2] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [2] [1.5] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [2] [0] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "num [2] [2] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [null] [null] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [null] [true] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [null] [false] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [true] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [true] [true] eq"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [true] [false] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [false] [null] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [false] [true] ne"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "bool [false] [false] eq"
+    }
+  ],
+  "exception": null
+}

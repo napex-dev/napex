@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a == b: false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "a == a: true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a == c: true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a.equals(a): true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a.equals(c): true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "a.hashCode() == c.hashCode(): true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "set: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "map: 1"
+    }
+  ],
+  "exception": null
+}

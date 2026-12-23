@@ -1,0 +1,16 @@
+Type t = Type.forName('List<Account>');
+System.debug(t);
+List<SObject> l = (List<SObject>) t.newInstance();
+System.debug(l);
+l.add(new Account(Name = 'x'));
+System.debug(l instanceof List<Account>);
+System.debug(Type.forName('list<account>'));
+System.debug(Type.forName('Map<String,Object>'));
+System.debug(Type.forName('Map<String, Object>'));
+System.debug(Type.forName('Set<Id>'));
+System.debug(Type.forName('List<Nope>'));
+System.debug(Type.forName('Account'));
+System.debug(Type.forName('account').newInstance());
+Map<String, Object> m = (Map<String, Object>) Type.forName('Map<String,Object>').newInstance();
+m.put('a', 1);
+System.debug(m);

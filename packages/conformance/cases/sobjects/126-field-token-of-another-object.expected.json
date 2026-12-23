@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "get Name -> System.SObjectException: Account.Name does not belong to SObject type Opportunity"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "put Name -> System.SObjectException: Account.Name does not belong to SObject type Opportunity"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "isSet Name -> true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "get Id -> System.SObjectException: Account.Id does not belong to SObject type Opportunity"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "put Id -> System.SObjectException: Account.Id does not belong to SObject type Opportunity"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "isSet Id -> false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "get Name -> System.SObjectException: Group.Name does not belong to SObject type Opportunity"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "put Name -> System.SObjectException: Group.Name does not belong to SObject type Opportunity"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "isSet Name -> true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "get Name -> o"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "put Name ok"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "isSet Name -> true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "generic -> System.SObjectException: Account.Name does not belong to SObject type Opportunity"
+    }
+  ],
+  "exception": null
+}

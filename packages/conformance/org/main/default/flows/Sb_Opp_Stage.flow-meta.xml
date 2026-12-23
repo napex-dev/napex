@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Move</name>
+        <label>Move</label>
+        <locationX>50</locationX>
+        <locationY>300</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Seen</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed Lost</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Note</name>
+        <label>Note</label>
+        <locationX>250</locationX>
+        <locationY>300</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Seen</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Command</name>
+        <label>Command</label>
+        <locationX>150</locationX>
+        <locationY>150</locationY>
+        <defaultConnector>
+            <targetReference>Note</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Move_Stage</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.NextStep</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>move</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Move</targetReference>
+            </connector>
+            <label>Move Stage</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>Seen</name>
+        <dataType>String</dataType>
+        <expression>&quot;flow saw &quot; &amp; TEXT({!$Record.Probability}) &amp; &quot; &quot; &amp; IF({!$Record.IsClosed}, &quot;closed&quot;, &quot;not closed&quot;) &amp; &quot; &quot; &amp; TEXT({!$Record.ForecastCategoryName})</expression>
+    </formulas>
+    <interviewLabel>Sb Opp Stage {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Opp Stage</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Command</targetReference>
+        </connector>
+        <filterFormula>BEGINS({!$Record.Name}, &quot;Sb_Stg flow&quot;)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

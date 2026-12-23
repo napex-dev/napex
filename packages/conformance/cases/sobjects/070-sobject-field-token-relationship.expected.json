@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Contact.LastName is not a relationship"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Contact.LastName is not a relationship"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Illegal assignment from Contact to Contact"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null ok null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Invalid relationship Sb_Parent__r for Sb_Child__c"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "make results 2 true true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "tasks 2"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "output keys (vRecordId, Flow__InterviewGuid, Flow__InterviewStatus)"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "guid true status Finished"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "record id set true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "errors ()"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "fault success false outputs {Flow__InterviewStatus=Error}"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "fault error STRING_TOO_LONG | This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide."
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "caught success true outputs {Flow__InterviewStatus=Finished, vMsg=This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.}"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "bogus 1 false outputs null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "bogus error MISSING_RECORD | Action name not found: Sb_No_Such_Flow"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "error from json C1 | m1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "result from json false 1 C2 {k=v}"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "bare result true errors null outputs null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "serialized error {\"message\":\"m1\",\"code\":\"C1\"}"
+    }
+  ],
+  "exception": null
+}

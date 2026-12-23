@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "finalizerThrowsAfterJobFailed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.DmlException finalizer failed|job|fin UNHANDLED_EXCEPTION System.MathException",
+      "stackTrace": "Class.Tst_FinalizerContextAndFailures.finalizerThrowsAfterJobFailed: line 56, column 1"
+    },
+    {
+      "name": "userContextIsAFinalizerContext",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "userContextPassedToAFinalizer",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

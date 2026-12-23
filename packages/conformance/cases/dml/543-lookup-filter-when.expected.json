@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "rename only : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "no field at all : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "system mode : FIELD_FILTER_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "user mode : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "lookup emptied : saved"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "set again : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "set again with its source : saved"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "source changed away : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "undelete : saved"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "rule alone : FIELD_CUSTOM_VALIDATION_EXCEPTION | The note is a rule note. | ()"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "rule and filter : FIELD_CUSTOM_VALIDATION_EXCEPTION | The note is a rule note. | ()"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "two filters : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Rev__c) ;; FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "three filters : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Lacks__c) ;; FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Unlike__c) ;; FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Words__c)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TRG BEFORE_INSERT"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TRG AFTER_INSERT"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "before trigger mends : saved"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TRG BEFORE_INSERT"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "before trigger breaks : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TRG BEFORE_INSERT"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "trigger refuses : FIELD_CUSTOM_VALIDATION_EXCEPTION | The trigger refuses. | ()"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TRG BEFORE_INSERT"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "plain refusal under a trigger : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    }
+  ],
+  "exception": null
+}

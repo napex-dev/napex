@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "before 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "after 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Role sameId=true name=null dev=Sb_Role_After"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "RoleAndSubordinatesInternal sameId=true name=null dev=Sb_Role_After"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "old developer name 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new developer name 2"
+    }
+  ],
+  "exception": null
+}

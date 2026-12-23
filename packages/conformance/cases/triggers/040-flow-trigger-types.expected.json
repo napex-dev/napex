@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "A insert create=yes update=null both=yes"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "B update create=null update=yes both=yes"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "C bulk b1 create=yes update=null both=yes"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "C bulk b2 create=yes update=null both=yes"
+    }
+  ],
+  "exception": null
+}

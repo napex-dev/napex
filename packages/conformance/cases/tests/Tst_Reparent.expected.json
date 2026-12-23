@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "assigning",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: new assigned; new put assigned; inserted System.SObjectException Field is not writeable: Sb_Child__c.Parent__c; inserted same System.SObjectException Field is not writeable: Sb_Child__c.Parent__c; inserted put System.SObjectException Field Parent__c is not editable; queried System.SObjectException Field is not writeable: Sb_Child__c.Parent__c; queried put System.SObjectException Field Parent__c is not editable; queried without System.SObjectException Field is not writeable: Sb_Child__c.Parent__c; id only System.SObjectException Field is not writeable: Sb_Child__c.Parent__c; id only put System.SObjectException Field Parent__c is not editable; describe true false",
+      "stackTrace": "Class.Tst_Reparent.assigning: line 34, column 1"
+    }
+  ]
+}

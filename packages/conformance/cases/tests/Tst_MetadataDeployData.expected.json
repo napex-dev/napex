@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customMetadataDefaults",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: null|null|null|null|()",
+      "stackTrace": "Class.Tst_MetadataDeployData.customMetadataDefaults: line 30, column 1"
+    },
+    {
+      "name": "customMetadataWrites",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: false|test",
+      "stackTrace": "Class.Tst_MetadataDeployData.customMetadataWrites: line 40, column 1"
+    },
+    {
+      "name": "overriddenContext",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 000000000122345AAA|true",
+      "stackTrace": "Class.Tst_MetadataDeployData.overriddenContext: line 23, column 1"
+    }
+  ]
+}

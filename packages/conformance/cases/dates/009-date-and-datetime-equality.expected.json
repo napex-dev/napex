@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "objects true true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "typed true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "areEqual date, datetime passes"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "areEqual datetime, date passes"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "equals true true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "assigned 2026-12-21 00:00:00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "stored is Datetime true is Date false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "stored == d true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "areEqual date, stored passes"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "put 2026-12-21 00:00:00"
+    }
+  ],
+  "exception": null
+}

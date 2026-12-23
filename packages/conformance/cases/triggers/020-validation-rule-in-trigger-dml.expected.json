@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(P/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(P/null/null/id) old=null newMap={P} oldMap=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1 rules saved 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(R/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(R/null/null/id) old=null newMap={R} oldMap=null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "in trigger false FIELD_CUSTOM_VALIDATION_EXCEPTION | Rate needed. | (Kind__c)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "in trigger true "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "2 rules saved 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(C/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(C/null/null/id) old=null newMap={C} oldMap=null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "in trigger 1 FIELD_CUSTOM_VALIDATION_EXCEPTION | Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Rate needed.: [Kind__c]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 rules saved 0 trigs 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(T/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(T/null/null/id) old=null newMap={T} oldMap=null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "4 outer false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | () | Trg_Probe: execution of AfterInsert\n\ncaused by: System.DmlException: Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Rate needed.: [Kind__c]\n\nClass.Trg_RuleDml.run: line 17, column 1\nClass.Trg_Handler.run: line 45, column 1\nTrigger.Trg_Probe: line 3, column 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(T/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(T/null/null/id) old=null newMap={T} oldMap=null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "5 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | () | Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Trg_Probe: execution of AfterInsert\n\ncaused by: System.DmlException: Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Rate needed.: [Kind__c]\n\nClass.Trg_RuleDml.run: line 17, column 1\nClass.Trg_Handler.run: line 45, column 1\nTrigger.Trg_Probe: line 3, column 1: []"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "5 rules saved 0 trigs 0"
+    }
+  ],
+  "exception": null
+}

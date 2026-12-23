@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "count of nothing: queries=1 rows=1 n=0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "setSavepoint: statements=1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rollback: statements=1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "delete parent with 1 child: statements=1 rows=1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "update without id threw"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update without id: statements=1 rows=1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Database.insert twice: statements=2 rows=2"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "bound list: queries=1 size=2"
+    }
+  ],
+  "exception": null
+}

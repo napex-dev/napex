@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "nullHandler",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Null script passed into Test.testUninstall()",
+      "stackTrace": "(System Code)\nClass.Tst_TestUninstall.nullHandler: line 13, column 1"
+    },
+    {
+      "name": "runsTheHandlerAtOnce",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

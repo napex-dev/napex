@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "size 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "member equals true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "member equals other false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "hash equal true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "set sizes 3 3"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "sets equal true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "json [{\"dbRequired\":false,\"fieldPath\":\"Name\",\"label\":\"Sb Rec Name\",\"required\":false,\"type\":\"string\",\"typeApex\":\"STRING\"},{\"dbRequired\":false,\"fieldPath\":\"Mode__c\",\"label\":\"Mode\",\"required\":true,\"type\":\"string\",\"typeApex\":\"STRING\"},{\"dbRequired\":false,\"fieldPath\":\"Note__c\",\"label\":\"Note\",\"required\":false,\"type\":\"string\",\"typeApex\":\"STRING\"}]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "json one {\"dbRequired\":false,\"fieldPath\":\"Name\",\"label\":\"Sb Rec Name\",\"required\":false,\"type\":\"string\",\"typeApex\":\"STRING\"}"
+    }
+  ],
+  "exception": null
+}

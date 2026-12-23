@@ -1,0 +1,12 @@
+Object l = new List<String>{'a'};
+System.debug(l instanceof List<String>);
+System.debug(l instanceof List<Object>);
+System.debug(l instanceof List<Integer>);
+System.debug(l instanceof Set<String>);
+Object m = new Map<String, Integer>();
+System.debug(m instanceof Map<String, Integer>);
+System.debug(m instanceof Map<String, Object>);
+System.debug(m instanceof Map<Object, Object>);
+Object st = new Set<Integer>();
+System.debug(st instanceof Set<Integer>);
+System.debug(st instanceof Set<Object>);

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.DOCX -> version type=WORD_X ext=docx path=A.DOCX title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.Docx -> version type=WORD_X ext=docx path=A.Docx title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.XLSX -> version type=EXCEL_X ext=xlsx path=A.XLSX title=T | doc type=EXCEL_X ext=xlsx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.PDF -> version type=PDF ext=pdf path=A.PDF title=T | doc type=PDF ext=pdf title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.JPG -> version type=JPG ext=jpg path=A.JPG title=T | doc type=JPG ext=jpg title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.TXT -> version type=TEXT ext=txt path=A.TXT title=T | doc type=TEXT ext=txt title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.CSV -> version type=CSV ext=csv path=A.CSV title=T | doc type=CSV ext=csv title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.ZIP -> version type=ZIP ext=zip path=A.ZIP title=T | doc type=ZIP ext=zip title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A.Unknownext -> version type=UNKNOWN ext=unknownext path=A.Unknownext title=T | doc type=UNKNOWN ext=unknownext title=T size=4"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,213 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT probe documentId=false id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_INSERT probe id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_INSERT probe id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CDL BEFORE_INSERT share=I visibility=AllUsers document=true entity=005 id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CDL AFTER_INSERT share=I visibility=AllUsers document=true entity=005 id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE probe id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE probe id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV AFTER_INSERT probe documentId=true id=true fields: number=1 latest=true size=1 type=TEXT"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT nopath documentId=false id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_INSERT nopath id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_INSERT nopath id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT bad documentId=false id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT good documentId=false id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_INSERT bad id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_INSERT bad id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_INSERT good id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_INSERT good id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CDL BEFORE_INSERT share=I visibility=AllUsers document=true entity=005 id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CDL AFTER_INSERT share=I visibility=AllUsers document=true entity=005 id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE good id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE good id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV AFTER_INSERT good documentId=true id=true fields: number=1 latest=true size=1 type=TEXT"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT good documentId=false id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_INSERT good id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_INSERT good id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CDL BEFORE_INSERT share=I visibility=AllUsers document=true entity=005 id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CDL AFTER_INSERT share=I visibility=AllUsers document=true entity=005 id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE good id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE good id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV AFTER_INSERT good documentId=true id=true fields: number=1 latest=true size=1 type=TEXT"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT probe 2 documentId=true id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE probe 2 id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE probe 2 id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV AFTER_INSERT probe 2 documentId=true id=true fields: number=2 latest=true size=5 type=TEXT"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "1 insert: statements=1, in memory documentId=false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "1 audit: created by me true, modified by me true, owner me true, created=modified true, modstamp=modified true, title probe"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "4 links of the document 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "2 no path: success=false FIELD_INTEGRITY_EXCEPTION | One of these fields must be set: PathOnClient, ContentUrl. statements=1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "2 documents after refused version: 0"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "3 partial insert: false true, documents 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "5 second version: documents 1, links 1"
+    }
+  ],
+  "exception": null
+}

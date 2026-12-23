@@ -1,0 +1,22 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2"
+    }
+  ],
+  "exception": {
+    "type": "System.FinalException",
+    "message": "Cannot modify a collection while it is being iterated.",
+    "line": 2
+  }
+}

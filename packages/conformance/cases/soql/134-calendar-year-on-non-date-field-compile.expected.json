@@ -1,0 +1,7 @@
+{
+  "apiVersion": "68.0",
+  "compiled": false,
+  "compileProblem": "\nSELECT CALENDAR_YEAR(Amount) yr FROM Opportunity WHERE\n                     ^\nERROR at Row:1:Column:22\nfield Amount does not support date function CALENDAR_YEAR",
+  "debug": [],
+  "exception": null
+}

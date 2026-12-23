@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "futureInsertsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: trigger run 1 rows 1 queueable false future true batch false limits 0/1|enqueued|row true|next ran rows 1",
+      "stackTrace": "Class.Tst_NpspChainFromTrigger.report: line 24, column 1\nClass.Tst_NpspChainFromTrigger.futureInsertsOne: line 56, column 1"
+    },
+    {
+      "name": "jobInsertsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: trigger run 1 rows 1 queueable true future false batch false limits 0/1|enqueued|row true|next ran rows 1",
+      "stackTrace": "Class.Tst_NpspChainFromTrigger.report: line 24, column 1\nClass.Tst_NpspChainFromTrigger.jobInsertsOne: line 32, column 1"
+    },
+    {
+      "name": "jobInsertsPartialOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: trigger run 1 rows 1 queueable true future false batch false limits 0/1|enqueued|row true|next ran rows 1",
+      "stackTrace": "Class.Tst_NpspChainFromTrigger.report: line 24, column 1\nClass.Tst_NpspChainFromTrigger.jobInsertsPartialOne: line 40, column 1"
+    },
+    {
+      "name": "jobInsertsPartialTwo",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: trigger run 1 rows 2 queueable true future false batch false limits 0/1|enqueued|row true|row true|next ran rows 2",
+      "stackTrace": "Class.Tst_NpspChainFromTrigger.report: line 24, column 1\nClass.Tst_NpspChainFromTrigger.jobInsertsPartialTwo: line 48, column 1"
+    },
+    {
+      "name": "testInsertsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: trigger run 1 rows 1 queueable false future false batch false limits 0/50|enqueued|row true|next ran rows 1",
+      "stackTrace": "Class.Tst_NpspChainFromTrigger.report: line 24, column 1\nClass.Tst_NpspChainFromTrigger.testInsertsOne: line 69, column 1"
+    }
+  ]
+}

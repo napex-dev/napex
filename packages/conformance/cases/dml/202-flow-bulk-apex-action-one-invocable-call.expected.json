@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "A calls 1, inputs 200, dml 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "B tasks 200"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "C first ROW1000!"
+    }
+  ],
+  "exception": null
+}

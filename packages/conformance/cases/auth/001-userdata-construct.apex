@@ -1,0 +1,12 @@
+Auth.UserData d = new Auth.UserData('id1', 'First', 'Last', 'First Last', 'a@example.invalid', 'link', 'uname', 'en_US', 'prov', 'site', new Map<String,String>{'k' => 'v'});
+System.debug(d.identifier);
+System.debug(d.firstName);
+System.debug(d.lastName);
+System.debug(d.fullName);
+System.debug(d.email);
+System.debug(d.link);
+System.debug(d.username);
+System.debug(d.locale);
+System.debug(d.provider);
+System.debug(d.siteLoginUrl);
+System.debug(d.attributeMap);

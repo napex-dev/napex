@@ -1,0 +1,153 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "(sb_empty, sb_listing)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_Listing"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Listing"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "The fields a listing shows (cases/describe/023)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Rec__c"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Name | Sb Rec Name | false | false | STRING"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Mode__c | Mode | true | false | STRING"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Mode__c"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Note__c | Note | false | false | STRING"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Note__c"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "path Kind__c | Kind | false | false | STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Kind__c"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "path Parent__c | Parent | false | true | REFERENCE"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Parent__c"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "path Parent__r.Name | Sb Parent Name | false | false | STRING"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "No fields at all (cases/describe/023)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Listing"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

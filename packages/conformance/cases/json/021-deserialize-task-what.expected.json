@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "acme"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "doe"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Group"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{Subject, What}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ok {\"What\": {\"attributes\": {\"type\": \"Contact\"}, \"LastName\": \"x\"}}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ok {\"What\": {\"attributes\": {\"type\": \"Lead\"}, \"LastName\": \"x\"}}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "ok {\"Who\": {\"attributes\": {\"type\": \"Account\"}, \"Name\": \"x\"}}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Task\"},\"Subject\":\"s\"}"
+    }
+  ],
+  "exception": null
+}

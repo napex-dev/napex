@@ -1,0 +1,16 @@
+insert new List<Account>{ new Account(Name = 'a1'), new Account(Name = 'a2') };
+List<Account> accs = [SELECT Id, Name FROM Account ORDER BY Name];
+System.debug(accs.size());
+List<SObject> sobs = [SELECT Id, Name FROM Account ORDER BY Name];
+System.debug(sobs.size());
+List<Account> back = (List<Account>) sobs;
+System.debug(back.size());
+List<SObject> dyn = Database.query('SELECT Id, Name FROM Account ORDER BY Name');
+List<Account> dynAccs = (List<Account>) dyn;
+System.debug(dynAccs.size());
+List<Account> dynDirect = Database.query('SELECT Id, Name FROM Account ORDER BY Name');
+System.debug(dynDirect.size());
+Object o = [SELECT Id FROM Account];
+System.debug(o instanceof List<Account>);
+System.debug(o instanceof List<SObject>);
+System.debug(o instanceof List<Contact>);

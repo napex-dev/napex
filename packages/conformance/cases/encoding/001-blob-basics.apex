@@ -1,0 +1,14 @@
+Blob b = Blob.valueOf('Hello åæø');
+System.debug(b.size());
+System.debug(b.toString());
+System.debug(b);
+System.debug(String.valueOf(b));
+System.debug('x' + b);
+System.debug(Blob.valueOf('').size());
+Blob c = Blob.valueOf('Hello åæø');
+System.debug(b == c);
+System.debug(b.equals(c));
+System.debug(b == Blob.valueOf('other'));
+System.debug(b.hashCode() == c.hashCode());
+Blob n = null;
+System.debug(n == null);

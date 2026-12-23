@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Contains Sb_ObjOnly and the muting set Sb_Mute, for the muting permission set cases (tests/Tst_PermissionSetKinds).</description>
+    <label>Sb GroupMuted</label>
+    <mutingPermissionSets>Sb_Mute</mutingPermissionSets>
+    <permissionSets>Sb_ObjOnly</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

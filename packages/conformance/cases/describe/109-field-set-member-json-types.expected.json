@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":false,\"fieldPath\":\"EmployeeNumber\",\"label\":\"Employee Number\",\"required\":false,\"type\":\"string\",\"typeApex\":\"STRING\"}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":false,\"fieldPath\":\"Extension\",\"label\":\"Extension\",\"required\":false,\"type\":\"phone\",\"typeApex\":\"PHONE\"}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":true,\"fieldPath\":\"Email\",\"label\":\"Email\",\"required\":false,\"type\":\"email\",\"typeApex\":\"EMAIL\"}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":false,\"fieldPath\":\"Street\",\"label\":\"Street\",\"required\":false,\"type\":\"textarea\",\"typeApex\":\"TEXTAREA\"}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":false,\"fieldPath\":\"Latitude\",\"label\":\"Latitude\",\"required\":false,\"type\":\"double\",\"typeApex\":\"DOUBLE\"}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":false,\"fieldPath\":\"ManagerId\",\"label\":\"Manager ID\",\"required\":false,\"type\":\"reference\",\"typeApex\":\"REFERENCE\"}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"dbRequired\":false,\"fieldPath\":\"GeocodeAccuracy\",\"label\":\"Geocode Accuracy\",\"required\":false,\"type\":\"picklist\",\"typeApex\":\"PICKLIST\"}"
+    }
+  ],
+  "exception": null
+}

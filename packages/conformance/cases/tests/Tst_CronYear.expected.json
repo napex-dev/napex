@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "pastYear",
+      "outcome": "Fail",
+      "message": "System.AsyncException: Based on configured schedule, the given trigger 'SCHEDULED_APEX_JOB_TYPE.000000000000000' will never fire.",
+      "stackTrace": "Class.Tst_CronYear.next: line 8, column 1\nClass.Tst_CronYear.pastYear: line 30, column 1"
+    },
+    {
+      "name": "year2042",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WAITING 0 0 0 15 3 ? 2042 next=2042-03-15 07:00:00",
+      "stackTrace": "Class.Tst_CronYear.year2042: line 25, column 1"
+    },
+    {
+      "name": "year2099",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WAITING 0 0 1 1 1 ? 2099 next=2099-01-01 09:00:00",
+      "stackTrace": "Class.Tst_CronYear.year2099: line 15, column 1"
+    },
+    {
+      "name": "year2100",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WAITING 0 0 * * * ? 2100 next=2100-01-01 08:00:00",
+      "stackTrace": "Class.Tst_CronYear.year2100: line 20, column 1"
+    },
+    {
+      "name": "yearBeyondHorizonOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WAITING 0 0 12 1 6 ? 2090 next=2090-06-01 19:00:00",
+      "stackTrace": "Class.Tst_CronYear.yearBeyondHorizonOnly: line 48, column 1"
+    },
+    {
+      "name": "yearRange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WAITING 0 0 1 1 1 ? 2098-2099 next=2098-01-01 09:00:00",
+      "stackTrace": "Class.Tst_CronYear.yearRange: line 35, column 1"
+    },
+    {
+      "name": "yearWildcard",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WAITING 0 0 1 1 1 ? * next=<the coming 1 January 01:00>",
+      "stackTrace": "Class.Tst_CronYear.yearWildcard: line 43, column 1"
+    }
+  ]
+}

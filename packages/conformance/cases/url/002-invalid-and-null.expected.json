@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Url('') = System.StringException: no protocol: "
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Url('a.com') = System.StringException: no protocol: a.com"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Url('/just/a/path') = System.StringException: no protocol: /just/a/path"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Url('://a.com') = System.StringException: Expected scheme name at index 0: ://a.com"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Url('foo://a.com') = foo://a.com"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Url('https://') = System.StringException: Expected authority at index 8: https://"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com:abc/') = https://a.com:abc/"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com:99999/') = https://a.com:99999/"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Url((String)null) = System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Url(null, 'https://a.com') = System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "new Url((Url)null, '/x') = System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "new Url('https', null, '/x') = https:/x"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', null, '/x') = System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "new Url('', 'a.com', '/x') = System.StringException: unknown protocol: "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "new Url('nope', 'a.com', '/x') = System.StringException: unknown protocol: nope"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new Url('https', '', '/x') = https:/x"
+    }
+  ],
+  "exception": null
+}

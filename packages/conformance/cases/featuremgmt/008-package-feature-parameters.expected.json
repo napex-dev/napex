@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "boolean at start false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "integer at start 0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "date at start 2020-01-01 00:00:00"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "boolean after true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "integer after 7"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "date after 2024-03-05 00:00:00"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "name is case insensitive 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "no such parameter: System.NoDataFoundException: Unable to retrieve feature parameter Sb_Param_None. No results found."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "check no such parameter: System.NoDataFoundException: Unable to retrieve feature parameter Sb_Param_None. No results found."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "integer into boolean: System.NoDataFoundException: Unable to retrieve feature parameter Sb_ParamBoolean. No results found."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "boolean of integer: System.NoDataFoundException: Unable to retrieve feature parameter Sb_ParamInteger. No results found."
+    }
+  ],
+  "exception": null
+}

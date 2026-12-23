@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Database.query with binds"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Energy 2 30.0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "as List<AggregateResult>"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 3"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "queryWithBinds"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Retail 40"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Energy 20"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "SObject view"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "40"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "AggregateResult"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "static query with binds"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "1 Agg Dy C"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "countQuery"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "lowercase keywords"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "3 70.0"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "AggregateResult:{c=3, s=70.0}"
+    }
+  ],
+  "exception": null
+}

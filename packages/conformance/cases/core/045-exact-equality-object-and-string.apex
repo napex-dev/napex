@@ -1,0 +1,13 @@
+Object o = 'abc';
+Object n = null;
+String s = 'abc';
+System.debug(o === s);
+System.debug(s === o);
+System.debug(o !== s);
+System.debug(o === 'abc');
+System.debug(o === 'ABC');
+System.debug(n === 'abc');
+System.debug(o === 1);
+Integer i = 1;
+Object oi = i;
+System.debug(oi === i);

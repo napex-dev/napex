@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "date [2020-01-02 00:00:00] 2020-01-02 00:00:00"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "datetime [2020-01-02 00:00:00] System.TypeException: Invalid date/time: Thu Jan 02 00:00:00 GMT 2020"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "date [2020-01-02 03:04:05] 2020-01-02 00:00:00"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "datetime [2020-01-02 03:04:05] 2020-01-02 03:04:05"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [7] System.TypeException: Invalid date: 7"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "datetime [7] 1970-01-01 00:00:00"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [7] System.TypeException: Invalid date: 7"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "datetime [7] 1970-01-01 00:00:00"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [1.5] System.TypeException: Invalid date: 1.5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "datetime [1.5] System.TypeException: Invalid date/time: 1.5"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [true] System.TypeException: Invalid date: true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "datetime [true] System.TypeException: Invalid date/time: true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "date [null] null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "datetime [null] null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [2020-01-02] System.TypeException: Invalid date: 2020-01-02"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "datetime [2020-01-02] System.TypeException: Invalid date/time: 2020-01-02"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [2020-01-02 03:04:05] System.TypeException: Invalid date: 2020-01-02 03:04:05"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "datetime [2020-01-02 03:04:05] System.TypeException: Invalid date/time: 2020-01-02 03:04:05"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "date [abc] System.TypeException: Invalid date: abc"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "datetime [abc] System.TypeException: Invalid date/time: abc"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "date of a String 2020-01-02 00:00:00"
+    }
+  ],
+  "exception": null
+}

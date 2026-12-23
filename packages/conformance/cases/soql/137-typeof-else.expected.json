@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "A:Acme"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "123"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "B:Deal"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Acme"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "C:Fallback"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "D:null"
+    }
+  ],
+  "exception": null
+}

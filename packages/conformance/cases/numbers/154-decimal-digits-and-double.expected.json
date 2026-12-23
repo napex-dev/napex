@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "share 0.499975002499750024997500249975002 scale 33 precision 33"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "pct 49.997500249975002499750024997500200 scale 33 precision 35"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "one expression 49.997500249975002499750024997500200"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "double 49.997500249975005"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "converted 49.997500249975005"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "== false false != true equals false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "<= true >= false < true > false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "assertEquals passes"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "third double 0.3333333333333333 == false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "near false true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "decimals false false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "objects false false true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "lists false false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "other 49.99500049995 == false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "times 0.111111111111111111111111111111110888888888888888888888888888888889 0.249975003124625043745000562437506374525041246500287477501624900004"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "plus 99.995000499950007499750024997500200 minus -2.500249975002499800E-15"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "int of a double 48"
+    }
+  ],
+  "exception": null
+}

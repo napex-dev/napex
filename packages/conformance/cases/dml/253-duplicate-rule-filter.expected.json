@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "1 notEqual, saved record meets it false DUPLICATES_DETECTED This Sb Filt has the same code as another."
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "2 notEqual, saved record fails it true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "3 notEqual, saved record fails it in another case true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "4 stored record fails the conditions false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "5 update into the conditions true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "6 equals, saved record meets it false DUPLICATES_DETECTED This Sb FiltEq has the same code as another."
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "7 equals, saved record fails it true"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "8 equals, saved record meets it in another case false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "9 equals, stored record fails the conditions false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "10 update into the conditions true"
+    }
+  ],
+  "exception": null
+}

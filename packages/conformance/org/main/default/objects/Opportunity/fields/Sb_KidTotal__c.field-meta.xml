@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sb_KidTotal__c</fullName>
+    <label>Sb Kid Total</label>
+    <summarizedField>Sb_OppKid__c.Amount__c</summarizedField>
+    <summaryForeignKey>Sb_OppKid__c.Opportunity__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <type>Summary</type>
+</CustomField>

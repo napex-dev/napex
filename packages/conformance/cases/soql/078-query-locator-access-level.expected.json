@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "a=SELECT Name FROM Account ORDER BY Name"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "b=SELECT Name FROM Account WHERE Name = :n"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.QueryException Variable does not exist: n"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "d=SELECT Name FROM Account"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.QueryException Variable does not exist: n"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument 2 cannot be null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "System.QueryException No such column 'Bogus' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "System.QueryException No such column 'Bogus' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

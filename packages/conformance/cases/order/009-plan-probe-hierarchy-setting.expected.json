@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "1 insert: statements=1, in memory owner null true id true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "1 row: owner is org true, name is the first 15 characters of the Id true, created by me true, modified by me true, created=modified true, modstamp=modified true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "2 second row for the org: success=false DUPLICATE_VALUE | duplicate value found: SetupOwnerId duplicates value on record with id: 00D5B2000000001UAA, statements=1, rows 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "3 two rows in one list: true false DUPLICATE_VALUE | duplicate value found: SetupOwnerId duplicates value on record with id: <org>, rows 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "4 owner is a user: owner me true, rows 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "5 a row that sets Name: Sb Hier (User)"
+    }
+  ],
+  "exception": null
+}

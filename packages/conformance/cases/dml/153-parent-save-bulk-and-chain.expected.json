@@ -1,0 +1,243 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "--- three kids of one roll in one call"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (1.00, 2.00, 3.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (1.00, 2.00, 3.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 0.00>6.00 kids 0>3 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 0.00>6.00 kids 0>3 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>6.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>6.00 rolls 2>2)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "--- kids of two rolls under two tops in one call"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (20.00, 30.00, 40.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (20.00, 30.00, 40.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (B sum 0.00>60.00 kids 0>2 big 0>2, C sum 0.00>30.00 kids 0>1 big 0>1)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (B sum 0.00>60.00 kids 0>2 big 0>2, C sum 0.00>30.00 kids 0>1 big 0>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 6.00>66.00 rolls 2>2, U total 0.00>30.00 rolls 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 6.00>66.00 rolls 2>2, U total 0.00>30.00 rolls 1>1)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "--- two kids of one roll updated, one moving the sum"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_UPDATE (5.00, 2.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_UPDATE (5.00, 2.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 6.00>10.00 kids 3>3 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 6.00>10.00 kids 3>3 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 66.00>70.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 66.00>70.00 rolls 2>2)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "--- a kid moves from A to B"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_UPDATE (3.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_UPDATE (3.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 10.00>7.00 kids 3>2 big 0>0, B sum 60.00>63.00 kids 2>3 big 2>2)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 10.00>7.00 kids 3>2 big 0>0, B sum 60.00>63.00 kids 2>3 big 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 70.00>70.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 70.00>70.00 rolls 2>2)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "--- a kid moves from B to C, under the other top"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_UPDATE (3.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_UPDATE (3.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (B sum 63.00>60.00 kids 3>2 big 2>2, C sum 30.00>33.00 kids 1>2 big 1>1)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (B sum 63.00>60.00 kids 3>2 big 2>2, C sum 30.00>33.00 kids 1>2 big 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 70.00>67.00 rolls 2>2, U total 30.00>33.00 rolls 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 70.00>67.00 rolls 2>2, U total 30.00>33.00 rolls 1>1)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "--- two kids of one roll deleted in one call"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_DELETE (5.00, 2.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_DELETE (5.00, 2.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 7.00>0.00 kids 2>0 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 7.00>0.00 kids 2>0 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 67.00>60.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 67.00>60.00 rolls 2>2)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "total of the other top 906.00"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "grandparent rule ok false"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "grandparent rule FIELD_CUSTOM_VALIDATION_EXCEPTION | Top total over the cap. | ()"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "grandparent rule insert Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Top total over the cap.: []"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "sum of the last roll 0.00"
+    }
+  ],
+  "exception": null
+}

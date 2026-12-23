@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.JSONException: Unexpected character ('}' (code 125)): expected a value at [line:1, column:8]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.JSONException: no content to map to Object due to end of input"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: null input to JSON parser"
+    }
+  ],
+  "exception": null
+}

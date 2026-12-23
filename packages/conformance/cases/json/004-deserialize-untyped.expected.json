@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "{a=(1, 2.5, x, null, true, {n={}}), b=1, big=3000000000, dec=1.50, exp=1E+2, neg=-7, s=aé\n}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "b Integer"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a List"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "big Long"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "dec Decimal"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "exp Decimal"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "neg Integer"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "s String"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "true true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "x"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "12"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

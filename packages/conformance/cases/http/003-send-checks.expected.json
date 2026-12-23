@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "B System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "C System.CalloutException Endpoint can not be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "D System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "E System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out"
+    }
+  ],
+  "exception": null
+}

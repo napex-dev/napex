@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "enqueuedBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: b sees {test} limits 0/1|b System.AsyncException Maximum stack depth has been reached. after {b, test}",
+      "stackTrace": "Class.Tst_NpspQueueChain.enqueuedBeforeStartTest: line 41, column 1"
+    },
+    {
+      "name": "enqueuedInsideStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: a sees {test} limits 0/1|a System.AsyncException Maximum stack depth has been reached. after {a, test}",
+      "stackTrace": "Class.Tst_NpspQueueChain.enqueuedInsideStartTest: line 32, column 1"
+    },
+    {
+      "name": "noStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R:  end",
+      "stackTrace": "Class.Tst_NpspQueueChain.noStartTest: line 56, column 1"
+    },
+    {
+      "name": "oneBeforeAndOneInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: before sees {} limits 0/1|before System.AsyncException Maximum stack depth has been reached.|inside sees {before} limits 0/1|inside System.AsyncException Maximum stack depth has been reached. after {before, inside}",
+      "stackTrace": "Class.Tst_NpspQueueChain.oneBeforeAndOneInside: line 50, column 1"
+    }
+  ]
+}

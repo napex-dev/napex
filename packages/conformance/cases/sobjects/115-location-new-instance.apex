@@ -1,0 +1,20 @@
+// Location.newInstance: the getters, what it prints, equality, JSON, the distance between two, and the refusals of a null latitude or an unknown unit.
+List<String> out = new List<String>();
+Location a = Location.newInstance(10.5, 20.5);
+out.add('doubles ' + a.getLatitude() + ' ' + a.getLongitude());
+Location b = Location.newInstance(1, 2);
+out.add('integers ' + b.getLatitude() + ' ' + b.getLongitude());
+Decimal d1 = 3.25;
+Decimal d2 = 4.75;
+Location c = Location.newInstance(d1, d2);
+out.add('decimals ' + c.getLatitude() + ' ' + c.getLongitude());
+out.add('string ' + a);
+out.add('toString ' + a.toString());
+out.add('equal ' + (Location.newInstance(10.5, 20.5) == a) + ' ' + Location.newInstance(10.5, 20.5).equals(a) + ' ' + a.equals(b));
+out.add('hash ' + (Location.newInstance(10.5, 20.5).hashCode() == a.hashCode()));
+out.add('json ' + JSON.serialize(a));
+Location zero = Location.newInstance(0, 0);
+out.add('zero ' + zero.getLatitude() + ' ' + zero.getLongitude());
+out.add('distance mi ' + Location.getDistance(a, c, 'mi'));
+out.add('distance km ' + Location.getDistance(a, c, 'km'));
+for (String s : out) System.debug(s);

@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll List<Account> to Account ok 2"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll List<Account> to Contact ok 2"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll empty List<Account> ok 0"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll twice ok 4"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll Account then Contact to Account ok 3"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll Account then Contact to Contact ok 3"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "add then addAll ok 3"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll typed list seen as List<SObject> ok 2"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll built list ok 1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll empty built list ok 0"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll query ok 1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll empty query ok 0"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "addAll set ok 1"
+    }
+  ],
+  "exception": null
+}

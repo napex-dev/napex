@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name Equals Won => System.QueryException: unexpected token: 'Name Equals'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name Equals 'Won' => System.QueryException: unexpected token: 'Name Equals'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name Foo Bar => System.QueryException: unexpected token: 'Name Foo'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Score__c Bar 1 => System.QueryException: unexpected token: 'Score__c Bar'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name = 'a' AND Score__c Bar 1 => System.QueryException: unexpected token: 'Score__c Bar'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE (Score__c Bar 1) => System.QueryException: unexpected token: 'Score__c Bar'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE (Name = 'a' AND (Score__c Bar 1)) => System.QueryException: unexpected token: 'Score__c Bar'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name Contains 'a' => System.QueryException: unexpected token: 'Name Contains'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name == 'a' => System.QueryException: unexpected token: '='"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name Equals => System.QueryException: unexpected token: 'Name Equals'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name Equals Won AND Score__c = 1 => System.QueryException: unexpected token: 'Name Equals'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name = Won => System.QueryException: unexpected token: 'Won'"
+    }
+  ],
+  "exception": null
+}

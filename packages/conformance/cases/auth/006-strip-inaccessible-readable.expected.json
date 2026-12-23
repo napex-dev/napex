@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "type Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "size 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "name Strip A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "industry Energy"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "phone 555"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "id kept true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "modified {}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "removed {}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "same list false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "same record false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "loose size 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "single Strip A"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "empty 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

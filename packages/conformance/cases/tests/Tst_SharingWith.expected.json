@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "caseAndContact",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 a loose contact in with 1 in without 2 tied/loose update in with ok / System.DmlException Update failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id>: [] | in without ok | 2 a case in with 1 update ok user mode System.DmlException Operation failed due to fields being inaccessible on Sobject Case, check errors on Exception or Result!  | 3 a undelete foreign case in with System.DmlException Undelete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | in without ok | 4 a account in with 1 contacts user mode 1 | 5 top (no hierarchy above admin) contacts in with 1 cases 2",
+      "stackTrace": "External entry point\nClass.Tst_SharingWith.caseAndContact: line 64, column 1"
+    },
+    {
+      "name": "declaredTestClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 test class plain 1 user mode 1 system mode 1 | 2 with 1 without 1 inherit 1 none 1",
+      "stackTrace": "External entry point\nClass.Tst_SharingWith.declaredTestClass: line 37, column 1"
+    },
+    {
+      "name": "standardObjects",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: shw3 tasks (lows, onAccount, onContact) accounts 2 contacts 1 | shw3 update account ok | shw2 tasks (lows, onAccount, onContact) accounts 2 contacts 1 | shw2 update account ok | shw4 tasks (onAccount, onContact) accounts 2 contacts 1 | shw4 update account ok",
+      "stackTrace": "External entry point\nClass.Tst_SharingWith.standardObjects: line 100, column 1"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(Object text) 12"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Integer.valueOf(String) 12"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object text) true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object flag) true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(String) true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Double.valueOf(Object dec) 2.5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Double.valueOf(Object text) 12.0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "String.valueOf(Object num) 5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "String.valueOf(Object dec) 2.5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Long.valueOf(Object text) 12"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Id.valueOf System.StringException: Invalid id: 12"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Decimal.valueOf(String) 12"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Math.abs(Object num) 5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [true]) true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [TRUE]) true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [false]) false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [abc]) false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object []) false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [5]) System.TypeException: Invalid boolean or String: 5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [0]) System.TypeException: Invalid boolean or String: 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [2.5]) System.TypeException: Invalid boolean or String: 2.5"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [2020-01-02 00:00:00]) System.TypeException: Invalid boolean or String: Thu Jan 02 00:00:00 GMT 2020"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Boolean.valueOf(Object [null]) System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

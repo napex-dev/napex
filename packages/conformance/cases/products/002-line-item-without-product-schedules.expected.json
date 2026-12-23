@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=3.00 unit=100.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=3.00 unit=100.00 total=300.00 id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd off amount null -> 300.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd off amount null -> 300.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd off amount 300.00 -> 75.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd off amount 300.00 -> 75.00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1 insert: total 300.00, amount 300.00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2 update: total 75.00, amount 75.00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "3 delete: amount 0.00"
+    }
+  ],
+  "exception": null
+}

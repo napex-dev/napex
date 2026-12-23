@@ -1,0 +1,12 @@
+Sb_Setting__mdt a = Sb_Setting__mdt.getAll().get('Alpha');
+Object flag = a.Flag__c;
+Object count = a.Count__c;
+Object ratio = a.Ratio__c;
+Object note = a.Note__c;
+System.debug(flag instanceof Boolean);
+System.debug(count instanceof Decimal);
+System.debug(count instanceof Integer);
+System.debug(ratio instanceof Decimal);
+System.debug(note instanceof String);
+System.debug(a.Count__c + 1);
+System.debug(a.Ratio__c * 2);

@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "details",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nmethod=greet\nreturns=String\ntypes=(String, Integer)\nnames=(name, times)\nargs=(Ann, 3)\nself=true\nr=hi\nmethod=greet\nreturns=String\ntypes=(String, Integer)\nnames=(name, times)\nargs=(null, null)\nself=true\nr=hi\nmethod=count\nreturns=Integer\ntypes=()\nnames=()\nargs=()\nself=true\nr=7\nmethod=names\nreturns=List<String>\ntypes=(Set<Id>, Map<String,Integer>)\nnames=(ids, m)\nargs=(null, null)\nself=true\nr=(a, null)\nmethod=dec\nreturns=Decimal\ntypes=()\nnames=()\nargs=()\nself=true\nr=2.5\nmethod=flag\nreturns=Boolean\ntypes=()\nnames=()\nargs=()\nself=true\nr=true\nmethod=acct\nreturns=Account\ntypes=(Account)\nnames=(a)\nargs=(null)\nself=true\nr=Account:{Name=R}",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.details: line 17, column 1"
+    },
+    {
+      "name": "interfaceAndAbstract",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nmethod=hello\nreturns=String\ntypes=(String)\nnames=(unnamed__0)\nargs=(a)\nself=true\nr=x\nmethod=name\nreturns=String\ntypes=()\nnames=()\nargs=()\nself=true\nr=x\nmethod=other\nreturns=String\ntypes=()\nnames=()\nargs=()\nself=true\nr=x",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.interfaceAndAbstract: line 82, column 1"
+    },
+    {
+      "name": "nullResults",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nmethod=greet\nreturns=String\ntypes=(String, Integer)\nnames=(name, times)\nargs=(a, 1)\nself=true\nr=null\nmethod=count\nreturns=Integer\ntypes=()\nnames=()\nargs=()\nself=true\nr=null\nmethod=dec\nreturns=Decimal\ntypes=()\nnames=()\nargs=()\nself=true\nr=null\nmethod=flag\nreturns=Boolean\ntypes=()\nnames=()\nargs=()\nself=true\nr=null\nmethod=names\nreturns=List<String>\ntypes=(Set<Id>, Map<String,Integer>)\nnames=(ids, m)\nargs=(null, null)\nself=true\nr=null\nmethod=acct\nreturns=Account\ntypes=(Account)\nnames=(a)\nargs=(null)\nself=true\nr=null",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.nullResults: line 38, column 1"
+    },
+    {
+      "name": "objectMethods",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nr=true\nr=false\nr=Stb_Service__sfdc_ApexStub:[stubProvider=Stb_Provider:[result=x]]",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.objectMethods: line 73, column 1"
+    },
+    {
+      "name": "providerThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nSystem.DmlException: provider boom",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.providerThrows: line 54, column 1"
+    },
+    {
+      "name": "signatures",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nmethod=ping\nreturns=void\ntypes=()\nnames=()\nargs=()\nself=true\nmethod=names\nreturns=List<String>\ntypes=(Set<Id>, Map<String,Integer>)\nnames=(ids, m)\nargs=({}, {a=1})\nself=true\nr=null\nmethod=acct\nreturns=Account\ntypes=(Account)\nnames=(a)\nargs=(Account:{Name=X})\nself=true\nr=null\nmethod=over\nreturns=String\ntypes=(String)\nnames=(a)\nargs=(s)\nself=true\nr=null\nmethod=over\nreturns=String\ntypes=(Integer)\nnames=(a)\nargs=(5)\nself=true\nr=null\nmethod=anything\nreturns=Object\ntypes=(Object)\nnames=(o)\nargs=(null)\nself=true\nr=null\nmethod=anything\nreturns=Object\ntypes=(Object)\nnames=(o)\nargs=((1, 2))\nself=true\nr=null",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.signatures: line 28, column 1"
+    },
+    {
+      "name": "staticAndNonVirtual",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nstatic\nmethod=nonVirtual\nreturns=String\ntypes=()\nnames=()\nargs=()\nself=true\nr=x\nmethod=self\nreturns=Stb_Service\ntypes=()\nnames=()\nargs=()\nself=true\nSystem.TypeException: Invalid conversion from runtime type String to Stb_Service\nr=false\nr=true\nr=true",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.staticAndNonVirtual: line 64, column 1"
+    },
+    {
+      "name": "wrongResultType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \nmethod=greet\nreturns=String\ntypes=(String, Integer)\nnames=(name, times)\nargs=(a, 1)\nself=true\nSystem.TypeException: Invalid conversion from runtime type Integer to String\nmethod=count\nreturns=Integer\ntypes=()\nnames=()\nargs=()\nself=true\nr=42\nmethod=count\nreturns=Integer\ntypes=()\nnames=()\nargs=()\nself=true\nSystem.TypeException: Invalid conversion from runtime type String to Integer\nmethod=ping\nreturns=void\ntypes=()\nnames=()\nargs=()\nself=true\nvoid ok\nmethod=flag\nreturns=Boolean\ntypes=()\nnames=()\nargs=()\nself=true\nSystem.TypeException: Invalid conversion from runtime type String to Boolean\nmethod=names\nreturns=List<String>\ntypes=(Set<Id>, Map<String,Integer>)\nnames=(ids, m)\nargs=(null, null)\nself=true\nSystem.TypeException: Invalid conversion from runtime type String to List<String>",
+      "stackTrace": "External entry point\nClass.Tst_StubCalls.wrongResultType: line 49, column 1"
+    }
+  ]
+}

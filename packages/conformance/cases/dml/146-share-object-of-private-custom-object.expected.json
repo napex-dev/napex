@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "prefix false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "owner share (All/Owner/true)"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "inserted id prefix matches false rowCause Manual"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "all (Read/Manual, All/Owner)"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "updated Edit"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "all level INVALID_ACCESS_LEVEL "
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "second same group ok 1"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "to owner INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "after delete 1"
+    }
+  ],
+  "exception": null
+}

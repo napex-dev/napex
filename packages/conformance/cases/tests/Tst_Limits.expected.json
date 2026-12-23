@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "asyncLimits",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "asyncLimitsLogged",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "caughtLimitException",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many DML statements: 151",
+      "stackTrace": "Class.Tst_Limits.caughtLimitException: line 98, column 1"
+    },
+    {
+      "name": "dmlStatementsExceeded",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many DML statements: 151",
+      "stackTrace": "Class.Tst_Limits.dmlStatementsExceeded: line 77, column 1"
+    },
+    {
+      "name": "dmlStatementsResetByStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "limitsInATest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queriesExceeded",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many SOQL queries: 101",
+      "stackTrace": "Class.Tst_Limits.queriesExceeded: line 82, column 1"
+    },
+    {
+      "name": "startAndStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

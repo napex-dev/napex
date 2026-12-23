@@ -1,0 +1,17 @@
+UUID a = UUID.randomUUID();
+UUID b = UUID.randomUUID();
+String s = a.toString();
+System.debug(s.length());
+System.debug(s.substring(8, 9) + s.substring(13, 14) + s.substring(18, 19) + s.substring(23, 24) + s.substring(14, 15) + (s == s.toLowerCase()));
+System.debug(a == b);
+System.debug(a.equals(b));
+System.debug(a.equals(a));
+UUID c = UUID.fromString(s);
+System.debug(c.equals(a));
+System.debug(c.toString() == s);
+System.debug(String.valueOf(a) == s);
+System.debug('x' + a == 'x' + s);
+Set<UUID> seen = new Set<UUID>{ a, b, c };
+System.debug(seen.size());
+System.debug(a.hashCode() == c.hashCode());
+System.debug(UUID.fromString(s.toUpperCase()).toString() == s);

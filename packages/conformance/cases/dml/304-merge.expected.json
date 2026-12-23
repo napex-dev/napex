@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "results 1 true true merged 2 related 2 errors null"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "merged are the duplicates true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "updated related are the contacts true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "dml 1"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "rows 1"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "contacts 2"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "master (Account:{Name=m1, Phone=111, Id=001HF00000Qx2ocYAB})"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "live accounts 0"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "bin d1 true true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "bin d2 true true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "set on master 999"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "by id true 1"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "by ids 1 true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "statement 0"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "contact true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "lead true"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "self System.DmlException Merge failed. First exception on row 0 with id 001HF00000Qx2onYAB; first error: INVALID_ID_FIELD, The master record id 001HF00000Qx2onYAB appears in the merge id list: []"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "self not all or none false INVALID_ID_FIELD The master record id 001HF00000Qx2onYAB appears in the merge id list"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "unsaved master System.DmlException Merge failed. First exception on row 0; first error: MISSING_ARGUMENT, null master record id: []"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "unsaved duplicate System.StringException Invalid id at index 0: null"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "three duplicates System.DmlException Merge failed. First exception on row 0 with id 001HF00000Qx2opYAB; first error: LIMIT_EXCEEDED, A single merge request cannot involve more than 3 records, including the master record, had 3 for master record 001HF00000Qx2opYAB: []"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "null duplicate System.NullPointerException Duplicate records can not be null."
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "other type System.StringException Invalid id at index 0: null"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "null master System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "deleted duplicate false ENTITY_IS_DELETED entity is deleted"
+    }
+  ],
+  "exception": null
+}

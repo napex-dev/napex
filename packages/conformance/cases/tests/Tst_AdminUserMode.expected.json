@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 sets 0 | 1 query 1 | 2 query field System.QueryException No such column 'Note__c' on entity 'Sb_Flow__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 3 database query System.QueryException No such column 'Note__c' on entity 'Sb_Flow__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 4 system mode 1 | 5 insert System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Flow__c, check errors on Exception or Result!  | 6 insert name only ok | 7 update System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Flow__c, check errors on Exception or Result!  | 8 delete ok | 9 strip readable 1 removed {Sb_Flow__c={Note__c}} | 10 strip creatable 1 removed {Sb_Flow__c={Note__c}} | 12 plain query System.QueryException No such column 'Note__c' on entity 'Sb_Flow__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 13 plain insert System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Flow__c, check errors on Exception or Result!  | 11 describe true true note false false",
+      "stackTrace": "External entry point\nClass.Tst_AdminUserMode.customObject: line 43, column 1"
+    },
+    {
+      "name": "standardObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 query 1 | 2 database query 1 | 3 insert ok | 4 update ok | 5 delete ok | 6 contact insert ok | 7 contact query 1 | 8 strip readable 1 removed {} | 9 strip updatable 1 removed {} | 10 describe true true phone true industry true",
+      "stackTrace": "External entry point\nClass.Tst_AdminUserMode.standardObject: line 70, column 1"
+    }
+  ]
+}

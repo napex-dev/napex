@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.LimitException",
+    "message": "Can only throw this exception type from VisualForce or Aura context",
+    "line": 1
+  }
+}

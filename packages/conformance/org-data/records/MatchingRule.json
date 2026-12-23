@@ -1,0 +1,5 @@
+[
+  { "Id": "0JDHF000000bcpV4AQ", "SobjectType": "Lead", "DeveloperName": "Standard_Lead_Match_Rule_v1_0", "MasterLabel": "Standard Lead Matching Rule v1.0", "RuleStatus": "Active", "NamespacePrefix": null, "Language": "en_US", "SobjectSubtype": null, "BooleanFilter": null, "MatchEngine": "FuzzyMatchEngine", "Description": "Matching rule for lead records." },
+  { "Id": "0JDHF000000bcpW4AQ", "SobjectType": "Account", "DeveloperName": "Standard_Account_Match_Rule_v1_0", "MasterLabel": "Standard Account Matching Rule v1.0", "RuleStatus": "Active", "NamespacePrefix": null, "Language": "en_US", "SobjectSubtype": null, "BooleanFilter": null, "MatchEngine": "FuzzyMatchEngine", "Description": "Matching rule for account records." },
+  { "Id": "0JDHF000000bcpX4AQ", "SobjectType": "Contact", "DeveloperName": "Standard_Contact_Match_Rule_v1_1", "MasterLabel": "Standard Contact Matching Rule v1.1", "RuleStatus": "Active", "NamespacePrefix": null, "Language": "en_US", "SobjectSubtype": null, "BooleanFilter": null, "MatchEngine": "FuzzyMatchEngine", "Description": "Matching rule for contact records." }
+]

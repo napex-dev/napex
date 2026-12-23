@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId = record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId != record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId IN list 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId IN set 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId NOT IN list 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId = blank System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId binds record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId binds != record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId binds IN list 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "OwnerId binds blank System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById = record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById != record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById IN list 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById IN set 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById NOT IN list 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById = blank System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById binds record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById binds != record System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById binds IN list 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CreatedById binds blank System.QueryException Invalid bind expression type of User for column of type Id"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "user field System.QueryException Invalid bind expression type of User for column of type String"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "user in User query System.QueryException Invalid bind expression type of User for column of type Id"
+    }
+  ],
+  "exception": null
+}

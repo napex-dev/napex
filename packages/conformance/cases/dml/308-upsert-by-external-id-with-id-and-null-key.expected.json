@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "id and null key false false (Database.Error[getFields=();getMessage=Ext__c not specified;getStatusCode=MISSING_ARGUMENT;])"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "id and null key all or none: System.DmlException: Upsert failed. First exception on row 0 with id a04HF000001T8o1YAC; first error: MISSING_ARGUMENT, Ext__c not specified: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "stored Uni One"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null id, key matches true false true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "stored Uni Two Renamed"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "record id set true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "trigger upsert true false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "trigger upsert true true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "trace before BEFORE_INSERT UpsKey Four/null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "trace after AFTER_INSERT UpsKey Four/null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "trace before BEFORE_UPDATE UpsKey Three Renamed/null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "trace after AFTER_UPDATE UpsKey Three Renamed/null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "stored UpsKey Three Renamed"
+    }
+  ],
+  "exception": null
+}

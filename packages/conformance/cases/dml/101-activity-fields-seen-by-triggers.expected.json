@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "--- minimal task insert"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Task T status=Not Started priority=Normal isClosed=false accountId=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Task T status=Not Started priority=Normal isClosed=false accountId=set"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "--- task update status"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE Task T status=Completed priority=Normal isClosed=false accountId=set"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE Task T status=Completed priority=Normal isClosed=true accountId=set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- task update whatId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE Task T status=Completed priority=Normal isClosed=true accountId=set"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE Task T status=Completed priority=Normal isClosed=true accountId=set"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "--- task closed insert"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Task T2 status=Completed priority=Normal isClosed=false accountId=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Task T2 status=Completed priority=Normal isClosed=true accountId=set"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "--- minimal event insert start+duration"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Event E end=null dur=60 activityDate=null activityDateTime=2030-03-04 10:00 accountId=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Event E end=2030-03-04 11:00 dur=60 activityDate=2030-03-04 00:00:00 activityDateTime=2030-03-04 10:00 accountId=set"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- event insert start+end"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Event E2 end=2030-03-04 10:30 dur=30 activityDate=null activityDateTime=2030-03-04 10:00 accountId=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Event E2 end=2030-03-04 10:30 dur=30 activityDate=2030-03-04 00:00:00 activityDateTime=2030-03-04 10:00 accountId=null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "--- event update start"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE Event E end=2030-03-05 11:00 dur=60 activityDate=2030-03-04 00:00:00 activityDateTime=2030-03-05 10:00 accountId=set"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE Event E end=2030-03-05 11:00 dur=60 activityDate=2030-03-05 00:00:00 activityDateTime=2030-03-05 10:00 accountId=set"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "--- event update whatId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE Event E end=2030-03-05 11:00 dur=60 activityDate=2030-03-05 00:00:00 activityDateTime=2030-03-05 10:00 accountId=set"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE Event E end=2030-03-05 11:00 dur=60 activityDate=2030-03-05 00:00:00 activityDateTime=2030-03-05 10:00 accountId=set"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "--- event all day"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Event E3 end=null dur=1440 activityDate=2030-03-04 00:00:00 activityDateTime=null accountId=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Event E3 end=2030-03-04 00:00 dur=1440 activityDate=2030-03-04 00:00:00 activityDateTime=null accountId=null"
+    }
+  ],
+  "exception": null
+}

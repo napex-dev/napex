@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "setting prefix m01"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "entity prefix m03"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "constructor id m0100000000000000D"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "assigned id m017A0000000Ua6QAE"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "foreign prefix: System.TypeException: Invalid id value for this SObject type: a047A0000000Ua6QAE"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "m00 on setting: System.TypeException: Invalid id value for this SObject type: m007A0000000Ua6QAE"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "m00 on entity: System.TypeException: Invalid id value for this SObject type: m007A0000000Ua6QAE"
+    }
+  ],
+  "exception": null
+}

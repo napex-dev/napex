@@ -1,0 +1,91 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "catchAtStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "contextFlags",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "futureFromFuture",
+      "outcome": "Fail",
+      "message": "System.AsyncException: Future method cannot be called from a future or batch method: Tst_Future.make(String)",
+      "stackTrace": "Class.Tst_Future.callsFuture: line 18, column 1"
+    },
+    {
+      "name": "notRunWithoutStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "order",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queuedAfterStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "queuedBeforeStartTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "runsAtStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "startTestTwice",
+      "outcome": "Fail",
+      "message": "System.FinalException: Testing already started",
+      "stackTrace": "(System Code)\nClass.Tst_Future.startTestTwice: line 113, column 1"
+    },
+    {
+      "name": "staticsAfterStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "stopTestTwice",
+      "outcome": "Fail",
+      "message": "System.FinalException: Testing already stopped",
+      "stackTrace": "(System Code)\nClass.Tst_Future.stopTestTwice: line 120, column 1"
+    },
+    {
+      "name": "stopTestWithoutStartTest",
+      "outcome": "Fail",
+      "message": "System.FinalException: Testing has not started",
+      "stackTrace": "(System Code)\nClass.Tst_Future.stopTestWithoutStartTest: line 51, column 1"
+    },
+    {
+      "name": "throwsAtStopTest",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_Future.boom: line 23, column 1"
+    },
+    {
+      "name": "throwsWithoutStopTest",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_Future.boom: line 23, column 1"
+    }
+  ]
+}

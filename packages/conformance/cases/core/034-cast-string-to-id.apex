@@ -1,0 +1,24 @@
+List<String> out = new List<String>();
+String bad = 'not-an-id';
+String fifteen = '001000000000001';
+String eighteen = '001000000000001AAA';
+String empty = '';
+String nul = null;
+try { Id x = (Id) bad; out.add('bad ' + x); } catch (Exception ex) { out.add('bad ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) fifteen; out.add('fifteen ' + x + ' len ' + String.valueOf(x).length()); } catch (Exception ex) { out.add('fifteen ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) eighteen; out.add('eighteen ' + x); } catch (Exception ex) { out.add('eighteen ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) empty; out.add('empty [' + x + ']'); } catch (Exception ex) { out.add('empty ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) nul; out.add('null ' + x); } catch (Exception ex) { out.add('null ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+Object oBad = bad;
+Object oOk = fifteen;
+Object oNull = null;
+Object oNum = 5;
+try { Id x = (Id) oBad; out.add('object bad ' + x); } catch (Exception ex) { out.add('object bad ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) oOk; out.add('object ok ' + x); } catch (Exception ex) { out.add('object ok ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) oNull; out.add('object null ' + x); } catch (Exception ex) { out.add('object null ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) oNum; out.add('object number ' + x); } catch (Exception ex) { out.add('object number ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+Map<String, Object> untyped = (Map<String, Object>) JSON.deserializeUntyped('{"id":"001000000000001AAA","bad":"x"}');
+try { Id x = (Id) untyped.get('id'); out.add('untyped ok ' + x); } catch (Exception ex) { out.add('untyped ok ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { Id x = (Id) untyped.get('bad'); out.add('untyped bad ' + x); } catch (Exception ex) { out.add('untyped bad ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+try { String s = (String) (Object) Id.valueOf(eighteen); out.add('id to string ' + s); } catch (Exception ex) { out.add('id to string ' + ex.getTypeName() + ' ' + ex.getMessage()); }
+for (String s : out) System.debug(s);

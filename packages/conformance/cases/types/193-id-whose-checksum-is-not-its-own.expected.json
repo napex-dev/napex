@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "json 00000000000000A001"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "map found found"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "valueOf System.StringException: Invalid id: 00000000000000A001"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "assign 00000000000000A001 00000000000000A001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "valueOf 00000000000000A001 System.StringException: Invalid id: 00000000000000A001"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "assign 00000000000000AAAQ 00000000000000AAAQ"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "valueOf 00000000000000AAAQ 00000000000000AAAQ"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "assign 00000000000000Aaaq 00000000000000Aaaq"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "valueOf 00000000000000Aaaq System.StringException: Invalid id: 00000000000000Aaaq"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "assign 001000000000001AAB 001000000000001AAB"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "valueOf 001000000000001AAB System.StringException: Invalid id: 001000000000001AAB"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "assign 001000000000001aaa 001000000000001aaa"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "valueOf 001000000000001aaa System.StringException: Invalid id: 001000000000001aaa"
+    }
+  ],
+  "exception": null
+}

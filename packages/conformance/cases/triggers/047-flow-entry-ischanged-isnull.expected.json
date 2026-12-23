@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "A insert (chg_off:a, chg_off:b, chg_off:c, met:a, mix:c, null_off:a, null_on:b, null_on:c)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "B a changes (chg_on:a, mix:a, null_off:a)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "C a keeps (chg_off:a, null_off:a)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D a changes case (chg_off:a, null_off:a)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "E b set (chg_on:b, met:b, null_off:b)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "F b cleared (chg_on:b, null_on:b)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "G c empty again (chg_off:c, mix:c, null_on:c)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "H c set, other cleared (chg_on:c, met:c, null_off:c)"
+    }
+  ],
+  "exception": null
+}

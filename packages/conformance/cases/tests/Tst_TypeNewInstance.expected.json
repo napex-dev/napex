@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abstractClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.Shape System.TypeException Sb_NiShapes.Shape cannot be constructed",
+      "stackTrace": "Class.Tst_TypeNewInstance.abstractClass: line 40, column 1"
+    },
+    {
+      "name": "argsAndNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: none",
+      "stackTrace": "Class.Tst_TypeNewInstance.argsAndNone: line 25, column 1"
+    },
+    {
+      "name": "argsOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.ArgsOnly System.TypeException Sb_NiShapes.ArgsOnly does not have a no-arg constructor",
+      "stackTrace": "Class.Tst_TypeNewInstance.argsOnly: line 19, column 1"
+    },
+    {
+      "name": "childArgsOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.Child System.TypeException Sb_NiShapes.Child does not have a no-arg constructor",
+      "stackTrace": "Class.Tst_TypeNewInstance.childArgsOnly: line 55, column 1"
+    },
+    {
+      "name": "enumType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.Colour System.TypeException Sb_NiShapes.Colour does not have a no-arg constructor",
+      "stackTrace": "Class.Tst_TypeNewInstance.enumType: line 50, column 1"
+    },
+    {
+      "name": "interfaceType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.Named System.TypeException Sb_NiShapes.Named cannot be constructed",
+      "stackTrace": "Class.Tst_TypeNewInstance.interfaceType: line 45, column 1"
+    },
+    {
+      "name": "noneDeclared",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.NoneDeclared ok true",
+      "stackTrace": "Class.Tst_TypeNewInstance.noneDeclared: line 35, column 1"
+    },
+    {
+      "name": "privateNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiShapes.PrivateNone System.TypeException Sb_NiShapes.PrivateNone does not have a no-arg constructor",
+      "stackTrace": "Class.Tst_TypeNewInstance.privateNone: line 30, column 1"
+    },
+    {
+      "name": "topLevelArgsOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Sb_NiTop System.TypeException Sb_NiTop does not have a no-arg constructor",
+      "stackTrace": "Class.Tst_TypeNewInstance.topLevelArgsOnly: line 14, column 1"
+    },
+    {
+      "name": "uncaught",
+      "outcome": "Fail",
+      "message": "System.TypeException: Sb_NiTop does not have a no-arg constructor",
+      "stackTrace": "(System Code)\nClass.Tst_TypeNewInstance.uncaught: line 60, column 1"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(5, 4, 3, 2, 1)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "() 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(1) 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "(null, null, 3, 2, 1)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(ccc,a)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(ccc,bb)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(a,bb)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(ccc,dd)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(bb,dd)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(ccc,e)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(dd,e)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(bb,e)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(a,e)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(a, e, bb, dd, ccc)"
+    }
+  ],
+  "exception": null
+}

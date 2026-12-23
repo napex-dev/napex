@@ -1,0 +1,13 @@
+Account ok = new Account(Name = 'Ok');
+Account bad = new Account();
+List<Database.SaveResult> rs = Database.insert(new List<Account>{ ok, bad }, false);
+System.debug(rs);
+System.debug(rs[0].isSuccess());
+System.debug(rs[0].getId() == ok.Id);
+System.debug(rs[1].isSuccess());
+System.debug(rs[1].getId());
+Database.Error err = rs[1].getErrors()[0];
+System.debug(err.getStatusCode());
+System.debug(err.getMessage());
+System.debug(err.getFields());
+System.debug(bad.Id);

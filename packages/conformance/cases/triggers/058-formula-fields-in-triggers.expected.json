@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "--- insert"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "formula in BEFORE_INSERT: Reversed [ba eborp] HasNote [true] ParentScore [5] Label [N-probe ab-5]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "formula in AFTER_INSERT: Reversed [ba eborp] HasNote [true] ParentScore [5] Label [N-probe ab-5]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "--- update"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "formula in BEFORE_UPDATE: Reversed [dc eborp] HasNote [true] ParentScore [5] Label [N-probe cd-5]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  old: Reversed [ba eborp] ParentScore [5] Label [N-probe ab-5]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "formula in AFTER_UPDATE: Reversed [dc eborp] HasNote [true] ParentScore [5] Label [N-probe cd-5]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  old: Reversed [ba eborp] ParentScore [5] Label [N-probe ab-5]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- update, parent changes"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "formula in BEFORE_UPDATE: Reversed [dc eborp] HasNote [true] ParentScore [8] Label [N-probe cd-6]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  old: Reversed [dc eborp] ParentScore [8] Label [N-probe cd-5]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "formula in AFTER_UPDATE: Reversed [dc eborp] HasNote [true] ParentScore [8] Label [N-probe cd-6]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  old: Reversed [dc eborp] ParentScore [8] Label [N-probe cd-5]"
+    }
+  ],
+  "exception": null
+}

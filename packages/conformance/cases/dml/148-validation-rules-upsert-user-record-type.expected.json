@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "1 upsert false created false Closed stays closed."
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "1 upsert false created true Rate needed."
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "1 upsert true created true "
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "2 own alias ok true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "3 another alias false FIELD_CUSTOM_VALIDATION_EXCEPTION | Not this user's. | ()"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "4 parent of the record type false Alpha parents take no rt rules. (Parent__c)"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "5 no parent ok true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "6 update to such a parent false"
+    }
+  ],
+  "exception": null
+}

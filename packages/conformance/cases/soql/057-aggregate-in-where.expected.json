@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.UnexpectedException",
+    "message": "WHERE expressions cannot use an aggregate operator, use a HAVING clause instead",
+    "line": 3
+  }
+}

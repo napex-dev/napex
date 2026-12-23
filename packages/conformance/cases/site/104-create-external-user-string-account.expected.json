@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "empty id null pw Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "empty id pw Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "valueOf id null pw Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bad id null pw Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null id null pw Site.ExternalUserCreateException [That operation is only allowed from within an active site.]"
+    }
+  ],
+  "exception": null
+}

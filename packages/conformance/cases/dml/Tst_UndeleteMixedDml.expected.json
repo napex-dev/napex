@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "controlSetupAfterNonSetup",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Sb_Parent__c: []",
+      "stackTrace": "Class.Tst_UndeleteMixedDml.controlSetupAfterNonSetup: line 11, column 1"
+    },
+    {
+      "name": "databaseUndeleteAfterSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: undelete result: (Database.Error[getFields=();getMessage=DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Sb_Parent__c, original object: UserRole;getStatusCode=MIXED_DML_OPERATION;])",
+      "stackTrace": "Class.Tst_UndeleteMixedDml.databaseUndeleteAfterSetup: line 45, column 1"
+    },
+    {
+      "name": "setupAfterAnUndelete",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Sb_Parent__c: []",
+      "stackTrace": "Class.Tst_UndeleteMixedDml.setupAfterAnUndelete: line 22, column 1"
+    },
+    {
+      "name": "undeleteAfterSetup",
+      "outcome": "Fail",
+      "message": "System.DmlException: Undelete failed. First exception on row 0 with id a04HE000001d02qYAA; first error: MIXED_DML_OPERATION, DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Sb_Parent__c, original object: UserRole: []",
+      "stackTrace": "Class.Tst_UndeleteMixedDml.undeleteAfterSetup: line 33, column 1"
+    },
+    {
+      "name": "undeleteThenRoleInsideRunAs",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

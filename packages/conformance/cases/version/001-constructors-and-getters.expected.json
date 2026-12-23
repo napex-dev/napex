@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Version(1,2) = 1.2"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3) = 1.2.3"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Version(1,2).major() = 1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Version(1,2).minor() = 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Version(1,2).patch() = null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).patch() = 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Version(1,2,0).patch() = 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Version(0,0) = 0.0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Version(0,0,0) = 0.0.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Version(2147483647,2147483647,2147483647) = 2147483647.2147483647.2147483647"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "new Version(1,2).toString() = 1.2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "String.valueOf(new Version(1,2,3)) = 1.2.3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new List<Version>{new Version(2,0), new Version(1,0,5)} = (2.0, 1.0.5)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "JSON.serialize(new Version(1,2)) = System.JSONException: Apex Type unsupported in JSON: System.Version"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "messages",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: hasMessages false | after add true 1 bad",
+      "stackTrace": "External entry point\nClass.Tst_CurrentPageInTest.messages: line 44, column 1"
+    },
+    {
+      "name": "noPageSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: currentPageReference System.PageReference[null] | currentPage System.PageReference[null] | param null | param2 null",
+      "stackTrace": "External entry point\nClass.Tst_CurrentPageInTest.noPageSet: line 21, column 1"
+    },
+    {
+      "name": "pageSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: same true true | param /home | put visible e1 | replaced 0",
+      "stackTrace": "External entry point\nClass.Tst_CurrentPageInTest.pageSet: line 35, column 1"
+    }
+  ]
+}

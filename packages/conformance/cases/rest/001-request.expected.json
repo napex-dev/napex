@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "A null null null null null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "B {} {}"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "C false false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D POST /Widgets/42 /services/apexrest/Widgets/* 10.0.0.1 {\"a\":1} 7"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "E {Content-Type=application/json, X-One=1} {limit=5, q=a b}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "F application/json null 5"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "G 2 6 2 2"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "H 3 3 []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "I System.InvalidHeaderException Header name \"null\" is not allowed."
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "J ok null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "K ok true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "L ok null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "M null null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "R false false"
+    }
+  ],
+  "exception": null
+}

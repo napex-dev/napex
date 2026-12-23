@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <customErrors>
+        <name>Err_Rec</name>
+        <label>Err Rec</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <customErrorMessages>
+            <errorMessage>Keep {!$Record.Name}: note {!$Record.Note__c}.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Err_Multi</name>
+        <label>Err Multi</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <customErrorMessages>
+            <errorMessage>Keep one</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+        <customErrorMessages>
+            <errorMessage>Keep two</errorMessage>
+            <fieldSelection>Note__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>By_Mode</name>
+        <label>By Mode</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Is_Rec</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>d_rec</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Rec</targetReference>
+            </connector>
+            <label>Is Rec</label>
+        </rules>
+        <rules>
+            <name>Is_Multi</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>d_multi</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Err_Multi</targetReference>
+            </connector>
+            <label>Is Multi</label>
+        </rules>
+    </decisions>
+    <label>Sb Stop Delete</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>By_Mode</targetReference>
+        </connector>
+        <object>Sb_Stop__c</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/1/null, B/-1/null, C/3/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/1/null/id, C/3/null/id) old=null newMap={A, C} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/1/null, C/3/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/1/null/id, C/3/null/id) old=null newMap={A, C} oldMap=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "false (Database.Error[getFields=();getMessage=Count must not be negative;getStatusCode=FIELD_CUSTOM_VALIDATION_EXCEPTION;])"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true ()"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2"
+    }
+  ],
+  "exception": null
+}

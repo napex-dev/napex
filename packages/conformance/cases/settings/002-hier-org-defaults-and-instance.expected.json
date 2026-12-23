@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "defaults: org:7.0:true:true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "instance: org:7.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "byUser: org"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "byOrgId: org"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "valuesOrg: org"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "valuesUser: null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "copy: org"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "after delete: null"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OWNQ/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OWNQ/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OWNQ/null/null/null/false) old=(OWNQ/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OWNQ/null/null/null/false) old=(OWNQ/null/null/null/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "owner Sb Wf Queue Queue is the running user false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "runs 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OWNQ/edited/null/null/false) old=(OWNQ/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OWNQ/edited/null/null/false) old=(OWNQ/null/null/null/false)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "update runs 2"
+    }
+  ],
+  "exception": null
+}

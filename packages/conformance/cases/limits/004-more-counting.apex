@@ -1,0 +1,28 @@
+Integer q0 = Limits.getQueries();
+Integer r0 = Limits.getQueryRows();
+Integer n = [SELECT COUNT() FROM Account WHERE Name = 'nothing'];
+System.debug('count of nothing: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0) + ' n=' + n);
+Integer s0 = Limits.getDmlStatements();
+Savepoint sp = Database.setSavepoint();
+System.debug('setSavepoint: statements=' + (Limits.getDmlStatements() - s0));
+s0 = Limits.getDmlStatements();
+Database.rollback(sp);
+System.debug('rollback: statements=' + (Limits.getDmlStatements() - s0));
+s0 = Limits.getDmlStatements(); r0 = Limits.getDmlRows();
+Account a = new Account(Name = 'h');
+insert a;
+Contact c = new Contact(LastName = 'h', AccountId = a.Id);
+insert c;
+s0 = Limits.getDmlStatements(); r0 = Limits.getDmlRows();
+delete a;
+System.debug('delete parent with 1 child: statements=' + (Limits.getDmlStatements() - s0) + ' rows=' + (Limits.getDmlRows() - r0));
+s0 = Limits.getDmlStatements(); r0 = Limits.getDmlRows();
+try { update new Account(); } catch (Exception e) { System.debug('update without id threw'); }
+System.debug('update without id: statements=' + (Limits.getDmlStatements() - s0) + ' rows=' + (Limits.getDmlRows() - r0));
+s0 = Limits.getDmlStatements(); r0 = Limits.getDmlRows();
+Database.insert(new Account(Name = 'i'), false);
+Database.insert(new List<Account>{ new Account(Name = 'j') }, new Database.DmlOptions());
+System.debug('Database.insert twice: statements=' + (Limits.getDmlStatements() - s0) + ' rows=' + (Limits.getDmlRows() - r0));
+Integer q1 = Limits.getQueries();
+List<Account> hit = [SELECT Id FROM Account WHERE Name IN :new List<String>{ 'i', 'j' }];
+System.debug('bound list: queries=' + (Limits.getQueries() - q1) + ' size=' + hit.size());

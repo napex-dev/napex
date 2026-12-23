@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "with children {\"attributes\":{\"type\":\"Sb_Parent__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Parent__c/ID\"},\"Name\":\"Jsc Parent\",\"Id\":\"ID\",\"Children__r\":{\"totalSize\":2,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"Parent__c\":\"ID\",\"Id\":\"ID\"},{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"Parent__c\":\"ID\",\"Id\":\"ID\"}]}}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "no children {\"attributes\":{\"type\":\"Sb_Parent__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Parent__c/ID\"},\"Name\":\"Jsc Empty\",\"Id\":\"ID\"}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "pretty {\n  \"attributes\" : {\n    \"type\" : \"Sb_Parent__c\",\n    \"url\" : \"/services/data/v68.0/sobjects/Sb_Parent__c/ID\"\n  },\n  \"Name\" : \"Jsc Parent\",\n  \"Id\" : \"ID\",\n  \"Children__r\" : {\n    \"totalSize\" : 2,\n    \"done\" : true,\n    \"records\" : [ {\n      \"attributes\" : {\n        \"type\" : \"Sb_Child__c\",\n        \"url\" : \"/services/data/v68.0/sobjects/Sb_Child__c/ID\"\n      },\n      \"Parent__c\" : \"ID\",\n      \"Id\" : \"ID\"\n    }, {\n      \"attributes\" : {\n        \"type\" : \"Sb_Child__c\",\n        \"url\" : \"/services/data/v68.0/sobjects/Sb_Child__c/ID\"\n      },\n      \"Parent__c\" : \"ID\",\n      \"Id\" : \"ID\"\n    } ]\n  }\n}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "suppress nulls {\"attributes\":{\"type\":\"Sb_Parent__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Parent__c/ID\"},\"Name\":\"Jsc Parent\",\"Id\":\"ID\",\"Children__r\":{\"totalSize\":2,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"Parent__c\":\"ID\",\"Id\":\"ID\"},{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"Parent__c\":\"ID\",\"Id\":\"ID\"}]}}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "child count 2"
+    }
+  ],
+  "exception": null
+}

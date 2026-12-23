@@ -1,0 +1,17 @@
+List<String> xs = new List<String>{'a', 'b', 'c'};
+System.debug(xs[0]);
+xs[1] = 'B';
+System.debug(xs);
+xs[2] += '!';
+System.debug(xs);
+List<Integer> ns = new List<Integer>{10, 20};
+ns[0]++;
+++ns[1];
+ns[1] *= 2;
+System.debug(ns);
+Integer i = 1;
+System.debug(ns[i - 1] + ns[i]);
+String[] arr = new String[2];
+arr[0] = 'set';
+System.debug(arr);
+System.debug(arr[1]);

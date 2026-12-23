@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "insertNullBool System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "insertNullLevel System.NullPointerException Argument 3 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "insertListNullLevel System.NullPointerException Argument 3 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upsertNullLevel System.NullPointerException Argument 3 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "deleteNullLevel System.NullPointerException Argument 3 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "insertNullElement System.ListException DML statement found null SObject at position 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "deleteListNullId System.ListException DML statement found null SObject at position 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "updateNull System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "insertNullList System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "updateNoId System.DmlException Update failed. First exception on row 0; first error: MISSING_ARGUMENT, Id not specified in an update call: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "deleteNoId System.ListException Invalid id at index 0: null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "mixed ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "duplicates System.ListException Before Insert or Upsert list must not have two identically equal elements"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "upsertNullList System.NullPointerException Attempted to upsert a null list"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "deleteNullRecord System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "bothNull System.NullPointerException Argument 3 cannot be null"
+    }
+  ],
+  "exception": null
+}

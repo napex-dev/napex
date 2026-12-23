@@ -1,0 +1,27 @@
+public class Item { public String name; public Integer count; public Date day; public Item child; public List<String> tags; }
+Map<String, Object> m = new Map<String, Object>{ 'b' => 1, 'a' => 2, 'z' => 3, 'm' => 4, 'k' => Datetime.newInstanceGmt(2024, 3, 9, 14, 5, 7), 'd' => Date.newInstance(2024, 1, 2), 't' => Time.newInstance(1, 2, 3, 4) };
+JSONGenerator g = JSON.createGenerator(false);
+g.writeObject(m);
+System.debug(g.getAsString());
+System.debug(JSON.serialize(m));
+Item i = new Item();
+i.name = 'n'; i.count = 3; i.day = Date.newInstance(2024, 1, 2); i.child = new Item(); i.child.name = 'c'; i.tags = new List<String>{ 'x', 'y' };
+JSONGenerator h = JSON.createGenerator(false);
+h.writeObject(i);
+System.debug(h.getAsString());
+System.debug(JSON.serialize(i));
+JSONGenerator p = JSON.createGenerator(true);
+p.writeStartObject();
+p.writeObjectField('item', i);
+p.writeObjectField('dt', Datetime.newInstanceGmt(2024, 3, 9, 14, 5, 7));
+p.writeObjectField('list', new List<Object>{ Datetime.newInstanceGmt(2024, 3, 9, 14, 5, 7), new Account(Name = 'A', Phone = '1'), new Map<String, Object>{ 'q' => 1, 'p' => 2 } });
+p.writeEndObject();
+System.debug(p.getAsString());
+JSONGenerator s = JSON.createGenerator(false);
+s.writeObject(new Account(Name = 'A', Phone = '1', Industry = 'Energy'));
+System.debug(s.getAsString());
+System.debug(JSON.serialize(new Account(Name = 'A', Phone = '1', Industry = 'Energy')));
+JSONGenerator t = JSON.createGenerator(false);
+t.writeObject(new Set<Integer>{ 3, 1, 2 });
+t.writeObject(new Map<Integer, String>{ 2 => 'b', 1 => 'a' });
+System.debug(t.getAsString());

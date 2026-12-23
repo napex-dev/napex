@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "before used=0"
+    }
+  ],
+  "exception": {
+    "type": "System.LimitException",
+    "message": "Too many DML rows: 10001",
+    "line": 5
+  }
+}

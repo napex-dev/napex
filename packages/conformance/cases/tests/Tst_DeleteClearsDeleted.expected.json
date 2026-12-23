@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "lookupOfARecordInTheRecycleBin",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: held false; child back false; parent back true",
+      "stackTrace": "Class.Tst_DeleteClearsDeleted.lookupOfARecordInTheRecycleBin: line 17, column 1"
+    }
+  ]
+}

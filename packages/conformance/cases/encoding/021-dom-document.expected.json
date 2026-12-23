@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "root Package ns http://soap.sforce.com/2006/04/metadata type ELEMENT"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "children 9 elements 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "child types text [\n    \n    \n    \n  ] elements 3 attrs 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "child version text [68.0] elements 0 attrs 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "child empty text [] elements 0 attrs 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "types found true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "member members = A & B"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "member members = C"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "member name = CustomMetadata"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "version text 68.0 id v1 attr key id value v1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "parent Package"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "node types ELEMENT TEXT"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "xml <?xml version=\"1.0\" encoding=\"UTF-8\"?><Package xmlns=\"http://soap.sforce.com/2006/04/metadata\">\n  <types>\n    <members>A &amp; B</members>\n    <members>C</members>\n    <name>CustomMetadata</name>\n  </types>\n  <version id=\"v1\" p:x=\"2\" xmlns:p=\"urn:p\">68.0</version>\n  <empty />\n  <!-- note -->\n</Package>"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bad: System.XmlException: Failed to parse XML due to: end tag name </a> must be the same as start tag <b> from line 1 (position: START_TAG seen <a><b></a>... @1:10) "
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "empty root null"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "built <?xml version=\"1.0\" encoding=\"UTF-8\"?><Root><item>one</item><item k=\"v\" /></Root>"
+    }
+  ],
+  "exception": null
+}

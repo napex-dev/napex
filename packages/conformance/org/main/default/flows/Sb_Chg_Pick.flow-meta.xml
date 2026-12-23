@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <formulas>
+        <name>subjectFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;pick:&quot; &amp; {!$Record.Name}</expression>
+    </formulas>
+    <interviewLabel>Sb Chg Pick {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Chg Pick</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>subjectFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Make_Task</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Pick__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Go</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Pick__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>3. Done</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Changed__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

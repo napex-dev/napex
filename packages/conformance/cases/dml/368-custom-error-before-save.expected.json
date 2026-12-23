@@ -1,0 +1,223 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "rec System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Stop Row: note , score 1.5.: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "rec #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop Row: note , score 1.5.] fields () id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "rec trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "rec rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "field System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Note is wrong: [Note__c]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "field #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Note is wrong] fields (Note__c) id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "field trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "field rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "multi System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Score is wrong: [Score__c]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "multi #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "multi trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "multi rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Second element: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Second element] fields () id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_rf System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, First element: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_rf #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [First element] fields () id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_rf trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_rf rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_fr System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Score first: [Score__c]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_fr #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Score first] fields (Score__c) id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_fr trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "next_fr rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "both System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, From flow one: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "both #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "both trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "both rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "trig System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, From flow one: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "trig #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [From flow one] fields () id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "trig trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "trig rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "merge System.DmlException Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, ROW / template of Row: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "merge #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [ROW / template of Row] fields () id null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "merge trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "merge rows 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update rec System.DmlException Update failed. First exception on row 0 with id a0XHF000001d1252AA; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Stop Up: note old, score .: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update rec #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop Up: note old, score .] fields () id set"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update rec trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update multi System.DmlException Update failed. First exception on row 0 with id a0XHF000001d1252AA; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Score is wrong: [Score__c]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update multi #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) id set"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update multi trace "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "stored plain"
+    }
+  ],
+  "exception": null
+}

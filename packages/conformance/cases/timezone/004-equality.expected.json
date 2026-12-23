@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen') == TimeZone.getTimeZone('Europe/Copenhagen') = false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').equals(TimeZone.getTimeZone('Europe/Copenhagen')) = false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').equals(TimeZone.getTimeZone('Europe/Paris')) = false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Set<TimeZone>{TimeZone.getTimeZone('Europe/Copenhagen'), TimeZone.getTimeZone('Europe/Copenhagen')}.size() = 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "String.valueOf(TimeZone.getTimeZone('Asia/Tokyo')) = Asia/Tokyo"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "JSON.serialize(TimeZone.getTimeZone('Asia/Tokyo')) = System.JSONException: Type unsupported in JSON: sun.util.calendar.ZoneInfo"
+    }
+  ],
+  "exception": null
+}

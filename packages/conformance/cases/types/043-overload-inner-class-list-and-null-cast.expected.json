@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "adds (items 2, names 1, items 0, names 0, name plain)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "cast null record null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "cast null SObject record null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "cast null list records null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "cast null list of Account records null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "record record set"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "list records 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "integer count 3"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "task a: false 1 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [Status] | (Status)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "task b: false 1 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [Status, Priority] | (Status, Priority)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "task c: false 1 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [Priority] | (Priority)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=false path=false data=false: 2 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [Title] | (Title) ;; INVALID_ARGUMENT_TYPE | The argument is null or invalid. | ()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=true path=false data=false: 1 error(s): FIELD_INTEGRITY_EXCEPTION | One of these fields must be set: PathOnClient, ContentUrl. | ()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=false path=true data=false: 1 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [VersionData] | (VersionData)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=true path=true data=false: 1 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [VersionData] | (VersionData)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=false path=false data=true: 2 error(s): REQUIRED_FIELD_MISSING | Required fields are missing: [Title] | (Title) ;; INVALID_ARGUMENT_TYPE | The argument is null or invalid. | ()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=true path=false data=true: 1 error(s): FIELD_INTEGRITY_EXCEPTION | One of these fields must be set: PathOnClient, ContentUrl. | ()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=false path=true data=true: saved, title file, path folder/file.txt"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "version title=true path=true data=true: saved, title Named, path folder/file.txt"
+    }
+  ],
+  "exception": null
+}

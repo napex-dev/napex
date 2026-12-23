@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone(null) = System.NullPointerException: Script-thrown exception"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('') = GMT"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone(' ') = GMT"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Nowhere/Land') = GMT"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Nowhere/Land').getID() = GMT"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Nowhere/Land').getDisplayName() = (GMT+00:00) Greenwich Mean Time (GMT)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(null) = System.NullPointerException: Null argument for TimeZone.getOffset()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').equals(null) = false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').equals('Europe/Copenhagen') = false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT+99').getID() = GMT"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT+').getID() = GMT"
+    }
+  ],
+  "exception": null
+}

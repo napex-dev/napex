@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "from defaults 7"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "from instance 7"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "from a new record null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "from user 7"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "from object: System.TypeException: Invalid conversion from runtime type Decimal to Integer"
+    }
+  ],
+  "exception": null
+}

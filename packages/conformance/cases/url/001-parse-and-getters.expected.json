@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e') = https://u:p@a.com:8080/b/c?d=1#e"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getProtocol() = https"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getHost() = a.com"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getPort() = 8080"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getDefaultPort() = 443"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getPath() = /b/c"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getQuery() = d=1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getRef() = e"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getFile() = /b/c?d=1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getAuthority() = u:p@a.com:8080"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').getUserInfo() = u:p"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "new Url('https://u:p@a.com:8080/b/c?d=1#e').toExternalForm() = https://u:p@a.com:8080/b/c?d=1#e"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getPort() = -1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getDefaultPort() = 80"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getPath() = "
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getFile() = "
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getQuery() = null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getRef() = null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getUserInfo() = null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "new Url('http://a.com').getAuthority() = a.com"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com').getDefaultPort() = 443"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "new Url('ftp://a.com/x').getDefaultPort() = 21"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "new Url('HTTPS://A.COM/X').toString() = HTTPS://A.COM/X"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "new Url('HTTPS://A.COM/X').getProtocol() = HTTPS"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b?').getQuery() = "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b#').getRef() = "
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com:80') = https://a.com:80"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "new Url('file:///tmp/x').getHost() = "
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "new Url('mailto:a@b.com').getProtocol() = mailto"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "new Url('https://a.com/b c') = System.StringException: Illegal character in path at index 15: https://a.com/b c"
+    }
+  ],
+  "exception": null
+}

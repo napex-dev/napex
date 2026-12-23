@@ -1,0 +1,23 @@
+List<String> out = new List<String>();
+Map<Id, Account> m = new Map<Id, Account>();
+Account noId = new Account(Name = 'NoId');
+m.putAll(new List<Account>{ noId });
+out.add('size ' + m.size() + ' keys ' + m.keySet());
+out.add('containsKey(null) ' + m.containsKey(null));
+out.add('get(null) ' + m.get(null));
+out.add('values ' + m.values().size());
+Account other = new Account(Name = 'Other');
+m.put(null, other);
+out.add('after put(null) size ' + m.size() + ' containsKey ' + m.containsKey(null) + ' get ' + (m.get(null) == other) + ' ' + m.get(null)?.Name);
+Map<Id, Account> fresh = new Map<Id, Account>();
+fresh.put(null, other);
+out.add('fresh put(null) ' + fresh.size() + ' ' + fresh.containsKey(null) + ' ' + fresh.get(null)?.Name);
+out.add('remove(null) ' + fresh.remove(null)?.Name + ' ' + fresh.size());
+Map<Id, Account> two = new Map<Id, Account>();
+two.putAll(new List<Account>{ new Account(Name = 'A'), new Account(Name = 'B') });
+out.add('two null ids ' + two.size() + ' ' + two.get(null)?.Name);
+Map<Id, Sb_Parent__c> pm = new Map<Id, Sb_Parent__c>();
+pm.putAll(new List<Sb_Parent__c>{ new Sb_Parent__c(Name = 'P') });
+out.add('custom ' + pm.size() + ' ' + pm.containsKey(null) + ' ' + pm.get(null)?.Name);
+try { Map<Id, Account> viaCtor = new Map<Id, Account>(new List<Account>{ new Account(Name = 'C') }); out.add('ctor ' + viaCtor.size()); } catch (Exception e) { out.add('ctor ' + e.getTypeName() + ' ' + e.getMessage()); }
+for (String s : out) System.debug(s);

@@ -1,0 +1,85 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "deleteNullId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.deleteNullId: line 67, column 1"
+    },
+    {
+      "name": "dmlThenSavepointThenRollbackInStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException All active Savepoints must be released before making callouts.",
+      "stackTrace": "Class.Tst_HttpDml.dmlThenSavepointThenRollbackInStartTest: line 86, column 1"
+    },
+    {
+      "name": "duplicateListInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.duplicateListInsert: line 60, column 1"
+    },
+    {
+      "name": "emptyListDatabaseInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent",
+      "stackTrace": "Class.Tst_HttpDml.emptyListDatabaseInsert: line 31, column 1"
+    },
+    {
+      "name": "emptyListInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent",
+      "stackTrace": "Class.Tst_HttpDml.emptyListInsert: line 24, column 1"
+    },
+    {
+      "name": "failedPartialInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.failedPartialInsert: line 52, column 1"
+    },
+    {
+      "name": "insertNull",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent",
+      "stackTrace": "Class.Tst_HttpDml.insertNull: line 38, column 1"
+    },
+    {
+      "name": "insertNullList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent",
+      "stackTrace": "Class.Tst_HttpDml.insertNullList: line 45, column 1"
+    },
+    {
+      "name": "insertSavepointInsertRollback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.insertSavepointInsertRollback: line 113, column 1"
+    },
+    {
+      "name": "insertThenSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.insertThenSavepoint: line 95, column 1"
+    },
+    {
+      "name": "rollbackAfterDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.rollbackAfterDml: line 76, column 1"
+    },
+    {
+      "name": "savepointRollbackNoDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException All active Savepoints must be released before making callouts.",
+      "stackTrace": "Class.Tst_HttpDml.savepointRollbackNoDml: line 121, column 1"
+    },
+    {
+      "name": "savepointThenInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_HttpDml.savepointThenInsert: line 103, column 1"
+    }
+  ]
+}

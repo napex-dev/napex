@@ -1,0 +1,11 @@
+insert new List<Account>{ new Account(Name = 'a'), new Account(Name = 'b'), new Account(Name = 'c') };
+System.debug('before rows=' + Limits.getQueryLocatorRows() + ' of ' + Limits.getLimitQueryLocatorRows());
+System.debug('before queries=' + Limits.getQueries() + ' queryRows=' + Limits.getQueryRows());
+Database.QueryLocator ql = Database.getQueryLocator('SELECT Id FROM Account');
+System.debug('after rows=' + Limits.getQueryLocatorRows() + ' of ' + Limits.getLimitQueryLocatorRows());
+System.debug('after queries=' + Limits.getQueries() + ' queryRows=' + Limits.getQueryRows());
+Database.QueryLocator ql2 = Database.getQueryLocator([SELECT Id FROM Account WHERE Name = 'a']);
+System.debug('after static rows=' + Limits.getQueryLocatorRows());
+System.debug('after static queries=' + Limits.getQueries() + ' queryRows=' + Limits.getQueryRows());
+Database.QueryLocator ql3 = Database.getQueryLocator('SELECT Id FROM Account WHERE Name = \'zzz\'');
+System.debug('after empty rows=' + Limits.getQueryLocatorRows());

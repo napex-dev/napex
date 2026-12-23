@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "removeAll set true {001000000000001AAA, 001000000000003AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "removeAll none false {001000000000001AAA, 001000000000003AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "removeAll empty false {001000000000001AAA, 001000000000003AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "removeAll list true {001000000000003AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "removeAll keySet true {001000000000002AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "retainAll true {001000000000001AAA, 001000000000003AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "containsAll true false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "addAll true {001000000000001AAA, 001000000000002AAA, 001000000000003AAA}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "removeAll null System.NullPointerException Argument 1 cannot be null"
+    }
+  ],
+  "exception": null
+}

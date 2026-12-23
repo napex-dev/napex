@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2024,1,1)) = 3600000"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2024,7,1)) = 7200000"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2024,3,31,0,59,59)) = 3600000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2024,3,31,1,0,0)) = 7200000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2024,10,27,0,59,59)) = 7200000"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2024,10,27,1,0,0)) = 3600000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('America/New_York').getOffset(Datetime.newInstanceGmt(2024,1,1)) = -18000000"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('America/New_York').getOffset(Datetime.newInstanceGmt(2024,7,1)) = -14400000"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Asia/Kolkata').getOffset(Datetime.newInstanceGmt(2024,1,1)) = 19800000"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Asia/Kathmandu').getOffset(Datetime.newInstanceGmt(2024,1,1)) = 20700000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Australia/Sydney').getOffset(Datetime.newInstanceGmt(2024,1,1)) = 39600000"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Australia/Sydney').getOffset(Datetime.newInstanceGmt(2024,7,1)) = 36000000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT').getOffset(Datetime.newInstanceGmt(2024,7,1)) = 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT+05:30').getOffset(Datetime.newInstanceGmt(2024,7,1)) = 19800000"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT-8').getOffset(Datetime.newInstanceGmt(2024,7,1)) = -28800000"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(1900,1,1)) = 3600000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(1970,1,1)) = 3600000"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstanceGmt(2099,7,1)) = 7200000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getOffset(Datetime.newInstance(2024,7,1)) = 7200000"
+    }
+  ],
+  "exception": null
+}

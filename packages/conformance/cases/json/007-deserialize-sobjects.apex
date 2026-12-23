@@ -1,0 +1,15 @@
+Account a = (Account) JSON.deserialize('{"Name": "x", "NumberOfEmployees": 3}', Account.class);
+System.debug(a);
+Account b = (Account) JSON.deserialize('{"attributes": {"type": "Account"}, "Name": "y"}', Account.class);
+System.debug(b);
+Contact c = (Contact) JSON.deserialize('{"LastName": "L", "Account": {"Name": "p"}}', Contact.class);
+System.debug(c.Account.Name);
+Account withKids = (Account) JSON.deserialize('{"Name": "k", "Contacts": {"totalSize": 1, "done": true, "records": [{"LastName": "c1"}]}}', Account.class);
+System.debug(withKids.Contacts.size() + ' ' + withKids.Contacts[0].LastName);
+List<Account> accs = (List<Account>) JSON.deserialize('[{"Name": "1"}, {"Name": "2"}]', List<Account>.class);
+System.debug(accs);
+SObject s = (SObject) JSON.deserialize('{"Name": "z"}', Type.forName('Account'));
+System.debug(s);
+Account roundTrip = (Account) JSON.deserialize(JSON.serialize(new Account(Name = 'r', NumberOfEmployees = 4)), Account.class);
+System.debug(roundTrip);
+System.debug(roundTrip.getPopulatedFieldsAsMap().keySet());

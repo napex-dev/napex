@@ -1,0 +1,14 @@
+Sb_Parent__c p = new Sb_Parent__c(Name = 'P', Score__c = 9);
+insert p;
+Sb_Formula__c f = new Sb_Formula__c(Name = 'x', Amount__c = 2, Rate__c = 5, Note__c = 'hey', Parent__c = p.Id);
+System.debug(f.Total__c);
+List<FormulaRecalcResult> results = Formula.recalculateFormulas(new List<Sb_Formula__c>{ f });
+System.debug(results.size());
+System.debug(results[0].isSuccess());
+System.debug(results[0].getErrors());
+System.debug(f.Total__c);
+System.debug(f.ParentScore__c);
+System.debug(f.Reversed__c);
+System.debug(f.HasNote__c);
+System.debug(f.Due__c);
+System.debug(f);

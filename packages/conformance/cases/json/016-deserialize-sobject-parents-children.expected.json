@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "p o"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2 t"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{Contacts, Name}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Account:{}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Account:{}"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: QueryResult must start with '{'"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: QueryResult must start with '{'"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ok {\"Name\": \"k\", \"Contacts\": {\"totalSize\": 1}} Account:{Name=k}"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: Records must start with '['"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: The value provided for foreign key reference Account is not a nested SObject"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: The value provided for foreign key reference Account is not a nested SObject"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.JSONException: Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row"
+    }
+  ],
+  "exception": null
+}

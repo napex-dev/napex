@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "dailyAtSeven",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 0 7 * * ? state WAITING times 0 prev null nextIsFuture true localHourMin 07:00:00 withinMonth true",
+      "stackTrace": "External entry point\nClass.Tst_CronNextFire.dailyAtSeven: line 28, column 1"
+    },
+    {
+      "name": "lastDayOfMonth",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 30 23 L * ? state WAITING times 0 prev null nextIsFuture true localHourMin 23:30:00 firstOfMonth false lastOfMonth true withinMonth true",
+      "stackTrace": "External entry point\nClass.Tst_CronNextFire.lastDayOfMonth: line 33, column 1"
+    },
+    {
+      "name": "monthlyOnTheFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 0 9 1 * ? * state WAITING times 0 prev null nextIsFuture true localHourMin 09:00:00 firstOfMonth true lastOfMonth false withinMonth true",
+      "stackTrace": "External entry point\nClass.Tst_CronNextFire.monthlyOnTheFirst: line 23, column 1"
+    },
+    {
+      "name": "weekdaysOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 0 12 ? * MON-FRI state WAITING times 0 prev null nextIsFuture true localHourMin 12:00:00 withinMonth true weekday true",
+      "stackTrace": "External entry point\nClass.Tst_CronNextFire.weekdaysOnly: line 40, column 1"
+    }
+  ]
+}

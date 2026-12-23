@@ -1,0 +1,233 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_NOTEQUAL/null/4.00/A/false, OP_NOTEQUAL/null/5.00/A/false, OP_NOTEQUAL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_NOTEQUAL/null/4.00/A/false, OP_NOTEQUAL/null/5.00/A/false, OP_NOTEQUAL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_NOTEQUAL/null/4.00/C/false, OP_NOTEQUAL/null/null/C/false) old=(OP_NOTEQUAL/null/4.00/A/false, OP_NOTEQUAL/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_NOTEQUAL/null/4.00/C/false, OP_NOTEQUAL/null/null/C/false) old=(OP_NOTEQUAL/null/4.00/A/false, OP_NOTEQUAL/null/null/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "notEqual 5: 4|null|false -> C; 5|null|false -> A; null|null|false -> C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_LESSTHAN/null/4.00/A/false, OP_LESSTHAN/null/5.00/A/false, OP_LESSTHAN/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_LESSTHAN/null/4.00/A/false, OP_LESSTHAN/null/5.00/A/false, OP_LESSTHAN/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_LESSTHAN/null/4.00/C/false, OP_LESSTHAN/null/null/C/false) old=(OP_LESSTHAN/null/4.00/A/false, OP_LESSTHAN/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_LESSTHAN/null/4.00/C/false, OP_LESSTHAN/null/null/C/false) old=(OP_LESSTHAN/null/4.00/A/false, OP_LESSTHAN/null/null/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lessThan 5: 4|null|false -> C; 5|null|false -> A; null|null|false -> C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_LESSOREQUAL/null/5.00/A/false, OP_LESSOREQUAL/null/6.00/A/false, OP_LESSOREQUAL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_LESSOREQUAL/null/5.00/A/false, OP_LESSOREQUAL/null/6.00/A/false, OP_LESSOREQUAL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_LESSOREQUAL/null/5.00/C/false, OP_LESSOREQUAL/null/null/C/false) old=(OP_LESSOREQUAL/null/5.00/A/false, OP_LESSOREQUAL/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_LESSOREQUAL/null/5.00/C/false, OP_LESSOREQUAL/null/null/C/false) old=(OP_LESSOREQUAL/null/5.00/A/false, OP_LESSOREQUAL/null/null/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lessOrEqual 5: 5|null|false -> C; 6|null|false -> A; null|null|false -> C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_GREATERTHAN/null/5.00/A/false, OP_GREATERTHAN/null/5.01/A/false, OP_GREATERTHAN/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_GREATERTHAN/null/5.00/A/false, OP_GREATERTHAN/null/5.01/A/false, OP_GREATERTHAN/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_GREATERTHAN/null/5.01/C/false) old=(OP_GREATERTHAN/null/5.01/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_GREATERTHAN/null/5.01/C/false) old=(OP_GREATERTHAN/null/5.01/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "greaterThan 5: 5|null|false -> A; 5.01|null|false -> C; null|null|false -> A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_CONTAINS/xxabxx/null/A/false, OP_CONTAINS/xxABxx/null/A/false, OP_CONTAINS/a b/null/A/false, OP_CONTAINS/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_CONTAINS/xxabxx/null/A/false, OP_CONTAINS/xxABxx/null/A/false, OP_CONTAINS/a b/null/A/false, OP_CONTAINS/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_CONTAINS/xxabxx/null/C/false, OP_CONTAINS/xxABxx/null/C/false) old=(OP_CONTAINS/xxabxx/null/A/false, OP_CONTAINS/xxABxx/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_CONTAINS/xxabxx/null/C/false, OP_CONTAINS/xxABxx/null/C/false) old=(OP_CONTAINS/xxabxx/null/A/false, OP_CONTAINS/xxABxx/null/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "contains ab: null|xxabxx|false -> C; null|xxABxx|false -> C; null|a b|false -> A; null|null|false -> A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_NOTCONTAIN/xxabxx/null/A/false, OP_NOTCONTAIN/xxAB/null/A/false, OP_NOTCONTAIN/zz/null/A/false, OP_NOTCONTAIN/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_NOTCONTAIN/xxabxx/null/A/false, OP_NOTCONTAIN/xxAB/null/A/false, OP_NOTCONTAIN/zz/null/A/false, OP_NOTCONTAIN/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_NOTCONTAIN/zz/null/C/false, OP_NOTCONTAIN/null/null/C/false) old=(OP_NOTCONTAIN/zz/null/A/false, OP_NOTCONTAIN/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_NOTCONTAIN/zz/null/C/false, OP_NOTCONTAIN/null/null/C/false) old=(OP_NOTCONTAIN/zz/null/A/false, OP_NOTCONTAIN/null/null/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "notContain ab: null|xxabxx|false -> A; null|xxAB|false -> A; null|zz|false -> C; null|null|false -> C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_EQUALSTEXT/Abc/null/A/false, OP_EQUALSTEXT/abc/null/A/false, OP_EQUALSTEXT/Abc/null/A/false, OP_EQUALSTEXT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_EQUALSTEXT/Abc/null/A/false, OP_EQUALSTEXT/abc/null/A/false, OP_EQUALSTEXT/Abc/null/A/false, OP_EQUALSTEXT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_EQUALSTEXT/Abc/null/C/false, OP_EQUALSTEXT/abc/null/C/false, OP_EQUALSTEXT/Abc/null/C/false) old=(OP_EQUALSTEXT/Abc/null/A/false, OP_EQUALSTEXT/abc/null/A/false, OP_EQUALSTEXT/Abc/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_EQUALSTEXT/Abc/null/C/false, OP_EQUALSTEXT/abc/null/C/false, OP_EQUALSTEXT/Abc/null/C/false) old=(OP_EQUALSTEXT/Abc/null/A/false, OP_EQUALSTEXT/abc/null/A/false, OP_EQUALSTEXT/Abc/null/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "equals Abc: null|Abc|false -> C; null|abc|false -> C; null|Abc |false -> C; null|null|false -> A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_EQUALSNUMBER/null/5.00/A/false, OP_EQUALSNUMBER/null/5.01/A/false, OP_EQUALSNUMBER/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_EQUALSNUMBER/null/5.00/A/false, OP_EQUALSNUMBER/null/5.01/A/false, OP_EQUALSNUMBER/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_EQUALSNUMBER/null/5.00/C/false) old=(OP_EQUALSNUMBER/null/5.00/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_EQUALSNUMBER/null/5.00/C/false) old=(OP_EQUALSNUMBER/null/5.00/A/false)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "equals number 5: 5|null|false -> C; 5.01|null|false -> A; null|null|false -> A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OP_EQUALSFLAG/null/null/A/true, OP_EQUALSFLAG/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OP_EQUALSFLAG/null/null/A/true, OP_EQUALSFLAG/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OP_EQUALSFLAG/null/null/C/true) old=(OP_EQUALSFLAG/null/null/A/true)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OP_EQUALSFLAG/null/null/C/true) old=(OP_EQUALSFLAG/null/null/A/true)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "equals checkbox true: null|null|true -> C; null|null|false -> A"
+    }
+  ],
+  "exception": null
+}

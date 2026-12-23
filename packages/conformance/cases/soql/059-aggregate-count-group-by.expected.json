@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.UnexpectedException",
+    "message": "COUNT() cannot be used with GROUP BY - use COUNT(Id) instead",
+    "line": 3
+  }
+}

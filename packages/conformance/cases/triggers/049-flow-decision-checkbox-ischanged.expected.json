@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "A a flag=false branch=false seen=same"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "A b flag=true branch=true seen=same"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "B refused INVALID_TYPE_ON_FIELD_IN_RECORD Flag: value not of required type: "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "C case only a flag=false branch=false seen=same"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "D changed a flag=false branch=false seen=changed"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "E renamed a2 flag=false branch=false seen=same"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "F b unflagged b flag=false branch=false seen=same"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "G refused INVALID_TYPE_ON_FIELD_IN_RECORD Flag: value not of required type:  (Flag__c)"
+    }
+  ],
+  "exception": null
+}

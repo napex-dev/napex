@@ -1,0 +1,16 @@
+List<Integer> l = new List<Integer>{ 3, 1, 2, 5, 4 };
+l.sort(new Stb_Cmp());
+System.debug(l);
+List<Integer> e = new List<Integer>();
+Stb_Cmp c = new Stb_Cmp();
+e.sort(c);
+System.debug(e + ' ' + c.calls);
+List<Integer> one = new List<Integer>{ 1 };
+one.sort(c);
+System.debug(one + ' ' + c.calls);
+List<Integer> withNulls = new List<Integer>{ 3, null, 1, null, 2 };
+withNulls.sort(new Stb_Cmp());
+System.debug(withNulls);
+List<String> s = new List<String>{ 'ccc', 'a', 'bb', 'dd', 'e' };
+s.sort(new Stb_StrCmp());
+System.debug(s);

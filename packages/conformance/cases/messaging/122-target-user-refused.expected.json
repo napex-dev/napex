@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "a user without a body -> false (Messaging.SendEmailError[getMessage=Email body is required.;getStatusCode=REQUIRED_FIELD_MISSING;getTargetObjectId=005HF000006Z2LFYA0;])"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "b contact without an address -> false (Messaging.SendEmailError[getMessage=The target object's email address \"null\" is not valid;getStatusCode=INVALID_EMAIL_ADDRESS;getTargetObjectId=003HF00000LprxZYAR;])"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "c account as target -> false (Messaging.SendEmailError[getMessage=Only User, Contact, Lead, or Person objects are allowed for targetObjectId: 001HF00000QrSOR.;getStatusCode=INVALID_TYPE_FOR_OPERATION;getTargetObjectId=001HF00000QrSORYA3;])"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "d user not treated as recipient -> false (Messaging.SendEmailError[getMessage=Add a recipient (To, CC, or BCC) to send an email.;getStatusCode=REQUIRED_FIELD_MISSING;getTargetObjectId=005HF000006Z2LFYA0;])"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "e user with default save as activity -> false (Messaging.SendEmailError[getMessage=saveAsActivity must be false when sending mail to users.;getStatusCode=INVALID_SAVE_AS_ACTIVITY_FLAG;getTargetObjectId=005HF000006Z2LFYA0;])"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "f user with a whatId -> true ()"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "g contact with default save as activity -> false (Messaging.SendEmailError[getMessage=The target object's email address \"null\" is not valid;getStatusCode=INVALID_EMAIL_ADDRESS;getTargetObjectId=003HF00000LprxZYAR;])"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "invocations 7"
+    }
+  ],
+  "exception": null
+}

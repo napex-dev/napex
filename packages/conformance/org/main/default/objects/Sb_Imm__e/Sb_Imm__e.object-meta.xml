@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Platform event that publishes immediately, for the publish immediately counter (cases/limits/017). No trigger, no other case uses it.</description>
+    <eventType>HighVolume</eventType>
+    <label>Sb Imm</label>
+    <pluralLabel>Sb Imms</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "A null null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "B true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "C PUT"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "D 404"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "E {X=y}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "F null null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "G System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "H System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "I null"
+    }
+  ],
+  "exception": null
+}

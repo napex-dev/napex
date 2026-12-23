@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1 Sb_al acc Energy true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account:{Id=ID, Name=Sb_al acc, Industry=Energy}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_al a Sb_al acc"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_al b Sb_al acc"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_al c null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Sb_al b Sb_al acc"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Sb_al a Sb_al acc"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lookup name Sb_al a Sb_al acc"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "1 Account:{Name=Sb_al acc, Id=ID}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "1 Account:{Name=Sb_al acc, Id=ID}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "1 Account:{Name=Sb_al acc, Id=ID}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "2 Contact:{Id=ID, AccountId=ID}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "1 Contact:{Name=Sb_al a, Id=ID}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "1 Contact:{AccountId=ID, Id=ID}"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "default aliases count from the first unaliased aggregate"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Energy"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "30.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "20"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "10"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AggregateResult:{Industry=Energy, expr0=2, total=30.0, expr1=20, expr2=10}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "populated fields"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(Industry, expr0, total, expr1, expr2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "30.0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "alias case"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "30.0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Energy"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "alias on group field value"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "AggregateResult:{n=2}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "alias same as field"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "missing alias"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "System.SObjectException / Invalid field nope for AggregateResult"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.SObjectException / Invalid field expr9 for AggregateResult"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "System.NullPointerException / Argument cannot be null."
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "typed access"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "30.0 2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "20"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "unaliased group by function in alias"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Energy"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "System.SObjectException / Invalid field Industry for AggregateResult"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "AggregateResult:{ind=Energy, expr0=2}"
+    }
+  ],
+  "exception": null
+}

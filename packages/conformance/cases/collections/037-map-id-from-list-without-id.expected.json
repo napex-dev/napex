@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.ListException / Row with null Id at index: 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.ListException / Row with null Id at index: 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.ListException / Row with null Id at index: 1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.ListException / Null row at index: 0"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Sb_Rule_Name</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Sb Rule Name</label>
+        <sharedTo>
+            <group>Sb_ShRuleTo</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Name</field>
+            <operation>startsWith</operation>
+            <value>rule</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Sb_Rule_Owner</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Sb Rule Owner</label>
+        <sharedTo>
+            <group>Sb_ShRuleTo</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>Sb_ShRuleFrom</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sb ShareViewAllData</label>
+    <description>Read, create, edit and delete Sb_Private__c, with the user permission View All Data (cases tests/Tst_Sharing). Not assigned to the running user.</description>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_Private__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewAllData</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewDataLeakageEvents</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewEventLogFiles</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewPlatformEvents</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewPublicDashboards</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewPublicReports</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewRoles</name></userPermissions>
+    <userPermissions><enabled>true</enabled><name>ViewSetup</name></userPermissions>
+</PermissionSet>

@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ACC BEFORE_INSERT (name=Biz A person=false id=false contact=false, name=null person=true id=false contact=false, name=Biz B person=false id=false contact=false, name=null person=true id=false contact=false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ACC AFTER_INSERT (name=Biz A person=false id=true contact=false, name=null person=true id=true contact=true, name=Biz B person=false id=true contact=false, name=null person=true id=true contact=true)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "statements=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "row 0: person=false contact=false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "row 1: person=true contact=true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "row 2: person=false contact=false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "row 3: person=true contact=true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "contacts 2"
+    }
+  ],
+  "exception": null
+}

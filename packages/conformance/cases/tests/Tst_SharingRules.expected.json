@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aboveTheGroup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 to (in the target group) sees (by source) | 2 boss (above to) sees ()",
+      "stackTrace": "External entry point\nClass.Tst_SharingRules.aboveTheGroup: line 45, column 1"
+    },
+    {
+      "name": "criteriaProbe",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 to sees () | 2 to after update sees () | 3 to after stopTest sees ()",
+      "stackTrace": "External entry point\nClass.Tst_SharingRules.criteriaProbe: line 64, column 1"
+    },
+    {
+      "name": "rules",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 to sees (owned by from) with 1 | 2 to update criteria record System.DmlException Update failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id>: [] | other System.DmlException Update failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id>: [] | 3 to update owner-rule record ok | 4 none sees () | 5 owner-group member sees (changed) | 6 to after rename sees (changed)",
+      "stackTrace": "External entry point\nClass.Tst_SharingRules.rules: line 92, column 1"
+    }
+  ]
+}

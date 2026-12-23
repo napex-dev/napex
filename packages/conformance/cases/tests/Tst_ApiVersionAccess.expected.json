@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "deletesAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 own ok | 2 System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 3 without sharing ok | 4 with sharing System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.deletesAt53: line 74, column 1"
+    },
+    {
+      "name": "deletesWithCustomPermissionAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 own ok | 2 System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 3 without sharing ok | 4 with sharing System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.deletesWithCustomPermissionAt53: line 97, column 1"
+    },
+    {
+      "name": "deletesWithPermissionAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 own ok | 2 System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 3 without sharing ok | 4 with sharing System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.deletesWithPermissionAt53: line 84, column 1"
+    },
+    {
+      "name": "explicitAccessAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 System.QueryException Insufficient permissions: secure query included inaccessible field | 2 System.QueryException Insufficient permissions: secure query included inaccessible field | 3 System.QueryException Insufficient permissions: secure query included inaccessible field | 4 System.SecurityException Access to entity 'Sb_Parent__c' denied | 5 System.QueryException sObject type 'Sb_Parent__c' is not supported | 6 System.NoAccessException No access to entity | 7 locator 33 | 8 count 1",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.explicitAccessAt53: line 53, column 1"
+    },
+    {
+      "name": "explicitFieldAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 System.QueryException Insufficient permissions: secure query included inaccessible field | 2 enforced object 1 | 3 System.QueryException Insufficient permissions: secure query included inaccessible field | 4 System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  | 5 System.QueryException No such column 'State__c' on entity 'Sb_Parent__c' | 6 strip {Sb_Parent__c={State__c}} | 7 locator 33 | 8 count 1",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.explicitFieldAt53: line 65, column 1"
+    },
+    {
+      "name": "noAccessAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 query 1 | 2 field 1 | 3 dynamic 1 | 4 standard 1 | 5 System.QueryException sObject type 'Sb_Parent__c' is not supported | 6 insert ok | 7 update ok | 8 database insert ok | 9 System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 10 records 0 | 11 System.DmlException Update failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id>: [] | 12 describe false false | 13 search 1",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.noAccessAt53: line 32, column 1"
+    },
+    {
+      "name": "noAccessAt66",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 query 1 | 2 field 1 | 6 insert ok | 10 records 0",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.noAccessAt66: line 106, column 1"
+    },
+    {
+      "name": "noAccessAt67",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 System.QueryException sObject type 'Sb_Parent__c' is not supported | 2 System.QueryException sObject type 'Sb_Parent__c' is not supported | 6 System.SecurityException Access to entity 'Sb_Parent__c' denied | 10 System.SecurityException Access to entity 'Sb_Private__c' denied",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.noAccessAt67: line 115, column 1"
+    },
+    {
+      "name": "objectWithoutFieldAt53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 query 1 | 2 field 1 | 3 dynamic 1 | 4 standard 1 | 5 System.QueryException No such column 'State__c' on entity 'Sb_Parent__c' | 6 insert ok | 7 update ok | 8 database insert ok | 9 System.DmlException Delete failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: [] | 10 records 0 | 11 System.DmlException Update failed. First exception on row 0 with id <id>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id>: [] | 12 describe true false | 13 search 1",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.objectWithoutFieldAt53: line 45, column 1"
+    },
+    {
+      "name": "plainInTestClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.QueryException | 1 query 1",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.plainInTestClass: line 138, column 1"
+    },
+    {
+      "name": "sharing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: from test: none 0, with 0, without 1 | through 67: none 0, with 0, without 1",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersionAccess.sharing: line 126, column 1"
+    }
+  ]
+}

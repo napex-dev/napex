@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "1 inline: size 1 containsKey false get null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "2 variable: size 1 containsKey false get null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "3 keySet first: keys 1 size 1 containsKey true get A"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "4 values first: values 1 size 1 containsKey true get A"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "5 list variable: size 1 containsKey false get null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "6a custom inline: size 1 containsKey false get null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "6b custom variable: size 1 containsKey false get null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "6c custom keySet first: keys 1 size 1 containsKey true get P"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "6d custom list variable: size 1 containsKey false get null"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "7 inline again: size 1 containsKey false get null"
+    }
+  ],
+  "exception": null
+}

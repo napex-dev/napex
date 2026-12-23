@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "countsAsACallout",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1/100",
+      "stackTrace": "Class.Tst_WebServiceMock.countsAsACallout: line 86, column 1"
+    },
+    {
+      "name": "httpMockDoesNotAnswerAWebService",
+      "outcome": "Fail",
+      "message": "Methods defined as TestMethod do not support Web service callouts",
+      "stackTrace": ""
+    },
+    {
+      "name": "mockGetsTheArguments",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: true|true|ep|sa|rqns|ns|rn|Tst_WebServiceMock.Resp|1 => 1 from mock",
+      "stackTrace": "Class.Tst_WebServiceMock.mockGetsTheArguments: line 33, column 1"
+    },
+    {
+      "name": "mockOfTheWrongKind",
+      "outcome": "Fail",
+      "message": "System.TypeException: Mock object doesn't implement the supplied interface",
+      "stackTrace": "(System Code)\nClass.Tst_WebServiceMock.mockOfTheWrongKind: line 51, column 1"
+    },
+    {
+      "name": "mockReplacedByAnother",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "noMockSet",
+      "outcome": "Fail",
+      "message": "Methods defined as TestMethod do not support Web service callouts",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullArguments",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_WebServiceMock.nullArguments: line 69, column 1"
+    },
+    {
+      "name": "nullMock",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "shortInfoArray",
+      "outcome": "Fail",
+      "message": "System.TypeException: Invalid info with length 2",
+      "stackTrace": "Class.Tst_WebServiceMock.shortInfoArray: line 46, column 1"
+    }
+  ]
+}

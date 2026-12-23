@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "001000000000001AAA"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "001000000000001AAA"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a01000000000042AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.StringException: Invalid id: nope"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

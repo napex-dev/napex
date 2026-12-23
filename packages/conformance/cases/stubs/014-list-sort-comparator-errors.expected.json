@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "System.IllegalArgumentException: cmp boom"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "System.ListException: One or more of the items in this list cannot be compared."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "one ok"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "compare(a,null)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null"
+    }
+  ],
+  "exception": null
+}

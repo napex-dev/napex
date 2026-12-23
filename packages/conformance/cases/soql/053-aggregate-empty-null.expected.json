@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "no rows, no group by"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AggregateResult:{c=0, ci=0, s=null, v=null, lo=null, hi=null, d=0}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "no rows, group by"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "all values null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "AggregateResult:{n=2, cn=0, s=null, v=null, lo=null, hi=null, mi=null, d=0}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "8"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "single row, assigned directly"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "single row assignment from empty group by"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.QueryException / List has no rows for assignment to SObject"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "having removes all"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "0"
+    }
+  ],
+  "exception": null
+}

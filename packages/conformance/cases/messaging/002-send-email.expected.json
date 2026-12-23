@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "A 0 10"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "B 1 true ()"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "C 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D 2 true true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "E 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "F 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "G 3"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "H System.IllegalArgumentException null is not a valid list."
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "I 3"
+    }
+  ],
+  "exception": null
+}

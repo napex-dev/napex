@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1 insert under the locked parent false The parent is locked."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2 undelete under the locked parent true "
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 rules stored 1"
+    }
+  ],
+  "exception": null
+}

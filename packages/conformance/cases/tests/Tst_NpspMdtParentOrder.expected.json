@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "orderByParentField",
+      "outcome": "Fail",
+      "message": "Not supported for this sObject type",
+      "stackTrace": ""
+    },
+    {
+      "name": "orderByParentLookup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 4",
+      "stackTrace": "Class.Tst_NpspMdtParentOrder.orderByParentLookup: line 15, column 1"
+    },
+    {
+      "name": "staticOrderByParentField",
+      "outcome": "Fail",
+      "message": "Not supported for this sObject type",
+      "stackTrace": ""
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "links on parent 2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "with location firstPublish parent links (parent V AllUsers, user I AllUsers)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "without location firstPublish user links (user I AllUsers)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "child relationship 2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "links after new version 2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "bad target System.DmlException Insert failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary.: [LinkedEntityId]"
+    }
+  ],
+  "exception": null
+}

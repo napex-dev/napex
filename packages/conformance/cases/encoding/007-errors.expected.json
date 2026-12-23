@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "System.StringException: Unrecognized base64 character: !"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Illegal hexadecimal character z at index 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: input string must be an even number of characters long, but was 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.StringException: Encoding nope is not supported"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.SecurityException: SHA-999 MessageDigest not available"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Algorithm HmacNope not available"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "System.SecurityException: Empty key"
+    }
+  ],
+  "exception": null
+}

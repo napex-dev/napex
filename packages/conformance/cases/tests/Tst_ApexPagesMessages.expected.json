@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "getMessagesCount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: 1",
+      "stackTrace": "Class.Tst_ApexPagesMessages.getMessagesCount: line 23, column 1"
+    },
+    {
+      "name": "hasMessagesOfSeverityAfterAdd",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: true false true",
+      "stackTrace": "Class.Tst_ApexPagesMessages.hasMessagesOfSeverityAfterAdd: line 17, column 1"
+    },
+    {
+      "name": "hasMessagesOfSeverityWithNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: false",
+      "stackTrace": "Class.Tst_ApexPagesMessages.hasMessagesOfSeverityWithNone: line 11, column 1"
+    },
+    {
+      "name": "hasMessagesPlain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: false",
+      "stackTrace": "Class.Tst_ApexPagesMessages.hasMessagesPlain: line 6, column 1"
+    }
+  ]
+}

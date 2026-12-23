@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bad System.StringException Invalid id: not-an-id"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "fifteen 001000000000001AAA len 18"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "eighteen 001000000000001AAA"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "empty System.StringException Invalid id: "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "null null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "object bad System.StringException Invalid id: not-an-id"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "object ok 001000000000001AAA"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "object null null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "object number System.TypeException Invalid id: 5"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "untyped ok 001000000000001AAA"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "untyped bad System.StringException Invalid id: x"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "id to string 001000000000001AAA"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in memory null null null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "start+dur start=2030-03-04 10:15:00 end=2030-03-04 11:45:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=90 allday=false enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "start+end start=2030-03-04 10:15:00 end=2030-03-04 11:00:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=45 allday=false enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "allday date+dur start=2030-03-04 00:00:00 end=2030-03-04 00:00:00 adt=null ad=2030-03-04 00:00:00 dur=1440 allday=true enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "allday start+end start=2030-03-04 00:00:00 end=2030-03-05 00:00:00 adt=null ad=2030-03-04 00:00:00 dur=2880 allday=true enddate=2030-03-05 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "adt+dur start=2030-03-04 10:15:00 end=2030-03-04 10:45:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=30 allday=false enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "date+dur System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [ActivityDateTime]: [ActivityDateTime]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "dur only System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [ActivityDateTime]: [ActivityDateTime]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "start only System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [DurationInMinutes]: [DurationInMinutes]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "nothing System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [DurationInMinutes]: [DurationInMinutes]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "update dur start=2030-03-04 10:15:00 end=2030-03-04 10:45:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=30 allday=false enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "update dur+end start=2030-03-04 10:15:00 end=2030-03-04 10:45:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=30 allday=false enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "update start System.DmlException Update failed. First exception on row 0 with id ID; first error: FIELD_INTEGRITY_EXCEPTION, Event duration cannot be negative: [EndDateTime]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "update start+end start=2030-03-05 10:15:00 end=2030-03-05 10:45:00 adt=2030-03-05 10:15:00 ad=2030-03-05 00:00:00 dur=30 allday=false enddate=2030-03-05 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "update end System.DmlException Update failed. First exception on row 0 with id ID; first error: INVALID_FIELD_FOR_INSERT_UPDATE, Duration and EndDateTime must match.: [DurationInMinutes]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "disagree dur System.DmlException Insert failed. First exception on row 0; first error: INVALID_FIELD_FOR_INSERT_UPDATE, Duration and EndDateTime must match.: [DurationInMinutes]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "end before start System.DmlException Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, Event duration cannot be negative: [EndDateTime]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "adt differs System.DmlException Insert failed. First exception on row 0; first error: INVALID_FIELD_FOR_INSERT_UPDATE, ActivityDateTime and StartDateTime must match.: [StartDateTime]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "date differs start=2030-03-04 10:15:00 end=2030-03-04 10:25:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=10 allday=false enddate=2030-03-04 00:00:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "negative dur System.DmlException Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, Event duration cannot be negative: Duration: [DurationInMinutes]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "long dur start=2030-03-04 10:15:00 end=2030-03-18 07:35:00 adt=2030-03-04 10:15:00 ad=2030-03-04 00:00:00 dur=20000 allday=false enddate=2030-03-18 00:00:00"
+    }
+  ],
+  "exception": null
+}

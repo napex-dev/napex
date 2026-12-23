@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "anothers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account re--- Edit | Contact re--- Edit | Sb_Parent__c ----- None | Sb_Private__c ----- None",
+      "stackTrace": "External entry point\nClass.Tst_RecordAccessLevels.anothers: line 52, column 1"
+    },
+    {
+      "name": "anothersWithObjectPermissions",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account re--- Edit | Contact re--- Edit | Sb_Parent__c re--- Edit | Sb_Private__c ----- None",
+      "stackTrace": "External entry point\nClass.Tst_RecordAccessLevels.anothersWithObjectPermissions: line 96, column 1"
+    },
+    {
+      "name": "modifyAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_Private__c redta All",
+      "stackTrace": "External entry point\nClass.Tst_RecordAccessLevels.modifyAll: line 84, column 1"
+    },
+    {
+      "name": "own",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account redta All | Contact redta All | Sb_Parent__c ----- None | Sb_Private__c ----- None",
+      "stackTrace": "External entry point\nClass.Tst_RecordAccessLevels.own: line 43, column 1"
+    },
+    {
+      "name": "withoutDeletePermission",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_Parent__c re-ta All | Case re-ta All | Campaign r---- Read",
+      "stackTrace": "External entry point\nClass.Tst_RecordAccessLevels.withoutDeletePermission: line 74, column 1"
+    }
+  ]
+}

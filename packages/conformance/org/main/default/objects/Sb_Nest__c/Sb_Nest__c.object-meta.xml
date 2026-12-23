@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Delete triggers that delete records already being deleted, and lookups between two records (cases/dml/465, 472). No other case uses it.</description>
+    <label>Sb Nest</label>
+    <pluralLabel>Sb Nests</pluralLabel>
+    <nameField>
+        <label>Sb Nest Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+    <recordTypes><fullName>Sb_Gold</fullName><active>true</active><label>Sb Gold Row</label></recordTypes>
+    <recordTypes><fullName>Sb_Tin</fullName><active>true</active><label>Sb Tin Row</label></recordTypes>
+</CustomObject>

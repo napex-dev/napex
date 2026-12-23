@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "integer System.TypeException: Invalid integer: true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "integer System.TypeException: Invalid integer: false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "integer 12"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "integer 3"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "integer 5"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "integer -3"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "integer -4"
+    }
+  ],
+  "exception": null
+}

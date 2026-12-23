@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "eventHeaderIsAssignableInATest",
+      "outcome": "Fail",
+      "message": "System.SObjectException: Field is not writeable: AccountChangeEvent.ChangeEventHeader",
+      "stackTrace": "Class.Tst_ChangeEventHeader.eventHeaderIsAssignableInATest: line 12, column 1"
+    },
+    {
+      "name": "eventTakesAHeaderInATest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "headerSerializes",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

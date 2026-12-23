@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "inserted true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "statement threw System.DmlException"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "strict threw System.DmlException"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "null options System.NullPointerException Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

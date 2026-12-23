@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sb_Auto_Refuse</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(Name = &quot;refuse&quot;, AND(Name = &quot;seeBlank&quot;, ISBLANK(Ref__c)), AND(Name = &quot;seeSet&quot;, NOT(ISBLANK(Ref__c))))</errorConditionFormula>
+    <errorMessage>Auto refused.</errorMessage>
+</ValidationRule>

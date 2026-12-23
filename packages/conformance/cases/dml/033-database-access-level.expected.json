@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "c=false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "d=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "caught Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "r=true"
+    }
+  ],
+  "exception": null
+}

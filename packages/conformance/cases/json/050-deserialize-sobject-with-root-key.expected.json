@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "wrapped id 08e7A00000SlgHHQAZ"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "wrapped state WAITING"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "wrapped times 0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "wrapped expression 0 3 2 * * ?"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "wrapped next 2030-10-30 15:27:02"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "wrapped detail rollup_test10 (m007A0000000Ua6)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "plain id 08e7A00000SlgHHQAZ"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "plain state WAITING"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "plain detail plain"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "custom wrapped name w ext e"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "other key name x"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "lowercase key name lc"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "both name inner"
+    }
+  ],
+  "exception": null
+}

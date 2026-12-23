@@ -1,0 +1,1 @@
+Assert.areEqual(null, 'x');

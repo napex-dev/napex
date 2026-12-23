@@ -1,0 +1,105 @@
+// The JUnit file of `napex test --junit` (docs/adr/0057), which CI systems read: class results in, XML text out.
+
+import { withoutInstallPaths } from './shownpath.ts';
+import type { ClassResult, MethodSummary } from './testrun.ts';
+
+/** How a testcase did not pass: the element it holds. */
+interface Problem {
+  element: 'failure' | 'error' | 'skipped';
+  message: string;
+  type?: string;
+  /** What stands below the message: a stack trace. */
+  trace?: string | null;
+}
+
+interface TestCase {
+  name: string;
+  ms: number;
+  problem?: Problem;
+}
+
+interface Suite {
+  name: string;
+  ms: number;
+  cases: TestCase[];
+}
+
+export interface JunitOptions {
+  /** A Gap the run allows is a test that was skipped, not an error. */
+  allowGaps?: boolean;
+}
+
+function methodProblem(m: MethodSummary, { allowGaps }: JunitOptions): Problem | undefined {
+  if (m.notImplemented) return { element: allowGaps ? 'skipped' : 'error', message: m.notImplemented, type: 'Gap' };
+  if (m.outcome === 'Pass') return undefined;
+  const message = m.message ?? '';
+  return { element: 'failure', message, type: /^([\w.]+): /.exec(message)?.[1], trace: m.stackTrace };
+}
+
+/** A class that did not compile, or crashed the runner, is one error: none of its methods has a result. */
+function casesOf(r: ClassResult, options: JunitOptions): TestCase[] {
+  const one = (problem: Problem): TestCase[] => [{ name: r.className, ms: r.ms, problem }];
+  if (r.status === 'compile-error') return one({ element: 'error', message: r.compileProblem ?? '', type: 'CompileError' });
+  if (r.status === 'crash') return one({ element: 'error', message: withoutInstallPaths(r.error?.message ?? ''), type: 'Crash', trace: withoutInstallPaths(r.error?.frames.join('\n') ?? '') });
+  return r.methods.map((m) => ({ name: m.name, ms: m.ms, problem: methodProblem(m, options) }));
+}
+
+/** One suite for each class: a class asked for twice (`A.one A.two`) is still one. */
+function suitesOf(results: readonly ClassResult[], options: JunitOptions): Suite[] {
+  const suites = new Map<string, Suite>();
+  for (const r of results) {
+    const suite = suites.get(r.className) ?? { name: r.className, ms: 0, cases: [] };
+    suite.ms += r.ms;
+    suite.cases.push(...casesOf(r, options));
+    suites.set(r.className, suite);
+  }
+  return [...suites.values()];
+}
+
+/** What XML 1.0 cannot hold, not even as a character reference: most control characters, lone surrogates, U+FFFE and U+FFFF. */
+const NOT_XML = /[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
+
+const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;', '\t': '&#9;', '\n': '&#10;', '\r': '&#13;' };
+
+const escaped = (text: string, which: RegExp): string => text.replace(NOT_XML, '\uFFFD').replace(which, (c) => ENTITIES[c]!);
+/** A reader turns a line break or tab of an attribute into a space, so each is written as a reference. */
+const attribute = (text: string): string => escaped(text, /[&<>"'\t\n\r]/g);
+const content = (text: string): string => escaped(text, /[&<>\r]/g);
+
+const seconds = (ms: number): string => (ms / 1000).toFixed(3);
+
+const sum = (suites: Suite[]): number => suites.reduce((ms, s) => ms + s.ms, 0);
+
+const countsOf = (cases: TestCase[]): string => {
+  const count = (element: Problem['element']) => cases.filter((c) => c.problem?.element === element).length;
+  const skipped = count('skipped');
+  return `tests="${cases.length}" failures="${count('failure')}" errors="${count('error')}"${skipped ? ` skipped="${skipped}"` : ''}`;
+};
+
+function testcaseLines(suite: string, c: TestCase): string[] {
+  const open = `    <testcase classname="${attribute(suite)}" name="${attribute(c.name)}" time="${seconds(c.ms)}"`;
+  if (!c.problem) return [`${open}/>`];
+  const { element, message, type, trace } = c.problem;
+  const typed = type ? ` type="${attribute(type)}"` : '';
+  const body = [message, trace].filter(Boolean).join('\n');
+  return [`${open}>`, `      <${element} message="${attribute(message)}"${typed}>${content(body)}</${element}>`, '    </testcase>'];
+}
+
+export const junitText = (results: readonly ClassResult[], options: JunitOptions = {}): string => documentOf(suitesOf(results, options));
+
+/** The report of a run that ended before its classes had results: one error that says why. */
+export function junitErrorText(reason: string): string {
+  const problem: Problem = { element: 'error', message: withoutInstallPaths(reason), type: 'RunError' };
+  return documentOf([{ name: 'napex', ms: 0, cases: [{ name: 'test run', ms: 0, problem }] }]);
+}
+
+function documentOf(suites: Suite[]): string {
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    `<testsuites ${countsOf(suites.flatMap((s) => s.cases))} time="${seconds(sum(suites))}">`,
+    ...suites.flatMap((s) => [`  <testsuite name="${attribute(s.name)}" ${countsOf(s.cases)} time="${seconds(s.ms)}">`, ...s.cases.flatMap((c) => testcaseLines(s.name, c)), '  </testsuite>']),
+    '</testsuites>',
+  ]
+    .map((line) => `${line}\n`)
+    .join('');
+}

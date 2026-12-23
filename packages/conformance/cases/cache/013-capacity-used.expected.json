@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "keys at start {}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "capacity empty 0.0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "capacity after 100 KB 0.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "session keys at start {}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "session capacity after 50 KB 0.2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "is Double true"
+    }
+  ],
+  "exception": null
+}

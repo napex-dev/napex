@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "match true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "no match false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "referenced {record.Name}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "fields plain/3/Other"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "referenced {count, label, record.Name}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null field null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "null record null"
+    }
+  ],
+  "exception": null
+}

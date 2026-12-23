@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Bogus: System.FormulaValidationException: Could not access the following field: Bogus. Contact your administrator."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Bogus__c: System.FormulaValidationException: Could not access the following field: Bogus__c. Contact your administrator."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Owner.Bogus: System.FormulaValidationException: Could not access the following field: Bogus. Contact your administrator."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Parent.Name: built"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Name.Bogus: System.FormulaValidationException: Field Name does not exist. Check spelling."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NoSuchObject__r.Name: System.FormulaValidationException: Field NoSuchObject__r does not exist. Check spelling."
+    }
+  ],
+  "exception": null
+}

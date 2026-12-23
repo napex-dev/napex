@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SHA-1 20"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SHA-384 48"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SHA384 48"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SHA512 64"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "sha-256 32"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "md5 16"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SHA3-256 32"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "SHA-224 28"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HmacSHA384 48"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HMACSHA256 32"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "hmacsha1 20"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HmacSHA224 28"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "HmacSHA3-256 32"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SHA256 System.SecurityException: Algorithm SHA256 not available"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.StringException: BLOB is not a valid UTF-8 string"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "abc"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "abc"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "abc"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ff"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "input string must be an even number of characters long, but was 3"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "System.StringException: URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 0 in: \"zz\""
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.StringException: Encoding nope is not supported"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "a+b%E5"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a+b"
+    }
+  ],
+  "exception": null
+}

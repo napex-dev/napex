@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "r1=true created=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "r2=true created=false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "r3=2 truetrue"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "r4=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "r5=false Required fields are missing: [Name]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "d1=true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "d2=0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "d3=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "d4=true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Attempted to upsert a null list"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "System.DmlException Upsert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]"
+    }
+  ],
+  "exception": null
+}

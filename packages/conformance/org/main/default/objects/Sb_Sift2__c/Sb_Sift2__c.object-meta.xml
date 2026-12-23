@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Lookups that each have one form of lookup filter (cases/dml/541-545).</description>
+    <label>Sb Sift2</label>
+    <pluralLabel>Sb Sift2s</pluralLabel>
+    <nameField>
+        <label>Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+    <fields><fullName>Flag__c</fullName><label>Flag</label><defaultValue>false</defaultValue><type>Checkbox</type></fields>
+    <fields><fullName>Other__c</fullName><label>Other</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift2Other</relationshipName><relationshipLabel>Sift2 Other</relationshipLabel></fields>
+    <fields><fullName>Also__c</fullName><label>Also</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift2Also</relationshipName><relationshipLabel>Sift2 Also</relationshipLabel></fields>
+    <fields><fullName>Note__c</fullName><label>Note</label><length>40</length><type>Text</type></fields>
+    <fields><fullName>Through__c</fullName><label>Through</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift2Through</relationshipName><relationshipLabel>Sift2 Through</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Peer__r.Peer__c</field><operation>equals</operation><valueField>$Source.Other__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Starts__c</fullName><label>Starts</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift2Starts</relationshipName><relationshipLabel>Sift2 Starts</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$Source.Other__c</field><operation>startsWith</operation><valueField>Sb_Nest__c.Peer__r.Peer__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Rooted__c</fullName><label>Rooted</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift2Rooted</relationshipName><relationshipLabel>Sift2 Rooted</relationshipLabel><lookupFilter><active>true</active><filterItems><field>Sb_Nest__c.Peer__r.Peer__c</field><operation>startsWith</operation><valueField>$Source.Other__c</valueField></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Flagged__c</fullName><label>Flagged</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>Sb_Nest__c</referenceTo><relationshipName>Sift2Flagged</relationshipName><relationshipLabel>Sift2 Flagged</relationshipLabel><lookupFilter><active>true</active><filterItems><field>$Source.Flag__c</field><operation>equals</operation><value>True</value></filterItems><filterItems><field>Sb_Nest__c.Code__c</field><operation>equals</operation><value>ab</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+    <fields><fullName>Boss__c</fullName><label>Boss</label><type>Lookup</type><deleteConstraint>SetNull</deleteConstraint><referenceTo>User</referenceTo><relationshipName>Sift2Boss</relationshipName><relationshipLabel>Sift2 Boss</relationshipLabel><lookupFilter><active>true</active><filterItems><field>User.Profile.Name</field><operation>contains</operation><value>ADMIN</value></filterItems><isOptional>false</isOptional></lookupFilter></fields>
+</CustomObject>

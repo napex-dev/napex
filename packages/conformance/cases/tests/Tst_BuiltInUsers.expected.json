@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "automatedProcess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: count 1 | Automated Process/autoproc@<org>/autoproc/AutomatedProcess/true/Automated/Process/noreply@<org>/automatedprocess/America/Los_Angeles/en_US/en_US/UTF-8",
+      "stackTrace": "External entry point\nClass.Tst_BuiltInUsers.automatedProcess: line 13, column 1"
+    },
+    {
+      "name": "guestUserOfASite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb Site Site Guest User/sb_site@<org>.org.force.com/guest/Guest/true/Sb Site/Site Guest User/sb_site@<org>.org.force.com/Sb_Site/GMT/en_US/en_US/UTF-8/Sb Site Profile/Guest/Guest User License | site guest is a Guest user true",
+      "stackTrace": "External entry point\nClass.Tst_BuiltInUsers.guestUserOfASite: line 24, column 1"
+    },
+    {
+      "name": "searchByTypeAndActive",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: standard active true | guest active 1 | automated process active 1",
+      "stackTrace": "External entry point\nClass.Tst_BuiltInUsers.searchByTypeAndActive: line 33, column 1"
+    }
+  ]
+}

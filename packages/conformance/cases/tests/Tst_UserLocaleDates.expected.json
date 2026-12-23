@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "daDk",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2026-12-29 2025 | 2027-01-02 2027 | 26 2026 2026 25",
+      "stackTrace": "Class.Tst_UserLocaleDates.daDk: line 50, column 1"
+    },
+    {
+      "name": "enUs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2019-04-02 | 2019-07-02 | 2019-12-31 | System.TypeException: Invalid date: 2019-04-02 | System.TypeException: Invalid date: 13/01/2019 | System.TypeException: Invalid date: 02/30/2019 | 2019-04-02 13:05:00 | 2019-07-02 00:00:00 | System.TypeException: Invalid date/time: 04/02/2019 1:05 PM | System.TypeException: Invalid date/time: 04/02/2019 | 3/10/2026, 1:05 PM | 2026-12-29 2025 | 2027-01-02 2027 | 26 2026 2026 25 | this year",
+      "stackTrace": "Class.Tst_UserLocaleDates.enUs: line 37, column 1"
+    },
+    {
+      "name": "numbersEs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2.019 | 999 | 12.345 | -1.234.567 | 1.234.567.890.123 | 1.234,568 | 12.345,5 | 1.234,5",
+      "stackTrace": "Class.Tst_UserLocaleDates.numbersEs: line 68, column 1"
+    }
+  ]
+}

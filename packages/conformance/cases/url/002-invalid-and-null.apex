@@ -1,0 +1,16 @@
+try { System.debug('new Url(\'\') = ' + (new Url(''))); } catch (Exception e) { System.debug('new Url(\'\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'a.com\') = ' + (new Url('a.com'))); } catch (Exception e) { System.debug('new Url(\'a.com\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'/just/a/path\') = ' + (new Url('/just/a/path'))); } catch (Exception e) { System.debug('new Url(\'/just/a/path\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'://a.com\') = ' + (new Url('://a.com'))); } catch (Exception e) { System.debug('new Url(\'://a.com\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'foo://a.com\') = ' + (new Url('foo://a.com'))); } catch (Exception e) { System.debug('new Url(\'foo://a.com\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'https://\') = ' + (new Url('https://'))); } catch (Exception e) { System.debug('new Url(\'https://\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'https://a.com:abc/\') = ' + (new Url('https://a.com:abc/'))); } catch (Exception e) { System.debug('new Url(\'https://a.com:abc/\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'https://a.com:99999/\') = ' + (new Url('https://a.com:99999/'))); } catch (Exception e) { System.debug('new Url(\'https://a.com:99999/\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url((String)null) = ' + (new Url((String)null))); } catch (Exception e) { System.debug('new Url((String)null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(null, \'https://a.com\') = ' + (new Url(null, 'https://a.com'))); } catch (Exception e) { System.debug('new Url(null, \'https://a.com\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url((Url)null, \'/x\') = ' + (new Url((Url)null, '/x'))); } catch (Exception e) { System.debug('new Url((Url)null, \'/x\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'https\', null, \'/x\') = ' + (new Url('https', null, '/x'))); } catch (Exception e) { System.debug('new Url(\'https\', null, \'/x\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'https\', \'a.com\', null, \'/x\') = ' + (new Url('https', 'a.com', null, '/x'))); } catch (Exception e) { System.debug('new Url(\'https\', \'a.com\', null, \'/x\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'\', \'a.com\', \'/x\') = ' + (new Url('', 'a.com', '/x'))); } catch (Exception e) { System.debug('new Url(\'\', \'a.com\', \'/x\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'nope\', \'a.com\', \'/x\') = ' + (new Url('nope', 'a.com', '/x'))); } catch (Exception e) { System.debug('new Url(\'nope\', \'a.com\', \'/x\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Url(\'https\', \'\', \'/x\') = ' + (new Url('https', '', '/x'))); } catch (Exception e) { System.debug('new Url(\'https\', \'\', \'/x\') = ' + e.getTypeName() + ': ' + e.getMessage()); }

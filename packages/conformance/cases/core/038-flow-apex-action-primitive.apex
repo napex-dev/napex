@@ -1,0 +1,13 @@
+List<String> out = new List<String>();
+Act_Prim.calls = 0;
+Flow.Interview.Sb_Act_Prim a = new Flow.Interview.Sb_Act_Prim(new Map<String, Object>{ 'vIn' => 'abc' });
+a.start();
+out.add('A output ' + a.getVariableValue('vOut') + ' calls ' + Act_Prim.calls);
+Flow.Interview b = Flow.Interview.createInterview('Sb_Act_Prim', new Map<String, Object>{ 'vIn' => 'xyz' });
+b.start();
+out.add('B output ' + b.getVariableValue('vOut') + ' calls ' + Act_Prim.calls);
+Flow.Interview c = Flow.Interview.createInterview('Sb_Act_Prim', new Map<String, Object>());
+c.start();
+out.add('C no input output ' + c.getVariableValue('vOut') + ' calls ' + Act_Prim.calls);
+out.add('D input readable ' + a.getVariableValue('vIn'));
+for (String s : out) System.debug(s);

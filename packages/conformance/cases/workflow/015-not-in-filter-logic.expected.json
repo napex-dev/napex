@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NOTL/null/null/null/false, NOTL/null/1.00/A/false, NOTL/null/50.00/null/false, NOTL/null/null/C/false, XNOTL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NOTL/null/null/null/false, NOTL/null/1.00/A/false, NOTL/null/50.00/null/false, NOTL/null/null/C/false, XNOTL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NOTL/items matched/null/null/false, NOTL/items matched/1.00/A/false) old=(NOTL/null/null/null/false, NOTL/null/1.00/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NOTL/items matched/null/null/false, NOTL/items matched/1.00/A/false) old=(NOTL/null/null/null/false, NOTL/null/1.00/A/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "1 both blank -> items matched"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "2 neither met -> items matched"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "3 amount met -> null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "4 mode met -> null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "5 code not met -> null"
+    }
+  ],
+  "exception": null
+}

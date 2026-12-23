@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterAbort",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 707 ScheduledApex Aborted errors=0 cron=true class=Tst_ScheduledJobRow name=null expr=null method=null items=0/0",
+      "stackTrace": "Class.Tst_ScheduledJobRow.afterAbort: line 24, column 1"
+    },
+    {
+      "name": "afterSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1 707 ScheduledApex Queued errors=0 cron=true class=Tst_ScheduledJobRow name=Tst row one expr=0 0 2 * * ? method=null items=0/0",
+      "stackTrace": "Class.Tst_ScheduledJobRow.afterSchedule: line 17, column 1"
+    },
+    {
+      "name": "allScheduledQuery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 1",
+      "stackTrace": "Class.Tst_ScheduledJobRow.allScheduledQuery: line 42, column 1"
+    },
+    {
+      "name": "nameFreeAfterAbort",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: true 1 707 ScheduledApex Queued errors=0 cron=true class=Tst_ScheduledJobRow name=Tst row three expr=0 0 3 * * ? method=null items=0/0",
+      "stackTrace": "Class.Tst_ScheduledJobRow.nameFreeAfterAbort: line 32, column 1"
+    }
+  ]
+}

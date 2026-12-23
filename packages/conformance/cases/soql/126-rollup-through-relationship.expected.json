@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "rollup126-a 2 14.50 12.50 2026-04-01 00:00:00 1 some/14.5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "rollup126-a 2 14.50 12.50 2026-04-01 00:00:00 1 some/14.5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "rollup126-b 1 0.00 null null 0 some/0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "where 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "where null 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "where zero 1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ordered rollup126-a"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ordered rollup126-a"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "ordered rollup126-b"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "(Sb_Child__c:{Parent__c=a04HF000001SnEvYAK, Id=a02HF000007neDBYAY})"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "14.50 2 2"
+    }
+  ],
+  "exception": null
+}

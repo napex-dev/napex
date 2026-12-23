@@ -1,0 +1,18 @@
+Schema.DescribeSObjectResult d = Account.SObjectType.getDescribe();
+System.debug(d.getKeyPrefix());
+System.debug(d.getName());
+System.debug(d.getLabel());
+System.debug(d.isCustom());
+System.debug(Sb_Parent__c.SObjectType.getDescribe().getKeyPrefix().length());
+System.debug(Sb_Parent__c.SObjectType.getDescribe().isCustom());
+Schema.DescribeSObjectResult deferred = Account.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED);
+System.debug(deferred.getName());
+Map<String, Schema.RecordTypeInfo> rts = deferred.getRecordTypeInfosByDeveloperName();
+System.debug(rts.keySet());
+Schema.RecordTypeInfo master = rts.get('Master');
+System.debug(master.getDeveloperName());
+System.debug(master.isMaster());
+System.debug(master.getRecordTypeId());
+System.debug(rts.get('Nope'));
+SObjectType t = Account.SObjectType;
+System.debug(t.getDescribe().getSObjectType() == t);

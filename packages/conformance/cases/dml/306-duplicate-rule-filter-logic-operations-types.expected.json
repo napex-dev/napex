@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "1 (1 AND 2) met false DUPLICATES_DETECTED Sb FiltLogic Contact found a duplicate."
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "2 only 1 met true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "3 only 3 met false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "4 only 2 met true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "5 3 met in another case false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "6 all three met false DUPLICATES_DETECTED Sb FiltText Contact found a duplicate."
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "7 all three met in another case false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "8 startsWith not met true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "9 contains not met true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "10 notContain not met true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "11 blank text true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "12 date after the bound false DUPLICATES_DETECTED Sb FiltNum Contact found a duplicate."
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "14 date equal to the bound true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "15 date before the bound true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "16 date blank true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "17 date one day after the bound false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "18 numbers met, lower bound inclusive false DUPLICATES_DETECTED Sb FiltNum Lead found a duplicate."
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "19 lessThan 20 fails at 20 true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "20 lessOrEqual 5000 holds at 5000 false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "21 greaterThan 1000 fails at 1000 true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "22 below the lower bound true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "23 number blank true"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "24 currency with decimals just above the bound false DUPLICATES_DETECTED"
+    }
+  ],
+  "exception": null
+}

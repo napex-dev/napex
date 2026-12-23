@@ -1,0 +1,55 @@
+[
+  {
+    "Id": "00GHF000002dfGf2AI",
+    "Name": null,
+    "DeveloperName": "AllInternalUsers",
+    "RelatedId": null,
+    "Type": "Organization",
+    "Email": null,
+    "OwnerId": "00D5B2000000001UAA",
+    "DoesSendEmailToMembers": false,
+    "DoesIncludeBosses": true,
+    "CreatedDate": "2026-12-17T05:31:20.000+0000",
+    "CreatedById": "005HF000006Z2LFYA0",
+    "LastModifiedDate": "2026-12-17T05:31:20.000+0000",
+    "LastModifiedById": "005HF000006Z2LFYA0",
+    "SystemModstamp": "2026-12-17T05:31:20.000+0000",
+    "Description": null
+  },
+  {
+    "Id": "00GHF000002epvV2AQ",
+    "Name": "Sb ShRuleFrom",
+    "DeveloperName": "Sb_ShRuleFrom",
+    "RelatedId": null,
+    "Type": "Regular",
+    "Email": null,
+    "OwnerId": "00D5B2000000001UAA",
+    "DoesSendEmailToMembers": false,
+    "DoesIncludeBosses": false,
+    "Description": null
+  },
+  {
+    "Id": "00GHF000002epvW2AQ",
+    "Name": "Sb ShRuleTo",
+    "DeveloperName": "Sb_ShRuleTo",
+    "RelatedId": null,
+    "Type": "Regular",
+    "Email": null,
+    "OwnerId": "00D5B2000000001UAA",
+    "DoesSendEmailToMembers": false,
+    "DoesIncludeBosses": false,
+    "Description": null
+  },
+  {
+    "Id": "00GHF000002etpR2AQ",
+    "Name": "Sb Wf Queue",
+    "DeveloperName": "Sb_Wf_Queue",
+    "RelatedId": null,
+    "Type": "Queue",
+    "Email": null,
+    "OwnerId": "005HF000006Z2LFYA0",
+    "DoesSendEmailToMembers": false,
+    "DoesIncludeBosses": true,
+    "Description": null
+  }
+]

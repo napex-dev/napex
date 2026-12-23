@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- a field update that changes nothing"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(ALL/all changes/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(ALL/all changes/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored all changes runs=2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/all changes/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/all changes/null/null/false)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update to the same value: runs=2"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- bulk: two of three rows meet the criteria"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(ALL/null/null/null/false, NO/null/null/null/false, ALL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(ALL/null/null/null/false, NO/null/null/null/false, ALL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/all changes/null/null/false, ALL/all changes/null/null/false) old=(ALL/null/null/null/false, ALL/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ALL/all changes/null/null/false, ALL/all changes/null/null/false) old=(ALL/null/null/null/false, ALL/null/null/null/false)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "runs=4"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- a before update trigger in the re-fire writes Amount__c"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(ALL/null/1.00/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(ALL/null/1.00/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/all changes/1.00/null/false) old=(ALL/null/1.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ALL/all changes/7.00/null/false) old=(ALL/null/1.00/null/false)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "stored note=all changes amount=7.00"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- a trigger refuses in the re-fire"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(ALL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(ALL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/null/null/null/false)"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Wf_Probe: execution of Befor"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "rows left 0"
+    }
+  ],
+  "exception": null
+}

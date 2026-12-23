@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 300.00 -> 300.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 300.00 -> 300.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 0.00 -> 0.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 0.00 -> 0.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 700.00 -> 700.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 700.00 -> 700.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE amount 700.00 -> 700.00"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE amount 700.00 -> 700.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "1 line item: amount 300.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "2 kid beside line item: amount 300.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "3 last line item deleted: amount 0.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "4 kid update with no line item left: amount 0.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "5 set by hand: amount 700.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "6 kid update after the hand set: amount 700.00, kids 30.00"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "7 kid delete: amount 700.00, kids 0.00"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "A 0 null  null ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "B 201 Created {\"ok\":true}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "C application/json null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D 2 true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "E System.HttpResponse[Status=Created, StatusCode=201]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "F 51"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "G System.HttpResponse[Status=null, StatusCode=0]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "H 2 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "I System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "J System.NullPointerException Argument 1 cannot be null"
+    }
+  ],
+  "exception": null
+}

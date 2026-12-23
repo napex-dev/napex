@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "size 1 keys {null}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "containsKey(null) true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "get(null) Account:{Name=NoId}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "values 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "after put(null) size 1 containsKey true get true Other"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "fresh put(null) 1 true Other"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "remove(null) Other 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "two null ids 1 null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "custom 1 false null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "ctor System.ListException Row with null Id at index: 0"
+    }
+  ],
+  "exception": null
+}

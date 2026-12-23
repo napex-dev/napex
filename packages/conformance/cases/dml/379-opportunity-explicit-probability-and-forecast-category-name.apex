@@ -1,0 +1,63 @@
+// An Opportunity that sets its own Probability or ForecastCategoryName: on insert, on an update that keeps the stage, in the update that changes it, and on a
+// later save that leaves the stage alone. A value a queried record only carries, and one set to what is stored, beside a stage change.
+Date day = Date.newInstance(2026, 1, 2);
+Opportunity p = new Opportunity(Name = 'Sb_Stg prob', StageName = 'Prospecting', CloseDate = day, Probability = 55);
+insert p;
+Dml_OppStage.show('insert explicit probability', p.Id);
+update new Opportunity(Id = p.Id, Description = 'x');
+Dml_OppStage.show('other field', p.Id);
+update new Opportunity(Id = p.Id, StageName = 'Prospecting');
+Dml_OppStage.show('same stage set', p.Id);
+update new Opportunity(Id = p.Id, StageName = 'prospecting');
+Dml_OppStage.show('same stage in another case', p.Id);
+update new Opportunity(Id = p.Id, Probability = 42);
+Dml_OppStage.show('probability without stage', p.Id);
+update new Opportunity(Id = p.Id, Probability = null);
+Dml_OppStage.show('probability null without stage', p.Id);
+update new Opportunity(Id = p.Id, Probability = 42);
+update new Opportunity(Id = p.Id, StageName = 'Needs Analysis');
+Dml_OppStage.show('stage alone', p.Id);
+update new Opportunity(Id = p.Id, StageName = 'Closed Won', Probability = 35);
+Dml_OppStage.show('stage and probability', p.Id);
+update new Opportunity(Id = p.Id, Description = 'y');
+Dml_OppStage.show('later save', p.Id);
+update new Opportunity(Id = p.Id, StageName = 'Prospecting', Probability = 35);
+Dml_OppStage.show('stage and the stored probability', p.Id);
+update new Opportunity(Id = p.Id, StageName = 'Needs Analysis', Probability = null);
+Dml_OppStage.show('stage and null probability', p.Id);
+
+Opportunity carried = [SELECT StageName, Probability, ForecastCategoryName FROM Opportunity WHERE Id = :p.Id];
+carried.StageName = 'Value Proposition';
+update carried;
+Dml_OppStage.show('stage with carried values', p.Id);
+carried = [SELECT StageName, Probability, ForecastCategoryName FROM Opportunity WHERE Id = :p.Id];
+carried.StageName = 'Closed Lost';
+carried.Probability = carried.Probability;
+carried.ForecastCategoryName = carried.ForecastCategoryName;
+update carried;
+Dml_OppStage.show('stage with reassigned values', p.Id);
+
+Opportunity n = new Opportunity(Name = 'Sb_Stg null', StageName = 'Needs Analysis', CloseDate = day, Probability = null, ForecastCategoryName = null);
+insert n;
+Dml_OppStage.show('insert null values', n.Id);
+Opportunity won = new Opportunity(Name = 'Sb_Stg won', StageName = 'Closed Won', CloseDate = day, Probability = 20);
+insert won;
+Dml_OppStage.show('insert won with probability', won.Id);
+
+Opportunity f = new Opportunity(Name = 'Sb_Stg fcn', StageName = 'Prospecting', CloseDate = day, ForecastCategoryName = 'Commit');
+Dml_OppStage.result('insert explicit forecast category name', Database.insert(f, false));
+Dml_OppStage.show('stored', f.Id);
+update new Opportunity(Id = f.Id, Description = 'x');
+Dml_OppStage.show('other field', f.Id);
+Dml_OppStage.result('name without stage', Database.update(new Opportunity(Id = f.Id, ForecastCategoryName = 'Best Case'), false));
+Dml_OppStage.show('stored', f.Id);
+Dml_OppStage.result('stage and name', Database.update(new Opportunity(Id = f.Id, StageName = 'Closed Won', ForecastCategoryName = 'Pipeline'), false));
+Dml_OppStage.show('stored', f.Id);
+Dml_OppStage.result('name omitted on a closed one', Database.update(new Opportunity(Id = f.Id, ForecastCategoryName = 'Omitted'), false));
+Dml_OppStage.show('stored', f.Id);
+Dml_OppStage.result('stage alone', Database.update(new Opportunity(Id = f.Id, StageName = 'Qualification'), false));
+Dml_OppStage.show('stored', f.Id);
+Dml_OppStage.result('name not in the list', Database.update(new Opportunity(Id = f.Id, ForecastCategoryName = 'Nonsense'), false));
+Dml_OppStage.show('stored', f.Id);
+Dml_OppStage.result('name null', Database.update(new Opportunity(Id = f.Id, ForecastCategoryName = null), false));
+Dml_OppStage.show('stored', f.Id);

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sb ShareViewAll</label>
+    <description>Read, create, edit and delete Sb_Private__c with View All on it (cases tests/Tst_Sharing). Not assigned to the running user.</description>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_Private__c</object><viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+</PermissionSet>

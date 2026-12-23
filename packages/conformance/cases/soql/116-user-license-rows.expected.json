@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "licenses true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Salesforce | SFDC | Active"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Salesforce | SFDC | true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "running user Salesforce"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "where 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "none 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "integration users 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "selects Salesforce"
+    }
+  ],
+  "exception": null
+}

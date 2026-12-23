@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "A output via-subflow"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "B typed output via-subflow"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "C subflow task rows 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "D dml 1"
+    }
+  ],
+  "exception": null
+}

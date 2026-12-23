@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "1 Prospecting active=true closed=false won=false prob=10 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "2 Qualification active=true closed=false won=false prob=10 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "3 Needs Analysis active=true closed=false won=false prob=20 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "4 Value Proposition active=true closed=false won=false prob=50 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "5 Id. Decision Makers active=true closed=false won=false prob=60 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "6 Perception Analysis active=true closed=false won=false prob=70 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "7 Proposal/Price Quote active=true closed=false won=false prob=75 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "8 Negotiation/Review active=true closed=false won=false prob=90 Pipeline"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "9 Closed Won active=true closed=true won=true prob=100 Closed"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "10 Closed Lost active=true closed=true won=false prob=0 Omitted"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

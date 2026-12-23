@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "nullSeverity",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 1 cannot be null",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "nullSummaryAndDetail",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 2 cannot be null",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "printed",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ApexPages.Message[\"the summary\"]",
+      "stackTrace": "Class.Tst_ApexPagesMessageDetail.printed: line 36, column 1"
+    },
+    {
+      "name": "threeArguments",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: ERROR|the summary|the detail|null",
+      "stackTrace": "Class.Tst_ApexPagesMessageDetail.threeArguments: line 18, column 1"
+    },
+    {
+      "name": "twoArguments",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: WARNING|summary only|summary only|null",
+      "stackTrace": "Class.Tst_ApexPagesMessageDetail.twoArguments: line 12, column 1"
+    }
+  ]
+}

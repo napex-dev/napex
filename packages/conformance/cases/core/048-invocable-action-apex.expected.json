@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "typed results 1 success true calls 1"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "typed outputs {text=ababab, total=3}"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "typed errors ()"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "two invocations 2 calls 2"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "first {text=ababab, total=3}"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "second {text=CD, total=1}"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "cleared 1"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "set invocations 2 ef ghgh 2"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "required missing success false"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "required missing error REQUIRED_FIELD_MISSING | Missing required input parameter: name"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "unknown param success false"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "unknown param error INVALID_INPUT | An invocable variable wasn't found for Apex action Act_Typed: nope"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "prim success true outputs {output=BOB!}"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "fail success false outputs null"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "fail error APEX_FAILED | An Apex error occurred: System.IllegalArgumentException: boom bob"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "bogus 1 false"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "bogus error MISSING_RECORD | Action name not found: Act_No_Such_Class"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "bad type System.TypeException \"nope\" isn't a valid action type."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "limitStaticConstant",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: constant Alpha,Mid@Sosl Acc",
+      "stackTrace": "External entry point\nClass.Tst_SoslReturningClauses.limitStaticConstant: line 58, column 1"
+    },
+    {
+      "name": "offsetAndLimitVariable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: offset Mid@Sosl Acc",
+      "stackTrace": "External entry point\nClass.Tst_SoslReturningClauses.offsetAndLimitVariable: line 48, column 1"
+    },
+    {
+      "name": "orderByAndLimit",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: order+limit Alpha,Mid@Sosl Acc",
+      "stackTrace": "External entry point\nClass.Tst_SoslReturningClauses.orderByAndLimit: line 33, column 1"
+    },
+    {
+      "name": "usingListView",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: using Zeta@Sosl Acc,Alpha,Mid@Sosl Acc",
+      "stackTrace": "External entry point\nClass.Tst_SoslReturningClauses.usingListView: line 66, column 1"
+    },
+    {
+      "name": "whereClause",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: where Zeta@Sosl Acc,Mid@Sosl Acc",
+      "stackTrace": "External entry point\nClass.Tst_SoslReturningClauses.whereClause: line 40, column 1"
+    }
+  ]
+}

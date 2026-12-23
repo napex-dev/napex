@@ -1,0 +1,158 @@
+{
+  "name": "OpportunityLineItemSchedule",
+  "label": "Line Item Schedule",
+  "labelPlural": "Line Item Schedule",
+  "keyPrefix": "00o",
+  "queryable": true,
+  "createable": true,
+  "updateable": true,
+  "deletable": true,
+  "fields": [
+    {
+      "name": "Id",
+      "label": "Schedule ID",
+      "type": "id",
+      "defaultedOnCreate": true,
+      "idLookup": true
+    },
+    {
+      "name": "OpportunityLineItemId",
+      "label": "Line Item ID",
+      "type": "reference",
+      "createable": true,
+      "referenceTo": [
+        "OpportunityLineItem"
+      ],
+      "relationshipName": "OpportunityLineItem"
+    },
+    {
+      "name": "Type",
+      "label": "Type",
+      "type": "picklist",
+      "length": 40,
+      "createable": true,
+      "picklist": [
+        {
+          "value": "Quantity",
+          "label": "Quantity",
+          "active": true
+        },
+        {
+          "value": "QuantityRevenueRelated",
+          "label": "QuantityRevenueRelated",
+          "active": true
+        },
+        {
+          "value": "Revenue",
+          "label": "Revenue",
+          "active": true
+        },
+        {
+          "value": "Both",
+          "label": "Both",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "Revenue",
+      "label": "Revenue",
+      "type": "currency",
+      "precision": 18,
+      "scale": 2,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "Quantity",
+      "label": "Quantity",
+      "type": "double",
+      "precision": 18,
+      "scale": 2,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "Description",
+      "label": "Comments",
+      "type": "string",
+      "length": 80,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "ScheduleDate",
+      "label": "Schedule Date",
+      "type": "date",
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "CreatedById",
+      "label": "Created By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "CreatedBy"
+    },
+    {
+      "name": "CreatedDate",
+      "label": "Created Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "LastModifiedById",
+      "label": "Last Modified By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "LastModifiedBy"
+    },
+    {
+      "name": "LastModifiedDate",
+      "label": "Last Modified Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "SystemModstamp",
+      "label": "System Modstamp",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "IsDeleted",
+      "label": "Deleted",
+      "type": "boolean",
+      "defaultedOnCreate": true
+    }
+  ],
+  "childRelationships": [
+    {
+      "childSObject": "AIInsightValue",
+      "field": "SobjectLookupValueId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "AIRecordInsight",
+      "field": "TargetId"
+    },
+    {
+      "childSObject": "FlowExecutionErrorEvent",
+      "field": "ContextRecordId"
+    },
+    {
+      "childSObject": "FlowRecordRelation",
+      "field": "RelatedRecordId"
+    }
+  ]
+}

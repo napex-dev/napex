@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "id Sb_Ant"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "id Sb_Bee"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "field Sb_Cat"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "name Sb_Ant"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "name Sb_Bee"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "on Sb_Ant"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "on Sb_Bee"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "none Sb_Dog"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.QueryException: invalid ID field: Sb_Shut"
+    }
+  ],
+  "exception": null
+}

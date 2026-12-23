@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "getSObject System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Owner"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "property System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Owner"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "token System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Owner"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "deep System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Account.Owner"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "built null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selected without parent null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "selected property null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "owner selected true true false"
+    }
+  ],
+  "exception": null
+}

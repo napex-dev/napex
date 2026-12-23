@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "insert statement ok, length 255"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Database.insert true "
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Database.insert allOrNone false true "
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Database.insert list allOrNone true true"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "upsert by key true true length 80"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "upsert list update true false length 80"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "update statement ok, length 255"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "without options: System.DmlException: Insert failed. First exception on row 0; first error: STRING"
+    }
+  ],
+  "exception": null
+}

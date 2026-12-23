@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT sees null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[;] saved null in memory null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT sees [Red]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Red;] saved [Red] in memory null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT sees [Red;Blue]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Blue;;red] saved [Red;Blue] in memory null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT sees [Red;x]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[x;;Red;] saved [Red;x] in memory null"
+    }
+  ],
+  "exception": null
+}

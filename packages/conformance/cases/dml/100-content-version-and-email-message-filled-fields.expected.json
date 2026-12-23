@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "before null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "after insert in memory false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "read back true Doc 1 true 5 TEXT txt"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "document rows 1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "document Doc true TEXT"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "second version 2 1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "no data System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [VersionData]: [VersionData]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "email before null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "email in memory null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "email read back 5 false false false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "status 3 3"
+    }
+  ],
+  "exception": null
+}

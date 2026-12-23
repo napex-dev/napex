@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Set_Out</name>
+        <label>Set Out</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>vOut</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>ran</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <label>Sb Inactive Draft</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Out</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>vOut</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

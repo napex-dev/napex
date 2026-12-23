@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "(rec, field) true created true id true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "(rec, field, true) true created false same id true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "(rec, field, false, level) true created true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "(rec, field, level) true created true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "missing name true created true ()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "statement ok Us One by statement"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "statement without name: no exception"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "dml statements 7 rows 8"
+    }
+  ],
+  "exception": null
+}

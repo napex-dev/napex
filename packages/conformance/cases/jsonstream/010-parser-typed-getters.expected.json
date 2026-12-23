@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "i VALUE_NUMBER_INT text=42 int=42 long=42 dec=42 dbl=42.0 bool!System.JSONException:Current token (VALUE_NUMBER_INT) not of boolean type at input location [1,8]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "l VALUE_NUMBER_INT text=9876543210 int!System.JSONException:Numeric value (9876543210) out of range of int at input location [1,23] long=9876543210 dec=9876543210 dbl=9.87654321E9 bool!System.JSONException:Current token (VALUE_NUMBER_INT) not of boolean type at input location [1,23]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "d VALUE_NUMBER_FLOAT text=1.5 int=1 long=1 dec=1.5 dbl=1.5 bool!System.JSONException:Current token (VALUE_NUMBER_FLOAT) not of boolean type at input location [1,31]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "dec VALUE_NUMBER_FLOAT text=2.50 int=2 long=2 dec=2.50 dbl=2.5 bool!System.JSONException:Current token (VALUE_NUMBER_FLOAT) not of boolean type at input location [1,42]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "t VALUE_TRUE text=true int!System.JSONException:Current token (VALUE_TRUE) not numeric, can not use numeric value accessors at input location [1,51] long!System.JSONException:Current token (VALUE_TRUE) not numeric, can not use numeric value accessors at input location [1,51] dec!System.JSONException:Current token (VALUE_TRUE) not numeric, can not use numeric value accessors at input location [1,51] dbl!System.JSONException:Current token (VALUE_TRUE) not numeric, can not use numeric value accessors at input location [1,51] bool=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "f VALUE_FALSE text=false int!System.JSONException:Current token (VALUE_FALSE) not numeric, can not use numeric value accessors at input location [1,61] long!System.JSONException:Current token (VALUE_FALSE) not numeric, can not use numeric value accessors at input location [1,61] dec!System.JSONException:Current token (VALUE_FALSE) not numeric, can not use numeric value accessors at input location [1,61] dbl!System.JSONException:Current token (VALUE_FALSE) not numeric, can not use numeric value accessors at input location [1,61] bool=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "n VALUE_NULL text=null int!System.JSONException:Current token (VALUE_NULL) not numeric, can not use numeric value accessors at input location [1,70] long!System.JSONException:Current token (VALUE_NULL) not numeric, can not use numeric value accessors at input location [1,70] dec!System.JSONException:Current token (VALUE_NULL) not numeric, can not use numeric value accessors at input location [1,70] dbl!System.JSONException:Current token (VALUE_NULL) not numeric, can not use numeric value accessors at input location [1,70] bool!System.JSONException:Current token (VALUE_NULL) not of boolean type at input location [1,70]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "s VALUE_STRING text=text int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,81] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,81] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,81] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,81] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,81]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "big VALUE_NUMBER_FLOAT text=1e400 int!System.JSONException:Numeric value (1e400) out of range of int (-2147483648 - 2147483647) at input location [1,93] long!System.JSONException:Numeric value (1e400) out of range of long (-9223372036854775808 - 9223372036854775807) at input location [1,93] dec=1E+400 dbl=Infinity bool!System.JSONException:Current token (VALUE_NUMBER_FLOAT) not of boolean type at input location [1,93]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "neg VALUE_NUMBER_INT text=-7 int=-7 long=-7 dec=-7 dbl=-7.0 bool!System.JSONException:Current token (VALUE_NUMBER_INT) not of boolean type at input location [1,102]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "exp VALUE_NUMBER_FLOAT text=1.5e3 int=1500 long=1500 dec=1.5E+3 dbl=1500.0 bool!System.JSONException:Current token (VALUE_NUMBER_FLOAT) not of boolean type at input location [1,114]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "zero VALUE_NUMBER_INT text=0 int=0 long=0 dec=0 dbl=0.0 bool!System.JSONException:Current token (VALUE_NUMBER_INT) not of boolean type at input location [1,123]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ds VALUE_STRING text=2024-03-09 int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,141] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,141] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,141] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,141] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,141]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "dts VALUE_STRING text=2024-03-09T14:05:07.000Z int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,174] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,174] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,174] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,174] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,174]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "tms VALUE_STRING text=14:05:07.008Z int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,196] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,196] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,196] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,196] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,196]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "id VALUE_STRING text=001000000000001AAA int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,222] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,222] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,222] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,222] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,222]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "b64 VALUE_STRING text=aGVsbG8= int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,239] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,239] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,239] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,239] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,239]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ns VALUE_STRING text=123 int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,250] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,250] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,250] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,250] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,250]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "bs VALUE_STRING text=true int!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,262] long!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,262] dec!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,262] dbl!System.JSONException:Current token (VALUE_STRING) not numeric, can not use numeric value accessors at input location [1,262] bool!System.JSONException:Current token (VALUE_STRING) not of boolean type at input location [1,262]"
+    }
+  ],
+  "exception": null
+}

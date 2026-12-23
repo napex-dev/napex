@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "callbackContext",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: null",
+      "stackTrace": "Class.Tst_MetadataDeploy.callbackContext: line 73, column 1"
+    },
+    {
+      "name": "containerContents",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Sb_Setting__mdt.Probe|0|null",
+      "stackTrace": "Class.Tst_MetadataDeploy.containerContents: line 34, column 1"
+    },
+    {
+      "name": "deployMessageDefaults",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: null|null|null|null|()|()",
+      "stackTrace": "Class.Tst_MetadataDeploy.deployMessageDefaults: line 62, column 1"
+    },
+    {
+      "name": "deployResultFields",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: null|null|null|null|null|null|null|null",
+      "stackTrace": "Class.Tst_MetadataDeploy.deployResultFields: line 40, column 1"
+    },
+    {
+      "name": "deployResultSerialized",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: {\"success\":null,\"status\":\"Succeeded\",\"stateDetail\":null,\"startDate\":null,\"rollbackOnError\":null,\"numberComponentsTotal\":null,\"numberComponentsDeployed\":null,\"numberComponentErrors\":null,\"messages\":[],\"lastModifiedDate\":null,\"ignoreWarnings\":null,\"id\":null,\"errorStatusCode\":null,\"errorMessage\":null,\"done\":null,\"details\":{\"componentSuccesses\":[{\"success\":true,\"problemType\":null,\"problem\":null,\"lineNumber\":null,\"id\":null,\"fullName\":\"Sb_Setting__mdt.Probe\",\"fileName\":null,\"deleted\":null,\"createdDate\":null,\"created\":null,\"componentType\":\"CustomMetadata\",\"columnNumber\":null,\"changed\":true}],\"componentFailures\":[]},\"createdDate\":null,\"createdByName\":null,\"createdBy\":null,\"completedDate\":null,\"checkOnly\":null,\"canceledByName\":null,\"canceledBy\":null}",
+      "stackTrace": "Class.Tst_MetadataDeploy.deployResultSerialized: line 55, column 1"
+    },
+    {
+      "name": "enqueueInATest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: System.AsyncException: Metadata cannot be deployed from within a test",
+      "stackTrace": "Class.Tst_MetadataDeploy.enqueueInATest: line 22, column 1"
+    },
+    {
+      "name": "statusValues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: (Pending, InProgress, Succeeded, SucceededPartial, Failed, Canceling, Canceled)",
+      "stackTrace": "Class.Tst_MetadataDeploy.statusValues: line 67, column 1"
+    }
+  ]
+}

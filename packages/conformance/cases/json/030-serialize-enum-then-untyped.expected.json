@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "payload {\"parentId\":null,\"name\":null,\"label\":\"none\",\"kinds\":[\"ALPHA\",\"BETA\"],\"kindByName\":{\"x\":\"ALPHA\"},\"kind\":\"BETA\",\"isChild\":false,\"count\":null}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "kind instanceof String true value BETA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "kind == BETA true equals true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "kinds (ALPHA, BETA) first instanceof String true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "kindByName {x=ALPHA}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "enum in untyped map serialized {\"e\":\"ALPHA\"}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "enum object == string false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "typed back BETA true (ALPHA, BETA)"
+    }
+  ],
+  "exception": null
+}

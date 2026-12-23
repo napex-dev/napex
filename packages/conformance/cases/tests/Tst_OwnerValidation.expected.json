@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "inactiveOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inactive: update INACTIVE_OWNER_OR_USER () operation performed with inactive user [<owner>] as owner of task ; insert INACTIVE_OWNER_OR_USER Insert failed. First exception on row 0; first error: INACTIVE_OWNER_OR_USER, operation performed with inactive user [<owner>] as owner of task: [] ; db false INACTIVE_OWNER_OR_USER () operation performed with inactive user [<owner>] as owner of task ; account INACTIVE_OWNER_OR_USER operation performed with inactive user [<owner>] as owner of account",
+      "stackTrace": "External entry point\nClass.Tst_OwnerValidation.inactiveOwner: line 30, column 1"
+    },
+    {
+      "name": "unknownOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: unknown: update INVALID_CROSS_REFERENCE_KEY () invalid cross reference id ; insert INVALID_CROSS_REFERENCE_KEY Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, invalid cross reference id: [] ; db false INVALID_CROSS_REFERENCE_KEY () invalid cross reference id ; account INVALID_CROSS_REFERENCE_KEY invalid cross reference id",
+      "stackTrace": "External entry point\nClass.Tst_OwnerValidation.unknownOwner: line 35, column 1"
+    },
+    {
+      "name": "wrongPrefixOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account id: update FIELD_INTEGRITY_EXCEPTION (OwnerId) Assigned To ID: id value of incorrect type: <owner> ; insert FIELD_INTEGRITY_EXCEPTION Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, Assigned To ID: id value of incorrect type: <owner>: [OwnerId] ; db false FIELD_INTEGRITY_EXCEPTION (OwnerId) Assigned To ID: id value of incorrect type: <owner> ; account FIELD_INTEGRITY_EXCEPTION Owner ID: id value of incorrect type: <owner>",
+      "stackTrace": "External entry point\nClass.Tst_OwnerValidation.wrongPrefixOwner: line 42, column 1"
+    }
+  ]
+}

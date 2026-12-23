@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aMemberMovedToAnUnknownStatus",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: update: Expected: , Actual: inserted Sent false, saved Sent false",
+      "stackTrace": "Class.Tst_CampaignStatuses.aMemberMovedToAnUnknownStatus: line 51, column 1"
+    },
+    {
+      "name": "aMemberWithNoStatusesGivenOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: given: Expected: , Actual: Responded true",
+      "stackTrace": "Class.Tst_CampaignStatuses.aMemberWithNoStatusesGivenOne: line 62, column 1"
+    },
+    {
+      "name": "aNewCampaignsStatuses",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "membersOfInsertedStatuses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: members: Expected: , Actual: inserted Sb Cold false, warm Sb Warm true, unknown Sb Cold false",
+      "stackTrace": "Class.Tst_CampaignStatuses.membersOfInsertedStatuses: line 84, column 1"
+    },
+    {
+      "name": "twoInsertedStatuses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: after insert: Expected: , Actual: Sb Cold true false 10; Sb Warm false true 20",
+      "stackTrace": "Class.Tst_CampaignStatuses.twoInsertedStatuses: line 32, column 1"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Has the after-save flow Sb_Async_After_Save, whose immediate, run-asynchronously and scheduled paths each create a Task (cases/dml/220, tests/Tst_FlowAsync).</description>
+    <label>Sb Async</label>
+    <pluralLabel>Sb Asyncs</pluralLabel>
+    <nameField>
+        <label>Sb Async Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

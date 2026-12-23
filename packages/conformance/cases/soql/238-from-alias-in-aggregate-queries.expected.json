@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_alg acc 2 Sb_alg b"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null 1 Sb_alg c"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_alg a Sb_alg acc"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_alg b Sb_alg acc"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_alg c null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 {\"expr0\":1,\"LastName\":\"Sb_alg a\"}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 {\"n\":1,\"ln\":\"Sb_alg a\"}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 {\"expr1\":1,\"expr0\":3}"
+    }
+  ],
+  "exception": null
+}

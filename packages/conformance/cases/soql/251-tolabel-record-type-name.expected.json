@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "aliased Sb Alpha"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "SObject row was retrieved via SOQL without querying the requested field: RecordType.Name"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "unaliased Sb Alpha"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "lower case Sb Alpha"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "own Sb Alpha"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "own aliased Sb Alpha"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "SObject row was retrieved via SOQL without querying the requested field: RecordType.Name"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "master RecordType:{Id=012HF000005clmDYAQ, label=Sb Alpha}"
+    }
+  ],
+  "exception": null
+}

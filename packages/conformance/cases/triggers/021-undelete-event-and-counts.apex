@@ -1,0 +1,20 @@
+// The after undelete event: its flags, Trigger.new and newMap, and what the DML counts. A second undelete of the same ids, and an undelete of a record that was never deleted.
+Trg_Handler.mode = 'undelete';
+Sb_Trig__c a = new Sb_Trig__c(Code__c = 'A', Count__c = 1);
+Sb_Trig__c b = new Sb_Trig__c(Code__c = 'B', Count__c = 2);
+insert new List<Sb_Trig__c>{ a, b };
+delete new List<Sb_Trig__c>{ a, b };
+System.debug('1 runs before undelete: ' + Trg_Handler.runs);
+Integer s0 = Limits.getDmlStatements();
+Integer r0 = Limits.getDmlRows();
+List<Database.UndeleteResult> res = Database.undelete(new List<Sb_Trig__c>{ a, b }, false);
+System.debug('2 undelete: statements=' + (Limits.getDmlStatements() - s0) + ' rows=' + (Limits.getDmlRows() - r0) + ' runs=' + Trg_Handler.runs + ' ok=' + res[0].isSuccess() + res[1].isSuccess());
+System.debug('3 stored ' + [SELECT COUNT() FROM Sb_Trig__c WHERE Id IN :new List<Id>{ a.Id, b.Id }]);
+s0 = Limits.getDmlStatements();
+Integer runs0 = Trg_Handler.runs;
+List<Database.UndeleteResult> again = Database.undelete(new List<Sb_Trig__c>{ a }, false);
+System.debug('4 undelete of a live record: ' + again[0].isSuccess() + ' ' + (again[0].isSuccess() ? '' : again[0].getErrors()[0].getStatusCode() + ' | ' + again[0].getErrors()[0].getMessage()) + ' statements=' + (Limits.getDmlStatements() - s0) + ' trigger runs=' + (Trg_Handler.runs - runs0));
+delete a;
+s0 = Limits.getDmlStatements();
+undelete a;
+System.debug('5 undelete statement: statements=' + (Limits.getDmlStatements() - s0) + ' note=' + a.Note__c);

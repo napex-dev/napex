@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "savedRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: id true | record same true name Std Ctrl | record type Account | view /<id> | edit /<id>/e?retURL=<test run> | cancel /<id> | save /<id>",
+      "stackTrace": "External entry point\nClass.Tst_StandardController.savedRecord: line 24, column 1"
+    },
+    {
+      "name": "unsavedAndNull",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: unsaved id null | unsaved view System.NullPointerException Attempt to de-reference a null object | null System.NullPointerException Argument cannot be null | addFields System.SObjectException You cannot call addFields when the data is being passed into the controller by the caller.",
+      "stackTrace": "External entry point\nClass.Tst_StandardController.unsavedAndNull: line 35, column 1"
+    }
+  ]
+}

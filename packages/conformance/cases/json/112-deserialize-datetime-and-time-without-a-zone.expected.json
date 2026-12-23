@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T00:00:00.000] \"2026-09-22T00:00:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05:07] \"2026-09-22T13:05:07.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-01-15T00:00:00.5] \"2026-01-15T00:00:00.500Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05:07+02:00] \"2026-09-22T11:05:07.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05:07-0700] \"2026-09-22T20:05:07.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05] \"2026-09-22T13:05:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13] \"2026-09-22T13:00:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T] \"2026-09-22T00:00:00.000Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-09-22T25:00:00] System.JSONException: Cannot parse \"2026-09-22T25:00:00\": Value 25 for hourOfDay must be in the range [0,23]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-13-01T00:00:00] System.JSONException: Cannot parse \"2026-13-01T00:00:00\": Value 13 for monthOfYear must be in the range [1,12]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-09-22T00:00:00.000 ] System.JSONException: Invalid format: \"2026-09-22T00:00:00.000 \" is malformed at \" \""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T00:00:00.1234] \"2026-09-22T00:00:00.123Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-9-2T1:2:3] \"2026-09-02T01:02:03.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-03-08T02:30:00] \"2026-03-08T02:30:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-11-01T01:30:00] \"2026-11-01T01:30:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13Z] \"2026-09-22T13:00:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05Z] \"2026-09-22T13:05:00.000Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13+02:00] \"2026-09-22T11:00:00.000Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:] System.JSONException: Invalid format: \"2026-09-22T13:\" is malformed at \":\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22TZ] \"2026-09-22T00:00:00.000Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05:60] System.JSONException: Cannot parse \"2026-09-22T13:05:60\": Value 60 for secondOfMinute must be in the range [0,59]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:60] System.JSONException: Cannot parse \"2026-09-22T13:60\": Value 60 for minuteOfHour must be in the range [0,59]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[2026-02-30T00:00:00] System.JSONException: Cannot parse \"2026-02-30T00:00:00\": Value 30 for dayOfMonth must be in the range [1,28]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05:07,5] \"2026-09-22T13:05:07.500Z\""
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[2026-09-22T13:05:07+02] \"2026-09-22T11:05:07.000Z\""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "time [13:05:07] true false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "time [13:05:07Z] false true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "time [2026-09-22T13:05:07] System.JSONException: Invalid format: \"2026-09-22T13:05:07\" is malformed at \"26-09-22T13:05:07\""
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "date [2026-09-22T00:00:00.000] System.JSONException: Invalid format: \"2026-09-22T00:00:00.000\" is malformed at \"T00:00:00.000\""
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "date [2026-09-22T23:00:00Z] System.JSONException: Invalid format: \"2026-09-22T23:00:00Z\" is malformed at \"T23:00:00Z\""
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "date [2026-09-22 00:00:00] System.JSONException: Invalid format: \"2026-09-22 00:00:00\" is malformed at \" 00:00:00\""
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "\"2026-09-22T13:05:07.000Z\""
+    }
+  ],
+  "exception": null
+}

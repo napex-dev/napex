@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "18"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Sb_Open"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Shut"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "{DeveloperName}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Sb_Ant"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: Sb_NpspItem__mdt.Group__r"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Sb_Open"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "Sb_Open"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "null"
+    }
+  ],
+  "exception": null
+}

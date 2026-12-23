@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_rec System.DmlException Delete failed. First exception on row 0 with id a0XHF000001d15J2AQ; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Keep Row: note n.: []"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_rec #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Keep Row: note n.] fields () id set"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_rec trace "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_rec rows 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_multi System.DmlException Delete failed. First exception on row 0 with id a0XHF000001d15K2AQ; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Keep one: []"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_multi #0 row 0 FIELD_CUSTOM_VALIDATION_EXCEPTION [Keep one] fields () id set"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_multi trace "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "d_multi rows 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bulk System.DmlException Delete failed. First exception on row 1 with id a0XHF000001d15M2AQ; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Keep two: note .: []"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bulk #0 row 1 FIELD_CUSTOM_VALIDATION_EXCEPTION [Keep two: note .] fields () id set"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "bulk trace BEFORE_DELETE one/plain,three/plain; AFTER_DELETE one/plain,three/plain"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "partial success=true id set "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "partial success=false id set FIELD_CUSTOM_VALIDATION_EXCEPTION [Keep two: note .] fields ()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "partial success=true id set "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "partial trace BEFORE_DELETE one/plain,three/plain; AFTER_DELETE one/plain,three/plain; BEFORE_DELETE one/plain,three/plain; AFTER_DELETE one/plain,three/plain"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "left (Row, Row, two)"
+    }
+  ],
+  "exception": null
+}

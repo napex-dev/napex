@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "sync: aggregate=300 sosl=20 asyncCalls=200 futureCalls=50 mobilePush=10 cursors=50 cursorRows=50000000 fetchCalls=100 pCursors=50 pCursorRows=100000 cpu=10000 heap=10000000"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "inline sosl: sosl=1 queries=0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Search.query: sosl=2 queries=0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "grouped aggregate: aggregate=0 queries=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "ungrouped aggregate: aggregate=0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "count(): aggregate=0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "plain: aggregate=0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "one future: async=1 future=1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "two futures: async=2 future=2"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "plus queueable: async=3 future=2 queueable=1"
+    }
+  ],
+  "exception": null
+}

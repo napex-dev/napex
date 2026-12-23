@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "A plus=1;blank=yes;len=0;bv=0;null=zero | note=[] score=[0]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "A plus=3.5;blank=yes;len=0;bv=2.5;null=notzero | note=[] score=[2.5]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "A plus=6;blank=no;len=3;bv=5;null=notzero | note=[abc] score=[5]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "A plus=;blank=yes;len=0;bv=-1;null=notzero | note=[] score=[]"
+    }
+  ],
+  "exception": null
+}

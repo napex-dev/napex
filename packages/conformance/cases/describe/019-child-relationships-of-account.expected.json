@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "named > 50 true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "unnamed > 0 true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Contacts Contact.AccountId cascade true restricted false deprecated false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Opportunities Opportunity.AccountId cascade true restricted false deprecated false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Orders Order.AccountId cascade true restricted true deprecated false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Cases Case.AccountId cascade false restricted true deprecated false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Notes Note.ParentId cascade true restricted false deprecated false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Attachments Attachment.ParentId cascade true restricted false deprecated false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ChildAccounts Account.ParentId cascade false restricted false deprecated false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Contacts child label Contact"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Contacts field label Account ID"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "same size twice true"
+    }
+  ],
+  "exception": null
+}

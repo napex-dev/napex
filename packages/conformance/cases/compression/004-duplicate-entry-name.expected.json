@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "second add compression.ZipException: Duplicate entry \"same.txt\" specified"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "count 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "entry same.txt = first"
+    }
+  ],
+  "exception": null
+}

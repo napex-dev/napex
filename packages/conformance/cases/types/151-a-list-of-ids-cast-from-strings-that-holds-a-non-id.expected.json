@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "added 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "(001000000000001, nope)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "3 System.StringException: Invalid id: nope"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "001000000000001AAA"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 System.StringException: Invalid id: nope"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "5 System.StringException: Invalid id: nope"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "(001000000000001, nope, nope2)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "(001000000000001, nope, nope2)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "001000000000001"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "001000000000001AAA"
+    }
+  ],
+  "exception": null
+}

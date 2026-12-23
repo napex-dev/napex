@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "single insert: statements=1 rows=1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "list of 3: statements=1 rows=3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "empty list: statements=0 rows=0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "partial failure: statements=1 rows=2 ok=true/false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "all or none threw"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "all-or-none failure: statements=1 rows=2"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "update 3: statements=1 rows=3"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "upsert 2: statements=1 rows=2"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "delete 3: statements=1 rows=3"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Database.delete empty: statements=0 rows=0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "savepoint and rollback: statements=2 rows=0"
+    }
+  ],
+  "exception": null
+}

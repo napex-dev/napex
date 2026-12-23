@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "rel Sb_Activities__r"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "child LookedUpFromActivity"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "field Sb_Account__c"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "cascade false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "name LookedUpFromActivity"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "label Lookups from Activity"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "queryable false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "prefix null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "custom false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "has Id true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "has Sb_Account__c true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Account__c type REFERENCE"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Sb_Account__c refs (Account)"
+    }
+  ],
+  "exception": null
+}

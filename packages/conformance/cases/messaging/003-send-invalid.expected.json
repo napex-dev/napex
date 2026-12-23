@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "A System.EmailException SendEmail failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Add a recipient (To, CC, or BCC) to send an email.: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "B 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "C false Add a recipient (To, CC, or BCC) to send an email. REQUIRED_FIELD_MISSING () true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "D 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "E false (Messaging.SendEmailError[getMessage=Email address is invalid: not an address;getStatusCode=INVALID_EMAIL_ADDRESS;getTargetObjectId=null;])"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "F false (Messaging.SendEmailError[getMessage=Email body is required.;getStatusCode=REQUIRED_FIELD_MISSING;getTargetObjectId=null;])"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "G 3"
+    }
+  ],
+  "exception": null
+}

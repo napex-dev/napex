@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "ownStatements",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 query 1 | 2 insert ok | 3 records 0 | 4 called: none 0, with 0, without 1 | 5 System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_ApiVersion53Access.ownStatements: line 21, column 1"
+    }
+  ]
+}

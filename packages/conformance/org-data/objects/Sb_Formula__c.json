@@ -1,0 +1,591 @@
+{
+  "name": "Sb_Formula__c",
+  "label": "Sb Formula",
+  "labelPlural": "Sb Formulas",
+  "keyPrefix": "a03",
+  "custom": true,
+  "queryable": true,
+  "createable": true,
+  "updateable": true,
+  "deletable": true,
+  "fields": [
+    {
+      "name": "Id",
+      "label": "Record ID",
+      "type": "id",
+      "defaultedOnCreate": true,
+      "idLookup": true
+    },
+    {
+      "name": "OwnerId",
+      "label": "Owner ID",
+      "type": "reference",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "Group",
+        "User"
+      ],
+      "relationshipName": "Owner"
+    },
+    {
+      "name": "IsDeleted",
+      "label": "Deleted",
+      "type": "boolean",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "Name",
+      "label": "Sb Formula Name",
+      "type": "string",
+      "length": 80,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true,
+      "idLookup": true,
+      "nameField": true
+    },
+    {
+      "name": "CreatedDate",
+      "label": "Created Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "CreatedById",
+      "label": "Created By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "CreatedBy"
+    },
+    {
+      "name": "LastModifiedDate",
+      "label": "Last Modified Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "LastModifiedById",
+      "label": "Last Modified By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "LastModifiedBy"
+    },
+    {
+      "name": "SystemModstamp",
+      "label": "System Modstamp",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "Amount__c",
+      "label": "Amount",
+      "type": "double",
+      "precision": 16,
+      "scale": 2,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "At__c",
+      "label": "At",
+      "type": "datetime",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "Day__c",
+      "label": "Day",
+      "type": "date",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "IsMine__c",
+      "label": "IsMine",
+      "type": "boolean",
+      "defaultedOnCreate": true,
+      "calculated": true,
+      "formula": "OwnerId = $User.Id",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "Note__c",
+      "label": "Note",
+      "type": "string",
+      "length": 80,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "Parent__c",
+      "label": "Parent",
+      "type": "reference",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true,
+      "referenceTo": [
+        "Sb_Parent__c"
+      ],
+      "relationshipName": "Parent__r"
+    },
+    {
+      "name": "Rate__c",
+      "label": "Rate",
+      "type": "double",
+      "precision": 16,
+      "scale": 2,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "custom": true
+    },
+    {
+      "name": "AtDay__c",
+      "label": "AtDay",
+      "type": "date",
+      "nillable": true,
+      "calculated": true,
+      "formula": "DATEVALUE(At__c)",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "AtHour__c",
+      "label": "AtHour",
+      "type": "double",
+      "precision": 18,
+      "scale": 0,
+      "nillable": true,
+      "calculated": true,
+      "formula": "HOUR(TIMEVALUE(At__c))",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "AtMonth__c",
+      "label": "AtMonth",
+      "type": "double",
+      "precision": 18,
+      "scale": 0,
+      "nillable": true,
+      "calculated": true,
+      "formula": "MONTH(DATEVALUE(At__c))",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "AtText__c",
+      "label": "AtText",
+      "type": "string",
+      "length": 1300,
+      "nillable": true,
+      "calculated": true,
+      "formula": "TEXT(At__c)",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "Due__c",
+      "label": "Due",
+      "type": "date",
+      "nillable": true,
+      "calculated": true,
+      "formula": "Day__c + 7",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "HasNote__c",
+      "label": "HasNote",
+      "type": "boolean",
+      "defaultedOnCreate": true,
+      "calculated": true,
+      "formula": "NOT(ISBLANK(Note__c))",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "Label__c",
+      "label": "Label",
+      "type": "string",
+      "length": 1300,
+      "nillable": true,
+      "calculated": true,
+      "formula": "\"N-\" & Note__c & \"-\" & TEXT(Amount__c)",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "ParentScore__c",
+      "label": "ParentScore",
+      "type": "double",
+      "precision": 18,
+      "scale": 0,
+      "nillable": true,
+      "calculated": true,
+      "formula": "Parent__r.Score__c + 1",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsZero"
+    },
+    {
+      "name": "Price__c",
+      "label": "Price",
+      "type": "currency",
+      "precision": 18,
+      "scale": 2,
+      "nillable": true,
+      "calculated": true,
+      "formula": "Amount__c * 0.1 + 0.2",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsZero"
+    },
+    {
+      "name": "Ratio__c",
+      "label": "Ratio",
+      "type": "double",
+      "precision": 18,
+      "scale": 2,
+      "nillable": true,
+      "calculated": true,
+      "formula": "Amount__c / Rate__c",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsZero"
+    },
+    {
+      "name": "Reversed__c",
+      "label": "Reversed",
+      "type": "string",
+      "length": 1300,
+      "nillable": true,
+      "calculated": true,
+      "formula": "REVERSE(Note__c)",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "Third__c",
+      "label": "Third",
+      "type": "double",
+      "precision": 18,
+      "scale": 4,
+      "nillable": true,
+      "calculated": true,
+      "formula": "Amount__c / 3",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    },
+    {
+      "name": "TotalZero__c",
+      "label": "TotalZero",
+      "type": "double",
+      "precision": 18,
+      "scale": 2,
+      "nillable": true,
+      "calculated": true,
+      "formula": "Amount__c * 1.1 + Rate__c",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsZero"
+    },
+    {
+      "name": "Total__c",
+      "label": "Total",
+      "type": "double",
+      "precision": 18,
+      "scale": 2,
+      "nillable": true,
+      "calculated": true,
+      "formula": "Amount__c * Rate__c",
+      "custom": true,
+      "formulaTreatBlanksAs": "BlankAsBlank"
+    }
+  ],
+  "childRelationships": [
+    {
+      "childSObject": "AIInsightValue",
+      "field": "SobjectLookupValueId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "AIRecordInsight",
+      "field": "TargetId"
+    },
+    {
+      "childSObject": "ApprovalSubmission",
+      "field": "RelatedRecordId",
+      "relationshipName": "ApprovalSubmissions"
+    },
+    {
+      "childSObject": "ApprovalWorkItem",
+      "field": "RelatedRecordId",
+      "relationshipName": "ApprovalWorkItems"
+    },
+    {
+      "childSObject": "AttachedContentDocument",
+      "field": "LinkedEntityId",
+      "relationshipName": "AttachedContentDocuments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "Attachment",
+      "field": "ParentId",
+      "relationshipName": "Attachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "CollaborationGroupRecord",
+      "field": "RecordId",
+      "relationshipName": "RecordAssociatedGroups",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "CollaborationGroupRecordChangeEvent",
+      "field": "RecordId"
+    },
+    {
+      "childSObject": "CombinedAttachment",
+      "field": "ParentId",
+      "relationshipName": "CombinedAttachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContactRequest",
+      "field": "WhatId",
+      "relationshipName": "ContactRequests"
+    },
+    {
+      "childSObject": "ContentDistribution",
+      "field": "RelatedRecordId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContentDocumentLink",
+      "field": "LinkedEntityId",
+      "relationshipName": "ContentDocumentLinks",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContentDocumentLinkChangeEvent",
+      "field": "LinkedEntityId"
+    },
+    {
+      "childSObject": "ContentVersion",
+      "field": "FirstPublishLocationId"
+    },
+    {
+      "childSObject": "ContentVersionChangeEvent",
+      "field": "FirstPublishLocationId"
+    },
+    {
+      "childSObject": "DuplicateRecordItem",
+      "field": "RecordId",
+      "relationshipName": "DuplicateRecordItems",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "EmailMessageChangeEvent",
+      "field": "RelatedToId"
+    },
+    {
+      "childSObject": "EntitySubscription",
+      "field": "ParentId",
+      "relationshipName": "FeedSubscriptionsForEntity",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "EventChangeEvent",
+      "field": "WhatId"
+    },
+    {
+      "childSObject": "EventRelationChangeEvent",
+      "field": "RelationId"
+    },
+    {
+      "childSObject": "FeedComment",
+      "field": "ParentId"
+    },
+    {
+      "childSObject": "FeedItem",
+      "field": "ParentId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshot",
+      "field": "LegalEntityId",
+      "relationshipName": "FinanceBalanceSnapshots"
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshot",
+      "field": "ReferenceEntityId",
+      "relationshipName": "FinanceBalanceSnapshots"
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshotChangeEvent",
+      "field": "LegalEntityId"
+    },
+    {
+      "childSObject": "FinanceBalanceSnapshotChangeEvent",
+      "field": "ReferenceEntityId"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "DestinationEntityId",
+      "relationshipName": "DestinationFinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "LegalEntityId",
+      "relationshipName": "FinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "ParentReferenceEntityId",
+      "relationshipName": "ParentFinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "ReferenceEntityId",
+      "relationshipName": "FinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransaction",
+      "field": "SourceEntityId",
+      "relationshipName": "SourceFinanceTransactions"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "DestinationEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "LegalEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "ParentReferenceEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "ReferenceEntityId"
+    },
+    {
+      "childSObject": "FinanceTransactionChangeEvent",
+      "field": "SourceEntityId"
+    },
+    {
+      "childSObject": "FlowExecutionErrorEvent",
+      "field": "ContextRecordId"
+    },
+    {
+      "childSObject": "FlowOrchestrationWorkItem",
+      "field": "RelatedRecordId",
+      "relationshipName": "FlowOrchestrationWorkItems"
+    },
+    {
+      "childSObject": "FlowRecordRelation",
+      "field": "RelatedRecordId"
+    },
+    {
+      "childSObject": "Note",
+      "field": "ParentId",
+      "relationshipName": "Notes",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "NoteAndAttachment",
+      "field": "ParentId",
+      "relationshipName": "NotesAndAttachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessException",
+      "field": "AttachedToId",
+      "relationshipName": "ProcessExceptions",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessExceptionChangeEvent",
+      "field": "AttachedToId"
+    },
+    {
+      "childSObject": "ProcessExceptionEvent",
+      "field": "AttachedToId"
+    },
+    {
+      "childSObject": "ProcessInstance",
+      "field": "TargetObjectId",
+      "relationshipName": "ProcessInstances",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessInstanceChangeEvent",
+      "field": "TargetObjectId"
+    },
+    {
+      "childSObject": "ProcessInstanceHistory",
+      "field": "TargetObjectId",
+      "relationshipName": "ProcessSteps"
+    },
+    {
+      "childSObject": "RecordAction",
+      "field": "RecordId",
+      "relationshipName": "RecordActions",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "RecordActionHistory",
+      "field": "ParentRecordId",
+      "relationshipName": "RecordActionHistories"
+    },
+    {
+      "childSObject": "Sb_Formula__Share",
+      "field": "ParentId",
+      "relationshipName": "Shares",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "TaskChangeEvent",
+      "field": "WhatId"
+    },
+    {
+      "childSObject": "TopicAssignment",
+      "field": "EntityId",
+      "relationshipName": "TopicAssignments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "UserDefinedLabelAssignment",
+      "field": "ItemId",
+      "relationshipName": "UserDefinedLabelAssignments",
+      "cascadeDelete": true
+    }
+  ],
+  "recordTypes": [
+    {
+      "developerName": "Master",
+      "name": "Master",
+      "id": "012000000000000AAA",
+      "active": true,
+      "master": true,
+      "default": true
+    }
+  ]
+}

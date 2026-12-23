@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_INSERT (T total ->0.00 rolls ->0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_INSERT (T total ->0.00 rolls ->0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_INSERT (revparent sum ->0.00 kids ->0 big ->0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_INSERT (revparent sum ->0.00 kids ->0 big ->0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>0.00 rolls 0>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>0.00 rolls 0>1)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (5.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (5.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (revparent sum 0.00>5.00 kids 0>1 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (revparent sum 0.00>5.00 kids 0>1 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>5.00 rolls 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>5.00 rolls 1>1)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "A after insert of the parent: tasks 0, note null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "B after the child: sum 5.00, note before ran"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "C tasks (parent:5)"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "standardPricebookId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: same true; prefix 01s; queried 0; entry 1",
+      "stackTrace": "Class.Tst_StandardPricebook.standardPricebookId: line 17, column 1"
+    }
+  ]
+}

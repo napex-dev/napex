@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[;] saved null in memory [;]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[;;] saved null in memory [;;]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[ ; ] saved null in memory [ ; ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[] saved null in memory []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Red;] saved [Red] in memory [Red;]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[;Red] saved [Red] in memory [;Red]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Red;;Blue] saved [Red;Blue] in memory [Red;;Blue]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Blue;Red] saved [Red;Blue] in memory [Blue;Red]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Red;Red] saved [Red;Red] in memory [Red;Red]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[ Red ; Blue ] saved [Red;Blue] in memory [ Red ; Blue ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[red;BLUE] saved [Red;Blue] in memory [red;BLUE]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[x;] saved [x] in memory [x;]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[;y;Red] saved [Red;y] in memory [;y;Red]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "updated to separator null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null rows 1"
+    }
+  ],
+  "exception": null
+}

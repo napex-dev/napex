@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "owner is profile: true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "name: Sb Hier (Profile)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "name is id prefix: false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "instance (profile over org): profile:7.0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "byUser: profile:7.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "byProfile: profile:7.0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "valuesProfile: profile"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "instance (user over profile): user:7.0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "second profile row: false DUPLICATE_VALUE"
+    }
+  ],
+  "exception": null
+}

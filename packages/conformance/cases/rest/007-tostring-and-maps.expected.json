@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "A RestRequest:[headers={}, httpMethod=null, params={}, remoteAddress=null, requestBody=null, requestURI=null, resourcePath=null]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "B RestResponse:[headers={}, responseBody=null, statusCode=null]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "C RestRequest:[headers={}, httpMethod=null, params={}, remoteAddress=null, requestBody=null, requestURI=null, resourcePath=null] 126"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "D {H1=v} {p1=w} {H2=x}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "E again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "F 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "G DELETE true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "H true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "I x eA=="
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "J true true false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "L true"
+    }
+  ],
+  "exception": null
+}

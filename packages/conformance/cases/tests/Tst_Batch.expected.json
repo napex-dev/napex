@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "badScopeSize",
+      "outcome": "Fail",
+      "message": "System.InvalidParameterValueException: batchSize must be greater than or equal to one",
+      "stackTrace": "Class.Tst_Batch.badScopeSize: line 54, column 1"
+    },
+    {
+      "name": "emptyStart",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "iterableOneScope",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "iterableTwoScopes",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: No more than one executeBatch can be called from within a test method.  Please make sure the iterable returned from your start method matches the batch size, resulting in one executeBatch invocation.",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "queryLocator",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "throwsInExecute",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_BatchBoom.execute: line 6, column 1"
+    }
+  ]
+}

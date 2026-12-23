@@ -1,0 +1,192 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Total > 10 (a, b)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Total > :limit1 (a, b)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Total = 11 (a)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Total = 0 (c, d)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Total = null ()"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Total != null (a, b, c, d)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Children = :none (d)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Children >= 2 (a)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Total IN (a, b)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "MaxAmount < 10 (a)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "FirstWhen < cutoff (a)"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "FirstWhen = null (c, d)"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "LastAt > cutoffAt (b)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "OpenCount > 0 (a)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Total OR Open (a, b)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "dynamic (a, b)"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "ORDER BY Total ASC (c, d, a, b)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "ORDER BY Total DESC (b, a, c, d)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "ORDER BY MaxAmount ASC NULLS LAST (a, b, c, d)"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "ORDER BY FirstWhen DESC NULLS FIRST (c, d, b, a)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "ORDER BY Children DESC LIMIT 2 (a, b)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "ORDER BY Total, not selected (b, a, c, d)"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "SUM: {s=51.0}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "SUM rows 1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "MAX: {m=40.00}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "MAX rows 1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "MIN of the count: {n=0}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "MIN of the count rows 1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "AVG: {v=12.75}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "AVG rows 1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "COUNT(roll-up): {i=4, n=4}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "COUNT(roll-up) rows 1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "COUNT_DISTINCT: {n=3}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "COUNT_DISTINCT rows 1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "MIN of a roll-up date: {d=2026-01-01 00:00:00, t=2026-05-01 00:00:00}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "MIN of a roll-up date rows 1"
+    }
+  ],
+  "exception": {
+    "type": "System.UnexpectedException",
+    "message": "field 'Children__c' can not be grouped in a query call",
+    "line": 61
+  }
+}

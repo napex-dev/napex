@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_INSERT (T total ->0.00 rolls ->0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_INSERT (T total ->0.00 rolls ->0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_INSERT (R sum ->0.00 kids ->0 big ->0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_INSERT (R sum ->0.00 kids ->0 big ->0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>0.00 rolls 0>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>0.00 rolls 0>1)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (5.00, 7.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (5.00, 7.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (R sum 0.00>12.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (R sum 0.00>12.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>12.00 rolls 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>12.00 rolls 1>1)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- update mixed"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_UPDATE (20.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_UPDATE (20.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (R sum 12.00>27.00 kids 2>2 big 0>1)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (R sum 12.00>27.00 kids 2>2 big 0>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 12.00>27.00 rolls 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 12.00>27.00 rolls 1>1)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_UPDATE (7.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_UPDATE (7.00)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "2 27.00 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "--- delete mixed"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_DELETE (20.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_DELETE (20.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (R sum 27.00>7.00 kids 2>1 big 1>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (R sum 27.00>7.00 kids 2>1 big 1>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 27.00>7.00 rolls 1>1)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 27.00>7.00 rolls 1>1)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "1 7.00 0"
+    }
+  ],
+  "exception": null
+}

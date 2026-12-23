@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.DmlException",
+    "message": "Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, Parent: id value of incorrect type: 0019X00002bdGRZQA2: [Parent__c]",
+    "line": 3
+  }
+}

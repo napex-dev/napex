@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "set of two (Sb_Parent__c:{Name=Ecb A, Id=a04HF000001T8mPYAS}, Sb_Parent__c:{Name=Ecb B, Id=a04HF000001T8mQYAS})"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "set of one (Sb_Parent__c:{Name=Ecb C, Id=a04HF000001T8mRYAS})"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "list (Sb_Parent__c:{Name=Ecb A, Id=a04HF000001T8mPYAS}, Sb_Parent__c:{Name=Ecb C, Id=a04HF000001T8mRYAS})"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "key set (Sb_Parent__c:{Name=Ecb B, Id=a04HF000001T8mQYAS}, Sb_Parent__c:{Name=Ecb C, Id=a04HF000001T8mRYAS})"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "empty set ()"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "not equal (Sb_Parent__c:{Name=Ecb C, Id=a04HF000001T8mRYAS})"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,268 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "g.writeString('s'); => [\"s\"]"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "escapes => [\"quote \\\" back \\\\ nl \\n tab \\t\",\"cr \\r bs \\b ff \\f / <>&\"]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "g.writeString('uni é € 😀'); => [\"uni é € 😀\"]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "control chars => [\"\\u0001\\u001F\"]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "g.writeString(''); => [\"\"]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "g.writeNumber(1); => [1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "g.writeNumber(-5); => [-5]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "g.writeNumber(2147483648L); => [2147483648]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "g.writeNumber(9223372036854775807L); => [9223372036854775807]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "g.writeNumber(1.0); => [1.0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "g.writeNumber(1.10); => [1.10]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "g.writeNumber(0.1); => [0.1]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "g.writeNumber(123456789.123456789); => [123456789.123456789]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "g.writeNumber(Decimal.valueOf('0.00000001')); => [1E-8]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Double) 1.0); => [1.0]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Double) 0.1); => [0.1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "g.writeNumber(Double.valueOf('1.0E10')); => [1.0E10]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "g.writeNumber(Double.valueOf('1.0E-5')); => [1.0E-5]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "g.writeNumber(Double.valueOf('123456789012.5')); => [1.234567890125E11]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "g.writeNumber(Double.valueOf('1.0E22')); => [1.0E22]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "g.writeNumber(Double.valueOf('-0.0')); => [-0.0]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Decimal) 12.340); => [12.340]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "g.writeNumber((Decimal) 0); => [0]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "g.writeNumber(0L); => [0]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "g.writeBoolean(true); => [true]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "g.writeBoolean(false); => [false]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "g.writeNull(); => [null]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "g.writeDate(Date.newInstance(1999, 12, 31)); => [\"1999-12-31\"]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "g.writeDateTime(Datetime.newInstanceGmt(2024, 3, 9, 14, 5, 7)); => [\"2024-03-09T14:05:07.000Z\"]"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "g.writeDateTime(Datetime.newInstanceGmt(2024, 3, 9, 0, 0, 0)); => [\"2024-03-09T00:00:00.000Z\"]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "g.writeTime(Time.newInstance(1, 2, 3, 4)); => [\"01:02:03.004Z\"]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "g.writeTime(Time.newInstance(23, 59, 59, 999)); => [\"23:59:59.999Z\"]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "g.writeId('001000000000001AAA'); => [\"001000000000001AAA\"]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "g.writeId('001000000000001'); => [\"001000000000001AAA\"]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "g.writeId('nope'); => System.StringException: Invalid id: nope"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "g.writeBlob(Blob.valueOf('hello world')); => [\"aGVsbG8gd29ybGQ=\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "g.writeBlob(Blob.valueOf('')); => [\"\"]"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "g.writeObject(new Map<String, Object>{ 'a' => 1, 'b' => 'x' }); => [{\"a\":1,\"b\":\"x\"}]"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "g.writeObject(new List<Object>{ 1, null }); => [[1,null]]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "g.writeObject(new Account(Name = 'Acme')); => [{\"attributes\":{\"type\":\"Account\"},\"Name\":\"Acme\"}]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "g.writeObject(new Set<String>{ 'q' }); => [[\"q\"]]"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "g.writeObject('string'); => [\"string\"]"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "g.writeObject(5); => [5]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "g.writeObject(true); => [true]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "g.writeObject(Date.newInstance(2024, 1, 2)); => [\"2024-01-02\"]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "g.writeObject(1.5); => [1.5]"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "g.writeObject(new Map<String, Object>()); => [{}]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "g.writeObject(new List<Object>()); => [[]]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "g.writeObject(Datetime.newInstanceGmt(2024, 3, 9, 14, 5, 7)); => [\"2024-03-09T14:05:07.000+0000\"]"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "g.writeObject(Time.newInstance(1, 2, 3, 4)); => [\"01:02:03.004Z\"]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "g.writeObject(new Map<String, Object>{ 'n' => null }); => [{\"n\":null}]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "g.writeObject(new Contact(LastName = 'L', AccountId = '001000000000001AAA')); => [{\"attributes\":{\"type\":\"Contact\"},\"LastName\":\"L\",\"AccountId\":\"001000000000001AAA\"}]"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "bad field threw System.QueryException"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "bad field: queries=0"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "bad object threw System.QueryException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "bad object: queries=0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "delete without id threw System.ListException"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "delete without id: statements=1 rows=1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "duplicate threw System.ListException"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "same record twice: statements=1 rows=2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null threw System.NullPointerException"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "insert null: statements=0 rows=0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "allOrNone false with a failed row: statements=1 rows=2"
+    }
+  ],
+  "exception": null
+}

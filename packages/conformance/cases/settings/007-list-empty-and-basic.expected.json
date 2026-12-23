@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "empty getAll: 0:{}"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "empty getInstance: null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "empty getValues: null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "keys: {Beta, alpha}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "size: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Beta: b:2.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "beta lower: null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "getInstance exact: b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "getInstance case: null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "getValues exact: a"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "getValues case: null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "getValues missing: null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "getInstance null: null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "getValues null: null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "getInstance empty: null"
+    }
+  ],
+  "exception": null
+}

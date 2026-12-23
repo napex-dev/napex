@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "archive is blob true nonEmpty true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "magic 504b0304"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "count 3"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "entry [Content_Types].xml content=<Types/> size=8"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "entry a.txt content=alpha size=5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "entry dir/b.txt content=bravo bravo bravo size=17"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type true true"
+    }
+  ],
+  "exception": null
+}

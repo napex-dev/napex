@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / unexpected token: 'HAVING' // SELECT Industry FROM Account WHERE Name = 'Agg Er A' HAVING Industry = 'Energy'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / field Name does not support aggregate operator SUM // SELECT SUM(Name) FROM Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / field Industry does not support aggregate operator AVG // SELECT AVG(Industry) FROM Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / Invalid field: 'Nope__c' // SELECT MIN(Nope__c) FROM Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / Invalid field: 'Nope__c' // SELECT COUNT(Nope__c) FROM Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / No such column 'Nope__c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. // SELECT Industry, COUNT(Id) FROM Account GROUP BY Nope__c"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / No such column 'Nope__c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. // SELECT Industry, COUNT(Id) c FROM Account GROUP BY Industry HAVING SUM(Nope__c) > 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / No such column 'c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. // SELECT Industry, COUNT(Id) c FROM Account GROUP BY Industry HAVING c > 1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ok 1 SELECT COUNT(Id), COUNT(Id) FROM Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / duplicate alias: c // SELECT COUNT(Id) c, SUM(NumberOfEmployees) c FROM Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / Grouped field should not be aggregated: Id // SELECT Id, COUNT(Id) FROM Account GROUP BY Id"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "System.QueryException / value of filter criterion for expression SUM(NumberOfEmployees) must be of type double and should not be enclosed in quotes // SELECT Industry, SUM(NumberOfEmployees) FROM Account GROUP BY Industry HAVING SUM(NumberOfEmployees) = 'abc'"
+    }
+  ],
+  "exception": null
+}

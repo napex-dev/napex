@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "dup false false (Database.Error[getFields=(Ext__c);getMessage=Duplicate external id specified: ued-2;getStatusCode=DUPLICATE_VALUE;])"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "dup false false (Database.Error[getFields=(Ext__c);getMessage=Duplicate external id specified: ued-2;getStatusCode=DUPLICATE_VALUE;])"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null key false false (Database.Error[getFields=();getMessage=Ext__c not specified;getStatusCode=MISSING_ARGUMENT;])"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "null key false false (Database.Error[getFields=();getMessage=Ext__c not specified;getStatusCode=MISSING_ARGUMENT;])"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "id and key true false ()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "id and another key false true (Database.Error[getFields=(Id);getMessage=cannot specify Id in an insert call;getStatusCode=INVALID_FIELD_FOR_INSERT_UPDATE;])"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "null field: System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "null list: System.NullPointerException: Attempted to upsert a null list"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "mixed: no exception"
+    }
+  ],
+  "exception": null
+}

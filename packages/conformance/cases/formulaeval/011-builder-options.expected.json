@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "no type -> System.IllegalArgumentException: build() can be called only after all three required methods: withFormula(), withReturnType() and withType() have been called"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "no return type -> System.IllegalArgumentException: build() can be called only after all three required methods: withFormula(), withReturnType() and withType() have been called"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "no formula -> System.IllegalArgumentException: build() can be called only after all three required methods: withFormula(), withReturnType() and withType() have been called"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "template Hello Acme, welcome"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "template referenced {Name}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "literal referenced {}"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "literal referenced size 0"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\"},\"Name\":\"x\",\"NumberOfEmployees\":3,\"Description\":null}"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\"},\"Name\":\"x\",\"NumberOfEmployees\":3,\"Description\":null}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v68.0/sobjects/Account/ID\"},\"Name\":\"x\",\"NumberOfEmployees\":3,\"Description\":null,\"Id\":\"ID\"}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Contact\"},\"LastName\":\"L\",\"Account\":{\"attributes\":{\"type\":\"Account\"},\"Name\":\"p\"}}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[{\"attributes\":{\"type\":\"Account\"},\"Name\":\"q\"}]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Sb_Parent__c\"},\"Name\":\"pp\"}"
+    }
+  ],
+  "exception": null
+}

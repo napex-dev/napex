@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Pair:[a=null, b=null, c=null, child=null]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Pair:[a=1, b=x, c=1.50, child=Pair:[a=null, b=null, c=null, child=null]]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "p=Pair:[a=1, b=x, c=1.50, child=Pair:[a=null, b=null, c=null, child=null]]"
+    }
+  ],
+  "exception": null
+}

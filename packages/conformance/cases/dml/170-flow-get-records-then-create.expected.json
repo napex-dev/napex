@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "A flow queries 1, dml 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "B task seedrow"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "C no match: tasks 1 subject null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D three rows: tasks 3"
+    }
+  ],
+  "exception": null
+}

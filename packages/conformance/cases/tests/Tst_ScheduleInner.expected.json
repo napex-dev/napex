@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "innerOfAClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R:  state=WAITING",
+      "stackTrace": "Class.Tst_ScheduleInner.innerOfAClass: line 26, column 1"
+    },
+    {
+      "name": "privateInnerOfTestClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R:  state=WAITING",
+      "stackTrace": "Class.Tst_ScheduleInner.privateInnerOfTestClass: line 36, column 1"
+    },
+    {
+      "name": "publicInnerOfTestClass",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R:  state=WAITING",
+      "stackTrace": "Class.Tst_ScheduleInner.publicInnerOfTestClass: line 31, column 1"
+    }
+  ]
+}

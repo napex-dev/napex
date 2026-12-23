@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "date d:2026-03-04"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "datetime dt:2026-03-04 05:06"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "null date var d:null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "sobject date field d:2026-03-04"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "sobject null date field d:null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "sobject datetime field dt:2026-03-04 05:06"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "integer long:3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "long long:3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "decimal dec:3.5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "double dbl:3.5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "string to obj str:x"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "id to obj str:005"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "integer to obj obj:4"
+    }
+  ],
+  "exception": null
+}

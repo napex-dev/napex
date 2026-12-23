@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Organization\"}}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "{\"IsSandbox\":true,\"attributes\":{\"type\":\"Organization\"}}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "(attributes, IsSandbox)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Organization"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "{\"Aaa\":2,\"Zeta\":1,\"AnnualRevenue\":5,\"Name\":\"Acme\",\"attributes\":{\"type\":\"Account\"}}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "(attributes, Name, AnnualRevenue, Zeta, Aaa)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"AnnualRevenue\":3,\"attributes\":{\"type\":\"Account\"},\"Name\":\"x\"}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "System.JSONException: Nested object for polymorphic foreign key must have an attributes field before any other fields."
+    }
+  ],
+  "exception": null
+}

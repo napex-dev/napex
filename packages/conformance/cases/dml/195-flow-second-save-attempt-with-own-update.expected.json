@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "A true ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "A false (Database.Error[getFields=();getMessage=A bad row.;getStatusCode=FIELD_CUSTOM_VALIDATION_EXCEPTION;])"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "A true ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "B rows (one/done/seen, three/other/n3)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "C tasks (a:one:self:n1, a:three:other:n3, c:one:self:n1, c:three:other:n3)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT one/self/n1,two/bad/n2,three/other/n3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT one/self/n1,three/other/n3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE one/done/seen"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE one/done/seen"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT one/self/n1,three/other/n3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT one/self/n1,three/other/n3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE one/done/seen"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE one/done/seen"
+    }
+  ],
+  "exception": null
+}

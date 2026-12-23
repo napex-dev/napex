@@ -1,0 +1,12 @@
+{
+  "name": "@napex/managed",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@napex/plugin-api": "*",
+    "@napex/sf": "*"
+  }
+}

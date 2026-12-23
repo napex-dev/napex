@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NULL/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NULL/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NULL/null/null/null/false) old=(NULL/mine/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NULL/null/null/null/false) old=(NULL/mine/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null mode=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NEXT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NEXT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NEXT/null/null/B/false) old=(NEXT/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NEXT/null/null/B/false) old=(NEXT/null/null/A/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- next value from A"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null mode=B"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NEXT/null/null/B/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NEXT/null/null/B/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NEXT/null/null/C/false) old=(NEXT/null/null/B/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NEXT/null/null/C/false) old=(NEXT/null/null/B/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- next value from B"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null mode=C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NEXT/null/null/C/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NEXT/null/null/C/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- next value from C"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=2 note=null mode=C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NEXT/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NEXT/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(NEXT/null/null/A/false) old=(NEXT/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(NEXT/null/null/A/false) old=(NEXT/null/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- next value from null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null mode=A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PREV/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PREV/null/null/A/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- previous value from A"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=2 note=null mode=A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PREV/null/null/B/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PREV/null/null/B/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(PREV/null/null/A/false) old=(PREV/null/null/B/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(PREV/null/null/A/false) old=(PREV/null/null/B/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- previous value from B"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null mode=A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PREV/null/null/C/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PREV/null/null/C/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(PREV/null/null/B/false) old=(PREV/null/null/C/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(PREV/null/null/B/false) old=(PREV/null/null/C/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- previous value from C"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=4 note=null mode=B"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(PREV/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(PREV/null/null/null/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- previous value from null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "result runs=2 note=null mode=null"
+    }
+  ],
+  "exception": null
+}

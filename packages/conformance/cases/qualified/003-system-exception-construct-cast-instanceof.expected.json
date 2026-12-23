@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Oops"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.DmlException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Oops"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "thrown"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "source DmlException"
+    }
+  ],
+  "exception": null
+}

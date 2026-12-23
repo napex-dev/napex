@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "noext -> version type=UNKNOWN ext=null path=noext title=T | doc type=UNKNOWN ext=null title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "unknown.qqq -> version type=UNKNOWN ext=qqq path=unknown.qqq title=T | doc type=UNKNOWN ext=qqq title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.b.docx -> version type=WORD_X ext=docx path=a.b.docx title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.docx.zip -> version type=ZIP ext=zip path=a.docx.zip title=T | doc type=ZIP ext=zip title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": ".docx -> version type=WORD_X ext=docx path=.docx title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "trailingdot. -> version type=UNKNOWN ext=null path=trailingdot. title=T | doc type=UNKNOWN ext=null title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a. -> version type=UNKNOWN ext=null path=a. title=T | doc type=UNKNOWN ext=null title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "dir/sub/file.docx -> version type=WORD_X ext=docx path=dir/sub/file.docx title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C:\\dir\\file.xlsx -> version type=EXCEL_X ext=xlsx path=C:\\dir\\file.xlsx title=T | doc type=EXCEL_X ext=xlsx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "file name with spaces.pdf -> version type=PDF ext=pdf path=file name with spaces.pdf title=T | doc type=PDF ext=pdf title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.docx  -> version type=WORD_X ext=docx path=a.docx title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a. docx -> version type=UNKNOWN ext=docx path=a. docx title=T | doc type=UNKNOWN ext=docx title=T size=4"
+    }
+  ],
+  "exception": null
+}

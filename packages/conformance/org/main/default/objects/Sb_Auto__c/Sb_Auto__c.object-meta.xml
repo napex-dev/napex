@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Auto number fields, one per display format (cases dml/*-auto-number-*).</description>
+    <label>Sb Auto</label>
+    <pluralLabel>Sb Autos</pluralLabel>
+    <nameField>
+        <label>Sb Auto Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

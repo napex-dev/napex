@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sb Record Types</label>
+    <description>Access to the record type objects Sb_RtPick__c and Sb_RtOne__c (cases/dml/271), apart from Sb_Conformance so that a deploy of one never replaces the other.</description>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_RtPick__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_RtOne__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <recordTypeVisibilities><recordType>Sb_RtPick__c.Sb_RtFirst</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtPick__c.Sb_RtSecond</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtPick__c.Sb_RtNone</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><recordType>Sb_RtOne__c.Sb_RtOnly</recordType><visible>true</visible></recordTypeVisibilities>
+</PermissionSet>

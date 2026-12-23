@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-acc Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-custom null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-none null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-opp Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-opp-who Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-what-who Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-who Other"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "task T-who-lone null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event E-acc Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event E-custom null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event E-opp Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event E-what-who Acme"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event E-who Other"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "in memory null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "where Acme T-acc"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "where Acme T-opp"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "where Acme T-opp-who"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "where Acme T-what-who"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "where Other T-who"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "null account T-custom"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "null account T-none"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "null account T-who-lone"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event where Acme E-acc"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event where Acme E-opp"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event where Acme E-what-who"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "update to opp true"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "update to custom null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "update to other true"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "update to null null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event update to custom null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "event update to other true"
+    }
+  ],
+  "exception": null
+}

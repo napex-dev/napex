@@ -1,0 +1,193 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Script-thrown exception"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Null regex"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid regex: Unclosed character class near index 0\n[\n^"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid regex: Unmatched closing ')' near index 0\na)\n^"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid regex: Dangling meta character '*' near index 0\n*a\n^"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid regex: Illegal repetition range near index 5\na{2,1}\n     ^"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid regex: Unescaped trailing backslash near index 1\n\\"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.StringException Invalid regex: Named capturing group <n> is already defined near index 11\n(?<n>a)(?<n>b)\n           ^"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "(a, b, c)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(abc)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "\\Q\\E"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "\\Q\\E\\\\E\\Q\\E"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Pattern:[delegate=Pattern[a]]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Pattern:[delegate=Pattern[]]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "System.StringException No match found"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "System.StringException No match found"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.StringException No match found"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.StringException Group index out of bounds (parameter 1): No group 1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "System.StringException Group index out of bounds (parameter 1): No group -1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "System.NullPointerException Argument cannot be null."
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": ""
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": ""
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "-a-b-"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "[:b]"
+    }
+  ],
+  "exception": null
+}

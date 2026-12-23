@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "aggregateQueries=0 of 300"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "soslQueries=0 of 20"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "asyncCalls=0 of 200"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "futureCalls=0 of 50"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "queueableJobs=0 of 50"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "mobilePush=0 of 10"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "apexCursors=0 of 50"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "apexCursorRows=0 of 50000000"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "fetchCalls=0 of 100"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "paginationCursors=0 of 50"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "paginationCursorRows=0 of 100000"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "limitCpuTime=10000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "limitHeapSize=10000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "cpuNotNegative=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "cpuUnderLimit=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "cpuNeverDecreases=true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "heapNotNegative=true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "heapUnderLimit=true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "heapNeverDecreases=true"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "random in range true distinct true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "random type true true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint 2.5 2.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint 3.5 4.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint -2.5 -2.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint 2.4 2.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint 2.6 3.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint 0.5 0.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint -0.4 0.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint int 7.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint decimal 1234.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint double 1234.0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint expression 250.05551234"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint of random true true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint type true true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rint null System.NullPointerException Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

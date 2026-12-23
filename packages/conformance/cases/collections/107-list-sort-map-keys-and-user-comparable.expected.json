@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "comparable days 2025-03-01 00:00:00 2026-01-01 00:00:00 2026-03-01 00:00:00"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "throwing compareTo System.IllegalArgumentException: no order"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "one throwing compareTo ok"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "keys sorted (2026-01-01 00:00:00, 2026-02-01 00:00:00, 2026-03-01 00:00:00)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "values by sorted keys (a, b, c)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "descending (2026-03-01 00:00:00, 2026-02-01 00:00:00, 2026-01-01 00:00:00)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "sort twice true"
+    }
+  ],
+  "exception": null
+}

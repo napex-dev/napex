@@ -1,0 +1,373 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDurableStreamingApiEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyStandardVolumePlatformEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyPublishedStandardVolumePlatformEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyPublishedPlatformEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDeliveredPlatformEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PlatformEventTriggersWithParallelProcessing value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDurableGenericStreamingApiEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DurableStreamingApiConcurrentClients value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PublishCallbackUsageInApex value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyBulkV2QueryJobs value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyBulkV2QueryFileStorageMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "SingleEmail value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MassEmail value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyServiceEmailAgentforceCalls value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesRegistrations value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesOperations value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesObjects value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesObjectProperties value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesActiveOperations value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ExternalServicesActiveObjects value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyODataCallout value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyLongTermIdMapping value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyShortTermIdMapping value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyMetadataRetrievesWithDependencies value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "PrivateConnectOutboundCalloutHourlyLimitMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyDashboardRefreshes value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyDashboardResults value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyDashboardStatuses value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlySyncReportRuns value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyAsyncReportRuns value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyElevateSyncReportRuns value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyElevateAsyncReportRuns value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentSyncReportRuns value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentAsyncGetReportInstances value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAnalyticsDataflowJobExecutions value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAnalyticsUploadedFilesSizeMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AnalyticsExternalDataSizeMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CdpAiInferenceApiMonthlyLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryPredictionsByCDC value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MonthlyEinsteinDiscoveryStoryCreation value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryStoryCreation value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDataInsightsStoryCreation value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentEinsteinDataInsightsStoryCreation value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ConcurrentEinsteinDiscoveryStoryCreation value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryPredictAPICalls value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyEinsteinDiscoveryOptimizationJobRuns value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyFieldServiceAppointmentOptimization value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentDistViewLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ContentDistBandwidthLimitMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "MaxContentDocumentsLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Package2VersionCreates value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Package2VersionCreatesWithoutValidation value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ScheduledFlowRunLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "ScheduledPathRunLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyTimeBasedWorkflow value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyWorkflowEmails value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAsyncApexExecutions value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyAsyncApexTests value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApexCursorLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApexPCursorLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyApexCursorRowsLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDataCloudCursorLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDataCloudCursorRowsLimit value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyDataCloudFlexCredits value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyBulkApiBatches value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyGenericStreamingApiEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "StreamingApiConcurrentClients value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyStreamingApiEvents value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DataStorageMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FileStorageMB value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "HourlyManagedContentPublicRequests value=0"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DailyFunctionsApiCallLimit value=0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "single=0 of 15"
+    }
+  ],
+  "exception": null
+}

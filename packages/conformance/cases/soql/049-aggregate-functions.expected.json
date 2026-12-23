@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "probe 5 ILDM"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "probe 5 LDM"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "probe 1.5 DM"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "probe 1.5 DM"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "rows 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr0 ILDM 4"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr1 ILDM 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr2 ILDM 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr3 ILDM 2"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr4 DM 70.0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr5 DM 400.0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr6 DM 23.333333333333332"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr7 DM 133.33333333333334"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr8 ILDM 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr9 DM 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr10 S Agg Fn A"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "expr11 S Agg Fn D"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "AggregateResult"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "(AggregateResult:{expr0=4, expr1=3, expr2=3, expr3=2, expr4=70.0, expr5=400.0, expr6=23.333333333333332, expr7=133.33333333333334, expr8=10, expr9=250, expr10=Agg Fn A, expr11=Agg Fn D})"
+    }
+  ],
+  "exception": null
+}

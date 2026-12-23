@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(OK/1/null, BAD/-1/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(OK/1/null/id, BAD/-1/null/id) old=null newMap={BAD, OK} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_DELETE new=null old=(OK/1/null/id, BAD/-1/null/id) newMap=null oldMap={BAD, OK}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_DELETE new=null old=(OK/1/null/id, BAD/-1/null/id) newMap=null oldMap={BAD, OK}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UNDELETE new=(OK/1/null/id, BAD/-1/null/id) old=null newMap={BAD, OK} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UNDELETE new=(OK/1/null/id) old=null newMap={OK} oldMap=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "1 result 0 true "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "1 result 1 false FIELD_CUSTOM_VALIDATION_EXCEPTION | Count must not be negative"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "2 stored OK"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UNDELETE new=(BAD/-1/null/id) old=null newMap={BAD} oldMap=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3 undelete statement: FIELD_CUSTOM_VALIDATION_EXCEPTION | Count must not be negative | 1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4 stored 0"
+    }
+  ],
+  "exception": null
+}

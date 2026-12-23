@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "equals called"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "equals called"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "equals called"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

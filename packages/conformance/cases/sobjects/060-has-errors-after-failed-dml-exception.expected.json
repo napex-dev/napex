@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Required fields are missing: [Name]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "(Name)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Update failed. First exception on row 0; first error: MISSING_ARGUMENT, Id not specified in an update call: []"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "false"
+    }
+  ],
+  "exception": null
+}

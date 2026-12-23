@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "A after insert 0"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "B raised 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "C unchanged 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "D lowered 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "E row flow:p:0>1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "E row flow:p:0>5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "F inactive decision 0"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "G from null 1 flow:nul:0>1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "H bulk 3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "I rolled back 0"
+    }
+  ],
+  "exception": null
+}

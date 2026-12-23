@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "event ok 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "event addAll ok 2"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "event after publish ok 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "ContentVersion ok 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "ContentVersion inserted ok 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "EmailMessage ok 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "custom inserted ok 1"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "custom queried single ok 1"
+    }
+  ],
+  "exception": null
+}

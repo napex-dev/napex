@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "callableStub",
+      "outcome": "Fail",
+      "message": "System.TypeException: Test.createStub() can only be called with classes in the current namespace",
+      "stackTrace": "(System Code)\nClass.Tst_StubCallable.callableStub: line 4, column 1"
+    },
+    {
+      "name": "comparatorStub",
+      "outcome": "Fail",
+      "message": "System.TypeException: Test.createStub() can only be called with classes in the current namespace",
+      "stackTrace": "(System Code)\nClass.Tst_StubCallable.comparatorStub: line 10, column 1"
+    }
+  ]
+}

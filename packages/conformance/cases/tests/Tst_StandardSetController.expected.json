@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "cancelAndSave",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: cancel=/home/home.jsp save=/home/home.jsp name=Ssc 555",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.cancelAndSave: line 173, column 1"
+    },
+    {
+      "name": "emptyAndNull",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: empty size=0 records=0 page=1 next=false prev=false | null System.NullPointerException: Argument 1 cannot be null",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.emptyAndNull: line 155, column 1"
+    },
+    {
+      "name": "listDefaults",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: defaults size=5 records=5 page=1 pageSize=20 next=false prev=false selected=0 filter=000000000000000AAA",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.listDefaults: line 25, column 1"
+    },
+    {
+      "name": "pageNumberEdges",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: resize3 page=1 size=5 | resizeBig page=1 | zero page=1 | neg page=1 | four page=1 | selectedKept 1",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.pageNumberEdges: line 118, column 1"
+    },
+    {
+      "name": "pageSizeEdges",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: zero 1 1 | neg 1 | two 2 4",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.pageSizeEdges: line 140, column 1"
+    },
+    {
+      "name": "paging",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: start page=1 size=20 | ps10 page=1 size=10 size=10 next=true prev=false | next page=2 first=Ssc 110 prev=true | last page=3 size=5 next=false | pastlast page=3 size=5 | prev page=2 | first page=1 prev=false | beforefirst page=1 | set3 page=3 size=5 | set9 page=1 size=10 | ps30 page=1 size=25",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.paging: line 89, column 1"
+    },
+    {
+      "name": "queryLocator",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: locator size=7 records=100,101,102 next=true",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.queryLocator: line 163, column 1"
+    },
+    {
+      "name": "selected",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: selected 103,101 typed=2",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.selected: line 35, column 1"
+    },
+    {
+      "name": "selectedEmptyAndReplace",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: replace 100 then 0",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.selectedEmptyAndReplace: line 46, column 1"
+    },
+    {
+      "name": "selectedOutsideTheSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: outside 1",
+      "stackTrace": "External entry point\nClass.Tst_StandardSetController.selectedOutsideTheSet: line 57, column 1"
+    }
+  ]
+}

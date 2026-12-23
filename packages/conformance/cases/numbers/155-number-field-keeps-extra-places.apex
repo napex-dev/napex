@@ -1,0 +1,22 @@
+// What a percent and a number field with decimal places hold after a value with more places is saved: in memory, read back and in a WHERE.
+Decimal amount = 50.0025;
+Decimal pct = amount / 100.01 * 100;
+Sb_NpspVal__c v = new Sb_NpspVal__c(Name = 'long', Pct__c = pct, Num__c = pct);
+insert v;
+System.debug('memory ' + v.Pct__c + ' ' + v.Num__c);
+Sb_NpspVal__c q = [SELECT Pct__c, Num__c FROM Sb_NpspVal__c WHERE Id = :v.Id];
+System.debug('queried ' + q.Pct__c + ' ' + q.Num__c + ' scales ' + q.Pct__c.scale() + ' ' + q.Num__c.scale());
+Double d = (50.0025 / 100.01) * 100;
+System.debug('pct == double ' + (q.Pct__c == d) + ' == decimal ' + (q.Pct__c == pct) + ' num == decimal ' + (q.Num__c == pct));
+System.debug('where exact ' + [SELECT COUNT() FROM Sb_NpspVal__c WHERE Pct__c = :pct] + ' double ' + [SELECT COUNT() FROM Sb_NpspVal__c WHERE Pct__c = :d] + ' six ' + [SELECT COUNT() FROM Sb_NpspVal__c WHERE Pct__c = 49.997500] + ' num two ' + [SELECT COUNT() FROM Sb_NpspVal__c WHERE Num__c = 50.00]);
+AggregateResult ar = [SELECT SUM(Pct__c) p, SUM(Num__c) n, MAX(Pct__c) m FROM Sb_NpspVal__c];
+System.debug('sum ' + ar.get('p') + ' ' + ar.get('n') + ' max ' + ar.get('m'));
+System.debug('string ' + String.valueOf(q.Pct__c) + ' json ' + JSON.serialize(q.Pct__c));
+Sb_NpspVal__c half = new Sb_NpspVal__c(Name = 'half', Pct__c = 1.0000005, Num__c = 1.005);
+insert half;
+Sb_NpspVal__c h = [SELECT Pct__c, Num__c FROM Sb_NpspVal__c WHERE Id = :half.Id];
+System.debug('half ' + half.Num__c + ' queried ' + h.Pct__c + ' ' + h.Num__c);
+Sb_NpspVal__c again = [SELECT Pct__c FROM Sb_NpspVal__c WHERE Id = :v.Id];
+again.Pct__c = again.Pct__c;
+update again;
+System.debug('after update ' + [SELECT Pct__c FROM Sb_NpspVal__c WHERE Id = :v.Id].Pct__c);

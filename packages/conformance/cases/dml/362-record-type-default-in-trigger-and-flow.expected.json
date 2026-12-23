@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trg one before: has a type true kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trg two before: has a type true kind Kind Two marked Kind Two name Kind Two developer name Sb_ValTwo"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trg none before: has a type false kind null marked null name null developer name null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trg switch before: has a type true kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trg clear before: has a type true kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "flow none stored type null kind null marked null name null developer name null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  flow saw |||no type"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "flow one stored type Sb_ValOne kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  flow saw Kind One|Sb_ValOne|Kind One|type"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "flow two stored type Sb_ValTwo kind Kind Two marked Kind Two name Kind Two developer name Sb_ValTwo"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  flow saw Kind Two|Sb_ValTwo|Kind Two|type"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "trg clear stored type Sb_ValOne kind Kind One marked Kind One name null developer name Sb_ValOne"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "trg none stored type null kind null marked null name null developer name null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "trg one stored type Sb_ValOne kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "trg switch stored type Sb_ValTwo kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "trg two stored type Sb_ValTwo kind Kind Two marked Kind Two name Kind Two developer name Sb_ValTwo"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after an update of the type Kind One"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert with a null type false INVALID_CROSS_REFERENCE_KEY | Record Type ID: this ID value isn't valid for the user: "
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "trg blank type before: has a type false kind null marked null name null developer name null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "insert with a type the trigger sets to null true"
+    }
+  ],
+  "exception": null
+}

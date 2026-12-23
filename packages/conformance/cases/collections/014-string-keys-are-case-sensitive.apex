@@ -1,0 +1,12 @@
+Set<String> s = new Set<String>{'Apple'};
+System.debug(s.contains('apple'));
+s.add('APPLE');
+System.debug(s.size());
+Map<String, Integer> m = new Map<String, Integer>{'Key' => 1};
+System.debug(m.get('key'));
+System.debug(m.containsKey('KEY'));
+m.put('key', 2);
+System.debug(m);
+List<String> xs = new List<String>{'Apple'};
+System.debug(xs.contains('apple'));
+System.debug(xs.indexOf('apple'));

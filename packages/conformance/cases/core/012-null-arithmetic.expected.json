@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "start"
+    }
+  ],
+  "exception": {
+    "type": "System.NullPointerException",
+    "message": "Attempt to de-reference a null object",
+    "line": 3
+  }
+}

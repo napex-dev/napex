@@ -1,0 +1,1 @@
+System.assertNotEquals(null, null);

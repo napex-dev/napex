@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":false,\"errors\":[{\"statusCode\":\"INVALID_ID_FIELD\",\"message\":\"boom\",\"fields\":[]}]}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"id\":\"001000000000001AAA\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"actorIds\":null,\"entityId\":\"001000000000001AAA\",\"errors\":null,\"instanceId\":\"04g000000000001AAA\",\"instanceStatus\":\"Pending\",\"newWorkitemIds\":[\"04i000000000001AAA\"],\"success\":true}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "{\"actorIds\":null,\"entityId\":null,\"errors\":[{\"statusCode\":\"INVALID_ID_FIELD\",\"message\":\"boom\",\"fields\":[]}],\"instanceId\":null,\"instanceStatus\":null,\"newWorkitemIds\":[],\"success\":false}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "\"123e4567-e89b-12d3-a456-426614174000\""
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[\"123e4567-e89b-12d3-a456-426614174000\"]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"123e4567-e89b-12d3-a456-426614174000\"}"
+    }
+  ],
+  "exception": null
+}

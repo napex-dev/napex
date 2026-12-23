@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Children 4"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Total 34.50"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "MaxAmount 20.00"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "MinAmount 4.50"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "FirstWhen 2026-01-20 00:00:00"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "LastAt 2026-03-05 23:59:59"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "OpenCount 2"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "BigCount 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "OpenTotal 14.50"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c:{Children__c=4, Total__c=34.50, MaxAmount__c=20.00, MinAmount__c=4.50, FirstWhen__c=2026-01-20 00:00:00, LastAt__c=2026-03-05 23:59:59, OpenCount__c=2, BigCount__c=1, OpenTotal__c=14.50, Id=a04HF000001SmVnYAK}"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "blank children 1 0.00 null null null null 0"
+    }
+  ],
+  "exception": null
+}

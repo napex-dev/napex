@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "fresh id null owner null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "saved id true owner is org false owner null true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "defaults one same row true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "instance one"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "row owner is org true note one"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "rows 1 defaults two"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "plain with org row DUPLICATE_VALUE duplicate value found: SetupOwnerId duplicates value on record with id: 00D5B2000000001UAA"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "plain without org row ok owner is org true defaults fresh"
+    }
+  ],
+  "exception": null
+}

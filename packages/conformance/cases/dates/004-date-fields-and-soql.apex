@@ -1,0 +1,10 @@
+Opportunity o = new Opportunity(Name = 'o', StageName = 'Prospecting', CloseDate = Date.newInstance(2024, 6, 1));
+insert o;
+Opportunity q = [SELECT CloseDate, CreatedDate FROM Opportunity WHERE Id = :o.Id];
+System.debug(q.CloseDate);
+System.debug(q.CreatedDate != null);
+System.debug(JSON.serialize(new Opportunity(CloseDate = Date.newInstance(2024, 6, 1))));
+Opportunity d = (Opportunity) JSON.deserialize('{"CloseDate": "2024-06-02"}', Opportunity.class);
+System.debug(d.CloseDate);
+System.debug([SELECT COUNT() FROM Opportunity WHERE CloseDate = :Date.newInstance(2024, 6, 1)]);
+System.debug([SELECT COUNT() FROM Opportunity WHERE CloseDate > 2024-05-01]);

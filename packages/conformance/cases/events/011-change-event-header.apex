@@ -1,0 +1,24 @@
+// EventBus.ChangeEventHeader: constructed bare, its members and equality.
+EventBus.ChangeEventHeader h = new EventBus.ChangeEventHeader();
+System.debug('entityName ' + h.entityName);
+System.debug('recordIds ' + h.recordIds);
+System.debug('changeType ' + h.changeType);
+System.debug('changeOrigin ' + h.changeOrigin);
+System.debug('transactionKey ' + h.transactionKey);
+System.debug('sequenceNumber ' + h.sequenceNumber);
+System.debug('commitTimestamp ' + h.commitTimestamp);
+System.debug('commitUser ' + h.commitUser);
+System.debug('commitNumber ' + h.commitNumber);
+System.debug('nulledFields ' + h.nulledFields);
+System.debug('diffFields ' + h.diffFields);
+System.debug('changedFields ' + h.changedFields);
+System.debug('same instance ' + (h == h));
+System.debug('equal to null ' + (h == null));
+System.debug('string ' + h);
+System.debug('serialized ' + JSON.serialize(h));
+h.changeType = 'CREATE';
+h.changedFields = new List<String>{ 'Name' };
+System.debug('written ' + h.changeType + ' ' + h.changedFields + ' ' + h.getChangeType() + ' ' + h.getChangedFields());
+AccountChangeEvent bare = new AccountChangeEvent();
+System.debug('bare event header ' + bare.ChangeEventHeader);
+System.debug('event type ' + bare.getSObjectType());

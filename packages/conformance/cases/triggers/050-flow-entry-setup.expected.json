@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "A no row setup=null other=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "B org false setup=null other=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "C org true setup=setup other=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "D user false over org true setup=null other=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "E user true only setup=setup other=null"
+    }
+  ],
+  "exception": null
+}

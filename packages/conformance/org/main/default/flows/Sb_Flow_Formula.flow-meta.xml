@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Is_Mode</name>
+        <label>Is Mode</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Mode_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mode__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>formula</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_Task</targetReference>
+            </connector>
+            <label>Mode Yes</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>subjectFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;plus=&quot; &amp; TEXT({!$Record.Score__c} + 1) &amp; &quot;;blank=&quot; &amp; IF(ISBLANK({!$Record.Note__c}), &quot;yes&quot;, &quot;no&quot;) &amp; &quot;;len=&quot; &amp; TEXT(LEN({!$Record.Note__c})) &amp; &quot;;bv=&quot; &amp; TEXT(BLANKVALUE({!$Record.Score__c}, -1)) &amp; &quot;;null=&quot; &amp; IF({!$Record.Score__c} = 0, &quot;zero&quot;, &quot;notzero&quot;)</expression>
+    </formulas>
+    <interviewLabel>Sb Flow Formula {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Flow Formula</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>50</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>subjectFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>noteTemplate</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Mode</targetReference>
+        </connector>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>noteTemplate</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>note=[{!$Record.Note__c}] score=[{!$Record.Score__c}]</text>
+    </textTemplates>
+</Flow>

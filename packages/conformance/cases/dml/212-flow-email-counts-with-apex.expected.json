@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "A after 8 apex sends: 8"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "B after a flow send and an alert: 8"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "C no limit 8"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "D rows 3"
+    }
+  ],
+  "exception": null
+}

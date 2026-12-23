@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "manifest <?xml version=\"1.0\" encoding=\"UTF-8\"?><Package xmlns=\"http://soap.sforce.com/2006/04/metadata\"><types><members>A &amp;amp; B</members><name>CustomMetadata</name></types><version>68.0</version></Package>"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "other <?xml version=\"1.0\"?><p:root xmlns:p=\"urn:sb\" id=\"a&lt;b&amp;&quot;c&quot;\" p:q=\"1\"><!--note--><empty/><text>1 &lt; 2 &amp; 3 &gt; 2 \"q\" 's'</text><data><![CDATA[raw <b>]]></data></p:root>"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "unclosed <open>x"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "length 7"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "empty []"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "null chars: System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "end with nothing open: System.XmlException: No element was found to write: "
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "end document closes [<a></a>]"
+    }
+  ],
+  "exception": null
+}

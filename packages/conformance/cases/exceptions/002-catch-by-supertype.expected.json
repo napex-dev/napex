@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Exc_AppException: as Exception"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "child caught Exc_LeafException"
+    }
+  ],
+  "exception": null
+}

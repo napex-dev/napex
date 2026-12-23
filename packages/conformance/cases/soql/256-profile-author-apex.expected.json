@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "profile Standard User false false false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "profile System Administrator true true true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "set Standard User false false false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "set System Administrator true true true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "author apex System Administrator"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "sets of all three 1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Locked_Parent</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Parent__c)), BEGINS(Parent__r.Tier__c, &quot;locked&quot;))</errorConditionFormula>
+    <errorDisplayField>Parent__c</errorDisplayField>
+    <errorMessage>The parent is locked.</errorMessage>
+</ValidationRule>

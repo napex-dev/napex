@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "name local.SbZero"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "available true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "put ok"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "get null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "contains false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "getKeys {}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "remove false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "get set {a=null, b=null}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "contains set {a=false, b=false}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "put ttl ok"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "put 5 ok"
+    }
+  ],
+  "exception": null
+}

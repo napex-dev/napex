@@ -1,0 +1,16 @@
+List<String> out = new List<String>();
+List<Sb_Flow__c> many = new List<Sb_Flow__c>();
+insert new Sb_Flow__c(Name = 'seedrow', Mode__c = 'seed', Note__c = 'k1');
+Integer q0 = Limits.getQueries();
+Integer d0 = Limits.getDmlStatements();
+insert new Sb_Flow__c(Name = 'hit', Mode__c = 'getcreate', Note__c = 'k1');
+out.add('A flow queries ' + (Limits.getQueries() - q0) + ', dml ' + (Limits.getDmlStatements() - d0));
+for (Task t : [SELECT Subject FROM Task ORDER BY Subject]) out.add('B task ' + t.Subject);
+delete [SELECT Id FROM Task];
+insert new Sb_Flow__c(Name = 'miss', Mode__c = 'getcreate', Note__c = 'nothing');
+out.add('C no match: tasks ' + [SELECT COUNT() FROM Task] + ' subject ' + [SELECT Subject FROM Task LIMIT 1]?.Subject);
+delete [SELECT Id FROM Task];
+for (Integer i = 0; i < 3; i++) many.add(new Sb_Flow__c(Name = 'row' + i, Mode__c = 'getcreate', Note__c = 'k1'));
+insert many;
+out.add('D three rows: tasks ' + [SELECT COUNT() FROM Task]);
+for (String s : out) System.debug(s);

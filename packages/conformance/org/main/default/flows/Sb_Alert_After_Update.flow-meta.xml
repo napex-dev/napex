@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Set_Code</name>
+        <label>Set Code</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>codeFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Save_Record</targetReference>
+        </connector>
+    </assignments>
+    <formulas>
+        <name>codeFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;afs-&quot; &amp; {!$Record.Name}</expression>
+    </formulas>
+    <interviewLabel>Sb Alert After Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Alert After Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Save_Record</name>
+        <label>Save Record</label>
+        <locationX>176</locationX>
+        <locationY>243</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Code</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Code__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>afs</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Alert__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

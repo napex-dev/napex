@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batchWithCallouts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: execute sent|finish sent",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.batchWithCallouts: line 103, column 1"
+    },
+    {
+      "name": "batchWithoutCallouts",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many callouts: 1",
+      "stackTrace": "Class.Sb_JobCallout.callout: line 14, column 1\nClass.Sb_BatchPlain.execute: line 3, column 1"
+    },
+    {
+      "name": "dmlBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: future sent",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.dmlBeforeStartTest: line 36, column 1"
+    },
+    {
+      "name": "dmlInStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: future sent",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.dmlInStartTest: line 46, column 1"
+    },
+    {
+      "name": "dmlInStartTestNoStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "futureWithoutCalloutTrue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: undeclared System.CalloutException Callout not allowed from this future method. Please enable callout by annotating the future method. eg: @Future(callout=true)",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.futureWithoutCalloutTrue: line 72, column 1"
+    },
+    {
+      "name": "futureWithOwnDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: dml then System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.futureWithOwnDml: line 63, column 1"
+    },
+    {
+      "name": "queueableWithoutCallouts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: queueable System.CalloutException Callout not allowed from this future method. Please enable callout by annotating the future method. eg: @Future(callout=true)",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.queueableWithoutCallouts: line 122, column 1"
+    },
+    {
+      "name": "savepointThenFuture",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: future sent",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.savepointThenFuture: line 82, column 1"
+    },
+    {
+      "name": "testCalloutAfterStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: future sent|after sent",
+      "stackTrace": "Class.Tst_FutureCallout.done: line 26, column 1\nClass.Tst_FutureCallout.testCalloutAfterStopTest: line 93, column 1"
+    }
+  ]
+}

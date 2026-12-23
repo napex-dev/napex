@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "A one 1 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "B many dml 2"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "B many updated 3 kept 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "C none dml 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "C none updated 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "D record id upd"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "E variable upd"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "F and 1 1 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "G or 2 1"
+    }
+  ],
+  "exception": null
+}

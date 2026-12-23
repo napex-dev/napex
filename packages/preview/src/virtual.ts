@@ -1,0 +1,66 @@
+// The `@salesforce/*` modules, generated on request from the project's facts; one nothing answers reports a Gap when imported.
+
+import type { Facts } from './facts.ts';
+import { published } from './packages.ts';
+
+const RUNTIME = '/client/runtime.js';
+const js = JSON.stringify;
+const value = (v: unknown) => `export default ${v === undefined ? 'undefined' : js(v)};`;
+const gap = (message: string, v?: unknown) => `import { gap } from '${RUNTIME}';\ngap(${js(message)});\n${value(v)}`;
+/** A value of the user the page calls as, who the frame holds; `otherwise` is the code used when the org could not say. */
+const ofUser = (of: string, otherwise = 'undefined') => `const { user } = globalThis.__preview;\nexport default user ? ${of} : ${otherwise};`;
+
+/** The code of `@salesforce/<kind>/<name>`. */
+export function virtualModule(specifier: string, facts: Facts): string {
+  const [, kind = '', ...rest] = specifier.split('/');
+  const name = rest.join('/');
+  const unanswered = () => gap(`${specifier} is not answered by the preview`);
+  switch (kind) {
+    case 'apex': {
+      const dot = name.lastIndexOf('.');
+      if (dot < 0) return `import { refreshApex, getSObjectValue } from '/client/apex.js';\nexport { refreshApex, getSObjectValue };`;
+      return `import { apexMethod } from '/client/apex.js';\nexport default apexMethod(${js(name.slice(0, dot))}, ${js(name.slice(dot + 1))});`;
+    }
+    case 'apexContinuation':
+      return `import { gapAdapter } from '/client/gap.js';\nexport default gapAdapter(${js(specifier)});`;
+    case 'schema': {
+      const dot = name.indexOf('.');
+      return value(dot < 0 ? { objectApiName: name } : { objectApiName: name.slice(0, dot), fieldApiName: name.slice(dot + 1) });
+    }
+    case 'label': {
+      const label = facts.label(name);
+      if (label !== undefined) return value(label);
+      return fromPackage(specifier) ?? gap(`the label ${name} is not in the project's source`, name);
+    }
+    case 'resourceUrl':
+      return facts.resource(name) ? value(`/resource/${name}`) : gap(`the static resource ${name} is not in the project's source`, `/resource/${name}`);
+    case 'user':
+      if (name === 'Id') return ofUser('user.id', js(facts.userId));
+      if (name === 'isGuest') return value(false);
+      return unanswered();
+    case 'customPermission':
+      if (!facts.hasCustomPermission(name)) return gap(`the custom permission ${name} is not in the project's source`);
+      return ofUser(`user.customPermissions.some((held) => held.toLowerCase() === ${js(name.replace(/^c__/, '').toLowerCase())}) || undefined`);
+    case 'userPermission': {
+      // The org knows a permission only from the project's metadata, so its "no" for the project's own user is a guess.
+      const message = `the user permission ${name}: only what the project's metadata grants is known`;
+      return `import { gap } from '${RUNTIME}';\nconst { user, chosen } = globalThis.__preview;\nconst held = user?.userPermissions.includes(${js(name)});\nif (!held && !chosen) gap(${js(message)});\nexport default held || undefined;`;
+    }
+    case 'i18n':
+      // The language names months and days; it is the user's own setting, apart from the locale.
+      if (name === 'lang') return `const { user } = globalThis.__preview;\nexport default (user?.language ?? 'en_US').replace('_', '-');`;
+      return name in facts.i18n ? value(facts.i18n[name]) : (fromPackage(specifier) ?? unanswered());
+    case 'client':
+      if (name === 'formFactor') return `export default globalThis.__preview.formFactor;`;
+      return fromPackage(specifier) ?? unanswered();
+    case 'messageChannel':
+      return value({ messageChannel: name });
+    default:
+      return fromPackage(specifier) ?? unanswered();
+  }
+}
+
+/** What the base components' package publishes for a scoped import of its own (labels, i18n, gates). */
+function fromPackage(specifier: string): string | undefined {
+  return published(specifier);
+}

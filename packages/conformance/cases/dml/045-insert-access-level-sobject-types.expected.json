@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER account true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER list 2 true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER custom true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER custom list 2 true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER generic list 2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=true account true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=true list System.DmlException Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=true custom true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=true custom list 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=false account true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=false list 2 true false REQUIRED_FIELD_MISSING"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=false custom true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "USER allOrNone=false custom list 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM account System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM custom System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM custom list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM generic list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=true account System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=true list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=true custom System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=true custom list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=false account System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=false list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=false custom System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SYSTEM allOrNone=false custom list System.SecurityException Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "accounts 7"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "parents 8"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,89 @@
+/* The preview's interface: Tailwind, shadcn's tokens in the Napex brand (ink, off-white, one red), and the variants its components are written with. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-open { &:where([data-open]:not([data-open='false'])) { @slot; } }
+@custom-variant data-closed { &:where([data-closed]:not([data-closed='false'])) { @slot; } }
+@custom-variant data-checked { &:where([data-checked]:not([data-checked='false'])) { @slot; } }
+@custom-variant data-unchecked { &:where([data-unchecked]:not([data-unchecked='false'])) { @slot; } }
+@custom-variant data-disabled { &:where([data-disabled]:not([data-disabled='false'])) { @slot; } }
+@custom-variant data-active { &:where([data-active]:not([data-active='false'])) { @slot; } }
+@custom-variant data-horizontal { &:where([data-orientation='horizontal']) { @slot; } }
+@custom-variant data-vertical { &:where([data-orientation='vertical']) { @slot; } }
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-stage: var(--stage);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-mark: var(--mark);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* `mark` is what is not real or not saved: mocked, unsaved, a Gap (docs/adr/0051). Red is an error and nothing else. */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --stage: #f6f6f2;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --foreground: #14150f;
+  --primary: #14150f;
+  --primary-foreground: #f6f6f2;
+  --muted: #f0f0eb;
+  --muted-foreground: #67685f;
+  --destructive: #c8321f;
+  --success: #25744a;
+  --mark: #8f620f;
+  --border: #e4e4dd;
+  --input: #d6d6cd;
+  --ring: #77786f;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #14150f;
+  --stage: #0e0f0a;
+  --card: #1b1c16;
+  --popover: #1f2019;
+  --foreground: #f6f6f2;
+  --primary: #f6f6f2;
+  --primary-foreground: #14150f;
+  --muted: #25261f;
+  --muted-foreground: #a3a499;
+  --destructive: #ff8573;
+  --success: #6fc598;
+  --mark: #e0b566;
+  --border: #2b2c24;
+  --input: #3a3b32;
+  --ring: #8d8e84;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background font-sans text-sm text-foreground antialiased; }
+}

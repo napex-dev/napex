@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "profileByNameInRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: ran true profile true",
+      "stackTrace": "Class.Tst_RunAsProfileName.profileByNameInRunAs: line 28, column 1"
+    },
+    {
+      "name": "profileByNameInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: inserted Standard User",
+      "stackTrace": "Class.Tst_RunAsProfileName.profileByNameInsert: line 41, column 1"
+    }
+  ]
+}

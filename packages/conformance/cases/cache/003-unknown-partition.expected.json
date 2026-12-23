@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [local.SbNope] cache.Org.OrgCacheException: Invalid partition - partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [local.SbNope] cache.Session.SessionCacheException: Invalid partition: partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [SbNope] cache.Org.OrgCacheException: Invalid partition - partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [SbNope] cache.Session.SessionCacheException: Invalid partition: partition 'local.SbNope' does not exist."
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [SbZero] local.SbZero"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [SbZero] local.SbZero"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [local.sbzero] local.SbZero"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [local.sbzero] local.SbZero"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [] cache.InvalidParamException: Partition name cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [] cache.InvalidParamException: Partition name cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [null] cache.InvalidParamException: Partition name cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [null] cache.InvalidParamException: Partition name cannot be null or empty and must be alphanumeric"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [a-b] cache.Org.OrgCacheException: Invalid partition: partition name must be alphanumeric."
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [a-b] cache.Session.SessionCacheException: Invalid partition: partition name must be alphanumeric."
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "org [local.SbZero.extra] local.SbZero"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "session [local.SbZero.extra] local.SbZero"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "cache.Org.OrgCacheException boom"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "caught cache.Org.OrgCacheException"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "caught cache.Session.SessionCacheException"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "cache.InvalidParamException bad"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "cache.ItemSizeLimitExceededException big"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "cache.BulkApiKeysLimitExceededException many"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "cache.Session.SessionCacheNoSessionException none"
+    }
+  ],
+  "exception": null
+}

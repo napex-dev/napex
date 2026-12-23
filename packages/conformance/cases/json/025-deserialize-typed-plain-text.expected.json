@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[Internal Server Error] System.JSONException: Unexpected character ('I' (code 73)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "map [Internal Server Error] System.JSONException: Unexpected character ('I' (code 73)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[body] System.JSONException: Unexpected character ('b' (code 98)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "map [body] System.JSONException: Unexpected character ('b' (code 98)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[<html></html>] System.JSONException: Unexpected character ('<' (code 60)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "map [<html></html>] System.JSONException: Unexpected character ('<' (code 60)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[status] System.JSONException: Unexpected character ('s' (code 115)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "map [status] System.JSONException: Unexpected character ('s' (code 115)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,2]"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "refusedRowOfAPartialSave",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: future Sbjr bad | enqueued 0 0",
+      "stackTrace": "Class.Tst_JobsOfRefusedDml.refusedRowOfAPartialSave: line 26, column 1"
+    },
+    {
+      "name": "refusedStatement",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 0 0; future Sbjr bad | enqueued 0 0",
+      "stackTrace": "Class.Tst_JobsOfRefusedDml.refusedStatement: line 18, column 1"
+    },
+    {
+      "name": "rolledBackSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 1 1; future | enqueued 0 0",
+      "stackTrace": "Class.Tst_JobsOfRefusedDml.rolledBackSavepoint: line 38, column 1"
+    }
+  ]
+}

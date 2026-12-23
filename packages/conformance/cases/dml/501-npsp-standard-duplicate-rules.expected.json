@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "1 Account first true second true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "2 Account first true second false DUPLICATES_DETECTED | Duplicate Alert | () | rule Standard_Account_Duplicate_Rule allowSave true | match Standard_Account_Match_Rule_v1_0 size 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "3 Contact first true second true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "4 Contact first true second true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "5 Contact first true second false DUPLICATES_DETECTED | Duplicate Alert | () | rule Standard_Contact_Duplicate_Rule allowSave true | match Standard_Contact_Match_Rule_v1_1 size 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "6 Contact first true second false DUPLICATES_DETECTED | Duplicate Alert | () | rule Standard_Contact_Duplicate_Rule allowSave true | match Standard_Contact_Match_Rule_v1_1 size 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "7 Contact first true second true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "8 Lead first true second true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "9 Lead first true second false DUPLICATES_DETECTED | Duplicate Alert | () | rule Standard_Lead_Duplicate_Rule allowSave true | match Standard_Lead_Match_Rule_v1_0 size 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "same call true true"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,36 @@
+insert new List<Account>{ new Account(Name = 'q1'), new Account(Name = 'q2'), new Account(Name = 'q3') };
+insert new Contact(LastName = 'c1', AccountId = [SELECT Id FROM Account WHERE Name = 'q1'][0].Id);
+Integer q0 = Limits.getQueries();
+Integer r0 = Limits.getQueryRows();
+List<Account> all = [SELECT Id FROM Account WHERE Name LIKE 'q%'];
+System.debug('plain: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0) + ' size=' + all.size());
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+all = [SELECT Id FROM Account WHERE Name = 'nothing'];
+System.debug('empty result: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+all = Database.query('SELECT Id FROM Account WHERE Name LIKE \'q%\'');
+System.debug('Database.query: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+Integer n = [SELECT COUNT() FROM Account WHERE Name LIKE 'q%'];
+System.debug('count(): queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0) + ' n=' + n);
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+n = Database.countQuery('SELECT COUNT() FROM Account WHERE Name LIKE \'q%\'');
+System.debug('countQuery: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0) + ' n=' + n);
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+all = [SELECT Id, (SELECT Id FROM Contacts) FROM Account WHERE Name LIKE 'q%'];
+System.debug('child subquery: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+List<Contact> cs = [SELECT Id, Account.Name FROM Contact WHERE LastName = 'c1'];
+System.debug('parent field: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+all = [SELECT Id FROM Account WHERE Name LIKE 'q%' LIMIT 2];
+System.debug('limit 2: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+for (Account a : [SELECT Id FROM Account WHERE Name LIKE 'q%']) { }
+System.debug('for loop: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+Account one = [SELECT Id FROM Account WHERE Name = 'q1'];
+System.debug('single: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));
+q0 = Limits.getQueries(); r0 = Limits.getQueryRows();
+try { Account none = [SELECT Id FROM Account WHERE Name = 'nothing']; } catch (QueryException e) { System.debug('no rows threw'); }
+System.debug('no rows: queries=' + (Limits.getQueries() - q0) + ' rows=' + (Limits.getQueryRows() - r0));

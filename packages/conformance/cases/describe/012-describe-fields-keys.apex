@@ -1,0 +1,12 @@
+Map<String, Schema.SObjectField> c = Sb_Parent__c.SObjectType.getDescribe().fields.getMap();
+List<String> keys = new List<String>(c.keySet());
+keys.sort();
+System.debug(keys.size() + ' ' + keys[0] + ' ' + keys[keys.size() - 1]);
+System.debug(c.size());
+System.debug(c.values().size());
+System.debug(c.containsKey(null));
+System.debug(c.containsKey('SCORE__C'));
+System.debug(c.get('sCoRe__c') == Sb_Parent__c.Score__c);
+System.debug(c.containsKey('Score__c'));
+c.put('Extra', Account.Name);
+System.debug('not reached');

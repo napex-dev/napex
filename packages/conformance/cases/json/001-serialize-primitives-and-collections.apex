@@ -1,0 +1,17 @@
+System.debug(JSON.serialize(null));
+System.debug(JSON.serialize('a"b\\c\n\t/é<'));
+System.debug(JSON.serialize(1));
+System.debug(JSON.serialize(3000000000L));
+System.debug(JSON.serialize(1.50));
+System.debug(JSON.serialize(2.5d));
+System.debug(JSON.serialize(true));
+System.debug(JSON.serialize(new List<Object>{ 1, 'x', null, false }));
+System.debug(JSON.serialize(new Set<String>{ 'b', 'a' }));
+Map<String, Object> m = new Map<String, Object>{ 'z' => 1, 'a' => new Map<String, Object>{ 'k' => new List<Integer>{ 1, 2 } }, 'm' => null };
+System.debug(JSON.serialize(m));
+System.debug(JSON.serialize(new Map<Integer, String>{ 2 => 'two', 1 => 'one' }));
+System.debug(JSON.serialize(new List<Object>()));
+System.debug(JSON.serialize(new Map<String, Object>()));
+System.debug(JSON.serialize(0.1 + 0.2));
+System.debug(JSON.serialize(Double.valueOf('1e20')));
+System.debug(JSON.serialize(Double.valueOf('1.5')));

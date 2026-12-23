@@ -1,0 +1,238 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(CREATE/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(CREATE/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(CREATE/created only/null/null/false) old=(CREATE/mine/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(CREATE/created only/null/null/false) old=(CREATE/mine/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onCreateOnly: insert"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=created only"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(CREATE/edited/null/null/false) old=(CREATE/created only/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(CREATE/edited/null/null/false) old=(CREATE/created only/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onCreateOnly: update"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=edited"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(ALL/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(ALL/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/mine/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/mine/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onAllChanges: insert"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=all changes"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/edited/null/null/false) old=(ALL/all changes/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ALL/edited/null/null/false) old=(ALL/all changes/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/all changes/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(ALL/all changes/null/null/false) old=(ALL/all changes/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onAllChanges: update"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=all changes"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(TRIG/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(TRIG/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(TRIG/triggering/null/null/false) old=(TRIG/mine/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(TRIG/triggering/null/null/false) old=(TRIG/mine/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onCreateOrTriggeringUpdate: insert"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=triggering"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(TRIG/edited/null/null/false) old=(TRIG/triggering/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(TRIG/edited/null/null/false) old=(TRIG/triggering/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onCreateOrTriggeringUpdate: update while it meets the criteria already"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=edited"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(OTHER/edited/null/null/false) old=(TRIG/edited/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(OTHER/edited/null/null/false) old=(TRIG/edited/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onCreateOrTriggeringUpdate: update to stop meeting them"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=edited"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(TRIG/edited/null/null/false) old=(OTHER/edited/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(TRIG/edited/null/null/false) old=(OTHER/edited/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(TRIG/triggering/null/null/false) old=(OTHER/edited/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(TRIG/triggering/null/null/false) old=(OTHER/edited/null/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- onCreateOrTriggeringUpdate: update to meet them again"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=triggering"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NONE/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NONE/mine/null/null/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- no rule meets the criteria"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=mine"
+    }
+  ],
+  "exception": null
+}

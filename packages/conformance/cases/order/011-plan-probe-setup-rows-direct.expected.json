@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "1 role update: statements=1, groups named by DeveloperName 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2 group insert: statements=1, bosses in memory false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2 group row: type Regular, bosses true, owner is org true, created by me true, modified by me true, created=modified true, modstamp=modified true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2 group update: name Ord Direct Group 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2 role group delete: false INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id, role groups 2"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "3 member insert: statements=1, members 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "3 the same member again: true, members 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "4 assignment insert: statements=1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "4 assignment row: active true, revoked false, group true, modstamp true"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "4 assignment with neither set: false INVALID_CROSS_REFERENCE_KEY | We can't save this assignment because there's no permission set ID or permission set group ID."
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "5 group deleted: 0, members left 0"
+    }
+  ],
+  "exception": null
+}

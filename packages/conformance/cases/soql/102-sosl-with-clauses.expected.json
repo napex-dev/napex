@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH SPELL_CORRECTION = false -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH SPELL_CORRECTION = true -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH SNIPPET -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH DIVISION = 'Global' -> System.QueryException divisions are not enabled"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH METADATA = 'LABELS' -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH DATA CATEGORY Geography__c AT America__c -> System.SearchException The category group name is not valid for the entities you are searching: Geography"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH PricebookId = '01s000000000000AAA' -> System.SearchException PricebookId filter can only be applied to 'Product2' search"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " LIMIT 1 -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": " WITH SPELL_CORRECTION = false LIMIT 1 -> 1 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "inline 1"
+    }
+  ],
+  "exception": null
+}

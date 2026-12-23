@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "api53",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: assign 00000000000000A001 00000000000000A001|valueOf 00000000000000A001 00000000000000A001|assign 00000000000000AAAQ 00000000000000AAAQ|valueOf 00000000000000AAAQ 00000000000000AAAQ|assign 00000000000000Aaaq 00000000000000Aaaq|valueOf 00000000000000Aaaq 00000000000000Aaaq|assign 001000000000001aaa 001000000000001aaa|valueOf 001000000000001aaa 001000000000001aaa|assign 001000000000001 001000000000001AAA|valueOf 001000000000001 001000000000001AAA|assign not an id System.StringException|valueOf not an id System.StringException Invalid id: not an id|map found true 00000000000000A001",
+      "stackTrace": "Class.Tst_NpspIdsByVersion.api53: line 4, column 1"
+    },
+    {
+      "name": "api67",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: assign 00000000000000A001 00000000000000A001|valueOf 00000000000000A001 System.StringException Invalid id: 00000000000000A001|assign 00000000000000AAAQ 00000000000000AAAQ|valueOf 00000000000000AAAQ 00000000000000AAAQ|assign 00000000000000Aaaq 00000000000000Aaaq|valueOf 00000000000000Aaaq System.StringException Invalid id: 00000000000000Aaaq|assign 001000000000001aaa 001000000000001aaa|valueOf 001000000000001aaa System.StringException Invalid id: 001000000000001aaa|assign 001000000000001 001000000000001AAA|valueOf 001000000000001 001000000000001AAA|assign not an id System.StringException|valueOf not an id System.StringException Invalid id: not an id|map System.StringException Invalid id: 00000000000000A001",
+      "stackTrace": "Class.Tst_NpspIdsByVersion.api67: line 5, column 1"
+    }
+  ]
+}

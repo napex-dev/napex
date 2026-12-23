@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen') = Europe/Copenhagen"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').getID() = Europe/Copenhagen"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Europe/Copenhagen').toString() = Europe/Copenhagen"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Asia/Kolkata').getDisplayName() = (GMT+05:30) India Standard Time (Asia/Kolkata)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Asia/Tokyo').getDisplayName() = (GMT+09:00) Japan Standard Time (Asia/Tokyo)"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('Asia/Kathmandu').getDisplayName() = (GMT+05:45) Nepal Time (Asia/Kathmandu)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('UTC').getDisplayName() = (GMT+00:00) Coordinated Universal Time (UTC)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT').getDisplayName() = (GMT+00:00) Greenwich Mean Time (GMT)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('PST').getID() = PST"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('EST').getID() = EST"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('gmt').getID() = GMT"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('europe/copenhagen').getID() = GMT"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT+5').getID() = GMT+05:00"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT+05:30').getID() = GMT+05:30"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('GMT-8').getID() = GMT-08:00"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "TimeZone.getTimeZone('UTC+1').getID() = GMT"
+    }
+  ],
+  "exception": null
+}

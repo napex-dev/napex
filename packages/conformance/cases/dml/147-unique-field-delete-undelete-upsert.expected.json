@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "1 value of a deleted record is free true "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "2 undelete into a taken value false DUPLICATE_VALUE | duplicate value found: Ext__c duplicates value on record with id: <second> | ()"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "3 DUPLICATE_VALUE | Undelete failed. First exception on row 0 with id <first>; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: <second>: []"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "3 rows with the value 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "4 undelete once the value is free true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "5 upsert false created true DUPLICATE_VALUE duplicate value found: Ext__c duplicates value on record with id: <id>"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "5 upsert true created false "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "5 upsert true created true "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "5 upsert false created false DUPLICATE_VALUE duplicate value found: Ext__c duplicates value on record with id: <id>"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "6 swap in one call true "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "6 swap in one call true "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "7 to blank beside a blank true"
+    }
+  ],
+  "exception": null
+}

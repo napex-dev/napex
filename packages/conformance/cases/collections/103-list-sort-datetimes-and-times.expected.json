@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "datetimes (2025-12-31 23:00:00, 2026-01-02 09:59:59, 2026-01-02 10:00:00, 2026-01-02 10:00:00)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "datetimes with null (null, 2025-01-01 00:00:00, 2026-01-02 10:00:00)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "one datetime (2026-01-02 10:00:00)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "no datetimes ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "milliseconds 1700000000100 1700000000300 1700000000500"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "times (00:00:00.000Z, 01:30:00.000Z, 13:00:00.000Z, 13:00:00.001Z)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "times with null (null, 08:00:00.000Z, 09:00:00.000Z)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "one time (09:00:00.000Z)"
+    }
+  ],
+  "exception": null
+}

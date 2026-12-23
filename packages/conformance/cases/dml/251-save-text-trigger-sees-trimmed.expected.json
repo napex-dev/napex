@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before BEFORE_INSERT pad/null/null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after AFTER_INSERT pad/null/null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "caller: [ pad ] []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "stored: [pad]"
+    }
+  ],
+  "exception": null
+}

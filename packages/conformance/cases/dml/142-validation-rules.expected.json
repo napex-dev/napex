@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "1 needs rate ok false"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "1 FIELD_CUSTOM_VALIDATION_EXCEPTION | Rate needed. | (Kind__c)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "2 zero is not blank ok true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "3 draft ok true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "4 close without rate false Rate needed."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "5 reopen false FIELD_CUSTOM_VALIDATION_EXCEPTION Closed stays closed. ()"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "5 in memory after refusal Active stored 3. Closed"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "6 bulk true "
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "6 bulk false Rate needed."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "6 bulk true "
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "7 FIELD_CUSTOM_VALIDATION_EXCEPTION | (Kind__c) | Rate needed. | Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Rate needed.: [Kind__c]"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "8 guard off ok true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "9 guard on false Guarded: a closed rule needs a kind. ()"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "10 cross-object false The parent is locked. (Parent__c)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "11 open parent ok true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "12 two rules (The parent is locked. (Parent__c), Rate needed. (Kind__c))"
+    }
+  ],
+  "exception": null
+}

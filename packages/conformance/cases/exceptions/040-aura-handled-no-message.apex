@@ -1,0 +1,12 @@
+AuraHandledException e = new AuraHandledException(null);
+System.debug('null: ' + e.getMessage());
+AuraHandledException f = new AuraHandledException('boom');
+System.debug('msg: ' + f.getMessage());
+System.debug('type: ' + f.getTypeName());
+System.debug('str: ' + f.toString());
+f.setMessage('changed');
+System.debug('set: ' + f.getMessage());
+f.setMessage(null);
+System.debug('setnull: ' + f.getMessage());
+AuraHandledException g = new AuraHandledException('');
+System.debug('empty: [' + g.getMessage() + ']');

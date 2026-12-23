@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "existing: true account true contact true opportunity null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "accounts named Sb One 0, contacts named One 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "named: true Sb Named Deal on existing true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "contact of the lead goes to the existing account true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "--- refusals"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "again: false CANNOT_UPDATE_CONVERTED_LEAD This lead was already converted to the contact Babbage on <ConvertedDate>."
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "again all or none: System.DmlException: ConvertLead failed. First exception on row 0; first error: CANNOT_UPDATE_CONVERTED_LEAD, This lead was already converted to the contact Babbage on <ConvertedDate>.: []"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "not a converted status: false INVALID_STATUS invalid convertedStatus: Open - Not Contacted"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "no status: System.DmlException: ConvertLead failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, convertedStatus is required.: [Status]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "no lead: System.DmlException: ConvertLead failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, valid leadId is required: []"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "null: System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "list result 1 false"
+    }
+  ],
+  "exception": null
+}

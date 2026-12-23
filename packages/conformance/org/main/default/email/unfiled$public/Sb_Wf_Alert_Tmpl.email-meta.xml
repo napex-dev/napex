@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Cases/workflow/009: the template of the email alert Sb_Wf_Alert.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Sb Wf Alert Tmpl</name>
+    <style>none</style>
+    <subject>Alert for {!Sb_Wf__c.Name}</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "platformPicksOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: shown by the failure, Actual: ran typed 2",
+      "stackTrace": "Class.Tst_BatchOverloads.platformPicksOne: line 12, column 1"
+    }
+  ]
+}

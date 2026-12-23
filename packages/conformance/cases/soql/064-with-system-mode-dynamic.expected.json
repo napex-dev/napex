@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException / Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.SecurityException / Cannot use SYSTEM_MODE access level in anonymous execution of Apex."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException / unexpected token: 'WITH'"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException / unexpected token: 'WHERE'"
+    }
+  ],
+  "exception": null
+}

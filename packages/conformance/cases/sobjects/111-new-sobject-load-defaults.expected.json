@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "true: tier standard level 5 active false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true populated (Active__c, BigCount__c, Children__c, IsDeleted, Level__c, OpenCount__c, OpenTotal__c, Opened__c, OwnerId, Shape__c, ...)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "false: tier null level null active null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false populated ()"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "typed standard 5"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "stored tier null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "task defaults Not Started Normal"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "task plain null null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account null 2"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "global Not Started"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "row tier standard"
+    }
+  ],
+  "exception": null
+}

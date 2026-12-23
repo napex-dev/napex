@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same developer name ok"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "by name 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "queue 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "regular 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Queue | Sb Queue Group | null | true | false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Regular | Sb Reg Group | null | true | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "both types 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "by relationship 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has no rows for assignment to SObject"
+    }
+  ],
+  "exception": null
+}

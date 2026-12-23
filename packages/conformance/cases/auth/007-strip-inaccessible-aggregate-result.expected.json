@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "rows 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "READABLE System.InvalidParameterValueException: AggregateResult SObject types are not supported"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "CREATABLE System.InvalidParameterValueException: AggregateResult SObject types are not supported"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "UPDATABLE System.InvalidParameterValueException: AggregateResult SObject types are not supported"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "UPSERTABLE System.InvalidParameterValueException: AggregateResult SObject types are not supported"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "loose System.InvalidParameterValueException: AggregateResult SObject types are not supported"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "empty 0"
+    }
+  ],
+  "exception": null
+}

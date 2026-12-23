@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(MAIL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(MAIL/null/null/null/false) old=null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "invocations 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dml 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger runs 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(MAIL/null/null/null/false, MAIL/null/null/null/false, MAIL/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(MAIL/null/null/null/false, MAIL/null/null/null/false, MAIL/null/null/null/false) old=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "three rows: invocations 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "stored 4"
+    }
+  ],
+  "exception": null
+}

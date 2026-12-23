@@ -1,0 +1,17 @@
+List<String> out = new List<String>();
+Map<String, Schema.SObjectType> g = Schema.getGlobalDescribe();
+out.add('has account ' + g.containsKey('account') + ' ' + g.containsKey('Account'));
+out.add('custom ' + g.containsKey('sb_parent__c') + ' ' + g.containsKey('Sb_Parent__c'));
+out.add('account type ' + (g.get('account') == Account.SObjectType));
+out.add('custom type ' + (g.get('sb_parent__c') == Sb_Parent__c.SObjectType));
+out.add('big ' + (g.size() > 100));
+Boolean allLower = true; for (String k : g.keySet()) if (k != k.toLowerCase()) allLower = false;
+out.add('all keys lower ' + allLower);
+out.add('missing ' + g.get('nope__c'));
+out.add('name via describe ' + g.get('contact').getDescribe().getName());
+out.add('keySet sorted? ' + (new List<String>(g.keySet())[0] != null));
+out.add('platform event ' + g.containsKey('sb_event__e'));
+out.add('metadata ' + g.containsKey('sb_setting__mdt'));
+out.add('setting ' + g.containsKey('sb_hier__c'));
+out.add('same each call ' + (Schema.getGlobalDescribe().size() == g.size()));
+for (String s : out) System.debug(s);

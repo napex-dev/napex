@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "two (2025-01-02 00:00:00, 2026-01-02 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "many (1999-05-05 00:00:00, 2025-12-31 00:00:00, 2026-01-15 00:00:00, 2026-02-28 00:00:00, 2026-03-01 00:00:00, 2026-03-01 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "already sorted (2020-01-01 00:00:00, 2020-01-02 00:00:00, 2020-01-03 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "reversed (2020-01-01 00:00:00, 2020-01-02 00:00:00, 2020-01-03 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "equal (2020-01-01 00:00:00, 2020-01-01 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "one (2020-01-01 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "empty ()"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "with null (null, 2025-01-02 00:00:00, 2026-01-02 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "only nulls (null, null)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "null and one (null, 2020-01-01 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "from set (2026-05-01 00:00:00, 2026-06-01 00:00:00, 2026-07-01 00:00:00)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "alias sees the same list true 1999-05-05 00:00:00"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "built by add ordered truetruetrue"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "date from datetime (2026-01-01 00:00:00, 2026-01-03 00:00:00)"
+    }
+  ],
+  "exception": null
+}

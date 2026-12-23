@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "'a' < 'a' = false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "'a' < 'b' = true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "'b' < 'a' = false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2 < 2 = false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "2 < 3 = true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "3 < 2 = false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) < DATE(2024, 1, 1) = false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) < DATE(2024, 1, 2) = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 2) < DATE(2024, 1, 1) = false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "DATETIMEVALUE('2024-01-01 10:00:00') < DATETIMEVALUE('2024-01-01 10:00:00') = false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees < 7 = false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name < 'Acme' = false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees < 7 = null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name < 'Acme' = null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "DATEVALUE(CreatedDate) < DATE(2024, 1, 1) = null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "'a' <= 'a' = true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "'a' <= 'b' = true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "'b' <= 'a' = false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2 <= 2 = true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "2 <= 3 = true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "3 <= 2 = false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) <= DATE(2024, 1, 1) = true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) <= DATE(2024, 1, 2) = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 2) <= DATE(2024, 1, 1) = false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "DATETIMEVALUE('2024-01-01 10:00:00') <= DATETIMEVALUE('2024-01-01 10:00:00') = true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees <= 7 = true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name <= 'Acme' = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees <= 7 = null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name <= 'Acme' = null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "DATEVALUE(CreatedDate) <= DATE(2024, 1, 1) = null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "'a' > 'a' = false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "'a' > 'b' = false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "'b' > 'a' = true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2 > 2 = false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "2 > 3 = false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "3 > 2 = true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) > DATE(2024, 1, 1) = false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) > DATE(2024, 1, 2) = false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 2) > DATE(2024, 1, 1) = true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "DATETIMEVALUE('2024-01-01 10:00:00') > DATETIMEVALUE('2024-01-01 10:00:00') = false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees > 7 = false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name > 'Acme' = false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees > 7 = null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name > 'Acme' = null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "DATEVALUE(CreatedDate) > DATE(2024, 1, 1) = null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "'a' >= 'a' = true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "'a' >= 'b' = false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "'b' >= 'a' = true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2 >= 2 = true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "2 >= 3 = false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "3 >= 2 = true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) >= DATE(2024, 1, 1) = true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 1) >= DATE(2024, 1, 2) = false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DATE(2024, 1, 2) >= DATE(2024, 1, 1) = true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "DATETIMEVALUE('2024-01-01 10:00:00') >= DATETIMEVALUE('2024-01-01 10:00:00') = true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees >= 7 = true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name >= 'Acme' = true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "NumberOfEmployees >= 7 = null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name >= 'Acme' = null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "DATEVALUE(CreatedDate) >= DATE(2024, 1, 1) = null"
+    }
+  ],
+  "exception": null
+}

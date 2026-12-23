@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/null/mine) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/null/set before insert/id) old=null newMap={A} oldMap=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "mine"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "set before insert"
+    }
+  ],
+  "exception": null
+}

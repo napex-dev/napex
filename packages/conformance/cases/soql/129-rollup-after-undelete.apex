@@ -1,0 +1,24 @@
+// Undelete of a child, of a list, and of the parent (does it bring its children back?). The undelete statement and Database.undelete are not implemented locally yet.
+Sb_Parent__c p = new Sb_Parent__c(Name = 'rollup129');
+insert p;
+Sb_Child__c a = new Sb_Child__c(Parent__c = p.Id, Amount__c = 7, When__c = Date.newInstance(2026, 2, 1), At__c = Datetime.newInstanceGmt(2026, 2, 1, 8, 0, 0), Kind__c = 'Open');
+Sb_Child__c b = new Sb_Child__c(Parent__c = p.Id, Amount__c = 25, When__c = Date.newInstance(2026, 5, 1), At__c = Datetime.newInstanceGmt(2026, 5, 1, 8, 0, 0), Kind__c = 'Closed');
+insert new List<Sb_Child__c>{ a, b };
+List<String> fields = new List<String>{ 'Children__c', 'Total__c', 'MaxAmount__c', 'MinAmount__c', 'FirstWhen__c', 'LastAt__c', 'OpenCount__c', 'BigCount__c', 'OpenTotal__c' };
+String soql = 'SELECT ' + String.join(fields, ', ') + ' FROM Sb_Parent__c WHERE Id = \'' + p.Id + '\'';
+delete b;
+System.debug('b deleted ' + Database.query(soql));
+undelete b;
+System.debug('b undeleted ' + Database.query(soql));
+delete new List<Sb_Child__c>{ a, b };
+System.debug('both deleted ' + Database.query(soql));
+undelete new List<Sb_Child__c>{ a };
+System.debug('a undeleted ' + Database.query(soql));
+Database.UndeleteResult[] results = Database.undelete(new List<Id>{ b.Id });
+System.debug('b undeleted by Database.undelete ' + results[0].isSuccess() + ' ' + Database.query(soql));
+delete p;
+System.debug('parent deleted, rows ' + [SELECT COUNT() FROM Sb_Parent__c WHERE Id = :p.Id]);
+undelete p;
+System.debug('parent undeleted ' + Database.query(soql));
+System.debug('children back ' + [SELECT COUNT() FROM Sb_Child__c WHERE Parent__c = :p.Id]);
+delete p;

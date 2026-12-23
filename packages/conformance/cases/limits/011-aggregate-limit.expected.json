@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "limitAggregateQueries=300"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "limitAfterCount=300"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "limitAfterAggregate=300"
+    }
+  ],
+  "exception": null
+}

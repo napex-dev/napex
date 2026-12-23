@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "a>B false a<B true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "A vs a < false > false <= true >= true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "abc>ab true ab<abc true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "empty<a true a>empty true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "digits 10<9 true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "accent e<é true é<f true z<å false æ<ø true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "space a b<ab false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "underscore a_<aa true a-<aa true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null<a true a>null true null>=null true null<=a true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "equal mixed case == true <= true >= true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "compareTo 31 -32"
+    }
+  ],
+  "exception": null
+}

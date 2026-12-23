@@ -1,0 +1,6 @@
+<apex:component >
+    <apex:attribute name="field" type="String" description="The field."/>
+    <apex:attribute name="record" type="sObject" description="The record."/>
+    <apex:attribute name="appearRequired" type="Boolean" default="false" description="Shown as required."/>
+    <apex:attribute name="label" type="String" default="Default" description="A label."/>
+</apex:component>

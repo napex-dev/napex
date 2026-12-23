@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Version(-1,2) = System.InvalidParameterValueException: Major version number is null or out of range (>= 0)"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Version(1,-2) = System.InvalidParameterValueException: Minor version number is null or out of range (>= 0)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Version(1,-2,3) = System.InvalidParameterValueException: Minor version number is null or out of range (>= 0)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Version(1,2,-3) = System.InvalidParameterValueException: Patch number is null or out of range (>= 0)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Version(null,2) = System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Version(1,null) = System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Version(null,null) = System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Version(1,2,null) = System.InvalidParameterValueException: Patch number is null or out of range (>= 0)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Version(null,2,3) = System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Version(1,null,3) = System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).compareTo(null) = System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).equals(null) = false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).equals('1.2.3') = false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "new Version(1,2,3).equals(new Version(1,2,3)) = true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "new Version(-1,null) = System.InvalidParameterValueException: Major version number is null or out of range (>= 0)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new Version(null,-2) = System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "new Version(-1,-2) = System.InvalidParameterValueException: Major version number is null or out of range (>= 0)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "new Version(-1,2,-3) = System.InvalidParameterValueException: Major version number is null or out of range (>= 0)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "new Version(1,-2,null) = System.InvalidParameterValueException: Minor version number is null or out of range (>= 0)"
+    }
+  ],
+  "exception": null
+}

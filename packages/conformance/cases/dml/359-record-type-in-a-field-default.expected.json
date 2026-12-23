@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "5 null type refused INVALID_CROSS_REFERENCE_KEY | Record Type ID: this ID value isn't valid for the user: "
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "8 master refused INVALID_CROSS_REFERENCE_KEY | Record Type ID: this ID value isn't valid for the user: 012000000000000AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "1 one type Sb_ValOne"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind Kind One marked Kind One"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "2 two type Sb_ValTwo"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind Kind Two marked Kind Two"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name Kind Two developer name Sb_ValTwo"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "3 odd type Sb_ValOdd"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind null marked null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name Not A Value developer name Sb_ValOdd"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "4 none type null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind null marked null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name null developer name null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length null is the type false"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "6 set type Sb_ValOne"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind Kind Two marked Kind Two"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name mine developer name Sb_ValOne"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "7 set to null type Sb_ValTwo"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind null marked null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name null developer name Sb_ValTwo"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "9 other case type Sb_ValCase"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind null marked null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name MARKED developer name Sb_ValCase"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "9 unlisted and marked type Sb_ValMarks"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  kind null marked Marked"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  name Only Marks developer name Sb_ValMarks"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  id length 15 is the type true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "in memory null null"
+    }
+  ],
+  "exception": null
+}

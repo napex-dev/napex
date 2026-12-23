@@ -1,0 +1,178 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a:ab ab -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find ab:a ab -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a:abc ab -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find (ab)+ abab -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find (ab)+ aba -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a*? aaa -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a+? aaa -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a{2,3} aaaa -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a{2,3} aa -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a? a -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a$ a\\n -> true true true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a$ ab -> false true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find . a -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find .* abc -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find [a-c]+ abcd -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find [a-c]+ abc -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find (a)\\1 aa -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a:b c -> false true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find a:b b -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "find x  -> false true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "matches abc abcabc -> false false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "matches a+ aaa -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "matches a+ aaab -> false false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "matches a:ab ab -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "matches ab:a a -> true true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "matches a*b aaa -> false true false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "lookingAt a:ab ab -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "lookingAt a* aaab -> true false false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "lookingAt a* aaa -> true true false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "loop false false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "loop false false"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "after loop true false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "region false false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "region again true false"
+    }
+  ],
+  "exception": null
+}

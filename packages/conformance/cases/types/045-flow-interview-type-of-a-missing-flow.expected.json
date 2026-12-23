@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "literal null false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "literal name Flow.Interview"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "equal to base true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "forName System.TypeException: The configuration of your org has changed, please reload the page.  Missing dependent object: Class: Flow.Interview.Sb_No_Such_Flow"
+    }
+  ],
+  "exception": null
+}

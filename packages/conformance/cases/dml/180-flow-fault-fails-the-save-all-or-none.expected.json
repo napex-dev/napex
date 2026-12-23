@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "faultsave System.DmlException Insert failed. First exception on row 0; first error: STRING_TOO_LONG, We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "faultsave 1 STRING_TOO_LONG We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide. null 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "faultsave rows 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "faultact System.DmlException Insert failed. First exception on row 0; first error: APEX_FAILED, We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: An Apex error occurred: System.IllegalArgumentException: boom x\n Error ID: X: []"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "faultact 1 APEX_FAILED We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: An Apex error occurred: System.IllegalArgumentException: boom x\n Error ID: X null 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "faultact rows 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "bulk System.DmlException Insert failed. First exception on row 1; first error: STRING_TOO_LONG, We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.: []"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "bulk 1 1 STRING_TOO_LONG We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide."
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "bulk rows 0"
+    }
+  ],
+  "exception": null
+}

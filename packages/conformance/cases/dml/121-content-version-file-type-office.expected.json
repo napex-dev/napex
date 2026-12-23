@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.docx -> version type=WORD_X ext=docx path=a.docx title=T | doc type=WORD_X ext=docx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.xlsx -> version type=EXCEL_X ext=xlsx path=a.xlsx title=T | doc type=EXCEL_X ext=xlsx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.pptx -> version type=POWER_POINT_X ext=pptx path=a.pptx title=T | doc type=POWER_POINT_X ext=pptx title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.doc -> version type=WORD ext=doc path=a.doc title=T | doc type=WORD ext=doc title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.xls -> version type=EXCEL ext=xls path=a.xls title=T | doc type=EXCEL ext=xls title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.ppt -> version type=POWER_POINT ext=ppt path=a.ppt title=T | doc type=POWER_POINT ext=ppt title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.docm -> version type=WORD_M ext=docm path=a.docm title=T | doc type=WORD_M ext=docm title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.xlsm -> version type=EXCEL_M ext=xlsm path=a.xlsm title=T | doc type=EXCEL_M ext=xlsm title=T size=4"
+    }
+  ],
+  "exception": null
+}

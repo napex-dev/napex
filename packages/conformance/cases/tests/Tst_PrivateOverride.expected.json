@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "asBaseType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: child shown|child shown",
+      "stackTrace": "Class.Tst_PrivateOverride.asBaseType: line 40, column 1"
+    },
+    {
+      "name": "currentVersionBase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: new base shown|child shown",
+      "stackTrace": "Class.Tst_PrivateOverride.currentVersionBase: line 55, column 1"
+    },
+    {
+      "name": "innerClasses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: holder child",
+      "stackTrace": "Class.Tst_PrivateOverride.innerClasses: line 50, column 1"
+    },
+    {
+      "name": "overrideInherited",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: child shown",
+      "stackTrace": "Class.Tst_PrivateOverride.overrideInherited: line 34, column 1"
+    },
+    {
+      "name": "sameSignatureNoKeyword",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: child hidden|child hidden",
+      "stackTrace": "Class.Tst_PrivateOverride.sameSignatureNoKeyword: line 45, column 1"
+    },
+    {
+      "name": "testVisibleOverride",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: child shown|child shown|base hidden",
+      "stackTrace": "Class.Tst_PrivateOverride.testVisibleOverride: line 29, column 1"
+    }
+  ]
+}

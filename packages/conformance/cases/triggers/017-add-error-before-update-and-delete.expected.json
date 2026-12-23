@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/1/null, B/-1/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/1/null/id, B/-1/null/id) old=null newMap={A, B} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(A/-5/null/id, B/-1/null/id) old=(A/1/null/id, B/-1/null/id) newMap={A, B} oldMap={A, B}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false (Database.Error[getFields=();getMessage=Count must not be negative;getStatusCode=FIELD_CUSTOM_VALIDATION_EXCEPTION;])"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false (Database.Error[getFields=();getMessage=Count must not be negative;getStatusCode=FIELD_CUSTOM_VALIDATION_EXCEPTION;])"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_DELETE new=null old=(B/-1/null/id) newMap=null oldMap={B}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Delete failed. First exception on row 0 with id a05HE000005eCCUYA2; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Count must not be negative: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "(Sb_Trig__c:{Code__c=A, Count__c=1, Id=a05HE000005eCCTYA2}, Sb_Trig__c:{Code__c=B, Count__c=-1, Id=a05HE000005eCCUYA2})"
+    }
+  ],
+  "exception": null
+}

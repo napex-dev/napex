@@ -1,0 +1,47 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "name local.SbZero"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "available true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "put ok"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "contains false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "getKeys {}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "remove false"
+    }
+  ],
+  "exception": {
+    "type": "cache.Session.SessionCacheException",
+    "message": "A default partition was not found.  To cache without partition reference, designate a partition as default.",
+    "line": 14
+  }
+}

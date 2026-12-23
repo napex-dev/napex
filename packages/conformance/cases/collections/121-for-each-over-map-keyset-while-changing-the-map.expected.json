@@ -1,0 +1,27 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "keySet remove from the map: seen 3 left 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "keySet put into the map: seen 3 size 6"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "values change the map: seen 3 size 5"
+    }
+  ],
+  "exception": {
+    "type": "System.FinalException",
+    "message": "Cannot modify a collection while it is being iterated.",
+    "line": 23
+  }
+}

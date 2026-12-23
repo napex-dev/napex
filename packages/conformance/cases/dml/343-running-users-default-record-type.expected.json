@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Master: default mapping false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Sb_DefA: default mapping false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Sb_DefB: default mapping true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before the insert RecordTypeId is null true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "stored without one: Sb_DefB"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "stored with Sb_DefA: Sb_DefA"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "bulk m1: Sb_DefB"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "bulk m2: Sb_DefB"
+    }
+  ],
+  "exception": null
+}

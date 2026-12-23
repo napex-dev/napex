@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "cast ok true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "instanceof Batchable<Object> true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "instanceof Batchable<SObject> true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "instanceof Batchable<Account> true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "account cast ok true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "account as SObject ok true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "object as SObject ok true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "as String ok true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "string cast System.TypeException Invalid conversion from runtime type String to Database.Batchable"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null cast ok true"
+    }
+  ],
+  "exception": null
+}

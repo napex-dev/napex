@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "document type=UNKNOWN ext=null size=5 title=Doc"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "version 1 latest=false type=WORD_X ext=docx path=doc.docx"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "version 2 latest=false type=PDF ext=pdf path=doc.pdf"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "version 3 latest=true type=UNKNOWN ext=null path=doc"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "by type docx 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "by ext pdf 1"
+    }
+  ],
+  "exception": null
+}

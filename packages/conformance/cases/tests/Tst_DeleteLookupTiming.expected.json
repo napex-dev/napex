@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "whatTriggersSee",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: BEFORE_DELETE finds 2; Sblp1 held true deleted false; Sblp2 held true deleted false; AFTER_DELETE finds 0; Sblp1 held false deleted false; Sblp2 held false deleted false; then; Sblp1 held false deleted true; Sblp2 held false deleted false; AFTER_UNDELETE finds 1; Sblp1 held true deleted true; Sblp2 held true deleted false; then; Sblp1 held true deleted true; Sblp2 held true deleted false",
+      "stackTrace": "Class.Tst_DeleteLookupTiming.whatTriggersSee: line 20, column 1"
+    }
+  ]
+}

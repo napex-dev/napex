@@ -1,0 +1,14 @@
+Database.DmlOptions o = new Database.DmlOptions();
+System.debug('allOrNone=' + o.optAllOrNone);
+System.debug('truncation=' + o.allowFieldTruncation);
+System.debug('dupHeader=' + (o.duplicateRuleHeader == null));
+System.debug('assignHeader=' + (o.assignmentRuleHeader == null));
+System.debug('emailHeader=' + (o.emailHeader == null));
+System.debug('locale=' + (o.localeOptions == null));
+o.optAllOrNone = false;
+o.allowFieldTruncation = true;
+System.debug('allOrNone=' + o.optAllOrNone);
+System.debug('truncation=' + o.allowFieldTruncation);
+o.duplicateRuleHeader.allowSave = true;
+System.debug('allowSave=' + o.duplicateRuleHeader.allowSave);
+System.debug('runAsCurrentUser=' + o.duplicateRuleHeader.runAsCurrentUser);

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Mark</name>
+        <locationX>50</locationX>
+        <locationY>200</locationY>
+        <label>Mark</label>
+        <assignmentItems>
+            <assignToReference>$Record.Note__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>second ran</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <interviewLabel>Sb Rev Bs 2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Rev Bs 2</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mark</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>rev_bs2</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "null flag: System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "one argument null Sb_Parent__c"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "foreign id: System.SObjectException: Record Type is Unavailable"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "missing record type: System.SObjectException: Record Type is Unavailable"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "missing record type one argument: System.SObjectException: Invalid Id for Sb_Parent__c"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "active record types in the org 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "with a real record type true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "via Type.forName standard"
+    }
+  ],
+  "exception": null
+}

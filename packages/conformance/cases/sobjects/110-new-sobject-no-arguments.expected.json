@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "type Sb_Parent__c true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "id null name null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "defaults not loaded: tier null level null active null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "populated {}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "after put Nso 3"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "cast null false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "two are distinct true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "global describe Account null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "inserted true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "null type: System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

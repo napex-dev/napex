@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "second | (Industry) | FIELD_CUSTOM_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "lower | (Name) | FIELD_CUSTOM_VALIDATION_EXCEPTION"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "unknown System.SObjectException: No field found with name: No_Such_Field__c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null field ok 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null field | ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null message System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "relationship System.SObjectException: No field found with name: Owner.Name"
+    }
+  ],
+  "exception": null
+}

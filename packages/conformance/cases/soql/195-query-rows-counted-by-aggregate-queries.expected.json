@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "group by parent: groups 2 rows counted 5"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "no group by: groups 1 rows counted 5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "group by two: groups 3 rows counted 3"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "count(): 5 rows counted 1"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "count(Id): groups 1 rows counted 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "having: groups 2 rows counted 5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "dynamic: groups 2 rows counted 5"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "count and sum: groups 2 rows counted 5"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "min and avg: groups 2 rows counted 5"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "count distinct: groups 2 rows counted 5"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "group by only: groups 2 rows counted 5"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "count field: groups 2 rows counted 2"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "sum one parent: groups 1 rows counted 4"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "sum nothing: groups 1 rows counted 0"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "plain: rows 5 counted 5"
+    }
+  ],
+  "exception": null
+}

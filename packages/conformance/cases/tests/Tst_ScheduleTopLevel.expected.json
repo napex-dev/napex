@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "everySecondOfTheDay",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: runs=1 trigger=08e accounts=1 jobs=ScheduledApex Queued Sb_SchedTop cron=WAITING 0 Sb top 7",
+      "stackTrace": "Class.Tst_ScheduleTopLevel.everySecondOfTheDay: line 28, column 1"
+    },
+    {
+      "name": "scheduledBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: runs=1 trigger=08e accounts=1 jobs=ScheduledApex Queued Sb_SchedTop cron=WAITING 0 Sb top before 7",
+      "stackTrace": "Class.Tst_ScheduleTopLevel.scheduledBeforeStartTest: line 44, column 1"
+    },
+    {
+      "name": "scheduledThatStartsABatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: schedule jobs=BatchApex Queued Sb_SchedBatch,ScheduledApex Queued Sb_SchedBatch",
+      "stackTrace": "Class.Tst_ScheduleTopLevel.scheduledThatStartsABatch: line 53, column 1"
+    },
+    {
+      "name": "withYearField",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: runs=1 trigger=08e accounts=1 jobs=ScheduledApex Queued Sb_SchedTop cron=WAITING 0 Sb top year 7",
+      "stackTrace": "Class.Tst_ScheduleTopLevel.withYearField: line 36, column 1"
+    }
+  ]
+}

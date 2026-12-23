@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Account:{Industry=i, Description=d, Phone=p, Website=w, NumberOfEmployees=3, Name=x}"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Account:{Description=d, Website=w, Name=x}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Account:{Description=d, Phone=1, Website=w, Name=x}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Account:{Name=x}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{Name=x}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Account:{Name=null} true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Account:{Description=d, Website=w, Name=x}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account:{Site=9, Ownership=12, Description=3, BillingCity=15, Rating=13, Website=5, NumberOfEmployees=2, Sic=14, Name=1, AccountNumber=8, Industry=6, Type=11, Phone=4, TickerSymbol=10, Fax=7}"
+    }
+  ],
+  "exception": null
+}

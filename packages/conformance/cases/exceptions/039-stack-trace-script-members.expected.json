@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 23, column 1\nAnonymousBlock: line 31, column 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "AnonymousBlock: line 23, column 1\nAnonymousBlock: line 27, column 1\nAnonymousBlock: line 36, column 1"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "Class.Local.<init>: line 3, column 1\nAnonymousBlock: line 41, column 1"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "Class.Local.<init>: line 3, column 1\nClass.Local.<init>: line 6, column 1\nAnonymousBlock: line 46, column 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "Class.Holder.__sfdc_prop: line 12, column 1\nAnonymousBlock: line 51, column 1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Class.Holder.inner: line 18, column 1\nClass.Holder.__sfdc_other: line 15, column 1\nAnonymousBlock: line 56, column 1"
+    }
+  ],
+  "exception": null
+}

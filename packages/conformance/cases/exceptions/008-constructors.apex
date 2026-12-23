@@ -1,0 +1,11 @@
+Exc_AppException none = new Exc_AppException();
+System.debug(none.getMessage());
+Exc_AppException msg = new Exc_AppException('with message');
+System.debug(msg.getMessage());
+Exc_AppException caused = new Exc_AppException(msg);
+System.debug(caused.getMessage());
+System.debug(caused.getCause().getMessage());
+Exc_AppException both = new Exc_AppException('outer', msg);
+System.debug(both.getMessage());
+System.debug(both.getCause() == msg);
+System.debug(msg.getCause());

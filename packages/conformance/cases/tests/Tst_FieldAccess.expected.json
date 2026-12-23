@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "queries",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 plain granted 1 | 2 plain hidden field System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 3 user mode granted 1 | 4 user mode hidden select System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 5 user mode hidden where System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 6 user mode hidden order System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 7 enforced granted System.QueryException WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead. | 8 dynamic user mode hidden System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 9 dynamic user mode granted 1 | 10 count user mode 1 | 11 other object user mode System.SecurityException Access to entity 'Sb_Child__c' denied | 12 other object plain System.SecurityException Access to entity 'Sb_Child__c' denied | 13 describe parent true true true false | 14 describe fields tier true true true score true false false active false false | 15 describe other false",
+      "stackTrace": "External entry point\nClass.Tst_FieldAccess.queries: line 42, column 1"
+    },
+    {
+      "name": "saveErrors",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 [Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! ] num 1 code CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY fields (Active__c) msg [Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Active__c] index 0 | 2 [Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result! ] num 1 | 3 true true  | 3 false false [Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Active__c,Score__c] CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY (Active__c, Score__c) | 3 true true  | 4 stored 2 | 5 true | 5 false [Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Active__c] (Active__c) | 6 delete partial false [DML operation DELETE not allowed on Sb_Parent__c] DELETE_FAILED",
+      "stackTrace": "External entry point\nClass.Tst_FieldAccess.saveErrors: line 87, column 1"
+    },
+    {
+      "name": "saves",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 insert as user granted ok | 2 insert as user hidden System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  | 3 insert as user read only System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  | 4 plain insert hidden System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  | 5 database partial false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY (Active__c) Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  fieldNames: Active__c | 6 update as user read only System.DmlException Operation failed due to fields being inaccessible on Sobject Sb_Parent__c, check errors on Exception or Result!  | 7 delete as user System.TypeException DML operation DELETE not allowed on Sb_Parent__c | 8 plain delete System.TypeException DML operation DELETE not allowed on Sb_Parent__c | 9 other object System.SecurityException Access to entity 'Sb_Child__c' denied",
+      "stackTrace": "External entry point\nClass.Tst_FieldAccess.saves: line 63, column 1"
+    },
+    {
+      "name": "stripInaccessible",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: READABLE removed {Sb_Parent__c={Active__c}} modified {0} tier t score 2 name strip | CREATABLE System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Sb_Parent__c.Score__c | UPDATABLE System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Sb_Parent__c.Score__c | UPSERTABLE System.SObjectException SObject row was retrieved via SOQL without querying the requested field: Sb_Parent__c.Score__c | not enforced {Sb_Parent__c={Active__c}} 1 | other object System.NoAccessException No access to entity",
+      "stackTrace": "External entry point\nClass.Tst_FieldAccess.stripInaccessible: line 132, column 1"
+    },
+    {
+      "name": "systemMode",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 query system mode hidden 1 | 2 other object system mode 0 | 3 insert as system hidden ok | 4 database system mode hidden ok | 5 insert as system other object System.DmlException Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Parent__c]: [Parent__c] | 6 delete as system ok | 7 dynamic plain other object System.QueryException sObject type 'Sb_Child__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 8 dynamic plain hidden System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | 9 child subquery other object System.QueryException Didn't understand relationship 'Children__r' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names. | 10 relationship System.QueryException sObject type 'Sb_Child__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 11 plain update granted ok | 12 database delete user mode System.TypeException DML operation DELETE not allowed on Sb_Parent__c",
+      "stackTrace": "External entry point\nClass.Tst_FieldAccess.systemMode: line 109, column 1"
+    }
+  ]
+}

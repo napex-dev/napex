@@ -1,0 +1,41 @@
+// Describe objects obtained twice for the same thing, compared and used as map keys (fflib's QueryFactory keys a map by Schema.ChildRelationship).
+Schema.ChildRelationship first;
+Schema.ChildRelationship second;
+for (Schema.ChildRelationship c : Contact.SObjectType.getDescribe().getChildRelationships()) if (c.getRelationshipName() == 'Tasks') first = c;
+for (Schema.ChildRelationship c : Contact.SObjectType.getDescribe().getChildRelationships()) if (c.getRelationshipName() == 'Tasks') second = c;
+System.debug('child == ' + (first == second));
+System.debug('child equals ' + first.equals(second));
+System.debug('child hash equal ' + (first.hashCode() == second.hashCode()));
+Map<Schema.ChildRelationship, String> byChild = new Map<Schema.ChildRelationship, String>();
+byChild.put(first, 'one');
+byChild.put(second, 'two');
+System.debug('child map size ' + byChild.size() + ' containsKey ' + byChild.containsKey(second) + ' value ' + byChild.get(first));
+Set<Schema.ChildRelationship> kids = new Set<Schema.ChildRelationship>{ first, second };
+System.debug('child set size ' + kids.size());
+
+Schema.ChildRelationship other;
+for (Schema.ChildRelationship c : Contact.SObjectType.getDescribe().getChildRelationships()) if (c.getRelationshipName() == 'Events') other = c;
+System.debug('different child == ' + (first == other) + ' map size ' + (new Map<Schema.ChildRelationship, String>{ first => 'a', other => 'b' }).size());
+
+Schema.DescribeSObjectResult d1 = Account.SObjectType.getDescribe();
+Schema.DescribeSObjectResult d2 = Account.SObjectType.getDescribe();
+System.debug('describe == ' + (d1 == d2) + ' equals ' + d1.equals(d2));
+Schema.DescribeFieldResult f1 = Account.Name.getDescribe();
+Schema.DescribeFieldResult f2 = Account.Name.getDescribe();
+System.debug('field describe == ' + (f1 == f2) + ' equals ' + f1.equals(f2));
+Map<Schema.DescribeFieldResult, String> byField = new Map<Schema.DescribeFieldResult, String>();
+byField.put(f1, 'x');
+byField.put(f2, 'y');
+System.debug('field describe map size ' + byField.size());
+Map<Schema.DescribeSObjectResult, String> byObject = new Map<Schema.DescribeSObjectResult, String>();
+byObject.put(d1, 'x');
+byObject.put(d2, 'y');
+System.debug('object describe map size ' + byObject.size());
+Map<Schema.SObjectField, String> byToken = new Map<Schema.SObjectField, String>{ Account.Name => 'a' };
+byToken.put(Account.Name, 'b');
+System.debug('field token map size ' + byToken.size());
+Schema.PicklistEntry p1 = Account.Industry.getDescribe().getPicklistValues()[0];
+Schema.PicklistEntry p2 = Account.Industry.getDescribe().getPicklistValues()[0];
+System.debug('picklist entry == ' + (p1 == p2));
+Schema.RecordTypeInfo r1 = Account.SObjectType.getDescribe().getRecordTypeInfosByDeveloperName().values().isEmpty() ? null : Account.SObjectType.getDescribe().getRecordTypeInfosByDeveloperName().values()[0];
+System.debug('record type info present ' + (r1 != null));

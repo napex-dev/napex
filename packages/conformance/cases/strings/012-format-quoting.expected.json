@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "doubled alone [']"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "apostrophe [It's X]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "wrapped [a = 'X']"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "quoted brace [{0}]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "quoted then open [{0} X]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "quote mid text [a'b X]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lone trailing [X']"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lone leading [{0} and {0}]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "null element [v=null']"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "missing index ['{1}']"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "quoted text ['abc' X]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "quote before text ['aX' X]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "quoted with doubled [{0}'{0} X]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "quoted brace unmatched [x {0}]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null list ['{0}]"
+    }
+  ],
+  "exception": null
+}

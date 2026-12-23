@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "inserted true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "role Sb Role Plain Name | true | Sb_Role_Plain_Name"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Role name=null dev=Sb_Role_Plain_Name sameAsRole=true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "RoleAndSubordinatesInternal name=null dev=Sb_Role_Plain_Name sameAsRole=true"
+    }
+  ],
+  "exception": null
+}

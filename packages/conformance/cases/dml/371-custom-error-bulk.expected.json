@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before System.DmlException Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Stop r1: note n, score .: []"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before #0 row 1 FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop r1: note n, score .] fields () id null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before #1 row 3 FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) id null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before trace BEFORE_INSERT r0/plain,r2/plain; AFTER_INSERT r0/plain,r2/plain"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before rows 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before partial success=true id set "
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before partial success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop r1: note n, score .] fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before partial success=true id set "
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before partial success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) | FIELD_CUSTOM_VALIDATION_EXCEPTION [The record is wrong] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [Note is wrong] fields (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before partial trace BEFORE_INSERT r0/plain,r2/plain; AFTER_INSERT r0/plain,r2/plain; BEFORE_INSERT r0/plain,r2/plain; AFTER_INSERT r0/plain,r2/plain"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before stored (r0, r2)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after System.DmlException Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Stop r1: note n, score .: []"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after #0 row 1 FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop r1: note n, score .] fields () id null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after #1 row 3 FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) id null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after trace BEFORE_INSERT r0/plain,r1/a_rec,r2/plain,r3/a_multi; AFTER_INSERT r0/plain,r1/a_rec,r2/plain,r3/a_multi"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after rows 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after partial success=true id set "
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after partial success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Stop r1: note n, score .] fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after partial success=true id set "
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after partial success=false id null FIELD_CUSTOM_VALIDATION_EXCEPTION [Score is wrong] fields (Score__c) | FIELD_CUSTOM_VALIDATION_EXCEPTION [The record is wrong] fields () | FIELD_CUSTOM_VALIDATION_EXCEPTION [Note is wrong] fields (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after partial trace BEFORE_INSERT r0/plain,r1/a_rec,r2/plain,r3/a_multi; AFTER_INSERT r0/plain,r1/a_rec,r2/plain,r3/a_multi; BEFORE_INSERT r0/plain,r2/plain; AFTER_INSERT r0/plain,r2/plain"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after stored (r0, r2)"
+    }
+  ],
+  "exception": null
+}

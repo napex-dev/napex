@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "1 insert plain: statements=1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "2 delete plain: statements=1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 groups of the role: 2 Role"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4 delete the role group: success=false statements=1 INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "5 delete the role: statements=1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "6 groups left: 0"
+    }
+  ],
+  "exception": null
+}

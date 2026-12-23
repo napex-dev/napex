@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}]}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[{\"id\":\"<id>\",\"success\":true,\"errors\":[]}]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":true,\"errors\":[],\"created\":false}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":true,\"errors\":[],\"created\":true}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "{\"success\":false,\"errors\":[{\"statusCode\":\"REQUIRED_FIELD_MISSING\",\"message\":\"Required fields are missing: [Name]\",\"fields\":[\"Name\"]}],\"created\":true}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":false,\"errors\":[{\"statusCode\":\"ENTITY_IS_DELETED\",\"message\":\"entity is deleted\",\"fields\":[]}]}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":true}"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "{\"id\":\"<id>\",\"success\":false,\"errors\":[{\"statusCode\":\"UNDELETE_FAILED\",\"message\":\"Entity is not in the recycle bin\",\"fields\":[]}]}"
+    }
+  ],
+  "exception": null
+}

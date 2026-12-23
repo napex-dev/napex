@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT T1 status=Not Started priority=Normal closed=false account=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_INSERT T1 status=Not Started priority=Normal closed=false account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EVENT BEFORE_INSERT E1 showAs=Busy duration=60 end=true account=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EVENT AFTER_INSERT E1 showAs=Busy duration=60 end=true account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_UPDATE T1 status=Completed priority=Normal closed=false account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_UPDATE T1 status=Completed priority=Normal closed=true account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EVENT BEFORE_UPDATE E2 showAs=Busy duration=60 end=true account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EVENT AFTER_UPDATE E2 showAs=Busy duration=60 end=true account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT T2 status=Not Started priority=Normal closed=false account=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT Refused status=Not Started priority=Normal closed=false account=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_INSERT T2 status=Not Started priority=Normal closed=false account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK BEFORE_INSERT T2 status=Not Started priority=Normal closed=false account=false id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "TASK AFTER_INSERT T2 status=Not Started priority=Normal closed=false account=true id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "EVENT BEFORE_INSERT Refused showAs=Busy duration=60 end=true account=false id=false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "1 task insert: statements=1, in memory status=null priority=null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "2 event insert: statements=1, in memory duration=null showAs=null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "3 task: status=Completed closed=true account=true owner me true, created by me true, modified by me true, modstamp=modified true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "3 event: duration=60 showAs=Busy account=true owner me true, created by me true, modified by me true"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "4 two tasks: true false FIELD_CUSTOM_VALIDATION_EXCEPTION | refused by the trigger, tasks added 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "4 refused event: false FIELD_CUSTOM_VALIDATION_EXCEPTION | refused by the trigger, events added 0"
+    }
+  ],
+  "exception": null
+}

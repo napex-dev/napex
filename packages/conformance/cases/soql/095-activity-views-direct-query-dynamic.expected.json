@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM OpenActivity -> System.QueryException entity type OpenActivity does not support query"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM ActivityHistory -> System.QueryException entity type ActivityHistory does not support query"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM OpenActivity WHERE AccountId = '001000000000000AAA' -> System.QueryException entity type OpenActivity does not support query"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT COUNT() FROM ActivityHistory -> System.QueryException entity type ActivityHistory does not support query"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM AllActivity -> System.QueryException sObject type 'AllActivity' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,16 @@
+List<String> out = new List<String>();
+String a = 'apple';
+String bUpper = 'Banana';
+String nul = null;
+out.add('a>B ' + (a > bUpper) + ' a<B ' + (a < bUpper));
+out.add('A vs a < ' + ('A' < 'a') + ' > ' + ('A' > 'a') + ' <= ' + ('A' <= 'a') + ' >= ' + ('A' >= 'a'));
+out.add('abc>ab ' + ('abc' > 'ab') + ' ab<abc ' + ('ab' < 'abc'));
+out.add('empty<a ' + ('' < 'a') + ' a>empty ' + ('a' > ''));
+out.add('digits 10<9 ' + ('10' < '9'));
+out.add('accent e<é ' + ('e' < 'é') + ' é<f ' + ('é' < 'f') + ' z<å ' + ('z' < 'å') + ' æ<ø ' + ('æ' < 'ø'));
+out.add('space a b<ab ' + ('a b' < 'ab'));
+out.add('underscore a_<aa ' + ('a_' < 'aa') + ' a-<aa ' + ('a-' < 'aa'));
+out.add('null<a ' + (nul < a) + ' a>null ' + (a > nul) + ' null>=null ' + (nul >= nul) + ' null<=a ' + (nul <= a));
+out.add('equal mixed case == ' + ('Apple' == 'apple') + ' <= ' + ('Apple' <= 'apple') + ' >= ' + ('Apple' >= 'apple'));
+out.add('compareTo ' + 'apple'.compareTo('Banana') + ' ' + 'A'.compareTo('a'));
+for (String s : out) System.debug(s);

@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accountRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert () | after owner b () | deleted () | undeleted ()",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.accountRows: line 103, column 1"
+    },
+    {
+      "name": "caseRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert ()",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.caseRows: line 115, column 1"
+    },
+    {
+      "name": "leadRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert ()",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.leadRows: line 121, column 1"
+    },
+    {
+      "name": "opportunityRows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert ()",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.opportunityRows: line 109, column 1"
+    },
+    {
+      "name": "privateOwnerChange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before (Edit/Sb_Reason__c/b, Read/Manual/a, All/Owner/me) | after owner c (Edit/Sb_Reason__c/b, All/Owner/c) | back to me (Edit/Sb_Reason__c/b, All/Owner/me)",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.privateOwnerChange: line 74, column 1"
+    },
+    {
+      "name": "privateRowsAndDelete",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert (Edit/Sb_Reason__c/b, Read/Manual/a, All/Owner/me) | deleted () | undeleted (Edit/Sb_Reason__c/b, Read/Manual/a, All/Owner/me)",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.privateRowsAndDelete: line 57, column 1"
+    },
+    {
+      "name": "readOwnerChange",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before (Edit/Manual/a, All/Owner/me) | after owner b (All/Owner/b)",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.readOwnerChange: line 87, column 1"
+    },
+    {
+      "name": "readOwnerRowAndDelete",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert (All/Owner/me) | deleted () | undeleted (All/Owner/me)",
+      "stackTrace": "External entry point\nClass.Tst_ShareRows.readOwnerRowAndDelete: line 42, column 1"
+    }
+  ]
+}

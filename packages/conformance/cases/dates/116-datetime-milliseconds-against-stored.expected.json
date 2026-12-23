@@ -1,0 +1,52 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "round trip 123 true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "value json \"2020-09-13T12:26:40.123Z\""
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory == false equals true a second false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "boxed true contains false set 2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lists false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "== false equals true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "assertEquals passes"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "areEqual passes"
+    }
+  ],
+  "exception": {
+    "type": "System.AssertException",
+    "message": "Assertion Failed: Same value: 2020-09-13 12:26:40",
+    "line": 28
+  }
+}

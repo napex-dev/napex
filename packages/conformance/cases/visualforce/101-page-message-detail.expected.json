@@ -1,0 +1,47 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "two summary summary only"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "two detail summary only"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "two severity WARNING"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "two component null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "three summary the summary"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "three detail the detail"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "three severity ERROR"
+    }
+  ],
+  "exception": {
+    "type": "System.FinalException",
+    "message": "ApexPages.addMessage can only be called from a Visualforce page",
+    "line": 11
+  }
+}

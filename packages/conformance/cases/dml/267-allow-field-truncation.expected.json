@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "truncating insert true length 255"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "record in memory 300"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "not truncating insert false STRING_TOO_LONG"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "truncating update true length 255"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "phone and description true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "phone length 40 description length 32000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "list true true"
+    }
+  ],
+  "exception": null
+}

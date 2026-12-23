@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Stage = 'Won' => System.QueryException: No such column 'Stage' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE (Name Equals Won) => System.QueryException: unexpected token: 'Name Equals'"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Sum(Score__c) lre0 FROM Sb_Parent__c WHERE Ext__c in :exts AND (Name Equals Won) GROUP BY Ext__c => System.QueryException: unexpected token: 'Name Equals'"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Sum(Score__c) lre0 FROM Sb_Parent__c WHERE Ext__c in :exts AND (Stage = 'Won') GROUP BY Ext__c => System.QueryException: No such column 'Stage' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name =  => System.QueryException: unexpected token: '<EOF>'"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE Name = 'a' AND => System.QueryException: unexpected token: '<EOF>'"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Parent__c WHERE (Name = 'a' => System.QueryException: missing value at '<EOF>'"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "inserted 0Pa"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "assignee true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "permission set is the group's true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "group true Sb_Group"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "type Group active true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "by group 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "by group name 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "all of the user 2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "twice System.DmlException: Insert failed. First exception on row 0; first error: DUPLICATE_VALUE, Duplicate PermissionSetAssignment.  Assignee: 005HF000006Zz3a; Permission Set: 0PSHF000001dd7N: [AssigneeId, PermissionSetId]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "both System.DmlException: Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, We can't save this assignment because you've specified both a permission set ID and a permission set group ID. Provide either a permission set ID or permission set group ID, but not both.: []"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "neither System.DmlException: Insert failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, We can't save this assignment because there's no permission set ID or permission set group ID.: []"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "direct beside group ok"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "group permission set directly System.DmlException: Insert failed. First exception on row 0; first error: DUPLICATE_VALUE, Duplicate PermissionSetAssignment.  Assignee: 005HF000006Zz3a; Permission Set: 0PSHF000001dd7N: [AssigneeId, PermissionSetId]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "all of the user after 3"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "after delete 0"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT master Sb_Merge m phone 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT loser1 Sb_Merge d1 phone 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT loser2 Sb_Merge d2 phone 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT master Sb_Merge m phone 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT loser1 Sb_Merge d1 phone 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT loser2 Sb_Merge d2 phone 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "--- merge, master unchanged"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_DELETE loser1 Sb_Merge d1 phone 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_DELETE loser2 Sb_Merge d2 phone 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_DELETE loser1 Sb_Merge d1 phone 2 master true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_DELETE loser2 Sb_Merge d2 phone 3 master true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_UPDATE master Sb_Merge m phone 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_UPDATE master Sb_Merge m phone 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "--- merge, a field set on the master"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT master2 Sb_Merge m2 phone 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_INSERT loser3 Sb_Merge d3 phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT master2 Sb_Merge m2 phone 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_INSERT loser3 Sb_Merge d3 phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_DELETE loser3 Sb_Merge d3 phone null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_DELETE loser3 Sb_Merge d3 phone null master true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger before BEFORE_UPDATE master2 Sb_Merge m2 phone 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "trigger after AFTER_UPDATE master2 Sb_Merge m2 phone 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "--- done"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "master phone 9"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "bin 1"
+    }
+  ],
+  "exception": null
+}

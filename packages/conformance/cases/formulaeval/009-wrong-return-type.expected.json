@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "BOOLEAN -> System.FormulaValidationException: Formula result is data type (Text), incompatible with expected data type (Boolean)."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "INTEGER -> System.FormulaValidationException: Formula result is data type (Text), incompatible with expected data type (Integer)."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "DATE -> System.FormulaValidationException: Formula result is data type (Text), incompatible with expected data type (Date)."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "STRING built"
+    }
+  ],
+  "exception": null
+}

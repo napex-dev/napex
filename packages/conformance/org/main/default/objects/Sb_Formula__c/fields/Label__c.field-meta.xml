@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Label__c</fullName>
+    <formula>"N-" &amp; Note__c &amp; "-" &amp; TEXT(Amount__c)</formula>
+    <label>Label</label>
+    <type>Text</type>
+</CustomField>

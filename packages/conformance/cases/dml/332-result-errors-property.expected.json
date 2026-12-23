@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "save size 1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "save message Could not save..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "save same true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "save fields (Name)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ok size 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "upsert message Could not upsert..."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "real size 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "real code REQUIRED_FIELD_MISSING"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "delete size 0"
+    }
+  ],
+  "exception": null
+}

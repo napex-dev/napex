@@ -1,0 +1,14 @@
+List<String> out = new List<String>();
+Integer dmlBefore = Limits.getDmlStatements();
+Integer queriesBefore = Limits.getQueries();
+Sb_Sub__c a = new Sb_Sub__c(Name = 'A', Note__c = 'hello');
+insert a;
+out.add('A dml ' + (Limits.getDmlStatements() - dmlBefore));
+out.add('B child task ' + [SELECT COUNT() FROM Task WHERE Subject = 'hello']);
+List<Sb_Sub__c> rows = new List<Sb_Sub__c>();
+for (Integer i = 0; i < 3; i++) rows.add(new Sb_Sub__c(Name = 'bulk' + i, Note__c = 'bulk' + i));
+dmlBefore = Limits.getDmlStatements();
+insert rows;
+out.add('C bulk dml ' + (Limits.getDmlStatements() - dmlBefore));
+for (Integer i = 0; i < 3; i++) out.add('D bulk' + i + ' tasks ' + [SELECT COUNT() FROM Task WHERE Subject = :('bulk' + i)]);
+for (String s : out) System.debug(s);

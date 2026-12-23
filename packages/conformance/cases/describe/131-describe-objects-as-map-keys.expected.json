@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "child == true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "child equals true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "child hash equal true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "child map size 1 containsKey true value two"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "child set size 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "different child == false map size 2"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "describe == true equals true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "field describe == true equals true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "field describe map size 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "object describe map size 1"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "field token map size 1"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "picklist entry == true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "record type info present true"
+    }
+  ],
+  "exception": null
+}

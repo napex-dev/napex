@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int &= 8"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int |= 15"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int ^= 6"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int <<= 48"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int >>= 16"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int >>= neg -16"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int >>>= neg 268435440"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int <<= 31 -2147483648"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int <<= 32 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int <<= 33 2"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int <<= -1 -2147483648"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int >>>= 31 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int >>>= 32 -1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int overflow -2"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int &= neg 255"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long &= 8"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long |= 15"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long ^= 6"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long <<= 40 3298534883328"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long <<= 63 -9223372036854775808"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long <<= 64 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long >>= -64"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long >>>= 1152921504606846912"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long >>>= 63 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long &= int 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long |= int 7"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "long <<= int 40"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bool &= false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bool |= true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bool ^= false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bool ^= 2 true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bool &= null System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "bool |= null System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "int |= null System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "null |= 1 System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "plain 8 15 6 48 -16 268435440 -6"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "list elements (2, 7)"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "map {a=7}"
+    }
+  ],
+  "exception": null
+}

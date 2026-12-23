@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "A false (Messaging.SendEmailError[getMessage=invalid cross reference id;getStatusCode=INVALID_CROSS_REFERENCE_KEY;getTargetObjectId=005000000000001AAA;])"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "B true ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "C true ()"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "D false (Messaging.SendEmailError[getMessage=SaveAsActivity is not allowed with whatId that is not supported as a task whatId.;getStatusCode=INVALID_ID_FIELD;getTargetObjectId=null;])"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "E false (Messaging.SendEmailError[getMessage=Invalid org-wide email address id.;getStatusCode=INVALID_ID_FIELD;getTargetObjectId=null;])"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "F 0"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "G false (Messaging.SendEmailError[getMessage=Missing targetObjectId with template;getStatusCode=REQUIRED_FIELD_MISSING;getTargetObjectId=null;])"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "H 6"
+    }
+  ],
+  "exception": null
+}

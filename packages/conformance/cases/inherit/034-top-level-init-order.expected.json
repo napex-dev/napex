@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "child field"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "base field"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "base ctor sees child tag"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "child ctor"
+    }
+  ],
+  "exception": null
+}

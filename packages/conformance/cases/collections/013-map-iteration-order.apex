@@ -1,0 +1,10 @@
+Map<String, Integer> m = new Map<String, Integer>();
+m.put('zebra', 1);
+m.put('apple', 2);
+m.put('mango', 3);
+m.put('zebra', 4);
+for (String k : m.keySet()) System.debug(k + '=' + m.get(k));
+for (Integer v : m.values()) System.debug(v);
+m.remove('zebra');
+m.put('zebra', 5);
+System.debug(m);

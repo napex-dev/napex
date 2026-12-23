@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "idFromCustomObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 15 Sb_Parent__c",
+      "stackTrace": "Class.Tst_StandardControllerIdLength.idFromCustomObject: line 30, column 1"
+    },
+    {
+      "name": "idFromRecordWithGivenId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 15 001000000000001",
+      "stackTrace": "Class.Tst_StandardControllerIdLength.idFromRecordWithGivenId: line 22, column 1"
+    },
+    {
+      "name": "idFromSavedRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 15 true false record 18 001HF00000R02AQYAZ",
+      "stackTrace": "Class.Tst_StandardControllerIdLength.idFromSavedRecord: line 9, column 1"
+    },
+    {
+      "name": "idFromUnsavedRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: null",
+      "stackTrace": "Class.Tst_StandardControllerIdLength.idFromUnsavedRecord: line 15, column 1"
+    },
+    {
+      "name": "idUsedAsAString",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 15 18 17 21",
+      "stackTrace": "Class.Tst_StandardControllerIdLength.idUsedAsAString: line 40, column 1"
+    }
+  ]
+}

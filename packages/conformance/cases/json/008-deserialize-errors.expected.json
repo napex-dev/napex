@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.JSONException: Unknown field: Item.other"
+    }
+  ],
+  "exception": null
+}

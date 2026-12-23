@@ -1,0 +1,298 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "-- plain insert"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "memory Needs Analysis closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "-- stage change"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "memory Closed Won closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "-- stage change with probability"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=44 Pipeline/Pipeline"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Prospecting closed=false won=false prob=44 Pipeline/Pipeline"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=44 Pipeline/Pipeline"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "-- trigger sets the stage on insert"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "memory Prospecting closed=false won=false prob=null null/null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "-- trigger sets the stage on insert, the record its own probability"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Prospecting closed=false won=false prob=55 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "-- trigger sets the stage on an update that keeps it"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "-- trigger sets the stage back to the stored one"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Lost closed=true won=false prob=0 Omitted/Omitted"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "-- trigger sets probability on insert"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Needs Analysis closed=false won=false prob=33 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Needs Analysis closed=false won=false prob=33 Pipeline/Pipeline"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "-- trigger sets probability on a stage change"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Closed Won closed=true won=true prob=100 Closed/Closed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Needs Analysis closed=false won=false prob=33 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Closed Won closed=true won=true prob=33 Closed/Closed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Needs Analysis closed=false won=false prob=33 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=33 Closed/Closed"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "-- trigger sets the forecast category name on a stage change"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new Prospecting closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE old Closed Won closed=true won=true prob=33 Closed/Closed"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new Prospecting closed=false won=false prob=10 BestCase/Best Case"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE old Closed Won closed=true won=true prob=33 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 BestCase/Best Case"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "-- trigger sets stage and probability"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new Closed Won closed=true won=true prob=33 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=33 Closed/Closed"
+    }
+  ],
+  "exception": null
+}

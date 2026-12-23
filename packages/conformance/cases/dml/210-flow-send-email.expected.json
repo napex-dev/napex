@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A flow send: invocations 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "B then an apex send: invocations 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C other mode: invocations 0"
+    }
+  ],
+  "exception": null
+}

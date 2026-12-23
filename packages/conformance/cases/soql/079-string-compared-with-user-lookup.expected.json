@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId = bind 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId != bind 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId = other 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId != other 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId IN list 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId IN set 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId NOT IN list 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId = lit15 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId = literal 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId != literal 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId IN literal 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "OwnerId = null 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById = bind 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById != bind 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById = other 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById != other 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById IN list 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById IN set 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById NOT IN list 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById = lit15 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById = literal 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById != literal 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById IN literal 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "CreatedById = null 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inline = bind 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inline != bind 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inline IN bind 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inline = literal 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inline != literal 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inline IN literal 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "bad literal System.QueryException invalid ID field: abc"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "bad bind ok"
+    }
+  ],
+  "exception": null
+}

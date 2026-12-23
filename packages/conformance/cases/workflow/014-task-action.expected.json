@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(TODO/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(TODO/null/null/null/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT task Sb Wf task what=true owner=true status=Not Started due in days=3"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT task Sb Wf task what=true owner=true status=Not Started due in days=3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "dml statements 1 rows 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "tasks 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "subject Sb Wf task | description made by the rule Sb_Wf_Todo | status Not Started | priority High"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "due in days 3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "what is the record true owner is the running user true created by the running user true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "reminder true closed false subtype Task who null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(TODO/edited/null/null/false) old=(TODO/null/null/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(TODO/edited/null/null/false) old=(TODO/null/null/null/false)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "tasks after an edit 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NOTODO/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NOTODO/null/null/null/false) old=null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "tasks for a record the rule does not fire for 0"
+    }
+  ],
+  "exception": null
+}

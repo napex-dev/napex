@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sb MuteMember</label>
+    <description>Grants Sb_Muted, and Sb_Private__c with View All and Modify All, which Sb_MuteRec mutes in Sb_GroupMuteRec (tests/Tst_MutedAccess).</description>
+    <customPermissions><enabled>true</enabled><name>Sb_Muted</name></customPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>true</modifyAllRecords><object>Sb_Private__c</object><viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+</PermissionSet>

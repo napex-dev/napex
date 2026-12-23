@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "account Sb Existing|000|https://sb.example.com|Technology|null|1 Main|Kept|CA|12345|United States"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "contact Ada|Existing|Ms.|Engineer|kept@example.com|555-1|555-2|About Ada|Web|1 Main|London|CA|12345|United States"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "role true null true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "roles 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "second role true null true"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "opportunity contact true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "custom from the third lead 3.00 from the third lead"
+    }
+  ],
+  "exception": null
+}

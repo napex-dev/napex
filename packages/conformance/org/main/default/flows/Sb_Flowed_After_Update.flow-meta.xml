@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Is_Active</name>
+        <label>Is Active</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Inactive</defaultConnectorLabel>
+        <rules>
+            <name>Active_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Active__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_Trig</targetReference>
+            </connector>
+            <label>Active Yes</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>noteFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;flow:&quot; &amp; {!$Record.Name} &amp; &quot;:&quot; &amp; TEXT(BLANKVALUE(PRIORVALUE({!$Record.Level__c}), 0)) &amp; &quot;&gt;&quot; &amp; TEXT({!$Record.Level__c})</expression>
+    </formulas>
+    <interviewLabel>Sb Flowed After Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sb Flowed After Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Trig</name>
+        <label>Make Trig</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>noteFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Active</targetReference>
+        </connector>
+        <filterFormula>ISCHANGED({!$Record.Level__c}) &amp;&amp; BLANKVALUE({!$Record.Level__c}, 0) &gt; BLANKVALUE(PRIORVALUE({!$Record.Level__c}), 0)</filterFormula>
+        <object>Sb_Flowed__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

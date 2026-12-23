@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "contractManager",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account r1 c1 u1 d1 | Contact r1 c1 u1 d1 | Opportunity r1 c1 u1 d1 | Lead r1 c1 u1 d1 | Case r1 c1 u1 d0 | Campaign r1 c0 u0 d0 | Contract r1 c1 u1 d1 | Order r1 c1 u1 d1 | Asset r1 c1 u1 d1 | Product2 r1 c0 u0 d0 | Pricebook2 r1 c0 u0 d0 | Solution r1 c1 u0 d0 | Document r1 c1 u1 d1 | ContentVersion r1 c1 u1 d0 | Task r1 c1 u1 d1 | Event r1 c1 u1 d1 | Note r1 c1 u1 d1 | Attachment r1 c1 u1 d1 | EmailMessage r1 c1 u1 d1 | User r1 c1 u1 d0 | Profile r1 c0 u0 d0 | ApexClass r1 c0 u0 d0 | ApexTrigger r1 c0 u0 d0 | ApexPage r1 c0 u0 d0 | FlowDefinitionView r1 c0 u0 d0 | AsyncApexJob r1 c0 u0 d0 | Sb_Parent__c r0 c0 u0 d0 | Sb_Hier__c r0 c0 u0 d0 | Sb_List__c r0 c0 u0 d0 | Account.Name r1 u1 | Account.Industry r1 u1 | Contact.Email r1 u1 | Task.Subject r1 u1 | ApexClass.Body r1 u0 | ApexClass.Name r1 u0 | Sb_Parent__c.Tier__c r0 u0 || q1 ApexClass 0 | q2 ApexClass user mode 0 | q3 Account 0 | t1 insert task ok | t2 insert as user task ok | t3 update task ok | t4 delete task ok",
+      "stackTrace": "External entry point\nClass.Tst_ProfileObjectAccess.asProfile: line 88, column 1\nClass.Tst_ProfileObjectAccess.contractManager: line 92, column 1"
+    },
+    {
+      "name": "marketingUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account r1 c1 u1 d1 | Contact r1 c1 u1 d1 | Opportunity r1 c1 u1 d1 | Lead r1 c1 u1 d1 | Case r1 c1 u1 d0 | Campaign r1 c0 u0 d0 | Contract r1 c1 u1 d1 | Order r1 c1 u1 d1 | Asset r1 c1 u1 d1 | Product2 r1 c0 u0 d0 | Pricebook2 r1 c0 u0 d0 | Solution r1 c1 u0 d0 | Document r1 c1 u1 d1 | ContentVersion r1 c1 u1 d0 | Task r1 c1 u1 d1 | Event r1 c1 u1 d1 | Note r1 c1 u1 d1 | Attachment r1 c1 u1 d1 | EmailMessage r1 c1 u1 d1 | User r1 c1 u1 d0 | Profile r1 c0 u0 d0 | ApexClass r1 c0 u0 d0 | ApexTrigger r1 c0 u0 d0 | ApexPage r1 c0 u0 d0 | FlowDefinitionView r1 c0 u0 d0 | AsyncApexJob r1 c0 u0 d0 | Sb_Parent__c r0 c0 u0 d0 | Sb_Hier__c r0 c0 u0 d0 | Sb_List__c r0 c0 u0 d0 | Account.Name r1 u1 | Account.Industry r1 u1 | Contact.Email r1 u1 | Task.Subject r1 u1 | ApexClass.Body r1 u0 | ApexClass.Name r1 u0 | Sb_Parent__c.Tier__c r0 u0 || q1 ApexClass 0 | q2 ApexClass user mode 0 | q3 Account 0 | t1 insert task ok | t2 insert as user task ok | t3 update task ok | t4 delete task ok",
+      "stackTrace": "External entry point\nClass.Tst_ProfileObjectAccess.asProfile: line 88, column 1\nClass.Tst_ProfileObjectAccess.marketingUser: line 93, column 1"
+    },
+    {
+      "name": "chatterExternal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Chatter External User || Account r0 c0 u0 d0 | Contact r0 c0 u0 d0 | Opportunity r0 c0 u0 d0 | Lead r0 c0 u0 d0 | Case r0 c0 u0 d0 | Campaign r0 c0 u0 d0 | Contract r0 c0 u0 d0 | Order r0 c0 u0 d0 | Asset r0 c0 u0 d0 | Product2 r0 c0 u0 d0 | Pricebook2 r0 c0 u0 d0 | Solution r0 c0 u0 d0 | Document r0 c0 u0 d0 | ContentVersion r1 c1 u1 d0 | Task r0 c0 u0 d0 | Event r0 c0 u0 d0 | Note r0 c0 u0 d0 | Attachment r1 c1 u1 d1 | EmailMessage r0 c0 u0 d0 | User r1 c1 u1 d0 | Profile r0 c0 u0 d0 | ApexClass r0 c0 u0 d0 | ApexTrigger r0 c0 u0 d0 | ApexPage r0 c0 u0 d0 | FlowDefinitionView r0 c0 u0 d0 | AsyncApexJob r0 c0 u0 d0 | Sb_Parent__c r0 c0 u0 d0 | Sb_Hier__c r0 c0 u0 d0 | Sb_List__c r0 c0 u0 d0 | Account.Name r0 u0 | Account.Industry r0 u0 | Contact.Email r0 u0 | Task.Subject r0 u0 | ApexClass.Body r0 u0 | ApexClass.Name r0 u0 | Sb_Parent__c.Tier__c r0 u0 || q3 Account System.SecurityException Access to entity 'Account' denied | t1 insert task System.SecurityException Access to entity 'Task' denied | t2 insert as user task System.SecurityException Access to entity 'Task' denied | t3 update task System.QueryException sObject type 'Task' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | t4 delete task System.QueryException sObject type 'Task' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_ProfileObjectAccess.chatterExternal: line 79, column 1"
+    },
+    {
+      "name": "minimumAccess",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account r0 c0 u0 d0 | Contact r0 c0 u0 d0 | Opportunity r0 c0 u0 d0 | Lead r0 c0 u0 d0 | Case r0 c0 u0 d0 | Campaign r0 c0 u0 d0 | Contract r0 c0 u0 d0 | Order r0 c0 u0 d0 | Asset r0 c0 u0 d0 | Product2 r0 c0 u0 d0 | Pricebook2 r0 c0 u0 d0 | Solution r0 c0 u0 d0 | Document r0 c0 u0 d0 | ContentVersion r1 c1 u1 d0 | Task r1 c0 u0 d0 | Event r1 c0 u0 d0 | Note r1 c1 u1 d1 | Attachment r1 c1 u1 d1 | EmailMessage r1 c1 u1 d1 | User r1 c1 u1 d0 | Profile r0 c0 u0 d0 | ApexClass r0 c0 u0 d0 | ApexTrigger r0 c0 u0 d0 | ApexPage r0 c0 u0 d0 | FlowDefinitionView r0 c0 u0 d0 | AsyncApexJob r0 c0 u0 d0 | Sb_Parent__c r0 c0 u0 d0 | Sb_Hier__c r0 c0 u0 d0 | Sb_List__c r0 c0 u0 d0 | Account.Name r0 u0 | Account.Industry r0 u0 | Contact.Email r0 u0 | Task.Subject r1 u0 | ApexClass.Body r0 u0 | ApexClass.Name r0 u0 | Sb_Parent__c.Tier__c r0 u0 || q3 Account System.SecurityException Access to entity 'Account' denied | t1 insert task System.TypeException DML operation INSERT not allowed on Task | t2 insert as user task System.TypeException DML operation INSERT not allowed on Task | t3 update task ok | t4 delete task ok",
+      "stackTrace": "External entry point\nClass.Tst_ProfileObjectAccess.minimumAccess: line 103, column 1"
+    },
+    {
+      "name": "solutionManager",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account r1 c1 u1 d1 | Contact r1 c1 u1 d1 | Opportunity r1 c1 u1 d1 | Lead r1 c1 u1 d1 | Case r1 c1 u1 d0 | Campaign r1 c0 u0 d0 | Contract r1 c1 u1 d1 | Order r1 c1 u1 d1 | Asset r1 c1 u1 d1 | Product2 r1 c0 u0 d0 | Pricebook2 r1 c0 u0 d0 | Solution r1 c1 u1 d1 | Document r1 c1 u1 d1 | ContentVersion r1 c1 u1 d0 | Task r1 c1 u1 d1 | Event r1 c1 u1 d1 | Note r1 c1 u1 d1 | Attachment r1 c1 u1 d1 | EmailMessage r1 c1 u1 d1 | User r1 c1 u1 d0 | Profile r1 c0 u0 d0 | ApexClass r1 c0 u0 d0 | ApexTrigger r1 c0 u0 d0 | ApexPage r1 c0 u0 d0 | FlowDefinitionView r1 c0 u0 d0 | AsyncApexJob r1 c0 u0 d0 | Sb_Parent__c r0 c0 u0 d0 | Sb_Hier__c r0 c0 u0 d0 | Sb_List__c r0 c0 u0 d0 | Account.Name r1 u1 | Account.Industry r1 u1 | Contact.Email r1 u1 | Task.Subject r1 u1 | ApexClass.Body r1 u0 | ApexClass.Name r1 u0 | Sb_Parent__c.Tier__c r0 u0 || q1 ApexClass 0 | q2 ApexClass user mode 0 | q3 Account 0 | t1 insert task ok | t2 insert as user task ok | t3 update task ok | t4 delete task ok",
+      "stackTrace": "External entry point\nClass.Tst_ProfileObjectAccess.asProfile: line 88, column 1\nClass.Tst_ProfileObjectAccess.solutionManager: line 94, column 1"
+    },
+    {
+      "name": "standardUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account r1 c1 u1 d1 | Contact r1 c1 u1 d1 | Opportunity r1 c1 u1 d1 | Lead r1 c1 u1 d1 | Case r1 c1 u1 d0 | Campaign r1 c0 u0 d0 | Contract r1 c1 u1 d1 | Order r1 c1 u1 d1 | Asset r1 c1 u1 d1 | Product2 r1 c0 u0 d0 | Pricebook2 r1 c0 u0 d0 | Solution r1 c1 u0 d0 | Document r1 c1 u1 d1 | ContentVersion r1 c1 u1 d0 | Task r1 c1 u1 d1 | Event r1 c1 u1 d1 | Note r1 c1 u1 d1 | Attachment r1 c1 u1 d1 | EmailMessage r1 c1 u1 d1 | User r1 c1 u1 d0 | Profile r1 c0 u0 d0 | ApexClass r1 c0 u0 d0 | ApexTrigger r1 c0 u0 d0 | ApexPage r1 c0 u0 d0 | FlowDefinitionView r1 c0 u0 d0 | AsyncApexJob r1 c0 u0 d0 | Sb_Parent__c r0 c0 u0 d0 | Sb_Hier__c r0 c0 u0 d0 | Sb_List__c r0 c0 u0 d0 | Account.Name r1 u1 | Account.Industry r1 u1 | Contact.Email r1 u1 | Task.Subject r1 u1 | ApexClass.Body r1 u0 | ApexClass.Name r1 u0 | Sb_Parent__c.Tier__c r0 u0 || q1 ApexClass 0 | q2 ApexClass user mode 0 | q3 Account 0 | t1 insert task ok | t2 insert as user task ok | t3 update task ok | t4 delete task ok",
+      "stackTrace": "External entry point\nClass.Tst_ProfileObjectAccess.standardUser: line 65, column 1"
+    }
+  ]
+}

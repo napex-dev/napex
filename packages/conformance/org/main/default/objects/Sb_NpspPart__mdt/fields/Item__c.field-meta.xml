@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Item__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Item</label>
+    <referenceTo>Sb_NpspItem__mdt</referenceTo>
+    <relationshipLabel>Sb Npsp Parts</relationshipLabel>
+    <relationshipName>Sb_NpspParts</relationshipName>
+    <required>false</required>
+    <type>MetadataRelationship</type>
+</CustomField>

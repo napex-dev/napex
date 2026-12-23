@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Decimal ok 5"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Double ok 5.0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Integer Invalid conversion from runtime type Decimal to Integer"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Long Invalid conversion from runtime type Decimal to Long"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Integer Invalid conversion from runtime type Double to Integer"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Long Invalid conversion from runtime type Double to Long"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Decimal ok 0.1"
+    }
+  ],
+  "exception": null
+}

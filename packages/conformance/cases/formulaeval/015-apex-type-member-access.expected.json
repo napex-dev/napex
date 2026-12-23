@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "shown -> shown"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "notGlobal -> System.FormulaValidationException: Field notGlobal does not exist. Check spelling."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "hidden -> System.FormulaValidationException: Field hidden does not exist. Check spelling."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "computed -> computed"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "sharedValue -> System.FormulaValidationException: Field sharedValue does not exist. Check spelling."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "SHOWN -> shown"
+    }
+  ],
+  "exception": null
+}

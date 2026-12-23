@@ -1,0 +1,11 @@
+Account a = new Account(Name = 'x');
+a.addError('boom');
+System.debug(a.hasErrors());
+List<Database.Error> errs = a.getErrors();
+System.debug(errs.size());
+System.debug(errs[0].getMessage());
+System.debug(errs[0].getStatusCode());
+System.debug(errs[0].getFields().size());
+a.addError('second');
+System.debug(a.getErrors().size());
+System.debug(a.getErrors()[0].getMessage());

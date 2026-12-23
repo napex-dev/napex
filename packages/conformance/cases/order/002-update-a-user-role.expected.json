@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "1 rename: statements=1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "2 reparent: statements=1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "3 delete the parent: success=false statements=1 DELETE_FAILED | Your attempt to delete the role Ord Top Renamed could not be completed because users are currently assigned to that role or at least one role reports to that role.: Role: Ord Kid\n"
+    }
+  ],
+  "exception": null
+}

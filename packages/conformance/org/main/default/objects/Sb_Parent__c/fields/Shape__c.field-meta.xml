@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shape__c</fullName>
+    <formula>IF(Children__c = 0, &quot;none&quot;, &quot;some&quot;) &amp; &quot;/&quot; &amp; IF(ISBLANK(Total__c), &quot;blank&quot;, TEXT(Total__c))</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Shape</label>
+    <type>Text</type>
+</CustomField>

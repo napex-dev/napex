@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "--- partial: a kid that fits A and one that breaks B"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (5.00, 200.00, 6.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (5.00, 200.00, 6.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 0.00>11.00 kids 0>2 big 0>0, B sum 0.00>200.00 kids 0>1 big 0>1)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 0.00>11.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>11.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>11.00 rolls 2>2)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 0.00>11.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 0.00>11.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>11.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>11.00 rolls 2>2)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (5.00, 6.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (5.00, 6.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 0.00>11.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (A sum 0.00>11.00 kids 0>2 big 0>0)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP BEFORE_UPDATE (T total 0.00>11.00 rolls 2>2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TOP AFTER_UPDATE (T total 0.00>11.00 rolls 2>2)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "--- partial: two kids of A that break it together"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT (50.00, 60.00)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT (50.00, 60.00)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (A sum 11.00>121.00 kids 2>4 big 0>2)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "1 over the cap ok false id null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "1 FIELD_CUSTOM_VALIDATION_EXCEPTION | Sum over the cap. | ()"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "2 1 | FIELD_CUSTOM_VALIDATION_EXCEPTION | () | Sum over the cap. | Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Sum over the cap.: []"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "2 kids stored 0"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "3 rule with an error field false FIELD_CUSTOM_VALIDATION_EXCEPTION | Too many kids. | (Note__c)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "3 rule with an error field false FIELD_CUSTOM_VALIDATION_EXCEPTION | Too many kids. | (Note__c)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "3 rule with an error field false FIELD_CUSTOM_VALIDATION_EXCEPTION | Too many kids. | (Note__c)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "3 rule with an error field false FIELD_CUSTOM_VALIDATION_EXCEPTION | Too many kids. | (Note__c)"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "3 kids stored 0"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "4 partial true "
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "4 partial false Sum over the cap."
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "4 partial true "
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "4 sums 11.00 0.00"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "5 together false Too many kids."
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "5 together false Too many kids."
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "6 update over the cap false FIELD_CUSTOM_VALIDATION_EXCEPTION | Sum over the cap. | ()"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "7 Update failed. First exception on row 0 with id <kid>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Sum over the cap.: []"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "7 in memory 500 stored 5.00"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "8 undelete over the cap false FIELD_CUSTOM_VALIDATION_EXCEPTION | Sum over the cap. | ()"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "9 Undelete failed. First exception on row 0 with id <kid>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Sum over the cap.: []"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "9 sum of A 35.00"
+    }
+  ],
+  "exception": null
+}

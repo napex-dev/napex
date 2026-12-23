@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), 'x/y') = https://a.com/b/x/y"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), '/x/y') = https://a.com/x/y"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), '../x') = https://a.com/x"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), '?q=2') = https://a.com/b/?q=2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), '#f') = https://a.com/b/c?d=1#f"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), 'http://z.com/q') = http://z.com/q"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), '') = https://a.com/b/"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "new Url(new Url('https://a.com/b/c?d=1'), '//z.com/q') = https://z.com/q"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', '/p?q=1#r') = https://a.com/p?q=1#r"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', 444, '/p?q=1#r') = https://a.com:444/p?q=1#r"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', -1, '/p') = https://a.com/p"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', 0, '/p') = https://a.com:0/p"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', 'p') = https://a.comp"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', '') = https://a.com"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "new Url('http', 'a.com', 80, '/p') = http://a.com:80/p"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', 443, '/p').getPort() = 443"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', '/p').getPort() = -1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "new Url('https', 'a.com', 444, '/p').getAuthority() = a.com:444"
+    }
+  ],
+  "exception": null
+}

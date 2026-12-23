@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "csv System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "csv untyped ok rows"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "braced System.JSONException: Expected List<String> but found \"John\" at [line:1, column:11]"
+    }
+  ],
+  "exception": null
+}

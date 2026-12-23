@@ -1,0 +1,139 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "areEqual",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "areEqualDecimalExpected",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 49.997500249975002499750024997500200, Actual: 49.997500249975005",
+      "stackTrace": "Class.Tst_NpspAssertEquals.areEqualDecimalExpected: line 12, column 1"
+    },
+    {
+      "name": "areEqualIdString",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "decimalExpected",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 49.997500249975002499750024997500200, Actual: 49.997500249975005",
+      "stackTrace": "Class.Tst_NpspAssertEquals.decimalExpected: line 8, column 1"
+    },
+    {
+      "name": "doubleExpected",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "doubleNear",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "idAndString",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "idAndStringNotEquals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Same value: 001000000000001AAA",
+      "stackTrace": "Class.Tst_NpspAssertEquals.idAndStringNotEquals: line 30, column 1"
+    },
+    {
+      "name": "inList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: (49.997500249975005), Actual: (49.997500249975002499750024997500200)",
+      "stackTrace": "Class.Tst_NpspAssertEquals.inList: line 17, column 1"
+    },
+    {
+      "name": "inMap",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: {a=49.997500249975005}, Actual: {a=49.997500249975002499750024997500200}",
+      "stackTrace": "Class.Tst_NpspAssertEquals.inMap: line 19, column 1"
+    },
+    {
+      "name": "inObjectList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: (49.997500249975005), Actual: (49.997500249975002499750024997500200)",
+      "stackTrace": "Class.Tst_NpspAssertEquals.inObjectList: line 18, column 1"
+    },
+    {
+      "name": "integerNear",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: d: Expected: 3, Actual: 3.0000000000000000000001",
+      "stackTrace": "Class.Tst_NpspAssertEquals.integerNear: line 16, column 1"
+    },
+    {
+      "name": "listsOfIds",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nearDecimals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 0.1, Actual: 0.10000000000000000001",
+      "stackTrace": "Class.Tst_NpspAssertEquals.nearDecimals: line 14, column 1"
+    },
+    {
+      "name": "notEquals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Same value: 49.997500249975005",
+      "stackTrace": "Class.Tst_NpspAssertEquals.notEquals: line 9, column 1"
+    },
+    {
+      "name": "notEqualsDecimalExpected",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "objectHoldingText",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 001000000000001, Actual: 001000000000001AAA",
+      "stackTrace": "Class.Tst_NpspAssertEquals.objectHoldingText: line 27, column 1"
+    },
+    {
+      "name": "objectIdAndObjectText",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "stringAndId",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "textAndObjectHoldingId",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "thirds",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "twoStrings",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: 001000000000001, Actual: 001000000000001AAA",
+      "stackTrace": "Class.Tst_NpspAssertEquals.twoStrings: line 26, column 1"
+    }
+  ]
+}

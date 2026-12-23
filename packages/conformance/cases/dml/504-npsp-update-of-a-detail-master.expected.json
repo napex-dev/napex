@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "describe updateable false createable true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1 System.SObjectException Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 System.SObjectException Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 System.SObjectException Field Parent__c is not editable"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "4 without an Id ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "5 constructor with Id ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "6 System.SObjectException Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "7 System.SObjectException Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 System.SObjectException Field Parent__c is not editable"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "9 update false INVALID_FIELD_FOR_INSERT_UPDATE | Unable to create/update fields: Parent__c. Please check the security settings of this field and verify that it is read/write for your profile or permission set. | (Parent__c)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "9 master moved false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "10 update to the same master true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "11 update to null false INVALID_FIELD_FOR_INSERT_UPDATE | Unable to create/update fields: Parent__c. Please check the security settings of this field and verify that it is read/write for your profile or permission set. | (Parent__c)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "12 INVALID_FIELD_FOR_INSERT_UPDATE | Update failed. First exception on row 0 with id a02HF000007qGG1YAM; first error: INVALID_FIELD_FOR_INSERT_UPDATE, Unable to create/update fields: Parent__c. Please check the security settings of this field and verify that it is read/write for your profile or permission set.: [Parent__c] | (Parent__c)"
+    }
+  ],
+  "exception": null
+}

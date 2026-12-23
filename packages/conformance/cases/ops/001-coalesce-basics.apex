@@ -1,0 +1,12 @@
+String s = null;
+System.debug(s ?? 'default');
+String t = 'set';
+System.debug(t ?? 'default');
+Integer n = null;
+System.debug(n ?? 0);
+System.debug((n ?? 5) + 1);
+String a = null;
+String b = null;
+System.debug(a ?? b ?? 'last');
+String c = 'first';
+System.debug(c ?? b ?? 'last');

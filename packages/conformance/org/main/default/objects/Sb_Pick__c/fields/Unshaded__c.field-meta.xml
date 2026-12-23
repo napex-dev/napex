@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unshaded__c</fullName>
+    <label>Unshaded</label>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Sb_Nest__c</referenceTo>
+    <relationshipName>Unshaded</relationshipName>
+    <relationshipLabel>Unshaded</relationshipLabel>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems><field>Sb_Nest__c.Shade__c</field><operation>notEqual</operation><value>Damp</value></filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+</CustomField>

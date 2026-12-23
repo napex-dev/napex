@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "1 ok false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "1 DUPLICATES_DETECTED | This Sb Dupe has the same code as another. | () | duplicateError true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "1 rule Sb_Dupe_Block entity Sb_Dupe__c allowSave false message This Sb Dupe has the same code as another."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "1 match Sb_Dupe_Code size 1 first is match true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "2 DUPLICATES_DETECTED | This Sb Dupe has the same code as another. | Insert failed. First exception on row 0; first error: DUPLICATES_DETECTED, This Sb Dupe has the same code as another.: []"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "3 case differs ok false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "4 blank ok true true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "5 allowSave ok false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "6 same batch true "
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "6 same batch true "
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "7 update into duplicate false DUPLICATES_DETECTED This Sb Dupe has the same code as another."
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "A null null {}"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "B false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "C 201 created 7"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "D {Content-Type=text/plain, X-One=1} text/plain null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "E 2 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "F 3 []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "G System.InvalidHeaderException Header name \"null\" is not allowed."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "H ok null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "I ok null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "J -5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "K 99999"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "L null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "M 0 []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Q false"
+    }
+  ],
+  "exception": null
+}

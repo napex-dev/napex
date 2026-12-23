@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(Account:{Name=a}, Account:{Name=b})"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "b"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "before"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "boom"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Exc_AppException"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "after"
+    }
+  ],
+  "exception": null
+}

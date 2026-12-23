@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prd_Amount_Cap</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(BEGINS(Name, &quot;cap&quot;), Amount &gt; 1000)</errorConditionFormula>
+    <errorMessage>Amount over the cap.</errorMessage>
+</ValidationRule>

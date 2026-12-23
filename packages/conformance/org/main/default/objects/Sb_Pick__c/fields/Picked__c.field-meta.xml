@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Picked__c</fullName>
+    <label>Picked</label>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Sb_Nest__c</referenceTo>
+    <relationshipName>Picks</relationshipName>
+    <relationshipLabel>Picks</relationshipLabel>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(1 AND 2) OR 3</booleanFilter>
+        <errorMessage>Pick a row whose code is on.</errorMessage>
+        <filterItems>
+            <field>Sb_Nest__c.Code__c</field>
+            <operation>equals</operation>
+            <value>on,yes</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Other__c</field>
+            <operation>equals</operation>
+            <value/>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Other__c</field>
+            <operation>notEqual</operation>
+            <value/>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+</CustomField>

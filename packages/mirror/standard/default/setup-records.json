@@ -1,0 +1,131 @@
+{
+  "OpportunityStage": [
+    {"Id": "01JHF0000069DyM2AU", "MasterLabel": "Prospecting", "ApiName": "Prospecting", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 1, "DefaultProbability": 10, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyN2AU", "MasterLabel": "Qualification", "ApiName": "Qualification", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 2, "DefaultProbability": 10, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyT2AU", "MasterLabel": "Needs Analysis", "ApiName": "Needs Analysis", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 3, "DefaultProbability": 20, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyP2AU", "MasterLabel": "Value Proposition", "ApiName": "Value Proposition", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 4, "DefaultProbability": 50, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyS2AU", "MasterLabel": "Id. Decision Makers", "ApiName": "Id. Decision Makers", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 5, "DefaultProbability": 60, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyV2AU", "MasterLabel": "Perception Analysis", "ApiName": "Perception Analysis", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 6, "DefaultProbability": 70, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyO2AU", "MasterLabel": "Proposal/Price Quote", "ApiName": "Proposal/Price Quote", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 7, "DefaultProbability": 75, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyU2AU", "MasterLabel": "Negotiation/Review", "ApiName": "Negotiation/Review", "IsActive": true, "IsClosed": false, "IsWon": false, "SortOrder": 8, "DefaultProbability": 90, "ForecastCategory": "Pipeline", "ForecastCategoryName": "Pipeline", "Description": null},
+    {"Id": "01JHF0000069DyR2AU", "MasterLabel": "Closed Won", "ApiName": "Closed Won", "IsActive": true, "IsClosed": true, "IsWon": true, "SortOrder": 9, "DefaultProbability": 100, "ForecastCategory": "Closed", "ForecastCategoryName": "Closed", "Description": null},
+    {"Id": "01JHF0000069DyQ2AU", "MasterLabel": "Closed Lost", "ApiName": "Closed Lost", "IsActive": true, "IsClosed": true, "IsWon": false, "SortOrder": 10, "DefaultProbability": 0, "ForecastCategory": "Omitted", "ForecastCategoryName": "Omitted", "Description": null}
+  ],
+  "Profile": [
+    {"Id": "00eHF000002M1acYAC", "Name": "Analytics Cloud Integration User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6nYAB"},
+    {"Id": "00eHF000002M1afYAC", "Name": "Analytics Cloud Security User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6nYAB"},
+    {"Id": "00eHF000002M1aiYAC", "Name": "Authenticated Website", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p6sYAB"},
+    {"Id": "00eHF000002M1anYAC", "Name": "Authenticated Website", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p6xYAB"},
+    {"Id": "00eHF000002M0rUYAS", "Name": "B2B Reordering Portal Buyer Profile", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p7HYAR"},
+    {"Id": "00eHF000002M1b5YAC", "Name": "Chatter External User", "UserType": "CsnOnly", "UserLicenseId": "100HF00000J2p7EYAR"},
+    {"Id": "00eHF000002M1agYAC", "Name": "Chatter Free User", "UserType": "CsnOnly", "UserLicenseId": "100HF00000J2p6qYAB"},
+    {"Id": "00eHF000002M1b4YAC", "Name": "Chatter Moderator User", "UserType": "CsnOnly", "UserLicenseId": "100HF00000J2p6qYAB"},
+    {"Id": "00eHF000002M1ajYAC", "Name": "Company Communities User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6tYAB"},
+    {"Id": "00eHF000002M1b9YAC", "Name": "Contract Manager", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB"},
+    {"Id": "00eHF000002M1bBYAS", "Name": "CPQ Integration User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p7GYAR"},
+    {"Id": "00eHF000002M1amYAC", "Name": "Cross Org Data Proxy User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6wYAB"},
+    {"Id": "00eHF000002M1alYAC", "Name": "Customer Community Login User", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p6vYAB"},
+    {"Id": "00eHF000002M1axYAC", "Name": "Customer Community Plus Login User", "UserType": "PowerCustomerSuccess", "UserLicenseId": "100HF00000J2p77YAB"},
+    {"Id": "00eHF000002M1arYAC", "Name": "Customer Community Plus User", "UserType": "PowerCustomerSuccess", "UserLicenseId": "100HF00000J2p71YAB"},
+    {"Id": "00eHF000002M1b2YAC", "Name": "Customer Community User", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p7CYAR"},
+    {"Id": "00eHF000002M1apYAC", "Name": "Customer Portal Manager Custom", "UserType": "PowerCustomerSuccess", "UserLicenseId": "100HF00000J2p6zYAB"},
+    {"Id": "00eHF000002M1avYAC", "Name": "Customer Portal Manager Standard", "UserType": "PowerCustomerSuccess", "UserLicenseId": "100HF00000J2p75YAB"},
+    {"Id": "00eHF000002M1bDYAS", "Name": "External Apps Login User", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p7HYAR"},
+    {"Id": "00eHF000002M1azYAC", "Name": "External Identity User", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p79YAB"},
+    {"Id": "00eHF000002M1awYAC", "Name": "Force.com - App Subscription User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p76YAB"},
+    {"Id": "00eHF000002M1b3YAC", "Name": "Force.com - Free User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p7DYAR"},
+    {"Id": "00eHF000002M1auYAC", "Name": "Gold Partner User", "UserType": "PowerPartner", "UserLicenseId": "100HF00000J2p74YAB"},
+    {"Id": "00eHF000002M1atYAC", "Name": "High Volume Customer Portal", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p73YAB"},
+    {"Id": "00eHF000002M1b6YAC", "Name": "High Volume Customer Portal User", "UserType": "CspLitePortal", "UserLicenseId": "100HF00000J2p7FYAR"},
+    {"Id": "00eHF000002M1aqYAC", "Name": "Identity User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p70YAB"},
+    {"Id": "00eHF000002M1b8YAC", "Name": "Marketing User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB"},
+    {"Id": "00eHF000002M2DKYA0", "Name": "Minimum Access - API Only Integrations", "UserType": "Standard", "UserLicenseId": "100HF00000J2q6GYAR"},
+    {"Id": "00eHF000002M1bCYAS", "Name": "Minimum Access - Salesforce", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB"},
+    {"Id": "00eHF000002M1ayYAC", "Name": "Partner App Subscription User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p78YAB"},
+    {"Id": "00eHF000002M1b1YAC", "Name": "Partner Community Login User", "UserType": "PowerPartner", "UserLicenseId": "100HF00000J2p7BYAR"},
+    {"Id": "00eHF000002M1b0YAC", "Name": "Partner Community User", "UserType": "PowerPartner", "UserLicenseId": "100HF00000J2p7AYAR"},
+    {"Id": "00eHF000002M1bZYAS", "Name": "Read Only", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB"},
+    {"Id": "00eHF000002M1asYAC", "Name": "Silver Partner User", "UserType": "PowerPartner", "UserLicenseId": "100HF00000J2p72YAB"},
+    {"Id": "00eHF000002M1b7YAC", "Name": "Solution Manager", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB"},
+    {"Id": "00eHF000002M1akYAC", "Name": "Standard Platform User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6uYAB"},
+    {"Id": "00eHF000002M1bAYAS", "Name": "Standard User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB"},
+    {"Id": "00eHF000002M1abYAC", "Name": "System Administrator", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6mYAB", "PermissionsCustomizeApplication": true, "PermissionsAuthorApex": true, "PermissionsModifyAllData": true},
+    {"Id": "00eHF000002M1aoYAC", "Name": "Work.com Only User", "UserType": "Standard", "UserLicenseId": "100HF00000J2p6yYAB"}
+  ],
+  "LeadStatus": [
+    {"Id": "01JHF0000069Dy22AE", "MasterLabel": "Open - Not Contacted", "ApiName": "Open - Not Contacted", "IsConverted": false, "IsDefault": true, "SortOrder": 1},
+    {"Id": "01JHF0000069Dy32AE", "MasterLabel": "Working - Contacted", "ApiName": "Working - Contacted", "IsConverted": false, "IsDefault": false, "SortOrder": 2},
+    {"Id": "01JHF0000069Dy02AE", "MasterLabel": "Closed - Converted", "ApiName": "Closed - Converted", "IsConverted": true, "IsDefault": false, "SortOrder": 3},
+    {"Id": "01JHF0000069Dy12AE", "MasterLabel": "Closed - Not Converted", "ApiName": "Closed - Not Converted", "IsConverted": false, "IsDefault": false, "SortOrder": 4}
+  ],
+  "TaskStatus": [
+    {"Id": "01JHF0000069DyK2AU", "MasterLabel": "Not Started", "ApiName": "Not Started", "IsClosed": false, "IsDefault": true, "SortOrder": 1},
+    {"Id": "01JHF0000069DyJ2AU", "MasterLabel": "In Progress", "ApiName": "In Progress", "IsClosed": false, "IsDefault": false, "SortOrder": 2},
+    {"Id": "01JHF0000069DyH2AU", "MasterLabel": "Completed", "ApiName": "Completed", "IsClosed": true, "IsDefault": false, "SortOrder": 3},
+    {"Id": "01JHF0000069DyL2AU", "MasterLabel": "Waiting on someone else", "ApiName": "Waiting on someone else", "IsClosed": false, "IsDefault": false, "SortOrder": 4},
+    {"Id": "01JHF0000069DyI2AU", "MasterLabel": "Deferred", "ApiName": "Deferred", "IsClosed": false, "IsDefault": false, "SortOrder": 5}
+  ],
+  "TaskPriority": [
+    {"Id": "01JHF0000069E0a2AE", "MasterLabel": "High", "ApiName": "High", "IsHighPriority": true, "IsDefault": false, "SortOrder": 1},
+    {"Id": "01JHF0000069E0c2AE", "MasterLabel": "Normal", "ApiName": "Normal", "IsHighPriority": false, "IsDefault": true, "SortOrder": 2},
+    {"Id": "01JHF0000069E0b2AE", "MasterLabel": "Low", "ApiName": "Low", "IsHighPriority": false, "IsDefault": false, "SortOrder": 3}
+  ],
+  "BusinessHours": [
+    {"Id": "01mHF000001LIsbYAG", "Name": "Default", "IsActive": true, "IsDefault": true, "TimeZoneSidKey": "America/Los_Angeles", "MondayStartTime": "00:00:00.000Z", "MondayEndTime": "00:00:00.000Z", "TuesdayStartTime": "00:00:00.000Z", "TuesdayEndTime": "00:00:00.000Z", "WednesdayStartTime": "00:00:00.000Z", "WednesdayEndTime": "00:00:00.000Z", "ThursdayStartTime": "00:00:00.000Z", "ThursdayEndTime": "00:00:00.000Z", "FridayStartTime": "00:00:00.000Z", "FridayEndTime": "00:00:00.000Z", "SaturdayStartTime": "00:00:00.000Z", "SaturdayEndTime": "00:00:00.000Z", "SundayStartTime": "00:00:00.000Z", "SundayEndTime": "00:00:00.000Z"}
+  ],
+  "Group": [
+    {
+      "Id": "00GHF000002dfGf2AI",
+      "Name": null,
+      "DeveloperName": "AllInternalUsers",
+      "Type": "Organization",
+      "DoesSendEmailToMembers": false,
+      "DoesIncludeBosses": true
+    }
+  ],
+  "UserLicense": [
+    {"Id": "100HF00000J2p6mYAB", "Name": "Salesforce", "MasterLabel": "Salesforce", "LicenseDefinitionKey": "SFDC", "Status": "Active", "TotalLicenses": 2, "UsedLicenses": 1},
+    {"Id": "100HF00000J2p6nYAB", "Name": "Analytics Cloud Integration User", "MasterLabel": "Analytics Cloud Integration User", "LicenseDefinitionKey": "INSIGHTS_INTEGRATION_USER", "Status": "Disabled", "TotalLicenses": 0, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6qYAB", "Name": "Chatter Free", "MasterLabel": "Chatter Free", "LicenseDefinitionKey": "CSN_User", "Status": "Active", "TotalLicenses": 5000, "UsedLicenses": 1},
+    {"Id": "100HF00000J2p6rYAB", "Name": "Cloud Integration User", "MasterLabel": "Cloud Integration User", "LicenseDefinitionKey": "CLOUD_INTEGRATION_USER", "Status": "Active", "TotalLicenses": 1, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6sYAB", "Name": "Authenticated Website", "MasterLabel": "Authenticated Website", "LicenseDefinitionKey": "Platform_Portal_User", "Status": "Disabled", "TotalLicenses": 0, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6tYAB", "Name": "Company Communities", "MasterLabel": "Company Communities", "LicenseDefinitionKey": "PID_COMPANY_COMMUNITIES", "Status": "Active", "TotalLicenses": 10, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6uYAB", "Name": "Salesforce Platform", "MasterLabel": "Salesforce Platform", "LicenseDefinitionKey": "AUL", "Status": "Active", "TotalLicenses": 3, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6vYAB", "Name": "Customer Community Login", "MasterLabel": "Customer Community Login", "LicenseDefinitionKey": "PID_Customer_Community_Login", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6wYAB", "Name": "XOrg Proxy User", "MasterLabel": "Cross Org Data Proxy", "LicenseDefinitionKey": "PID_XOrg_Proxy_User", "Status": "Disabled", "TotalLicenses": 0, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6xYAB", "Name": "Authenticated Website", "MasterLabel": "Authenticated Website", "LicenseDefinitionKey": "PLATFORM_PORTAL", "Status": "Disabled", "TotalLicenses": 0, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6yYAB", "Name": "Work.com Only", "MasterLabel": "Work.com Only", "LicenseDefinitionKey": "PID_WCUSER", "Status": "Active", "TotalLicenses": 3, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p6zYAB", "Name": "Customer Portal Manager Custom", "MasterLabel": "Customer Portal Manager Custom", "LicenseDefinitionKey": "PID_Customer_Portal_Standard", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p70YAB", "Name": "Identity", "MasterLabel": "Identity", "LicenseDefinitionKey": "PID_Identity_User", "Status": "Active", "TotalLicenses": 10, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p71YAB", "Name": "Customer Community Plus", "MasterLabel": "Customer Community Plus", "LicenseDefinitionKey": "PID_Customer_Community_Plus", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p72YAB", "Name": "Silver Partner", "MasterLabel": "Silver Partner", "LicenseDefinitionKey": "PID_STANDARD_PRM", "Status": "Active", "TotalLicenses": 2, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p73YAB", "Name": "High Volume Customer Portal", "MasterLabel": "High Volume Customer Portal", "LicenseDefinitionKey": "HIGH_VOLUME_PORTAL", "Status": "Disabled", "TotalLicenses": 0, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p74YAB", "Name": "Gold Partner", "MasterLabel": "Gold Partner", "LicenseDefinitionKey": "PID_STRATEGIC_PRM", "Status": "Active", "TotalLicenses": 3, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p75YAB", "Name": "Customer Portal Manager Standard", "MasterLabel": "Customer Portal Manager Standard", "LicenseDefinitionKey": "PID_Customer_Portal_Basic", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p76YAB", "Name": "Force.com - App Subscription", "MasterLabel": "Force.com - App Subscription", "LicenseDefinitionKey": "FDC_SUB", "Status": "Active", "TotalLicenses": 2, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p77YAB", "Name": "Customer Community Plus Login", "MasterLabel": "Customer Community Plus Login", "LicenseDefinitionKey": "PID_Customer_Community_Plus_Login", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p78YAB", "Name": "Partner App Subscription", "MasterLabel": "Partner App Subscription", "LicenseDefinitionKey": "FDC_ISV_SUB", "Status": "Active", "TotalLicenses": 2, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p79YAB", "Name": "External Identity", "MasterLabel": "External Identity", "LicenseDefinitionKey": "PID_External_Identity", "Status": "Active", "TotalLicenses": 7, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7AYAR", "Name": "Partner Community", "MasterLabel": "Partner Community", "LicenseDefinitionKey": "PID_Partner_Community", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7BYAR", "Name": "Partner Community Login", "MasterLabel": "Partner Community Login", "LicenseDefinitionKey": "PID_Partner_Community_Login", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7CYAR", "Name": "Customer Community", "MasterLabel": "Customer Community", "LicenseDefinitionKey": "PID_Customer_Community", "Status": "Active", "TotalLicenses": 5, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7DYAR", "Name": "Force.com - Free", "MasterLabel": "Force.com - Free", "LicenseDefinitionKey": "PID_FDC_FREE", "Status": "Active", "TotalLicenses": 2, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7EYAR", "Name": "Chatter External", "MasterLabel": "Chatter External", "LicenseDefinitionKey": "CSN_External_User", "Status": "Active", "TotalLicenses": 500, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7FYAR", "Name": "High Volume Customer Portal", "MasterLabel": "High Volume Customer Portal", "LicenseDefinitionKey": "High_Volume_Customer_Portal_User", "Status": "Active", "TotalLicenses": 10, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7GYAR", "Name": "CPQ Integration User", "MasterLabel": "CPQ Integration User", "LicenseDefinitionKey": "PID_CpqIntegration", "Status": "Disabled", "TotalLicenses": 0, "UsedLicenses": 0},
+    {"Id": "100HF00000J2p7HYAR", "Name": "External Apps Login", "MasterLabel": "External Apps Login", "LicenseDefinitionKey": "PID_External_Apps_Login", "Status": "Active", "TotalLicenses": 20, "UsedLicenses": 0},
+    {"Id": "100HF00000J2q6GYAR", "Name": "Salesforce Integration", "MasterLabel": "Salesforce Integration", "LicenseDefinitionKey": "SALESFORCE_INTEGRATION_USER", "Status": "Active", "TotalLicenses": 1, "UsedLicenses": 0}
+  ],
+  "DuplicateRule": [
+    {"Id": "0BmHF000000idnF0AQ", "SobjectType": "Lead", "DeveloperName": "Standard_Lead_Duplicate_Rule", "MasterLabel": "Standard Lead Duplicate Rule", "IsActive": true, "NamespacePrefix": null, "Language": null, "SobjectSubtype": null},
+    {"Id": "0BmHF000000idnG0AQ", "SobjectType": "Account", "DeveloperName": "Standard_Account_Duplicate_Rule", "MasterLabel": "Standard Account Duplicate Rule", "IsActive": true, "NamespacePrefix": null, "Language": null, "SobjectSubtype": null},
+    {"Id": "0BmHF000000idnH0AQ", "SobjectType": "Contact", "DeveloperName": "Standard_Contact_Duplicate_Rule", "MasterLabel": "Standard Contact Duplicate Rule", "IsActive": true, "NamespacePrefix": null, "Language": null, "SobjectSubtype": null},
+    {"Id": "0BmHF000000idnI0AQ", "SobjectType": "Lead", "DeveloperName": "Standard_Rule_for_Leads_with_Duplicate_Contacts", "MasterLabel": "Standard Rule for Leads with Duplicate Contacts", "IsActive": false, "NamespacePrefix": null, "Language": null, "SobjectSubtype": null},
+    {"Id": "0BmHF000000idnJ0AQ", "SobjectType": "Contact", "DeveloperName": "Standard_Rule_for_Contacts_with_Duplicate_Leads", "MasterLabel": "Standard Rule for Contacts with Duplicate Leads", "IsActive": false, "NamespacePrefix": null, "Language": null, "SobjectSubtype": null}
+  ],
+  "MatchingRule": [
+    {"Id": "0JDHF000000bcpV4AQ", "SobjectType": "Lead", "DeveloperName": "Standard_Lead_Match_Rule_v1_0", "MasterLabel": "Standard Lead Matching Rule v1.0", "RuleStatus": "Active", "NamespacePrefix": null, "Language": "en_US", "SobjectSubtype": null, "BooleanFilter": null, "MatchEngine": "FuzzyMatchEngine", "Description": "Matching rule for lead records."},
+    {"Id": "0JDHF000000bcpW4AQ", "SobjectType": "Account", "DeveloperName": "Standard_Account_Match_Rule_v1_0", "MasterLabel": "Standard Account Matching Rule v1.0", "RuleStatus": "Active", "NamespacePrefix": null, "Language": "en_US", "SobjectSubtype": null, "BooleanFilter": null, "MatchEngine": "FuzzyMatchEngine", "Description": "Matching rule for account records."},
+    {"Id": "0JDHF000000bcpX4AQ", "SobjectType": "Contact", "DeveloperName": "Standard_Contact_Match_Rule_v1_1", "MasterLabel": "Standard Contact Matching Rule v1.1", "RuleStatus": "Active", "NamespacePrefix": null, "Language": "en_US", "SobjectSubtype": null, "BooleanFilter": null, "MatchEngine": "FuzzyMatchEngine", "Description": "Matching rule for contact records."}
+  ]
+}

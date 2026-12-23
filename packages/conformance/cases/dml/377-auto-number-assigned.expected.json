@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.SObjectException"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Field Ref__c is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "mine"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "MISSING_ARGUMENT"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Ref__c not specified"
+    }
+  ],
+  "exception": null
+}

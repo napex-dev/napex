@@ -1,0 +1,19 @@
+try { System.debug('new Version(-1,2) = ' + (new Version(-1,2))); } catch (Exception e) { System.debug('new Version(-1,2) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,-2) = ' + (new Version(1,-2))); } catch (Exception e) { System.debug('new Version(1,-2) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,-2,3) = ' + (new Version(1,-2,3))); } catch (Exception e) { System.debug('new Version(1,-2,3) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,-3) = ' + (new Version(1,2,-3))); } catch (Exception e) { System.debug('new Version(1,2,-3) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(null,2) = ' + (new Version(null,2))); } catch (Exception e) { System.debug('new Version(null,2) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,null) = ' + (new Version(1,null))); } catch (Exception e) { System.debug('new Version(1,null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(null,null) = ' + (new Version(null,null))); } catch (Exception e) { System.debug('new Version(null,null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,null) = ' + (new Version(1,2,null))); } catch (Exception e) { System.debug('new Version(1,2,null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(null,2,3) = ' + (new Version(null,2,3))); } catch (Exception e) { System.debug('new Version(null,2,3) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,null,3) = ' + (new Version(1,null,3))); } catch (Exception e) { System.debug('new Version(1,null,3) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,3).compareTo(null) = ' + (new Version(1,2,3).compareTo(null))); } catch (Exception e) { System.debug('new Version(1,2,3).compareTo(null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,3).equals(null) = ' + (new Version(1,2,3).equals(null))); } catch (Exception e) { System.debug('new Version(1,2,3).equals(null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,3).equals(\'1.2.3\') = ' + (new Version(1,2,3).equals('1.2.3'))); } catch (Exception e) { System.debug('new Version(1,2,3).equals(\'1.2.3\') = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,2,3).equals(new Version(1,2,3)) = ' + (new Version(1,2,3).equals(new Version(1,2,3)))); } catch (Exception e) { System.debug('new Version(1,2,3).equals(new Version(1,2,3)) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(-1,null) = ' + (new Version(-1,null))); } catch (Exception e) { System.debug('new Version(-1,null) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(null,-2) = ' + (new Version(null,-2))); } catch (Exception e) { System.debug('new Version(null,-2) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(-1,-2) = ' + (new Version(-1,-2))); } catch (Exception e) { System.debug('new Version(-1,-2) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(-1,2,-3) = ' + (new Version(-1,2,-3))); } catch (Exception e) { System.debug('new Version(-1,2,-3) = ' + e.getTypeName() + ': ' + e.getMessage()); }
+try { System.debug('new Version(1,-2,null) = ' + (new Version(1,-2,null))); } catch (Exception e) { System.debug('new Version(1,-2,null) = ' + e.getTypeName() + ': ' + e.getMessage()); }

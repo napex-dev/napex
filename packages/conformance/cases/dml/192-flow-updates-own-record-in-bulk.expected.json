@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "A dml 4"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "B rows (one/done/seen, three/done/seen, two/other/n2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "C tasks (a:one:self:n1, a:three:self:n3, a:two:other:n2, c:one:self:n1, c:three:self:n3, c:two:other:n2)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT one/self/n1,two/other/n2,three/self/n3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT one/self/n1,two/other/n2,three/self/n3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE one/done/seen,three/done/seen"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE one/done/seen,three/done/seen"
+    }
+  ],
+  "exception": null
+}

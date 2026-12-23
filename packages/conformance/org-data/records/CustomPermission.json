@@ -1,0 +1,53 @@
+[
+  {
+    "Id": "0CPHF000000BBjJ4AW",
+    "IsDeleted": false,
+    "DeveloperName": "AsyncRequeue",
+    "Language": "en_US",
+    "MasterLabel": "Async Requeue",
+    "NamespacePrefix": "btcdev",
+    "IsProtected": false,
+    "CreatedDate": "2026-12-19T16:03:31.000+0000",
+    "CreatedById": "005HF000006Z2LFYA0",
+    "LastModifiedDate": "2026-12-19T16:03:31.000+0000",
+    "LastModifiedById": "005HF000006Z2LFYA0",
+    "SystemModstamp": "2026-12-19T16:03:31.000+0000",
+    "Description": "Lets the user requeue failed async jobs from the record page timeline. Async.requeue() in Apex is not gated by this; only the UI action is.",
+    "ExternalClientApplicationId": null,
+    "IsLicensed": false
+  },
+  {
+    "Id": "0CPHF000000BBkv4AG",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_Perm",
+    "Language": "en_US",
+    "MasterLabel": "Sb Perm",
+    "NamespacePrefix": null,
+    "IsProtected": false,
+    "CreatedDate": "2026-12-19T16:06:42.000+0000",
+    "CreatedById": "005HF000006Z2LFYA0",
+    "LastModifiedDate": "2026-12-19T16:06:42.000+0000",
+    "LastModifiedById": "005HF000006Z2LFYA0",
+    "SystemModstamp": "2026-12-19T16:06:42.000+0000",
+    "Description": null,
+    "ExternalClientApplicationId": null,
+    "IsLicensed": false
+  },
+  {
+    "Id": "0CPHF000000BFAD4A4",
+    "IsDeleted": false,
+    "DeveloperName": "Sb_Muted",
+    "Language": "en_US",
+    "MasterLabel": "Sb Muted",
+    "NamespacePrefix": null,
+    "IsProtected": false,
+    "CreatedDate": "2026-12-22T07:55:09.000+0000",
+    "CreatedById": "005HF000006Z2LFYA0",
+    "LastModifiedDate": "2026-12-22T07:55:09.000+0000",
+    "LastModifiedById": "005HF000006Z2LFYA0",
+    "SystemModstamp": "2026-12-22T07:55:09.000+0000",
+    "Description": null,
+    "ExternalClientApplicationId": null,
+    "IsLicensed": false
+  }
+]

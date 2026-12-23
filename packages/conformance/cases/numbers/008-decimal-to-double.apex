@@ -1,0 +1,22 @@
+Decimal d = 1.1;
+Double x = d;
+System.debug(x);
+Double y = (Double) Decimal.valueOf('0.1');
+System.debug(y);
+System.debug(Decimal.valueOf('123456789012345678901234567890.5').doubleValue());
+System.debug(Decimal.valueOf('0.00000000000000000000001').doubleValue());
+System.debug(Decimal.valueOf('1.5').doubleValue());
+System.debug(Decimal.valueOf('-0.0').doubleValue());
+System.debug(Decimal.valueOf('9007199254740993').doubleValue());
+System.debug(Decimal.valueOf('0.1').doubleValue() == Double.valueOf('0.1'));
+System.debug(Decimal.valueOf('3').doubleValue());
+Double z = 3;
+System.debug(z / 2);
+Decimal back = Decimal.valueOf(0.1d + 0.2d);
+System.debug(back);
+Decimal dbl = (Decimal) 1.5d;
+System.debug(dbl);
+Decimal nothing = null;
+try { Double n = nothing.doubleValue(); System.debug(n); } catch (Exception e) { System.debug(e.getTypeName() + ': ' + e.getMessage()); }
+Double nd = nothing;
+System.debug(nd);

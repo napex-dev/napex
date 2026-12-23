@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "activityAndCustomLookups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: custom null; task deleted false; task lookup held false; custom after undelete true",
+      "stackTrace": "Class.Tst_DeleteClearsLookups.activityAndCustomLookups: line 21, column 1"
+    },
+    {
+      "name": "standardLookups",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    }
+  ]
+}

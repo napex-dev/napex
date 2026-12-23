@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "A text ABABAB total 3.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "B text cd total 1.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "C total type true false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "D System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    }
+  ],
+  "exception": null
+}

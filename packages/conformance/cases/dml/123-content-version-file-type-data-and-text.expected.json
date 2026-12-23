@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.csv -> version type=CSV ext=csv path=a.csv title=T | doc type=CSV ext=csv title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.txt -> version type=TEXT ext=txt path=a.txt title=T | doc type=TEXT ext=txt title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.zip -> version type=ZIP ext=zip path=a.zip title=T | doc type=ZIP ext=zip title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.json -> version type=JSON ext=json path=a.json title=T | doc type=JSON ext=json title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.xml -> version type=XML ext=xml path=a.xml title=T | doc type=XML ext=xml title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.html -> version type=HTML ext=html path=a.html title=T | doc type=HTML ext=html title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.htm -> version type=HTM ext=htm path=a.htm title=T | doc type=HTM ext=htm title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.rtf -> version type=RTF ext=rtf path=a.rtf title=T | doc type=RTF ext=rtf title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.log -> version type=LOG ext=log path=a.log title=T | doc type=LOG ext=log title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.md -> version type=MARKDOWN ext=md path=a.md title=T | doc type=MARKDOWN ext=md title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.eml -> version type=UNKNOWN ext=eml path=a.eml title=T | doc type=UNKNOWN ext=eml title=T size=4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a.msg -> version type=MSG ext=msg path=a.msg title=T | doc type=MSG ext=msg title=T size=4"
+    }
+  ],
+  "exception": null
+}

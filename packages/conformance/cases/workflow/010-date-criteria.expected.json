@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(DATE_EQ/null/null/A/false, DATE_EQ/null/null/A/false, DATE_EQ/null/null/A/false, DATE_EQ/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(DATE_EQ/null/null/A/false, DATE_EQ/null/null/A/false, DATE_EQ/null/null/A/false, DATE_EQ/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(DATE_EQ/null/null/C/false) old=(DATE_EQ/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(DATE_EQ/null/null/C/false) old=(DATE_EQ/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "DATE_EQ: 2025-03-14 00:00:00 -> A; 2025-03-15 00:00:00 -> C; 2025-03-16 00:00:00 -> A; null -> A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(DATE_LT/null/null/A/false, DATE_LT/null/null/A/false, DATE_LT/null/null/A/false, DATE_LT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(DATE_LT/null/null/A/false, DATE_LT/null/null/A/false, DATE_LT/null/null/A/false, DATE_LT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(DATE_LT/null/null/C/false, DATE_LT/null/null/C/false) old=(DATE_LT/null/null/A/false, DATE_LT/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(DATE_LT/null/null/C/false, DATE_LT/null/null/C/false) old=(DATE_LT/null/null/A/false, DATE_LT/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "DATE_LT: 2025-03-14 00:00:00 -> C; 2025-03-15 00:00:00 -> A; 2025-03-16 00:00:00 -> A; null -> C"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(DATE_GT/null/null/A/false, DATE_GT/null/null/A/false, DATE_GT/null/null/A/false, DATE_GT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(DATE_GT/null/null/A/false, DATE_GT/null/null/A/false, DATE_GT/null/null/A/false, DATE_GT/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(DATE_GT/null/null/C/false, DATE_GT/null/null/C/false) old=(DATE_GT/null/null/A/false, DATE_GT/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(DATE_GT/null/null/C/false, DATE_GT/null/null/C/false) old=(DATE_GT/null/null/A/false, DATE_GT/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "DATE_GT: 2025-03-14 00:00:00 -> A; 2025-03-15 00:00:00 -> C; 2025-03-16 00:00:00 -> C; null -> A"
+    }
+  ],
+  "exception": null
+}

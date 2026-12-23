@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Contains Sb_ShareViewAllData and the muting set Sb_MuteViewAll, which mutes View All Data (tests/Tst_PermissionSetKinds).</description>
+    <label>Sb GroupMutedViewAll</label>
+    <mutingPermissionSets>Sb_MuteViewAll</mutingPermissionSets>
+    <permissionSets>Sb_ShareViewAllData</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortNull",
+      "outcome": "Fail",
+      "message": "System.StringException: jobId expression cannot be 'null'",
+      "stackTrace": "Class.Tst_AbortJob.abortNull: line 40, column 1"
+    },
+    {
+      "name": "abortOtherKindOfId",
+      "outcome": "Fail",
+      "message": "System.StringException: Only CronTrigger IDs and batch, future, and queueable job IDs are supported.",
+      "stackTrace": "Class.Tst_AbortJob.abortOtherKindOfId: line 51, column 1"
+    },
+    {
+      "name": "abortQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Aborted Queueable",
+      "stackTrace": "Class.Tst_AbortJob.abortQueueable: line 25, column 1"
+    },
+    {
+      "name": "abortQueueableAfterStop",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: Aborted",
+      "stackTrace": "Class.Tst_AbortJob.abortQueueableAfterStop: line 35, column 1"
+    },
+    {
+      "name": "abortScheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: x, Actual: 0",
+      "stackTrace": "Class.Tst_AbortJob.abortScheduled: line 15, column 1"
+    },
+    {
+      "name": "abortUnknownId",
+      "outcome": "Fail",
+      "message": "System.StringException: Job does not exist or is already aborted.",
+      "stackTrace": "Class.Tst_AbortJob.abortUnknownId: line 45, column 1"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=3.00 unit=100.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=3.00 unit=100.00 total=300.00 id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd one amount null -> 300.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd one amount null -> 300.00"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=3.00 unit=100.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=6.00 unit=100.00 total=600.00 id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd two amount null -> 600.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd two amount null -> 600.00"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=3.00 unit=100.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=3.00 unit=200.00 total=600.00 id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd two amount 600.00 -> 1200.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd two amount 600.00 -> 1200.00"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=1.00 unit=10.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=1.00 unit=20.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=1.00 unit=10.00 total=10.00 id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=1.00 unit=20.00 total=20.00 id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd five amount null -> 30.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd five amount null -> 30.00"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI BEFORE_INSERT quantity=30.00 unit=100.00 total=null id=false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "OLI AFTER_INSERT quantity=30.00 unit=100.00 total=3000.00 id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE cap six amount null -> 3000.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd seven amount 10.00 -> 25.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd seven amount 10.00 -> 25.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP BEFORE_UPDATE prd seven amount 25.00 -> 0.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "OPP AFTER_UPDATE prd seven amount 25.00 -> 0.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "0 opportunity amount before: null"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "1 divide: statements=1 schedules 6 [Both q1.00 r0.00 2027-01-31 00:00:00; Both q1.00 r0.00 2027-02-28 00:00:00; Both q1.00 r0.00 2027-03-31 00:00:00; Both q0.00 r100.00 2027-01-31 00:00:00; Both q0.00 r100.00 2027-02-28 00:00:00; Both q0.00 r100.00 2027-03-31 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "1 total 300.00, amount 300.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "1 audit: created by me true, modified by me true, created=modified true"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "2 repeat: schedules 4 [Both q3.00 r0.00 2027-01-31 00:00:00; Both q3.00 r0.00 2027-02-28 00:00:00; Both q0.00 r300.00 2027-01-31 00:00:00; Both q0.00 r300.00 2027-02-28 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "2 total 600.00, amount 600.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "2 repeat revenue: schedules 4 [Both q1.00 r0.00 2027-01-31 00:00:00; Both q2.00 r0.00 2027-02-28 00:00:00; Both q0.00 r300.00 2027-01-31 00:00:00; Both q0.00 r300.00 2027-02-28 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "2 total 600.00, amount 1200.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "3 quantity only: schedules 2 [Quantity q2.00 rnull 2027-01-31 00:00:00; Quantity q3.00 rnull 2027-02-28 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "3 uneven: schedules 6 [Both q3.00 r0.00 2027-01-31 00:00:00; Both q3.00 r0.00 2027-02-28 00:00:00; Both q4.00 r0.00 2027-03-31 00:00:00; Both q0.00 r33.00 2027-01-31 00:00:00; Both q0.00 r33.00 2027-02-28 00:00:00; Both q0.00 r34.00 2027-03-31 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "3 revenue only: schedules 2 [Revenue qnull r25.00 2027-01-31 00:00:00; Revenue qnull r25.00 2027-02-28 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "3 amount 650.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "4 plain product: schedules 0 [], amount 100.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "4 service date: schedules 2 [Quantity q1.00 rnull 2027-03-10 00:00:00; Quantity q1.00 rnull 2027-04-10 00:00:00]"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "5 two lines: amount 30.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "6 cap: success=false FIELD_CUSTOM_VALIDATION_EXCEPTION | Amount over the cap. | ()"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "6 lines 0, schedules 0, amount null"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "7 update: amount 25.00"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "7 delete: amount 0.00"
+    }
+  ],
+  "exception": null
+}

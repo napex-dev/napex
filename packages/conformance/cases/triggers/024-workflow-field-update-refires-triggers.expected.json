@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(WF/null/mine) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=true after=false insert=true update=false delete=false executing=true size=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(WF/null/mine/id) old=null newMap={WF} oldMap=null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=false after=true insert=true update=false delete=false executing=true size=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(WF/null/set by workflow/id) old=(WF/null/mine/id) newMap={WF} oldMap={WF}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=true after=false insert=false update=true delete=false executing=true size=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(WF/null/set by workflow/id) old=(WF/null/mine/id) newMap={WF} oldMap={WF}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=false after=true insert=false update=true delete=false executing=true size=1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "1 runs=4 note=mine"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "2 stored note=set by workflow"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(WF/null/changed again/id) old=(WF/null/set by workflow/id) newMap={WF} oldMap={WF}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=true after=false insert=false update=true delete=false executing=true size=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(WF/null/changed again/id) old=(WF/null/set by workflow/id) newMap={WF} oldMap={WF}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=false after=true insert=false update=true delete=false executing=true size=1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "3 runs=2 note=changed again"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "4 stored note=changed again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(NOPE/null/mine) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=true after=false insert=true update=false delete=false executing=true size=1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(NOPE/null/mine/id) old=null newMap={NOPE} oldMap=null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "before=false after=true insert=true update=false delete=false executing=true size=1"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "5 no rule match: runs=2 stored note=mine"
+    }
+  ],
+  "exception": null
+}

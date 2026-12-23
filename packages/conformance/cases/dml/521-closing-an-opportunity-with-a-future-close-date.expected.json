@@ -1,0 +1,188 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate born closed 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate born closed 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate open 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate open 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate open 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate open 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "memory 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate lost 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate lost 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate lost 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate lost 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate both -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate both -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate both 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate both 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate moved -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate moved -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate moved 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate moved 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate past -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate past -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate past -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate past -5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate then moved 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate then moved 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate then moved 7"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate then moved 7"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "before Sb_CloseDate then moved 7"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "after Sb_CloseDate then moved 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate born closed 5 true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate both 5 true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate lost 5 true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate moved 5 true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate open 0 true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate past -5 true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "stored Sb_CloseDate then moved 0 true"
+    }
+  ],
+  "exception": null
+}

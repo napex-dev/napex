@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "rows 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "keys (Banking, Energy)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "get 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "keySet size 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "not aliased: System.ListException: Row with null Id at index: 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "single row: System.ListException: Row with null Id at index: 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "null group: System.ListException: Row with null Id at index: 0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Id-keyed over a non-Id alias 4"
+    }
+  ],
+  "exception": null
+}

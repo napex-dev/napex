@@ -1,0 +1,18 @@
+Blob b = Blob.valueOf('Hi');
+System.debug(JSON.serialize(b));
+System.debug(JSON.serialize(new Map<String, Object>{ 'k' => b }));
+HttpRequest req = new HttpRequest();
+req.setBodyAsBlob(b);
+System.debug(req.getBody());
+System.debug(req.getBodyAsBlob().size());
+req.setBody('text');
+System.debug(req.getBodyAsBlob().toString());
+HttpResponse res = new HttpResponse();
+res.setBodyAsBlob(Blob.valueOf('resp'));
+System.debug(res.getBody());
+System.debug(res.getBodyAsBlob().toString());
+Blob e = Blob.valueOf('x');
+List<Blob> l = new List<Blob>{ b, e };
+System.debug(l.size());
+System.debug(new Set<Blob>{ b, Blob.valueOf('Hi') }.size());
+System.debug((Object) b instanceof Blob);

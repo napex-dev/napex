@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "success true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "id null false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "errors 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "code OPERATION_ENQUEUED fields 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "replay null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "uuid true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "count 2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "created false by false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "same uuid again true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "distinct true"
+    }
+  ],
+  "exception": null
+}

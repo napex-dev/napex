@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dried__c</fullName>
+    <label>Dried</label>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Sb_Nest__c</referenceTo>
+    <relationshipName>Dried</relationshipName>
+    <relationshipLabel>Dried</relationshipLabel>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems><field>Sb_Nest__c.Shade__c</field><operation>notContain</operation><value>oak</value></filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+</CustomField>

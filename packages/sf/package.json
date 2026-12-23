@@ -1,0 +1,12 @@
+{
+  "name": "@napex/sf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Running the Salesforce CLI, for the few commands that read an org.",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "cross-spawn": "^8.0.0"
+  }
+}

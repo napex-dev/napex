@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "fetching"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "woof"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "woof"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    }
+  ],
+  "exception": {
+    "type": "System.TypeException",
+    "message": "Invalid conversion from runtime type Cat to Dog",
+    "line": 19
+  }
+}

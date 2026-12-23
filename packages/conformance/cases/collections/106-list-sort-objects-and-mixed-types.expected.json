@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "dates as Object (2025-01-02 00:00:00, 2026-01-02 00:00:00)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "integers as Object (1, 2, 3)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "strings as Object (a, b)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "integer and string (1, a)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "date and string (2026-01-02 00:00:00, a)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "date and datetime (2026-01-02 00:00:00, 2026-01-01 00:00:00)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "integer and decimal (2, 1.5)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "integer and long (2, 1)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "date and null (null, 2026-01-02 00:00:00)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "lists System.ListException: One or more of the items in this list is not Comparable."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "maps System.ListException: One or more of the items in this list is not Comparable."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "one map ({a=1})"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "one SObject in Object list 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "SObjects in Object list a"
+    }
+  ],
+  "exception": null
+}

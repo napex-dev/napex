@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "a [hello\nworld] 11"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "b [indented\n  more\nback]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "c [closing on its own line\n]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "d [  has 'single' and \"double\" quotes and \n escape and ' escape\n  tab\there\n]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "e [${name} is ${count} and $${literal}\n]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "g [] 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "h [ONE\nTWO\n]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "template missing System.StringException: No value found for key missing"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "template all [Hello Ada, you have 3 items. M stays.\n]"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "template null map System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "template empty map System.StringException: No value found for key x"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "template no placeholders [plain]"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "template repeated [11-1]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "template null value [v=null]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "template dollar [cost ${x} and $x and sp]"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "template unclosed [a ${x]"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "template empty key [a E b]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "template case System.StringException: No value found for key X"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "template value with placeholder [${b}]"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "template dotted [D]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "template objects [n=5 b=true d=2024-01-02 00:00:00]"
+    }
+  ],
+  "exception": null
+}

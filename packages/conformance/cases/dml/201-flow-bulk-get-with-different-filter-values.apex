@@ -1,0 +1,13 @@
+List<String> out = new List<String>();
+List<Sb_Flow__c> many = new List<Sb_Flow__c>();
+insert new List<Sb_Flow__c>{ new Sb_Flow__c(Name = 'seedA', Mode__c = 'seed', Note__c = 'ka'), new Sb_Flow__c(Name = 'seedB', Mode__c = 'seed', Note__c = 'kb') };
+for (Integer i = 0; i < 6; i++) many.add(new Sb_Flow__c(Name = 'row' + i, Mode__c = 'getcreate', Note__c = Math.mod(i, 3) == 0 ? 'ka' : (Math.mod(i, 3) == 1 ? 'kb' : 'none')));
+Integer q0 = Limits.getQueries();
+Integer r0 = Limits.getQueryRows();
+insert many;
+out.add('A six rows with three different filter values: queries ' + (Limits.getQueries() - q0));
+out.add('B query rows ' + (Limits.getQueryRows() - r0));
+List<String> subjects = new List<String>();
+for (Task t : [SELECT Subject FROM Task ORDER BY Subject]) subjects.add(t.Subject);
+out.add('C tasks ' + String.join(subjects, ','));
+for (String s : out) System.debug(s);

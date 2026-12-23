@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Peer__c</fullName>
+    <label>Peer</label>
+    <type>Lookup</type>
+    <referenceTo>Sb_Nest__c</referenceTo>
+    <relationshipLabel>Peers</relationshipLabel>
+    <relationshipName>Peers</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

@@ -1,0 +1,343 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "asyncApexJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "asyncApexJobAfterFailure",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "asyncApexJobAfterFailureWithoutFinalizer",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "asyncApexJobInsideJobAndFinalizer",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "attachOutsideJob",
+      "outcome": "Fail",
+      "message": "System.HandledException: System.attachFinalizer(Finalizer) is not allowed in this context",
+      "stackTrace": "Class.Tst_Finalizer.attachOutsideJob: line 121, column 1"
+    },
+    {
+      "name": "chainedJobAtMaximum",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "chainedWithDelay",
+      "outcome": "Fail",
+      "message": "System.AsyncException: Maximum stack depth has been reached.",
+      "stackTrace": "Class.Tst_Finalizer.ChainDelay.execute: line 357, column 1"
+    },
+    {
+      "name": "chainedWithOptions",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "delayOptionTooLong",
+      "outcome": "Fail",
+      "message": "System.InvalidParameterValueException: Delay must be less than or equal to 10 minutes",
+      "stackTrace": "Class.Tst_Finalizer.delayOptionTooLong: line 392, column 1"
+    },
+    {
+      "name": "depthInFinalizerAndJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "depthOfChainedFromPlainJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "depthOfChainedJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "depthOfJobFromFinalizer",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "depthWithMaximumOne",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "depthWithMaximumOption",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "duplicateSignature",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "enqueueDelayNegative",
+      "outcome": "Fail",
+      "message": "System.InvalidParameterValueException: Delay must be greater than or equal to 0 minutes",
+      "stackTrace": "Class.Tst_Finalizer.enqueueDelayNegative: line 186, column 1"
+    },
+    {
+      "name": "enqueueDelayTooLong",
+      "outcome": "Fail",
+      "message": "System.InvalidParameterValueException: Delay must be less than or equal to 10 minutes",
+      "stackTrace": "Class.Tst_Finalizer.enqueueDelayTooLong: line 181, column 1"
+    },
+    {
+      "name": "enqueueWithDelay",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "enqueueWithOptions",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "failureCaught",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerAfterFailure",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_Finalizer.Boom.execute: line 17, column 1"
+    },
+    {
+      "name": "finalizerAfterSuccess",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerEnqueues",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerEnqueuesAfterMaxJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerEnqueuesWithDelay",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerEnqueuesWithDelayAfterMaxJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerEnqueuesWithOptions",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerEnqueuesWithOptionsAfterMaxJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "finalizerThrows",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "hasMaxDepthOutside",
+      "outcome": "Fail",
+      "message": "System.AsyncException: hasMaxStackDepth is not allowed outside a Queueable of Finalizer execution",
+      "stackTrace": "(System Code)\nClass.Tst_Finalizer.hasMaxDepthOutside: line 344, column 1"
+    },
+    {
+      "name": "limitQueueable",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "limitsInFinalizer",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "maximumDepthOutside",
+      "outcome": "Fail",
+      "message": "System.AsyncException: getMaximumQueueableStackDepth is not allowed outside a Queueable of Finalizer execution",
+      "stackTrace": "(System Code)\nClass.Tst_Finalizer.maximumDepthOutside: line 339, column 1"
+    },
+    {
+      "name": "maximumDepthZero",
+      "outcome": "Fail",
+      "message": "System.AsyncException: Maximum stack depth has been reached.",
+      "stackTrace": "Class.Tst_Finalizer.maximumDepthZero: line 385, column 1"
+    },
+    {
+      "name": "maxJobDelayArgument",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "maxJobDelayAtMaximum",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "maxJobDelayOption",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "maxJobEmptyOptions",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "maxJobPlainEnqueueAtMaximum",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "maxJobPlainEnqueueRoom",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "nullFinalizer",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 1 cannot be null",
+      "stackTrace": "Class.Tst_Finalizer.NullFin.execute: line 40, column 1"
+    },
+    {
+      "name": "nullOptions",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 2 cannot be null",
+      "stackTrace": "Class.Tst_Finalizer.nullOptions: line 378, column 1"
+    },
+    {
+      "name": "plainJobDelayOption",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "plainJobEmptyOptions",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "quiddityOutsideAndInside",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "requestId",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "requestInJobs",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "signatureEmpty",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "signatureOrderAndClass",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "signatureWithId",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "stackDepthInJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "stackDepthOutside",
+      "outcome": "Fail",
+      "message": "System.AsyncException: getCurrentQueueableStackDepth is not allowed outside a Queueable of Finalizer execution",
+      "stackTrace": "(System Code)\nClass.Tst_Finalizer.stackDepthOutside: line 155, column 1"
+    },
+    {
+      "name": "twoEnqueuesInAFinalizer",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many queueable jobs added to the queue: 2",
+      "stackTrace": "Class.Tst_Finalizer.LimitFin.execute: line 642, column 1"
+    },
+    {
+      "name": "twoEnqueuesInAJob",
+      "outcome": "Fail",
+      "message": "System.LimitException: Too many queueable jobs added to the queue: 2",
+      "stackTrace": "Class.Tst_Finalizer.TwoEnqueues.execute: line 565, column 1"
+    },
+    {
+      "name": "twoFinalizers",
+      "outcome": "Fail",
+      "message": "System.HandledException: More than one Finalizer cannot be attached to same Async Apex Job",
+      "stackTrace": "Class.Tst_Finalizer.Two.execute: line 34, column 1"
+    }
+  ]
+}

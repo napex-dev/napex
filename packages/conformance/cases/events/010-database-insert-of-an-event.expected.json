@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "A list partial: true id=e00xx0000000001AAA status=OPERATION_ENQUEUED"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "counts: statements=1 rows=1 publishImmediate=0"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "B single partial: true id=e00xx0000000001AAA status=OPERATION_ENQUEUED"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B2 System.DmlException: Insert failed. First exception on row 0 with id e00xx0000000001AAA; first error: INVALID_FIELD_FOR_INSERT_UPDATE, The event can't be published because it contains an ID value.: []"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "C update System.DmlException: Argument must be of internal sObject type. use updateAsync() or updateImmediate() instead"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "D delete System.DmlException: Argument must be of internal sObject type. use deleteAsync() or deleteImmediate() instead"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "E query System.QueryException: entity type Sb_Event__e does not support query"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "F delivered so far 0"
+    }
+  ],
+  "exception": null
+}

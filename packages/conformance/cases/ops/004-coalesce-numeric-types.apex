@@ -1,0 +1,11 @@
+Decimal d = null;
+System.debug(d ?? 0);
+System.debug((d ?? 0) == 0);
+Decimal e = 2.50;
+System.debug(e ?? 0);
+Long l = null;
+System.debug(l ?? 7);
+Double x = null;
+System.debug(x ?? 1);
+Decimal stored = d ?? 1;
+System.debug(stored);

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "getTime 1700000000123"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "gmt 2023-11-14 22:13:20.123"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "equals newInstance true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "zero 1970-01-01 00:00:00"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "negative 1969-12-31 23:59:59"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "object 1700000000123"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "integer 5"
+    }
+  ],
+  "exception": null
+}

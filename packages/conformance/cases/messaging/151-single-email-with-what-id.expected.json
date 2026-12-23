@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "account default success=true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "opportunity default success=true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "missing account success=false INVALID_CROSS_REFERENCE_KEY: invalid cross reference id fields=0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "user success=false INVALID_ID_FIELD: SaveAsActivity is not allowed with whatId that is not supported as a task whatId. fields=2"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "invocations 4"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "tasks on account 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "tasks on opportunity 1"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "email messages on account 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "task Email: what mail|Completed|Normal|Email|true|true|due in days 0|To: foobar@example.com\nCC: \nBCC: \nAttachment: --none--\n\nSubject: what mail\nBody:\nSee Spot run."
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "emailmessage what mail|foobar@example.com|true|3|false|See Spot run.|null|true"
+    }
+  ],
+  "exception": null
+}

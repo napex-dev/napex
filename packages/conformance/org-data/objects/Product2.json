@@ -1,0 +1,780 @@
+{
+  "name": "Product2",
+  "label": "Product",
+  "labelPlural": "Products",
+  "keyPrefix": "01t",
+  "queryable": true,
+  "createable": true,
+  "updateable": true,
+  "deletable": true,
+  "searchable": true,
+  "fields": [
+    {
+      "name": "Id",
+      "label": "Product ID",
+      "type": "id",
+      "defaultedOnCreate": true,
+      "idLookup": true
+    },
+    {
+      "name": "Name",
+      "label": "Product Name",
+      "type": "string",
+      "length": 255,
+      "createable": true,
+      "updateable": true,
+      "idLookup": true,
+      "nameField": true
+    },
+    {
+      "name": "ProductCode",
+      "label": "Product Code",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "Description",
+      "label": "Product Description",
+      "type": "textarea",
+      "length": 4000,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "QuantityScheduleType",
+      "label": "Quantity Schedule Type",
+      "type": "picklist",
+      "length": 40,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "picklist": [
+        {
+          "value": "Divide",
+          "label": "Divide Amount into multiple installments",
+          "active": true
+        },
+        {
+          "value": "Repeat",
+          "label": "Repeat Amount for each installment",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "QuantityInstallmentPeriod",
+      "label": "Quantity Installment Period",
+      "type": "picklist",
+      "length": 40,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "picklist": [
+        {
+          "value": "Daily",
+          "label": "Daily",
+          "active": true
+        },
+        {
+          "value": "Weekly",
+          "label": "Weekly",
+          "active": true
+        },
+        {
+          "value": "Monthly",
+          "label": "Monthly",
+          "active": true
+        },
+        {
+          "value": "Quarterly",
+          "label": "Quarterly",
+          "active": true
+        },
+        {
+          "value": "Yearly",
+          "label": "Yearly",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "NumberOfQuantityInstallments",
+      "label": "Number Of Quantity Installments",
+      "type": "int",
+      "digits": 3,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "RevenueScheduleType",
+      "label": "Revenue Schedule Type",
+      "type": "picklist",
+      "length": 40,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "picklist": [
+        {
+          "value": "Divide",
+          "label": "Divide Amount into multiple installments",
+          "active": true
+        },
+        {
+          "value": "Repeat",
+          "label": "Repeat Amount for each installment",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "RevenueInstallmentPeriod",
+      "label": "Revenue Installment Period",
+      "type": "picklist",
+      "length": 40,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "picklist": [
+        {
+          "value": "Daily",
+          "label": "Daily",
+          "active": true
+        },
+        {
+          "value": "Weekly",
+          "label": "Weekly",
+          "active": true
+        },
+        {
+          "value": "Monthly",
+          "label": "Monthly",
+          "active": true
+        },
+        {
+          "value": "Quarterly",
+          "label": "Quarterly",
+          "active": true
+        },
+        {
+          "value": "Yearly",
+          "label": "Yearly",
+          "active": true
+        }
+      ],
+      "restrictedPicklist": true
+    },
+    {
+      "name": "NumberOfRevenueInstallments",
+      "label": "Number Of Revenue Installments",
+      "type": "int",
+      "digits": 3,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "CanUseQuantitySchedule",
+      "label": "Quantity Scheduling Enabled",
+      "type": "boolean",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "CanUseRevenueSchedule",
+      "label": "Revenue Scheduling Enabled",
+      "type": "boolean",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "IsActive",
+      "label": "Active",
+      "type": "boolean",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "CreatedDate",
+      "label": "Created Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "CreatedById",
+      "label": "Created By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "CreatedBy"
+    },
+    {
+      "name": "LastModifiedDate",
+      "label": "Last Modified Date",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "LastModifiedById",
+      "label": "Last Modified By ID",
+      "type": "reference",
+      "defaultedOnCreate": true,
+      "referenceTo": [
+        "User"
+      ],
+      "relationshipName": "LastModifiedBy"
+    },
+    {
+      "name": "SystemModstamp",
+      "label": "System Modstamp",
+      "type": "datetime",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "Family",
+      "label": "Product Family",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "picklist": [
+        {
+          "value": "None",
+          "label": "None",
+          "active": true
+        }
+      ]
+    },
+    {
+      "name": "IsSerialized",
+      "label": "Serialized",
+      "type": "boolean",
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "ExternalDataSourceId",
+      "label": "External Data Source ID",
+      "type": "reference",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "referenceTo": [
+        "ExternalDataSource"
+      ]
+    },
+    {
+      "name": "ExternalId",
+      "label": "External ID",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "DisplayUrl",
+      "label": "Display URL",
+      "type": "url",
+      "length": 1000,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "QuantityUnitOfMeasure",
+      "label": "Quantity Unit Of Measure",
+      "type": "picklist",
+      "length": 255,
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "picklist": [
+        {
+          "value": "Each",
+          "label": "Each",
+          "active": true
+        }
+      ]
+    },
+    {
+      "name": "IsDeleted",
+      "label": "Deleted",
+      "type": "boolean",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "IsArchived",
+      "label": "Archived",
+      "type": "boolean",
+      "defaultedOnCreate": true
+    },
+    {
+      "name": "LastViewedDate",
+      "label": "Last Viewed Date",
+      "type": "datetime",
+      "nillable": true
+    },
+    {
+      "name": "LastReferencedDate",
+      "label": "Last Referenced Date",
+      "type": "datetime",
+      "nillable": true
+    },
+    {
+      "name": "StockKeepingUnit",
+      "label": "Product SKU",
+      "type": "string",
+      "length": 180,
+      "nillable": true,
+      "createable": true,
+      "updateable": true
+    },
+    {
+      "name": "ConnectionReceivedDate",
+      "label": "Received Connection Date",
+      "type": "datetime",
+      "nillable": true,
+      "hidden": true
+    },
+    {
+      "name": "ConnectionSentDate",
+      "label": "Sent Connection Date",
+      "type": "datetime",
+      "nillable": true,
+      "hidden": true
+    },
+    {
+      "name": "SellerId",
+      "label": "Seller ID",
+      "type": "reference",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "referenceTo": [
+        "Seller"
+      ],
+      "relationshipName": "Seller",
+      "hidden": true
+    },
+    {
+      "name": "SourceProductId",
+      "label": "Product ID",
+      "type": "reference",
+      "nillable": true,
+      "createable": true,
+      "updateable": true,
+      "referenceTo": [
+        "Product2"
+      ],
+      "relationshipName": "SourceProduct",
+      "hidden": true
+    },
+    {
+      "name": "TransferRecordMode",
+      "label": "Transfer Record Mode",
+      "type": "picklist",
+      "length": 40,
+      "createable": true,
+      "updateable": true,
+      "defaultedOnCreate": true,
+      "hidden": true
+    }
+  ],
+  "childRelationships": [
+    {
+      "childSObject": "AIInsightValue",
+      "field": "SobjectLookupValueId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "AIRecordInsight",
+      "field": "TargetId"
+    },
+    {
+      "childSObject": "ActivityHistory",
+      "field": "WhatId",
+      "relationshipName": "ActivityHistories",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ApprovalSubmission",
+      "field": "RelatedRecordId",
+      "relationshipName": "ApprovalSubmissions"
+    },
+    {
+      "childSObject": "ApprovalWorkItem",
+      "field": "RelatedRecordId",
+      "relationshipName": "ApprovalWorkItems"
+    },
+    {
+      "childSObject": "Asset",
+      "field": "Product2Id",
+      "relationshipName": "Assets",
+      "restrictedDelete": true
+    },
+    {
+      "childSObject": "AssetChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "AttachedContentDocument",
+      "field": "LinkedEntityId",
+      "relationshipName": "AttachedContentDocuments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "Attachment",
+      "field": "ParentId",
+      "relationshipName": "Attachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "CombinedAttachment",
+      "field": "ParentId",
+      "relationshipName": "CombinedAttachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContentDocumentLink",
+      "field": "LinkedEntityId",
+      "relationshipName": "ContentDocumentLinks",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ContentDocumentLinkChangeEvent",
+      "field": "LinkedEntityId"
+    },
+    {
+      "childSObject": "ContentVersion",
+      "field": "FirstPublishLocationId"
+    },
+    {
+      "childSObject": "ContentVersionChangeEvent",
+      "field": "FirstPublishLocationId"
+    },
+    {
+      "childSObject": "ContractLineItem",
+      "field": "Product2Id",
+      "relationshipName": "ContractLineItems"
+    },
+    {
+      "childSObject": "CreditMemoLine",
+      "field": "Product2Id",
+      "relationshipName": "CreditMemoLines",
+      "restrictedDelete": true
+    },
+    {
+      "childSObject": "EmailMessage",
+      "field": "RelatedToId",
+      "relationshipName": "Emails"
+    },
+    {
+      "childSObject": "EmailMessageChangeEvent",
+      "field": "RelatedToId"
+    },
+    {
+      "childSObject": "EntitySubscription",
+      "field": "ParentId",
+      "relationshipName": "FeedSubscriptionsForEntity",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "Event",
+      "field": "WhatId",
+      "relationshipName": "Events",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "EventChangeEvent",
+      "field": "WhatId"
+    },
+    {
+      "childSObject": "EventRelationChangeEvent",
+      "field": "RelationId"
+    },
+    {
+      "childSObject": "ExtlRecShrStagedRecord",
+      "field": "ParentRecordId",
+      "relationshipName": "ParentRecords",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "FeedComment",
+      "field": "ParentId"
+    },
+    {
+      "childSObject": "FeedItem",
+      "field": "ParentId",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "FlowExecutionErrorEvent",
+      "field": "ContextRecordId"
+    },
+    {
+      "childSObject": "FlowOrchestrationWorkItem",
+      "field": "RelatedRecordId",
+      "relationshipName": "FlowOrchestrationWorkItems"
+    },
+    {
+      "childSObject": "FlowRecordRelation",
+      "field": "RelatedRecordId"
+    },
+    {
+      "childSObject": "InvoiceLine",
+      "field": "Product2Id",
+      "relationshipName": "InvoiceLines",
+      "restrictedDelete": true
+    },
+    {
+      "childSObject": "ListEmail",
+      "field": "RelatedToId",
+      "relationshipName": "ListEmails"
+    },
+    {
+      "childSObject": "ListEmailChangeEvent",
+      "field": "RelatedToId"
+    },
+    {
+      "childSObject": "Note",
+      "field": "ParentId",
+      "relationshipName": "Notes",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "NoteAndAttachment",
+      "field": "ParentId",
+      "relationshipName": "NotesAndAttachments",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "OpenActivity",
+      "field": "WhatId",
+      "relationshipName": "OpenActivities",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "OpportunityLineItem",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "OpportunityLineItemChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "OrderItem",
+      "field": "Product2Id",
+      "restrictedDelete": true
+    },
+    {
+      "childSObject": "OrderItemChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "OutgoingEmail",
+      "field": "RelatedToId"
+    },
+    {
+      "childSObject": "PricebookEntry",
+      "field": "Product2Id",
+      "relationshipName": "PricebookEntries",
+      "cascadeDelete": true,
+      "restrictedDelete": true
+    },
+    {
+      "childSObject": "PricebookEntryChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ProcessInstance",
+      "field": "TargetObjectId",
+      "relationshipName": "ProcessInstances",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProcessInstanceChangeEvent",
+      "field": "TargetObjectId"
+    },
+    {
+      "childSObject": "ProcessInstanceHistory",
+      "field": "TargetObjectId",
+      "relationshipName": "ProcessSteps"
+    },
+    {
+      "childSObject": "Product2Feed",
+      "field": "ParentId",
+      "relationshipName": "Feeds",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "Product2History",
+      "field": "Product2Id",
+      "relationshipName": "Histories",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProductConsumed",
+      "field": "Product2Id",
+      "relationshipName": "ProductsConsumed"
+    },
+    {
+      "childSObject": "ProductConsumptionSchedule",
+      "field": "ProductId",
+      "relationshipName": "ProductConsumptionSchedules",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProductEntitlementTemplate",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ProductItem",
+      "field": "Product2Id",
+      "relationshipName": "ProductItems",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProductItemChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ProductRequestLineItem",
+      "field": "Product2Id",
+      "relationshipName": "ProductRequestLineItems",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProductRequestLineItemChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ProductRequired",
+      "field": "Product2Id",
+      "relationshipName": "ProductsRequired",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProductRequiredChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ProductServiceCampaign",
+      "field": "Product2Id",
+      "relationshipName": "ProductServiceCampaignProducts"
+    },
+    {
+      "childSObject": "ProductServiceCampaignItem",
+      "field": "Product2Id",
+      "relationshipName": "ProductServiceCampaignItems",
+      "restrictedDelete": true
+    },
+    {
+      "childSObject": "ProductTransfer",
+      "field": "Product2Id",
+      "relationshipName": "ProductTransfers",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ProductTransferChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ProductWarrantyTerm",
+      "field": "CoveredProductId",
+      "relationshipName": "ProductWarrantyTermProducts"
+    },
+    {
+      "childSObject": "ProductWarrantyTermChangeEvent",
+      "field": "CoveredProductId"
+    },
+    {
+      "childSObject": "RecordAction",
+      "field": "RecordId",
+      "relationshipName": "RecordActions",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "RecordActionHistory",
+      "field": "ParentRecordId",
+      "relationshipName": "RecordActionHistories"
+    },
+    {
+      "childSObject": "ReturnOrderLineItem",
+      "field": "Product2Id",
+      "relationshipName": "ReturnOrderLineItems",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "ReturnOrderLineItemChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "SerializedProduct",
+      "field": "Product2Id",
+      "relationshipName": "SerializedProducts",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "SerializedProductChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "ShipmentItem",
+      "field": "Product2Id",
+      "relationshipName": "ShipmentItems"
+    },
+    {
+      "childSObject": "Task",
+      "field": "WhatId",
+      "relationshipName": "Tasks",
+      "cascadeDelete": true
+    },
+    {
+      "childSObject": "TaskChangeEvent",
+      "field": "WhatId"
+    },
+    {
+      "childSObject": "WorkOrderLineItem",
+      "field": "Product2Id",
+      "relationshipName": "WorkOrderLineItems"
+    },
+    {
+      "childSObject": "WorkOrderLineItemChangeEvent",
+      "field": "Product2Id"
+    },
+    {
+      "childSObject": "WorkPlanSelectionRule",
+      "field": "Product2Id",
+      "relationshipName": "WorkPlanSelectionRules"
+    },
+    {
+      "childSObject": "WorkPlanSelectionRuleChangeEvent",
+      "field": "Product2Id"
+    }
+  ],
+  "recordTypes": [
+    {
+      "developerName": "Master",
+      "name": "Master",
+      "id": "012000000000000AAA",
+      "active": true,
+      "master": true,
+      "default": true
+    }
+  ]
+}

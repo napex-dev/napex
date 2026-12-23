@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "available true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "capacity 0.0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "keys before {}"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get v"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "keys {k}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "overwritten w"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "keys after overwrite {k}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "n 42 true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "d 1.5 true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "b true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "l (a, b)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "m {x=1}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "s Account:{Name=Acme}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "keys 7"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "missing null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "get set {k=w, n=42, nope=null}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "contains set {k=true, nope=false}"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "remove true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "remove again false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "contains after remove false"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "after mutating the put list (a, b)"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "after mutating the got list (a, b, c)"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "same instance true"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "empty string  true"
+    }
+  ],
+  "exception": null
+}

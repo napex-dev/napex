@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "new null null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "master System.SObjectException Record Type is Unavailable"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Sb_ValOne kind Kind One marked Kind One name Kind One developer name Sb_ValOne"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_ValOne id length 15 has a type true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Sb_ValTwo kind Kind Two marked Kind Two name Kind Two developer name Sb_ValTwo"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_ValTwo id length 15 has a type true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Sb_ValOdd kind null marked null name Not A Value developer name Sb_ValOdd"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_ValOdd id length 15 has a type true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Sb_ValCase kind null marked null name MARKED developer name Sb_ValCase"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_ValCase id length 15 has a type true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Sb_ValMarks kind null marked Marked name Only Marks developer name Sb_ValMarks"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Sb_ValMarks id length 15 has a type true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "null kind null marked null name null developer name null has a type false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "not loaded kind null name null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "user default kind null has a type false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_ValOdd populated: kind false marked false name true id true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null populated: kind false marked false name false id false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "user default inserted: type Sb_StrictOne kind Kind One"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "picklist formula $RecordType.Name"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "picklist value null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "picklist defaulted on create true"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "entry Kind One default false"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "entry Kind Two default false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "text formula $RecordType.Name"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "text value null"
+    }
+  ],
+  "exception": null
+}

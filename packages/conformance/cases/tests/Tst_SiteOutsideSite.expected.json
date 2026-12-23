@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "externalUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: async System.NoAccessException Insufficient Privileges: You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary. | empty async System.NoAccessException Insufficient Privileges: You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary. | external null | experience System.RequiredFeatureMissingException This method can be invoked only from within a community.",
+      "stackTrace": "External entry point\nClass.Tst_SiteOutsideSite.externalUser: line 33, column 1"
+    },
+    {
+      "name": "externalUserSeeAll",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: async System.NoAccessException Insufficient Privileges: You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary.",
+      "stackTrace": "External entry point\nClass.Tst_SiteOutsideSite.externalUserSeeAll: line 20, column 1"
+    },
+    {
+      "name": "portalUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: null password null | password null | four args null | empty user null",
+      "stackTrace": "External entry point\nClass.Tst_SiteOutsideSite.portalUser: line 12, column 1"
+    }
+  ]
+}

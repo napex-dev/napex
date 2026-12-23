@@ -1,0 +1,13 @@
+List<Integer> a = new List<Integer>{1, 2};
+List<Integer> b = new List<Integer>{1, 2};
+System.debug(a == b);
+System.debug(a === b);
+System.debug(a.equals(b));
+b.add(3);
+System.debug(a == b);
+System.debug(new List<String>{'A'} == new List<String>{'a'});
+System.debug(new Set<Integer>{1, 2} == new Set<Integer>{2, 1});
+System.debug(new Map<String, Integer>{'a' => 1} == new Map<String, Integer>{'a' => 1});
+List<Integer> c = a;
+c.add(9);
+System.debug(a);

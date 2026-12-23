@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[^Smith\\\\ Clark* &Garcia : | ~Clark? J{}nes [] - (Jackson!) + \"Johnson\"] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[(smith\\\\ clark* &garcia OR clark? j{}nes [] (jackson!) OR ^clark~richards: \"johnson\")] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[smith\\\\ clark*] ok 1 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[a\\(b\\)] System.QueryException: Invalid string literal 'a\\(b\\)'. Illegal character sequence '\\(' in string literal."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[it\\'s] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[clark AND (kent OR jane) AND NOT ben] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[\"john clark\" OR jane*] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[ab] ok 1 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[a] System.SearchException: search term must be longer than one character: a"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[a*] System.SearchException: search term must be longer than one character: a*"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[*] System.SearchException: search term must be longer than one character: *"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[] System.SearchException: search term must be longer than one character: "
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[   ] System.SearchException: search term must be longer than one character: "
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[(clark] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[\"clark] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[clark OR] ok 1 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "[()] System.SearchException: search term must be longer than one character: ()"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[{}] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[smith |] ok 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "[email@example.com] ok 1 0"
+    }
+  ],
+  "exception": null
+}

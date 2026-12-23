@@ -1,0 +1,12 @@
+{
+  "orgName": "sandbar-conformance-person",
+  "edition": "Developer",
+  "features": ["PersonAccounts"],
+  "napexSettings": {
+    "personAccounts": true,
+    "multiCurrency": false,
+    "enhancedEmail": true,
+    "contactsToMultipleAccounts": false,
+    "productSchedules": false
+  }
+}

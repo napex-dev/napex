@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(A/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT trigger sees Tag flowed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(A/null/null/id) old=null newMap={A} oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(A/null/null/id) old=(A/null/null/id) newMap={A} oldMap={A}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE trigger sees Tag flowed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(A/null/null/id) old=(A/null/null/id) newMap={A} oldMap={A}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(bulk0/null/null, bulk1/null/null, bulk2/null/null) old=null newMap=null oldMap=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT trigger sees Tag flowed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT trigger sees Tag flowed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT trigger sees Tag flowed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(bulk0/null/null/id, bulk1/null/null/id, bulk2/null/null/id) old=null newMap={bulk0, bulk1, bulk2} oldMap=null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "A insert dml 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B caller record caller"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C stored flowed"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D update dml 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E stored flowed"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "F bulk dml 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "G bulk0 flowed"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "G bulk1 flowed"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "G bulk2 flowed"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,11 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [],
+  "exception": {
+    "type": "System.UnexpectedException",
+    "message": "only picklist fields, field history, or platform entity fields (or Record Type Name, Description in the SELECT list) support translation",
+    "line": 2
+  }
+}

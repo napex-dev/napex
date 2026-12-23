@@ -1,0 +1,43 @@
+// variant: platform-cache
+// A partition with capacity stores: put, get, overwrite, remove, contains, getKeys and copies.
+Cache.OrgPartition p = Cache.Org.getPartition('local.SbCache');
+System.debug('available ' + p.isAvailable());
+System.debug('capacity ' + p.getCapacity());
+System.debug('keys before ' + p.getKeys());
+p.put('k', 'v');
+System.debug('get ' + p.get('k'));
+System.debug('contains ' + p.contains('k'));
+System.debug('keys ' + p.getKeys());
+p.put('k', 'w');
+System.debug('overwritten ' + p.get('k'));
+System.debug('keys after overwrite ' + p.getKeys());
+p.put('n', 42);
+p.put('d', 1.5);
+p.put('b', true);
+p.put('l', new List<String>{'a', 'b'});
+p.put('m', new Map<String, Integer>{'x' => 1});
+p.put('s', new Account(Name = 'Acme'));
+System.debug('n ' + p.get('n') + ' ' + (p.get('n') instanceof Integer));
+System.debug('d ' + p.get('d') + ' ' + (p.get('d') instanceof Decimal));
+System.debug('b ' + p.get('b'));
+System.debug('l ' + p.get('l'));
+System.debug('m ' + p.get('m'));
+System.debug('s ' + p.get('s'));
+System.debug('keys ' + new List<String>(p.getKeys()).size());
+System.debug('missing ' + p.get('nope'));
+System.debug('get set ' + p.get(new Set<String>{'k', 'n', 'nope'}));
+System.debug('contains set ' + p.contains(new Set<String>{'k', 'nope'}));
+System.debug('remove ' + p.remove('k'));
+System.debug('remove again ' + p.remove('k'));
+System.debug('contains after remove ' + p.contains('k'));
+// Copies: a change after put, or after get, is not seen by the cache.
+List<String> xs = new List<String>{'a'};
+p.put('xs', xs);
+xs.add('b');
+System.debug('after mutating the put list ' + p.get('xs'));
+List<String> got = (List<String>) p.get('xs');
+got.add('c');
+System.debug('after mutating the got list ' + p.get('xs'));
+System.debug('same instance ' + (p.get('xs') === p.get('xs')));
+p.put('nullok', '');
+System.debug('empty string ' + p.get('nullok') + ' ' + p.contains('nullok'));

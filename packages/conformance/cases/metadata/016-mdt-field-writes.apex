@@ -1,0 +1,16 @@
+Sb_Setting__mdt s = new Sb_Setting__mdt();
+System.debug('empty:' + s.DeveloperName + ':' + s.MasterLabel + ':' + s.Count__c + ':' + s.Flag__c + ':' + s.Note__c + ':' + s.Ratio__c);
+s.DeveloperName = 'Mem_One';
+s.MasterLabel = 'Mem One';
+s.Count__c = 7;
+s.Flag__c = true;
+s.Note__c = 'hello';
+s.Ratio__c = 1.5;
+System.debug(s.DeveloperName + ':' + s.MasterLabel + ':' + s.Count__c + ':' + s.Flag__c + ':' + s.Note__c + ':' + s.Ratio__c);
+s.Count__c = null;
+s.Note__c = null;
+System.debug(s.Count__c + ':' + s.Note__c);
+s.put('Note__c', 'viaput');
+System.debug(s.get('Note__c'));
+Sb_Setting__mdt c = new Sb_Setting__mdt(DeveloperName = 'Ctor', Count__c = 3);
+System.debug(c.DeveloperName + ':' + c.Count__c);

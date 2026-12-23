@@ -1,0 +1,34 @@
+// What the standard lookups to a deleted record hold, and which records the delete of their parent takes with it.
+Campaign cam = new Campaign(Name = 'lookup campaign');
+insert cam;
+Account top = new Account(Name = 'lookup top');
+insert top;
+Account sub = new Account(Name = 'lookup sub', ParentId = top.Id);
+insert sub;
+Contact boss = new Contact(LastName = 'lookup boss');
+insert boss;
+Contact report = new Contact(LastName = 'lookup report', ReportsToId = boss.Id);
+insert report;
+Opportunity opp = new Opportunity(Name = 'lookup opp', StageName = 'Prospecting', CloseDate = Date.today(), CampaignId = cam.Id);
+insert opp;
+delete cam;
+System.debug('CampaignId ' + [SELECT CampaignId FROM Opportunity WHERE Id = :opp.Id].CampaignId);
+delete top;
+System.debug('ParentId ' + [SELECT ParentId FROM Account WHERE Id = :sub.Id].ParentId);
+delete boss;
+System.debug('ReportsToId ' + [SELECT ReportsToId FROM Contact WHERE Id = :report.Id].ReportsToId);
+undelete cam;
+System.debug('CampaignId back ' + ([SELECT CampaignId FROM Opportunity WHERE Id = :opp.Id].CampaignId == cam.Id));
+
+Account owner = new Account(Name = 'lookup owner');
+insert owner;
+Contact person = new Contact(LastName = 'lookup person', AccountId = owner.Id);
+insert person;
+Opportunity deal = new Opportunity(Name = 'lookup deal', StageName = 'Prospecting', CloseDate = Date.today(), AccountId = owner.Id);
+insert deal;
+delete person;
+System.debug('contact gone, opportunity account kept ' + ([SELECT AccountId FROM Opportunity WHERE Id = :deal.Id].AccountId == owner.Id));
+undelete person;
+delete owner;
+for (Contact c : [SELECT IsDeleted, AccountId FROM Contact WHERE Id = :person.Id ALL ROWS]) System.debug('contact deleted ' + c.IsDeleted + ' account kept ' + (c.AccountId == owner.Id));
+for (Opportunity o : [SELECT IsDeleted, AccountId FROM Opportunity WHERE Id = :deal.Id ALL ROWS]) System.debug('opportunity deleted ' + o.IsDeleted + ' account kept ' + (o.AccountId == owner.Id));

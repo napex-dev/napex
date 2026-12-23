@@ -1,0 +1,15 @@
+Account a = (Account) JSON.deserialize('{"Name": "x", "NumberOfEmployees": 3, "Description": "d", "Phone": "p", "Website": "w", "Industry": "i"}', Account.class);
+System.debug(a);
+Account b = (Account) JSON.deserialize('{"Website": "w", "Description": "d", "Name": "x"}', Account.class);
+System.debug(b);
+b.Phone = '1';
+System.debug(b);
+Account u = (Account) JSON.deserialize('{"Name": "x", "Nope__c": 1}', Account.class);
+System.debug(u);
+System.debug(u.getPopulatedFieldsAsMap());
+Account n = (Account) JSON.deserialize('{"Name": null}', Account.class);
+System.debug(n + ' ' + n.isSet('Name'));
+Account low = (Account) JSON.deserialize('{"website": "w", "description": "d", "name": "x"}', Account.class);
+System.debug(low);
+Account many = (Account) JSON.deserialize('{"Name": "1", "NumberOfEmployees": 2, "Description": "3", "Phone": "4", "Website": "5", "Industry": "6", "Fax": "7", "AccountNumber": "8", "Site": "9", "TickerSymbol": "10", "Type": "11", "Ownership": "12", "Rating": "13", "Sic": "14", "BillingCity": "15"}', Account.class);
+System.debug(many);

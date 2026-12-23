@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "if 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "for 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "nested 1"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "for body 1"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "while body 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "for each body 1"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "declared twice 1"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "for each variable 0"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "Variable does not exist: later"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "of the caller Variable does not exist: later"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "top level 1"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "first 1"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "second 1"
+    }
+  ],
+  "exception": null
+}

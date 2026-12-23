@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "currentPage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: b b true 2 {Name, id} q",
+      "stackTrace": "Class.Tst_PageParameterCase.currentPage: line 22, column 1"
+    },
+    {
+      "name": "newReference",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: a a true 2 {Clone, id}",
+      "stackTrace": "Class.Tst_PageParameterCase.newReference: line 12, column 1"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+// A field's literal default (text `'standard'`, number 5) on a record saved without it: filled on insert, kept on update, and not on `new`.
+Sb_Parent__c fresh = new Sb_Parent__c(Name = 'Ldi One');
+System.debug('new ' + fresh.Tier__c + ' ' + fresh.Level__c);
+insert fresh;
+System.debug('after insert, same record ' + fresh.Tier__c + ' ' + fresh.Level__c);
+Sb_Parent__c back = [SELECT Tier__c, Level__c FROM Sb_Parent__c WHERE Id = :fresh.Id];
+System.debug('queried ' + back.Tier__c + ' ' + back.Level__c);
+Sb_Parent__c nulled = new Sb_Parent__c(Name = 'Ldi Two', Tier__c = null, Level__c = null);
+insert nulled;
+Sb_Parent__c backNull = [SELECT Tier__c, Level__c FROM Sb_Parent__c WHERE Id = :nulled.Id];
+System.debug('set to null ' + backNull.Tier__c + ' ' + backNull.Level__c);
+Sb_Parent__c given = new Sb_Parent__c(Name = 'Ldi Three', Tier__c = 'gold', Level__c = 9);
+insert given;
+Sb_Parent__c backGiven = [SELECT Tier__c, Level__c FROM Sb_Parent__c WHERE Id = :given.Id];
+System.debug('given ' + backGiven.Tier__c + ' ' + backGiven.Level__c);
+back.Name = 'Ldi One Renamed';
+update back;
+System.debug('after update ' + [SELECT Tier__c FROM Sb_Parent__c WHERE Id = :fresh.Id].Tier__c);
+insert new List<Sb_Parent__c>{ new Sb_Parent__c(Name = 'Ldi Four'), new Sb_Parent__c(Name = 'Ldi Five', Tier__c = 'silver') };
+for (Sb_Parent__c p : [SELECT Name, Tier__c, Level__c FROM Sb_Parent__c WHERE Name IN ('Ldi Four', 'Ldi Five') ORDER BY Name]) System.debug('bulk ' + p.Name + ' ' + p.Tier__c + ' ' + p.Level__c);
+Sb_Hier__c setting = new Sb_Hier__c();
+upsert setting;
+System.debug('setting ' + setting.Guard__c + ' ' + Sb_Hier__c.getInstance().Guard__c);

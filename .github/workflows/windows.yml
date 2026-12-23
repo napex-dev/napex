@@ -1,0 +1,47 @@
+# The checks on Windows: those of checks.yml, and the packed package installed there. ci.yml calls it for every pull
+# request and release.yml before it publishes. It needs no secrets and no org.
+name: Windows
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # One Node version: Windows runner minutes cost more.
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with:
+      runs-on: windows-latest
+      node-versions: "[24]"
+      timeout-minutes: 30
+
+  # The package as a Windows user has it: packed, installed with npm and started by its command name. The installed
+  # tests run one class, --jobs and recursion near Apex's limit among others.
+  package:
+    name: installed package
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build:package -- --out "${{ runner.temp }}\dist"
+      - run: npm install --global (Resolve-Path "${{ runner.temp }}\dist\napex-*.tgz")
+      - name: run a class with the napex command
+        working-directory: ${{ runner.temp }}
+        run: |
+          New-Item -ItemType Directory -Force smoke\force-app | Out-Null
+          Set-Location smoke
+          '{"packageDirectories":[{"path":"force-app","default":true}],"sourceApiVersion":"68.0"}' | Set-Content sfdx-project.json
+          '@IsTest class SmokeTest { @IsTest static void t() { System.assertEquals(2, 1 + 1); } }' | Set-Content force-app\SmokeTest.cls
+          napex test SmokeTest
+      - name: test the installed package
+        shell: bash
+        run: NAPEX_CLI="$(npm root --global)/napex" npx vitest run packages/cli/test/installed.test.ts

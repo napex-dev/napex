@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "noAccessAt66",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 0 class with no sharing keyword 0 | 1 query 1 | 2 field 1 | 3 insert ok",
+      "stackTrace": "External entry point\nClass.Tst_NpspApiVersionTrigger.noAccessAt66: line 17, column 1"
+    }
+  ]
+}

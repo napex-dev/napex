@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "null threw System.NullPointerException"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "null message Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "negative: "
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "zero: []"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "empty receiver: []"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "three: ababab"
+    }
+  ],
+  "exception": null
+}

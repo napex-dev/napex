@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "insert Role System.DmlException: Insert failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "insert RoleAndSubordinates System.DmlException: Insert failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "update System.DmlException: Update failed. First exception on row 0 with id 00GHF000002eVtZ2AU; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "delete System.DmlException: Delete failed. First exception on row 0 with id 00GHF000002eVtZ2AU; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "still there 1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "error FIELD_CUSTOM_VALIDATION_EXCEPTION | field bad | (Note__c)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "dml FIELD_CUSTOM_VALIDATION_EXCEPTION | (Note__c) | field bad"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "message Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, field bad: [Note__c]"
+    }
+  ],
+  "exception": null
+}

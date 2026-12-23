@@ -1,0 +1,13 @@
+System.debug(System.LoggingLevel.DEBUG.toString());
+System.debug(System.LoggingLevel.FINEST.toString());
+System.debug(System.LoggingLevel.NONE.toString());
+System.debug(String.valueOf(System.LoggingLevel.WARN));
+System.debug('level ' + System.LoggingLevel.INFO);
+System.debug(System.Quiddity.REMOTE_ACTION);
+System.debug(System.Quiddity.REMOTE_ACTION.toString());
+System.debug(System.Quiddity.REMOTE_ACTION.name());
+System.debug(System.Quiddity.REMOTE_ACTION.ordinal());
+System.debug(System.Quiddity.ANONYMOUS.toString());
+System.debug(System.Quiddity.values().size());
+for (System.Quiddity q : System.Quiddity.values()) System.debug(q);
+System.debug(System.Quiddity.REMOTE_ACTION == System.Quiddity.valueOf('REMOTE_ACTION'));

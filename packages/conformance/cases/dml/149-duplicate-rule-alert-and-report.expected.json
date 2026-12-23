@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "1 alert rule ok false errors 1"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "1 DUPLICATES_DETECTED | This Sb Alert may be a duplicate. | () | duplicateError true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "1 rule Sb_Alert_Warn allowSave true message This Sb Alert may be a duplicate. matches 1"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "2 DUPLICATES_DETECTED | Insert failed. First exception on row 0; first error: DUPLICATES_DETECTED, This Sb Alert may be a duplicate.: []"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "3 allowSave true ok true errors 0"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "4 allowSave false ok false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "5 options without allowSave ok false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "6 update into a duplicate false DUPLICATES_DETECTED This Sb Alert may be a duplicate."
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "7 update with allowSave true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "8 alerts stored with the code 3"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "9 report rule ok true errors 0"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "10 insert ok"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "11 allowSave false ok true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "12 blocking rule, update that carries the same code true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "13 blocking rule, update without the code true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "14 blocking rule, code in another case false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "15 blocking rule, code with spaces around false stored as []"
+    }
+  ],
+  "exception": null
+}

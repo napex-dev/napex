@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The object of the recursion and save-attempt cases (cases/dml/190-199): the after-save flows Sb_Rec_A_Tally, Sb_Rec_B_Self and Sb_Rec_C_Tally. No other case uses it.</description>
+    <label>Sb Rec</label>
+    <pluralLabel>Sb Recs</pluralLabel>
+    <nameField>
+        <label>Sb Rec Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

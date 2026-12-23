@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "auto found given nothing: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "auto found given empty: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "auto found given one: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "auto missing given nothing: null, rows 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "auto missing given empty: null, rows 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "auto missing given one: null, rows 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "keep found given nothing: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "keep found given empty: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "keep found given one: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "keep missing given nothing: null, rows null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "keep missing given empty: not null, rows 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "keep missing given one: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null found given nothing: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null found given empty: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null found given one: not null, rows 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null missing given nothing: null, rows null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null missing given empty: null, rows null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "null missing given one: null, rows null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "var found given nothing: null, rows null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "var found given empty: not null, rows 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "var found given one: not null, rows 1"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "{\"b\":1,\"a\":2,\"z\":3,\"m\":4,\"k\":\"2024-03-09T14:05:07.000+0000\",\"d\":\"2024-01-02\",\"t\":\"01:02:03.004Z\"}"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "{\"t\":\"01:02:03.004Z\",\"d\":\"2024-01-02\",\"k\":\"2024-03-09T14:05:07.000Z\",\"m\":4,\"z\":3,\"a\":2,\"b\":1}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"tags\":[\"x\",\"y\"],\"name\":\"n\",\"day\":\"2024-01-02\",\"count\":3,\"child\":{\"tags\":null,\"name\":\"c\",\"day\":null,\"count\":null,\"child\":null}}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "{\"tags\":[\"x\",\"y\"],\"name\":\"n\",\"day\":\"2024-01-02\",\"count\":3,\"child\":{\"tags\":null,\"name\":\"c\",\"day\":null,\"count\":null,\"child\":null}}"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "{\n  \"item\" : {\n    \"tags\" : [ \"x\", \"y\" ],\n    \"name\" : \"n\",\n    \"day\" : \"2024-01-02\",\n    \"count\" : 3,\n    \"child\" : {\n      \"tags\" : null,\n      \"name\" : \"c\",\n      \"day\" : null,\n      \"count\" : null,\n      \"child\" : null\n    }\n  },\n  \"dt\" : \"2024-03-09T14:05:07.000+0000\",\n  \"list\" : [ \"2024-03-09T14:05:07.000+0000\", {\n    \"attributes\" : {\n      \"type\" : \"Account\"\n    },\n    \"Name\" : \"A\",\n    \"Phone\" : \"1\"\n  }, {\n    \"p\" : 2,\n    \"q\" : 1\n  } ]\n}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\"},\"Name\":\"A\",\"Phone\":\"1\",\"Industry\":\"Energy\"}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\"},\"Name\":\"A\",\"Phone\":\"1\",\"Industry\":\"Energy\"}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[3,1,2] {\"2\":\"b\",\"1\":\"a\"}"
+    }
+  ],
+  "exception": null
+}

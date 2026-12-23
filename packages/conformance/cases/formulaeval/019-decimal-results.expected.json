@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "2.5 as DECIMAL = 2.5"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "-3.7 as DECIMAL = -3.7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "0.1 + 0.2 as DECIMAL = 0.3"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "1 / 4 as DECIMAL = 0.25"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{] System.JSONException: Unexpected end-of-input: expected close marker for OBJECT (from [line:1, column:3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[] System.JSONException: Unexpected end-of-input: expected close marker for ARRAY (from [line:1, column:3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\"] System.JSONException: Unexpected end-of-input within/between OBJECT entries at [line:1, column:9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":] System.JSONException: Unexpected end-of-input within/between OBJECT entries at [line:1, column:11]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1] System.JSONException: Unexpected end-of-input: expected close marker for OBJECT (from [line:1, column:19]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1,] System.JSONException: Unexpected end-of-input within/between OBJECT entries at [line:1, column:15]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[1,] System.JSONException: Unexpected end-of-input within/between ARRAY entries at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[1] System.JSONException: Unexpected end-of-input: expected close marker for ARRAY (from [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":\"x] System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at [line:1, column:15]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1}}] ok {a=1}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[1]]] ok (1)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1} x] ok {a=1}"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{a:1}] System.JSONException: Unexpected character ('a' (code 97)): was expecting double-quote to start field name at [line:1, column:3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\" 1}] System.JSONException: Unexpected character ('1' (code 49)): was expecting a colon to separate field name and value at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":1 \"b\":2}] System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate OBJECT entries at [line:1, column:9]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[1 2]] System.JSONException: Unexpected character ('2' (code 50)): was expecting comma to separate ARRAY entries at [line:1, column:5]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{\"a\":}] System.JSONException: Unexpected character ('}' (code 125)): expected a value at [line:1, column:7]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[{,}] System.JSONException: Unexpected character (',' (code 44)): was expecting double-quote to start field name at [line:1, column:3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[[,]] System.JSONException: Unexpected character (',' (code 44)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at [line:1, column:3]"
+    }
+  ],
+  "exception": null
+}

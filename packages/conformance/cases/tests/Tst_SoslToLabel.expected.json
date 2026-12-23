@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "inlineToLabel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inline Label Co/Banking,Plain Co/null",
+      "stackTrace": "External entry point\nClass.Tst_SoslToLabel.inlineToLabel: line 24, column 1"
+    },
+    {
+      "name": "stringToLabel",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: string Label Co/Banking,Plain Co/null",
+      "stackTrace": "External entry point\nClass.Tst_SoslToLabel.stringToLabel: line 31, column 1"
+    },
+    {
+      "name": "toLabelOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: only Banking",
+      "stackTrace": "External entry point\nClass.Tst_SoslToLabel.toLabelOnly: line 38, column 1"
+    }
+  ]
+}

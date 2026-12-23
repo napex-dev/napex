@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "ownClassRow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: own 1 Active true prefix 01p | missing 0 | package classes true | access rows 1 | trigger row 1",
+      "stackTrace": "External entry point\nClass.Tst_ApexClassRows.ownClassRow: line 15, column 1"
+    }
+  ]
+}

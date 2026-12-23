@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "assignmentMadeAndRemovedInTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: none: object false/false/false/false, Tier__c false/false/false, Score__c false/false/false, Active__c false/false/false, Tier__c query System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names., Score__c query System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names., Active__c query System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names., insert tier System.SecurityException Access to entity 'Sb_Parent__c' denied, insert name System.SecurityException Access to entity 'Sb_Parent__c' denied, strip readable System.NoAccessException No access to entity, strip updatable System.NoAccessException No access to entity | assigned: object true/true/true/false, Tier__c true/true/true, Score__c true/false/false, Active__c false/false/false, Tier__c query 1, Score__c query 1, Active__c query System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names., insert tier ok, insert name ok, strip readable removed {Sb_Parent__c={Active__c}}, strip updatable removed {Sb_Parent__c={Active__c, Score__c}} | removed: object false/false/false/false, Tier__c false/false/false, Score__c false/false/false, Active__c false/false/false, Tier__c query System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names., Score__c query System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names., Active__c query System.QueryException sObject type 'Sb_Parent__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names., insert tier System.SecurityException Access to entity 'Sb_Parent__c' denied, insert name System.SecurityException Access to entity 'Sb_Parent__c' denied, strip readable System.NoAccessException No access to entity, strip updatable System.NoAccessException No access to entity",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.assignmentMadeAndRemovedInTest: line 130, column 1"
+    },
+    {
+      "name": "mutedGroup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: object true/false/true/false, Tier__c true/false/false, Score__c true/false/false, Active__c false/false/false, Tier__c query 1, Score__c query 1, Active__c query System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names., insert tier System.TypeException DML operation INSERT not allowed on Sb_Parent__c, insert name System.TypeException DML operation INSERT not allowed on Sb_Parent__c, strip readable removed {Sb_Parent__c={Active__c}}, strip updatable removed {Sb_Parent__c={Active__c, Score__c, Tier__c}}",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.mutedGroup: line 71, column 1"
+    },
+    {
+      "name": "permissionSetGroup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: object true/true/true/false, Tier__c true/true/true, Score__c true/false/false, Active__c false/false/false, Tier__c query 1, Score__c query 1, Active__c query System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names., insert tier ok, insert name ok, strip readable removed {Sb_Parent__c={Active__c}}, strip updatable removed {Sb_Parent__c={Active__c, Score__c}}",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.permissionSetGroup: line 63, column 1"
+    },
+    {
+      "name": "permissionSetItself",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: object true/true/true/false, Tier__c true/true/true, Score__c true/false/false, Active__c false/false/false, Tier__c query 1, Score__c query 1, Active__c query System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names., insert tier ok, insert name ok, strip readable removed {Sb_Parent__c={Active__c}}, strip updatable removed {Sb_Parent__c={Active__c, Score__c}}",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.permissionSetItself: line 55, column 1"
+    },
+    {
+      "name": "requiredFieldAndOptional",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Req__c true/true/true nillable false | ReqPick__c true/true/true nillable false | Kind__c false/false/false nillable true | Rate__c false/false/false nillable true | Req__c query 0 | ReqPick__c query 0 | Kind__c query System.QueryException No such column 'Kind__c' on entity 'Sb_Rule__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | Rate__c query System.QueryException No such column 'Rate__c' on entity 'Sb_Rule__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | strip creatable removed {Sb_Rule__c={Kind__c, Rate__c}}",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.requiredFieldAndOptional: line 88, column 1"
+    },
+    {
+      "name": "viewAllData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: object true/false | Active false Name true | query System.QueryException No such column 'Active__c' on entity 'Sb_Parent__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names. | account 0 type false",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.viewAllData: line 102, column 1"
+    },
+    {
+      "name": "viewAllDataMuted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: parent true account true private true | account query 0 | parent query 1 | private query 0",
+      "stackTrace": "External entry point\nClass.Tst_PermissionSetKinds.viewAllDataMuted: line 116, column 1"
+    }
+  ]
+}

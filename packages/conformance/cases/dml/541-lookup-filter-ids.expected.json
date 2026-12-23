@@ -1,0 +1,178 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "tied equal : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "tied differs : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "tied source null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "tied both null : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "tied target null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Tied__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "selfed both null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Selfed__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "selfed target set : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Selfed__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rev equal : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rev source null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Rev__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rev both null : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "rev target null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Rev__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "pair equal : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "pair differs : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Pair__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "pair both null : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "pair one null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Pair__c)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "deepid equal : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "deepid both null : saved"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "deepid target null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Deepid__c)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "through equal : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "through differs : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Through__c)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "through field null : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "through relationship null : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "starts equal : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "starts differs : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Starts__c)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "starts source null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Starts__c)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "starts target null : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "starts both null : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "rooted equal : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "rooted source null : saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "rooted target null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Rooted__c)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "rooted both null : saved"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "exact equal : saved"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "exact differs : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Exact__c)"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "exact source null : FIELD_FILTER_VALIDATION_EXCEPTION | Value does not exist or does not match filter criteria. | (Exact__c)"
+    }
+  ],
+  "exception": null
+}

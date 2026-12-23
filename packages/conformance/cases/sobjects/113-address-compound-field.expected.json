@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Empty instanceof Address false null true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Empty shipping null true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full instanceof Address true null false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full shipping null true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full street 1 Main St city Springfield state IL postal 62701 country United States"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full stateCode null countryCode null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full lat 39.78 lng -89.65 accuracy null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full string System.Address[getCity=Springfield;getCountry=United States;getCountryCode=null;getGeocodeAccuracy=null;getPostalCode=62701;getState=IL;getStateCode=null;getStreet=1 Main St;]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Addr Full Location instanceof true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "unqueried in memory null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "cast System.TypeException Invalid conversion from runtime type String to System.Address"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "contact mailing city Aarhus street null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "json {\"city\":\"Aarhus\",\"country\":null,\"geocodeAccuracy\":null,\"latitude\":null,\"longitude\":null,\"postalCode\":null,\"state\":null,\"street\":null}"
+    }
+  ],
+  "exception": null
+}

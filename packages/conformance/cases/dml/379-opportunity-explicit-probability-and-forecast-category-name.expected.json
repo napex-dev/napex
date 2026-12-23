@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "insert explicit probability: Prospecting closed=false won=false prob=55 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "other field: Prospecting closed=false won=false prob=55 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same stage set: Prospecting closed=false won=false prob=55 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "same stage in another case: Prospecting closed=false won=false prob=55 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "probability without stage: Prospecting closed=false won=false prob=42 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "probability null without stage: Prospecting closed=false won=false prob=42 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stage alone: Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stage and probability: Closed Won closed=true won=true prob=35 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "later save: Closed Won closed=true won=true prob=35 Closed/Closed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stage and the stored probability: Prospecting closed=false won=false prob=35 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stage and null probability: Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stage with carried values: Value Proposition closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stage with reassigned values: Closed Lost closed=true won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "insert null values: Needs Analysis closed=false won=false prob=20 Pipeline/Pipeline"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "insert won with probability: Closed Won closed=true won=true prob=20 Closed/Closed"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "insert explicit forecast category name success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 Forecast/Commit"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "other field: Prospecting closed=false won=false prob=10 Forecast/Commit"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "name without stage success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Prospecting closed=false won=false prob=10 BestCase/Best Case"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "stage and name success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "name omitted on a closed one success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Closed Won closed=true won=true prob=100 Omitted/Omitted"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "stage alone success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Qualification closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "name not in the list success=false INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST | Forecast Category: bad value for restricted picklist field: Nonsense | (ForecastCategoryName)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Qualification closed=false won=false prob=10 Pipeline/Pipeline"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "name null success=true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "stored: Qualification closed=false won=false prob=10 Pipeline/Pipeline"
+    }
+  ],
+  "exception": null
+}

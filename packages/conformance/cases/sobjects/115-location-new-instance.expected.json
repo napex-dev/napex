@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "doubles 10.5 20.5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "integers 1.0 2.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "decimals 3.25 4.75"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "string System.Location[getLatitude=10.5;getLongitude=20.5;]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "toString System.Location[getLatitude=10.5;getLongitude=20.5;]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "equal false false false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "hash false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "json {\"latitude\":10.5,\"longitude\":20.5}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "zero 0.0 0.0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "distance mi 1190.1473446075813"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "distance km 1915.3567097940497"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "onAPage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true true [ERROR blank name / blank name; ERROR whole <record> / whole <record>; ERROR description / description] true 2 saved",
+      "stackTrace": "Class.Tst_AddErrorOnPage.onAPage: line 28, column 1"
+    },
+    {
+      "name": "withoutASetPage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true true [ERROR blank name / blank name] true 1",
+      "stackTrace": "Class.Tst_AddErrorOnPage.withoutASetPage: line 35, column 1"
+    }
+  ]
+}

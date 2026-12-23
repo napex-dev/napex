@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "asc ord6:null ord1:Go ord3:3. Done ord2:Alpha ord5:Alpha2 ord4:Mid ord0:Zed ord7:beta"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "desc ord6:null ord7:beta ord0:Zed ord4:Mid ord5:Alpha2 ord2:Alpha ord3:3. Done ord1:Go"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "asc nulls last ord1:Go ord3:3. Done ord2:Alpha ord5:Alpha2 ord4:Mid ord0:Zed ord7:beta ord6:null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "desc nulls first ord6:null ord7:beta ord0:Zed ord4:Mid ord5:Alpha2 ord2:Alpha ord3:3. Done ord1:Go"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "other then pick ord6:null ord2:Alpha ord4:Mid ord0:Zed ord1:Go ord3:3. Done ord5:Alpha2 ord7:beta"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "pick then name desc ord6:null ord1:Go ord3:3. Done ord2:Alpha ord5:Alpha2 ord4:Mid ord0:Zed ord7:beta"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "by name ord7:beta ord6:null ord5:Alpha2 ord4:Mid ord3:3. Done ord2:Alpha ord1:Go ord0:Zed"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "unordered ord0:Zed ord1:Go ord2:Alpha ord3:3. Done ord4:Mid ord5:Alpha2 ord6:null ord7:beta"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "only unlisted ord2:Alpha ord5:Alpha2 ord4:Mid ord0:Zed ord7:beta"
+    }
+  ],
+  "exception": null
+}

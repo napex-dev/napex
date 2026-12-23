@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "byLicence",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Standard User -> Standard active true | Standard Platform User -> Standard active true | Chatter Free User -> CsnOnly active true | Chatter External User -> CsnOnly active true | Minimum Access - API Only Integrations -> Standard active true | Identity User -> Standard active true",
+      "stackTrace": "External entry point\nClass.Tst_UserTypes.byLicence: line 20, column 1"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "false DELETE_FAILED Your attempt to delete rsd-held could not be completed because it is associated with the following cases. ()"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before rsd-held"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before rsd-freed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before rsd-plain"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before rsd-freed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before rsd-plain"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after rsd-freed"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after rsd-plain"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "left 1 cases 1"
+    }
+  ],
+  "exception": null
+}

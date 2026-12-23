@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "new records: account from the lead 12.50 | contact from the lead | opportunity from the lead"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "blank lead: account null null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "existing account: keep 1.00 | its contact from the second lead"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "abc (97, 98, 99)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "size 3 first 97"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "empty ()"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "empty size 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "line ending (97, 13, 10, 98, 13, 10)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "latin1 (230, 248, 229, 198, 216, 197, 233)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "euro and beyond (8364)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "surrogate pair (55357, 56832)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "surrogate pair size 2"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "combining (101, 769)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "type true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "copy is separate 3"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "loop 65 A"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "loop 59 ;"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "null: System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "forty 40"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "round trip hi"
+    }
+  ],
+  "exception": null
+}

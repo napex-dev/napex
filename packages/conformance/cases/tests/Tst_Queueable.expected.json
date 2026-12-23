@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "chained",
+      "outcome": "Fail",
+      "message": "System.AsyncException: Maximum stack depth has been reached.",
+      "stackTrace": "Class.Tst_Queueable.Chain.execute: line 25, column 1"
+    },
+    {
+      "name": "contextFlags",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "enqueueNull",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument cannot be null.",
+      "stackTrace": "Class.Tst_Queueable.enqueueNull: line 107, column 1"
+    },
+    {
+      "name": "limitCounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: after stopTest: Expected: 2, Actual: 0",
+      "stackTrace": "Class.Tst_Queueable.limitCounts: line 117, column 1"
+    },
+    {
+      "name": "notRunWithoutStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "runsAtStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "stateAtEnqueue",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "staticsAfterStopTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "throwsAtStopTest",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_Queueable.Boom.execute: line 31, column 1"
+    },
+    {
+      "name": "throwsWithoutStopTest",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_Queueable.Boom.execute: line 31, column 1"
+    }
+  ]
+}

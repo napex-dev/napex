@@ -1,0 +1,13 @@
+System.debug('reason ' + Schema.Sb_Private__Share.RowCause.Sb_Reason__c);
+System.debug('reason bare ' + Sb_Private__Share.RowCause.Sb_Reason__c);
+System.debug('manual ' + Schema.Sb_Private__Share.RowCause.Manual);
+Sb_Private__c rec = new Sb_Private__c(Name = 'shared');
+insert rec;
+Group g = [SELECT Id FROM Group WHERE Type = 'Organization' LIMIT 1];
+insert new Sb_Private__Share(ParentId = rec.Id, UserOrGroupId = g.Id, AccessLevel = 'Read', RowCause = Schema.Sb_Private__Share.RowCause.Sb_Reason__c);
+List<String> causes = new List<String>();
+for (Sb_Private__Share s : [SELECT RowCause FROM Sb_Private__Share WHERE ParentId = :rec.Id AND RowCause = :Schema.Sb_Private__Share.RowCause.Sb_Reason__c]) causes.add(s.RowCause);
+System.debug('causes ' + causes);
+List<String> values = new List<String>();
+for (Schema.PicklistEntry e : Sb_Private__Share.RowCause.getDescribe().getPicklistValues()) values.add(e.getValue());
+System.debug('picklist starts with the reason ' + values[0] + ', has Manual ' + values.contains('Manual'));

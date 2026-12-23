@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "typed Id null"
+    }
+  ],
+  "exception": {
+    "type": "System.SObjectException",
+    "message": "Invalid field Id",
+    "line": 4
+  }
+}

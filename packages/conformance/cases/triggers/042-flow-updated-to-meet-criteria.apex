@@ -1,0 +1,15 @@
+List<String> out = new List<String>();
+Sb_Entry__c a = new Sb_Entry__c(Name = 'a', Amount__c = 5);
+insert a;
+out.add('A insert 5 met=' + [SELECT Met__c FROM Sb_Entry__c WHERE Id = :a.Id].Met__c);
+update new Sb_Entry__c(Id = a.Id, Amount__c = 20, Met__c = null);
+out.add('B 5 to 20 met=' + [SELECT Met__c FROM Sb_Entry__c WHERE Id = :a.Id].Met__c);
+update new Sb_Entry__c(Id = a.Id, Amount__c = 30, Met__c = null);
+out.add('C 20 to 30 met=' + [SELECT Met__c FROM Sb_Entry__c WHERE Id = :a.Id].Met__c);
+update new Sb_Entry__c(Id = a.Id, Amount__c = 1, Met__c = null);
+out.add('D 30 to 1 met=' + [SELECT Met__c FROM Sb_Entry__c WHERE Id = :a.Id].Met__c);
+update new Sb_Entry__c(Id = a.Id, Amount__c = 40, Met__c = null);
+out.add('E 1 to 40 met=' + [SELECT Met__c FROM Sb_Entry__c WHERE Id = :a.Id].Met__c);
+update new Sb_Entry__c(Id = a.Id, Name = 'a2', Met__c = null);
+out.add('F rename at 40 met=' + [SELECT Met__c FROM Sb_Entry__c WHERE Id = :a.Id].Met__c);
+for (String s : out) System.debug(s);

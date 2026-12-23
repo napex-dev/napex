@@ -1,0 +1,16 @@
+List<String> xs = new List<String>{null, 'a'};
+xs.add(null);
+System.debug(xs);
+System.debug(xs.contains(null));
+System.debug(xs.indexOf(null));
+Set<String> s = new Set<String>{null};
+System.debug(s);
+System.debug(s.contains(null));
+Map<String, String> m = new Map<String, String>();
+m.put(null, 'nullkey');
+m.put('v', null);
+System.debug(m);
+System.debug(m.get(null));
+System.debug(m.containsKey(null));
+System.debug(m.containsKey('v'));
+System.debug(m.get('v'));

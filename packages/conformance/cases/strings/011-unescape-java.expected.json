@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[a\nb]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "[a\tb\\c]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[q'x\"y]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "[Aæ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[A0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[q]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[end]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[3]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

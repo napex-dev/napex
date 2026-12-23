@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 equals, picklist set to it false DUPLICATES_DETECTED This Sb Filt Contact has the same last name as another."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 equals, picklist set to another value true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 equals, picklist blank true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 equals, stored record has a blank picklist false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 notEqual blank and notEqual Web, both met false DUPLICATES_DETECTED This Sb Filt Lead has the same last name as another."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 email blank true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 email set, picklist blank false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 email set, picklist is Web true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 email set to empty text true"
+    }
+  ],
+  "exception": null
+}

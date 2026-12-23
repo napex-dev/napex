@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "coded 42 42"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Exc_CodedException:[code=42]: coded"
+    }
+  ],
+  "exception": null
+}

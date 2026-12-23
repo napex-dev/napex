@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false) old=(INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false, INCL/null/null/C/false) old=(INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false, INCL/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "INCL: A -> C; B -> C; A;B -> C; C -> A; A;C -> C; B;C -> C; A;B;C -> C; null -> A"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(EXCL/null/null/C/false, EXCL/null/null/C/false, EXCL/null/null/C/false, EXCL/null/null/C/false) old=(EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(EXCL/null/null/C/false, EXCL/null/null/C/false, EXCL/null/null/C/false, EXCL/null/null/C/false) old=(EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false, EXCL/null/null/A/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "EXCL: null -> C; B -> C; C -> C; B;C -> C; A -> A; A;B -> A; A;B;C -> A"
+    }
+  ],
+  "exception": null
+}

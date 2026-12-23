@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl() = https://demo-app-0000-dev-ed.scratch.my.salesforce.com"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().toExternalForm() = https://demo-app-0000-dev-ed.scratch.my.salesforce.com"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getProtocol() = https"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getHost() = demo-app-0000-dev-ed.scratch.my.salesforce.com"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getPort() = -1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getDefaultPort() = 443"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getPath() = "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getFile() = "
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getQuery() = null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getRef() = null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getAuthority() = demo-app-0000-dev-ed.scratch.my.salesforce.com"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getUserInfo() = null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().equals(Url.getOrgDomainUrl()) = false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "new Url(Url.getOrgDomainUrl(), '/lightning/page/home') = https://demo-app-0000-dev-ed.scratch.my.salesforce.com/lightning/page/home"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Url.getOrgDomainUrl().getHost().endsWith('.my.salesforce.com') = true"
+    }
+  ],
+  "exception": null
+}

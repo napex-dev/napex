@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "&lt;tag attr=&quot;A &amp; B&quot;&gt;O&apos;Brien&lt;/tag&gt;"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "&amp;amp; &amp;#65; &amp;unknown;"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Æøå é € 中文 😀"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a\tb\nc\nd"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "[]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Id to String 001000000000001AAA 001000000000001AAA 001000000000001"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "1 true true true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "2 true true true true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "3 true true true true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "4 false true true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "5 true true true true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "6 false false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "a1 passes"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "a2 passes"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "equalsIgnoreCase false compare true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "boxed list false false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "set true true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "list true true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map found found"
+    }
+  ],
+  "exception": null
+}

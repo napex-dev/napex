@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(F/mine/150.00/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(F/mine/150.00/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(F/big 150/150.00/null/false) old=(F/mine/150.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(F/big 150/150.00/null/false) old=(F/mine/150.00/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- insert meeting the formula"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=big 150"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(F/mine/200.00/null/false) old=(F/big 150/150.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(F/mine/200.00/null/false) old=(F/big 150/150.00/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- update, still meeting it"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=mine"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(F/mine/50.00/null/false) old=(F/mine/200.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(F/mine/50.00/null/false) old=(F/mine/200.00/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- update to stop meeting it"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=mine"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(F/mine/300.00/null/false) old=(F/mine/50.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(F/mine/300.00/null/false) old=(F/mine/50.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE new=(F/big 300/300.00/null/false) old=(F/mine/50.00/null/false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE new=(F/big 300/300.00/null/false) old=(F/mine/50.00/null/false)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- update to meet it again"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=4 stored=big 300"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(F/mine/10.00/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(F/mine/10.00/null/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- insert not meeting it"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=mine"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(F/mine/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(F/mine/null/null/false) old=null"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- insert with a blank amount"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "result runs=2 stored=mine"
+    }
+  ],
+  "exception": null
+}

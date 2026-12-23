@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "modified kept true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "members 0 tasks 0 roles 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "back members 1 tasks 1 roles 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "with the opportunity roles 0"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "System.DmlException: Delete failed. First exception on row 0 with id <id>; first error: DELETE_FAILED, Your attempt to delete caller could not be completed because it is associated with the following cases.: <number>\n: []"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "System.DmlException: Delete failed. First exception on row 0 with id <id>; first error: DELETE_FAILED, Your attempt to delete held could not be completed because it is associated with the following cases.: <number>\n: []"
+    }
+  ],
+  "exception": null
+}

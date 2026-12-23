@@ -1,0 +1,12 @@
+<template>
+    <ul class="slds-has-dividers_bottom-space">
+        <template for:each={contacts} for:item="contact">
+            <li key={contact.Id} class="slds-item row">
+                <span class="badge">{contact.initials}</span>
+                <span>{contact.Name}</span>
+                <span class="title">{contact.Title}</span>
+            </li>
+        </template>
+    </ul>
+    <template lwc:if={error}><p class="slds-text-color_error">{error}</p></template>
+</template>

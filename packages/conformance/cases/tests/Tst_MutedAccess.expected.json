@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "groupMutedAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: custom false | object true/true/true/true | query 0 | update INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY",
+      "stackTrace": "External entry point\nClass.Tst_MutedAccess.report: line 41, column 1\nClass.Tst_MutedAccess.groupMutedAlone: line 47, column 1"
+    },
+    {
+      "name": "groupMutedAndMemberDirectly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: custom true | object true/true/true/true | query 1 | update ok",
+      "stackTrace": "External entry point\nClass.Tst_MutedAccess.report: line 41, column 1\nClass.Tst_MutedAccess.groupMutedAndMemberDirectly: line 53, column 1"
+    },
+    {
+      "name": "groupMutedAndUnmutedGroup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: custom true | object true/true/true/true | query 1 | update ok",
+      "stackTrace": "External entry point\nClass.Tst_MutedAccess.report: line 41, column 1\nClass.Tst_MutedAccess.groupMutedAndUnmutedGroup: line 59, column 1"
+    },
+    {
+      "name": "ownSetOfTheMutedGroupDirectly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: custom false | object true/true/true/true | query 0 | update INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY",
+      "stackTrace": "External entry point\nClass.Tst_MutedAccess.report: line 41, column 1\nClass.Tst_MutedAccess.ownSetOfTheMutedGroupDirectly: line 80, column 1"
+    },
+    {
+      "name": "rowsOfTheMutedPermission",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: granted Sb_GroupUnmutedRec/Group/CustomPermission, Sb_MuteMember/Regular/CustomPermission, null/null/CustomPermission | count by permission 3 | rows by permission 3 | rows with the parent name 3 | muting set rows 1 | own muted set rows 0 | own unmuted set rows 1 | object rows Sb_GroupMuteRec true/false/false | object rows Sb_GroupUnmutedRec true/true/true",
+      "stackTrace": "External entry point\nClass.Tst_MutedAccess.rowsOfTheMutedPermission: line 106, column 1"
+    },
+    {
+      "name": "unmutedGroupAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: custom true | object true/true/true/true | query 1 | update ok",
+      "stackTrace": "External entry point\nClass.Tst_MutedAccess.report: line 41, column 1\nClass.Tst_MutedAccess.unmutedGroupAlone: line 65, column 1"
+    }
+  ]
+}

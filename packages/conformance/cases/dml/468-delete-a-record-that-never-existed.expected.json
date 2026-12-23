@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false id set INVALID_CROSS_REFERENCE_KEY invalid cross reference id ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true id set"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "System.DmlException: Delete failed. First exception on row 0 with id <id>; first error: INVALID_CROSS_REFERENCE_KEY, invalid cross reference id: []"
+    }
+  ],
+  "exception": null
+}

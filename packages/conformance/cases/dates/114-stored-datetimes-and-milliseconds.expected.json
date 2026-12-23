@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "memory 123"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "after insert 123 created in memory true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "field 0 == false 1600000000000"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "stamps 0 0 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "where 1 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "account stamps 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "json \"2020-09-13T12:26:40.000Z\""
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "user 0"
+    }
+  ],
+  "exception": null
+}

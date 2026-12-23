@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "siteRowsInATest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: domainSite 1 | site 1 | domain 2 | first Sb_Site /sbsite demo-app-0000-dev-ed.scratch.my.salesforce-sites.com | byName 0 | sites (Sb_Site/Visualforce/Active/sbsite)",
+      "stackTrace": "External entry point\nClass.Tst_SiteRows.siteRowsInATest: line 18, column 1"
+    }
+  ]
+}

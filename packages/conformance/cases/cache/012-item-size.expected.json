@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string 50000 ok 50000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string 100000 ok 100000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string 100001 ok 100001"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string 150000 ok 150000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "string 300000 ok 300000"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "list ok 20000"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "unserializable ok"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "fewerRowsThanTheShare",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 C1 / A1,A2\n2 C1 / A1\n3 A1,A2 / C1\n4 C1 /  / A1",
+      "stackTrace": "External entry point\nClass.Tst_SoslOverallLimitShapes.fewerRowsThanTheShare: line 28, column 1"
+    },
+    {
+      "name": "shapes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 C1 / A1\n2 C1,C2 / A1,A2\n3 C1,C2\n4 C1 / A1,A2\n5 A1 / \n6 C1,C2,C3 / A1,A2,A3\n7 C1,C2,C3 / A1,A2\n8 C1 / A1",
+      "stackTrace": "External entry point\nClass.Tst_SoslOverallLimitShapes.shapes: line 51, column 1"
+    }
+  ]
+}

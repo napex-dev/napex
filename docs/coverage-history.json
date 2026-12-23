@@ -1,0 +1,137 @@
+[
+  {
+    "at": "2026-12-18T23:59",
+    "commit": "b0b9cea",
+    "conformance": {
+      "cases": 324
+    }
+  },
+  {
+    "at": "2026-12-19T21:43",
+    "commit": "6a080db",
+    "conformance": {
+      "cases": 906
+    }
+  },
+  {
+    "at": "2026-12-20T01:38",
+    "commit": "f945905",
+    "conformance": {
+      "cases": 944,
+      "pass": 907,
+      "fail": 13,
+      "notImplemented": 24
+    }
+  },
+  {
+    "at": "2026-12-20T12:33",
+    "commit": "36fc4ff",
+    "conformance": {
+      "cases": 958,
+      "pass": 943,
+      "fail": 7,
+      "notImplemented": 8
+    }
+  },
+  {
+    "at": "2026-12-20T19:32",
+    "commit": "2cf4e6e",
+    "conformance": {
+      "cases": 986,
+      "pass": 966,
+      "fail": 8,
+      "notImplemented": 12
+    }
+  },
+  {
+    "at": "2026-12-20T20:06",
+    "commit": "284b0b8",
+    "conformance": {
+      "cases": 986,
+      "pass": 966,
+      "fail": 9,
+      "notImplemented": 11
+    }
+  },
+  {
+    "at": "2026-12-22T10:57",
+    "commit": "6b11d6b",
+    "conformance": {
+      "cases": 1471,
+      "pass": 1465,
+      "fail": 1,
+      "notImplemented": 5,
+      "documented": 0
+    },
+    "suites": {
+      "NPSP": {
+        "url": "https://github.com/SalesforceFoundation/NPSP",
+        "methods": 3999,
+        "pass": 3211,
+        "fail": 546,
+        "notImplemented": 242
+      },
+      "EDA": {
+        "url": "https://github.com/SalesforceFoundation/EDA",
+        "methods": 2392,
+        "pass": 2305,
+        "fail": 74,
+        "notImplemented": 13
+      },
+      "Nebula Logger": {
+        "url": "https://github.com/jongpie/NebulaLogger",
+        "methods": 1449,
+        "pass": 1447,
+        "fail": 1,
+        "notImplemented": 1
+      },
+      "DLRS": {
+        "url": "https://github.com/SFDO-Community/declarative-lookup-rollup-summaries",
+        "methods": 863,
+        "pass": 857,
+        "fail": 5,
+        "notImplemented": 1
+      },
+      "fflib-apex-mocks": {
+        "url": "https://github.com/apex-enterprise-patterns/fflib-apex-mocks",
+        "methods": 484,
+        "pass": 484,
+        "fail": 0,
+        "notImplemented": 0
+      },
+      "Trigger Actions Framework": {
+        "url": "https://github.com/mitchspano/trigger-actions-framework",
+        "methods": 172,
+        "pass": 172,
+        "fail": 0,
+        "notImplemented": 0
+      },
+      "SObject Fabricator": {
+        "url": "https://github.com/mattaddy/SObjectFabricator",
+        "methods": 124,
+        "pass": 123,
+        "fail": 1,
+        "notImplemented": 0
+      },
+      "Apex Test Kit": {
+        "url": "https://github.com/apexfarm/ApexTestKit",
+        "methods": 87,
+        "pass": 87,
+        "fail": 0,
+        "notImplemented": 0
+      }
+    }
+  },
+  {
+    "at": "2026-12-23T16:16",
+    "commit": "59c02269",
+    "conformance": {
+      "cases": 1649,
+      "pass": 1639,
+      "fail": 5,
+      "notImplemented": 5,
+      "documented": 0
+    },
+    "suites": {}
+  }
+]

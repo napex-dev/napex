@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batchSeesStatics",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: (start count 1, execute count 2, finish count 3) flag true",
+      "stackTrace": "Class.Tst_NpspJobStatics.batchSeesStatics: line 70, column 1"
+    },
+    {
+      "name": "changedAfterEnqueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: job flag false name after enqueue seen {after, before} then flag false name job seen {after, before, job}",
+      "stackTrace": "Class.Tst_NpspJobStatics.report: line 18, column 1\nClass.Tst_NpspJobStatics.changedAfterEnqueue: line 32, column 1"
+    },
+    {
+      "name": "clearedAfterEnqueue",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: job flag false name initial seen {} then flag false name job seen {job}",
+      "stackTrace": "Class.Tst_NpspJobStatics.report: line 18, column 1\nClass.Tst_NpspJobStatics.clearedAfterEnqueue: line 42, column 1"
+    },
+    {
+      "name": "futureSeesStatics",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: future flag false name after call then flag false name after call seen {}",
+      "stackTrace": "Class.Tst_NpspJobStatics.report: line 18, column 1\nClass.Tst_NpspJobStatics.futureSeesStatics: line 54, column 1"
+    }
+  ]
+}

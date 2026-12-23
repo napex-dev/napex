@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 1,
+      "level": "DEBUG",
+      "message": "B ok"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "C ok"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "D System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "E System.HandledException The daily limit for the org would be exceeded by this request"
+    }
+  ],
+  "exception": null
+}

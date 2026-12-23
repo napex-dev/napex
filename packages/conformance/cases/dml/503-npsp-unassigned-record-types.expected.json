@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtBare__c Sb_BareA master=false available=false active=true default=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtBare__c Sb_BareB master=false available=false active=true default=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtBare__c Master master=true available=true active=true default=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtLone__c Sb_LoneOnly master=false available=false active=true default=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtLone__c Master master=true available=true active=true default=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtOne__c Sb_RtOnly master=false available=true active=true default=false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Sb_RtOne__c Master master=true available=true active=true default=true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 omitted true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "2 null true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "3 named false INVALID_CROSS_REFERENCE_KEY | Record Type ID: this ID value isn't valid for the user: <id> | (RecordTypeId)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "4 master false INVALID_CROSS_REFERENCE_KEY | Record Type ID: this ID value isn't valid for the user: <id> | (RecordTypeId)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "5 omitted true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "6 null true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "7 named false INVALID_CROSS_REFERENCE_KEY | Record Type ID: this ID value isn't valid for the user: <id> | (RecordTypeId)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1 omitted stored null null id true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2 null stored null null id true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5 omitted stored null null id true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 null stored null null id true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "sobject default null"
+    }
+  ],
+  "exception": null
+}

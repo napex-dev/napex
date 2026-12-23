@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Public read only sharing, so it has a Sb_Readonly__Share object (cases/dml/314). No other case uses it.</description>
+    <externalSharingModel>Read</externalSharingModel>
+    <label>Sb Readonly</label>
+    <pluralLabel>Sb Readonlys</pluralLabel>
+    <nameField>
+        <label>Sb Readonly Name</label>
+        <type>Text</type>
+    </nameField>
+    <sharingModel>Read</sharingModel>
+</CustomObject>

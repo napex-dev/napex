@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "rule Standard_Account_Duplicate_Rule | Account | Standard Account Duplicate Rule | true | null | null | null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "rule Standard_Contact_Duplicate_Rule | Contact | Standard Contact Duplicate Rule | true | null | null | null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "rule Standard_Lead_Duplicate_Rule | Lead | Standard Lead Duplicate Rule | true | null | null | null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "rule Standard_Rule_for_Contacts_with_Duplicate_Leads | Contact | Standard Rule for Contacts with Duplicate Leads | false | null | null | null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "rule Standard_Rule_for_Leads_with_Duplicate_Contacts | Lead | Standard Rule for Leads with Duplicate Contacts | false | null | null | null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "first contact rule Standard_Contact_Duplicate_Rule 0Bm"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "match Standard_Account_Match_Rule_v1_0 | Account | Standard Account Matching Rule v1.0 | Active | null | en_US | null | null | FuzzyMatchEngine | Matching rule for account records."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "match Standard_Contact_Match_Rule_v1_1 | Contact | Standard Contact Matching Rule v1.1 | Active | null | en_US | null | null | FuzzyMatchEngine | Matching rule for contact records."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "match Standard_Lead_Match_Rule_v1_0 | Lead | Standard Lead Matching Rule v1.0 | Active | null | en_US | null | null | FuzzyMatchEngine | Matching rule for lead records."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "set 0GK"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "set name shape DRS-9999999999 count 0 rule Standard_Contact_Duplicate_Rule Contact"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "item 0GL name shape DRI-9999999999"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "count 3 items 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "has Lead Sbdrs Lead"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "has Contact Sbdrs One"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "has Contact Sbdrs Two"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "grouped contacts 2 of 3 true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "by record Contact named true"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DuplicateRecordSet false REQUIRED_FIELD_MISSING | Specify a value for the Duplicate Rule ID field. | ()"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DuplicateRecordItem false REQUIRED_FIELD_MISSING | Required fields are missing: [DuplicateRecordSetId] | (DuplicateRecordSetId)"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DuplicateRecordItem false REQUIRED_FIELD_MISSING | Required fields are missing: [RecordId] | (RecordId)"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DuplicateRecordItem false DUPLICATE_VALUE | Already exists in this duplicate record set as 0GLHF0000003KDV4A2. | (RecordId)"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "count after a second item of a record 3"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "after deleting the lead count 2 items 2"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "after deleting an item count 1"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "after deleting the set items 0"
+    }
+  ],
+  "exception": null
+}

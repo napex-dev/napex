@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "object<-string true"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "string<-object false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "string<-string true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "integer<-long false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "long<-integer true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "decimal<-integer true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "sobject<-account true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "account<-sobject false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "account<-contact false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "base<-child true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "child<-base false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "marker<-child true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "child<-marker false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "object<-child true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list-object<-list-string true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "list-string<-list-object false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "list-string<-list-string true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "object<-list true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "list<-set false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

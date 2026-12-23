@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "inserted variable Total null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "inserted variable Children null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "inserted variable has field false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "queried empty 0.00 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "queried variable after child insert 0.00 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "inserted variable after child insert null null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "re-queried 8.00 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "earlier variable still 0.00 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: Sb_Parent__c.Total__c"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "bare isSet false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "after update of stale variable 0.00 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "(Sb_Parent__c:{Total__c=8.00, Children__c=1, Id=a04HF000001SnGXYA0})"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "get 8.00 1"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "getPopulatedFieldsAsMap 8.00"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "clone 8.00 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Sb_Parent__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Parent__c/a04HF000001SnGXYA0\"},\"Id\":\"a04HF000001SnGXYA0\",\"Total__c\":8.00,\"Children__c\":1}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "deserialized 99.0 3.0"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Field Total__c is not editable"
+    }
+  ],
+  "exception": null
+}

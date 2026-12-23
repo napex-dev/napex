@@ -1,0 +1,11 @@
+Savepoint sbSp = Database.setSavepoint();
+List<String> out = new List<String>();
+Integer dmlBefore = Limits.getDmlStatements();
+Flow.Interview.Sb_Sub_Parent interview = new Flow.Interview.Sb_Sub_Parent(new Map<String, Object>{ 'vNote' => 'via-subflow' });
+interview.start();
+out.add('A output ' + interview.getVariableValue('vBack'));
+out.add('B typed output ' + interview.vBack);
+out.add('C subflow task rows ' + [SELECT COUNT() FROM Task WHERE Subject = 'via-subflow']);
+out.add('D dml ' + (Limits.getDmlStatements() - dmlBefore));
+for (String s : out) System.debug(s);
+Database.rollback(sbSp);

@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "literal name Flow.Interview.Sb_Make_Trig"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "literal string Flow.Interview.Sb_Make_Trig"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "base name Flow.Interview"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "base equal false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "forName Flow.Interview.Sb_Make_Trig System.TypeException: The configuration of your org has changed, please reload the page.  Missing dependent object: Class: Flow.Interview.Sb_Make_Trig"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "forName flow.interview.sb_make_trig System.TypeException: The configuration of your org has changed, please reload the page.  Missing dependent object: Class: Flow.interview.sb_make_trig"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "forName Flow.Interview null false name Flow.Interview equal false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "instance of Flow.Interview true"
+    }
+  ],
+  "exception": null
+}

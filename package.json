@@ -1,6 +1,6 @@
 {
   "name": "napex",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Run Apex tests and preview Lightning web components on your own machine. No org, no deploy.",
   "keywords": [
     "salesforce",
@@ -49,6 +49,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "@types/pako": "^1.0.7",
     "es-module-lexer": "^2.3.2",
     "husky": "^9.1.7",
     "tsx": "^4.23.16",

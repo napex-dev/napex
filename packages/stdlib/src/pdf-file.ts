@@ -1,7 +1,7 @@
 // Writes the file of a Blob.toPdf object by object as the org's library does, so that its size and structure are the org's (cases encoding/022 to 028).
 
 import { randomBytes } from 'node:crypto';
-import { deflateSync } from 'node:zlib';
+import pako from 'pako';
 import { DOT, type PdfLayout, type PdfLine } from './pdf-layout.ts';
 
 /** What the org's files name as their maker. */
@@ -53,7 +53,8 @@ export function writePdf({ pages, asInTheOrg }: PdfLayout, now: number): Uint8Ar
   for (const lines of pages) {
     if (lines.length) font ??= number();
     const content = number();
-    const deflated = deflateSync(latin1(contentOf(lines)));
+    // Not node:zlib: its bytes, and so the size of the file, depend on how Node was built. pako 1 gives the org's on every machine.
+    const deflated = Buffer.from(pako.deflate(latin1(contentOf(lines))));
     offsets[content] = length;
     write(latin1(`${content} 0 obj <</Filter/FlateDecode/Length ${deflated.length}>>stream\n`));
     write(deflated);

@@ -8,6 +8,7 @@
   "exports": "./src/index.ts",
   "dependencies": {
     "@napex/formula": "*",
-    "@napex/plugin-api": "*"
+    "@napex/plugin-api": "*",
+    "pako": "1.0.11"
   }
 }

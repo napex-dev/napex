@@ -1,7 +1,10 @@
+# A pull request gets one quick pass: Linux on one Node version, and nothing when only Markdown changed. The other Node
+# version, Windows and the browser run after the merge, on main, where nobody waits for them; a release runs the checks again.
 name: CI
 
 on:
   pull_request:
+    paths-ignore: ["**/*.md"]
   push:
     branches: [main]
 
@@ -16,9 +19,12 @@ concurrency:
 jobs:
   linux:
     uses: ./.github/workflows/checks.yml
+    with:
+      node-versions: ${{ github.event_name == 'pull_request' && '[24]' || '[24, 26]' }}
 
   browser:
     name: linux / preview in a browser
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,4 +40,5 @@ jobs:
       - run: npm run test:browser
 
   windows:
+    if: github.event_name == 'push'
     uses: ./.github/workflows/windows.yml

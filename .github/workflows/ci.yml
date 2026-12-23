@@ -1,10 +1,10 @@
-# A pull request gets one quick pass: Linux on one Node version, and nothing when only Markdown changed. The other Node
-# version, Windows and the browser run after the merge, on main, where nobody waits for them; a release runs the checks again.
+# A pull request gets one quick pass: Linux on one Node version, and no checks when only documentation changed. The other
+# Node version, Windows and the browser run after the merge, on main, where nobody waits for them; a release runs the
+# checks again. The ruleset of main requires the one check "CI passed", which reports on every pull request.
 name: CI
 
 on:
   pull_request:
-    paths-ignore: ["**/*.md"]
   push:
     branches: [main]
 
@@ -17,10 +17,55 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Not a paths filter on the trigger: a workflow that never starts leaves its required check waiting forever.
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # The merge commit of the pull request and its parents: the first one is main.
+          fetch-depth: 2
+      # Anything not listed here runs the checks. README.md and docs/assets are not: they ship in the npm package.
+      - id: diff
+        env:
+          DOCS: ^(docs/.*\.(md|json)|CLAUDE\.md|CONTRIBUTING\.md|GLOSSARY\.md)$
+        run: |
+          code=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            echo "$files"
+            if ! grep -qvE "$DOCS" <<< "$files"; then code=false; fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   linux:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     uses: ./.github/workflows/checks.yml
     with:
       node-versions: ${{ github.event_name == 'pull_request' && '[24]' || '[24, 26]' }}
+
+  passed:
+    name: CI passed
+    needs: [changes, linux]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: The checks passed, or only documentation changed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          LINUX: ${{ needs.linux.result }}
+        run: |
+          echo "changes: $CHANGES, code: $CODE, linux: $LINUX"
+          [ "$CHANGES" = success ]
+          [ "$LINUX" = success ] || { [ "$CODE" = false ] && [ "$LINUX" = skipped ]; }
 
   browser:
     name: linux / preview in a browser

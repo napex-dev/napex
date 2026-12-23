@@ -109,4 +109,4 @@ Never commit code, class names or data from a real customer org ([ADR 0003](docs
 
 - Keep one concern per pull request.
 - Say which conformance cases the change adds or fixes.
-- `npm run typecheck`, `npm test`, `npm run check:structure` and `npm run check:conformance` must be green. The commit hook runs the typecheck and the structure check. CI runs all four on Linux with Node 24 for a pull request, unless it changes only Markdown, and adds Node 26, Windows and the browser tests on `main`.
+- `npm run typecheck`, `npm test`, `npm run check:structure` and `npm run check:conformance` must be green. The commit hook runs the typecheck and the structure check. CI runs all four on Linux with Node 24 for a pull request, unless it changes only documentation (the list is in [ci.yml](.github/workflows/ci.yml)), and adds Node 26, Windows and the browser tests on `main`. A pull request merges once its `CI passed` check is green.

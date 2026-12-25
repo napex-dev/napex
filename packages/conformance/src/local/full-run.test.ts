@@ -26,7 +26,7 @@ afterEach(async () => {
 });
 
 function start(args: string[]) {
-  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, HOME: home, FORCE_COLOR: '0' } });
+  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, HOME: home, USERPROFILE: home, FORCE_COLOR: '0' } });
   let output = '';
   const collect = (chunk: Buffer) => (output += chunk.toString());
   child.stdout.on('data', collect);

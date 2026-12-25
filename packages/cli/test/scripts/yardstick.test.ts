@@ -55,7 +55,7 @@ function yardstick() {
   };
 }
 
-describe('the yardstick', () => {
+describe.skipIf(process.platform === 'win32')('the yardstick (skipped on Windows, which cannot start bin/napex)', () => {
   it('passes when both checkouts answer alike, and says how sure each time is', () => {
     const r = yardstick().run();
     expect(r.stdout).toContain('NebulaLogger: passes 2 -> 2, lost 0, gained 0');
@@ -111,7 +111,9 @@ describe('the yardstick', () => {
     write(y.against, { 'answers/conformance.json': JSON.stringify({ summary: {}, failures: [] }), 'answers/conformance.txt': ' ✓ dml/001.apex  3 ms\n ✓ dml/002.apex\n' });
     expect(y.run().stdout).toContain('cases: passes 2 -> 2, lost 0, gained 0');
   });
+});
 
+describe('the yardstick without its checkouts', () => {
   it('cannot judge without a checkout to compare against', () => {
     const r = runScript('yardstick.mjs', tmpdir(), '--root', tmpdir());
     expect(r.stderr).toContain('--against <checkout>');

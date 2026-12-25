@@ -1,11 +1,11 @@
 // The test run: a worker keeps its modules between files for speed; a file that mocks a module, sets the environment or fakes the clock runs alone.
 import { globSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { defineConfig } from "vitest/config";
 
 const tests = "packages/**/*.test.ts";
-const alone = globSync(tests, { exclude: ["**/node_modules"] }).filter((file) => /vi\.(do)?mock\(|vi\.stubEnv|vi\.useFakeTimers|vi\.spyOn\(Date|process\.env\.\w+ =[^=]/.test(readFileSync(file, "utf8")));
+const alone = globSync(tests, { exclude: ["**/node_modules"] }).map((file) => file.replaceAll(sep, "/")).filter((file) => /vi\.(do)?mock\(|vi\.stubEnv|vi\.useFakeTimers|vi\.spyOn\(Date|process\.env\.\w+ =[^=]/.test(readFileSync(file, "utf8")));
 
 export default defineConfig({
   test: {

@@ -18,7 +18,7 @@ async function holding(key: string) {
   const module = pathToFileURL(join(import.meta.dirname, 'machine-lock.ts')).href;
   const script = `
     const { withMachineLock } = await import(${JSON.stringify(module)});
-    await withMachineLock(${JSON.stringify(key)}, () => new Promise(() => { console.log('held'); setInterval(() => {}, 1000); }), { dir: ${JSON.stringify(dir)} });
+    await withMachineLock(${JSON.stringify(key)}, () => new Promise((done) => { console.log('held'); setInterval(() => done, 1000); }), { dir: ${JSON.stringify(dir)} });
   `;
   const child = spawn(process.execPath, ['--input-type=module', '-e', script], { stdio: ['ignore', 'pipe', 'inherit'] });
   await once(child.stdout, 'data');

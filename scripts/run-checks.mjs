@@ -12,7 +12,7 @@ const checks = Object.keys(scripts).filter((name) => name === "typecheck" || (na
 
 const run = (name) =>
   new Promise((done) => {
-    const child = spawn("npm", ["run", "--silent", name], { cwd: root, shell: process.platform === "win32" });
+    const child = spawn(`npm run --silent ${name}`, { cwd: root, shell: true });
     let output = "";
     child.stdout.on("data", (chunk) => (output += chunk));
     child.stderr.on("data", (chunk) => (output += chunk));

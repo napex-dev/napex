@@ -1,6 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { projectFolder as sfdx } from '../../test/project-folder.ts';
 import { checkProject, findGaps, type CheckReport } from './index.ts';
@@ -94,7 +94,7 @@ describe('napex check', () => {
     });
     const r = await check(dir);
     expect(r.files).toBe(3);
-    expect([...new Set(r.problems.map((p) => `${p.loc.file.split('/').pop()}:${p.loc.line}`))].sort()).toEqual(['Bad.cls:1', 'T.trigger:1']);
+    expect([...new Set(r.problems.map((p) => `${basename(p.loc.file)}:${p.loc.line}`))].sort()).toEqual(['Bad.cls:1', 'T.trigger:1']);
   });
 
   it('neither overwrites nor removes a file it did not write', async () => {

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL BEFORE_UPDATE (Sbheld roll sum 0.00>0.00 kids 0>0 big 0>0)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID BEFORE_INSERT ()"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "KID AFTER_INSERT ()"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "child SELF_REFERENCE_FROM_TRIGGER Object (id = the row) is currently in trigger Dml_RollHeldTrg, therefore it cannot recursively update itself"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ROLL AFTER_UPDATE (Sbheld roll sum 0.00>0.00 kids 0>0 big 0>0)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "outer saved"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "stored 0 outer"
+    }
+  ],
+  "exception": null
+}

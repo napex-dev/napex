@@ -1,0 +1,70 @@
+<template>
+    <template lwc:if={showPicker}>
+        <lightning-record-picker
+            label="Account"
+            object-api-name="Account"
+            filter={filter}
+            onchange={picked}
+            onready={picked}
+            onerror={picked}
+        ></lightning-record-picker>
+    </template>
+    <template lwc:if={plainSearch}>
+        <lightning-record-picker label="plainSearch" object-api-name="Account" onerror={failed}></lightning-record-picker>
+    </template>
+    <template lwc:if={matchingSearch}>
+        <lightning-record-picker label="matchingSearch" object-api-name="Account" matching-info={matching} display-info={display} onerror={failed}></lightning-record-picker>
+    </template>
+    <template lwc:if={wrongObject}>
+        <lightning-record-picker label="wrongObject" object-api-name="Sb_Nope__c" onready={failed} onerror={failed}></lightning-record-picker>
+    </template>
+    <template lwc:if={wrongDisplayField}>
+        <lightning-record-picker label="wrongDisplayField" object-api-name="Account" display-info={noDisplay} onready={failed} onerror={failed}></lightning-record-picker>
+    </template>
+    <template lwc:if={wrongMatchingField}>
+        <lightning-record-picker label="wrongMatchingField" object-api-name="Account" matching-info={noMatching} onready={failed} onerror={failed}></lightning-record-picker>
+    </template>
+    <template lwc:if={showEdit}>
+        <lightning-record-edit-form
+            object-api-name="Sb_UiData__c"
+            onload={formed}
+            onsubmit={formed}
+            onsuccess={formed}
+            onerror={formed}
+        >
+            <lightning-input-field data-id="name" field-name="Name" onchange={fielded}></lightning-input-field>
+            <lightning-input-field data-id="whole" field-name="Whole__c" onchange={fielded}></lightning-input-field>
+            <lightning-input-field data-id="kind" field-name="Kind__c" onchange={fielded}></lightning-input-field>
+            <lightning-input-field data-id="yes" field-name="Yes__c" onchange={fielded}></lightning-input-field>
+        </lightning-record-edit-form>
+    </template>
+    <template lwc:if={showView}>
+        <lightning-record-view-form object-api-name="Sb_UiData__c" record-id={dataId}>
+            <div data-text="day"><lightning-output-field field-name="Day__c"></lightning-output-field></div>
+            <div data-text="stamp"><lightning-output-field field-name="Stamp__c"></lightning-output-field></div>
+            <div data-text="time"><lightning-output-field field-name="At__c"></lightning-output-field></div>
+            <div data-text="money"><lightning-output-field field-name="Money__c"></lightning-output-field></div>
+            <div data-text="ratio"><lightning-output-field field-name="Ratio__c"></lightning-output-field></div>
+            <div data-text="amount"><lightning-output-field field-name="Amount__c"></lightning-output-field></div>
+        </lightning-record-view-form>
+    </template>
+    <template lwc:if={showRecordForm}>
+        <lightning-record-form
+            object-api-name="Sb_UiData__c"
+            record-id={dataId}
+            fields={formFields}
+            onload={formed}
+            onsubmit={formed}
+            onsuccess={formed}
+            oncancel={formed}
+            onerror={formed}
+        ></lightning-record-form>
+    </template>
+    <button data-next onclick={next}>next</button>
+    <template lwc:if={step}>
+        <pre data-step data-turn={turn}>{step}</pre>
+    </template>
+    <template lwc:if={report}>
+        <pre data-report>{report}</pre>
+    </template>
+</template>

@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "convertedRecords",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: converted true account contact opportunity\nopportunity deleted true account contact opportunity\ncontact deleted true account contact opportunity\naccount deleted true account contact opportunity\nfiltered 1",
+      "stackTrace": "Class.Tst_S88Deletes.convertedRecords: line 47, column 1"
+    },
+    {
+      "name": "merged",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: after merge master\nafter delete master\nafter undelete master\nafter emptying master",
+      "stackTrace": "Class.Tst_S88Deletes.merged: line 23, column 1"
+    },
+    {
+      "name": "undeletedContact",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: contact deleted contact null roles (first false true)\ncontact undeleted contact null roles (first false false)",
+      "stackTrace": "Class.Tst_S88Deletes.undeletedContact: line 99, column 1"
+    },
+    {
+      "name": "undeletedRoles",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: made contact first roles (first true false)\nrole deleted contact null roles (first false true)\nrole undeleted false [CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Entity type is not undeletable | ()] contact null roles (first false true)\ndeleted again false\nother primary true contact second roles (first false true) (second true false)\nold undeleted beside it false [CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Entity type is not undeletable | ()] contact second roles (first false true) (second true false)\nopportunity deleted contact null roles (first false true) (second false true)\nopportunity undeleted contact null roles (first false true) (second false false)",
+      "stackTrace": "Class.Tst_S88Deletes.undeletedRoles: line 85, column 1"
+    }
+  ]
+}

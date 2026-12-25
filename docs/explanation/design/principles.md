@@ -10,26 +10,25 @@ A native class does what the org does, or it stops with `not implemented`. A run
 
 The one exception is `Blob.toPdf` of markup beyond plain text, whose file has the text without the org's layout and [says so in the file](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
 
-## Who decides an open question
+## Recording or Gap
 
-In this order:
+New behaviour has a recording, or it stops with a Gap. An agent or person who does not know what the org does records it, or raises the Gap. Documentation tells what to record and is not evidence: not for a value, an exception type, a message, null or an order. Neither is memory, or a judgment of what the org would likely do. A recording wins over every other source, also when the org's behaviour looks wrong, or when an issue or a design page says otherwise.
 
-1. A recording that exists. It wins over every other source, also when the org's behaviour looks wrong.
-2. Salesforce's documentation, where it states the behaviour (`napex docs`).
-3. A new recording, for what the documentation leaves open.
-4. Judgment, for what neither can show: pick what makes real suites behave as they do in an org.
+An answer that no recording backs is a guess, even where the documentation states it: one found later is recorded or becomes a Gap in the change that finds it.
 
-Behaviour from the documentation or from judgment names its source in the code, so a later recording can replace it. Whoever meets a question, agent or person, decides it by this order and writes the decision on the issue. `ready-for-human` is for work that needs a login, a purchase or a private org.
+The cost is accepted: a test or a whole suite may stop on a Gap where it passed before. A pass that rests on a guess says nothing about the org. Rejected: letting the documentation settle behaviour with its source named, and letting judgment pick what makes real suites pass.
+
+The preview follows the rule for data and outcomes: values, errors, statuses, access refusals and saves. An error message the org returns to a component is data. Its appearance is exempt: the wording of the interface, icons, layout and timing.
+
+The exceptions that stand are behaviour that says it is not the org's, or is no behaviour of the org: [machine values](#machine-values-report-0), managed packages as stubs, and the [marked PDF](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
+
+Open questions of design, which no org behaviour answers, are decided by whoever meets them and written on the issue. `ready-for-human` is for work that needs a login, a purchase or a private org.
 
 The yardsticks are whole suites: Nebula Logger, SOQL Lib and DML Lib should pass locally wherever they pass in an org.
 
-## Documented outcomes
-
-A script case that the documentation settles in full may have a `<name>.documented.json` instead of a recording. The check marks it `from the docs, not recorded`. It is a file of its own kind so that it is never taken for a recording, and recording the case deletes it. Error messages, exception types, null handling and ordering are rarely documented: record those.
-
 ## The docs index
 
-`napex docs build` downloads six of Salesforce's guides, converts them to Markdown and indexes every class, member and heading. Lookup is by name and then by words. `not documented` is an answer: it says what to record. The index lives in the user cache, shared by every worktree, and is never committed, because the guides are Salesforce's copyright.
+`napex docs build` downloads six of Salesforce's guides, converts them to Markdown and indexes every class, member and heading. Lookup is by name and then by words. It is a way to find what to record: what a page states, and what it leaves out, both go into cases. The index lives in the user cache, shared by every worktree, and is never committed, because the guides are Salesforce's copyright.
 
 ## Machine values report 0
 
@@ -37,13 +36,13 @@ A script case that the documentation settles in full may have a `<name>.document
 
 ## The recorder calls the org directly
 
-`conformance record` asks `sf` for the address and token once, then calls the org's APIs itself, because each start of `sf` costs seconds. It deploys classes only when the org holds other ones, and asks the org rather than a note on disk, since several people share the scratch orgs. The token stays in the process. Cases are recorded one at a time: they commit records and rely on the clean-up after them.
+`conformance record` asks `sf` for the address and token once, then calls the org's APIs itself, because each start of `sf` costs seconds. It deploys classes only when the org holds other ones, and asks the org rather than a note on disk, since several people share the scratch orgs. The token stays in the process. Cases are recorded one at a time: they commit records and rely on the clean-up after them. For the same reason recording runs take turns through a lock per org, shared by every worktree of a machine, so any agent may record, and runs in different orgs go on side by side. A run that names no org takes a free one of the pool of default orgs. The system takes the lock back from a run that dies. A lock file with a process id was rejected: two runs that both find its holder dead can both take it.
 
 Changing the recorder's debug level changes every recording.
 
 ## Evidence from outside the recorder
 
-Sending from an org-wide email address rests on one real send in a sandbox: it succeeds and counts as one email invocation. A unit test in `packages/runtime/test/email.test.ts` pins it. An org-wide address together with `setSenderDisplayName` is a Gap.
+Sending from an org-wide email address rests on one real send in a sandbox: it succeeds and counts as one email invocation. A unit test in `packages/org/src/saving/email/email.test.ts` pins it. An org-wide address together with `setSenderDisplayName` is a Gap.
 
 ## Private code stays out
 

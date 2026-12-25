@@ -7,7 +7,7 @@
   "license": "Apache-2.0",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@napex/mirror": "*",
-    "@napex/plugin-api": "*"
+    "@napex/schema": "*",
+    "@napex/apex-model": "*"
   }
 }

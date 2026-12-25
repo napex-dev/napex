@@ -2,7 +2,7 @@
 
 ## One in-memory org per run
 
-DML saves to the run's **org store**, and SOQL reads it. The rules are platform behaviour, so they live in the standard library and not in the runtime. An embedded database was rejected: null order, picklist order, case-insensitive comparison and computed fields would be split between SQL and TypeScript.
+DML saves to the run's **org store**, and SOQL reads it. The rules are platform behaviour, so they live in `org` and not in the runtime. An embedded database was rejected: null order, picklist order, case-insensitive comparison and computed fields would be split between SQL and TypeScript.
 
 An Id is a String at run time: key prefix, `5B0`, a base-62 counter and the case-safe suffix. Counters never go back, so rolled-back records keep Ids that are not reused. Rows from seed data use `5B1`, the running user `5B2`. Recordings mask Ids by first appearance.
 
@@ -14,9 +14,11 @@ A mark names a version of the run layer, and a rollback undoes the steps since. 
 
 `rowsOf` returns the same array until a row of the object changes, so indexes are kept by that array.
 
-## The query engine is a plugin
+## Querying is one part behind one entry
 
-The runtime evaluates bind variables and hands a `Query` to the engine the standard library registers. A row prints its fields in SELECT order. Reading a field that was not selected throws, as in the org. Rows without ORDER BY come back in insert order, which the org does not promise.
+`org/querying` takes the org run, what only the caller knows (the `Querier`) and a parsed `Query`, and gives rows in named steps: validate, find rows, filter, group, sort, shape. SOQL, SOSL and ordering are its folders. The views the org computes are sources of rows listed in one place, `views/computed-views.ts`. The runtime reaches it through the engine that `apex-classes/database` registers, which shapes the rows as a List; flows and custom metadata call the entry.
+
+A row prints its fields in SELECT order. Reading a field that was not selected throws, as in the org. Rows without ORDER BY come back in insert order, which the org does not promise. Groups without ORDER BY come back in the order of their first row. The org's order follows neither the rows nor the values (case tests/Tst_Q90Group), so a test that needs one needs an ORDER BY.
 
 ## Seed data is CSV files the user exports
 

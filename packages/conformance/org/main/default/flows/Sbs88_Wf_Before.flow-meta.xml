@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <interviewLabel>Sbs88 Wf Before {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sbs88 Wf Before</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <formulas>
+        <name>Next_Amount</name>
+        <dataType>Number</dataType>
+        <expression>BLANKVALUE({!$Record.Amount__c}, 0) + 1</expression>
+        <scale>0</scale>
+    </formulas>
+    <recordUpdates>
+        <name>Set_Amount</name>
+        <label>Set Amount</label>
+        <locationX>176</locationX>
+        <locationY>135</locationY>
+        <inputAssignments>
+            <field>Amount__c</field>
+            <value>
+                <elementReference>Next_Amount</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Amount</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Sbs88 flow</stringValue>
+            </value>
+        </filters>
+        <object>Sb_Wf__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

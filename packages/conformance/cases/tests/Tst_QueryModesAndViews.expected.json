@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "activityListsOfAnotherUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 tasks 3 events 2 | 2 lists (open of admin, open of user, event of admin, private event of admin, closed of admin)",
+      "stackTrace": "External entry point\nClass.Tst_QueryModesAndViews.activityListsOfAnotherUser: line 102, column 1"
+    },
+    {
+      "name": "searchCounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: two clauses found 1 1 queries 0 rows 0 sosl 1 | dynamic queries 0 rows 0 sosl 1",
+      "stackTrace": "External entry point\nClass.Tst_QueryModesAndViews.searchCounts: line 75, column 1"
+    },
+    {
+      "name": "semiJoinCounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: semi-join found 1 queries 1 rows 1 sosl 0",
+      "stackTrace": "External entry point\nClass.Tst_QueryModesAndViews.semiJoinCounts: line 50, column 1"
+    },
+    {
+      "name": "semiJoinInSystemMode",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1 system plain 1 | 2 system semi-join 1 | 3 System.QueryException sObject type 'Account' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 4 System.QueryException sObject type 'Account' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 5 database system semi-join 1 | 6 System.QueryException sObject type 'Account' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names. | 7 system child 1",
+      "stackTrace": "External entry point\nClass.Tst_QueryModesAndViews.semiJoinInSystemMode: line 38, column 1"
+    }
+  ]
+}

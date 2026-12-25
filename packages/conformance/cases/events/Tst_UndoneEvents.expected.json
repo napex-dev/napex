@@ -1,0 +1,127 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "listOfTypesAllOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 2 immediate 0; before [] delivered [after Sbev bad, after Sbev good, imm Sbev bad, imm Sbev good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.listOfTypesAllOrNone: line 74, column 1"
+    },
+    {
+      "name": "listOfTypesPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 2 3 immediate 1; before [] delivered [after Sbev bad, after Sbev good, imm Sbev bad, imm Sbev good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.listOfTypesPartial: line 80, column 1"
+    },
+    {
+      "name": "partialAfterTriggerWork",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 3 4 immediate 1 queries 2 3 sosl 1; before [] delivered [after Sbev work bad, after Sbev work good, after Sbev work good, imm Sbev work bad, imm Sbev work good, imm Sbev work good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.partialAfterTriggerWork: line 162, column 1"
+    },
+    {
+      "name": "partialWithARowTriedAgain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 2 3 immediate 1; before [] delivered [after Sbev bad, after Sbev good, after Sbev good, imm Sbev bad, imm Sbev good, imm Sbev good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.partialWithARowTriedAgain: line 57, column 1"
+    },
+    {
+      "name": "partialWithEveryRowRefused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 1 immediate 0; before [] delivered [after Sbev bad, imm Sbev bad]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.partialWithEveryRowRefused: line 63, column 1"
+    },
+    {
+      "name": "publishedBeforeTheRefusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 2 2 immediate 1; before [] delivered [after Sbev bad, after Sbev earlier, imm Sbev bad, imm Sbev earlier]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.publishedBeforeTheRefusedDml: line 86, column 1"
+    },
+    {
+      "name": "refusedAfterEarlierWork",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 4 4 immediate 1 queries 2 3 sosl 1; before [] delivered [after Sbev work bad, after Sbev work good, imm Sbev work bad, imm Sbev work good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedAfterEarlierWork: line 168, column 1"
+    },
+    {
+      "name": "refusedAfterTriggerWork",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 1 immediate 0 queries 0 0 sosl 0; before [] delivered [after Sbev work bad, imm Sbev work bad]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedAfterTriggerWork: line 156, column 1"
+    },
+    {
+      "name": "refusedByAddError",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 1 immediate 0; before [] delivered [after Sbev bad, imm Sbev bad]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedByAddError: line 41, column 1"
+    },
+    {
+      "name": "refusedByTriggerException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 1 immediate 0; before [] delivered [after Sbev boom, imm Sbev boom]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedByTriggerException: line 46, column 1"
+    },
+    {
+      "name": "refusedConversion",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: false immediate 0; before [] delivered [after Sbev company, after Sbev lead, after Sbev lead, imm Sbev company, imm Sbev lead, imm Sbev lead]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedConversion: line 145, column 1"
+    },
+    {
+      "name": "refusedInAfterTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 1 immediate 0; before [] delivered [after Sbev late, imm Sbev late]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedInAfterTrigger: line 51, column 1"
+    },
+    {
+      "name": "refusedNestedInASavedOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: saved dml 3 3 immediate 1; before [] delivered [after Sbev inner bad, after Sbev outer, imm Sbev inner bad, imm Sbev outer]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.refusedNestedInASavedOne: line 91, column 1"
+    },
+    {
+      "name": "refusedThenStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 1 1 immediate 0; delivered [after Sbev bad, imm Sbev bad]",
+      "stackTrace": "Class.Tst_UndoneEvents.refusedThenStopTest: line 100, column 1"
+    },
+    {
+      "name": "rolledBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 3 1 immediate 1; before [] delivered [after Sbev direct, imm Sbev direct]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.rolledBack: line 108, column 1"
+    },
+    {
+      "name": "rolledBackDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 4 2 immediate 1; before [] delivered [after Sbev good, imm Sbev good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.rolledBackDml: line 116, column 1"
+    },
+    {
+      "name": "rolledBackInsideATrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 4 2 immediate 1; before [] delivered [after Sbev rolled, imm Sbev rolled]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.rolledBackInsideATrigger: line 122, column 1"
+    },
+    {
+      "name": "rolledBackThenStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 3 1 immediate 1; delivered [after Sbev direct, imm Sbev direct]",
+      "stackTrace": "Class.Tst_UndoneEvents.rolledBackThenStopTest: line 133, column 1"
+    },
+    {
+      "name": "saved",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 2 2 immediate 1; before [] delivered [after Sbev good, imm Sbev good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.saved: line 36, column 1"
+    },
+    {
+      "name": "savedAfterTriggerWork",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: dml 3 3 immediate 1 queries 2 3 sosl 1; before [] delivered [after Sbev work good, imm Sbev work good]",
+      "stackTrace": "Class.Tst_UndoneEvents.report: line 21, column 1\nClass.Tst_UndoneEvents.savedAfterTriggerWork: line 151, column 1"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "about": "updateRecord of a Contact: a compound name, an address and two lookups",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Contact",
+      "fields": {
+        "LastName": "Sb One",
+        "AccountId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "Title": "Sb"
+        }
+      }
+    }
+  }
+}

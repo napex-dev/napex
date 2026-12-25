@@ -1,0 +1,121 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortedAfterTheSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran (Sbja ran aborted) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja job)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedAfterTheSavepoint: line 179, column 1"
+    },
+    {
+      "name": "abortedAfterTheSavepointThenSameName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.AsyncException The Apex job named \"Sbja job\" is already scheduled for execution. limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran (Sbja ran aborted) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja job)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedAfterTheSavepointThenSameName: line 198, column 1"
+    },
+    {
+      "name": "abortedBatchAfterTheSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 jobs (Sb_UndoBatch Queued) crons () | ran (Sbja ran aborted) () limits 0 0 jobs (Sb_UndoBatch Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedBatchAfterTheSavepoint: line 208, column 1"
+    },
+    {
+      "name": "abortedBatchInARefusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 jobs (Sb_UndoBatch Queued) crons () | ran (Sbja ran aborted) () limits 0 0 jobs (Sb_UndoBatch Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedBatchInARefusedDml: line 232, column 1"
+    },
+    {
+      "name": "abortedInARefusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran (Sbja ran aborted) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja job)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedInARefusedDml: line 225, column 1"
+    },
+    {
+      "name": "abortedQueueableAfterTheSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 1 jobs (Sb_JobRefusal Queued) crons () | ran () (aborted queueable) limits 0 0 jobs (Sb_JobRefusal Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedQueueableAfterTheSavepoint: line 218, column 1"
+    },
+    {
+      "name": "abortedQueueableInARefusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 1 jobs (Sb_JobRefusal Queued) crons () | ran () (aborted queueable) limits 0 0 jobs (Sb_JobRefusal Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.abortedQueueableInARefusedDml: line 239, column 1"
+    },
+    {
+      "name": "droppedBeforeStartTestThenSameName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran () () limits 1 0 jobs (Sb_UndoSched Aborted) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.droppedBeforeStartTestThenSameName: line 169, column 1"
+    },
+    {
+      "name": "refusedAfterEarlierBatchAndSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 2 0 jobs (Sb_UndoBatch Queued, Sb_UndoSched Queued) crons (Sbja other) | ran (Sbja ran before, Sbja ran other before) () limits 0 0 jobs (Sb_UndoBatch Completed, Sb_UndoSched Queued) crons (Sbja other)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.refusedAfterEarlierBatchAndSchedule: line 149, column 1"
+    },
+    {
+      "name": "refusedScheduleThenOtherName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja other) | ran (Sbja ran other) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja other)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.refusedScheduleThenOtherName: line 72, column 1"
+    },
+    {
+      "name": "retriedRefusedRowScheduledThenSameName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 0 0 jobs () crons () saved refused scheduled limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran () () limits 0 0 jobs (Sb_UndoSched Aborted) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.retriedRefusedRowScheduledThenSameName: line 129, column 1"
+    },
+    {
+      "name": "retriedScheduleOfItsOwnName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: saved refused limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja own good) | ran () () limits 0 0 jobs (Sb_UndoSched Aborted) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.retriedScheduleOfItsOwnName: line 120, column 1"
+    },
+    {
+      "name": "retriedScheduleThenSameName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: Sb_UndoJobsTrg: execution of BeforeInsert\n\ncaused by: System.AsyncException: The Apex job named \"Sbja job\" is already scheduled for execution. Sb_UndoJobsTrg: execution of BeforeInsert\n\ncaused by: System.AsyncException: The Apex job named \"Sbja job\" is already scheduled for execution. scheduled limits 1 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran () () limits 0 0 jobs (Sb_UndoSched Aborted) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.retriedScheduleThenSameName: line 137, column 1"
+    },
+    {
+      "name": "rolledBackBatchThenBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 2 0 jobs (Sb_UndoBatch Queued) crons () | ran (Sbja ran after) () limits 0 0 jobs (Sb_UndoBatch Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.rolledBackBatchThenBatch: line 93, column 1"
+    },
+    {
+      "name": "rolledBackBatchThenSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 2 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran (Sbja ran after) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja job)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.rolledBackBatchThenSchedule: line 103, column 1"
+    },
+    {
+      "name": "rolledBackScheduleThenBatchAndQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 3 1 jobs (Sb_JobRefusal Queued, Sb_UndoBatch Queued) crons () | ran (Sbja ran after) (queueable after) limits 0 0 jobs (Sb_JobRefusal Completed, Sb_UndoBatch Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.rolledBackScheduleThenBatchAndQueueable: line 83, column 1"
+    },
+    {
+      "name": "rolledBackScheduleThenOtherName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 2 0 jobs (Sb_UndoSched Queued) crons (Sbja other) | ran (Sbja ran other) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja other)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.rolledBackScheduleThenOtherName: line 61, column 1"
+    },
+    {
+      "name": "sameNameInAnotherCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 2 0 jobs (Sb_UndoSched Queued) crons (SBJA JOB) | ran (Sbja ran again) () limits 0 0 jobs (Sb_UndoSched Queued) crons (SBJA JOB)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.sameNameInAnotherCase: line 159, column 1"
+    },
+    {
+      "name": "scheduledBeforeTheSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 2 0 jobs (Sb_UndoSched Queued) crons (Sbja job) | ran (Sbja ran before) () limits 0 0 jobs (Sb_UndoSched Queued) crons (Sbja job)",
+      "stackTrace": "Class.Tst_JobsAfterUndoNext.scheduledBeforeTheSavepoint: line 113, column 1"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "about": "a Contact and the records it looks up",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Contact",
+      "fields": {
+        "LastName": "Sb One",
+        "AccountId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Contact.Name",
+        "Contact.Account.Name",
+        "Contact.Owner.Name",
+        "Contact.CreatedBy.Name"
+      ]
+    }
+  }
+}

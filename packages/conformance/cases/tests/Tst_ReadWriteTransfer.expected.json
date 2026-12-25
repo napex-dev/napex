@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "account",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: sees 1 | access true/true/false/false/false Edit | edit ok | give to another INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id15>: [] | take INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id15>: [] | delete INSUFFICIENT_ACCESS_OR_READONLY INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteTransfer.account: line 85, column 1"
+    },
+    {
+      "name": "caseRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: sees 1 | access true/true/false/true/false Transfer | edit ok | give to another ok | take ok | delete ok",
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteTransfer.caseRecord: line 84, column 1"
+    },
+    {
+      "name": "deletedUntouched",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: lead delete ok | case INSUFFICIENT_ACCESS_OR_READONLY INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteTransfer.deletedUntouched: line 60, column 1"
+    },
+    {
+      "name": "formerOwners",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: case false/false Transfer delete ok | lead true/false Transfer delete ok | account false/false Edit INSUFFICIENT_ACCESS_OR_READONLY INSUFFICIENT_ACCESS_OR_READONLY, insufficient access rights on object id: []",
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteTransfer.formerOwners: line 80, column 1"
+    },
+    {
+      "name": "lead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: sees 1 | access true/true/true/true/false Transfer | edit ok | give to another ok | take ok | delete ok",
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteTransfer.lead: line 83, column 1"
+    }
+  ]
+}

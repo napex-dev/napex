@@ -1,13 +1,5 @@
 import { TokenType } from '../lexer/tokens.ts';
 
-/**
- * Returns [leftBP, rightBP] for binary operators.
- * left < right = left-associative, left > right = right-associative.
- *
- * Salesforce-specific precedence (unusual):
- * - ^ (exponent) is BELOW * / and is LEFT-associative
- * - & (concat) is at the SAME level as + -
- */
 export function getBindingPower(tokenType: TokenType): [number, number] | null {
   switch (tokenType) {
     case TokenType.InfixOr:
@@ -29,7 +21,7 @@ export function getBindingPower(tokenType: TokenType): [number, number] | null {
     case TokenType.Concat:
       return [10, 11];
     case TokenType.Exponent:
-      return [12, 13]; // LEFT-assoc, BELOW multiply
+      return [12, 13];
     case TokenType.Star:
     case TokenType.Div:
       return [14, 15];
@@ -40,10 +32,6 @@ export function getBindingPower(tokenType: TokenType): [number, number] | null {
 
 export const UNARY_BP = 16;
 
-/**
- * How each binary operator is spelled. Precedence itself is never repeated here — it is read
- * from `getBindingPower`, so this table can only ever drift in spelling, never in binding power.
- */
 const OPERATOR_TOKENS: Record<string, TokenType> = {
   '||': TokenType.InfixOr,
   '&&': TokenType.InfixAnd,
@@ -63,11 +51,6 @@ const OPERATOR_TOKENS: Record<string, TokenType> = {
   '/': TokenType.Div,
 };
 
-/**
- * Binding powers looked up by an operator's source spelling, for callers holding operator text
- * rather than a token — printing an AST back to source. Returns `null` for spellings this
- * grammar has no operator for, which is only reachable through hand-built ASTs.
- */
 export function getBindingPowerForOperator(operator: string): [number, number] | null {
   const tokenType = OPERATOR_TOKENS[operator];
   return tokenType === undefined ? null : getBindingPower(tokenType);

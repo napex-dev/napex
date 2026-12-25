@@ -1,0 +1,24 @@
+{
+  "about": "getRecord of a full layout in Create mode",
+  "records": {
+    "it": {
+      "apiName": "Sb_Trig__c",
+      "fields": {
+        "Name": "Sb One",
+        "Code__c": "c"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "layoutTypes": [
+        "Full"
+      ],
+      "modes": [
+        "Create"
+      ]
+    }
+  }
+}

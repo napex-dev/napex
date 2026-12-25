@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "outer saved"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbnest nestself/nestself/outer"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbnest nestself/nestself/outer"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "nested inner SELF_REFERENCE_FROM_TRIGGER Object (id = the row) is currently in trigger Dml_RecNestTrg, therefore it cannot recursively update itself"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "stored outer"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "a:Sbnest nestself:nestself:first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "a:Sbnest nestself:nestself:outer"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "outer saved"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbnest nestvia helper/nesthelper/poke"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbnest nestvia/nestvia/outer"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbnest nestvia helper/nesthelper/poke"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbnest nestvia/nestvia/outer"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "nested inner SELF_REFERENCE_FROM_TRIGGER Object (id = the row) is currently in trigger Dml_RecNestTrg, therefore it cannot recursively update itself"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "nested poke saved"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "stored outer"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "a:Sbnest nestvia helper:nesthelper:first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "a:Sbnest nestvia helper:nesthelper:poke"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "a:Sbnest nestvia:nestvia:first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "a:Sbnest nestvia:nestvia:outer"
+    }
+  ],
+  "exception": null
+}

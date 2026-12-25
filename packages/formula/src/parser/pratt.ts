@@ -3,14 +3,6 @@ import { type Token, TokenType } from '../lexer/tokens.ts';
 import { ParseError } from '../evaluator/errors.ts';
 import { getBindingPower, UNARY_BP } from './precedence.ts';
 
-/**
- * The formula grammar, written once as a Pratt (top-down operator precedence) parser.
- *
- * Subclasses supply only the node constructors, so every tree the package builds is parsed
- * by the same code: `Parser` builds the evaluator's `ASTNode`, and the formatter's
- * `FormatParser` builds the comment-carrying `FmtNode`. Add a new operator or prefix form
- * here and both trees pick it up.
- */
 export abstract class PrattParser<TNode extends object> {
   protected pos = 0;
 
@@ -29,8 +21,6 @@ export abstract class PrattParser<TNode extends object> {
     throw new ParseError(message, line, column);
   }
 
-  // Left-associative chains grow the tree without growing the parser stack, so tree height has its
-  // own, larger bound than nesting.
   private branch(node: TNode, children: TNode[]): TNode {
     let height = 1;
     for (const child of children) height = Math.max(height, 1 + (this.heights.get(child) ?? 1));
@@ -39,7 +29,6 @@ export abstract class PrattParser<TNode extends object> {
     return node;
   }
 
-  /** Parse a complete formula, requiring the whole token stream to be consumed. */
   parse(): TNode {
     const root = this.parseExpression(0);
     this.expect(TokenType.EOF, root);
@@ -105,7 +94,6 @@ export abstract class PrattParser<TNode extends object> {
         break;
 
       case TokenType.Not:
-        // NOT can be a function call NOT(...) or a unary prefix operator
         this.advance();
         node = this.current().type === TokenType.LeftParen ? this.parseFunctionCall('NOT') : this.parseUnary('NOT');
         break;
@@ -141,8 +129,6 @@ export abstract class PrattParser<TNode extends object> {
     this.expect(TokenType.LeftParen);
     const args: TNode[] = [];
 
-    // With arguments, the closing paren hands anything buffered before it to the last argument.
-    // An empty call has no argument to hang them on, so they are left for `call()` to deal with.
     if (this.current().type !== TokenType.RightParen) {
       args.push(this.parseExpression(0));
       while (this.current().type === TokenType.Comma) {
@@ -161,10 +147,6 @@ export abstract class PrattParser<TNode extends object> {
     return this.tokens[this.pos]!;
   }
 
-  /**
-   * Consume the current token. `precedingNode` is the node any comments buffered before this
-   * token belong to — trees that keep comments attach them there, the others ignore it.
-   */
   protected advance(_precedingNode?: TNode): Token {
     const token = this.current();
     this.pos++;
@@ -186,8 +168,6 @@ export abstract class PrattParser<TNode extends object> {
   protected abstract field(token: Token): TNode;
   protected abstract call(name: string, args: TNode[]): TNode;
   protected abstract unary(operator: string, operand: TNode): TNode;
-  /** `leftBp` is the operator's left binding power — its precedence level. */
   protected abstract binary(token: Token, leftBp: number, left: TNode, right: TNode): TNode;
-  /** Trees that record explicit parentheses wrap `inner`; the AST returns it unchanged. */
   protected abstract paren(inner: TNode): TNode;
 }

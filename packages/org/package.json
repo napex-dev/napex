@@ -1,0 +1,21 @@
+{
+  "name": "@napex/org",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    "./records": "./src/records/index.ts",
+    "./formulas": "./src/formulas/index.ts",
+    "./access": "./src/access/index.ts",
+    "./querying": "./src/querying/index.ts",
+    "./saving": "./src/saving/index.ts",
+    "./jobs": "./src/jobs/index.ts"
+  },
+  "dependencies": {
+    "@napex/apex-model": "*",
+    "@napex/apex-values": "*",
+    "@napex/formula": "*"
+  },
+  "description": "The simulated org: records, formulas, access, querying, saving and jobs."
+}

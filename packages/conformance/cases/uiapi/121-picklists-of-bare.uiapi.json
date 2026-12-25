@@ -1,0 +1,10 @@
+{
+  "about": "every picklist of the record type Sb_UiBare",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getPicklistValuesByRecordType",
+    "args": {
+      "objectApiName": "Sb_UiData__c",
+      "recordTypeId": "@recordType:Sb_UiData__c.Sb_UiBare"
+    }
+  }
+}

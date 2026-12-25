@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "comparisons",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: 9: gt creation order, ge creation order, lt creation order, le creation order, literal creation order, eq 1; 36: gt creation order, ge creation order, lt creation order, le creation order, literal creation order, eq 1; 62: gt creation order, ge creation order, lt creation order, le creation order, literal creation order, eq 1; 100: gt creation order, ge creation order, lt creation order, le creation order, literal creation order, eq 1; 150: gt creation order, ge creation order, lt creation order, le creation order, literal creation order, eq 1",
+      "stackTrace": "Class.Tst_S83IdOrder.comparisons: line 88, column 1"
+    },
+    {
+      "name": "keysetPages",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: 7 pages, creation order",
+      "stackTrace": "Class.Tst_S83IdOrder.keysetPages: line 107, column 1"
+    },
+    {
+      "name": "lookupsAndAggregates",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: lookup creation order, grouped creation order, min first true, max last true",
+      "stackTrace": "Class.Tst_S83IdOrder.lookupsAndAggregates: line 149, column 1"
+    },
+    {
+      "name": "orderById",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: asc creation order, desc reversed creation order, no order creation order",
+      "stackTrace": "Class.Tst_S83IdOrder.orderById: line 71, column 1"
+    },
+    {
+      "name": "otherPaths",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: parent order creation order, parent gt creation order, min order creation order, having 99, brief gt creation order, brief ge creation order",
+      "stackTrace": "Class.Tst_S83IdOrder.otherPaths: line 174, column 1"
+    },
+    {
+      "name": "sortedLists",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: ids creation order, strings creation order",
+      "stackTrace": "Class.Tst_S83IdOrder.sortedLists: line 124, column 1"
+    },
+    {
+      "name": "theIdsThemselves",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: ascending by character 199, ascending without case all false",
+      "stackTrace": "Class.Tst_S83IdOrder.theIdsThemselves: line 66, column 1"
+    }
+  ]
+}

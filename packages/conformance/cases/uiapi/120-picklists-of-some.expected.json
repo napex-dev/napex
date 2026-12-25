@@ -1,0 +1,15 @@
+{
+  "apiVersion": "68.0",
+  "records": {"recordType:Sb_UiData__c.Sb_UiSome":"012HF000005dNJeYAM"},
+  "users": {"running":"User User"},
+  "status": 200,
+  "body": {
+    "eTag": "b4cfc086f6b0eb85e864f7c26cfa7ab8",
+    "picklistFieldValues": {
+      "Flagged__c": {"controllerValues":{"false":0,"true":1},"defaultValue":null,"eTag":"47b0a904dcbb516fcdc60992b8a1759d","url":"/services/data/v68.0/ui-api/object-info/Sb_UiData__c/picklist-values/012HF000005dNJeYAM/Flagged__c","values":[{"attributes":null,"label":"When on","validFor":[1],"value":"when_on"},{"attributes":null,"label":"When off","validFor":[0],"value":"when_off"},{"attributes":null,"label":"Both","validFor":[0,1],"value":"both"}]},
+      "Kind__c": {"controllerValues":{},"defaultValue":{"attributes":null,"label":"A bike","validFor":[],"value":"bike"},"eTag":"34d3651814542bb20475ea11b7dba726","url":"/services/data/v68.0/ui-api/object-info/Sb_UiData__c/picklist-values/012HF000005dNJeYAM/Kind__c","values":[{"attributes":null,"label":"A car","validFor":[],"value":"car"},{"attributes":null,"label":"A bike","validFor":[],"value":"bike"}]},
+      "Model__c": {"controllerValues":{"car":0,"bike":1},"defaultValue":null,"eTag":"45e66b2a5ebf8389b60752ef2b463d68","url":"/services/data/v68.0/ui-api/object-info/Sb_UiData__c/picklist-values/012HF000005dNJeYAM/Model__c","values":[{"attributes":null,"label":"Coupe","validFor":[0],"value":"coupe"},{"attributes":null,"label":"Racer","validFor":[0,1],"value":"racer"}]},
+      "Tags__c": {"controllerValues":{},"defaultValue":null,"eTag":"8db50c4b2fdcc3d7e65cfb629a1b0b70","url":"/services/data/v68.0/ui-api/object-info/Sb_UiData__c/picklist-values/012HF000005dNJeYAM/Tags__c","values":[{"attributes":null,"label":"Deep red","validFor":[],"value":"red"},{"attributes":null,"label":"Blue","validFor":[],"value":"blue"}]}
+    }
+  }
+}

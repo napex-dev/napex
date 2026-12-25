@@ -34,6 +34,7 @@ A switch is on when you name it. Add `=off` to turn it off.
 | `--contacts-to-multiple-accounts` | A contact can belong to several accounts. Not together with `--person-accounts` |
 | `--enhanced-email` | Enhanced Email. On by default |
 | `--product-schedules` | Product schedules are on |
+| `--lead-convert-requires-validation` | "Require Validation for Converted Leads". On by default. Off in your source's `LeadConfig` settings, a conversion of a Lead with triggers, validation rules, flows or workflow rules is a Gap; off as a flag, every save is |
 | `--middle-names` | Contact, Lead and User have a `MiddleName` |
 | `--default-duplicate-rules` | The duplicate rules a new org starts with |
 | `--locale <da_DK>` | Default: `en_US` |
@@ -53,7 +54,7 @@ Code runs as a System Administrator named `test-user@example.com`.
 | `--assign-perms <a,b>` | Permission sets |
 | `--assign-psg <a,b>` | Permission set groups |
 
-Roles and permission sets come from your source. Without `--assign-perms`, Napex uses `apexTestAccess.permissionSets` in `sfdx-project.json`.
+Roles and permission sets come from your source. `apexTestAccess` in `sfdx-project.json` assigns nothing, as for `sf apex run test`.
 
 ### Code and packages
 

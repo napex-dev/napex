@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "records": {"it":"a0mHF000000SSMLYA4"},
+  "users": {"running":"User User"},
+  "status": 200,
+  "body": {
+    "apiName": "Sb_UiData__c",
+    "childRelationships": {},
+    "eTag": "cec61993f069aaf1faf0050ba121ea0f",
+    "fields": {"Amount__c":{"displayValue":null,"value":1234.5},"At__c":{"displayValue":"2:05 PM","value":"14:05:09.000Z"},"Call__c":{"displayValue":null,"value":"12345678"},"Day__c":{"displayValue":"3/5/2026","value":"2026-03-05"},"Flagged__c":{"displayValue":null,"value":null},"IsDeleted":{"displayValue":null,"value":false},"Kind__c":{"displayValue":"A car","value":"car"},"Mail__c":{"displayValue":null,"value":"sb@example.com"},"Memo__c":{"displayValue":null,"value":"line\nbreak"},"Model__c":{"displayValue":"Estate","value":"estate"},"Money__c":{"displayValue":"-$1,234,567.50","value":-1234567.5},"Name":{"displayValue":null,"value":"Sb One"},"OwnerId":{"displayValue":null,"value":"005HF000006Z2LFYA0"},"Ratio__c":{"displayValue":null,"value":12.5},"Spot__Latitude__s":{"displayValue":null,"value":55.6761},"Spot__Longitude__s":{"displayValue":null,"value":12.5683},"Stamp__c":{"displayValue":"11/9/2026, 1:05 PM","value":"2026-11-09T21:05:07.000Z"},"Tags__c":{"displayValue":"Deep red;Blue","value":"red;blue"},"Twice__c":{"displayValue":null,"value":2469},"Web__c":{"displayValue":null,"value":"example.com"},"Whole__c":{"displayValue":null,"value":1200000},"Yes__c":{"displayValue":null,"value":true}},
+    "id": "a0mHF000000SSMLYA4",
+    "lastModifiedById": "005HF000006Z2LFYA0",
+    "lastModifiedDate": "2026-12-24T13:20:30.000Z",
+    "recordTypeId": "012000000000000AAA",
+    "recordTypeInfo": null,
+    "systemModstamp": "2026-12-24T13:20:30.000Z",
+    "weakEtag": 1798118430000
+  }
+}

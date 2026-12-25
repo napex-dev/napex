@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "paths",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: unlisted first \"Sb Unlisted\" closed false completed false, \"Completed\" closed true completed true | open unlisted closed \"Not Started\" closed false completed false, \"Sb Unlisted\" closed false completed false, \"Completed\" closed true completed true | closed open closed \"Completed\" closed true completed true, \"Not Started\" closed false completed false, \"Completed\" closed true completed false | closed twice over \"Completed\" closed true completed true, \"Not Started\" closed false completed false, \"Completed\" closed true completed false, \"Deferred\" closed false completed false, \"Completed\" closed true completed false | open closed twice \"Not Started\" closed false completed false, \"Completed\" closed true completed true, \"Not Started\" closed false completed true, \"Completed\" closed true completed true, \"Not Started\" closed false completed true, \"Completed\" closed true completed true",
+      "stackTrace": "External entry point\nClass.Tst_TaskStatusUnlisted.paths: line 50, column 1"
+    },
+    {
+      "name": "reopened",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \"Completed\" closed true completed true | \"Deferred\" closed false completed false | \"Completed\" closed true completed true",
+      "stackTrace": "External entry point\nClass.Tst_TaskStatusUnlisted.reopened: line 35, column 1"
+    },
+    {
+      "name": "statuses",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert \"Sb Unlisted\" closed false completed false | insert \"Completed\" closed true completed true | insert \"Completed\" closed true completed true | insert \"Completed\" closed true completed true | insert \"Completed\" closed true completed true | update \"Sb Unlisted\" closed false completed false | update \"Completed\" closed true completed false | update \"Completed\" closed true completed false | update \"Not Started\" closed false completed false | query 4",
+      "stackTrace": "External entry point\nClass.Tst_TaskStatusUnlisted.statuses: line 24, column 1"
+    }
+  ]
+}

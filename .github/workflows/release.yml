@@ -49,7 +49,7 @@ jobs:
           cd "$RUNNER_TEMP/install"
           npm install "$RUNNER_TEMP"/dist/*.tgz
       - name: Test the install
-        run: NAPEX_CLI="$RUNNER_TEMP/install/node_modules/@napex/cli" npx vitest run packages/cli/test/installed.test.ts
+        run: NAPEX_CLI="$RUNNER_TEMP/install/node_modules/@napex/cli" npx vitest run packages/cli/test/scripts/installed.test.ts
       - uses: actions/upload-artifact@v7
         with:
           name: package

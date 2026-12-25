@@ -44733,6 +44733,25 @@
     "PsgCount": 0
   },
   {
+    "Id": "0PS9X00000NyoZNWAZ",
+    "Name": "Sb_RecordTypeGrant",
+    "Label": "Sb Record Type Grant",
+    "LicenseId": null,
+    "ProfileId": null,
+    "IsOwnedByProfile": false,
+    "IsCustom": true,
+    "PermissionsModifyAllData": false,
+    "PermissionsViewAllData": false,
+    "PermissionsEditTask": false,
+    "PermissionsEditEvent": false,
+    "Description": "Access to Sb_RtBare__c and one of its record types, assigned only by the cases that assign it (tests/Tst_GrantedRecordType, cases/uiapi).",
+    "NamespacePrefix": null,
+    "HasActivationRequired": false,
+    "PermissionSetGroupId": null,
+    "Type": "Regular",
+    "PsgCount": 0
+  },
+  {
     "Id": "0PSHF000001douT4AQ",
     "Name": "Sb_Sharing",
     "Label": "Sb Sharing",

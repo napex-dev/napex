@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "mergeByAReader",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: result false INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on entity: Account | System.DmlException Merge failed. First exception on row 0 with id 0019X00002cVQiZQAW; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on entity: Account: [] | accounts 2",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteMergeAccess.mergeByAReader: line 81, column 1"
+    },
+    {
+      "name": "undeleteAllOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException Undelete failed. First exception on row 0 with id 0039X00002LHRWPQA5; first error: INVALID_ID_FIELD, invalid record id: [] | System.DmlException Undelete failed. First exception on row 0 with id 0019X00002cVQibQAG; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] | live 0 0",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteMergeAccess.undeleteAllOrNone: line 52, column 1"
+    },
+    {
+      "name": "undeletePartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: INVALID_ID_FIELD invalid record id () | CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Entity type is not undeletable () | INVALID_ID_FIELD invalid record id () | live 0 0",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteMergeAccess.undeletePartial: line 40, column 1"
+    },
+    {
+      "name": "undeleteStatement",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException Undelete failed. First exception on row 0 with id 0039X00002LHRWTQA5; first error: INVALID_ID_FIELD, invalid record id: [] | System.DmlException Undelete failed. First exception on row 0 with id 0019X00002cVQidQAG; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: [] | live 0 0",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteMergeAccess.undeleteStatement: line 64, column 1"
+    }
+  ]
+}

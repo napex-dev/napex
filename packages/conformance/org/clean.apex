@@ -1,5 +1,5 @@
 // Deletes the records conformance cases leave behind, so the next case starts
-// with an empty org, as napex does. The recorder runs it after dml/ and soql/ cases.
+// with an empty org, as napex does. The recorder runs it after dml/, order/, soql/ and triggers/ cases.
 delete [SELECT Id FROM Entitlement];
 delete [SELECT Id FROM Case];
 delete [SELECT Id FROM EmailMessage];
@@ -8,6 +8,7 @@ delete [SELECT Id FROM Task];
 delete [SELECT Id FROM Event];
 delete [SELECT Id FROM Lead];
 delete [SELECT Id FROM Sb_Trig__c];
+delete [SELECT Id FROM Sb_Probe__c];
 delete [SELECT Id FROM Sb_Nest__c];
 delete [SELECT Id FROM Sb_NpspVal__c];
 delete [SELECT Id FROM Sb_Pick__c];
@@ -35,6 +36,7 @@ delete [SELECT Id FROM Sb_Entry__c];
 delete [SELECT Id FROM Sb_Sub__c];
 delete [SELECT Id FROM Sb_Rec__c];
 delete [SELECT Id FROM Sb_Auto__c];
+delete [SELECT Id FROM Sb_Hist__c];
 // The before-delete flow Sb_Stop_Delete refuses a row by its Mode__c.
 List<Sb_Stop__c> stops = [SELECT Id FROM Sb_Stop__c];
 for (Sb_Stop__c s : stops) s.Mode__c = 'plain';
@@ -50,6 +52,8 @@ delete [SELECT Id FROM Sb_RollTop__c];
 delete [SELECT Id FROM Sb_Alert__c];
 delete [SELECT Id FROM Sb_Quiet__c];
 delete [SELECT Id FROM Sb_Place__c];
+delete [SELECT Id FROM Sb_Tally__c];
+delete [SELECT Id FROM Sb_Reader__c];
 delete [SELECT Id FROM Sb_Parent__c];
 delete [SELECT Id FROM Opportunity];
 delete [SELECT Id FROM Contact];
@@ -72,4 +76,6 @@ bin.addAll([SELECT Id FROM Sb_Roll__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_RollKid__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_OppKid__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_Auto__c ALL ROWS]);
+bin.addAll([SELECT Id FROM Sb_Hist__c ALL ROWS]);
 if (!bin.isEmpty()) Database.emptyRecycleBin(bin);
+delete [SELECT Id FROM Sb_UiData__c];

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "pairs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: street and city 0\ntitle and account 1\naccount only 0\nsame mobile 0\nsame company other email 0",
+      "stackTrace": "Class.Tst_S88Matching.pairs: line 43, column 1"
+    }
+  ]
+}

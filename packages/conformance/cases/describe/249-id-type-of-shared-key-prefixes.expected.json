@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CaseComment prefix 00a"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CaseComment error System.SObjectException: Cannot locate Apex Type for ID: 00a000000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IdeaComment prefix 00a"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "IdeaComment error System.SObjectException: Cannot locate Apex Type for ID: 00a000000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "AccountPartner prefix 00I"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "AccountPartner getSObjectType Partner"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "OpportunityPartner prefix 00I"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OpportunityPartner getSObjectType Partner"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "LeadStatus prefix 01J"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "LeadStatus getSObjectType PicklistMaster"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "OpportunityStage prefix 01J"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "OpportunityStage getSObjectType PicklistMaster"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "AssignmentRule prefix 01Q"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "AssignmentRule getSObjectType WorkflowRule"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "WorkflowRule is not listed"
+    }
+  ],
+  "exception": null
+}

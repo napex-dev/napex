@@ -1,0 +1,113 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "includeEntryExports": true,
+  "ignore": [
+    "packages/formula/**",
+    "packages/lightning/preview/src/recipes/**",
+    "packages/lightning/preview/ui/components/ui/**",
+    "packages/lightning/preview/test/fixture/**",
+    "examples/**",
+    ".claude/**"
+  ],
+  "ignoreBinaries": [
+    "sf",
+    "astro",
+    "pagefind"
+  ],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/*.{mjs,ts}"
+      ],
+      "ignoreUnresolved": [
+        "preload\\.mjs$"
+      ]
+    },
+    "packages/cli": {
+      "entry": [
+        "src/preload.mjs",
+        "test/**/*.test.ts",
+        "src/commands/preview/previeworg.ts"
+      ]
+    },
+    "packages/conformance": {
+      "entry": [
+        "org/**/lwc/**/*.js",
+        "src/record/probe-record.ts"
+      ],
+      "ignoreDependencies": [
+        "lwc",
+        "lightning",
+        "@salesforce/apex",
+        "@salesforce/i18n"
+      ]
+    },
+    "packages/apex/model": {
+      "includeEntryExports": false
+    },
+    "packages/lightning/preview": {
+      "entry": [
+        "src/client/**/*.{js,css}",
+        "src/org/orgworker.ts",
+        "ui/main.tsx",
+        "ui/vite.config.ts",
+        "e2e/**/*.{spec,config}.ts"
+      ],
+      "paths": {
+        "@/*": [
+          "./ui/*"
+        ]
+      },
+      "ignoreUnresolved": [
+        "^/(engine|client|m)/"
+      ],
+      "ignoreDependencies": [
+        "lwc",
+        "lightning"
+      ]
+    },
+    "packages/project": {
+      "entry": [
+        "src/testing/worker.ts"
+      ]
+    },
+    "website": {
+      "entry": [
+        "astro.config.mjs",
+        "src/content.config.ts",
+        "src/pages/**/*.{astro,ts}"
+      ],
+      "project": [
+        "src/**/*.{astro,ts}"
+      ],
+      "ignoreDependencies": [
+        "@fontsource-variable/inter"
+      ]
+    }
+  },
+  "ignoreIssues": {
+    "packages/lightning/preview/src/client/**": [
+      "exports",
+      "types",
+      "duplicates"
+    ],
+    "packages/conformance/org/**": [
+      "exports"
+    ],
+    "**/*.config.ts": [
+      "exports"
+    ],
+    "website/src/pages/**": [
+      "exports"
+    ],
+    "website/astro.config.mjs": [
+      "exports"
+    ],
+    "packages/cli/src/commands/preview/previeworg.ts": [
+      "exports"
+    ]
+  },
+  "ignoreDependencies": [
+    "pagefind"
+  ]
+}

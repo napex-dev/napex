@@ -24,13 +24,13 @@ Flags that describe your org, such as `--person-accounts`, are in [Configuration
 
 ## Output for scripts and agents
 
-`--json` prints the result as data. Every command that reports something takes it.
+`--json` prints the result as data. `test`, `run`, `preview`, `check`, `gaps` and `docs` take it. The documents of [`test`](test.md#--json), [`run`](run.md#--json), [`check`](check.md#--json) and [`gaps`](gaps.md#--json) are described on their pages.
 
 ## Exit codes
 
 | Code | Meaning |
 | --- | --- |
 | `0` | Everything passed |
-| `1` | A failed test, a Gap or a compile error |
-| `2` | A wrong command, such as an unknown flag |
+| `1` | A failed test, a Gap, a compile error or a test class that is not there |
+| `2` | A wrong command line, such as an unknown flag or a file that is not there |
 | `3` | `napex check` found missing metadata |

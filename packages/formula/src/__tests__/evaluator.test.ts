@@ -39,7 +39,6 @@ describe('Evaluator – arithmetic', () => {
 describe('Evaluator – exponentiation', () => {
   it('2 ^ 10 = 1024', () => expect(evaluateFormula('2 ^ 10', ctx)).toBe(1024));
   it('left-assoc: 2 ^ 3 ^ 2 = 64', () => {
-    // Left-associative: (2^3)^2 = 8^2 = 64
     expect(evaluateFormula('2 ^ 3 ^ 2', ctx)).toBe(64);
   });
   it('overflow throws', () => {

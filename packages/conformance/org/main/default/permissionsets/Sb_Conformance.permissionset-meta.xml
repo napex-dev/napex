@@ -121,7 +121,11 @@
     <fieldPermissions><editable>true</editable><field>Sb_Place__c.Geo__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Place__c.Label__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_Place__c.Greeting__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Trig__c.Area__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Trig__c.Count__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Trig__c.Mail__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Trig__c.Pick__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_Trig__c.Tel__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Trig__c.Note__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Parent__c.Score__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Sb_Parent__c.Active__c</field><readable>true</readable></fieldPermissions>

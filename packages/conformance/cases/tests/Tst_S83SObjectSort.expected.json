@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "byIds",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: own 001000000000aBc 001000000000Abc 001000000000abc 001000000000ABC 0010000000009zz\nnamed 001000000000aBc 001000000000Abc 001000000000abc 001000000000ABC 0010000000009zz\nlookup 0010000000009zz 001000000000ABC 001000000000Abc 001000000000aBc 001000000000abc",
+      "stackTrace": "Class.Tst_S83SObjectSort.byIds: line 23, column 1"
+    }
+  ]
+}

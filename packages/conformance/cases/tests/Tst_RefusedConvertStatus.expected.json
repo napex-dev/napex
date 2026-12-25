@@ -1,0 +1,55 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "alreadyConvertedFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 0 CANNOT_UPDATE_CONVERTED_LEAD ConvertLead failed. First exception on row 0; first error: CANNOT_UPDATE_CONVERTED_LEAD, This lead was already converted to the contact Sbcv twice on today.: [] | counted 0 0 ;; ran (future Account Sbcv good co, future Account Sbcv twice co, future Contact Sbcv good, future Contact Sbcv twice, future Opportunity Sbcv good co, future Opportunity Sbcv twice co, future lead after Sbcv good, future lead after Sbcv twice, future lead before Sbcv good, future lead before Sbcv twice, ...) converted (Sbcv twice)",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.alreadyConvertedFirst: line 87, column 1"
+    },
+    {
+      "name": "noLeadFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 0 INVALID_CROSS_REFERENCE_KEY ConvertLead failed. First exception on row 0; first error: INVALID_CROSS_REFERENCE_KEY, valid leadId is required: [] | counted 0 0 ;; ran (future Account Sbcv good co, future Contact Sbcv good, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv good) converted ()",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.noLeadFirst: line 96, column 1"
+    },
+    {
+      "name": "statusFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 0 INVALID_STATUS ConvertLead failed. First exception on row 0; first error: INVALID_STATUS, invalid convertedStatus: Sbcv no such status: [Status] | counted 0 0 ;; ran (future Account Sbcv good co, future Contact Sbcv good, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv good) converted ()",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.statusFirst: line 54, column 1"
+    },
+    {
+      "name": "statusFirstPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: false INVALID_STATUS invalid convertedStatus: Sbcv no such status & true | counted 5 5 ;; ran (future Account Sbcv good co, future Contact Sbcv good, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv good, queueable Account Sbcv good co, queueable Contact Sbcv good, queueable Opportunity Sbcv good co, queueable lead after Sbcv good, queueable lead before Sbcv good) converted (Sbcv good)",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.partial: line 49, column 1\nClass.Tst_RefusedConvertStatus.statusFirstPartial: line 59, column 1"
+    },
+    {
+      "name": "statusLast",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 1 INVALID_STATUS ConvertLead failed. First exception on row 1; first error: INVALID_STATUS, invalid convertedStatus: Sbcv no such status: [Status] | counted 0 0 ;; ran (future Account Sbcv good co, future Contact Sbcv good, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv good) converted ()",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.statusLast: line 64, column 1"
+    },
+    {
+      "name": "statusThenStatus",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2 1 INVALID_STATUS ConvertLead failed. First exception on row 1; first error: INVALID_STATUS, invalid convertedStatus: Sbcv no such status: [Status] | counted 0 0 ;; ran (future Account Sbcv good co, future Contact Sbcv good, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv good) converted ()",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.statusThenStatus: line 79, column 1"
+    },
+    {
+      "name": "statusThenTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2 0 INVALID_STATUS ConvertLead failed. First exception on row 0; first error: INVALID_STATUS, invalid convertedStatus: Sbcv no such status: [Status] | counted 0 0 ;; ran (future Account Sbcv bad co, future Contact Sbcv bad, future Opportunity Sbcv bad co, future lead before Sbcv bad) converted ()",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.statusThenTrigger: line 69, column 1"
+    },
+    {
+      "name": "triggerThenStatus",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2 0 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY ConvertLead failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1: [] | counted 0 0 ;; ran (future Account Sbcv bad co, future Contact Sbcv bad, future Opportunity Sbcv bad co, future lead before Sbcv bad) converted ()",
+      "stackTrace": "Class.Tst_RefusedConvertStatus.allOrNone: line 36, column 1\nClass.Tst_RefusedConvertStatus.triggerThenStatus: line 74, column 1"
+    }
+  ]
+}

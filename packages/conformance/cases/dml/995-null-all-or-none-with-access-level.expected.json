@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "insert System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "update System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "upsert System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "upsert list System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "merge System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "delete System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "delete id System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "delete ids System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "delete list System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "undelete System.NullPointerException: Argument 2 cannot be null"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "folderName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: shared Sb Lightning true\nlightning in the org folder Public Email Templates",
+      "stackTrace": "Class.Tst_Q90Folder.folderName: line 15, column 1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "about": "getObjectInfo of an object with junction relationships",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getObjectInfo",
+    "args": {
+      "objectApiName": "Event"
+    }
+  }
+}

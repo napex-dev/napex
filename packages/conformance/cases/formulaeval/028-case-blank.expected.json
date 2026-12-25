@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CASE(Site, \"\", \"match\", \"other\") = match"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CASE(Site, NULL, \"match\", \"other\") = match"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CASE(Site, \"x\", \"match\", \"other\") = other"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CASE(\"\", Site, \"match\", \"other\") = match"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CASE(Site, Phone, \"match\", \"other\") = match"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CASE(NumberOfEmployees, NULL, \"match\", \"other\") = other"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "CASE(NumberOfEmployees, NumberOfEmployees, \"match\", \"other\") = other"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "CASE(NumberOfEmployees, 0, \"match\", \"other\") = other"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CASE(DATEVALUE(Site), DATEVALUE(Site), \"match\", \"other\") = other"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "CASE(TIMEVALUE(Site), TIMEVALUE(Site), \"match\", \"other\") = other"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "CASE(TIMEVALUE(Site), NULL, \"match\", \"other\") = other"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "IF(TIMEVALUE(Site) = TIMEVALUE(Site), \"equal\", \"not\") = not"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "IF(DATEVALUE(Site) = DATEVALUE(Site), \"equal\", \"not\") = not"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "IF(NumberOfEmployees = NULL, \"equal\", \"not\") = not"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "IF(Site = Phone, \"equal\", \"not\") = equal"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "IF(NumberOfEmployees <> NULL, \"differ\", \"not\") = not"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "IF(NumberOfEmployees <> NumberOfEmployees, \"differ\", \"not\") = not"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "IF(Site <> Phone, \"differ\", \"not\") = not"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "IF(1 = \"1\", \"equal\", \"not\") threw System.FormulaValidationException: Incorrect parameter type for operator '='. Expected Number, received Text"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "IF(\"1\" <> 1, \"differ\", \"not\") threw System.FormulaValidationException: Incorrect parameter type for operator '<>'. Expected Text, received Number"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "IF(TRUE = \"true\", \"equal\", \"not\") threw System.FormulaValidationException: Incorrect parameter type for operator '='. Expected Boolean, received Text"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "IF(DATE(2024,1,1) = DATETIMEVALUE(\"2024-01-01 00:00:00\"), \"equal\", \"not\") threw System.FormulaValidationException: Incorrect parameter type for operator '='. Expected Date, received Date/Time"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "CASE(Name, 1, \"match\", \"other\") threw System.FormulaValidationException: Incorrect parameter type for function 'CASE()'. Expected Text, received Number"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "CASE(Name, \"x\", 1, \"Acme\", 2, 0) = 2 threw System.FormulaValidationException: Formula result is data type (Boolean), incompatible with expected data type (String)."
+    }
+  ],
+  "exception": null
+}

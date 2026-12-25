@@ -1,13 +1,11 @@
-// Human-readable terminal output. Colors switch off automatically when output
-// is not a TTY or NO_COLOR is set (picocolors), so piped output stays plain.
-
+// Human-readable terminal output; picocolors turns colors off when output is not a TTY or NO_COLOR is set, so piped output stays plain.
 import pc from 'picocolors';
-import type { Outcome, Recording } from '@napex/conformance';
+import type { Outcome, Recording, Shown, UiAnswer } from '@napex/conformance';
 import type { Gap } from '@napex/project';
-import type { GapScan } from './gapscan.ts';
-import { slashed } from '@napex/mirror';
-import type { Loc } from '@napex/parser';
-import type { DebugLine, RunResult, TestMethodResult } from '@napex/runtime';
+import type { GapReport } from '@napex/project/check';
+import { slashed } from '@napex/schema';
+import type { Loc } from '@napex/apex-parser';
+import type { DebugLine, RunResult, TestMethodResult } from '@napex/apex-interpreter';
 
 export const sym = {
   pass: pc.green('✓'),
@@ -19,7 +17,6 @@ export const sym = {
 
 const ms = (n: number) => pc.dim(n < 1 ? '<1 ms' : n < 1000 ? `${Math.round(n)} ms` : `${(n / 1000).toFixed(1)} s`);
 
-/** Debug lines as a gutter of source line numbers, like an editor. */
 export function debugBlock(lines: DebugLine[], indent = '   '): string {
   if (!lines.length) return `${indent}${pc.dim('(no debug output)')}`;
   const width = Math.max(...lines.map((d) => String(d.line).length));
@@ -34,18 +31,22 @@ export function debugBlock(lines: DebugLine[], indent = '   '): string {
     .join('\n');
 }
 
-/** The one-line ending of a run: how it finished. */
-export function endLine(r: RunResult | Recording, indent = ' '): string {
+function endLine(r: RunResult | Recording, indent = ' '): string {
   if (!r.compiled) return `${indent}${sym.fail} ${pc.red('compile error')} ${pc.dim(r.compileProblem ?? '')}`;
   if ('notImplemented' in r && r.notImplemented) return `${indent}${sym.todo} ${pc.yellow(r.notImplemented)}`;
   if (r.exception) {
     const where = r.exception.line ? pc.dim(` line ${r.exception.line}`) : '';
-    return `${indent}${sym.fail} ${pc.red(pc.bold(r.exception.type))}${pc.red(`: ${r.exception.message}`)}${where}`;
+    const stack = 'stackTrace' in r.exception ? `\n${pc.dim(r.exception.stackTrace as string)}` : '';
+    return `${indent}${sym.fail} ${pc.red(pc.bold(r.exception.type))}${pc.red(`: ${r.exception.message}`)}${where}${stack}`;
   }
   return `${indent}${sym.pass} ${pc.green('completed')}`;
 }
 
-/** A test class's methods: one line each, a failure's message and stack trace under it. */
+function answerBlock({ status, body }: UiAnswer, indent = '   '): string {
+  const text = JSON.stringify(body);
+  return `${indent}${status < 300 ? sym.pass : sym.fail} ${status}  ${pc.dim(text.length > 300 ? `${text.slice(0, 300)}…` : text)}`;
+}
+
 export function testBlock(methods: TestMethodResult[], indent = '   '): string {
   return methods
     .map((m) => {
@@ -58,6 +59,13 @@ export function testBlock(methods: TestMethodResult[], indent = '   '): string {
     .join('\n');
 }
 
+export function shownBlock(shown: Shown, indent = '   '): string {
+  if ('tests' in shown) return testBlock(shown.tests, indent);
+  if ('answer' in shown) return answerBlock(shown.answer, indent);
+  if ('classes' in shown) return shown.classes.map(({ name, problem }) => `${indent}${name}: ${problem?.message ?? 'compiles'}`).join('\n');
+  return [debugBlock(shown.debug, indent), ...(shown.end ? [endLine(shown.end, indent.slice(1))] : [])].join('\n');
+}
+
 export function runReport(file: string, r: RunResult, elapsed: number): string {
   return [`${sym.arrow} ${pc.bold(file)}`, debugBlock(r.debug), `${endLine(r)}  ${ms(elapsed)}`].join('\n');
 }
@@ -65,7 +73,7 @@ export function runReport(file: string, r: RunResult, elapsed: number): string {
 export function outcomeLine(o: Outcome): string {
   switch (o.status) {
     case 'pass':
-      return ` ${sym.pass} ${pc.dim(o.id)}  ${ms(o.ms)}${o.documented ? pc.dim('  from the docs, not recorded') : ''}`;
+      return ` ${sym.pass} ${pc.dim(o.id)}  ${ms(o.ms)}`;
     case 'fail':
       return [` ${sym.fail} ${pc.bold(o.id)}`, ...o.diff.map((d) => `     ${pc.red(d)}`)].join('\n');
     case 'not-implemented':
@@ -77,10 +85,8 @@ export function outcomeLine(o: Outcome): string {
 
 export function summary(outcomes: Outcome[], elapsed?: number): string {
   const n = (s: Outcome['status']) => outcomes.filter((o) => o.status === s).length;
-  const documented = outcomes.filter((o) => o.documented).length;
   const parts = [
     pc.green(`${n('pass')} pass`),
-    documented ? pc.dim(`${documented} checked against the docs`) : null,
     n('fail') ? pc.red(pc.bold(`${n('fail')} fail`)) : pc.dim('0 fail'),
     n('not-implemented') ? pc.yellow(`${n('not-implemented')} not implemented`) : pc.dim('0 not implemented'),
     n('unrecorded') ? pc.dim(`${n('unrecorded')} unrecorded`) : null,
@@ -90,15 +96,12 @@ export function summary(outcomes: Outcome[], elapsed?: number): string {
 
 export const header = (title: string, detail: string) => `\n ${pc.bold(pc.cyan(title))}  ${pc.dim(detail)}\n`;
 
-/** Shortens a source path to what identifies it: "classes/Foo.cls:12". */
 const where = (l: Loc) => `${slashed(l.file).replace(/^.*\/(?:main\/default\/)?/, '')}:${l.line}`;
 
-export function gapReport(scan: GapScan, all: boolean): string {
-  const { root, classes, parseErrors, nativeUses } = scan;
-  const byNs = new Map<string, number>();
-  for (const c of classes) byNs.set(c.namespace ?? 'org', (byNs.get(c.namespace ?? 'org') ?? 0) + 1);
+export function gapReport(scan: GapReport, all: boolean): string {
+  const { root, classes, namespaces, parseErrors, nativeUses } = scan;
   const lines = [
-    header('gaps', `${root ? `${root} reaches` : 'the project has'} ${classes.length} classes (${[...byNs].map(([ns, n]) => `${n} ${ns}`).join(', ')})`),
+    header('gaps', `${root ? `${root} reaches` : 'the project has'} ${classes} classes (${Object.entries(namespaces).map(([ns, n]) => `${n} ${ns}`).join(', ')})`),
   ];
   for (const e of parseErrors) lines.push(` ${sym.fail} ${pc.red('parse error')} ${e}`);
   const section = <G extends Gap>(title: string, found: G[], columns: (g: G) => string) => {

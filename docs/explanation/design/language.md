@@ -4,11 +4,11 @@
 
 Every object is `{ t: 'Ref', v: ApexObject }`. An `ApexObject` carries its runtime type with type arguments, its user-declared fields and an opaque `native` slot owned by a native class. One shape covers user objects, native objects and user classes that extend native ones. The tag is `Ref` so that it is not confused with Apex's `Object`.
 
-`List`, `Set` and `Map` are native classes in a plugin, not interpreter tags. The interpreter reaches them through protocols (`iterator()`, `get`, `set`), and key equality has one definition. `v instanceof T` is true exactly when `(T) v` succeeds.
+`List`, `Set` and `Map` are native classes, not interpreter tags. The interpreter reaches them through protocols (`iterator()`, `get`, `set`), and key equality has one definition. `v instanceof T` is true exactly when `(T) v` succeeds.
 
 ## SObject values carry their describe
 
-`new Account()` is a `Ref` whose native slot holds the object's describe, the fields that were set in the order first set, and the parent records. The plugin API owns the shape, because the runtime creates SObjects and field access is syntax. A field a partial describe does not list is a Gap, not an error.
+`new Account()` is a `Ref` whose native slot holds the object's describe, the fields that were set in the order first set, and the parent records. The Apex model owns the shape, because the runtime creates SObjects and field access is syntax. A field a partial describe does not list is a Gap, not an error.
 
 `Field is not writeable` comes from the field's definition, not from the user's permissions: classes compile against the org's schema.
 
@@ -28,7 +28,7 @@ Wherever the checker cannot tell, the type is `unknown`, and `unknown` never cau
 
 ## Method names on List, Set, Map, String and records
 
-An instance call on these is judged by its name: built, a Gap when the Apex Reference Guide lists it, else the org's compile error. The names are checked in (`packages/stdlib/src/documented-methods.ts`), so no run depends on the docs index; `scripts/build-method-names.ts` regenerates them. A known name with other arguments is never an error, since the guide lacks some overloads. A record's names are those of `SObject`. `Location` and `Address` list their own names, and their read-only properties, in `packages/stdlib/src/address.ts`.
+An instance call on these is judged by its name: built, a Gap when the Apex Reference Guide lists it, else the org's compile error. The names are checked in (`packages/apex/classes/src/system/documented-methods.ts`), so no run depends on the docs index; `scripts/build-method-names.ts` regenerates them. A known name with other arguments is never an error, since the guide lacks some overloads. A record's names are those of `SObject`. `Location` and `Address` list their own names, and their read-only properties, in `packages/apex/values/src/address.ts`.
 
 ## Missing native members are notes, not errors
 
@@ -36,15 +36,15 @@ The checker notes methods, properties, constructors and classes the registry lac
 
 ## The checker chooses a user method's overload
 
-Apex picks an overload at compile time, so the checker does, by the rules in `types/src/overload-rules.ts`. The interpreter runs that declaration and only does virtual dispatch. It chooses from the run-time values only when the checker could not tell. Choices are kept beside the tree, never written on it, because runs share the tree.
+Apex picks an overload at compile time, so the checker does, by the rules in `type-checker/src/types/overload-rules.ts`. The interpreter runs that declaration and only does virtual dispatch. It chooses from the run-time values only when the checker could not tell. Choices are kept beside the tree, never written on it, because runs share the tree.
 
 ## Compiled once, shared by every run
 
 A method body, an initializer, an expression or a flow is compiled on first use to JavaScript closures. No JavaScript source is generated: Apex numbers, nulls and stack traces are not JavaScript's.
 
-- **A closure captures only what the source fixes.** The run arrives as arguments, the `Interpreter` and the `Frame`. A captured run value would leak into the next test.
+- **A closure captures only what the source fixes.** The run arrives as arguments, the `Run` and the `Frame`; what the source and the loaded classes fix is the `Program`. A captured run value would leak into the next test.
 - **Local variables are slots**, and how a statement ends is a number it returns, not an exception.
-- **What depends on the loaded classes is kept with its `World`** and looked up again in another one. A `World` never points to an `Interpreter`.
+- **What depends on the loaded classes is kept with its `World`** and looked up again in another one. A `World` never points to a `Run`.
 - **A cache is keyed by something replaced when its input changes**: a declaration, a describe, an array of rows, a world. A cache keyed by a name leaks between tests.
 - **A Gap is raised when the code runs**, never while compiling, so unreached code cannot fail a run.
 - **Behaviour lives in shared helpers** (`binaryOp`, `convert`, the save, the query engine), so a flow and Apex are counted and refused the same way.
@@ -55,6 +55,10 @@ More than 6 workers did not finish sooner on 12 cores.
 ## Parsing is lazy and cached on disk
 
 A class is parsed on first use of its declaration, and reachability reads only source text. Parsed files are kept one per entry, keyed by a hash of the parser, the file name and the source, so a change to the AST or its mapping invalidates all of them. AST nodes must survive a JSON round trip: no Maps, Sets, bigints or class instances. A file with a syntax error is not cached.
+
+## A conformance run shares a runtime factory per case folder
+
+A factory keeps one world of classes across its runtimes, which holds only where they all load from one project. Each case folder is its own project: a class of one folder, met under a shared factory, stays visible to the next folder's cases (a source class `SObjectType` took over the native name). Within a folder the cases share the natives, the built classes and their check, so a class of `cases/tests/` is checked once, not once per test case. Every class of the folder is loaded for every case: finding the ones a case needs would save little once each is checked once, and would miss a class named only at run time.
 
 ## `Blob.toPdf` is the org's file for plain text, and marked where it is not
 

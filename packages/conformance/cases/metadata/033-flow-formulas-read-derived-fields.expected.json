@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "bare flow ||||live"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "bare soql SbBare|null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "bare users ||||live"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "full flow Ada||||live"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "full soql Ada SbLovelace|Grace SbHopper"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "full users Ada||||live"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "none flow ||||live"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "none soql null|null"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "none users ||||live"
+    }
+  ],
+  "exception": null
+}

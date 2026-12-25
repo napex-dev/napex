@@ -20,3 +20,4 @@ System.debug(((Date) JSON.deserialize('"2024-05-06"', Date.class)).day());
 Object o = d;
 System.debug((o instanceof Date) + ' ' + (o instanceof Datetime));
 System.debug(Date.newInstance(1999, 12, 31).toStartOfWeek());
+// user: da_DK

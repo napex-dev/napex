@@ -1,0 +1,28 @@
+{
+  "about": "updateRecord by a user other than the one who made the record: who the save stamps",
+  "records": {
+    "it": {
+      "apiName": "Sb_Parent__c",
+      "fields": {
+        "Name": "Sb Before"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "Name": "Sb After"
+        }
+      }
+    }
+  }
+}

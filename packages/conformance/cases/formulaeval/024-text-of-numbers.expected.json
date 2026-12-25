@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "TEXT(0.0000001) = 0.0000001"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "TEXT(0.0000000001) = 0.0000000001"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "TEXT(-0.00000012345) = -0.00000012345"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TEXT(0.000000000000000000000000000001) = 0.000000000000000000000000000001"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "TEXT(1000000000000000000000) = 1000000000000000000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "TEXT(1000000000000000000000000000000) = 1000000000000000000000000000000"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "TEXT(-1000000000000000000000000000000) = -1000000000000000000000000000000"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "TEXT(10000000000 * 10000000000 * 10000000000) = 1000000000000000000000000000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "TEXT(1.50) = 1.5"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "TEXT(100) = 100"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "TEXT(100.00) = 100"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "TEXT(0.1 + 0.2) = 0.3"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TEXT(1 / 8) = 0.125"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "TEXT(10 ^ 30) = 1000000000000000000000000000000"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "TEXT(10 ^ -10) = 0.0000000001"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "TEXT(0) = 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "TEXT(-0.0) = 0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "'n' & 0.0000000001 threw System.FormulaValidationException: Incorrect parameter type for operator '&'. Expected Text, received Number"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sb Tally</label>
+    <description>The roll-up filter objects (tests/Tst_RollupFilters).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_Tally__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_TallyKid__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.EqList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NeList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.EqQuoted__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.Has__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.HasList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.HasNot__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.HasNotList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.Starts__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.StartsList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NumEqList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NumNeList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NumLt__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NumLe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NumGe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.DayLt__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.DayGe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.PickEqList__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.PickHas__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.PickStarts__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.FlagEq__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.EqBlank__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.NeBlank__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.EqSpaced__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.DayNe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Sb_Tally__c.PickNe__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_TallyKid__c.Text__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_TallyKid__c.Num__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_TallyKid__c.Day__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_TallyKid__c.Flag__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_TallyKid__c.Pick__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

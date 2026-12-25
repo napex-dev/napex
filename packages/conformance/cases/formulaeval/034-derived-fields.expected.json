@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException: Field Name does not exist. Check spelling."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException: Field IsDeleted does not exist. Check spelling."
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException: Field Name does not exist. Check spelling."
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.FormulaValidationException: Field IsDeleted does not exist. Check spelling."
+    }
+  ],
+  "exception": null
+}

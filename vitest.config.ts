@@ -1,15 +1,20 @@
-import { mkdtempSync } from "node:fs";
+// The test run: a worker keeps its modules between files for speed; a file that mocks a module, sets the environment or fakes the clock runs alone.
+import { globSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineConfig } from "vitest/config";
 
+const tests = "packages/**/*.test.ts";
+const alone = globSync(tests, { exclude: ["**/node_modules"] }).filter((file) => /vi\.(do)?mock\(|vi\.stubEnv|vi\.useFakeTimers|vi\.spyOn\(Date|process\.env\.\w+ =[^=]/.test(readFileSync(file, "utf8")));
+
 export default defineConfig({
   test: {
-    include: ["packages/**/*.test.ts"],
-    // The CLI tests run `napex` in a process of their own, several times in one test. In a full run every test file
-    // competes for the cores, and on a slow CI machine such a test can pass the 5s default.
+    projects: [
+      { extends: true, test: { name: "shared", include: [tests], exclude: ["**/node_modules/**", ...alone], isolate: false } },
+      { extends: true, test: { name: "alone", include: alone } },
+    ],
     testTimeout: 30_000,
-    // Tests never write into the real user cache folder.
+    globalSetup: ['packages/conformance/src/local/full-test-run.ts'],
     env: { NAPEX_CACHE_DIR: mkdtempSync(join(tmpdir(), "napex-test-cache-")) },
   },
 });

@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "EXCEPTION",
+      "message": "System.MathException: Divide by 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2"
+    }
+  ],
+  "exception": null
+}

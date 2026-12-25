@@ -1,0 +1,63 @@
+// The seam between a save and the Flow runner (spec #52): what the order of execution hands over to run the record-triggered flows of a phase.
+
+import type { SObjectDescribe } from './sobject-schema.ts';
+export type { EmailAlert } from './sobject-schema.ts';
+import type { ApexObject, ApexType, Value } from './values.ts';
+
+export interface RecordFlowRow {
+  record: ApexObject;
+  prior?: ApexObject;
+}
+
+export type FlowFormulaType = 'boolean' | 'string' | 'number' | 'date' | 'datetime';
+
+export interface FlowFormula {
+  object?: SObjectDescribe;
+  expression: string;
+  type: FlowFormulaType;
+  record?: ApexObject;
+  elements?: Readonly<Record<string, { object: SObjectDescribe; record?: ApexObject }>>;
+  prior?: ApexObject;
+  formulas?: Readonly<Record<string, string>>;
+  what: string;
+}
+
+export interface RecordFlowRun {
+  object: SObjectDescribe;
+  phase: 'before' | 'after';
+  event: 'insert' | 'update' | 'delete';
+  flows: readonly string[];
+  rows: readonly RecordFlowRow[];
+}
+
+export interface RecordFlowError {
+  code: string;
+  message: string;
+  fields: string[];
+}
+
+export interface RecordFlowFailure {
+  row: number;
+  errors: RecordFlowError[];
+}
+
+export type FlowInvocation = { outputs: ReadonlyMap<string, Value>; fault?: undefined } | { fault: { code: string; message: string }; outputs?: undefined };
+
+export interface InvocableParam {
+  name: string;
+  type: ApexType;
+  required: boolean;
+}
+
+export interface InvocableAction {
+  inputs: readonly InvocableParam[];
+  outputs: readonly InvocableParam[];
+  call(requests: readonly ReadonlyMap<string, Value>[]): ReadonlyMap<string, Value>[];
+}
+
+export interface InterviewState {
+  flow: string;
+  inputs: ReadonlyMap<string, Value>;
+  outputs?: ReadonlyMap<string, Value>;
+}
+

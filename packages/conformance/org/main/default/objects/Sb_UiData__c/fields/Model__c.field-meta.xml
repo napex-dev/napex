@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Model__c</fullName>
+    <label>Model</label>
+    <type>Picklist</type>
+    <valueSet><controllingField>Kind__c</controllingField><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>estate</fullName><default>false</default><label>Estate</label></value><value><fullName>coupe</fullName><default>false</default><label>Coupe</label></value><value><fullName>racer</fullName><default>false</default><label>Racer</label></value><value><fullName>loose</fullName><default>false</default><label>Loose</label></value></valueSetDefinition><valueSettings><controllingFieldValue>car</controllingFieldValue><valueName>estate</valueName></valueSettings><valueSettings><controllingFieldValue>car</controllingFieldValue><valueName>coupe</valueName></valueSettings><valueSettings><controllingFieldValue>bike</controllingFieldValue><controllingFieldValue>car</controllingFieldValue><valueName>racer</valueName></valueSettings></valueSet>
+</CustomField>

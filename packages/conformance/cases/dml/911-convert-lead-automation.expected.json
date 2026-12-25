@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "--- refused by the rule"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "success false account null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Validation error on Lead: Sbg refused by the rule. ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "converted false accounts 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Lead: Sbg refused by the rule.: []"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "--- a list with one refused"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "success true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Validation error on Lead: Sbg refused by the rule. ()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "--- flows and workflow"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "converted true description d[before][before] rating Hot"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after flow tasks 2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "--- addError in the triggers"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "add before update success false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Validation error on Lead: Sbg before update ()"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "converted false accounts 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "add after update success false"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Validation error on Lead: Sbg after update ()"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "converted false accounts 0"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "--- addError on one of a list"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "success true"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Validation error on Lead: Sbg before update ()"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "accounts 1"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "--- a trigger makes the lead a duplicate the rule blocks"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "plain update false DUPLICATES_DETECTED"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "success true"
+    }
+  ],
+  "exception": null
+}

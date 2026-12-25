@@ -1,0 +1,784 @@
+{
+ "components": [
+  {
+   "name": "lightning-accordion",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-accordion-section",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-avatar",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-badge",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-barcode-scanner",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-breadcrumb",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-breadcrumbs",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-button",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-button-group",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-button-icon",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-button-icon-stateful",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-button-menu",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-button-stateful",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-card",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-carousel",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-carousel-image",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-checkbox-group",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-click-to-dial",
+   "by": null
+  },
+  {
+   "name": "lightning-combobox",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-datatable",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-dual-listbox",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-dynamic-icon",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-empty-state",
+   "by": null
+  },
+  {
+   "name": "lightning-file-upload",
+   "by": null
+  },
+  {
+   "name": "lightning-flow",
+   "by": null
+  },
+  {
+   "name": "lightning-formatted-address",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-date-time",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-email",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-location",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-name",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-number",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-phone",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-rich-text",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-text",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-time",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-formatted-url",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-helptext",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-icon",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-illustration",
+   "by": null
+  },
+  {
+   "name": "lightning-input",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-input-address",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-input-field",
+   "by": "napex"
+  },
+  {
+   "name": "lightning-input-location",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-input-name",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-input-rich-text",
+   "by": null
+  },
+  {
+   "name": "lightning-layout",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-layout-item",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-map",
+   "by": null
+  },
+  {
+   "name": "lightning-menu-divider",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-menu-item",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-menu-subheader",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-messages",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-modal-body",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-modal-footer",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-modal-header",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-omnistudio-flexcard",
+   "by": null
+  },
+  {
+   "name": "lightning-omnistudio-omniscript",
+   "by": null
+  },
+  {
+   "name": "lightning-output-field",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-pill",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-pill-container",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-progress-bar",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-progress-indicator",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-progress-ring",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-progress-step",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-quick-action-panel",
+   "by": "napex"
+  },
+  {
+   "name": "lightning-radio-group",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-record-edit-form",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-record-form",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-record-picker",
+   "by": "napex"
+  },
+  {
+   "name": "lightning-record-view-form",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-relative-date-time",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-rich-text-toolbar-button",
+   "by": null
+  },
+  {
+   "name": "lightning-rich-text-toolbar-button-group",
+   "by": null
+  },
+  {
+   "name": "lightning-select",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-service-cloud-voice-toolkit-api",
+   "by": null
+  },
+  {
+   "name": "lightning-slider",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-spinner",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-tab",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-tabset",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-textarea",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-tile",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-toast-container",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-tree",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-tree-grid",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-vertical-navigation",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-vertical-navigation-item",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-vertical-navigation-item-badge",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-vertical-navigation-item-icon",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-vertical-navigation-overflow",
+   "by": "salesforce"
+  },
+  {
+   "name": "lightning-vertical-navigation-section",
+   "by": "salesforce"
+  }
+ ],
+ "modules": [
+  {
+   "name": "lightning/actions",
+   "built": true,
+   "runs": [
+    "CloseActionScreenEvent"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/alert",
+   "built": true,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/analyticsSmartDataDiscoveryApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getStories"
+   ]
+  },
+  {
+   "name": "lightning/analyticsWaveApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "createDataConnector",
+    "createDataflowJob",
+    "createDataset",
+    "createDatasetVersion",
+    "createReplicatedDataset",
+    "deleteDataConnector",
+    "deleteDataset",
+    "deleteRecipe",
+    "deleteReplicatedDataset",
+    "executeQuery",
+    "getActions",
+    "getAnalyticsLimits",
+    "getDataConnector",
+    "getDataConnectors",
+    "getDataConnectorSourceFields",
+    "getDataConnectorSourceObject",
+    "getDataConnectorSourceObjectDataPreviewWithFields",
+    "getDataConnectorSourceObjects",
+    "getDataConnectorStatus",
+    "getDataConnectorTypes",
+    "getDataflowJob",
+    "getDataflowJobNode",
+    "getDataflowJobNodes",
+    "getDataflowJobs",
+    "getDataflows",
+    "getDataset",
+    "getDatasets",
+    "getDatasetVersion",
+    "getDatasetVersions",
+    "getDependencies",
+    "getRecipe",
+    "getRecipeNotification",
+    "getRecipes",
+    "getReplicatedDataset",
+    "getReplicatedDatasets",
+    "getReplicatedFields",
+    "getSchedule",
+    "getSecurityCoverageDatasetVersion",
+    "getWaveFolders",
+    "getWaveTemplate",
+    "getWaveTemplateConfig",
+    "getWaveTemplateReleaseNotes",
+    "getWaveTemplates",
+    "getXmd",
+    "ingestDataConnector",
+    "updateDataConnector",
+    "updateDataflowJob",
+    "updateDataset",
+    "updateDatasetVersion",
+    "updateRecipe",
+    "updateRecipeNotification",
+    "updateReplicatedDataset",
+    "updateReplicatedFields",
+    "updateSchedule",
+    "updateXmd"
+   ]
+  },
+  {
+   "name": "lightning/communityMicrobatchingApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "ingestRecord"
+   ]
+  },
+  {
+   "name": "lightning/confirm",
+   "built": true,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/empApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "subscribe",
+    "unsubscribe",
+    "onError",
+    "setDebugFlag",
+    "isEmpEnabled"
+   ]
+  },
+  {
+   "name": "lightning/experienceMarketingIntegrationApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getForm",
+    "saveForm",
+    "submitForm"
+   ]
+  },
+  {
+   "name": "lightning/fileDownload",
+   "built": true,
+   "runs": [
+    "generateUrl"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/flowSupport",
+   "built": true,
+   "runs": [
+    "FlowAttributeChangeEvent",
+    "FlowNavigationBackEvent",
+    "FlowNavigationNextEvent",
+    "FlowNavigationPauseEvent",
+    "FlowNavigationFinishEvent"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/graphql",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "graphql"
+   ]
+  },
+  {
+   "name": "lightning/logger",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/mediaUtils",
+   "built": true,
+   "runs": [
+    "processImage"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/messageService",
+   "built": true,
+   "runs": [
+    "APPLICATION_SCOPE",
+    "createMessageContext",
+    "MessageContext",
+    "publish",
+    "releaseMessageContext",
+    "subscribe",
+    "unsubscribe"
+   ],
+   "missing": [
+    "createMessageChannel"
+   ]
+  },
+  {
+   "name": "lightning/mobileCapabilities",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/modal",
+   "built": true,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/navigation",
+   "built": true,
+   "runs": [
+    "CurrentPageReference",
+    "NavigationMixin"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/pageReferenceUtils",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "encodeDefaultFieldValues",
+    "decodeDefaultFieldValues"
+   ]
+  },
+  {
+   "name": "lightning/platformResourceLoader",
+   "built": true,
+   "runs": [
+    "loadStyle",
+    "loadScript"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/platformShowToastEvent",
+   "built": true,
+   "runs": [
+    "ShowToastEvent"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/platformWorkspaceApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "TAB0",
+    "TAB1",
+    "FOCUSED_TAB_ID",
+    "ENCLOSING_TAB_ID",
+    "OPEN_TABS",
+    "closeTab",
+    "disableTabClose",
+    "focusTab",
+    "getAllTabInfo",
+    "getFocusedTabInfo",
+    "getTabInfo",
+    "openSubtab",
+    "openTab",
+    "refreshTab",
+    "setTabIcon",
+    "setTabLabel",
+    "setTabHighlighted",
+    "EnclosingTabId",
+    "IsConsoleNavigation"
+   ]
+  },
+  {
+   "name": "lightning/prompt",
+   "built": true,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/refresh",
+   "built": true,
+   "runs": [
+    "RefreshEvent",
+    "registerRefreshHandler",
+    "unregisterRefreshHandler"
+   ],
+   "missing": [
+    "registerRefreshContainer",
+    "unregisterRefreshContainer"
+   ]
+  },
+  {
+   "name": "lightning/stateManagerLayout",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/stateManagerObjectInfo",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/stateManagerObjectInfos",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/stateManagerRecord",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/stateManagerRelatedListInfo",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/stateManagerRelatedListRecords",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/stateManagerRelatedListsInfo",
+   "built": false,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/toast",
+   "built": true,
+   "runs": [],
+   "missing": []
+  },
+  {
+   "name": "lightning/uiActionsApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getLookupActions"
+   ]
+  },
+  {
+   "name": "lightning/uiAppsApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getNavItems",
+    "refresh"
+   ]
+  },
+  {
+   "name": "lightning/uiGraphQLApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "graphql",
+    "refreshGraphQL"
+   ]
+  },
+  {
+   "name": "lightning/uiListApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getListUi",
+    "MRU"
+   ]
+  },
+  {
+   "name": "lightning/uiListsApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getListInfoByName",
+    "getListInfosByName"
+   ]
+  },
+  {
+   "name": "lightning/uiLookupsApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getLookupRecords"
+   ]
+  },
+  {
+   "name": "lightning/uiObjectInfoApi",
+   "built": true,
+   "runs": [
+    "getObjectInfo",
+    "getObjectInfos",
+    "getPicklistValues",
+    "getPicklistValuesByRecordType"
+   ],
+   "missing": []
+  },
+  {
+   "name": "lightning/uiRecordApi",
+   "built": true,
+   "runs": [
+    "getRecord",
+    "getRecords",
+    "getRecordCreateDefaults",
+    "updateRecord",
+    "createRecord",
+    "deleteRecord",
+    "generateRecordInputForCreate",
+    "generateRecordInputForUpdate",
+    "createRecordInputFilteredByEditedFields",
+    "getRecordNotifyChange",
+    "getRecordUi",
+    "notifyRecordUpdateAvailable",
+    "getFieldValue",
+    "getFieldDisplayValue"
+   ],
+   "missing": [
+    "getRecordInput",
+    "refresh"
+   ]
+  },
+  {
+   "name": "lightning/uiRelatedListApi",
+   "built": false,
+   "runs": [],
+   "missing": [
+    "getRelatedListCount",
+    "getRelatedListInfo",
+    "getRelatedListInfoBatch",
+    "getRelatedListRecordsBatch",
+    "getRelatedListRecords",
+    "getRelatedListsInfo"
+   ]
+  }
+ ]
+}

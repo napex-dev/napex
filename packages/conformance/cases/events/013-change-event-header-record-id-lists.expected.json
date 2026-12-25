@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "bare add (001000000000AbC) (001000000000AbC) [\"001000000000AbC\"]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "bare add json false false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "same list on two reads true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "add after assign (001000000000001AAA, 001000000000002) (001000000000001AAA, 001000000000002)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "add after assign string eventbus.ChangeEventHeader[getChangedFields=();getChangeOrigin=null;getChangeType=null;getCommitNumber=0;getCommitTimestamp=0;getCommitUser=null;getDiffFields=();getEntityName=null;getNulledFields=();getRecordIds=(001000000000001AAA, 001000000000002);getSequenceNumber=0;getTransactionKey=null;]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "add after assign json {\"changeOrigin\":null,\"changeType\":null,\"changedFields\":[],\"commitNumber\":0,\"commitTimestamp\":0,\"commitUser\":null,\"diffFields\":[],\"entityName\":null,\"nulledFields\":[],\"recordIds\":[\"001000000000001AAA\"],\"sequenceNumber\":0,\"transactionKey\":null}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "set after add (001000000000003, 001000000000002) (001000000000003, 001000000000002)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "set after add string eventbus.ChangeEventHeader[getChangedFields=();getChangeOrigin=null;getChangeType=null;getCommitNumber=0;getCommitTimestamp=0;getCommitUser=null;getDiffFields=();getEntityName=null;getNulledFields=();getRecordIds=(001000000000003, 001000000000002);getSequenceNumber=0;getTransactionKey=null;]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "set after add json {\"changeOrigin\":null,\"changeType\":null,\"changedFields\":[],\"commitNumber\":0,\"commitTimestamp\":0,\"commitUser\":null,\"diffFields\":[],\"entityName\":null,\"nulledFields\":[],\"recordIds\":[\"001000000000001AAA\"],\"sequenceNumber\":0,\"transactionKey\":null}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "other texts (001 0000 000001AAA, abcdefghijklmn-AAA, 001000000000AbCAAA, 0010000000000, 001000000000AbC )"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "assigned null () 0"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "null lists ()() true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "assigned to itself (001000000000001AAA) (001000000000001)"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "changedFields add (a, b) (a, b) false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "changedFields is the source false"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "changedFields after adding to the source (x) 1"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "getter gives the list a read gives true true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "null element (null) 1"
+    }
+  ],
+  "exception": null
+}

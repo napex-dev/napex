@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "childRefusals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: user System.QueryException: Didn't understand relationship 'OtherPicks__r' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names.\nwith user System.QueryException: Didn't understand relationship 'OtherPicks__r' in FROM part of query call. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names.\nenforced System.QueryException: WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead.\nsemi System.QueryException: sObject type 'Sb_Pick__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.\nroot System.QueryException: sObject type 'Sb_Pick__c' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "Class.Tst_Q90Query.show: line 4, column 1\nClass.Tst_Q90Query.childRefusals: line 82, column 1"
+    },
+    {
+      "name": "parentRefusals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: user System.QueryException: Didn't understand relationship 'Other__r' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names.\nwith user System.QueryException: Didn't understand relationship 'Other__r' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names.\nenforced System.QueryException: WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead.\nwhere System.QueryException: Didn't understand relationship 'Other__r' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names.\norder System.QueryException: Didn't understand relationship 'Other__r' in field path. If you are attempting to use a custom relationship, be sure to append the '__r' after the custom relationship name. Please reference your WSDL or the describe call for the appropriate names.\nid only System.QueryException: No such column 'Other__c' on entity 'Sb_Pick__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "Class.Tst_Q90Query.show: line 4, column 1\nClass.Tst_Q90Query.parentRefusals: line 68, column 1"
+    },
+    {
+      "name": "typeofWithoutElse",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: what null true\ntype null\njson []",
+      "stackTrace": "Class.Tst_Q90Query.show: line 4, column 1\nClass.Tst_Q90Query.typeofWithoutElse: line 29, column 1"
+    }
+  ]
+}

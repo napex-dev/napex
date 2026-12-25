@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { put } from './cli-process.ts';
 
-/** Stands in for the CLI: says who it is, then counts the signals it gets for a while, or ends as asked. */
 const CLI = `
 const [how, value] = process.argv.slice(2);
 if (how === 'exit') process.exit(Number(value));
@@ -20,7 +19,6 @@ console.log(process.pid);
 setTimeout(() => { console.log('interrupts ' + interrupts); process.exit(0); }, how === 'count' ? 1000 : 10000);
 `;
 
-/** The launcher beside a stand-in for the CLI, laid out as in the package. */
 function packageWith(cli: string): string {
   const dir = mkdtempSync(join(tmpdir(), 'napex-launcher-'));
   put(dir, 'package.json', '{ "type": "module" }');
@@ -33,7 +31,6 @@ function packageWith(cli: string): string {
 
 const launcher = packageWith(CLI);
 
-/** Starts the launcher as a terminal does, in a process group of its own, and waits for the CLI to be up. */
 async function start(how: string) {
   const child = spawn(process.execPath, [launcher, how], { stdio: ['pipe', 'pipe', 'inherit'], detached: true });
   const exit = once(child, 'exit') as Promise<[number | null, NodeJS.Signals | null]>;
@@ -48,7 +45,6 @@ describe('the launcher', () => {
     expect(await once(child, 'exit')).toEqual([3, null]);
   });
 
-  // Windows has no signals: Ctrl-C is an event of the console, which reaches every process in it.
   describe.skipIf(process.platform === 'win32')('on a signal (skipped on Windows, which has none)', () => {
     it('is the process of the CLI, so a signal sent to it alone is not swallowed, with a terminal or without', async () => {
       const run = await start('wait');

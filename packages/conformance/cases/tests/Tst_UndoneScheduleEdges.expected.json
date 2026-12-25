@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortedAndScheduledThenAborted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: aborted aborted limits 2 0 jobs (ScheduledApex Aborted, ScheduledApex Aborted) crons () | ran () () limits 0 0 jobs (ScheduledApex Aborted, ScheduledApex Aborted) crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedAndScheduledThenAborted: line 105, column 1"
+    },
+    {
+      "name": "abortedAndScheduledTwice",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: aborted aborted scheduled limits 3 0 jobs (ScheduledApex Aborted, ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx job) | ran (Sbja ran first, Sbja ran second, Sbja ran third) () limits 0 0 jobs (ScheduledApex Aborted, ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx job)",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedAndScheduledTwice: line 96, column 1"
+    },
+    {
+      "name": "abortedFuture",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.QueryException List has no rows for assignment to SObject limits 1 1 jobs () crons () | ran () (aborted future) limits 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedFuture: line 129, column 1"
+    },
+    {
+      "name": "abortedFutureInARefusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.QueryException List has no rows for assignment to SObject limits 1 1 jobs () crons () | ran () (aborted future) limits 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedFutureInARefusedDml: line 158, column 1"
+    },
+    {
+      "name": "abortedFutureThenRolledBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.QueryException List has no rows for assignment to SObject limits 1 1 jobs () crons () | ran () (aborted future) limits 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedFutureThenRolledBack: line 144, column 1"
+    },
+    {
+      "name": "abortedScheduledRolledBackAbortedScheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: aborted scheduled then aborted scheduled limits 3 0 jobs (ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx job) | ran (Sbja ran first) () limits 0 0 jobs (ScheduledApex Aborted, ScheduledApex Aborted) crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedScheduledRolledBackAbortedScheduled: line 116, column 1"
+    },
+    {
+      "name": "abortedThenAnotherNameScheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: aborted limits 2 0 jobs (ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx other) | ran (Sbja ran other) () limits 0 0 jobs (ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx other)",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.abortedThenAnotherNameScheduled: line 86, column 1"
+    },
+    {
+      "name": "scheduledAndAbortedThenRefused",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 1 0 jobs (ScheduledApex Queued) crons (Sbjx job) | ran () () limits 0 0 jobs (ScheduledApex Aborted) crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.scheduledAndAbortedThenRefused: line 70, column 1"
+    },
+    {
+      "name": "scheduledAndAbortedThenRolledBack",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: aborted scheduled limits 2 0 jobs (ScheduledApex Queued) crons (Sbjx job) | ran () () limits 0 0 jobs (ScheduledApex Aborted) crons ()",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.scheduledAndAbortedThenRolledBack: line 59, column 1"
+    },
+    {
+      "name": "scheduledAndAbortedWithoutAnUndo",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: aborted scheduled limits 2 0 jobs (ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx job) | ran (Sbja ran aborted, Sbja ran again) () limits 0 0 jobs (ScheduledApex Aborted, ScheduledApex Queued) crons (Sbjx job)",
+      "stackTrace": "Class.Tst_UndoneScheduleEdges.scheduledAndAbortedWithoutAnUndo: line 78, column 1"
+    }
+  ]
+}

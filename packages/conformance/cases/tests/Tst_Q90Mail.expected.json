@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "seenByTriggers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: after mixed.nest@example.com | before mixed.nest@example.com",
+      "stackTrace": "Class.Tst_Q90Mail.seenByTriggers: line 9, column 1"
+    }
+  ]
+}

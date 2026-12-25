@@ -1,0 +1,59 @@
+// What every mapping step shares: locations, what is unsupported, the grammar's small tables.
+import type { AnonymousMemberDeclarationContext, MemberDeclarationContext, ModifierContext, SoqlFunctionContext, StatementContext, TriggerMemberDeclarationContext } from '@apexdevtools/apex-parser';
+import type { ParserRuleContext } from 'antlr4';
+import type { AggregateFn } from '@napex/apex-model';
+import type * as A from '../ast.ts';
+
+export type MemberLike = MemberDeclarationContext | AnonymousMemberDeclarationContext;
+
+export interface BlockMember {
+  statement: StatementContext | null;
+  decl: (AnonymousMemberDeclarationContext | TriggerMemberDeclarationContext) | null;
+  modifiers: ModifierContext[];
+}
+
+export class Mapper {
+  private readonly file: string;
+
+  constructor(file: string) {
+    this.file = file;
+  }
+
+  pos(ctx: ParserRuleContext) {
+    return { line: ctx.start.line, col: ctx.start.column + 1 };
+  }
+
+  loc(ctx: ParserRuleContext): A.Loc {
+    return { file: this.file, ...this.pos(ctx) };
+  }
+
+  unsupported(feature: string, ctx: ParserRuleContext): A.Unsupported {
+    return { kind: 'Unsupported', feature, loc: this.loc(ctx) };
+  }
+}
+
+export function listOf(element: A.TypeRef, loc: A.Loc): A.TypeRef {
+  return { name: 'List', args: [element], loc };
+}
+
+export const AGGREGATE_IN_WHERE = 'an aggregate function in WHERE';
+
+export function aggregateOf(f: SoqlFunctionContext): AggregateFn | undefined {
+  if (!f.fieldName()) return undefined;
+  if (f.COUNT()) return 'count';
+  if (f.COUNT_DISTINCT()) return 'count_distinct';
+  if (f.SUM()) return 'sum';
+  if (f.AVG()) return 'avg';
+  if (f.MIN()) return 'min';
+  if (f.MAX()) return 'max';
+  if (f.GROUPING()) return 'grouping';
+  return undefined;
+}
+
+const ESCAPES: Record<string, string> = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', "'": "'", '"': '"', '\\': '\\' };
+
+export function unescapeString(raw: string): string {
+  return raw.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e: string) =>
+    e.length === 5 ? String.fromCharCode(parseInt(e.slice(1), 16)) : (ESCAPES[e] ?? e),
+  );
+}

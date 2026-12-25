@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "assigned",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: assigned 0",
+      "stackTrace": "External entry point\nClass.Tst_ApexTestAccess.assigned: line 8, column 1"
+    }
+  ]
+}

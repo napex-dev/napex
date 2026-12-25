@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text in {null} 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "text not in {null} 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "text in {null,s} 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "text not in {null,s} 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "text in {blank} 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "text not in {blank} 1"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "text in set {null} 1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "text = set {null} 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "number in {null} 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "number not in {null} 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "lookup in {null} 2"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "lookup not in {null} 0"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "id in {null} 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "id not in {null} 2"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "id in {null,id} 1"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "id not in {null,id} 1"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "date in {null} 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Site IN (null) 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Site NOT IN (null) 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Site IN ('s', null) 2"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "ParentId IN (null) 2"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <formulas>
+        <name>subjectFormula</name>
+        <dataType>String</dataType>
+        <expression>&quot;lt:&quot; &amp; {!$Record.Name}</expression>
+    </formulas>
+    <label>Sb Cmp Lt</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Make_Task</name>
+        <label>Make Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value><elementReference>subjectFormula</elementReference></value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Make_Task</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Mode__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>cmp</stringValue></value>
+        </filters>
+        <filters>
+            <field>Score__c</field>
+            <operator>LessThan</operator>
+            <value><numberValue>2.0</numberValue></value>
+        </filters>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterARefusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: FIELD_CUSTOM_VALIDATION_EXCEPTION 0 | System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature | ran []",
+      "stackTrace": "External entry point\nClass.Tst_UndoneSignature.afterARefusedDml: line 20, column 1"
+    },
+    {
+      "name": "afterARefusedDmlForOneFromBefore",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: accepted | refused | System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature | ran [first]",
+      "stackTrace": "External entry point\nClass.Tst_UndoneSignature.afterARefusedDmlForOneFromBefore: line 34, column 1"
+    },
+    {
+      "name": "afterARollback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: accepted | enqueued 1 | System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature | System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature | ran []",
+      "stackTrace": "External entry point\nClass.Tst_UndoneSignature.afterARollback: line 61, column 1"
+    },
+    {
+      "name": "afterARollbackForOneFromBefore",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: accepted | System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature | ran [first]",
+      "stackTrace": "External entry point\nClass.Tst_UndoneSignature.afterARollbackForOneFromBefore: line 72, column 1"
+    },
+    {
+      "name": "caughtInTheTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: -1 | External entry point",
+      "stackTrace": "External entry point\nClass.Tst_UndoneSignature.caughtInTheTest: line 88, column 1"
+    },
+    {
+      "name": "onARowTriedAgain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Sb_SigAccountTrg: execution of BeforeInsert\n\ncaused by: System.DuplicateMessageException: Attempt to enqueue job with duplicate queueable signature\n\nExternal entry point | FIELD_CUSTOM_VALIDATION_EXCEPTION refused | enqueued 0 | System.DuplicateMessageException Attempt to enqueue job with duplicate queueable signature | ran []",
+      "stackTrace": "External entry point\nClass.Tst_UndoneSignature.onARowTriedAgain: line 48, column 1"
+    },
+    {
+      "name": "thrownInTheTest",
+      "outcome": "Fail",
+      "message": "System.DuplicateMessageException: Attempt to enqueue job with duplicate queueable signature",
+      "stackTrace": "External entry point"
+    }
+  ]
+}

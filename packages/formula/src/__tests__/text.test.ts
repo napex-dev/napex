@@ -131,17 +131,19 @@ describe('IMAGE', () => {
 });
 
 describe('INCLUDES', () => {
+  const includes = (held: string | null, value: string) => evaluateFormula(`INCLUDES(Many, "${value}")`, { record: { Many: held } }, { schema: [{ name: 'Many', type: 'multipicklist' }] });
+
   it('returns true when value is in multi-select', () => {
-    expect(evaluateFormula('INCLUDES("Red;Blue;Green", "Blue")', ctx)).toBe(true);
+    expect(includes('Red;Blue;Green', 'Blue')).toBe(true);
   });
   it('returns false when value is not in multi-select', () => {
-    expect(evaluateFormula('INCLUDES("Red;Blue;Green", "Yellow")', ctx)).toBe(false);
+    expect(includes('Red;Blue;Green', 'Yellow')).toBe(false);
   });
   it('returns false for null field', () => {
-    expect(evaluateFormula('INCLUDES(null, "Red")', ctx)).toBe(false);
+    expect(includes(null, 'Red')).toBe(false);
   });
   it('handles trimming', () => {
-    expect(evaluateFormula('INCLUDES("Red ; Blue ; Green", "Blue")', ctx)).toBe(true);
+    expect(includes('Red ; Blue ; Green', 'Blue')).toBe(true);
   });
 });
 
@@ -358,7 +360,6 @@ describe('TEXT', () => {
     expect(evaluateFormula('TEXT(MyDT)', record)).toBe('2024-03-15 14:30:00Z');
   });
   it('converts a time value', () => {
-    // 10:30:45.123
     const timeMs = 10 * 3600000 + 30 * 60000 + 45 * 1000 + 123;
     const record = { record: { MyTime: { timeInMillis: timeMs } } };
     expect(evaluateFormula('TEXT(MyTime)', record)).toBe('10:30:45.123');

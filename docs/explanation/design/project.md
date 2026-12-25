@@ -14,19 +14,21 @@ Apex, triggers, flows, validation rules and duplicate rules run only when they a
 
 ## Source folders layer as deploying them in order would
 
-Different components add up. Of one component in two folders, the later folder's version is the one the org has, active or not. Profiles merge entry by entry, as deploying them does; permission sets replace. `packages/mirror/src/layering.ts` holds a rule for every attribute of the object schema, as a mapped type, so a new attribute fails the typecheck until it has one.
+Different components add up. Of one component in two folders, the later folder's version is the one the org has, active or not. Profiles merge entry by entry, as deploying them does; permission sets replace. `packages/schema/src/layering/layering.ts` holds a rule for every attribute of the object schema, as a mapped type, so a new attribute fails the typecheck until it has one.
 
 ## One reader walks a source folder
 
-`packages/mirror/src/source-tree.ts` walks each folder once and has the one rule for what is skipped (`node_modules`, dot folders) and how links are followed. Readers ask it for files by metadata kind. A new kind is a line in its table and a reader. Text and XML are read when asked and not kept, so a tree is never stale.
+`packages/schema/src/source/source-tree.ts` walks each folder once and has the one rule for what is skipped (`node_modules`, dot folders) and how links are followed. Readers ask it for files by metadata kind. A new kind is a line in its table and a reader. Text and XML are read when asked and not kept, so a tree is never stale.
 
 ## Schema shapes are declared once
 
-Every shape is in `packages/plugin-api/src/sobject-schema.ts`. The mirror package extends one only with facts that no plugin reads. `OrgSchema` is the one interface to a schema, and its members are required.
+Every shape is in `packages/apex/model/src/sobject-schema.ts`. The `schema` package extends one only with facts that no native class reads. `OrgSchema` is the one interface to a schema, and its members are required.
 
 ## One module assembles a run
 
-`assembleRun` (`packages/project/src/run.ts`) turns an opened project and its seed into runtimes, for every command. Tests of a made-up org use `syntheticSchema`, `nativeContext` and `orgRuntime`, which fill in what a test does not state. The conformance runner does not use it: it runs an org variant, not a project.
+`assembleRun` (`packages/project/src/run/run.ts`) turns an opened project and its seed into runtimes, for every command. Tests of a made-up org use `syntheticSchema`, `nativeContext` and `orgRuntime`, which fill in what a test does not state. The conformance runner does not use it: it runs an org variant, not a project.
+
+A runtime starts with what its root names. A trigger of an object nothing named runs all the same, loaded at the object's first save, and so does a class asked for by name; a unit that does not compile fails only what needs it.
 
 ## Namespaced source
 

@@ -1,0 +1,27 @@
+{
+  "about": "a Note, an object without record types",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Note",
+      "fields": {
+        "ParentId": "@account",
+        "Title": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Note.Id"
+      ]
+    }
+  }
+}

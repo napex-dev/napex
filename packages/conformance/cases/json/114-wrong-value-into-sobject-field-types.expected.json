@@ -1,0 +1,223 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 9 ok \"01:02:03.000Z\""
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 0 ok text"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 1 ok 001000000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 2 ok 5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 3 ok 1.5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 4 ok true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 5 System.JSONException: Cannot deserialize instance of reference from START_OBJECT value { or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 6 System.JSONException: Cannot deserialize instance of reference from START_ARRAY value [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 7 ok 2024-01-02"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 8 ok 2024-01-02T03:04:05.000Z"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 9 ok 01:02:03.000Z"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 10 ok "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 11 System.JSONException: Cannot deserialize instance of reference from START_OBJECT value { or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 7 ok \"2024-01-02\""
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 7 ok \"2024-01-02T00:00:00.000Z\""
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 8 ok \"2024-01-02T03:04:05.000Z\""
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 10 ok null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 0 ok text"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 1 ok 001000000000001"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 2 ok 5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 3 ok 1.5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 4 ok true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.Industry 5 System.JSONException: Cannot deserialize instance of picklist from START_OBJECT value { or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.Industry 6 System.JSONException: Cannot deserialize instance of picklist from START_ARRAY value [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 7 ok 2024-01-02"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 8 ok 2024-01-02T03:04:05.000Z"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 9 ok 01:02:03.000Z"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.Industry 10 ok "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.Industry 11 System.JSONException: Cannot deserialize instance of picklist from START_OBJECT value { or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 0 System.JSONException: Cannot deserialize instance of int from VALUE_STRING value text or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 1 System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 001000000000001 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 2 ok 5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 3 ok 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 7 System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2024-01-02 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 8 System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2024-01-02T03:04:05.000Z or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 9 System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 01:02:03.000Z or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 10 ok 0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 1 ok 1000000000001"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 2 ok 5.0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 3 ok 1.5"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 10 ok 0.0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 4 ok true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 10 ok false"
+    }
+  ],
+  "exception": null
+}

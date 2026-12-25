@@ -1,3 +1,7 @@
 # Every checkout has the same bytes: conformance cases and their recordings are compared character by character, and
 # Git for Windows would check them out with CRLF.
 * text=auto eol=lf
+
+# Recordings are written by the recorder: GitHub folds them in a diff.
+packages/conformance/cases/**/*.expected.json linguist-generated
+packages/conformance/cases/**/*.coverage.json linguist-generated

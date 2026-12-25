@@ -1,0 +1,5 @@
+{
+  "about": "getRecord of named fields: text, a number, a blank field and a system time",
+  "records": { "account": { "apiName": "Account", "fields": { "Name": "Sb Read", "NumberOfEmployees": 1200 } } },
+  "request": { "adapter": "lightning/uiRecordApi.getRecord", "args": { "recordId": "@account", "fields": ["Account.Name", "Account.NumberOfEmployees", "Account.Phone", "Account.CreatedDate"] } }
+}

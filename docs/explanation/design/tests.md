@@ -2,13 +2,13 @@
 
 ## Each test method is a run of its own
 
-Every method runs in a new `Interpreter`, so statics, limits and plugin state start fresh. Resetting one interpreter was rejected: a missed piece of state leaks between methods.
+Every method runs in a new `Run`, so statics, limits and native-class state start fresh. Resetting one run was rejected: a missed piece of state leaks between methods.
 
-`@TestSetup` runs once. A plugin whose state should reach the methods passes `carry` to `runState`, which copies it for each. When setup throws, every method fails with setup's exception. Methods run in name order, which cannot change a result because they share nothing.
+`@TestSetup` runs once. A native class whose state should reach the methods passes `carry` to `runState`, which copies it for each. When setup throws, every method fails with setup's exception. Methods run in name order, which cannot change a result because they share nothing.
 
 ## Async jobs run at `Test.stopTest`
 
-`@future` calls, Queueables and batches wait in a queue the interpreter owns. `Test.stopTest` runs them, and so does the end of the method. A job runs in the same interpreter, because the org's jobs share the test's statics, but on an empty call stack. It gets a deep copy of its arguments, made when it is queued.
+`@future` calls, Queueables and batches wait in a queue of the run, which `org/jobs` owns. `Test.stopTest` runs them, and so does the end of the method. A job runs in the same interpreter, because the org's jobs share the test's statics, but on an empty call stack. It gets a deep copy of its arguments, made when it is queued.
 
 - A job's exception comes out of `stopTest`. Its finalizer runs first, and DML the job did before it threw stays.
 - A batch runs one `execute`; more records than the batch size is the org's error.
@@ -18,7 +18,7 @@ Every method runs in a new `Interpreter`, so statics, limits and plugin state st
 
 ## A test that waits moves the clock
 
-Apex has no sleep, so tests wait by reading the clock in a loop. After one test method has read it 10,000 times, each further read moves the clock one millisecond ahead. Everything reads this clock, `nowMs()` in the plugin API; never call `Date.now()` in the runtime or standard library. The clock is never set back. Scripts and previews use the machine's.
+Apex has no sleep, so tests wait by reading the clock in a loop. After one test method has read it 10,000 times, each further read moves the clock one millisecond ahead. Everything reads this clock, `nowMs()` in the Apex model; never call `Date.now()` in the runtime or standard library. The clock is never set back. Scripts and previews use the machine's.
 
 ## `--covering` selects by name
 

@@ -1,0 +1,25 @@
+{
+  "about": "updateRecord with a number given as text and an empty text",
+  "records": {
+    "it": {
+      "apiName": "Sb_Trig__c",
+      "fields": {
+        "Name": "Sb",
+        "Code__c": "c",
+        "Note__c": "n"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "Count__c": "7",
+          "Note__c": ""
+        }
+      }
+    }
+  }
+}

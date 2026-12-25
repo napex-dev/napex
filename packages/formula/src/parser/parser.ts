@@ -3,11 +3,6 @@ import { Lexer } from '../lexer/lexer.ts';
 import type { ASTNode } from './ast.ts';
 import { PrattParser } from './pratt.ts';
 
-/**
- * Produces the evaluator's AST. The grammar lives in `PrattParser`; this class only says
- * what each construct becomes — dropping the things the evaluator does not need
- * (comments, parentheses, the exact spelling of `==` / `!=`).
- */
 export class Parser extends PrattParser<ASTNode> {
   static parse(source: string): ASTNode {
     return new Parser(new Lexer(source).tokenize()).parse();
@@ -42,14 +37,12 @@ export class Parser extends PrattParser<ASTNode> {
   }
 
   protected binary(token: Token, _leftBp: number, left: ASTNode, right: ASTNode): ASTNode {
-    // Normalize operator: == -> =, != -> <>
     let operator = token.value;
     if (token.type === TokenType.Equal2) operator = '=';
     if (token.type === TokenType.NotEqual2) operator = '<>';
     return { type: 'BinaryExpression', operator, left, right };
   }
 
-  /** The AST does not record parentheses — precedence is already encoded in its shape. */
   protected paren(inner: ASTNode): ASTNode {
     return inner;
   }

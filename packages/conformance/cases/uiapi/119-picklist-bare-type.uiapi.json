@@ -1,0 +1,10 @@
+{
+  "about": "a picklist of a record type that lists none",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getPicklistValues",
+    "args": {
+      "recordTypeId": "@recordType:Sb_UiData__c.Sb_UiBare",
+      "fieldApiName": "Sb_UiData__c.Kind__c"
+    }
+  }
+}

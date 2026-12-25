@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ACC BEFORE_INSERT (name=null person=true id=false contact=false, name=null person=true id=false contact=false)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ACC AFTER_INSERT (name=null person=true id=true contact=true, name=null person=true id=true contact=true)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "memory null null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "query Pia Person"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "query Solo"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "where 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "like 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "order Solo"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "contact Pia Person / Pia Person"
+    }
+  ],
+  "exception": null
+}

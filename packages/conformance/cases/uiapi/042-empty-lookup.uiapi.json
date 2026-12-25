@@ -1,0 +1,20 @@
+{
+  "about": "a relationship asked through a blank lookup",
+  "records": {
+    "it": {
+      "apiName": "Contact",
+      "fields": {
+        "LastName": "Sb One"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Contact.ReportsTo.Name"
+      ]
+    }
+  }
+}

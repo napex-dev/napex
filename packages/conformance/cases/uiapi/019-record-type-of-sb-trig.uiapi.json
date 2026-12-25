@@ -1,0 +1,21 @@
+{
+  "about": "the record type getRecord answers for a Sb_Trig__c without one",
+  "records": {
+    "it": {
+      "apiName": "Sb_Trig__c",
+      "fields": {
+        "Name": "Sb One",
+        "Code__c": "c"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Sb_Trig__c.Id"
+      ]
+    }
+  }
+}

@@ -61,7 +61,6 @@ describe('Lexer', () => {
     });
 
     it('tokenizes number without fractional digits as integer only', () => {
-      // "3." followed by non-digit should be just "3"
       const tokens = tokenize('3 + 2');
       expect(tokens[0]!.value).toBe('3');
       expect(tokens[2]!.value).toBe('2');
@@ -170,16 +169,16 @@ describe('Lexer', () => {
     it('tokenizes IF(Amount > 1000, "big", "small")', () => {
       const tokens = tokenize('IF(Amount > 1000, "big", "small")');
       const expectedTypes = [
-        TokenType.Identifier, // IF
-        TokenType.LeftParen, // (
-        TokenType.Identifier, // Amount
-        TokenType.Gt, // >
-        TokenType.NumberLiteral, // 1000
-        TokenType.Comma, // ,
-        TokenType.StringLiteral, // big
-        TokenType.Comma, // ,
-        TokenType.StringLiteral, // small
-        TokenType.RightParen, // )
+        TokenType.Identifier,
+        TokenType.LeftParen,
+        TokenType.Identifier,
+        TokenType.Gt,
+        TokenType.NumberLiteral,
+        TokenType.Comma,
+        TokenType.StringLiteral,
+        TokenType.Comma,
+        TokenType.StringLiteral,
+        TokenType.RightParen,
         TokenType.EOF,
       ];
       expect(types('IF(Amount > 1000, "big", "small")')).toEqual(expectedTypes);
@@ -200,7 +199,7 @@ describe('Lexer', () => {
 
     it('strips multiline block comments', () => {
       const tokens = tokenize('1 + /* line1\nline2 */ 2');
-      expect(tokens.length).toBe(4); // 1, +, 2, EOF
+      expect(tokens.length).toBe(4);
     });
 
     it('emits Comment tokens with the raw text when preserveComments is set', () => {
@@ -274,9 +273,9 @@ describe('Lexer', () => {
 
     it('tracks line and column across newlines', () => {
       const tokens = tokenize('1\n+ 2');
-      expect(tokens[0]).toMatchObject({ line: 1, column: 1 }); // 1
-      expect(tokens[1]).toMatchObject({ line: 2, column: 1 }); // +
-      expect(tokens[2]).toMatchObject({ line: 2, column: 3 }); // 2
+      expect(tokens[0]).toMatchObject({ line: 1, column: 1 });
+      expect(tokens[1]).toMatchObject({ line: 2, column: 1 });
+      expect(tokens[2]).toMatchObject({ line: 2, column: 3 });
     });
 
     it('handles tabs as single column advance', () => {

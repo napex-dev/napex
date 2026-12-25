@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "editUrl",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: no page set /ID15/e?retURL=%2Fservices%2Fdata%2Fv68.0%2Ftooling%2FrunTestsSynchronous%3Fid%3DID15\npage set /ID15/e?retURL=%2Fservices%2Fdata%2Fv68.0%2Ftooling%2FrunTestsSynchronous%3Fid%3DID15\nrecord page /ID15/e?retURL=%2Fservices%2Fdata%2Fv68.0%2Ftooling%2FrunTestsSynchronous%3Fid%3DID15",
+      "stackTrace": "Class.Tst_Q90Page.show: line 4, column 1\nClass.Tst_Q90Page.editUrl: line 27, column 1"
+    },
+    {
+      "name": "failedJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.CalloutException: boom\nQueueable Processing errors 0 extended null completed false items 0/0",
+      "stackTrace": "Class.Tst_Q90Page.show: line 4, column 1\nClass.Tst_Q90Page.failedJob: line 70, column 1"
+    },
+    {
+      "name": "formattingInRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: outside 3/5/2024, 12:07 PM | 2024-03-05 12:07 PST | 2024-03-05 12:07:09 | 2024-03-05 00:00:00 | 12 | made 09:00 | 09:00 | 3/5/2024 | 1,234.5\ninside 06.03.2024 05.07 | 2024-03-06 05:07 JST | 2024-03-06 05:07:09 | 2024-03-06 00:00:00 | 5 | made 16:00 | 16:00 | 05.03.2024 | 1.234,5",
+      "stackTrace": "Class.Tst_Q90Page.show: line 4, column 1\nClass.Tst_Q90Page.formattingInRunAs: line 41, column 1"
+    }
+  ]
+}

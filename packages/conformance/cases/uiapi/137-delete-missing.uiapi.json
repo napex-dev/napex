@@ -1,0 +1,9 @@
+{
+  "about": "deleteRecord of an Id that names nothing",
+  "request": {
+    "adapter": "lightning/uiRecordApi.deleteRecord",
+    "args": {
+      "recordId": "001000000000000AAA"
+    }
+  }
+}

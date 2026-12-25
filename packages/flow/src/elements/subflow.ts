@@ -1,0 +1,50 @@
+// Flow runner: the Subflow element, which starts an interview of another flow of the source with its inputs and hands its outputs back; the subflow runs in the caller's transaction, and the interviews that reach the element together run their subflows in step.
+
+import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
+import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
+import { flowGap } from '../running/gap.ts';
+import { interviewFrame, outputsOf } from '../running/frame.ts';
+import { compileValue, compileWrite } from '../resources/references.ts';
+import { advance } from '../running/scheduler.ts';
+
+interface Call {
+  callee: Frame;
+}
+
+export function compileSubflow(b: Build, el: FlowElement): Element {
+  const flowName = childText(el.node, 'flowName') ?? '';
+  const callee = b.resolveFlow(flowName);
+  const unbuilt = ['faultConnector', 'storeOutputAutomatically'].find((tag) => hasChild(el.node, tag));
+  const inputs: { name: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => ({
+    name: (childText(a, 'name') ?? '').toLowerCase(),
+    read: compileValue(b, el.name, a.children.find((c) => c.name === 'value')),
+  }));
+  const outputs: { name: string; write: Write }[] = childrenNamed(el.node, 'outputAssignments').map((a) => ({
+    name: (childText(a, 'name') ?? '').toLowerCase(),
+    write: compileWrite(b, el.name, childText(a, 'assignToReference') ?? ''),
+  }));
+  const next = b.link(el.node);
+  const batch: Batch<Call> = {
+    perform(entries) {
+      const first = entries[0]!.frame;
+      const failures = advance(entries.map((e) => e.request.callee), callee!.compiled());
+      if (failures.length) throw flowGap(first, el.name, 'a fault in the subflow');
+      for (const { frame, request } of entries) {
+        const out = outputsOf(request.callee);
+        for (const { name, write } of outputs) write(frame, out.get(name) ?? null);
+      }
+    },
+  };
+  return {
+    name: el.name,
+    run(fr) {
+      if (!callee) throw flowGap(fr, el.name, `subflow ${flowName} is not in the source`);
+      if (unbuilt) throw flowGap(fr, el.name, `Subflow with ${unbuilt}`);
+      if (callee.def.processType !== undefined && callee.def.processType !== 'AutoLaunchedFlow') throw flowGap(fr, el.name, `subflow ${flowName} of the process type ${callee.def.processType}, which the org does not deploy`);
+      if (callee.def.start.triggerType !== undefined) throw flowGap(fr, el.name, `subflow ${flowName} is a ${callee.def.start.triggerType} flow, which the org does not deploy`);
+      const given = new Map(inputs.map(({ name, read }) => [name, read(fr)]));
+      const call: Call = { callee: interviewFrame(fr.host, callee.compiled(), given) };
+      return { batch, request: call, then: next() };
+    },
+  };
+}

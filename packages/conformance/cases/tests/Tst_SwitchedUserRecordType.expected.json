@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "administrator",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default false | Sb_DefA available true default false | Sb_DefB available true default true | inserted Sb_DefB | new with defaults none",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.administrator: line 46, column 1"
+    },
+    {
+      "name": "noRecordType",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_DefA available false default false | Sb_DefB available false default false | System.SecurityException Access to entity 'Sb_RtDef__c' denied | new with defaults none",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.noRecordType: line 43, column 1"
+    },
+    {
+      "name": "otherDefault",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default false | Sb_DefA available true default true | Sb_DefB available true default false | inserted Sb_DefA | new with defaults none",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.otherDefault: line 36, column 1"
+    },
+    {
+      "name": "permissionSetOnly",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_StrictOdd available true default false | Sb_StrictOne available true default false | inserted null",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.permissionSetOnly: line 65, column 1"
+    },
+    {
+      "name": "standardUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_DefA available false default false | Sb_DefB available false default false | System.SecurityException Access to entity 'Sb_RtDef__c' denied | new with defaults none",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.standardUser: line 91, column 1"
+    },
+    {
+      "name": "standardUserWithPermissionSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_StrictOdd available true default false | Sb_StrictOne available true default false | inserted null",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.standardUserWithPermissionSet: line 111, column 1"
+    },
+    {
+      "name": "unassignedTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_StrictOdd available false default false | Sb_StrictOne available false default false | inserted null | named INVALID_CROSS_REFERENCE_KEY Record Type ID: this ID value isn't valid for the user: <id>",
+      "stackTrace": "External entry point\nClass.Tst_SwitchedUserRecordType.unassignedTypes: line 84, column 1"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "account",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read,Edit: ok, ok same id true rows (Edit) | Edit,Read: ok, ok same id true rows (Read) | Read,Read: ok, ok same id true rows (Read) | one statement (ok, ok) ids 1 rows (Edit) | to owner INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id rows () | prefix 00r describe 00r",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRepeat.account: line 77, column 1"
+    },
+    {
+      "name": "caseShare",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read,Edit: ok, ok same id true rows (Edit) | Edit,Read: ok, ok same id true rows (Read) | Read,Read: ok, ok same id true rows (Read) | one statement (ok, ok) ids 1 rows (Edit) | to owner INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id rows () | prefix 01n describe 01n",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRepeat.caseShare: line 79, column 1"
+    },
+    {
+      "name": "lead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Edit,Edit: ok, ok same id true rows (Edit) | Edit,Read: ok, FIELD_INTEGRITY_EXCEPTION field integrity exception: LeadAccessLevel (trivial share level Read, for organization with default level Read) rows (Edit) | one statement (ok, ok) ids 1 rows (Edit) | to owner INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id rows () | prefix 01o describe 01o",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRepeat.lead: line 80, column 1"
+    },
+    {
+      "name": "opportunity",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read,Edit: ok, ok same id true rows (Edit) | Edit,Read: ok, ok same id true rows (Read) | Read,Read: ok, ok same id true rows (Read) | one statement (ok, ok) ids 1 rows (Edit) | to owner INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id rows () | prefix 00t describe 00t",
+      "stackTrace": "External entry point\nClass.Tst_StdShareRepeat.opportunity: line 78, column 1"
+    }
+  ]
+}

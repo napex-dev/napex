@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customLabelsInAnotherLanguage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: language da\ncustom Sb Place Note\npicklist Agriculture",
+      "stackTrace": "Class.Tst_Q90Describe.show: line 4, column 1\nClass.Tst_Q90Describe.customLabelsInAnotherLanguage: line 44, column 1"
+    },
+    {
+      "name": "folderName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: org Unfiled Public Classic Email Templates",
+      "stackTrace": "Class.Tst_Q90Describe.show: line 4, column 1\nClass.Tst_Q90Describe.folderName: line 30, column 1"
+    },
+    {
+      "name": "listSettingSearch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: list true hier true object false\nsosl ok",
+      "stackTrace": "Class.Tst_Q90Describe.show: line 4, column 1\nClass.Tst_Q90Describe.listSettingSearch: line 57, column 1"
+    },
+    {
+      "name": "recordTypeOrder",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: pick Sb_RtFirst Sb_RtNone Sb_RtSecond Master* | byName (Sb_RtFirst, Sb_RtNone, Sb_RtSecond, Master) | byDev (Sb_RtFirst, Sb_RtNone, Sb_RtSecond, Master)\nbare Sb_BareA! Sb_BareB! Master* | byName (Sb_BareA, Sb_BareB, Master) | byDev (Sb_BareA, Sb_BareB, Master)\norder Sb_Oc! Sb_Oa! Sb_Ob! Master* | byName (Bravo, Charlie, alpha, Master) | byDev (Sb_Oc, Sb_Oa, Sb_Ob, Master)",
+      "stackTrace": "Class.Tst_Q90Describe.show: line 4, column 1\nClass.Tst_Q90Describe.recordTypeOrder: line 17, column 1"
+    }
+  ]
+}

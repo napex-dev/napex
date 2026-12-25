@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Self__c</fullName>
+    <label>Self__c</label>
+    <referenceTo>Sb_Hist__c</referenceTo>
+    <relationshipName>Sb_Selves</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <type>Lookup</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

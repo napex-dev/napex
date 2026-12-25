@@ -1,0 +1,27 @@
+{
+  "about": "the only record type of an object, added by a permission set",
+  "records": {
+    "it": {
+      "apiName": "Sb_RtOne__c",
+      "fields": {
+        "Name": "Sb Typed",
+        "RecordTypeId": "@recordType:Sb_RtOne__c.Sb_RtOnly"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Sb_RtOne__c.Name"
+      ]
+    }
+  }
+}

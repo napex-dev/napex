@@ -1,0 +1,21 @@
+{
+  "about": "createRecord of an object the user may not create",
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Lead",
+        "fields": {
+          "LastName": "Sb",
+          "Company": "Sb"
+        }
+      }
+    }
+  }
+}

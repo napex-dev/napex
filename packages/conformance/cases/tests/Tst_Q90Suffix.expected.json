@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "sets",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: empty 1\nthree 61\nstrings 196\nmap 1 97 11",
+      "stackTrace": "Class.Tst_Q90Suffix.sets: line 32, column 1"
+    },
+    {
+      "name": "suffixes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 001x000xxx35tPNAAA -\n001x000xxx35tPNAAY 001x000xxx35tPNAAY\n001x000xxx35tpnAAY -\n001x000xxx35tPNAAI -\n001x000xxx35tPNAAQ -\n001x000xxx35tpnAAA 001x000xxx35tpnAAA\n001x000xxx35tPNBAA -\n001x000xxx35tPNIAA -\n001x000xxx35tPNAAB -\n0014H00002abcDEQAY 0014H00002abcDEQAY\n0014h00002abcdeQAY -\n0014H00002ABCDEQAY -\n0014H00002abcDEAAA -\n001AbC000000000AAA -\n001000000000001BAA -\n001000000000001QAA -\n001000000000001A0A -\n001000000000001555 -\n001000000000001AA6 -\n001000000000001aaa -",
+      "stackTrace": "Class.Tst_Q90Suffix.suffixes: line 22, column 1"
+    }
+  ]
+}

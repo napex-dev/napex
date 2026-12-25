@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "TEXT(1 / 3 * 3) = 0.999999999999999999999999999999999999999"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "TEXT(2 / 3 * 3) = 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TEXT(1 / 7 * 7) = 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "TEXT(1 / 49 * 49) = 1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "TEXT(1 / AnnualRevenue * AnnualRevenue) = 0.999999999999999999999999999999999999999"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "IF(1 / 3 * 3 = 1, \"equal\", \"not\") = not"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "IF(2 / 3 * 3 = 2, \"equal\", \"not\") = equal"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "IF(1 / 49 * NumberOfEmployees = 1, \"equal\", \"not\") = equal"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "IF(1 / 3 * 3 < 1, \"below\", \"not\") = below"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "IF(1 / 3 = 0.333333333333333, \"equal\", \"not\") = not"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "IF(0.1 + 0.2 = 0.3, \"equal\", \"not\") = equal"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "TEXT(FLOOR(1 / 3 * 3)) = 1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "TEXT(CEILING(1 / 49 * 49)) = 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "TEXT(ROUND(1 / 3 * 3, 2)) = 1"
+    }
+  ],
+  "exception": null
+}

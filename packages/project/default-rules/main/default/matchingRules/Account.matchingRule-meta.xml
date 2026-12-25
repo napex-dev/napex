@@ -1,60 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Salesforce's Standard Account Matching Rule, as its help article documents it:
-  https://help.salesforce.com/s/articleView?id=sales.matching_rules_standard_account_rule.htm
-  Matching methods: https://help.salesforce.com/s/articleView?id=sf.matching_rules_matching_methods.htm
-  A retrieve returns the standard rules empty, so the items and the equation below are written from that documentation.
-  Every method but Exact is fuzzy (CompanyName, Street, City, Zip, Phone): Napex does not evaluate them, and an insert this
-  rule would evaluate stops with a Gap (docs/explanation/design/saves.md). The article lists no entry for State; it is Exact here.
-  Items:
-    1. Name (CompanyName)
-    2. BillingStreet (Street)
-    3. BillingCity (City)
-    4. BillingState (Exact)
-    5. BillingPostalCode (Zip)
-    6. Phone (Phone)
-    7. Website (Exact)
+  Salesforce's Standard Account Matching Rule as an org gives it: a retrieve and a query of MatchingRuleItem return no items and no filter logic,
+  so Napex does not evaluate it, and a save or a search this rule would evaluate stops with a Gap.
 -->
 <MatchingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <matchingRules>
         <fullName>Standard_Account_Match_Rule_v1_0</fullName>
         <label>Standard_Account_Match_Rule_v1_0</label>
-        <booleanFilter>(1 AND 2) OR (1 AND 3 AND 4) OR (1 AND 5) OR (1 AND 6) OR (7 AND 6) OR (7 AND 2)</booleanFilter>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Name</fieldName>
-            <matchingMethod>CompanyName</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>BillingStreet</fieldName>
-            <matchingMethod>Street</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>BillingCity</fieldName>
-            <matchingMethod>City</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>BillingState</fieldName>
-            <matchingMethod>Exact</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>BillingPostalCode</fieldName>
-            <matchingMethod>Zip</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Phone</fieldName>
-            <matchingMethod>Phone</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Website</fieldName>
-            <matchingMethod>Exact</matchingMethod>
-        </matchingRuleItems>
         <ruleStatus>Active</ruleStatus>
     </matchingRules>
 </MatchingRules>

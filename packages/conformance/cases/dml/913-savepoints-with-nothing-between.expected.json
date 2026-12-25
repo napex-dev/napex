@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "release second: ok"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "then roll back first: ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "then roll back second: System.TypeException Savepoint does not exist in this context"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "release first: ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "then roll back second: System.TypeException Savepoint does not exist in this context"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "then release second: System.TypeException Savepoint does not exist in this context"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "roll back second: ok"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "then release first: ok"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "roll back first: ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "then roll back second: System.TypeException Savepoint does not exist in this context"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "then release second: System.TypeException Savepoint does not exist in this context"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "roll back second after an insert: ok"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "roll back first: ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "second again: System.TypeException Savepoint does not exist in this context"
+    }
+  ],
+  "exception": null
+}

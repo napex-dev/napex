@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "userEmailCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: memory MiXed.Case@Example.COM\nsoql mixed.case@example.com\nusername q90mail.case\nalias q90mail\nuserinfo mixed.case@example.com\nusername info q90mail.case\ncontact mixed.case@example.com\nupdate another.one@example.com\nfilter 1",
+      "stackTrace": "Class.Tst_Q90Email.userEmailCase: line 26, column 1"
+    }
+  ]
+}

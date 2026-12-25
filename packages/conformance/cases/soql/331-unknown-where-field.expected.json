@@ -1,0 +1,7 @@
+{
+  "apiVersion": "68.0",
+  "compiled": false,
+  "compileProblem": "\nSELECT Id FROM Account WHERE Nonsense__c = 'x'\n                             ^\nERROR at Row:1:Column:30\nNo such column 'Nonsense__c' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+  "debug": [],
+  "exception": null
+}

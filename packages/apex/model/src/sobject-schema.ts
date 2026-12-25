@@ -1,0 +1,276 @@
+// What Napex knows of an org's SObject types: a type's describe, its fields, the rules a save runs (validation, duplicate, workflow), and the schema that holds them. Each shape is declared here once (docs/explanation/design/project.md).
+
+import type { OrgSettings } from './org-settings.ts';
+
+export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
+  name: string;
+  ownNamespace?: string;
+  keyPrefix?: string;
+  label?: string;
+  labelPlural?: string;
+  publishImmediately?: true;
+  translations?: Record<string, ObjectTranslation>;
+  trackedFields?: readonly string[];
+  feedEnabled?: true;
+  custom?: true;
+  queryable?: true;
+  createable?: true;
+  updateable?: true;
+  deletable?: true;
+  searchable?: true;
+  sharingModel?: string;
+  externalSharingModel?: string;
+  customSetting?: true;
+  recordTypes?: readonly RecordType[];
+  recordTypeAccess?: RecordTypeAccess;
+  fieldSets?: readonly FieldSet[];
+  partial?: true;
+  missingFromStandard?: true;
+  fields: readonly F[];
+  partialChildren?: true;
+  childRelationships?: readonly ChildRelationship[];
+  validationRules?: readonly ValidationRule[];
+  duplicateRules?: readonly DuplicateRule[];
+  matchingRules?: readonly MatchingRule[];
+  workflowRules?: readonly WorkflowRule[];
+  workflowFieldUpdates?: readonly WorkflowFieldUpdate[];
+  workflowTasks?: readonly WorkflowTask[];
+  leadConvertMappings?: readonly LeadConvertMapping[];
+  recordFlows?: readonly RecordFlow[];
+  emailAlerts?: readonly EmailAlert[];
+  sharingRules?: readonly SharingRule[];
+}
+
+export interface ObjectTranslation {
+  label?: string;
+  labelPlural?: string;
+  fields?: Record<string, string>;
+}
+
+export interface RecordType {
+  developerName: string;
+  name: string;
+  id?: string;
+  active?: true;
+  master?: true;
+  default?: true;
+  unassigned?: true;
+  unstated?: true;
+  picklistDefaults?: Readonly<Record<string, string>>;
+  picklistValues?: Readonly<Record<string, readonly string[]>>;
+}
+
+export interface RecordTypeAccess {
+  source: readonly string[];
+  profiles: Readonly<Record<string, { default?: string; visible: readonly string[] }>>;
+  permissionSets: Readonly<Record<string, readonly string[]>>;
+  configured: readonly string[];
+}
+
+export interface FieldSet {
+  name: string;
+  namespace?: string;
+  label: string;
+  description?: string;
+  fields: readonly { field: string; required: boolean }[];
+}
+
+export interface ChildRelationship {
+  childSObject: string;
+  field: string;
+  relationshipName?: string;
+  cascadeDelete?: true;
+  restrictedDelete?: true;
+  junctionIdListNames?: readonly string[];
+  junctionReferenceTo?: readonly string[];
+}
+
+export interface LeadConvertMapping {
+  output: string;
+  from: string;
+  to: string;
+}
+
+export interface SharingParty {
+  kind: string;
+  name: string;
+}
+
+export interface SharingRule {
+  type: 'owner' | 'criteria';
+  name: string;
+  access: string;
+  from?: SharingParty;
+  to: SharingParty;
+}
+
+export interface RecordFlow {
+  name: string;
+  phase: 'before' | 'after';
+  on: readonly ('insert' | 'update' | 'delete')[];
+}
+
+export interface WorkflowRule {
+  name: string;
+  trigger: string;
+  formula?: string;
+  items?: readonly { field: string; operation: string; value: string }[];
+  filter?: string;
+  actions?: readonly { type: string; name: string }[];
+  timed?: true;
+}
+
+export interface WorkflowFieldUpdate {
+  name: string;
+  field: string;
+  operation: string;
+  literal?: string;
+  formula?: string;
+  lookup?: { value: string; type: string };
+  reevaluate?: true;
+}
+
+export interface WorkflowTask {
+  name: string;
+  subject?: string;
+  description?: string;
+  status?: string;
+  priority?: string;
+  dueDateOffset?: number;
+  assignedToType?: string;
+  offsetFromField?: string;
+}
+
+export interface ValidationRule {
+  name: string;
+  formula: string;
+  message: string;
+  field?: string;
+}
+
+export interface DuplicateRule {
+  name: string;
+  onInsert: string;
+  onUpdate: string;
+  operationsOnInsert?: readonly string[];
+  operationsOnUpdate?: readonly string[];
+  alertText?: string;
+  sortOrder?: number;
+  filter?: readonly { field: string; operation: DuplicateFilterOperation; value: string }[];
+  filterLogic?: string;
+  filtered?: true;
+  matchRules: readonly { object: string; name: string; mapped?: true }[];
+}
+
+export type DuplicateFilterOperation = 'equals' | 'notEqual' | 'startsWith' | 'contains' | 'notContain' | 'lessThan' | 'greaterThan' | 'lessOrEqual' | 'greaterOrEqual';
+
+export interface MatchingRule {
+  name: string;
+  label?: string;
+  filterLogic?: string;
+  items: readonly { field: string; method: string; blank?: string }[];
+}
+
+export interface LookupFilter {
+  items: readonly LookupFilterItem[];
+  logic?: string;
+  message?: string;
+}
+
+export interface LookupFilterItem {
+  field: string;
+  operation: string;
+  value?: string;
+  valueField?: string;
+}
+
+export interface Rollup {
+  op: 'count' | 'sum' | 'min' | 'max';
+  child: string;
+  field: string;
+  summarized?: string;
+  filters?: readonly RollupFilter[];
+  groupable?: true;
+}
+
+export interface RollupFilter {
+  field: string;
+  operation: string;
+  value?: string;
+  valueField?: string;
+}
+
+export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
+  name: string;
+  label?: string;
+  inlineHelpText?: string;
+  fromSource?: true;
+  type: string;
+  length?: number;
+  precision?: number;
+  scale?: number;
+  nillable?: true;
+  createable?: true;
+  updateable?: true;
+  defaultedOnCreate?: true;
+  calculated?: true;
+  formula?: string;
+  formulaTreatBlanksAs?: 'BlankAsZero' | 'BlankAsBlank';
+  rollup?: Rollup;
+  lookupFilter?: LookupFilter;
+  custom?: true;
+  externalId?: true;
+  unique?: true;
+  caseSensitive?: true;
+  autoNumber?: true;
+  displayFormat?: string;
+  startingNumber?: number;
+  idLookup?: true;
+  nameField?: true;
+  referenceTo?: readonly string[];
+  relationshipName?: string;
+  cascadeDelete?: true;
+  defaultValue?: string | number | boolean;
+  defaultValueFormula?: string;
+  picklist?: readonly P[];
+  restrictedPicklist?: true;
+  dependentPicklist?: true;
+  hidden?: true;
+}
+
+export interface PicklistValue {
+  value: string;
+  label: string;
+  active?: true;
+  default?: true;
+}
+
+export type CustomMetadataRecord = Record<string, string | number | boolean | null>;
+
+export interface CachePartition {
+  namespace: string;
+  name: string;
+  isDefault: boolean;
+  orgCapacity: number;
+  sessionCapacity: number;
+}
+
+export interface OrgSchema {
+  mayBeType(name: string): boolean;
+  sobject(name: string, opts?: { describing?: true }): SObjectDescribe | undefined;
+  sobjectNames(): readonly string[];
+  sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;
+  customMetadata(type: string): readonly Readonly<CustomMetadataRecord>[];
+  orgDomain(): string | undefined;
+  orgSettings(): OrgSettings;
+  cachePartitions(): readonly CachePartition[];
+  hidesFields?: true;
+}
+
+export interface EmailAlert {
+  name: string;
+  template?: string;
+  templateInSource: boolean;
+}
+
+export const DECIMAL_FIELD_TYPES: ReadonlySet<string> = new Set(['double', 'currency', 'percent']);

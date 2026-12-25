@@ -5,14 +5,21 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./local-schema": "./src/local/schema.ts",
+    "./probe-drive": "./src/record/probe-drive.ts"
+  },
   "dependencies": {
-    "@napex/mirror": "*",
-    "@napex/org-reader": "*",
-    "@napex/parser": "*",
-    "@napex/plugin-api": "*",
+    "@napex/schema": "*",
+    "@napex/real-org": "*",
+    "@napex/apex-parser": "*",
+    "@napex/apex-model": "*",
     "@napex/project": "*",
-    "@napex/runtime": "*",
-    "@napex/stdlib": "*"
+    "@napex/apex-interpreter": "*",
+    "@napex/apex-type-checker": "*",
+    "@napex/apex-classes": "*",
+    "@napex/org": "*",
+    "@napex/lightning-data": "*"
   }
 }

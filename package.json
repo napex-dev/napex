@@ -1,6 +1,6 @@
 {
   "name": "napex",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Run Apex tests and preview Lightning web components on your own machine. No org, no deploy.",
   "keywords": [
     "salesforce",
@@ -29,30 +29,40 @@
     "node": ">=24"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "packages/apex/*",
+    "packages/lightning/*"
   ],
   "scripts": {
     "test": "vitest run",
-    "test:browser": "playwright test -c packages/preview/e2e/playwright.config.ts",
-    "typecheck": "tsc --noEmit && tsc -p packages/preview/ui/tsconfig.json",
+    "test:browser": "playwright test -c packages/lightning/preview/e2e/playwright.config.ts",
+    "typecheck": "tsc --noEmit && tsc -p packages/lightning/preview/ui/tsconfig.json",
     "napex": "node --stack-size=4000 --import ./packages/cli/src/preload.mjs packages/cli/src/main.ts",
     "prepare": "husky",
     "build:package": "node scripts/build-package.mjs",
     "check:structure": "node scripts/check-structure.mjs",
+    "check:comments": "node scripts/check-comments.mjs",
     "check:conformance": "node scripts/check-conformance.mjs",
-    "coverage": "node scripts/coverage.mjs",
+    "coverage": "node scripts/coverage.mjs && npm run supported-apex && npm run supported-lightning",
+    "supported-apex": "node --import ./packages/cli/src/preload.mjs scripts/build-supported-apex.ts",
+    "supported-lightning": "node --import ./packages/cli/src/preload.mjs scripts/build-supported-lightning.ts",
     "demo": "node scripts/build-demo.mjs",
     "benchmark": "node scripts/benchmark.mjs",
+    "yardstick": "node scripts/yardstick.mjs",
     "docs": "npm run dev --prefix website",
-    "docs:build": "npm run build --prefix website"
+    "docs:build": "npm run build --prefix website",
+    "check:hidden": "node scripts/check-hidden.mjs",
+    "check:exports": "knip --no-progress --no-config-hints",
+    "check:paths": "node scripts/check-paths.mjs"
   },
   "devDependencies": {
+    "@babel/parser": "^7.29.21",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/pako": "^1.0.7",
     "es-module-lexer": "^2.3.2",
     "husky": "^9.1.7",
-    "tsx": "^4.23.16",
+    "knip": "^6.58.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

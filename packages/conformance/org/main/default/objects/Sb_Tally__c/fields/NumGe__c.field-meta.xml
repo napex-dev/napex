@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NumGe__c</fullName>
+    <label>NumGe</label>
+    <summaryFilterItems>
+        <field>Sb_TallyKid__c.Num__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>3</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Sb_TallyKid__c.Tally__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <type>Summary</type>
+</CustomField>

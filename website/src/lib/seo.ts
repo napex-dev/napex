@@ -24,6 +24,7 @@ const pages: Record<string, [title: string, description: string]> = {
   'reference/glossary': ['Glossary', "The words in Napex's output and documentation, such as Gap and Census, and what they mean."],
   'explanation/local-or-org': ['How to run Apex tests without a Salesforce org', 'Can you run Apex tests locally? Yes. How Napex compares with sf apex run test, when to run locally and when you still need an org.'],
   'explanation/how-napex-works': ['How Napex runs Apex locally', 'Napex is an Apex interpreter with an in-memory org behind it. What happens in a test run, how it is checked against real orgs and what a pass means.'],
+  'explanation/how-features-are-found': ['How Napex finds missing Apex features', 'Where the list of supported Salesforce features comes from: Apex we run, open source projects and the Apex Reference Guide. And how to report a missing one.'],
 };
 
 export function seoOf(id: string): { title: string; description: string } {

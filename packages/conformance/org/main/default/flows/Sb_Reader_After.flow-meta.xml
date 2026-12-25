@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <formulas>
+        <name>parents</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Contact__r.FirstName} &amp; '|' &amp; {!$Record.Contact__r.Name} &amp; '|' &amp; {!$Record.Lead__r.Name} &amp; '|' &amp; {!$Record.User__r.Name} &amp; '|' &amp; IF({!$Record.Contact__r.IsDeleted}, 'deleted', 'live')</expression>
+    </formulas>
+    <label>Sb Reader After</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set</name>
+        <label>Set</label>
+        <locationX>0</locationX>
+        <locationY>100</locationY>
+        <inputAssignments>
+            <field>Users__c</field>
+            <value>
+                <elementReference>parents</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set</targetReference>
+        </connector>
+        <object>Sb_Reader__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

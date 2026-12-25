@@ -122,6 +122,27 @@ private class Tst_Http {
 
 
     @IsTest
+    static void mockReturnsNullCaught() {
+        Test.setMock(HttpCalloutMock.class, new Nothing());
+        try {
+            new Http().send(get('callout:Foo'));
+            System.assert(false, 'no throw');
+        } catch (Exception e) {
+            System.assertEquals('', 'caught ' + e.getTypeName());
+        }
+    }
+
+    @IsTest
+    static void mockReturnsNullFinally() {
+        Test.setMock(HttpCalloutMock.class, new Nothing());
+        try {
+            new Http().send(get('callout:Foo'));
+        } finally {
+            throw new MineException('finally ran');
+        }
+    }
+
+    @IsTest
     static void nullRequest() {
         Test.setMock(HttpCalloutMock.class, new Ok());
         new Http().send(null);

@@ -1,0 +1,27 @@
+{
+  "about": "the record type getRecord answers for a Asset without one",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Asset",
+      "fields": {
+        "Name": "Sb One",
+        "AccountId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Asset.Id"
+      ]
+    }
+  }
+}

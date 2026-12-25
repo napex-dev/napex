@@ -1,0 +1,24 @@
+{
+  "about": "updateRecord of fields the page layout does not hold",
+  "records": {
+    "it": {
+      "apiName": "Sb_Trig__c",
+      "fields": {
+        "Name": "Sb One",
+        "Code__c": "c"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "Note__c": "after",
+          "Count__c": 2
+        }
+      }
+    }
+  }
+}

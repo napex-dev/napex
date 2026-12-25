@@ -1,0 +1,20 @@
+<template>
+    <lightning-grouped-combobox
+        label={label}
+        variant={variant}
+        field-level-help={fieldLevelHelp}
+        placeholder={shownPlaceholder}
+        required={isRequired}
+        disabled={shownDisabled}
+        read-only={hasRecord}
+        message-when-value-missing={valueMissingMessage}
+        input-pill={pill}
+        items={items}
+        input-text={term}
+        show-activity-indicator={searching}
+        onfocus={handleFocus}
+        ontextinput={handleInput}
+        onselect={handleSelect}
+        onpillremove={handleRemove}
+    ></lightning-grouped-combobox>
+</template>

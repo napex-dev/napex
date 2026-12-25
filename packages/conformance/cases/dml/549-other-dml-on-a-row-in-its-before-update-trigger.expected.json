@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "outer saved"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbheld helddelete/helddelete/outer"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbheld helddelete/helddelete/outer"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "nested delete SELF_REFERENCE_FROM_TRIGGER Object (id = the row) is currently in trigger Dml_RecHeldTrg, therefore it cannot recursively delete itself"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sbheld helddelete outer"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld helddelete:helddelete:first"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld helddelete:helddelete:outer"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "outer saved"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbheld heldupsert/heldupsert/outer"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbheld heldupsert/heldupsert/outer"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "nested upsert SELF_REFERENCE_FROM_TRIGGER Object (id = the row) is currently in trigger Dml_RecHeldTrg, therefore it cannot recursively update itself"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sbheld heldupsert outer"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldupsert:heldupsert:first"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldupsert:heldupsert:outer"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "outer saved"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbheld heldlist outsider/held/inner"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbheld heldlist outsider/held/inner"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "after AFTER_UPDATE Sbheld heldlist/heldlist/outer,Sbheld heldlist second/held/outer"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbheld heldlist outsider/held/inner"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbheld heldlist outsider/held/inner"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "before BEFORE_UPDATE Sbheld heldlist/heldlist/outer,Sbheld heldlist second/held/outer"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "nested SELF_REFERENCE_FROM_TRIGGER Object (id = the row) is currently in trigger Dml_RecHeldTrg, therefore it cannot recursively update itself ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "nested saved"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sbheld heldlist outer"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sbheld heldlist outsider inner"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sbheld heldlist second outer"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldlist outsider:held:first"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldlist outsider:held:inner"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldlist second:held:first"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldlist second:held:outer"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldlist:heldlist:first"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "a:Sbheld heldlist:heldlist:outer"
+    }
+  ],
+  "exception": null
+}

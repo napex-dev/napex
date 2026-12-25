@@ -4,6 +4,7 @@ import '../styles/site.css';
 import logo from '../../../docs/assets/logo.svg?raw';
 import Menu from '../components/Menu.astro';
 import { REPO } from '../lib/docs.ts';
+import { MISSING } from '../lib/missing.ts';
 
 interface Props { title: string; description: string; /** The page of the documentation this is. */ doc?: string; /** What the page is, as schema.org data. */ schema?: object[]; /** Keeps the page out of search engines. */ hidden?: boolean }
 const { title, description, doc, schema, hidden } = Astro.props;
@@ -11,7 +12,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/')
 const url = new URL(path, Astro.site);
 const image = new URL('/social-preview.png', Astro.site);
 const links = [['/', 'Home'], ['/features', 'Features'], ['/benchmarks', 'Benchmarks'], ['/tutorials/getting-started', 'Docs']] as const;
-const current = links.slice(0, 3).find(([href]) => href === path)?.[0] ?? links[3][0];
+const current = links.slice(0, -1).find(([href]) => href === path)?.[0] ?? links.at(-1)![0];
 const mark = logo.replaceAll('#14150F', 'currentColor');
 ---
 <!doctype html>
@@ -42,6 +43,7 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
         <div class="tools">
           <button class="find" id="find" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg><span>Search</span><kbd>⌘K</kbd></button>
           <a class="icon github" href={REPO} aria-label="Napex on GitHub"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg></a>
+          <a class="icon report" href={MISSING} aria-label="Report a missing feature" title="Report a missing feature"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9a4 4 0 0 1 8 0v3.5a4 4 0 0 1-8 0ZM7.3 5.6a2.7 2.7 0 0 1 5.4 0M10 9.5v6.8M6 11H2.5M17.5 11H14M6.3 8 3.8 6M13.7 8l2.5-2M6.4 14 3.8 16M13.6 14l2.6 2" /></svg></a>
           <button class="icon" id="theme" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.4" /><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" /></svg><svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.8 11.8A7.2 7.2 0 0 1 8.2 3.2a7.2 7.2 0 1 0 8.6 8.6Z" /></svg></button>
           <button class="icon menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 6h15M2.5 14h15" /></svg></button>
         </div>
@@ -55,8 +57,9 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
         <nav aria-label="Footer"><a href="/how-to/contribute">Contributing</a><a href="/llms.txt">llms.txt</a><a href={REPO}>GitHub</a><a href="https://www.npmjs.com/package/@napex/cli">npm</a><a href={`${REPO}/releases`}>Releases</a><a href={`${REPO}/blob/main/LICENSE`}>Apache-2.0</a></nav>
       </div>
     </footer>
-    <dialog id="search" aria-label="Search the documentation"><input id="query" type="text" placeholder="Search the documentation" autocomplete="off" aria-label="Search" /><ol id="hits"></ol><p id="none" role="status">Type a command, a flag or a topic.</p></dialog>
+    <dialog id="search" aria-label="Search"><input id="query" type="text" placeholder="Search features, components, classes and docs" autocomplete="off" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" /><ul id="hits" role="listbox" aria-label="Results"></ul><p id="none" role="status">Type a feature, a class or a topic.</p><a class="btn quiet" id="ask-for" href={MISSING} hidden>Report it on GitHub</a></dialog>
     <script>
+      import { find, type Findable } from '../lib/find.ts';
       const at = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
       const root = document.documentElement;
       at('theme').onclick = () => { localStorage.theme = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; };
@@ -93,31 +96,76 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
       }
 
       // Pagefind's index is made after the build, so a dev server has none.
-      const dialog = at<HTMLDialogElement>('search'), query = at<HTMLInputElement>('query'), hits = at('hits'), none = at('none');
-      let index: any;
+      const dialog = at<HTMLDialogElement>('search'), query = at<HTMLInputElement>('query'), hits = at('hits'), none = at('none'), askFor = at<HTMLAnchorElement>('ask-for'), issue = askFor.href;
+      let index: any, listed: Findable[] | undefined;
       const open = async () => {
         dialog.showModal(); query.select();
         const file = '/pagefind/pagefind.js';
-        index ??= await import(/* @vite-ignore */ file).catch(() => { none.textContent = 'Search works on the built site: npm run docs:build.'; });
+        [index, listed] = await Promise.all([
+          index ?? import(/* @vite-ignore */ file).catch(() => undefined),
+          listed ?? fetch('/features.json').then(async (answer) => (await answer.json()).map(([label, kind, state, words = '']: string[]) => ({ label, kind, state, words }))).catch(() => undefined),
+        ]);
         // What was typed or pasted while the index loaded is searched for now.
-        if (index && query.value) search();
+        if (query.value) search();
       };
       at('find').onclick = open;
       dialog.onclick = (event) => { if (event.target === dialog) dialog.close(); };
       addEventListener('keydown', (event) => { if (event.key === 'k' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); open(); } });
+      const LABELS: Record<string, string> = { runs: 'Runs locally', partly: 'Partly', missing: 'Not built yet', never: 'Not run' };
+      const group = (title: string, links: HTMLElement[]) => {
+        if (!links.length) return [];
+        const head = document.createElement('li');
+        head.className = 'group'; head.textContent = title; head.role = 'presentation';
+        return [head, ...links.map((link) => { const item = document.createElement('li'); item.role = 'presentation'; link.role = 'option'; link.tabIndex = -1; item.append(link); return item; })];
+      };
+      const inSystem = ({ label, kind }: Pick<Findable, 'label' | 'kind'>) => (kind === 'class' && !label.includes('.')) || (kind === 'method' && label.split('.').length === 2);
+      const toFeature = ({ label, kind, state }: Findable) => {
+        const link = document.createElement('a'), name = document.createElement(kind === 'feature' ? 'b' : 'code'), pill = document.createElement('small');
+        link.className = 'listed'; link.href = `/features#${encodeURIComponent(inSystem({ label, kind }) ? `System.${label}` : label)}`;
+        name.textContent = label; pill.className = state; pill.textContent = LABELS[state]!;
+        link.append(name, pill);
+        return link;
+      };
+      const toDoc = (result: any) => {
+        const best = result.sub_results[0] ?? result, link = document.createElement('a'), text = document.createElement('span');
+        link.href = best.url.replace(/\.html/, ''); link.textContent = best.title === result.meta.title ? result.meta.title : `${result.meta.title}: ${best.title}`;
+        text.innerHTML = best.excerpt; link.append(text); return link;
+      };
+      const options = () => [...hits.querySelectorAll('a')];
+      const mark = (next: number) => {
+        const all = options(), to = all[next];
+        all.forEach((link, i) => { link.id = `hit-${i}`; link.ariaSelected = String(i === next); });
+        query.setAttribute('aria-expanded', String(all.length > 0));
+        if (!to) { query.removeAttribute('aria-activedescendant'); return; }
+        query.setAttribute('aria-activedescendant', to.id);
+        if (next === 0) dialog.scrollTop = 0; else to.scrollIntoView({ block: 'nearest' });
+      };
       const search = async () => {
-        const found = await index?.debouncedSearch(query.value, {}, 120);
-        if (!found) return;
-        const results = await Promise.all(found.results.slice(0, 8).map((result: any) => result.data()));
-        hits.replaceChildren(...results.map((result: any) => {
-          const best = result.sub_results[0] ?? result, item = document.createElement('li'), link = document.createElement('a'), text = document.createElement('span');
-          link.href = best.url.replace(/\.html/, ''); link.textContent = best.title === result.meta.title ? result.meta.title : `${result.meta.title}: ${best.title}`;
-          text.innerHTML = best.excerpt; link.append(text); item.append(link); return item;
-        }));
-        none.hidden = results.length > 0; none.textContent = query.value ? 'Nothing found.' : 'Type a command, a flag or a topic.';
+        const typed = query.value, docs = index ? await index.debouncedSearch(typed, {}, 120) : { results: [] };
+        if (!docs) return;
+        const pages = await Promise.all(docs.results.slice(0, 6).map((result: any) => result.data())), { features, lightning, apex } = find(listed ?? [], typed);
+        if (typed !== query.value) return;
+        hits.replaceChildren(...group('Features', features.slice(0, 4).map(toFeature)), ...group('Lightning web components', lightning.slice(0, 4).map(toFeature)), ...group('Apex classes', apex.slice(0, 5).map(toFeature)), ...group('Docs', pages.map(toDoc)));
+        mark(0);
+        none.hidden = hits.childElementCount > 0; none.textContent = typed ? 'Nothing found.' : 'Type a feature, a class or a topic.';
+        askFor.hidden = none.hidden || !typed.trim();
+        askFor.href = `${issue}${encodeURIComponent(typed.trim())}&message=${encodeURIComponent(typed.trim())}`;
+      };
+      hits.onclick = (event) => {
+        const link = (event.target as Element).closest('a');
+        if (!link) return;
+        dialog.close();
+        if (link.href === location.href) dispatchEvent(new HashChangeEvent('hashchange'));
       };
       query.oninput = search;
-      query.onkeydown = (event) => { if (event.key === 'Enter') hits.querySelector('a')?.click(); };
+      query.onkeydown = (event) => {
+        if (event.isComposing) return;
+        const all = options(), now = all.findIndex((link) => link.ariaSelected === 'true');
+        if (event.key === 'Enter') all[now]?.click();
+        if (!all.length || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+        event.preventDefault();
+        mark((now + (event.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length);
+      };
     </script>
   </body>
 </html>

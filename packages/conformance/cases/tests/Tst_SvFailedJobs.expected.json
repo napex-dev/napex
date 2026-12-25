@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batchExecute",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.MathException Divide by 0 | rows [Sbfj execute,Sbfj scope,Sbfj second,Sbfj start] log [ran second] jobs [BatchApex Processing 0 0/1,Queueable Completed 0 0/0] queueables=0 dml=1",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.batchExecute: line 87, column 1"
+    },
+    {
+      "name": "batchFinish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.MathException Divide by 0 | rows [Sbfj execute,Sbfj finish,Sbfj scope,Sbfj start] log [] jobs [BatchApex Completed 0 1/1] queueables=0 dml=1",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.batchFinish: line 95, column 1"
+    },
+    {
+      "name": "future",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.MathException Divide by 0 | rows [] log [] jobs [Queueable Queued 0 0/0] queueables=0 dml=0",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.future: line 78, column 1"
+    },
+    {
+      "name": "futureAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.MathException Divide by 0 | rows [Sbfj own] log [] jobs [] queueables=0 dml=1",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.futureAlone: line 117, column 1"
+    },
+    {
+      "name": "laterJobAndEvent",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.AsyncException Maximum stack depth has been reached. | rows [Sbfj failed] log [] jobs [Queueable Queued 0 0/0,Queueable Processing 0 0/0] queueables=0 dml=0",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.laterJobAndEvent: line 62, column 1"
+    },
+    {
+      "name": "queueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.AsyncException Maximum stack depth has been reached. | rows [Sbfj failed] log [] jobs [Queueable Processing 0 0/0] queueables=0 dml=0",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.queueable: line 53, column 1"
+    },
+    {
+      "name": "queueableAlone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.MathException Divide by 0 | rows [Sbfj alone] log [] jobs [Queueable Processing 0 0/0] queueables=0 dml=0",
+      "stackTrace": "External entry point\nClass.Tst_SvFailedJobs.queueableAlone: line 109, column 1"
+    },
+    {
+      "name": "twoFailingJobsCaught",
+      "outcome": "Fail",
+      "message": "System.MathException: Divide by 0",
+      "stackTrace": "Class.Tst_SvFailedJobs.Alone.execute: line 101, column 1"
+    },
+    {
+      "name": "uncaughtWithALaterJob",
+      "outcome": "Fail",
+      "message": "System.AsyncException: Maximum stack depth has been reached.",
+      "stackTrace": "Class.Tst_SvFailedJobs.Boom.execute: line 9, column 1"
+    }
+  ]
+}

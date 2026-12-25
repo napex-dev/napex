@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "accountTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial false ids false false false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Account: Sbs88 account trigger. | ()]\ncounted 1 1\nleft 0 0 0 0\nall System.DmlException: ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Account: Sbs88 account trigger.: []\ncounted 2 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.refusal: line 43, column 1\nClass.Tst_S88Convert.accountTrigger: line 46, column 1"
+    },
+    {
+      "name": "accountTriggerThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial false ids false false false [CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | There was an error converting the lead. Please resolve the following error and try again: \nSb_S88AccountTrg: execution of BeforeInsert\n\ncaused by: System.MathException: Divide by 0\n\nTrigger.Sb_S88AccountTrg: line 7, column 1 | ()]\ncounted 1 1\nleft 0 0 0 0\nall System.DmlException: ConvertLead failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, There was an error converting the lead. Please resolve the following error and try again: \nSb_S88AccountTrg: execution of BeforeInsert\n\ncaused by: System.MathException: Divide by 0\n\nTrigger.Sb_S88AccountTrg: line 7, column 1: []\ncounted 2 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.refusal: line 43, column 1\nClass.Tst_S88Convert.accountTriggerThrows: line 52, column 1"
+    },
+    {
+      "name": "contactTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial false ids false false false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Contact: Sbs88 contact trigger. | ()]\ncounted 1 1\nleft 0 0 0 0\nall System.DmlException: ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Contact: Sbs88 contact trigger.: []\ncounted 2 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.refusal: line 43, column 1\nClass.Tst_S88Convert.contactTrigger: line 47, column 1"
+    },
+    {
+      "name": "contactTriggerOnAField",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial false ids false false false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Contact: Sbs88 contact field. | ()]\ncounted 1 1\nleft 0 0 0 0\nall System.DmlException: ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Contact: Sbs88 contact field.: []\ncounted 2 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.refusal: line 43, column 1\nClass.Tst_S88Convert.contactTriggerOnAField: line 48, column 1"
+    },
+    {
+      "name": "counts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: one without opportunity 0 0 -> 1 1\none with opportunity 2 2\ntwo with opportunities 3 4\nthree without 4 7\ninto existing with opportunity 5 8\nrefused false 6 9\nrefused all or none 7 10\nnone 0 7 10",
+      "stackTrace": "Class.Tst_S88Convert.counts: line 117, column 1"
+    },
+    {
+      "name": "listContactTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial true ids true true true\npartial false ids false false false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Contact: Sbs88 contact trigger. | ()]\ncounted 1 2\nleft 1 1 1 1",
+      "stackTrace": "Class.Tst_S88Convert.listRefusal: line 61, column 1\nClass.Tst_S88Convert.listContactTrigger: line 64, column 1"
+    },
+    {
+      "name": "listContactTriggerFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.DmlException: ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Contact: Sbs88 contact trigger.: []\ncounted 1 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.listContactTriggerFirst: line 72, column 1"
+    },
+    {
+      "name": "listTriggerRuns",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true\nfalse\ntrue\ncounted 1 3 jobs 10\nAccount Sbcv good co of 3\nAccount Sbcv bad co of 3\nAccount Sbcv other co of 3\nContact Sbcv good of 2\nContact Sbcv other of 2\nAccount Sbcv good co of 1\nContact Sbcv good of 1\nOpportunity Sbcv good co of 1\nbefore Sbcv good of 1\nafter Sbcv good of 1\nAccount Sbcv bad co of 1\nAccount Sbcv other co of 1\nContact Sbcv other of 1\nOpportunity Sbcv other co of 1\nbefore Sbcv other of 1\nafter Sbcv other of 1",
+      "stackTrace": "Class.Tst_S88Convert.listTriggerRuns: line 82, column 1"
+    },
+    {
+      "name": "opportunityRule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial false ids false false false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Opportunity: Sbs88 opportunity rule. | ()]\ncounted 1 1\nleft 0 0 0 0\nall System.DmlException: ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Opportunity: Sbs88 opportunity rule.: []\ncounted 2 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.refusal: line 43, column 1\nClass.Tst_S88Convert.opportunityRule: line 50, column 1"
+    },
+    {
+      "name": "opportunityTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: partial false ids false false false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Opportunity: Sbs88 opportunity trigger. | ()]\ncounted 1 1\nleft 0 0 0 0\nall System.DmlException: ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Opportunity: Sbs88 opportunity trigger.: []\ncounted 2 2\nleft 0 0 0 0",
+      "stackTrace": "Class.Tst_S88Convert.refusal: line 43, column 1\nClass.Tst_S88Convert.opportunityTrigger: line 49, column 1"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Why Napex works the way it does, by topic. Each section states a decision that s
 
 | Page | Decisions about |
 | --- | --- |
-| [Principles](principles.md) | The org as oracle, Gaps, documentation, private code |
+| [Principles](principles.md) | The org as oracle, recording or Gap, private code |
 | [Language](language.md) | Values, exceptions, type checking, compiling to closures, the parse cache |
 | [Project](project.md) | The standard schema, source folders, namespaces, managed packages, setup records |
 | [Data](data.md) | The org store, Ids, SOQL, seed data, formulas, roll-ups, JSON |
@@ -17,7 +17,7 @@ Why Napex works the way it does, by topic. Each section states a decision that s
 
 ## Changing a decision
 
-These pages describe the present, so edit them in the pull request that changes the behaviour: rewrite the section, and say in the pull request what was considered and rejected. Git holds the history. A new decision gets a section when it is hard to reverse, would surprise a reader, or rejected a real alternative. Anything smaller belongs in a comment in the code.
+These pages describe the present, so edit them in the pull request that changes the behaviour: rewrite the section, and say in the pull request what was considered and rejected. Git holds the history. A new decision gets a section when it is hard to reverse, would surprise a reader, or rejected a real alternative. Anything smaller is said by a name, a type or a test: comments are not allowed in the code (`npm run check:comments`).
 
 Code points here by page: `docs/explanation/design/saves.md`.
 

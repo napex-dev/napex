@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "1 2 [0 DELETE_FAILED Your attempt to delete the role Sb Aon One could not be completed because users are currently assigned to that role or at least one role reports to that role.: Role: Sb Aon Kid One ; 1 DELETE_FAILED Your attempt to delete the role Sb Aon Two could not be completed because users are currently assigned to that role or at least one role reports to that role.: Role: Sb Aon Kid Two]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 2 [0 INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id ; 1 INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "3 2 [0 INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id ; 1 INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY insufficient access rights on cross-reference id]"
+    }
+  ],
+  "exception": null
+}

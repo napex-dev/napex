@@ -77,7 +77,6 @@ describe('formula limits', () => {
     const repeat = (count: number, term: string) => parseFormula(Array(count).fill(term).join(' + '));
     expect(() => evaluator.evaluate(parseFormula('Huge'))).toThrow(/text length limit/);
     expect(() => evaluator.evaluate(parseFormula('Big & Big'))).toThrow(/text length limit/);
-    // Field reads and literals are free; only strings built by operators and functions count.
     expect(evaluator.evaluate(repeat(40, 'LEN(Big)'))).toBe(8000000);
     expect(() => evaluator.evaluate(repeat(21, 'LEN(Big & "x")'))).toThrow(/text length limit/);
     const within = repeat(20, 'LEN(Big & "x")');

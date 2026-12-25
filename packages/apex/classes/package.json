@@ -1,0 +1,18 @@
+{
+  "name": "@napex/apex-classes",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./apex-host": "./src/apex-host/index.ts"
+  },
+  "dependencies": {
+    "@napex/apex-model": "*",
+    "@napex/org": "*",
+    "@napex/apex-values": "*",
+    "@napex/formula": "*"
+  },
+  "description": "What Apex code can call: thin adapters over the org."
+}

@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "--- master already breaks the rule"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg refused by the rule. ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "--- master set to break the rule, not all or none"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg refused by the rule. ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "--- flows and workflow"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "description d[before] rating Hot"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "after flow tasks 1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "--- unchanged master that meets the entry conditions"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "inserted d[before]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "description d[before][before] after flow tasks 1"
+    }
+  ],
+  "exception": null
+}

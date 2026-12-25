@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "in the insert 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after insert: created Text null null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "in the updates 1"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "after updates: Amount__c Double 1 2.5"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "after updates: Code__c Text a b"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "after updates: Code__c Text b c"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "after updates: created Text null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "after delete 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "after delete, all rows 4"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "after undelete: Amount__c false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "after undelete: Code__c false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "after undelete: Code__c false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "after undelete: created false"
+    }
+  ],
+  "exception": null
+}

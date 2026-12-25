@@ -25,16 +25,20 @@ So each part of a statement over several lines is covered as it is evaluated: th
 | Query text | Only the lines of its `:binds` | `CovLines`, `CovValues` |
 | Operators and punctuation (`+`, `&&`, `=`, `instanceof`, `)`, `;`) | None | `CovLines`, `CovValues` |
 | `!` | Its own, covered after its operand | `CovHeads` |
+| `++` and `--` | The operator and its operand, each on its own line | `Cov90` |
+| Cast, `instanceof` | The value's line, not the type's | `Cov90` |
+| SOSL | The `[` and the line of each bind, also inside `RETURNING` | `Cov90` |
 | Local declaration, with or without a value | Each variable's name | `CovLines` |
-| `return`, `throw`, `break`, `continue`, `try`, `switch on`, DML verbs | The keyword | `CovWords`, `CovLines` |
+| `return`, `throw`, `break`, `continue`, `try`, `switch on`, DML verbs | The keyword | `CovWords`, `CovLines`, `Cov90` |
 | `if` | The keyword, except in `else if` | `CovHeads`, `CovWords` |
 | `for` over a collection | The keyword | `CovHeads`, `CovWords` |
 | `for (;;)` | No keyword line, only what is in the head | `CovLoops`, `CovWords` |
 | `while` | The keyword. With the condition on a later line, it is covered only once the body has run | `CovHeads`, `CovWords` |
+| `{` of an empty `do` body | Its own | `Cov90` |
 | `{` of a `for` or `while` body and of a `catch` block | Its own, covered when the block is entered | `CovLoops`, `CovHeads`, `CovThrow` |
-| `when` | Each value, compared in source order: values after the match are not covered. `when else` has none | `CovBranches`, `CovWords` |
+| `when` | Each value, compared in source order: values after the match are not covered. `when else` has none. With a type (`when Account a`), the line of the variable | `CovBranches`, `CovWords`, `Cov90` |
 | Method, constructor | The name, covered when called, also when empty; `this(...)` and `super(...)` count too | `CovLines`, `CovMembers` |
-| Auto property | The name, covered when read or written | `CovMembers`, `CovValues` |
+| Auto property | The name, covered when Apex reads or writes it. `JSON.serialize` reading it does not cover it | `CovMembers`, `CovValues`, `Cov90` |
 | Property with written accessors | The name, covered when either runs, and what is in their bodies | `CovValues` |
 | Field with a value | The name and the value's lines, covered when the class or instance is initialized | `CovMembers`, `CovValues` |
 
@@ -47,28 +51,15 @@ So each part of a statement over several lines is covered as it is evaluated: th
 - A string literal that follows another string literal in a `+` chain, because the compiler joins them: the second line of `'a'` / `+ 'b'`. Numbers are not joined (`CovLines`, `CovValues`).
 - `null` on the right of `==` or `!=` (`CovSteps`, `CovValues`).
 
-One line counts and is never covered: the `1` of `v += 1` or `v = v + 1` on a line of its own, where `v` is an `Integer` local or parameter (`CovLines`, `CovWords`). The compiler makes it part of the increment.
+One line counts and is never covered: the `1` of `v += 1` or `v = v + 1` on a line of its own, where `v` is an `Integer` local or parameter (`CovLines`, `CovWords`). The compiler makes it part of the increment. `v` on the line above its `++` is such a pair too (`Cov90`).
 
-The org does not do this the same way every time. In `CovSteps` it leaves the line of `v` uncovered and covers the `1`, and in `CovFolds` the same two statements give one result in one method and the other in the next. Every recorded increment has exactly one of its two lines uncovered, so the counts and the percentage agree with the org; which of the two lines is named uncovered can differ. No rule of the source tells them apart, so `CovSteps` and `CovFolds` stay in `known-gaps.json`.
+The org does not do this the same way every time. In `CovSteps` it leaves the line of `v` uncovered and covers the `1`, and in `CovFolds` the same two statements give one result in one method and the other in the next. Every recorded increment has exactly one of its two lines uncovered, so the counts and the percentage agree with the org; which of the two lines is named uncovered can differ. No rule of the source tells them apart, so the report names each such pair that ran as lines it cannot tell apart, and `CovSteps` and `CovFolds` stay in `known-gaps.json`.
 
 ### Units and runs
 
 - Test classes and their inner classes have no lines (`CovMembers`).
 - The org has no row for a class no test reaches (`Sb_CovIdle`), one with no lines for an enum it touched (`CovBranches`), and one for every trigger whether it fired or not (`CovThrow`).
 - What `@TestSetup`, `@future`, queueable jobs and failing test methods ran is covered (`CovSetup`, `CovAsync`, `CovFail`).
-
-### Not recorded
-
-These layouts follow from the rules above until a recording says otherwise.
-
-- `x++`, `--x` over lines: the line of `x` counts, `++` and `--` have none. `-`, `+` and `~` have none either.
-- An empty `do {}` body over lines: its braces do not count.
-- `continue` apart from its `;`: the keyword's line, as for `break`.
-- A cast over lines: the line of the value only.
-- SOSL: the line of `[` and of a bound `FIND` term. Binds inside `RETURNING` have no line of their own.
-- A type before a member on an earlier line (`String` / `.valueOf(1)`): its line counts and is covered with the member.
-- `when` with a type (`when Account a`): the line of the type.
-- An auto property that only the platform reads, as `JSON.serialize` does: not covered.
 
 ## The command
 

@@ -22,7 +22,7 @@ Salesforce's published `lightning-base-components` are used as they are. The rec
 
 ## The interface is built, the frame is plain
 
-The pages around the component are React with shadcn components and Tailwind, in `packages/preview/ui`: menus and dialogs come accessible that way. The component runs in a frame of its own with Salesforce's design system, and no React or Tailwind gets near it.
+The pages around the component are React with shadcn components and Tailwind, in `packages/lightning/preview/ui`: menus and dialogs come accessible that way. The component runs in a frame of its own with Salesforce's design system, and no React or Tailwind gets near it.
 
 It is the one part of Napex that is built. The npm package holds the build, a clone builds it when it is missing or old, and it is not committed. Ink is selection, red an error, green well, amber what is mocked or unsaved.
 
@@ -64,11 +64,11 @@ The server listens on `127.0.0.1` and refuses requests with a foreign `Host` or 
 - Components on a page share one record cache: a write or a notify makes the wires that hold the record fetch it again, and `refreshApex` works on these wires. An Apex write alone refreshes nothing, as in the org.
 - Each call is in the **Calls** tab under `lightning/<module>.<name>`, and can be mocked like Apex.
 - `layoutTypes` and `getRecordCreateDefaults` read the layouts of your source: the page layout the user's profile assigns (or the object's only one) and the compact layout the object or record type assigns. Without one the call is a Gap.
-- What the schema does not hold is left out with a warning on the call (theme and sort properties of object info) or is a Gap (the values of a picklist that are in no source). The exact error codes, messages and formatted `displayValue` texts are not recorded from an org.
+- What the schema does not hold is left out with a warning on the call (theme and sort properties of object info) or is a Gap (the values of a picklist that are in no source). Error codes, messages and formatted `displayValue` texts are recorded in the UI API cases; what no recording pins down is a Gap, among it a required field that is none or unreadable, whose message holds the org's own query.
 
 ### Record forms
 
-`lightning-record-form`, `record-edit-form`, `record-view-form`, `output-field` and `messages` are Salesforce's archived [base-components-recipes](../../../packages/preview/src/recipes/README.md), so they may differ from today's org. They read and write through the adapters above.
+`lightning-record-form`, `record-edit-form`, `record-view-form`, `output-field` and `messages` are Salesforce's archived [base-components-recipes](../../../packages/lightning/preview/src/recipes/README.md), so their look may differ from today's org. Their events and values follow the browser recording (cases browser/probe). They read and write through the adapters above.
 
 `lightning-input-field` is Napex's own, written from the documented attributes (`field-name`, `value`, `variant`, `disabled`, `read-only`, `required`, `dirty`), methods (`reset`, `clean`, `reportValidity`) and `change` event, over the published inputs, combobox, dual listbox and Napex's record picker.
 
@@ -76,8 +76,8 @@ The server listens on `127.0.0.1` and refuses requests with a foreign `Host` or 
 - A lookup of two or three objects has a choice of object above the picker. It has no **Recent Items** heading and no "New ..." row.
 - A **Gap**: rich text fields, location fields, lookups of more than three objects, and `record-form` where `layout-type` finds no fields.
 - A form needs a page layout in your source wherever the org would read one: `layout-type`, and creating a record.
-- Compared with a standard SLDS 1 edit form from an org: required text and its error, picklist, date, checkbox, text area and lookup. The date input is brought to it in two places: a date of a digits-only pattern is written by the pattern, not by `Intl`, and the calendar icon has the size of its room (SLDS 1 only). `da_DK` dates are `dd-MM-yyyy` in inputs; `output-field` still writes them as `Intl` does (`05.03.2026`), and the org's formats of other locales are not recorded.
-- Not recorded from an org: the note under a calculated field, the `change` event's detail beyond `value` and `checked`, the look in SLDS 2, `label-inline` and `label-hidden`.
+- Compared with a standard SLDS 1 edit form from an org: required text and its error, picklist, date, checkbox, text area and lookup. The date input is brought to it in two places: a date of a digits-only pattern is written by the pattern, not by `Intl`, and the calendar icon has the size of its room (SLDS 1 only). The date and number formats of nine locales are the org's (cases browser/i18n); in another locale a component that reads one stops with a **Gap**.
+- Appearance not compared with an org: the note under a calculated field, the look in SLDS 2, `label-inline` and `label-hidden`.
 
 ### Quick action panel and record picker
 
@@ -87,11 +87,11 @@ They are built on the SLDS blueprints and the published combobox from the compon
 
 `lightning-record-picker` has `object-api-name`, `value`, `label`, `placeholder`, `variant="label-hidden"`, `field-level-help`, `required`, `disabled`, `message-when-value-missing`, `message-when-bad-input`, `display-info`, `matching-info` and `filter`; the `change`, `ready` and `error` events; and `clearSelection`, `focus`, `blur`, `checkValidity`, `reportValidity` and `setCustomValidity`.
 
-- Searches run as the page's user, with their object access, field access and sharing. An unreadable field of `display-info` or `matching-info` is left out with a warning on the call.
+- Searches run as the page's user, with their object access, field access and sharing. A field of `display-info` or `matching-info` that the user cannot read is a **Gap**.
 - The calls are in the **Calls** tab as `lightning/recordPicker.record` (on load and for a `value`) and `lightning/recordPicker.search`, and can be mocked: the first answers `{"object": {"apiName", "label", "labelPlural"}, "record": {"id", "primary", "additional"} | null}`, the second `{"records": [{"id", "primary", "additional"}]}`.
 - `filter` takes `eq`, `ne`, `lt`, `gt`, `lte`, `gte`, `like`, `in` and `nin` over text, number, date and datetime fields (`like` over text only), `eq`, `ne`, `in` and `nin` over Ids and lookups, and `eq` and `ne` over checkboxes, with `filterLogic` of `AND`, `OR`, `NOT` and parentheses. A date is `{"value": "2026-01-31"}` or `{"literal": "TODAY"}` (also `YESTERDAY`, `TOMORROW`, `THIS_`/`LAST_`/`NEXT_` `WEEK`, `MONTH`, `QUARTER`, `YEAR`, and `LAST_90_DAYS`/`NEXT_90_DAYS`).
-- Anything else in a `filter` is a **Gap**, and the picker searches nothing: multi-select picklists (`includes`, `excludes`), date ranges, lookups of several objects in a path, other operators and properties. A filter that is wrong (a field the user cannot read, a value of another type, a `filterLogic` that does not name every criterion) is an `error` event with `ERR_RP005`.
-- A click on the empty picker offers the first 10 records by name, under no heading. The org's standard lookup shows **Recent Items** there; the preview holds no recently viewed records, and the reference was not seen to say what the picker shows.
+- Anything else in a `filter` is a **Gap**, and the picker searches nothing: multi-select picklists (`includes`, `excludes`), date ranges, lookups of several objects in a path, other operators and properties. A filter that is wrong (a field the user cannot read, a value of another type, a `filterLogic` that does not name every criterion) is a Gap, and so is more than one additional field of `display-info`.
+- A click on the empty picker raises a **Gap** and offers nothing: the org's standard lookup shows **Recent Items** there, the preview holds no recently viewed records, and what the picker itself shows is not recorded. A custom object's icon is its tab's (`motif` of the CustomTab in source); without one it is `standard:record`, and a standard object's is guessed from its name.
 - Unlike the standard form's lookup, there is no "New ..." row, which the reference does not give the picker.
-- A custom object has the icon `standard:record`, not its tab's.
-- Not recorded from an org: the number of results, their order, the default placeholder and messages, "No matching records", that `clearSelection()` and a `value` set from outside fire no `change`, that `filter` is not applied to such a value, and every `error` other than the `ERR_RP005` code.
+- As recorded (`cases/browser/probe.expected.json`): a search offers the first 100 matches by Id, which for records made locally is the order they were made (the org's picker asks for no order), takes the term as typed, spaces and `%` `_` included, and matches inside a word unless `matching-info` says `startsWith`. An object that is none gives `error` with `ERR_RP003` when the picker loads; a `display-info` or `matching-info` field that is none gives `ERR_RP008` at the search.
+- Not recorded from an org: the default placeholder and messages, "No matching records", what an unreadable field of `display-info` or `matching-info` does in the org, that `clearSelection()` and a `value` set from outside fire no `change`, that `filter` is not applied to such a value, and every other `error` of the component.

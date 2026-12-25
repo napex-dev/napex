@@ -1,0 +1,19 @@
+{
+  "about": "createRecord with numbers, a checkbox and empty texts given as text",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Sb_UiData__c",
+        "fields": {
+          "Name": "Sb",
+          "Amount__c": "12.5",
+          "Yes__c": "true",
+          "Day__c": "",
+          "Memo__c": "",
+          "Whole__c": "7"
+        }
+      }
+    }
+  }
+}

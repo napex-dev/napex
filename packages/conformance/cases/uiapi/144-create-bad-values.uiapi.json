@@ -1,0 +1,16 @@
+{
+  "about": "createRecord with values their fields cannot hold",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Sb_UiData__c",
+        "fields": {
+          "Name": "Sb",
+          "Amount__c": "twelve",
+          "Day__c": "tomorrow"
+        }
+      }
+    }
+  }
+}

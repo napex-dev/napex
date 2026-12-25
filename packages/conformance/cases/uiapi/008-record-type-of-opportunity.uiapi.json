@@ -1,0 +1,22 @@
+{
+  "about": "the record type getRecord answers for a Opportunity without one",
+  "records": {
+    "it": {
+      "apiName": "Opportunity",
+      "fields": {
+        "Name": "Sb One",
+        "StageName": "Prospecting",
+        "CloseDate": "2030-01-31"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Opportunity.Id"
+      ]
+    }
+  }
+}

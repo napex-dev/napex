@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_AsyncFailingJob later Future Failed 0/0 errors=0 First error: Divide by 0 done=true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_AsyncFailingJob null Queueable Failed 0/0 errors=0 Divide by 0 done=false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_AsyncFailingStart null BatchApex Failed 1/0 errors=1 First error: Divide by 0 done=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "0"
+    }
+  ],
+  "exception": null
+}

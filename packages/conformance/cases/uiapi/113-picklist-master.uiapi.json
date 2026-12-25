@@ -1,0 +1,10 @@
+{
+  "about": "a picklist of the master record type",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getPicklistValues",
+    "args": {
+      "recordTypeId": "012000000000000AAA",
+      "fieldApiName": "Sb_UiData__c.Kind__c"
+    }
+  }
+}

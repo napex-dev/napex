@@ -1,0 +1,14 @@
+{
+  "about": "updateRecord of an Id that names nothing",
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "001000000000000AAA",
+          "Name": "Sb"
+        }
+      }
+    }
+  }
+}

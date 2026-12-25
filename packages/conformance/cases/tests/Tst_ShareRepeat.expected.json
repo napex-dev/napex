@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "group",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read,Edit: ok, ok same id true rows (Edit/Manual) | Edit,Read: ok, ok same id true rows (Read/Manual) | Read,Read: ok, ok same id true rows (Read/Manual) | one statement Read,Edit (ok, ok) ids 1 rows (Edit/Manual) | one statement Edit,Read (ok, ok) ids 1 rows (Read/Manual) | one statement Read,Read (ok, ok) ids 1 rows (Read/Manual) | other cause ok rows (Edit/Sb_Reason__c, Read/Manual) | prefix 02c manual 02c describe null",
+      "stackTrace": "External entry point\nClass.Tst_ShareRepeat.group: line 57, column 1"
+    },
+    {
+      "name": "user",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Read,Edit: ok, ok same id true rows (Edit/Manual) | Edit,Read: ok, ok same id true rows (Read/Manual) | Read,Read: ok, ok same id true rows (Read/Manual) | one statement Read,Edit (ok, ok) ids 1 rows (Edit/Manual) | one statement Edit,Read (ok, ok) ids 1 rows (Read/Manual) | one statement Read,Read (ok, ok) ids 1 rows (Read/Manual) | other cause ok rows (Edit/Sb_Reason__c, Read/Manual) | prefix 02c manual 02c describe null",
+      "stackTrace": "External entry point\nClass.Tst_ShareRepeat.user: line 64, column 1"
+    }
+  ]
+}

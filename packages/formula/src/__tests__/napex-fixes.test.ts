@@ -74,7 +74,6 @@ describe('REVERSE', () => {
 });
 
 describe('dates in the user\'s time zone', () => {
-  // Paris in winter: UTC+1.
   const localDate = (d: Date) => {
     const local = new Date(d.getTime() + 3600000);
     return new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()));

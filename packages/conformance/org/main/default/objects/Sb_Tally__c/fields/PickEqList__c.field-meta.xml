@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PickEqList__c</fullName>
+    <label>PickEqList</label>
+    <summaryFilterItems>
+        <field>Sb_TallyKid__c.Pick__c</field>
+        <operation>equals</operation>
+        <value>Apple,Banana</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Sb_TallyKid__c.Tally__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <type>Summary</type>
+</CustomField>

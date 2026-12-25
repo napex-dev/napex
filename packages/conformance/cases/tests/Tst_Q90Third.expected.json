@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customEmail",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: memory [  MiXed.Nest@Example.COM  ]\nsoql [mixed.nest@example.com]\ntext [MiXed]",
+      "stackTrace": "Class.Tst_Q90Third.show: line 4, column 1\nClass.Tst_Q90Third.customEmail: line 39, column 1"
+    },
+    {
+      "name": "idNumberBounds",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 00 1 ++++++++++\n00 9 ++++++++++\n00 A ++++++++++\n00 a ++++++++++\n00 z ++++++++++\n01 1 +-++++++++\n01 9 +-++++++++\n01 A +-++++++++\n01 a +-++++++++\n01 z +-++++++++\n10 1 ++++++++++\n10 9 ++++++++++\n10 A ++++++++++\n10 a ++++++++++\n10 z ++++++++++\nzz 1 +-++++++++\nzz 9 +-++++++++\nzz A +-++++++++\nzz a +-++++++++\nzz z +-++++++++\nreal ++++-++++",
+      "stackTrace": "Class.Tst_Q90Third.show: line 4, column 1\nClass.Tst_Q90Third.idNumberBounds: line 31, column 1"
+    }
+  ]
+}

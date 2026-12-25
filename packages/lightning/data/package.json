@@ -1,0 +1,16 @@
+{
+  "name": "@napex/lightning-data",
+  "version": "0.0.0",
+  "description": "Answers the UI API of a live org.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@napex/apex-model": "*",
+    "@napex/schema": "*",
+    "@napex/apex-interpreter": "*",
+    "@napex/apex-classes": "*",
+    "@napex/org": "*"
+  }
+}

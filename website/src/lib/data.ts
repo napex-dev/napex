@@ -6,7 +6,6 @@ import run from '../data/run.json';
 export const n = (x: number) => x.toLocaleString('en-US');
 export const s = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
-/** A share in percent, which is 100% only when it is all of them. */
 export const percent = (part: number, all: number) => (part === all ? '100%' : `${Math.min(99.9, (100 * part) / all).toFixed(1)}%`);
 
 const NAMES: Record<string, string> = { NebulaLogger: 'Nebula Logger', ApexTestKit: 'Apex Test Kit', SObjectFabricator: 'SObject Fabricator', 'declarative-lookup-rollup-summaries': 'DLRS', 'trigger-actions-framework': 'Trigger Actions Framework' };

@@ -1,0 +1,31 @@
+{
+  "layers": [
+    ["cli"],
+    ["conformance", "lightning/preview"],
+    ["lightning/preview/server"],
+    ["lightning/preview/session"],
+    ["lightning/preview/states"],
+    ["lightning/preview/org", "lightning/preview/modules"],
+    ["project/check", "project/testing"],
+    ["project/live"],
+    ["project", "real-org"],
+    ["project/run"],
+    ["project/open"],
+    ["project/setup"],
+    ["lightning/data"],
+    ["apex/interpreter", "apex/classes", "flow"],
+    ["apex/type-checker"],
+    ["apex/parser"],
+    ["apex/classes/apex-host"],
+    ["org/jobs"],
+    ["org/saving"],
+    ["org/querying"],
+    ["org/access"],
+    ["org/formulas"],
+    ["org/records"],
+    ["apex/values"],
+    ["schema"],
+    ["apex/model"],
+    ["formula"]
+  ]
+}

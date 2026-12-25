@@ -1,0 +1,20 @@
+{
+  "about": "a required field that is none",
+  "records": {
+    "it": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Account.Nothing__c"
+      ]
+    }
+  }
+}

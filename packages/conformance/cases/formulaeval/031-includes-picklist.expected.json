@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "INCLUDES(Pick__c, \"Go\") threw System.FormulaValidationException: Field Pick__c is a picklist field. Picklist fields are only supported in certain functions. <a href=\"javascript:openPopupFocusEscapePounds('https://help.salesforce.com/apex/htdoor?loc=help&target=tips_on_building_formulas.htm%23picklists_and_msps&section=Customizing&language=en_US&release=264.15.9&instance=IND28S', 'Help', 700, 600, 'width=700,height=600,resizable=yes,toolbar=yes,status=no,scrollbars=yes,menubar=yes,directories=no,location=no,dependant=no', false, false);\">Tell me more</a>"
+    }
+  ],
+  "exception": null
+}

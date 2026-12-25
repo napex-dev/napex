@@ -1,0 +1,26 @@
+{
+  "about": "getRecordUi of a full layout in Edit mode",
+  "records": {
+    "it": {
+      "apiName": "Sb_Trig__c",
+      "fields": {
+        "Name": "Sb One",
+        "Code__c": "c"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecordUi",
+    "args": {
+      "recordIds": [
+        "@it"
+      ],
+      "layoutTypes": [
+        "Full"
+      ],
+      "modes": [
+        "Edit"
+      ]
+    }
+  }
+}

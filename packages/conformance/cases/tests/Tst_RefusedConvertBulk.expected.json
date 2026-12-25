@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "allOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: fired Account Sbcv good co of 2, Account Sbcv bad co of 2, Contact Sbcv good of 2, Contact Sbcv bad of 2, Opportunity Sbcv good co of 2, Opportunity Sbcv bad co of 2, before Sbcv good of 2, before Sbcv bad of 2, Account Sbcv good co of 1, Contact Sbcv good of 1, Opportunity Sbcv good co of 1, before Sbcv good of 1, after Sbcv good of 1, Account Sbcv bad co of 1, Contact Sbcv bad of 1, Opportunity Sbcv bad co of 1, before Sbcv bad of 1 ;; ran future Account Sbcv bad co, future Account Sbcv bad co, future Account Sbcv good co, future Account Sbcv good co, future Contact Sbcv bad, future Contact Sbcv bad, future Contact Sbcv good, future Contact Sbcv good, future Opportunity Sbcv bad co, future Opportunity Sbcv bad co, future Opportunity Sbcv good co, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv bad, future lead before Sbcv bad, future lead before Sbcv good, future lead before Sbcv good",
+      "stackTrace": "Class.Tst_RefusedConvertBulk.seen: line 27, column 1\nClass.Tst_RefusedConvertBulk.allOrNone: line 37, column 1"
+    },
+    {
+      "name": "partial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: fired Account Sbcv good co of 2, Account Sbcv bad co of 2, Contact Sbcv good of 2, Contact Sbcv bad of 2, Opportunity Sbcv good co of 2, Opportunity Sbcv bad co of 2, before Sbcv good of 2, before Sbcv bad of 2, Account Sbcv good co of 1, Contact Sbcv good of 1, Opportunity Sbcv good co of 1, before Sbcv good of 1, after Sbcv good of 1, Account Sbcv bad co of 1, Contact Sbcv bad of 1, Opportunity Sbcv bad co of 1, before Sbcv bad of 1 ;; ran future Account Sbcv bad co, future Account Sbcv bad co, future Account Sbcv good co, future Account Sbcv good co, future Contact Sbcv bad, future Contact Sbcv bad, future Contact Sbcv good, future Contact Sbcv good, future Opportunity Sbcv bad co, future Opportunity Sbcv bad co, future Opportunity Sbcv good co, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv bad, future lead before Sbcv bad, future lead before Sbcv good, future lead before Sbcv good, queueable Account Sbcv good co, queueable Contact Sbcv good, queueable Opportunity Sbcv good co, queueable lead after Sbcv good, queueable lead before Sbcv good",
+      "stackTrace": "Class.Tst_RefusedConvertBulk.seen: line 27, column 1\nClass.Tst_RefusedConvertBulk.partial: line 32, column 1"
+    },
+    {
+      "name": "partialWithoutARefusal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: fired Account Sbcv good co of 2, Account Sbcv other co of 2, Contact Sbcv good of 2, Contact Sbcv other of 2, Opportunity Sbcv good co of 2, Opportunity Sbcv other co of 2, before Sbcv good of 2, before Sbcv other of 2, after Sbcv good of 2, after Sbcv other of 2 ;; ran future Account Sbcv good co, future Account Sbcv other co, future Contact Sbcv good, future Contact Sbcv other, future Opportunity Sbcv good co, future Opportunity Sbcv other co, future lead after Sbcv good, future lead after Sbcv other, future lead before Sbcv good, future lead before Sbcv other, queueable Account Sbcv good co, queueable Account Sbcv other co, queueable Contact Sbcv good, queueable Contact Sbcv other, queueable Opportunity Sbcv good co, queueable Opportunity Sbcv other co, queueable lead after Sbcv good, queueable lead after Sbcv other, queueable lead before Sbcv good, queueable lead before Sbcv other",
+      "stackTrace": "Class.Tst_RefusedConvertBulk.seen: line 27, column 1\nClass.Tst_RefusedConvertBulk.partialWithoutARefusal: line 42, column 1"
+    }
+  ]
+}

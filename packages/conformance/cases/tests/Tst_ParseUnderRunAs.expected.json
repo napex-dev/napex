@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "parseReadsWhichLocale",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: en_US | da_DK | System.TypeException: Invalid date: 31-12-2019 | 2019-12-31 | System.TypeException: Invalid date: 12/31/2019 | System.TypeException: Invalid date: 04/02/2019 | 2019-02-01 | 2019-02-01 | System.TypeException: Invalid date: 32.01.2019 | System.TypeException: Invalid date: 29.02.2019 | System.TypeException: Invalid date: 2019-12-31 | 2019-12-31 13:05:00 | System.TypeException: Invalid date/time: 12/31/2019 1:05 PM | 2019-02-01 09:05:00 | 2019-12-31 13:05:00 | System.TypeException: Invalid date/time: 31.12.2019 13:05 | System.TypeException: Invalid date/time: 31.12.2019, 13.05 | System.TypeException: Invalid date/time: 31.12.2019 24.00 | System.TypeException: Invalid date/time: 31.12.2019 | 31.12.2019",
+      "stackTrace": "Class.Tst_ParseUnderRunAs.parseReadsWhichLocale: line 30, column 1"
+    }
+  ]
+}

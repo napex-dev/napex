@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_SysInteger","problem":{"message":"Invalid type: System.Integer","line":2}},
+    {"name":"Sb_SysLong","problem":{"message":"Invalid type: System.Long","line":2}},
+    {"name":"Sb_SysDouble","problem":{"message":"Invalid type: System.Double","line":2}},
+    {"name":"Sb_SysDecimal","problem":{"message":"Invalid type: System.Decimal","line":2}},
+    {"name":"Sb_SysString","problem":{"message":"Invalid type: System.String","line":2}},
+    {"name":"Sb_SysBoolean","problem":{"message":"Invalid type: System.Boolean","line":2}},
+    {"name":"Sb_SysId","problem":{"message":"Invalid type: System.Id","line":2}},
+    {"name":"Sb_SysDate","problem":{"message":"Invalid type: System.Date","line":2}},
+    {"name":"Sb_SysDatetime","problem":{"message":"Invalid type: System.Datetime","line":2}},
+    {"name":"Sb_SysTime","problem":{"message":"Invalid type: System.Time","line":2}},
+    {"name":"Sb_SysBlob","problem":{"message":"Invalid type: System.Blob","line":2}},
+    {"name":"Sb_SysObject","problem":{"message":"Invalid type: System.Object","line":2}},
+    {"name":"Sb_SysSObject","problem":{"message":"Invalid type: System.SObject","line":2}},
+    {"name":"Sb_SysUrl","problem":null},
+    {"name":"Sb_SysType","problem":null},
+    {"name":"Sb_SysThrown","problem":null},
+    {"name":"Sb_SysListArg","problem":{"message":"Invalid type: System.String","line":2}},
+    {"name":"Sb_SysList","problem":{"message":"Invalid type: System.List","line":2}},
+    {"name":"Sb_SysMap","problem":{"message":"Invalid type: System.Map","line":2}},
+    {"name":"Sb_SysSet","problem":{"message":"Invalid type: System.Set","line":2}},
+    {"name":"Sb_SysParam","problem":{"message":"Invalid type: System.Integer","line":2}},
+    {"name":"Sb_SysReturn","problem":{"message":"Invalid type: System.String","line":2}},
+    {"name":"Sb_SysCast","problem":{"message":"Invalid type: System.String","line":3}},
+    {"name":"Sb_SysInstanceOf","problem":{"message":"Invalid type: System.String","line":3}},
+    {"name":"Sb_SysNew","problem":{"message":"Invalid type: System.List","line":3}},
+    {"name":"Sb_SysStatic","problem":null},
+    {"name":"Sb_SysLiteral","problem":{"message":"Invalid type: System.String","line":3}}
+  ]
+}

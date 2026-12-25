@@ -1,0 +1,1868 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 0 System.SObjectException: Illegal assignment from String to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 1 System.SObjectException: Illegal assignment from String to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 4 System.SObjectException: Illegal assignment from Integer to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 5 System.SObjectException: Illegal assignment from Long to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 6 System.SObjectException: Illegal assignment from Decimal to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 7 System.SObjectException: Illegal assignment from Double to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 8 System.SObjectException: Illegal assignment from Boolean to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 9 System.SObjectException: Illegal assignment from Date to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 10 System.SObjectException: Illegal assignment from Datetime to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 11 ok 01:02:03.000Z"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 12 System.SObjectException: Illegal assignment from Blob to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 13 System.SObjectException: Illegal assignment from System.Location to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 14 System.SObjectException: Illegal assignment from Account to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 15 System.SObjectException: Illegal assignment from List<String> to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 18 System.SObjectException: Illegal assignment from Set<Integer> to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "BusinessHours.MondayStartTime 19 System.SObjectException: Illegal assignment from List<ANY> to Time"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 0 System.SObjectException: Illegal assignment from String to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 1 System.SObjectException: Illegal assignment from String to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 4 System.SObjectException: Illegal assignment from Integer to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 5 System.SObjectException: Illegal assignment from Long to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 6 System.SObjectException: Illegal assignment from Decimal to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 7 System.SObjectException: Illegal assignment from Double to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 8 System.SObjectException: Illegal assignment from Boolean to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 9 System.SObjectException: Illegal assignment from Date to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 10 System.SObjectException: Illegal assignment from Datetime to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 11 System.SObjectException: Illegal assignment from Time to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 12 ok blob 4"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 13 System.SObjectException: Illegal assignment from System.Location to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 14 System.SObjectException: Illegal assignment from Account to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 15 System.SObjectException: Illegal assignment from List<String> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 18 System.SObjectException: Illegal assignment from Set<Integer> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Attachment.Body 19 System.SObjectException: Illegal assignment from List<ANY> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 0 System.SObjectException: Illegal assignment from String to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 1 System.SObjectException: Illegal assignment from String to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 4 System.SObjectException: Illegal assignment from Integer to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 5 System.SObjectException: Illegal assignment from Long to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 6 System.SObjectException: Illegal assignment from Decimal to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 7 System.SObjectException: Illegal assignment from Double to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 8 System.SObjectException: Illegal assignment from Boolean to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 9 System.SObjectException: Illegal assignment from Date to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 10 System.SObjectException: Illegal assignment from Datetime to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 11 System.SObjectException: Illegal assignment from Time to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 12 ok blob 4"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 13 System.SObjectException: Illegal assignment from System.Location to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 14 System.SObjectException: Illegal assignment from Account to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 15 System.SObjectException: Illegal assignment from List<String> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 18 System.SObjectException: Illegal assignment from Set<Integer> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "ContentVersion.VersionData 19 System.SObjectException: Illegal assignment from List<ANY> to Blob"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 0 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 1 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 2 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 3 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 4 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 5 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 6 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 7 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 8 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 9 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 10 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 11 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 12 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 13 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 14 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 15 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 16 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 17 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 18 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 19 System.SObjectException: Invalid field Geo__c for Sb_Place__c"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 0 System.SObjectException: Illegal assignment from String to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 1 System.SObjectException: Illegal assignment from String to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 4 ok 5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 5 ok 5000000000"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 6 ok 1.5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 7 ok 2.5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 8 System.SObjectException: Illegal assignment from Boolean to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 9 System.SObjectException: Illegal assignment from Date to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 10 System.SObjectException: Illegal assignment from Datetime to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 11 System.SObjectException: Illegal assignment from Time to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 12 System.SObjectException: Illegal assignment from Blob to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 13 System.SObjectException: Illegal assignment from System.Location to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 14 System.SObjectException: Illegal assignment from Account to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 15 System.SObjectException: Illegal assignment from List<String> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 18 System.SObjectException: Illegal assignment from Set<Integer> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 19 System.SObjectException: Illegal assignment from List<ANY> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 0 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 1 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 2 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 3 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 4 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 5 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 6 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 7 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 8 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 9 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 10 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 11 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 12 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 13 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 14 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 15 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 16 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 17 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 18 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 19 System.SObjectException: Invalid field BillingAddress for Account"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 2 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 4 System.SObjectException: Illegal assignment from Integer to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 5 System.SObjectException: Illegal assignment from Long to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 6 System.SObjectException: Illegal assignment from Decimal to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 7 System.SObjectException: Illegal assignment from Double to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 8 System.SObjectException: Illegal assignment from Boolean to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 9 System.SObjectException: Illegal assignment from Date to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 10 System.SObjectException: Illegal assignment from Datetime to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 11 System.SObjectException: Illegal assignment from Time to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 12 System.SObjectException: Illegal assignment from Blob to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 13 System.SObjectException: Illegal assignment from System.Location to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 14 System.SObjectException: Illegal assignment from Account to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 15 System.SObjectException: Illegal assignment from List<String> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 18 System.SObjectException: Illegal assignment from Set<Integer> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.AccountId 19 System.SObjectException: Illegal assignment from List<ANY> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 0 System.SObjectException: Illegal assignment from String to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 1 System.SObjectException: Illegal assignment from String to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 4 System.SObjectException: Illegal assignment from Integer to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 5 System.SObjectException: Illegal assignment from Long to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 6 System.SObjectException: Illegal assignment from Decimal to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 7 System.SObjectException: Illegal assignment from Double to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 8 System.SObjectException: Illegal assignment from Boolean to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 9 ok \"2024-01-02\""
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 10 System.SObjectException: Illegal assignment from Datetime to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 11 System.SObjectException: Illegal assignment from Time to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 12 System.SObjectException: Illegal assignment from Blob to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 13 System.SObjectException: Illegal assignment from System.Location to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 14 System.SObjectException: Illegal assignment from Account to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 15 System.SObjectException: Illegal assignment from List<String> to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 18 System.SObjectException: Illegal assignment from Set<Integer> to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Opportunity.CloseDate 19 System.SObjectException: Illegal assignment from List<ANY> to Date"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 0 System.SObjectException: Illegal assignment from String to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 1 System.SObjectException: Illegal assignment from String to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 4 System.SObjectException: Illegal assignment from Integer to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 5 System.SObjectException: Illegal assignment from Long to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 6 System.SObjectException: Illegal assignment from Decimal to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 7 System.SObjectException: Illegal assignment from Double to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 8 System.SObjectException: Illegal assignment from Boolean to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 10 ok \"2024-01-02T03:04:05.000Z\""
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 11 System.SObjectException: Illegal assignment from Time to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 12 System.SObjectException: Illegal assignment from Blob to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 13 System.SObjectException: Illegal assignment from System.Location to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 14 System.SObjectException: Illegal assignment from Account to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 15 System.SObjectException: Illegal assignment from List<String> to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 18 System.SObjectException: Illegal assignment from Set<Integer> to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.ReminderDateTime 19 System.SObjectException: Illegal assignment from List<ANY> to Datetime"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Industry 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Sb_Nest__c.Multi__c 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Contact.Email 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Description 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Website 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Phone 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 0 System.SObjectException: Illegal assignment from String to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 1 System.SObjectException: Illegal assignment from String to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 4 ok 5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 5 ok 5000000000"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 6 ok 1.5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 7 ok 2.5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 8 System.SObjectException: Illegal assignment from Boolean to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 9 System.SObjectException: Illegal assignment from Date to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 10 System.SObjectException: Illegal assignment from Datetime to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 11 System.SObjectException: Illegal assignment from Time to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 12 System.SObjectException: Illegal assignment from Blob to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 13 System.SObjectException: Illegal assignment from System.Location to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 14 System.SObjectException: Illegal assignment from Account to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 15 System.SObjectException: Illegal assignment from List<String> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 18 System.SObjectException: Illegal assignment from Set<Integer> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 19 System.SObjectException: Illegal assignment from List<ANY> to Decimal"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 0 System.SObjectException: Illegal assignment from String to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 1 System.SObjectException: Illegal assignment from String to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 4 ok 5"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 5 System.SObjectException: Illegal assignment from Long to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 6 System.SObjectException: Illegal assignment from Decimal to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 7 System.SObjectException: Illegal assignment from Double to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 8 System.SObjectException: Illegal assignment from Boolean to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 9 System.SObjectException: Illegal assignment from Date to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 10 System.SObjectException: Illegal assignment from Datetime to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 11 System.SObjectException: Illegal assignment from Time to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 12 System.SObjectException: Illegal assignment from Blob to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 13 System.SObjectException: Illegal assignment from System.Location to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 14 System.SObjectException: Illegal assignment from Account to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 15 System.SObjectException: Illegal assignment from List<String> to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 18 System.SObjectException: Illegal assignment from Set<Integer> to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 19 System.SObjectException: Illegal assignment from List<ANY> to Integer"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 0 System.SObjectException: Illegal assignment from String to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 1 System.SObjectException: Illegal assignment from String to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 4 System.SObjectException: Illegal assignment from Integer to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 5 System.SObjectException: Illegal assignment from Long to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 6 System.SObjectException: Illegal assignment from Decimal to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 7 System.SObjectException: Illegal assignment from Double to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 8 ok true"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 9 System.SObjectException: Illegal assignment from Date to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 10 System.SObjectException: Illegal assignment from Datetime to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 11 System.SObjectException: Illegal assignment from Time to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 12 System.SObjectException: Illegal assignment from Blob to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 13 System.SObjectException: Illegal assignment from System.Location to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 14 System.SObjectException: Illegal assignment from Account to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 15 System.SObjectException: Illegal assignment from List<String> to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 18 System.SObjectException: Illegal assignment from Set<Integer> to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Task.IsReminderSet 19 System.SObjectException: Illegal assignment from List<ANY> to Boolean"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 2 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 4 System.SObjectException: Illegal assignment from Integer to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 5 System.SObjectException: Illegal assignment from Long to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 6 System.SObjectException: Illegal assignment from Decimal to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 7 System.SObjectException: Illegal assignment from Double to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 8 System.SObjectException: Illegal assignment from Boolean to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 9 System.SObjectException: Illegal assignment from Date to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 10 System.SObjectException: Illegal assignment from Datetime to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 11 System.SObjectException: Illegal assignment from Time to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 12 System.SObjectException: Illegal assignment from Blob to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 13 System.SObjectException: Illegal assignment from System.Location to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 14 System.SObjectException: Illegal assignment from Account to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 15 System.SObjectException: Illegal assignment from List<String> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 16 System.SObjectException: Illegal assignment from Map<String,ANY> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 18 System.SObjectException: Illegal assignment from Set<Integer> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Id 19 System.SObjectException: Illegal assignment from List<ANY> to Id"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 0 ok text"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 1 ok a@b.co"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 2 ok 001000000000001"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 3 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 4 System.SObjectException: Illegal assignment from Integer to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 5 System.SObjectException: Illegal assignment from Long to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 6 System.SObjectException: Illegal assignment from Decimal to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 7 System.SObjectException: Illegal assignment from Double to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 8 System.SObjectException: Illegal assignment from Boolean to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 9 System.SObjectException: Illegal assignment from Date to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 10 System.SObjectException: Illegal assignment from Datetime to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 11 System.SObjectException: Illegal assignment from Time to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 12 System.SObjectException: Illegal assignment from Blob to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 13 System.SObjectException: Illegal assignment from System.Location to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 14 System.SObjectException: Illegal assignment from Account to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 15 System.SObjectException: Illegal assignment from List<String> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 16 System.SObjectException: Illegal assignment from Map<String,ANY> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 17 ok 001000000000001AAA"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 18 System.SObjectException: Illegal assignment from Set<Integer> to String"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Account.Name 19 System.SObjectException: Illegal assignment from List<ANY> to String"
+    }
+  ],
+  "exception": null
+}

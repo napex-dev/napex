@@ -1,0 +1,373 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "A undoonly dml 6"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT Sbu undoonly/undoonly/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT Sbu undoonly/undoonly/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the savepoint 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undoonly/undoonly/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undoonly/undoonly/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D end of the trigger 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "A undoagain dml 7"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT Sbu undoagain/undoagain/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT Sbu undoagain/undoagain/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the savepoint 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undoagain/undoagain/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undoagain/undoagain/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undoagain/undoagain/again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undoagain/undoagain/again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D end of the trigger 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "A undokept dml 8"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT Sbu undokept/undokept/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT Sbu undokept/undokept/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undokept/undokept/kept"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undokept/undokept/kept"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the savepoint 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undokept/undokept/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undokept/undokept/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undokept/undokept/again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undokept/undokept/again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D end of the trigger 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "A undoplain dml 4"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_INSERT Sbu undoplain/undoplain/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_INSERT Sbu undoplain/undoplain/first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before BEFORE_UPDATE Sbu undoplain/undoplain/kept"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D after AFTER_UPDATE Sbu undoplain/undoplain/kept"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "D before the savepoint 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before BEFORE_INSERT Sbu one/undoagain/n1,Sbu two/undoonly/n2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E after AFTER_INSERT Sbu one/undoagain/n1,Sbu two/undoonly/n2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before the savepoint 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before BEFORE_UPDATE Sbu one/undoagain/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E after AFTER_UPDATE Sbu one/undoagain/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E after the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before BEFORE_UPDATE Sbu one/undoagain/again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E after AFTER_UPDATE Sbu one/undoagain/again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E end of the trigger 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before the savepoint 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before BEFORE_UPDATE Sbu two/undoonly/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E after AFTER_UPDATE Sbu two/undoonly/undone"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E before the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E after the rollback 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "E end of the trigger 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B row Sbu one again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B row Sbu two n2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B row Sbu undoagain again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B row Sbu undokept again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B row Sbu undoonly first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "B row Sbu undoplain kept"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C a:Sbu one:undoagain:again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C a:Sbu two:undoonly:n2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C a:Sbu undoagain:undoagain:again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C a:Sbu undokept:undokept:again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C a:Sbu undoonly:undoonly:first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C a:Sbu undoplain:undoplain:kept"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C c:Sbu one:undoagain:again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C c:Sbu two:undoonly:n2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C c:Sbu undoagain:undoagain:again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C c:Sbu undokept:undokept:again"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C c:Sbu undoonly:undoonly:first"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "C c:Sbu undoplain:undoplain:kept"
+    }
+  ],
+  "exception": null
+}

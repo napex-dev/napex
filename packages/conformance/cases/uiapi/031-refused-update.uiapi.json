@@ -1,0 +1,22 @@
+{
+  "about": "updateRecord that empties a required field",
+  "records": {
+    "it": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "Name": ""
+        }
+      }
+    }
+  }
+}

@@ -73,7 +73,6 @@ describe('utcDate', () => {
   });
 
   it('rolls out-of-range components over', () => {
-    // Day 0 of a month is the last day of the month before
     expect(utcDate(2024, 2, 0).toISOString()).toBe('2024-02-29T00:00:00.000Z');
   });
 });

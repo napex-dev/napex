@@ -20,7 +20,7 @@ Sb_Parent__c alpha = new Sb_Parent__c(Name = 'A', RecordTypeId = alphaType);
 insert alpha;
 Database.SaveResult typed = Database.insert(new Sb_Rule__c(Name = 'rt:1', Req__c = 'x', ReqPick__c = 'One', Status__c = 'Draft', Parent__c = alpha.Id), false);
 out.add('4 parent of the record type ' + typed.isSuccess() + ' ' + (typed.isSuccess() ? '' : typed.getErrors()[0].getMessage() + ' ' + typed.getErrors()[0].getFields()));
-// A parent saved without a record type is left out: the org gives it the only record type the permission set grants, which the mirror cannot tell.
+// A parent saved without a record type is left out: the org gives it the only record type the permission set grants, which the schema cannot tell.
 out.add('5 no parent ok '+ Database.insert(new Sb_Rule__c(Name = 'rt:3', Req__c = 'x', ReqPick__c = 'One', Status__c = 'Draft'), false).isSuccess());
 Sb_Rule__c moved = new Sb_Rule__c(Name = 'rt:4', Req__c = 'x', ReqPick__c = 'One', Status__c = 'Draft');
 insert moved;

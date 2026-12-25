@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "addsAnError",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered | rows [Sbsv adderror] seen [adderror dml=0 queries=0] dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.addsAnError: line 59, column 1"
+    },
+    {
+      "name": "limitsOfADelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: rows [Sbsv own 1,Sbsv own 2] seen [] dml=3 dmlRows=3 | delivered | rows [Sbsv ok,Sbsv own 1,Sbsv own 2] seen [ok dml=0 queries=0] dml=3 dmlRows=3 queries=3",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.limitsOfADelivery: line 77, column 1"
+    },
+    {
+      "name": "mixedDmlAcrossTheDelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered | roles 1 | rows [Sbsv own] seen [role dml=0 queries=0] dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.mixedDmlAcrossTheDelivery: line 85, column 1"
+    },
+    {
+      "name": "publishesThenThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered | rows [Sbsv publishthenthrow] seen [publishthenthrow dml=0 queries=0] dml=1 dmlRows=1 | delivered | rows [Sbsv ok,Sbsv publishthenthrow] seen [publishthenthrow dml=0 queries=0,ok dml=0 queries=0] dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.publishesThenThrows: line 67, column 1"
+    },
+    {
+      "name": "setupDmlAfterADelivery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered | saved",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.setupDmlAfterADelivery: line 98, column 1"
+    },
+    {
+      "name": "throwsAfterTheTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "throwsAtDeliver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered | rows [Sbsv throw] seen [throw dml=0 queries=0] dml=1 dmlRows=1 | again delivered | rows [Sbsv throw] seen [throw dml=0 queries=0] dml=1 dmlRows=1",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.throwsAtDeliver: line 28, column 1"
+    },
+    {
+      "name": "throwsAtStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: stopped | rows [Sbsv throw] seen [throw dml=0 queries=0] dml=0 dmlRows=0",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.throwsAtStopTest: line 41, column 1"
+    },
+    {
+      "name": "twoEventsOneThrows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: delivered | rows [Sbsv ok,Sbsv throw] seen [ok dml=0 queries=0,throw dml=1 queries=0] dml=2 dmlRows=2",
+      "stackTrace": "External entry point\nClass.Tst_SvFailingSubscriber.twoEventsOneThrows: line 53, column 1"
+    }
+  ]
+}

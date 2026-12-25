@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "groupsWithoutOrderBy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: two ({\"c\":1,\"k\":\"Apparel\",\"s\":\"a\"}, {\"c\":1,\"k\":\"Apparel\",\"s\":\"b\"}, {\"c\":1,\"k\":\"Consulting\",\"s\":\"a\"}, {\"c\":1,\"k\":\"Energy\",\"s\":\"a\"}, {\"c\":1,\"k\":\"Energy\",\"s\":\"b\"}, {\"c\":1,\"k\":\"Retail\",\"s\":\"b\"}, {\"c\":1,\"k\":null,\"s\":\"a\"}, {\"c\":1,\"k\":null,\"s\":\"b\"}, {\"c\":2,\"k\":\"Banking\",\"s\":\"a\"})\nhaving ({\"c\":2,\"k\":\"Apparel\"}, {\"c\":2,\"k\":\"Banking\"}, {\"c\":2,\"k\":\"Energy\"}, {\"c\":2,\"k\":null})\nlimit 3",
+      "stackTrace": "Class.Tst_Q90Group.groupsWithoutOrderBy: line 24, column 1"
+    }
+  ]
+}

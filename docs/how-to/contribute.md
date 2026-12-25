@@ -19,4 +19,4 @@ You need Node.js 24, and a scratch org if the behaviour has to be recorded. No s
 - One concern per pull request.
 - New behaviour comes with a recording from a real org.
 - No code, names or data from a customer's org.
-- `npm run typecheck`, `npm test`, `npm run check:structure` and `npm run check:conformance` pass.
+- `npm run typecheck`, `npm test`, every `npm run check:*` script pass.

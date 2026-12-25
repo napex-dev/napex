@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "atDeliver",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: limits dml=0 queries=0,queries=100 dml=150 cpu=10000 heap=10000000 rows=50000 sosl=20 future=50 queueable=50 async=200 | own queries=100 cpu=10000",
+      "stackTrace": "External entry point\nClass.Tst_SvEventLimits.atDeliver: line 18, column 1"
+    },
+    {
+      "name": "atStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: limits dml=0 queries=0,queries=100 dml=150 cpu=10000 heap=10000000 rows=50000 sosl=20 future=50 queueable=50 async=200 | own queries=100 cpu=10000",
+      "stackTrace": "External entry point\nClass.Tst_SvEventLimits.atStopTest: line 26, column 1"
+    },
+    {
+      "name": "eventOfAFailedFuture",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.MathException | seen [] | after deliver [ok dml=0 queries=0] accounts=1",
+      "stackTrace": "External entry point\nClass.Tst_SvEventLimits.eventOfAFailedFuture: line 41, column 1"
+    }
+  ]
+}

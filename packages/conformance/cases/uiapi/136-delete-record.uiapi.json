@@ -1,0 +1,17 @@
+{
+  "about": "deleteRecord",
+  "records": {
+    "it": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.deleteRecord",
+    "args": {
+      "recordId": "@it"
+    }
+  }
+}

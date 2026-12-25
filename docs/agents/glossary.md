@@ -4,6 +4,45 @@ The words Napex uses. Napex itself is a local runtime that runs Apex and its tes
 
 ## Language
 
+**Part**:
+A folder or package named for what an org does, such as saving or querying. Imports between parts go down only (`scripts/import-order.json`).
+_Avoid_: module, layer, component, service
+
+**Entry**:
+A part's `index.ts`: all that code outside the part may import of it.
+_Avoid_: barrel, public API, facade
+
+**Port**:
+What a lower part declares it needs from above, such as running a flow during a save. `project` connects the real one.
+_Avoid_: interface, hook, callback, dependency
+
+**Org**:
+The simulated org: what an org does with records, in the folder `org` and its parts.
+
+**Jobs**:
+The Queueable, batch, scheduled and future work of a transaction. It holds the queue and its job rows; `batch` is how a batch runs.
+
+**Saving**:
+What happens to rows from a DML statement to the stored record: the order of execution and its `workflow` rules, the `objects` with save plans of their own, the save `checks`, `duplicates`, roll-ups to `parents`, the `recycle-bin`, `platform-events`, sent `email` and `lead-conversion`.
+
+**Querying**:
+SOQL and the rows the org computes for it. `soql` holds the language.
+
+**Access**:
+What the running user may do: `permissions` say which objects and fields, `sharing` says which records.
+
+**Formulas**:
+The values the org computes from a record: formula fields, default values, roll-ups and flow formulas.
+
+**Records**:
+The lowest part of `org`: the stored rows of a run (`records/store`, the **org store**), and the rest of an **org run** (`records/run`): jobs, the running user, limits, callouts, Platform Cache, trigger context and savepoints.
+
+**Apex classes**:
+What Apex code can call, in folders by subject: `database`, `schema`, `sobjects`, `messaging`, `json`, `http`, `visualforce`, `xml`, `encoding`, `cache`, `flows`, `metadata` and `system`.
+
+**Apex values**:
+The values of the language and their classes: `strings`, `dates`, `numbers`, `regex`, `collections`, `json` text and `pdf` files.
+
 **Conformance case**:
 A small anonymous Apex script whose outcome in a real scratch org is recorded and must be matched locally.
 _Avoid_: fixture, golden test
@@ -16,10 +55,6 @@ _Avoid_: snapshot, expected output
 Salesforce's guides converted to Markdown, with an index of every class, member and topic, built into the user cache by `napex docs build` and read by `napex docs` (docs/explanation/design/principles.md).
 _Avoid_: knowledge base, semantic layer
 
-**Documented outcome**:
-What Salesforce's documentation says a conformance case does, written by hand with the page that says it, for a case no org has recorded. A recording takes its place (docs/explanation/design/principles.md).
-_Avoid_: recording, documented recording
-
 **Yardstick**:
 A real codebase whose test suite is used as an acceptance bar: a test method counts once it passes both locally and in an org.
 _Avoid_: benchmark, sample test
@@ -27,6 +62,10 @@ _Avoid_: benchmark, sample test
 **Gap**:
 A language feature or library member the runtime cannot run yet. Running one stops with `not implemented: <feature>`.
 _Avoid_: missing feature, TODO
+
+**Shortcut**:
+Code known to give a wrong or incomplete answer. A code fix settles it, not a recording.
+_Avoid_: excuse, hack, workaround
 
 **Filter logic**:
 The text over numbered conditions that says how they combine, `1 AND (2 OR 3)`, as flows, duplicate and matching rules and workflow rules write it. One parser reads it; what a condition means belongs to the feature.
@@ -37,16 +76,16 @@ A value that only the org's own hardware counts, such as CPU time or heap size. 
 _Avoid_: estimate, approximation, measured value
 
 **Native class**:
-An Apex class whose methods are written in TypeScript by a plugin, such as `System` or `List`.
+An Apex class whose methods are written in TypeScript, such as `System` or `List`.
 _Avoid_: builtin, system class
 
 **User class**:
 An Apex class whose source the runtime interprets.
 _Avoid_: custom class
 
-**Plugin**:
-A package that registers native classes and behaviour through the public plugin API. The standard library is a plugin too.
-_Avoid_: extension, module
+**Apex model**:
+What every part shares: the shape of Apex values, objects and parsed queries, and the contract a native class is written against (`packages/apex/model`).
+_Avoid_: plugin API
 
 **Package signatures**:
 A managed package's global API (classes, constructors, methods, properties, no bodies), read from the SymbolTable of an org where the package is installed and saved as `<Namespace>.signatures.json`.
@@ -89,7 +128,7 @@ What the project's source references that neither source nor the standard schema
 _Avoid_: missing dependency, unresolved reference
 
 **Project run**:
-A project and its seed data assembled into what every runtime of it takes; a runtime is made from it for one test class or script, with what that root reaches loaded (docs/explanation/design/project.md).
+A project and its seed data assembled into what every runtime of it takes; a runtime is made from it for one test class or script, with what that root names loaded and the rest loaded when it is first needed (docs/explanation/design/project.md).
 _Avoid_: session (the CLI's run of several classes), environment
 
 **Synthetic org**:
@@ -103,6 +142,10 @@ _Avoid_: effective permissions, assigned set
 **Access view**:
 The one answer to what the running user may do: held sets, object and field permissions, custom permissions and record visibility, as the rows are at that operation (docs/explanation/design/access.md).
 _Avoid_: access check, permission service
+
+**Org run**:
+Everything an org holds during one run: its records, limits, jobs, running user, access mode and the rest, one field a kind, each with what an undo takes back of it and what the next transaction keeps (`OrgRun`).
+_Avoid_: run state, org context
 
 **Org store**:
 The records a run has saved with DML, by Id: their saved fields, and whether they are deleted. Each run starts with an empty one, or a test method with a copy of what @TestSetup saved; savepoints are copies of it (docs/explanation/design/data.md, docs/explanation/design/tests.md). SOQL reads it. Seed data is a layer shared by every run built from it, and a snapshot copies only what the run changed (docs/explanation/design/data.md).
@@ -129,7 +172,7 @@ A source line the org includes in code coverage, covered or not. A comment, a br
 _Avoid_: executable line, statement
 
 **Carried state**:
-Run state a plugin copies from `@TestSetup` into each test method, by passing `carry` to `runState`: the org store's records, for one (docs/explanation/design/tests.md).
+Run state a native class copies from `@TestSetup` into each test method, by passing `carry` to `runState`: the org run, for one, which carries its records and Platform Cache (docs/explanation/design/tests.md).
 _Avoid_: shared state, setup snapshot
 
 **Seed data**:
@@ -164,20 +207,32 @@ _Avoid_: background job, deferred call
 The copy of a job and its arguments made when it is queued, as the org serializes them: later changes to the original do not reach the job (docs/explanation/design/tests.md).
 _Avoid_: snapshot, clone
 
+**Transaction**:
+One call, script or job run in an org, with statics and limits of its own. What it changed is kept only if it succeeds.
+_Avoid_: session, request
+
 **Trigger event**:
 One run of an object's triggers for one DML step: `before insert`, `after update`, ... Its records are the **trigger records**: copies of the rows being saved, made for the event, so the caller's records do not see changes made to them. After triggers and `Trigger.old` get read-only ones (docs/explanation/design/saves.md).
-_Avoid_: trigger context (that is what `Trigger.new` and the rest return during an event), trigger call
+_Avoid_: trigger context (that is what its triggers read), trigger call
+
+**Trigger context**:
+What `Trigger.new` and the rest return during a trigger event. Saving makes one per event, and the event's triggers share it.
+_Avoid_: trigger event (that is the run of the triggers), trigger state
 
 **Save attempt**:
 One pass of a DML operation through before triggers, checks, save and after triggers. When a row fails and the operation is not all or none, the org undoes the attempt and makes another with the rows that did not fail, so triggers run again (docs/explanation/design/saves.md).
 _Avoid_: retry (say which attempt), transaction
+
+**Undo point**:
+What a run can be put back to when a DML is refused or a savepoint is rolled back.
+_Avoid_: savepoint (the Apex object), mark (a version of the records only), transaction
 
 **Order of execution**:
 The fixed sequence of steps a record save goes through in the org, from system validation through triggers, validation rules, workflow rules and flows, to commit and post-commit work. Napex runs the same sequence locally (docs/explanation/design/saves.md), with some phases not built yet ([coverage](../reference/compatibility.md#not-built)).
 _Avoid_: save pipeline, DML lifecycle
 
 **Save check**:
-A test the org makes of a record during a save attempt, after its before triggers: a validation rule, a required field, a unique field or a duplicate rule. A failed check gives the row an error and the record is not saved (docs/explanation/design/saves.md).
+A test the org makes of a record during a save attempt: of the values given (an email address, a text's length) before its before triggers, and of the record (a validation rule, a required field, a unique field or a duplicate rule) after them. A failed check gives the row an error and the record is not saved (docs/explanation/design/saves.md).
 _Avoid_: validation (that is one of the four), constraint
 
 **Parent save**:
@@ -189,7 +244,7 @@ One named point in the order of execution, such as system validation, before tri
 _Avoid_: step, stage, hook, handler source
 
 **Platform layer**:
-Napex's model of what Salesforce's own application layer does when a record is saved, object by object, under the org's settings: filling fields, refusing a row, and creating or changing other records (a ContentVersion insert creates its ContentDocument; a person account gets its person contact). It is the save plans of the objects that differ from the standard plan, one file per object family (docs/explanation/design/saves.md).
+Napex's model of what Salesforce's own application layer does when a record is saved, object by object, under the org's settings: filling fields, refusing a row, and creating or changing other records (a ContentVersion insert creates its ContentDocument; a person account gets its person contact). It is the save plans of the objects that differ from the standard plan, one file per object family in `org/src/saving/objects` (docs/explanation/design/saves.md).
 _Avoid_: system trigger, object behaviour, platform hook, engine
 
 **Save plan**:
@@ -199,6 +254,10 @@ _Avoid_: pipeline, override, save path
 **Org variant**:
 A conformance scratch org built with given org settings (`default`, `person-accounts`, `multi-account-contacts`). Each recording names the variant it was made in, and each variant that changes the describe has a standard schema of its own.
 _Avoid_: profile (a Salesforce object), org shape (a Salesforce feature)
+
+**Pool**:
+The default-variant conformance orgs a recording run picks from when it names none, listed in `packages/conformance/org/pool.json`. An org joins after it gives the checked-in recordings of a sample of every area.
+_Avoid_: farm, org group
 
 **Plan probe**:
 A conformance case that pins a save plan: which phases run for a record of an object the platform treats differently, or one it creates. It records trigger traces, a validation rule, a duplicate rule and a flow on its object, its audit fields and the DML count.
@@ -229,7 +288,7 @@ One execution of one flow, with its own variable values, from start to finish. A
 _Avoid_: flow run, flow instance, flow execution
 
 **Query engine**:
-The plugin function that runs inline SOQL against the org store; the runtime evaluates bind variables and hands it a `Query` (docs/explanation/design/data.md).
+The function that runs inline SOQL against the org store; the runtime evaluates bind variables and hands it a `Query` (docs/explanation/design/data.md).
 _Avoid_: SOQL driver, database
 
 **Raised exception**:

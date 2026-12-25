@@ -1,5 +1,4 @@
-// Times `napex test --all` on real projects, for the Benchmarks page of the website: `npm run benchmark -- <folder>`.
-// Every subfolder is a git clone of a project, with a .napexrc when it needs one. NPSP and EDA do: `--source` lines for the packages they build on and for the record types under their unpackaged/pre. A first run has an empty cache; the others are the median of three.
+// Times `napex test --all` on real projects for the website Benchmarks page: `npm run benchmark -- <folder of git clones>`.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus, totalmem } from "node:os";

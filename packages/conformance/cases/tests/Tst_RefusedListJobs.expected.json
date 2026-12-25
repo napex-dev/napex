@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "allOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 0 0; future Sbuv acc, future Sbuv bad | enqueued 0 0 | rows 0 0",
+      "stackTrace": "Class.Tst_RefusedListJobs.allOrNone: line 29, column 1"
+    },
+    {
+      "name": "allOrNoneAfterEarlierJobs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 1 1; future Sbuv acc, future Sbuv bad, future before, queueable before | enqueued 0 0 | rows 0 0",
+      "stackTrace": "Class.Tst_RefusedListJobs.allOrNoneAfterEarlierJobs: line 71, column 1"
+    },
+    {
+      "name": "partial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true false counted 1 1; future Sbuv acc, future Sbuv bad, queueable Sbuv acc | enqueued 0 0 | rows 1 0",
+      "stackTrace": "Class.Tst_RefusedListJobs.partial: line 38, column 1"
+    },
+    {
+      "name": "partialRefusedTypeFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 1 1; future Sbuv acc, future Sbuv bad, queueable Sbuv acc | enqueued 0 0 | rows 1 0",
+      "stackTrace": "Class.Tst_RefusedListJobs.partialRefusedTypeFirst: line 56, column 1"
+    },
+    {
+      "name": "partialWithARowTriedAgain",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 2 2; future Sbuv acc, future Sbuv bad, future Sbuv good, future Sbuv good, queueable Sbuv acc, queueable Sbuv good | enqueued 0 0 | rows 1 1",
+      "stackTrace": "Class.Tst_RefusedListJobs.partialWithARowTriedAgain: line 47, column 1"
+    }
+  ]
+}

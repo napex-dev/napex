@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0 with id 0019X00002cWpJtQAK; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "kept after insert of a saved row true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 1 with id 0019X00002cWpJtQAK; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "fresh true saved true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0 with id 0019X00002cWpJtQAK; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "given true bad true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Upsert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Name]: [Name]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "after upsert true true"
+    }
+  ],
+  "exception": null
+}

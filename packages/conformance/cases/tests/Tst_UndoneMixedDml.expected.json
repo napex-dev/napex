@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "dataBeforeTheSavepointThenSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account before ok | account ok | role MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.dataBeforeTheSavepointThenSetup: line 92, column 1"
+    },
+    {
+      "name": "refusedAfterWriteDataThenSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account FIELD_CUSTOM_VALIDATION_EXCEPTION refused | role MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account | account after ok",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.refusedAfterWriteDataThenSetup: line 39, column 1"
+    },
+    {
+      "name": "refusedBeforeWriteDataThenSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account FIELD_CUSTOM_VALIDATION_EXCEPTION refused | role MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account | account after ok",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.refusedBeforeWriteDataThenSetup: line 31, column 1"
+    },
+    {
+      "name": "refusedPartialDataThenSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account false | role MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.refusedPartialDataThenSetup: line 54, column 1"
+    },
+    {
+      "name": "refusedRequiredDataThenSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account REQUIRED_FIELD_MISSING Required fields are missing: [Name] | role MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.refusedRequiredDataThenSetup: line 46, column 1"
+    },
+    {
+      "name": "refusedRequiredSetupThenData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: role REQUIRED_FIELD_MISSING Required fields are missing: [Name] | account MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: UserRole | role after ok",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.refusedRequiredSetupThenData: line 62, column 1"
+    },
+    {
+      "name": "rolledBackDataThenSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account ok | role MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account | account after ok",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.rolledBackDataThenSetup: line 72, column 1"
+    },
+    {
+      "name": "rolledBackSetupThenData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: role ok | account MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: UserRole | role after ok",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.rolledBackSetupThenData: line 82, column 1"
+    },
+    {
+      "name": "setupBeforeTheSavepointThenData",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: role before ok | role ok | account MIXED_DML_OPERATION DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: UserRole",
+      "stackTrace": "External entry point\nClass.Tst_UndoneMixedDml.report: line 23, column 1\nClass.Tst_UndoneMixedDml.setupBeforeTheSavepointThenData: line 102, column 1"
+    }
+  ]
+}

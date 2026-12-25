@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "TEXT(123456789012345678) = 123456789012345678"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "TEXT(123456789012345.678) = 123456789012345.678"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "TEXT(1 / 3) = 0.333333333333333333333333333333333333333"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TEXT(2 / 3) = 0.666666666666666666666666666666666666667"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "TEXT(10 / 3) = 3.33333333333333333333333333333333333333"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "TEXT(1 / 7000000) = 0.000000142857142857142857142857142857142857143"
+    }
+  ],
+  "exception": null
+}

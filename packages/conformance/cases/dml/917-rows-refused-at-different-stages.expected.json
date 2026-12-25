@@ -1,0 +1,183 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "missing, id 0 REQUIRED_FIELD_MISSING ; 1 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [LastName]: [LastName]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "id, missing 0 INVALID_FIELD_FOR_INSERT_UPDATE ; 1 REQUIRED_FIELD_MISSING"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0 with id <id>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "both in one row 0 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0 with id <id>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail e null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail e null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "both in one row and a good row 1 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 1 with id <id>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail f null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail f null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "good, id 1 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 1 with id <id>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail error null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "added by the trigger, id 0 FIELD_CUSTOM_VALIDATION_EXCEPTION ; 1 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused by the trigger: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "email, id 0 INVALID_EMAIL_ADDRESS ; 1 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: INVALID_EMAIL_ADDRESS, Email: invalid email address: a@b: [Email]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "id, email 0 INVALID_FIELD_FOR_INSERT_UPDATE ; 1 INVALID_EMAIL_ADDRESS"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0 with id <id>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "id and email in one row 0 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0 with id <id>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, cannot specify Id in an insert call: [Id]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "missing, email 0 REQUIRED_FIELD_MISSING ; 1 INVALID_EMAIL_ADDRESS"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [LastName]: [LastName]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "too long, id 0 STRING_TOO_LONG ; 1 INVALID_FIELD_FOR_INSERT_UPDATE"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: STRING_TOO_LONG, Title: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=128): [Title]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail t null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail t null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail t null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail t null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "partial 1 REQUIRED_FIELD_MISSING (LastName)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "partial 1 INVALID_FIELD_FOR_INSERT_UPDATE (Id)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "partial ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "partial 1 INVALID_EMAIL_ADDRESS (Email)"
+    }
+  ],
+  "exception": null
+}

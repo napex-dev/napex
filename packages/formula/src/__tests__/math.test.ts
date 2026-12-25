@@ -9,7 +9,6 @@ function eval_(formula: string) {
 }
 
 describe('Math Functions', () => {
-  // ── ABS ──────────────────────────────────────────────────────────
   describe('ABS', () => {
     it('returns absolute value of negative', () => {
       expect(eval_('ABS(-5)')).toBe(5);
@@ -25,7 +24,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── CEILING ──────────────────────────────────────────────────────
   describe('CEILING', () => {
     it('rounds positive up', () => {
       expect(eval_('CEILING(2.3)')).toBe(3);
@@ -44,7 +42,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── FLOOR ────────────────────────────────────────────────────────
   describe('FLOOR', () => {
     it('rounds positive down', () => {
       expect(eval_('FLOOR(2.3)')).toBe(2);
@@ -60,7 +57,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── MCEILING ─────────────────────────────────────────────────────
   describe('MCEILING', () => {
     it('rounds positive up', () => {
       expect(eval_('MCEILING(2.3)')).toBe(3);
@@ -73,7 +69,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── MFLOOR ───────────────────────────────────────────────────────
   describe('MFLOOR', () => {
     it('rounds positive down', () => {
       expect(eval_('MFLOOR(2.3)')).toBe(2);
@@ -86,7 +81,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── ROUND ────────────────────────────────────────────────────────
   describe('ROUND', () => {
     it('rounds half up (positive)', () => {
       expect(eval_('ROUND(2.5, 0)')).toBe(3);
@@ -112,7 +106,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── TRUNC ────────────────────────────────────────────────────────
   describe('TRUNC', () => {
     it('truncates positive', () => {
       expect(eval_('TRUNC(2.7, 0)')).toBe(2);
@@ -131,7 +124,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── MOD ──────────────────────────────────────────────────────────
   describe('MOD', () => {
     it('positive mod', () => {
       expect(eval_('MOD(7, 3)')).toBe(1);
@@ -151,7 +143,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── MAX ──────────────────────────────────────────────────────────
   describe('MAX', () => {
     it('returns larger', () => {
       expect(eval_('MAX(1, 3)')).toBe(3);
@@ -162,7 +153,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── MIN ──────────────────────────────────────────────────────────
   describe('MIN', () => {
     it('returns smaller', () => {
       expect(eval_('MIN(1, 3)')).toBe(1);
@@ -173,7 +163,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── EXP ──────────────────────────────────────────────────────────
   describe('EXP', () => {
     it('computes e^1', () => {
       expect(eval_('EXP(1)')).toBeCloseTo(Math.E, 10);
@@ -186,7 +175,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── LN ───────────────────────────────────────────────────────────
   describe('LN', () => {
     it('computes ln(e) = 1', () => {
       expect(eval_('LN(2.718281828459045)')).toBeCloseTo(1, 10);
@@ -199,7 +187,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── LOG ──────────────────────────────────────────────────────────
   describe('LOG', () => {
     it('computes log10(100) = 2', () => {
       expect(eval_('LOG(100)')).toBe(2);
@@ -212,7 +199,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── SQRT ─────────────────────────────────────────────────────────
   describe('SQRT', () => {
     it('computes sqrt(9) = 3', () => {
       expect(eval_('SQRT(9)')).toBe(3);
@@ -225,14 +211,12 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── PI ───────────────────────────────────────────────────────────
   describe('PI', () => {
     it('returns Math.PI', () => {
       expect(eval_('PI()')).toBe(Math.PI);
     });
   });
 
-  // ── POWER ────────────────────────────────────────────────────────
   describe('POWER', () => {
     it('computes 2^10 = 1024', () => {
       expect(eval_('POWER(2, 10)')).toBe(1024);
@@ -249,7 +233,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── RAND ─────────────────────────────────────────────────────────
   describe('RAND', () => {
     it('returns a number between 0 and 1', () => {
       const result = eval_('RAND()');
@@ -259,7 +242,6 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── GEOLOCATION ──────────────────────────────────────────────────
   describe('GEOLOCATION', () => {
     it('creates a GeoLocation object', () => {
       const result = eval_('GEOLOCATION(37.7749, -122.4194)');
@@ -283,13 +265,10 @@ describe('Math Functions', () => {
     });
   });
 
-  // ── DISTANCE ─────────────────────────────────────────────────────
   describe('DISTANCE', () => {
     it('computes distance between SF and LA in miles', () => {
-      // SF: 37.7749, -122.4194  LA: 34.0522, -118.2437
       const result = eval_('DISTANCE(GEOLOCATION(37.7749, -122.4194), GEOLOCATION(34.0522, -118.2437), "mi")');
       expect(typeof result).toBe('number');
-      // ~347 miles
       expect(result as number).toBeGreaterThan(340);
       expect(result as number).toBeLessThan(360);
     });
@@ -297,7 +276,6 @@ describe('Math Functions', () => {
     it('computes distance in km', () => {
       const result = eval_('DISTANCE(GEOLOCATION(37.7749, -122.4194), GEOLOCATION(34.0522, -118.2437), "km")');
       expect(typeof result).toBe('number');
-      // ~559 km
       expect(result as number).toBeGreaterThan(550);
       expect(result as number).toBeLessThan(570);
     });

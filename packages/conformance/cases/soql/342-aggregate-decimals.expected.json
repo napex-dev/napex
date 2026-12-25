@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "spot sum 117.0059 scale 4 avg 58.50295 scale 5 min 17.005899"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "tenths sum 0.3 scale 1 avg 0.15 scale 2 min 0.100000"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "ones sum 3.3 scale 1 avg 1.1 scale 1 min 1.100000"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "cancel sum 0.0 scale 1 avg 0.0 scale 1 min -0.200000"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "thirds sum 4.0 scale 1 avg 1.3333333333333333 scale 16 min 1.000000"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "long sum 2999.999997 scale 6 avg 999.999999 scale 6 min 999.999999"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "small sum 0.0000030 scale 7 avg 0.0000015 scale 7 min 0.000001"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "having sum = 0.3 Sbagg tenths"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "having avg = 1.1 Sbagg ones"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "having avg = 0.15 Sbagg tenths"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "all sum 124.605903 avg 8.3070602"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "thirds of a hundred 100.0 33.333333333333336 100.0 33.333333333333336 33.3333333333333333333333333333333"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Sbagg huge 2.0E+16 1.0E+16 -15"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Sbagg money 0.3 0.15 1"
+    }
+  ],
+  "exception": null
+}

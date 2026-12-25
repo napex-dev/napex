@@ -1,0 +1,5 @@
+{
+  "about": "the record types of an object for a user of a profile the source does not state, granted one by a permission set",
+  "user": { "profile": "Standard User", "permissionSets": ["Sb_RecordTypeGrant"] },
+  "request": { "adapter": "lightning/uiObjectInfoApi.getObjectInfo", "args": { "objectApiName": "Sb_RtBare__c" } }
+}

@@ -1,0 +1,28 @@
+{
+  "about": "a lookup to any of many objects, as getRecord nests it",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Task",
+      "fields": {
+        "Subject": "Sb",
+        "WhatId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Task.What.Name",
+        "Task.Owner.Name"
+      ]
+    }
+  }
+}

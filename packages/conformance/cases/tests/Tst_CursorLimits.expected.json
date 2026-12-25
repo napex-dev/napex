@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "partialRefusal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: cursors 1 rows 3 fetches 2 pagination 1 rows 3 queries 2 rows 2",
+      "stackTrace": "Class.Tst_CursorLimits.partialRefusal: line 69, column 1"
+    },
+    {
+      "name": "queueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: cursors 0 rows 0 fetches 0 pagination 0 rows 0 / cursors 0 rows 0 fetches 1 pagination 0 rows 0 / cursors 1 rows 3 fetches 1 pagination 0 rows 0 / 50 100 50 / after cursors 1 rows 3 fetches 0 pagination 0 rows 0",
+      "stackTrace": "Class.Tst_CursorLimits.queueable: line 50, column 1"
+    },
+    {
+      "name": "refusedDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: cursors 1 rows 3 fetches 1 pagination 0 rows 0",
+      "stackTrace": "Class.Tst_CursorLimits.refusedDml: line 61, column 1"
+    },
+    {
+      "name": "startAndStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: cursors 1 rows 3 fetches 2 pagination 1 rows 3 / cursors 0 rows 0 fetches 0 pagination 0 rows 0 / cursors 0 rows 0 fetches 1 pagination 0 rows 0 / cursors 1 rows 3 fetches 2 pagination 1 rows 3",
+      "stackTrace": "Class.Tst_CursorLimits.startAndStopTest: line 40, column 1"
+    },
+    {
+      "name": "wholeRefusal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: cursors 0 rows 0 fetches 0 pagination 0 rows 0 queries 0 rows 0",
+      "stackTrace": "Class.Tst_CursorLimits.wholeRefusal: line 79, column 1"
+    }
+  ]
+}

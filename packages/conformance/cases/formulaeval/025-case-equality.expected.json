@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CASE(TIMEVALUE(\"10:00:00.000\"), TIMEVALUE(\"10:00:00.000\"), \"match\", \"other\") = match"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CASE(TIMEVALUE(\"10:00:00.000\"), TIMEVALUE(\"11:00:00.000\"), \"match\", \"other\") = other"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "IF(TIMEVALUE(\"10:00:00.000\") = TIMEVALUE(\"10:00:00.000\"), \"equal\", \"not\") = equal"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CASE(DATE(2024,1,1), DATE(2024,1,1), \"match\", \"other\") = match"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CASE(DATETIMEVALUE(\"2024-01-01 10:00:00\"), DATETIMEVALUE(\"2024-01-01 10:00:00\"), \"match\", \"other\") = match"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CASE(1.0, 1, \"match\", \"other\") = match"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "CASE(\"a\", \"A\", \"match\", \"other\") = other"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "CASE(1, \"1\", \"match\", \"other\") threw System.FormulaValidationException: Incorrect parameter type for function 'CASE()'. Expected Number, received Text"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "CASE(\"1\", 1, \"match\", \"other\") threw System.FormulaValidationException: Incorrect parameter type for function 'CASE()'. Expected Text, received Number"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "CASE(TRUE, TRUE, \"match\", \"other\") threw System.FormulaValidationException: Incorrect argument type for function 'CASE()'. "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "CASE(TIMEVALUE(\"10:00:00.000\"), DATE(2024,1,1), \"match\", \"other\") threw System.FormulaValidationException: Incorrect parameter type for function 'CASE()'. Expected Time, received Date"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "CASE(DATE(2024,1,1), DATETIMEVALUE(\"2024-01-01 10:00:00\"), \"match\", \"other\") threw System.FormulaValidationException: Incorrect parameter type for function 'CASE()'. Expected Date, received Date/Time"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "CASE(Name, \"Acme\", \"match\", \"other\") = match"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "CASE(Site, \"\", \"match\", \"other\") = match"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "CASE(Site, NULL, \"match\", \"other\") = match"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "CASE(NumberOfEmployees, 0, \"match\", \"other\") = other"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "CASE(1, NumberOfEmployees, \"match\", \"other\") = other"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "CASE(\"\", Site, \"match\", \"other\") = match"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "CASE(TIMEVALUE(Site), TIMEVALUE(Site), \"match\", \"other\") = other"
+    }
+  ],
+  "exception": null
+}

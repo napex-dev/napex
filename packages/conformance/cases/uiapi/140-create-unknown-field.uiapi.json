@@ -1,0 +1,15 @@
+{
+  "about": "createRecord of a field that is none",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Account",
+        "fields": {
+          "Name": "Sb",
+          "Nothing__c": "x"
+        }
+      }
+    }
+  }
+}

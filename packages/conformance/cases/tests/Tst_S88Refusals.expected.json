@@ -1,0 +1,79 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "apexFaultNumbers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: We can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: An Apex error occurred: System.IllegalArgumentException: boom x\n\nWe can't save this record because the “Sb Flow Fault” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: An Apex error occurred: System.IllegalArgumentException: boom x\n\nnumbers 0 distinct 0",
+      "stackTrace": "Class.Tst_S88Refusals.apexFaultNumbers: line 140, column 1"
+    },
+    {
+      "name": "duplicateRuleBesideOtherChecks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: duplicate false [DUPLICATES_DETECTED | This Sb Probe has the same code as another. | ()]\nduplicate and rule false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Marker refused. | (Marker__c)]\nduplicate and too long false [STRING_TOO_LONG | Note: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80) | (Note__c)]",
+      "stackTrace": "Class.Tst_S88Refusals.duplicateRuleBesideOtherChecks: line 82, column 1"
+    },
+    {
+      "name": "refusedRowAndFailingTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: row false [INVALID_FIELD_FOR_INSERT_UPDATE | cannot specify Id in an insert call | (Id)]\nrow false [CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Sb_S88AccountTrg: execution of BeforeInsert\n\ncaused by: System.MathException: Divide by 0\n\nTrigger.Sb_S88AccountTrg: line 7, column 1 | ()]\nrow false [CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Sb_S88AccountTrg: execution of BeforeInsert\n\ncaused by: System.MathException: Divide by 0\n\nTrigger.Sb_S88AccountTrg: line 7, column 1 | ()]\nSbs88 ok of 2 number null\nSbs88 throw of 2 number null\nleft 0\nrow false [CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Sb_S88AccountTrg: execution of BeforeInsert\n\ncaused by: System.MathException: Divide by 0\n\nTrigger.Sb_S88AccountTrg: line 7, column 1 | ()]\nrow false [INVALID_FIELD_FOR_INSERT_UPDATE | cannot specify Id in an insert call | (Id)]\nSbs88 throw of 1 number null\nrow false [INVALID_FIELD_FOR_INSERT_UPDATE | cannot specify Id in an insert call | (Id)]\nrow false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 account trigger. | ()]\nrow true\nSbs88 acc add of 2 number null\nSbs88 ok of 2 number null\nSbs88 ok of 1 number null",
+      "stackTrace": "Class.Tst_S88Refusals.refusedRowAndFailingTrigger: line 25, column 1"
+    },
+    {
+      "name": "roleMovedUnderNoRole",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: update false [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id | ()]\nSystem.DmlException: Update failed. First exception on row 0 with id <00E>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []",
+      "stackTrace": "Class.Tst_S88Refusals.roleMovedUnderNoRole: line 62, column 1"
+    },
+    {
+      "name": "roleUnderNoRole",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: insert false [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id | ()]\nSystem.DmlException: Insert failed. First exception on row 0; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: []\nthen an account false [MIXED_DML_OPERATION | DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): Account, original object: UserRole | ()]",
+      "stackTrace": "Class.Tst_S88Refusals.roleUnderNoRole: line 48, column 1"
+    },
+    {
+      "name": "roleUnderNoRoleAfterAnAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: false [MIXED_DML_OPERATION | DML operation on setup object is not permitted after you have updated a non-setup object (or vice versa): UserRole, original object: Account | ()]",
+      "stackTrace": "Class.Tst_S88Refusals.roleUnderNoRoleAfterAnAccount: line 53, column 1"
+    },
+    {
+      "name": "selfUpdateInADeleteTrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: deleted\nSbs88 self of 1 number null\nBEFORE_DELETE true\nAFTER_DELETE false [ENTITY_IS_DELETED | entity is deleted | ()]\nleft BEFORE_DELETE true",
+      "stackTrace": "Class.Tst_S88Refusals.selfUpdateInADeleteTrigger: line 36, column 1"
+    },
+    {
+      "name": "stageChangedByATrigger",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: insert to won false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw closed. | ()] [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw forecast closed. | ()] [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw probability 100. | ()] [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw won. | ()]\ninsert to lost false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw closed. | ()]\ninsert from won true\nupdate to won false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw closed. | ()] [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw forecast closed. | ()] [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw probability 100. | ()] [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 saw won. | ()]",
+      "stackTrace": "Class.Tst_S88Refusals.stageChangedByATrigger: line 73, column 1"
+    },
+    {
+      "name": "uniqueFieldBesideOtherChecks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: unique false [DUPLICATE_VALUE | duplicate value found: <unknown> duplicates value on record with id: <unknown> | ()]\nunique and rule false [FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbs88 parent rule. | ()]\nunique and too long false [STRING_TOO_LONG | Tier: data value too large: xxxxxxxxxxxxxxxxxxxxx (max length=20) | (Tier__c)]\nalert rule false [DUPLICATES_DETECTED | This Sb Alert may be a duplicate. | ()]\nunique and alert rule false [DUPLICATES_DETECTED | This Sb Alert may be a duplicate. | ()]",
+      "stackTrace": "Class.Tst_S88Refusals.uniqueFieldBesideOtherChecks: line 94, column 1"
+    },
+    {
+      "name": "workflowUpdateAndTheDuplicateRule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: insert true amount null note all changes\ninsert true amount null note all changes\nplain duplicate false [DUPLICATES_DETECTED | Sbs88 has the same note as another. | ()]",
+      "stackTrace": "Class.Tst_S88Refusals.workflowUpdateAndTheDuplicateRule: line 117, column 1"
+    },
+    {
+      "name": "workflowUpdateAndTheFlows",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: insert amount 1.00 note all changes after runs 1\nupdate amount 2.00 note all changes after runs 2",
+      "stackTrace": "Class.Tst_S88Refusals.workflowUpdateAndTheFlows: line 126, column 1"
+    },
+    {
+      "name": "workflowUpdateAndTheRules",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: validation true amount null note triggering",
+      "stackTrace": "Class.Tst_S88Refusals.workflowUpdateAndTheRules: line 107, column 1"
+    }
+  ]
+}

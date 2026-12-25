@@ -4,8 +4,8 @@
 
 ## How it was checked
 
-<!-- The recordings added or now matched, such as strings/012. -->
+<!-- Each new or changed platform behaviour and its recording (such as strings/012) or its Gap. Memory and documentation are not evidence: see CODING_STANDARDS.md. -->
 
-- [ ] New behaviour has a recording from a real org
-- [ ] `npm run typecheck`, `npm test`, `npm run check:structure` and `npm run check:conformance` pass
+- [ ] Each new or changed platform behaviour names its recording from a real org, or its Gap
+- [ ] `npm run typecheck`, `npm test`, `npm run check:structure`, `npm run check:comments`, `npm run check:hidden` and `npm run check:conformance` pass
 - [ ] No code, names or data from a customer's org

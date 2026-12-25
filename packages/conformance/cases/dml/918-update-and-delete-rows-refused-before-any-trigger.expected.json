@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail upd a null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail upd b null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail upd gone null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail upd a null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail upd b null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail upd gone null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE Sbmail upd a null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE Sbmail upd a null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "good, no id 1 MISSING_ARGUMENT"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "missing, deleted 0 REQUIRED_FIELD_MISSING ; 1 ENTITY_IS_DELETED"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "deleted, email 0 ENTITY_IS_DELETED ; 1 INVALID_EMAIL_ADDRESS"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "title kept null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "delete good, deleted 1 ENTITY_IS_DELETED"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "still there 1"
+    }
+  ],
+  "exception": null
+}

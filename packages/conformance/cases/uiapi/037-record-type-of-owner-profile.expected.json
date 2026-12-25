@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "records": {"it":"001HF00000RJqmiYAD"},
+  "users": {"running":"User User"},
+  "status": 200,
+  "body": {
+    "apiName": "Account",
+    "childRelationships": {},
+    "eTag": "7be597399afaaa1d9c77c5999ffd991d",
+    "fields": {"Owner":{"displayValue":"User User","value":{"apiName":"User","childRelationships":{},"eTag":"2ed00d9cbbb28e743ad72a06f1592212","fields":{"Id":{"displayValue":null,"value":"005HF000006Z2LFYA0"},"Profile":{"displayValue":"System Administrator","value":{"apiName":"Profile","childRelationships":{},"eTag":"5701b5c7d6de6a1b92d4cc48040acae0","fields":{"Id":{"displayValue":null,"value":"00eHF000002M1abYAC"},"Name":{"displayValue":null,"value":"System Administrator"}},"id":"00eHF000002M1abYAC","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-22T09:56:54.000Z","recordTypeId":null,"recordTypeInfo":null,"systemModstamp":"2026-12-22T09:56:54.000Z","weakEtag":1797933414000}},"ProfileId":{"displayValue":null,"value":"00eHF000002M1abYAC"}},"id":"005HF000006Z2LFYA0","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-24T13:08:30.000Z","recordTypeId":null,"recordTypeInfo":null,"systemModstamp":"2026-12-24T13:08:30.000Z","weakEtag":1798117710000}},"OwnerId":{"displayValue":null,"value":"005HF000006Z2LFYA0"}},
+    "id": "001HF00000RJqmiYAD",
+    "lastModifiedById": "005HF000006Z2LFYA0",
+    "lastModifiedDate": "2026-12-24T13:11:17.000Z",
+    "recordTypeId": "012000000000000AAA",
+    "recordTypeInfo": null,
+    "systemModstamp": "2026-12-24T13:11:17.000Z",
+    "weakEtag": 1798117877000
+  }
+}

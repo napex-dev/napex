@@ -1,0 +1,20 @@
+{
+  "about": "the record type getRecord answers for a Case without one",
+  "records": {
+    "it": {
+      "apiName": "Case",
+      "fields": {
+        "Subject": "Sb One"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Case.Id"
+      ]
+    }
+  }
+}

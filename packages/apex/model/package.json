@@ -1,0 +1,13 @@
+{
+  "name": "@napex/apex-model",
+  "version": "0.0.0",
+  "description": "What every part shares: Apex values, objects, and the contract of a native class.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./host": "./src/host.ts",
+    "./org-kit": "./src/org-kit.ts"
+  }
+}

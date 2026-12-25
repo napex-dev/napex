@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "start | cursors 0 rows 0 fetches 0 | pagination 0 rows 0 | queries 0 rows 0 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "getCursor | cursors 1 rows 3 fetches 0 | pagination 0 rows 0 | queries 0 rows 0 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "getNumRecords | cursors 1 rows 3 fetches 0 | pagination 0 rows 0 | queries 0 rows 0 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetch 0,2 | cursors 1 rows 3 fetches 1 | pagination 0 rows 0 | queries 1 rows 2 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetch 0,2 again | cursors 1 rows 3 fetches 2 | pagination 0 rows 0 | queries 2 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetch 0,0 | cursors 1 rows 3 fetches 3 | pagination 0 rows 0 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetch past end | cursors 1 rows 3 fetches 3 | pagination 0 rows 0 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetch negative | cursors 1 rows 3 fetches 3 | pagination 0 rows 0 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "empty cursor | cursors 2 rows 3 fetches 3 | pagination 0 rows 0 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.QueryException"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "bad query | cursors 2 rows 3 fetches 3 | pagination 0 rows 0 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "getCursorWithBinds | cursors 3 rows 6 fetches 3 | pagination 0 rows 0 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "getPaginationCursor | cursors 3 rows 6 fetches 3 | pagination 1 rows 3 | queries 3 rows 4 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetchPage 0,2 | cursors 3 rows 6 fetches 4 | pagination 1 rows 3 | queries 4 rows 6 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetchPage past end | cursors 3 rows 6 fetches 4 | pagination 1 rows 3 | queries 4 rows 6 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "getPaginationCursorWithBinds | cursors 3 rows 6 fetches 4 | pagination 2 rows 6 | queries 4 rows 6 locator 0 dml 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "in savepoint | cursors 4 rows 9 fetches 6 | pagination 3 rows 9 | queries 6 rows 8 locator 0 dml 2"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "rolled back | cursors 4 rows 9 fetches 6 | pagination 3 rows 9 | queries 6 rows 8 locator 0 dml 3"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "fetch after rollback | cursors 4 rows 9 fetches 7 | pagination 3 rows 9 | queries 7 rows 9 locator 0 dml 3"
+    }
+  ],
+  "exception": null
+}

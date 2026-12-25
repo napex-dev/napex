@@ -49,6 +49,7 @@ jobs:
     uses: ./.github/workflows/checks.yml
     with:
       node-versions: ${{ github.event_name == 'pull_request' && '[24]' || '[24, 26]' }}
+      browser: ${{ github.event_name != 'pull_request' }}
 
   # Every pull request builds the website: a dead link in the documentation stops the build.
   website:
@@ -85,23 +86,6 @@ jobs:
           [ "$CHANGES" = success ]
           [ "$WEBSITE" = success ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$WEBSITE" = skipped ]; }
           [ "$LINUX" = success ] || { [ "$CODE" = false ] && [ "$LINUX" = skipped ]; }
-
-  browser:
-    name: linux / preview in a browser
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
 
   windows:
     if: github.event_name == 'push'

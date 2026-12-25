@@ -1,0 +1,20 @@
+{
+  "about": "the record type getRecord answers for a Pricebook2 without one",
+  "records": {
+    "it": {
+      "apiName": "Pricebook2",
+      "fields": {
+        "Name": "Sb Book"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Pricebook2.Id"
+      ]
+    }
+  }
+}

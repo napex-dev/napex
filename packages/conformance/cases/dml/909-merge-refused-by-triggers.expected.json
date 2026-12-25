@@ -1,0 +1,383 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- add before delete"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 DELETE_FAILED 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: DELETE_FAILED, Sbg before delete: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- add after delete"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 DELETE_FAILED 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: DELETE_FAILED, Sbg after delete: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- add before update"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 FIELD_CUSTOM_VALIDATION_EXCEPTION 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Sbg before update: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- add after update"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 FIELD_CUSTOM_VALIDATION_EXCEPTION 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Sbg after update: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- throw before delete"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 DELETE_FAILED 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: DELETE_FAILED, Dml_GuardAccountTrg: execution of BeforeDelete\n\ncaused by: Dml_Guard.RefusedException: Sbg before delete\n\nClass.Dml_Guard.run: line 11, column 1\nTrigger.Dml_GuardAccountTrg: line 2, column 1: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- throw after delete"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 DELETE_FAILED 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: DELETE_FAILED, Dml_GuardAccountTrg: execution of AfterDelete\n\ncaused by: Dml_Guard.RefusedException: Sbg after delete\n\nClass.Dml_Guard.run: line 11, column 1\nTrigger.Dml_GuardAccountTrg: line 2, column 1: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- throw before update"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_GuardAccountTrg: execution of BeforeUpdate\n\ncaused by: Dml_Guard.RefusedException: Sbg before update\n\nClass.Dml_Guard.run: line 11, column 1\nTrigger.Dml_GuardAccountTrg: line 2, column 1: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "--- throw after update"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY 0 id master fields ()"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <master>; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_GuardAccountTrg: execution of AfterUpdate\n\ncaused by: Dml_Guard.RefusedException: Sbg after update\n\nClass.Dml_Guard.run: line 11, column 1\nTrigger.Dml_GuardAccountTrg: line 2, column 1: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "loser deleted false master set false, contact on loser true, master phone 111"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "--- not all or none"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 2"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "add before delete success false id true merged null related null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "DELETE_FAILED Sbg before delete ()"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "live losers 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before update 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after update 1"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "add after update success false id true merged null related null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg after update ()"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "live losers 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger before delete 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "trigger after delete 2"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "throw after delete success false id true merged null related null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "DELETE_FAILED Dml_GuardAccountTrg: execution of AfterDelete\n\ncaused by: Dml_Guard.RefusedException: Sbg after delete\n\nClass.Dml_Guard.run: line 11, column 1\nTrigger.Dml_GuardAccountTrg: line 2, column 1 ()"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "live losers 2"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "--- save checks on the master"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "REQUIRED_FIELD_MISSING Required fields are missing: [Name] (Name)"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "STRING_TOO_LONG Account Name: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=255) (Name)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "refused before the save: merged null related null"
+    }
+  ],
+  "exception": null
+}

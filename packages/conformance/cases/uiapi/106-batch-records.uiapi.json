@@ -1,0 +1,34 @@
+{
+  "about": "getRecords of two records and one that is not there",
+  "records": {
+    "one": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb One"
+      }
+    },
+    "two": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Two"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecords",
+    "args": {
+      "records": [
+        {
+          "recordIds": [
+            "@one",
+            "001000000000000AAA",
+            "@two"
+          ],
+          "fields": [
+            "Account.Name"
+          ]
+        }
+      ]
+    }
+  }
+}

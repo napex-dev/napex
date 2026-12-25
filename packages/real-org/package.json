@@ -1,0 +1,15 @@
+{
+  "name": "@napex/real-org",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Reads a real org through the Salesforce CLI: its schema for conformance, and a managed package's signatures for `napex package add`.",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@napex/schema": "*",
+    "cross-spawn": "^8.0.0",
+    "@napex/apex-classes": "*",
+    "@napex/apex-model": "*"
+  }
+}

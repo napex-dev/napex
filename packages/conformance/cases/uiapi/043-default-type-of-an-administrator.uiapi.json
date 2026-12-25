@@ -1,0 +1,10 @@
+{
+  "about": "the record type of an object with one, for an administrator",
+  "records": {},
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getObjectInfo",
+    "args": {
+      "objectApiName": "Sb_RtOne__c"
+    }
+  }
+}

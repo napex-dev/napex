@@ -1,0 +1,133 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Area__c | MultiLineText | null | area"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Check__c | Boolean | false | true"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Check__c | Boolean | true | false"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Date__c valueOf | 2024-03-05 00:00:00 | null | null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Date__c valueOf | null | 2024-03-05 00:00:00 | 2024-03-05 00:00:00"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Date__c | DateOnly | 2024-03-05 00:00:00 | null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Date__c | DateOnly | null | 2024-03-05 00:00:00"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Link__c | Url | null | example.com"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Long__c | StringPlusClob | null | null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Mail__c | Email | null | a@example.com"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Money__c | Currency | 10 | 12.5"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Multi__c | MultiEnum | null | null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Name | Text | sbs88 | sbs88 renamed"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Phone__c | Phone | null | 12345678"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Pick__c | DynamicEnum | null | One"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Rate__c | Percent | 5 | 7"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Self__c | EntityId | null | sbs88 first"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Self__c | EntityId | sbs88 first | sbs88 second"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Self__c | EntityId | sbs88 second | null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Self__c | Text | null | sbs88 first"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Self__c | Text | sbs88 first | sbs88 second"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Self__c | Text | sbs88 second | null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "When__c valueOf | null | 2024-03-05 13:14:15 | 2024-03-05 13:14:15"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "When__c | DateTime | null | 2024-03-05 13:14:15"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "created | Text | null | null"
+    }
+  ],
+  "exception": null
+}

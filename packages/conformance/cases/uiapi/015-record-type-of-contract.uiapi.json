@@ -1,0 +1,26 @@
+{
+  "about": "the record type getRecord answers for a Contract without one",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Contract",
+      "fields": {
+        "AccountId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Contract.Id"
+      ]
+    }
+  }
+}

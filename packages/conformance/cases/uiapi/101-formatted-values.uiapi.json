@@ -1,0 +1,58 @@
+{
+  "about": "the value and displayValue of each field type",
+  "records": {
+    "it": {
+      "apiName": "Sb_UiData__c",
+      "fields": {
+        "Name": "Sb One",
+        "Day__c": "2026-03-05",
+        "Stamp__c": "2026-11-09T21:05:07.000Z",
+        "At__c": "14:05:09.000Z",
+        "Money__c": -1234567.5,
+        "Ratio__c": 12.5,
+        "Amount__c": 1234.5,
+        "Whole__c": 1200000,
+        "Yes__c": true,
+        "Kind__c": "car",
+        "Model__c": "estate",
+        "Tags__c": "red;blue",
+        "Spot__Latitude__s": 55.6761,
+        "Spot__Longitude__s": 12.5683,
+        "Memo__c": "line\nbreak",
+        "Web__c": "example.com",
+        "Mail__c": "sb@example.com",
+        "Call__c": "12345678"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Sb_UiData__c.Day__c",
+        "Sb_UiData__c.Stamp__c",
+        "Sb_UiData__c.At__c",
+        "Sb_UiData__c.Money__c",
+        "Sb_UiData__c.Ratio__c",
+        "Sb_UiData__c.Amount__c",
+        "Sb_UiData__c.Whole__c",
+        "Sb_UiData__c.Yes__c",
+        "Sb_UiData__c.Kind__c",
+        "Sb_UiData__c.Model__c",
+        "Sb_UiData__c.Tags__c",
+        "Sb_UiData__c.Spot__c",
+        "Sb_UiData__c.Spot__Latitude__s",
+        "Sb_UiData__c.Memo__c",
+        "Sb_UiData__c.Web__c",
+        "Sb_UiData__c.Mail__c",
+        "Sb_UiData__c.Call__c",
+        "Sb_UiData__c.Twice__c",
+        "Sb_UiData__c.Name",
+        "Sb_UiData__c.OwnerId",
+        "Sb_UiData__c.IsDeleted",
+        "Sb_UiData__c.Flagged__c"
+      ]
+    }
+  }
+}

@@ -91,10 +91,50 @@
     {
       "line": 23,
       "level": "DEBUG",
+      "message": "assigned 15 (001000000000001AAA) (001000000000001AAA)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "assigned others (001000000000001AAA, abc, , null, 00100000000AbCdAAK, abcdefghijklmnoAAA)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "added 15 (001000000000AbC)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "source after assignment (001000000000AbC) same false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "header after adding to the source (001000000000AbCAAU)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "set 15 (001000000000003)"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "serialized with ids {\"changeOrigin\":null,\"changeType\":\"CREATE\",\"changedFields\":[\"Name\"],\"commitNumber\":0,\"commitTimestamp\":0,\"commitUser\":null,\"diffFields\":[],\"entityName\":null,\"nulledFields\":[],\"recordIds\":[\"001000000000AbCAAU\"],\"sequenceNumber\":0,\"transactionKey\":null}"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "changedFields 15 (001000000000001)"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
       "message": "bare event header null"
     },
     {
-      "line": 24,
+      "line": 41,
       "level": "DEBUG",
       "message": "event type AccountChangeEvent"
     }

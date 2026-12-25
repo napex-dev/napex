@@ -1,0 +1,15 @@
+{
+  "about": "createRecord of a formula field",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Sb_UiData__c",
+        "fields": {
+          "Name": "Sb",
+          "Twice__c": 1
+        }
+      }
+    }
+  }
+}

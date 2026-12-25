@@ -1,18 +1,27 @@
 {
   "name": "@napex/project",
   "version": "0.0.0",
-  "description": "Opens a Salesforce project: its source, schema, flags and caches.",
+  "description": "Opens a Salesforce project: its source, schema, flags and caches, and runs its tests and checks.",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./live": "./src/live/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./check": "./src/check/index.ts",
+    "./org-kit": "./src/org-kit.ts"
+  },
   "dependencies": {
-    "@napex/parser": "*",
-    "@napex/types": "*",
-    "@napex/managed": "*",
-    "@napex/plugin-api": "*",
-    "@napex/mirror": "*",
-    "@napex/runtime": "*",
-    "@napex/stdlib": "*"
+    "@napex/apex-parser": "*",
+    "@napex/flow": "*",
+    "@napex/apex-type-checker": "*",
+    "@napex/apex-model": "*",
+    "@napex/schema": "*",
+    "@napex/apex-interpreter": "*",
+    "@napex/real-org": "*",
+    "@napex/apex-classes": "*",
+    "@napex/org": "*",
+    "@napex/lightning-data": "*"
   }
 }

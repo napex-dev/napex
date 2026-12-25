@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "keptBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 0 jobs (BatchApex Queued) crons () | ran (Sbja ran kept) limits 0 0 0 jobs (BatchApex Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.keptBatch: line 72, column 1"
+    },
+    {
+      "name": "keptSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 0 jobs (ScheduledApex Queued) crons (WAITING) | ran (Sbja ran kept) limits 0 0 0 jobs (ScheduledApex Queued) crons (WAITING)",
+      "stackTrace": "Class.Tst_JobsAfterUndo.keptSchedule: line 79, column 1"
+    },
+    {
+      "name": "refusedBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: refused FIELD_CUSTOM_VALIDATION_EXCEPTION limits 0 0 0 jobs () crons () | ran () limits 0 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.refusedBatch: line 86, column 1"
+    },
+    {
+      "name": "refusedSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: refused FIELD_CUSTOM_VALIDATION_EXCEPTION limits 0 0 0 jobs () crons () | ran () limits 0 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.refusedSchedule: line 93, column 1"
+    },
+    {
+      "name": "refusedScheduleThenSameName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: refused FIELD_CUSTOM_VALIDATION_EXCEPTION scheduled limits 1 0 0 jobs (ScheduledApex Queued) crons (WAITING) | ran () limits 0 0 0 jobs (ScheduledApex Aborted) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.refusedScheduleThenSameName: line 101, column 1"
+    },
+    {
+      "name": "retriedBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: saved FIELD_CUSTOM_VALIDATION_EXCEPTION refused limits 1 0 0 jobs (BatchApex Queued) crons () | ran (Sbja ran Sbja batch good) limits 0 0 0 jobs (BatchApex Completed) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.retriedBatch: line 108, column 1"
+    },
+    {
+      "name": "retriedSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Sb_UndoJobsTrg: execution of BeforeInsert\n\ncaused by: System.AsyncException: The Apex job named \"Sbja job\" is already scheduled for execution.\n\nTrigger.Sb_UndoJobsTrg: line 5, column 1 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Sb_UndoJobsTrg: execution of BeforeInsert\n\ncaused by: System.AsyncException: The Apex job named \"Sbja job\" is already scheduled for execution.\n\nTrigger.Sb_UndoJobsTrg: line 5, column 1 limits 0 0 0 jobs () crons () | ran () limits 0 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.retriedSchedule: line 115, column 1"
+    },
+    {
+      "name": "rolledBackBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 0 jobs () crons () | ran () limits 0 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.rolledBackBatch: line 124, column 1"
+    },
+    {
+      "name": "rolledBackSchedule",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: limits 1 0 0 jobs () crons () | ran () limits 0 0 0 jobs () crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.rolledBackSchedule: line 133, column 1"
+    },
+    {
+      "name": "rolledBackScheduleThenSameName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled limits 2 0 0 jobs (ScheduledApex Queued) crons (WAITING) | ran () limits 0 0 0 jobs (ScheduledApex Aborted) crons ()",
+      "stackTrace": "Class.Tst_JobsAfterUndo.rolledBackScheduleThenSameName: line 143, column 1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "deleteRecord the org refuses: an account with a case",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder"
+      }
+    },
+    "it": {
+      "apiName": "Case",
+      "fields": {
+        "Subject": "Sb One",
+        "AccountId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.deleteRecord",
+    "args": {
+      "recordId": "@account"
+    }
+  }
+}

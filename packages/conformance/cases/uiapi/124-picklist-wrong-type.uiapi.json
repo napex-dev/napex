@@ -1,0 +1,10 @@
+{
+  "about": "the picklist values of a record type the object lacks",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getPicklistValues",
+    "args": {
+      "recordTypeId": "012000000000001AAA",
+      "fieldApiName": "Sb_UiData__c.Kind__c"
+    }
+  }
+}

@@ -88,6 +88,18 @@
       "stackTrace": "Class.Tst_Http.mockReturnsNull: line 118, column 1"
     },
     {
+      "name": "mockReturnsNullCaught",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Cannot invoke \"common.apex.api.net.HttpResponse.toString()\" because \"response\" is null",
+      "stackTrace": "Class.Tst_Http.mockReturnsNullCaught: line 128, column 1"
+    },
+    {
+      "name": "mockReturnsNullFinally",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Cannot invoke \"common.apex.api.net.HttpResponse.toString()\" because \"response\" is null",
+      "stackTrace": "Class.Tst_Http.mockReturnsNullFinally: line 139, column 1"
+    },
+    {
       "name": "mockThrows",
       "outcome": "Pass",
       "message": "",
@@ -139,7 +151,7 @@
       "name": "nullRequest",
       "outcome": "Fail",
       "message": "System.NullPointerException: Argument 1 cannot be null",
-      "stackTrace": "Class.Tst_Http.nullRequest: line 127, column 1"
+      "stackTrace": "Class.Tst_Http.nullRequest: line 148, column 1"
     },
     {
       "name": "queryOnlyThenCallout",

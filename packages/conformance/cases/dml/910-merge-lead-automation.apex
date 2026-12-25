@@ -1,0 +1,35 @@
+// Merging leads with a validation rule, a before-save flow, a workflow field update and an after-save flow on Lead: which run on the master, and what a refusal leaves.
+Lead master = new Lead(LastName = 'sbg910 m', Company = 'sbg910', Title = 'Sbg refuse');
+Lead loser = new Lead(LastName = 'sbg910 l', Company = 'sbg910');
+insert new List<Lead>{ master, loser };
+System.debug('--- master already breaks the rule');
+try { merge master loser; System.debug('merged'); } catch (DmlException e) { System.debug(e.getDmlStatusCode(0) + ' ' + e.getDmlMessage(0) + ' ' + e.getDmlFieldNames(0)); }
+System.debug('loser live ' + [SELECT COUNT() FROM Lead WHERE Id = :loser.Id]);
+System.debug('--- master set to break the rule, not all or none');
+Lead m2 = new Lead(LastName = 'sbg910 m2', Company = 'sbg910');
+Lead l2 = new Lead(LastName = 'sbg910 l2', Company = 'sbg910');
+insert new List<Lead>{ m2, l2 };
+m2.Title = 'Sbg refuse';
+Database.MergeResult r = Database.merge(m2, l2, false);
+System.debug('success ' + r.isSuccess());
+for (Database.Error error : r.getErrors()) System.debug(error.getStatusCode() + ' ' + error.getMessage() + ' ' + error.getFields());
+System.debug('loser live ' + [SELECT COUNT() FROM Lead WHERE Id = :l2.Id]);
+System.debug('--- flows and workflow');
+Lead m3 = new Lead(LastName = 'sbg910 m3', Company = 'sbg910', Description = 'd');
+Lead l3 = new Lead(LastName = 'sbg910 l3', Company = 'sbg910', Title = 'Sbg auto');
+insert new List<Lead>{ m3, l3 };
+Integer before = [SELECT COUNT() FROM Task WHERE Subject = 'Sbg after sbg910 m3'];
+m3.Title = 'Sbg auto';
+merge m3 l3;
+Lead stored = [SELECT Description, Rating FROM Lead WHERE Id = :m3.Id];
+System.debug('description ' + stored.Description + ' rating ' + stored.Rating);
+System.debug('after flow tasks ' + ([SELECT COUNT() FROM Task WHERE Subject = 'Sbg after sbg910 m3'] - before));
+System.debug('--- unchanged master that meets the entry conditions');
+Lead m4 = new Lead(LastName = 'sbg910 m4', Company = 'sbg910', Title = 'Sbg auto', Description = 'd');
+Lead l4 = new Lead(LastName = 'sbg910 l4', Company = 'sbg910');
+insert new List<Lead>{ m4, l4 };
+m4 = [SELECT Id, Description FROM Lead WHERE Id = :m4.Id];
+System.debug('inserted ' + m4.Description);
+Integer tasks = [SELECT COUNT() FROM Task WHERE Subject = 'Sbg after sbg910 m4'];
+merge m4 l4;
+System.debug('description ' + [SELECT Description FROM Lead WHERE Id = :m4.Id].Description + ' after flow tasks ' + ([SELECT COUNT() FROM Task WHERE Subject = 'Sbg after sbg910 m4'] - tasks));

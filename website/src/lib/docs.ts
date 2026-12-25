@@ -35,13 +35,10 @@ function resolve(from: Doc, href: string): string {
 export function htmlOf(doc: Doc): string {
   return (doc.rendered?.html ?? '')
     .replace(/<a href="([^"]*)"/g, (_, href) => `<a href="${resolve(doc, href.replaceAll('&amp;', '&'))}"`)
-    // Shiki gives a flag the colour of any other argument.
     .replace(/token-string\)">(\s+--?[a-z])/g, 'token-constant)">$1')
-    // A table of two columns stacks on a phone; a wider one scrolls.
     .replace(/<table>([\s\S]*?)<\/table>/g, (table, body) => (body.match(/<th[ >]/g)?.length === 2 ? `<div class="table pairs">${table}</div>` : `<div class="table" tabindex="0" role="region" aria-label="Table">${table}</div>`))
     .replace(/<blockquote>\s*<p>\[!(\w+)\]\s*(?:<br\s*\/?>)?/g, (_, kind) => `<blockquote class="note"><p><strong>${kind[0]}${kind.slice(1).toLowerCase()}</strong> `)
     .replace(/<(h[23]) id="([^"]*)">([\s\S]*?)<\/\1>/g, '<$1 id="$2"><a class="anchor" href="#$2">$3</a></$1>');
 }
 
-/** The Markdown of a page, for agents: its links lead to other Markdown on this site, or to GitHub. */
 export const markdownOf = (doc: Doc) => (doc.body ?? '').replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${resolve(doc, href).replace(/^\/([^#]*)/, 'https://napex.dev/$1.md')})`);

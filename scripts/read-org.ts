@@ -1,9 +1,7 @@
-// Maintainer script: reads a scratch org's schema into a folder, to copy the conformance org data from (packages/conformance/org/README.md).
-//   node scripts/read-org.ts <scratch-org-alias> <folder>
-// Reads only. Refuses an org that is not a scratch org. Writes objects/, customMetadata/, records/ and org.json into the folder.
+// Reads a scratch org's schema, read-only, into a folder for the conformance org data: `node scripts/read-org.ts <scratch-org-alias> <folder>`.
 import { resolve } from 'node:path';
-import { openScratchOrg } from '../packages/conformance/src/scratch-org.ts';
-import { mirrorFromOrg, sfRest, sfSettingsFiles, writeOrgFolder } from '../packages/org-reader/src/index.ts';
+import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
+import { schemaFromOrg, connectOrg, sfSettingsFiles, writeOrgFolder } from '../packages/real-org/src/index.ts';
 
 const [org, folder] = process.argv.slice(2);
 if (!org || !folder) {
@@ -12,13 +10,13 @@ if (!org || !folder) {
 }
 
 await openScratchOrg(org);
-const { apiVersion, instanceUrl, rest } = await sfRest(org);
-const mirror = await mirrorFromOrg(org, apiVersion, rest, {
+const { apiVersion, instanceUrl, rest } = await connectOrg(org);
+const schema = await schemaFromOrg(org, apiVersion, rest, {
   instanceUrl,
   settingsFiles: sfSettingsFiles(org),
   progress: (e) => process.stderr.write(`\r${e.step} ${e.done}/${e.total}   `),
 });
 process.stderr.write('\n');
-for (const skip of mirror.skipped) console.error(`skipped ${skip}`);
-writeOrgFolder(resolve(folder), mirror);
-console.log(`${org}: ${mirror.objects.length} objects, ${mirror.customMetadata.size} custom metadata types with records → ${resolve(folder)}`);
+for (const skip of schema.skipped) console.error(`skipped ${skip}`);
+writeOrgFolder(resolve(folder), schema);
+console.log(`${org}: ${schema.objects.length} objects, ${schema.customMetadata.size} custom metadata types with records → ${resolve(folder)}`);

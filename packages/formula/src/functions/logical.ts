@@ -1,44 +1,11 @@
 import { FunctionRegistry, type FunctionContext } from './registry.ts';
 import { FormulaError } from '../evaluator/errors.ts';
-import { isBlank, isDate, isGeoLocation, isSfTime, toBoolean, toText } from '../evaluator/coercion.ts';
+import { isBlank, isDate, isGeoLocation, isSfTime, toBoolean } from '../evaluator/coercion.ts';
 import { isAnyPicklistValue } from '../evaluator/schema.ts';
+import { operandType } from '../evaluator/operators.ts';
 import type { FormulaValue } from '../evaluator/context.ts';
 
-// ── Helpers ────────────────────────────────────────────────────────
-
-/**
- * CASE-style equality: mirrors the evaluator's `=` semantics.
- * - If either is a string (or both null), compare as strings (null → "").
- * - Otherwise compare with ===, with Date special-cased by getTime().
- */
-function valuesEqual(a: FormulaValue, b: FormulaValue): boolean {
-  const aIsString = typeof a === 'string';
-  const bIsString = typeof b === 'string';
-  const aIsNull = a === null;
-  const bIsNull = b === null;
-
-  if (aIsString || bIsString || (aIsNull && bIsNull)) {
-    const l = aIsNull ? '' : aIsString ? a : (toText(a) ?? '');
-    const r = bIsNull ? '' : bIsString ? b : (toText(b) ?? '');
-    return l === r;
-  }
-
-  if (aIsNull || bIsNull) return false;
-
-  if (a instanceof Date && b instanceof Date) {
-    return a.getTime() === b.getTime();
-  }
-
-  return a === b;
-}
-
-/**
- * ISCHANGED equality: same value, not same object. Dates compare by timestamp, times by
- * milliseconds, geolocations by coordinates, and schema-marked picklists by their text. Unlike
- * `valuesEqual` there is no cross-type coercion, so `1` and `"1"` still count as a change.
- */
 function sameValue(a: FormulaValue, b: FormulaValue): boolean {
-  // Picklist markers are boxed strings
   if (isAnyPicklistValue(a)) a = String(a);
   if (isAnyPicklistValue(b)) b = String(b);
   if (a === null || b === null) return a === b;
@@ -47,8 +14,6 @@ function sameValue(a: FormulaValue, b: FormulaValue): boolean {
   if (isGeoLocation(a) && isGeoLocation(b)) return a.latitude === b.latitude && a.longitude === b.longitude;
   return a === b;
 }
-
-// ── Function implementations ───────────────────────────────────────
 
 function ifFn(ctx: FunctionContext): FormulaValue {
   const { args } = ctx;
@@ -72,20 +37,23 @@ function ifsFn(ctx: FunctionContext): FormulaValue {
   return ctx.evaluate(args[args.length - 1]!);
 }
 
+function assertCaseTypes(expr: FormulaValue, test: FormulaValue): void {
+  if (typeof expr === 'boolean') throw new FormulaError("Incorrect argument type for function 'CASE()'. ");
+  if (expr !== null && test !== null && operandType(expr) !== operandType(test)) {
+    throw new FormulaError(`Incorrect parameter type for function 'CASE()'. Expected ${operandType(expr)}, received ${operandType(test)}`);
+  }
+}
+
 function caseFn(ctx: FunctionContext): FormulaValue {
   const { args } = ctx;
   if (args.length < 4 || args.length % 2 !== 0)
     throw new FormulaError("Incorrect number of parameters for function 'CASE()'. Expected 4+, received " + args.length);
   const expr = ctx.evaluate(args[0]!);
-  // If expr is null, no match is possible — go straight to else
-  if (expr === null) {
-    return ctx.evaluate(args[args.length - 1]!);
-  }
-  for (let i = 1; i < args.length - 1; i += 2) {
+  const last = args[0]!.type === 'NullLiteral' ? 0 : args.length - 1;
+  for (let i = 1; i < last; i += 2) {
     const testVal = ctx.evaluate(args[i]!);
-    // null when-values never match
-    if (testVal === null) continue;
-    if (valuesEqual(expr, testVal)) return ctx.evaluate(args[i + 1]!);
+    assertCaseTypes(expr, testVal);
+    if (ctx.equals(args[0]!, expr, args[i]!, testVal) === true) return ctx.evaluate(args[i + 1]!);
   }
   return ctx.evaluate(args[args.length - 1]!);
 }
@@ -154,8 +122,6 @@ function nullValueFn(ctx: FunctionContext): FormulaValue {
     throw new FormulaError("Incorrect number of parameters for function 'NULLVALUE()'. Expected 2, received " + args.length);
   const val = ctx.evaluate(args[0]!);
   const substitute = ctx.evaluate(args[1]!);
-  // Salesforce quirk: in string context, NULLVALUE is optimized away.
-  // It returns the first arg if non-null and non-empty, otherwise null (not the substitute).
   if (typeof substitute === 'string') {
     if (val === null || val === '') return null;
     return val;
@@ -184,7 +150,6 @@ function isChangedFn(ctx: FunctionContext): FormulaValue {
   if (node.type !== 'FieldReference') {
     throw new FormulaError('ISCHANGED requires a field reference');
   }
-  // The prior value is resolved by the evaluator, so it gets the same schema typing as the current one.
   return !sameValue(ctx.evaluate(node), ctx.resolvePrior(node.parts));
 }
 
@@ -210,8 +175,6 @@ function priorValueFn(ctx: FunctionContext): FormulaValue {
   }
   return ctx.resolvePrior(node.parts);
 }
-
-// ── Registration ───────────────────────────────────────────────────
 
 export function registerLogicalFunctions(registry: FunctionRegistry): void {
   registry.register('IF', ifFn);

@@ -16,6 +16,7 @@ jobs:
       runs-on: windows-latest
       node-versions: "[24]"
       timeout-minutes: 30
+      browser: false
 
   # The package as a Windows user has it: packed, installed with npm and started by its command name. The installed
   # tests run one class, --jobs and recursion near Apex's limit among others.
@@ -44,4 +45,4 @@ jobs:
           napex test SmokeTest
       - name: test the installed package
         shell: bash
-        run: NAPEX_CLI="$(npm root --global)/@napex/cli" npx vitest run packages/cli/test/installed.test.ts
+        run: NAPEX_CLI="$(npm root --global)/@napex/cli" npx vitest run packages/cli/test/scripts/installed.test.ts

@@ -1,0 +1,27 @@
+{
+  "about": "a record type neither the profile nor a permission set of the user adds",
+  "records": {
+    "it": {
+      "apiName": "Sb_Parent__c",
+      "fields": {
+        "Name": "Sb Typed",
+        "RecordTypeId": "@recordType:Sb_Parent__c.Sb Alpha"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Sb_Parent__c.Name"
+      ]
+    }
+  }
+}

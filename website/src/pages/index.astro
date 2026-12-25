@@ -7,7 +7,13 @@ import Preview from '../components/Preview.astro';
 import Run from '../components/Run.astro';
 import Site from '../layouts/Site.astro';
 import { conformance, demo, INSTALL, n, percent } from '../lib/data.ts';
+import { supported, wellKnown } from '../lib/supported.ts';
 import { homeSchema } from '../lib/schema.ts';
+import service from '../../../examples/invoices/force-app/main/default/classes/InvoiceService.cls?raw';
+
+// `napex test InvoiceServiceTest.addsVat --coverage`: 2 of 9 lines.
+const hit = new Set([5, 6]), missed = new Set([10, 11, 15, 16, 17, 18, 19]);
+const source = service.split('\n').map((text, i) => ({ text, line: i + 1 })).slice(3, 20);
 ---
 <Site title="Napex: run Apex tests locally, without a Salesforce org" description="Napex is an open-source Apex test runner. Run Apex tests and preview Lightning web components on your own machine. No org. No deploy." schema={homeSchema}>
   <main id="main">
@@ -29,7 +35,7 @@ import { homeSchema } from '../lib/schema.ts';
 
     <section class="band">
       <div class="wrap">
-        <div class="head"><h2>Live component preview</h2><p>Your Lightning web components, running your real Apex.</p></div>
+        <div class="head"><h2>Live component preview</h2><p>Your Lightning web components, running your real Apex. <a href="/features#components">See which base components work</a></p></div>
         <Preview />
       </div>
     </section>
@@ -41,12 +47,38 @@ import { homeSchema } from '../lib/schema.ts';
     </section>
 
     <section class="wrap part">
+      <div class="head"><h2>More than a test runner</h2><p>Coverage, checks and scripts, from the same command.</p></div>
+      <div class="bento">
+        <section class="tile wide">
+          <div class="say"><h3>See what your tests miss</h3><p>Line coverage, counted as the org counts it.</p><a href="/reference/cli/test#--coverage">napex test --coverage</a></div>
+          <pre class="cover" tabindex="0">{source.map(({ text, line }) => <span class:list={{ hit: hit.has(line), missed: missed.has(line) }}><i>{line}</i>{text || ' '}</span>)}</pre>
+        </section>
+        <section class="tile narrow">
+          <div class="say"><h3>Test only what you changed</h3><p>The tests that name your class, for a fast loop.</p><a href="/reference/cli/test#--covering">napex test --covering</a></div>
+          <div class="big"><strong>0.3 s</strong><span>for one test, from command to answer</span></div>
+        </section>
+
+        <section class="tile third"><h3>Find missing metadata</h3><p>Before a deploy finds it.</p><pre class="shell" tabindex="0"><i>$</i> napex check{'\n\n'}<s>◆</s> missing field{'\n'}  Invoice__c.Region__c</pre></section>
+        <section class="tile third"><h3>Run in CI without an org</h3><p>No login and no secrets.</p><pre class="shell" tabindex="0">steps:{'\n'}  - uses: actions/checkout@v7{'\n'}  - uses: <u>napex-dev/napex-action@v1</u></pre></section>
+        <section class="tile third"><h3>Try a script</h3><p>Anonymous Apex on your own data.</p><pre class="shell" tabindex="0"><i>$</i> napex run try.apex{'\n\n'}  1 │ 100.00{'\n'}<u>✓</u> completed</pre></section>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="head"><h2>The Apex you already write</h2><p>{n(supported.methods)} methods in {supported.classes} classes run locally.</p></div>
+        <ul class="chips" aria-label="Some of the classes">{wellKnown.map(({ id, label }) => <li><a href={`/features#${id}`}>{label}</a></li>)}</ul>
+        <div class="act"><a class="btn quiet" href="/features">Find yours</a></div>
+      </div>
+    </section>
+
+    <section class="wrap part">
       <div class="head"><h2>Questions</h2></div>
       <div class="asked">
-        <div><h3>What is Napex?</h3><p>An open-source interpreter and test runner for Salesforce Apex. It runs your classes, triggers and flows on your own machine, with an in-memory database in place of an org. <a href="/explanation/how-napex-works">How it works</a></p></div>
-        <div><h3>Can you run Apex tests without an org?</h3><p>Yes. Install Napex with npm and run <code>napex test --all</code> inside your Salesforce project. It needs no login and no deploy. <a href="/explanation/local-or-org">Local or in an org</a></p></div>
-        <div><h3>Does it behave like a real org?</h3><p>{n(conformance.pass)} of {n(conformance.cases)} behaviours recorded in real scratch orgs match ({percent(conformance.pass, conformance.cases)}). Some features are missing, so run your tests in an org before you release. <a href="/reference/compatibility">Compatibility</a></p></div>
-        <div><h3>What does it cost?</h3><p>Nothing. Napex is free under the Apache 2.0 license. It is pre-alpha and needs Node.js 24. <a href="/tutorials/getting-started">Get started</a></p></div>
+        <details><summary><h3>What is Napex?</h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary><p>An open-source interpreter and test runner for Salesforce Apex. It runs your classes, triggers and flows on your own machine, with an in-memory database in place of an org. <a href="/explanation/how-napex-works">How it works</a></p></details>
+        <details><summary><h3>Can you run Apex tests without an org?</h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary><p>Yes. Install Napex with npm and run <code>napex test --all</code> inside your Salesforce project. It needs no login and no deploy. <a href="/explanation/local-or-org">Local or in an org</a></p></details>
+        <details><summary><h3>Does it behave like a real org?</h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary><p>{n(conformance.pass)} of {n(conformance.cases)} behaviours recorded in real scratch orgs match ({percent(conformance.pass, conformance.cases)}). Some features are missing, so run your tests in an org before you release. <a href="/reference/compatibility">Compatibility</a></p></details>
+        <details><summary><h3>What does it cost?</h3><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary><p>Nothing. Napex is free under the Apache 2.0 license. It is pre-alpha and needs Node.js 24. <a href="/tutorials/getting-started">Get started</a></p></details>
       </div>
     </section>
 

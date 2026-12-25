@@ -1,9 +1,4 @@
-// Measures how much of Apex Napex matches the org, records it in packages/conformance/coverage-history.json and regenerates docs/reference/compatibility.md
-// and the README's badge. How fast Napex is, and how many tests of public projects pass, is measured by scripts/benchmark.mjs.
-//
-// usage: node scripts/coverage.mjs [--conformance <check.json>]
-//
-//   --conformance  a saved `napex conformance check --json`; without it the check runs now
+// Records conformance coverage and regenerates the compatibility page and README badge: `node scripts/coverage.mjs [--conformance <check.json>]`.
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -23,12 +18,10 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-// --- measure -------------------------------------------------------------
-
 function conformanceCheck() {
   if (conformanceFile) return JSON.parse(readFileSync(conformanceFile, "utf8"));
-  const out = spawnSync(join(root, "bin/napex"), ["conformance", "check", "--json"], { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 });
-  if (!out.stdout.trim()) throw new Error(`conformance check printed nothing:\n${out.stderr}`);
+  const out = spawnSync(join(root, "bin/napex"), ["conformance", "check", "--json"], { cwd: root, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "inherit"] });
+  if (!out.stdout.trim()) throw new Error("conformance check printed nothing");
   return JSON.parse(out.stdout);
 }
 
@@ -39,8 +32,6 @@ function openCases(check) {
     feature: f.feature ? f.feature.replace(/^not implemented: /, "").replace(/ \([^()]*:\d+:\d+\)$/, "") : null,
   }));
 }
-
-// --- record --------------------------------------------------------------
 
 function localTime(d) {
   const p = (x) => String(x).padStart(2, "0");
@@ -61,8 +52,6 @@ const last = history.at(-1);
 if (last && last.commit === entry.commit) history[history.length - 1] = entry;
 else history.push(entry);
 writeFileSync(historyPath, JSON.stringify(history, null, 2) + "\n");
-
-// --- render --------------------------------------------------------------
 
 const n = (x) => x.toLocaleString("en-US");
 const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) : "0.0");

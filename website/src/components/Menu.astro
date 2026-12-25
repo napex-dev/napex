@@ -1,5 +1,6 @@
 ---
 // The menu of the documentation: panels that slide over each other. In a drawer it starts with the site's own pages and opens each level in place; beside a page it is the sidebar.
+import { MISSING } from '../lib/missing.ts';
 import { sections, urlOf } from '../lib/nav.ts';
 interface Props { current?: string | undefined; drawer?: boolean; path?: string }
 const { current, drawer = false, path } = Astro.props;
@@ -15,6 +16,7 @@ const here = (id: string) => (id === current ? 'page' : id === inside ? 'true' :
       <ul>
         {[['/', 'Home'], ['/features', 'Features'], ['/benchmarks', 'Benchmarks']].map(([href, name]) => <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>)}
         <li><button type="button" class="into" data-open="docs">Docs<Fragment set:html={chevron} /></button></li>
+        <li><a href={MISSING}>Missing a feature?</a></li>
       </ul>
     </div>
   )}

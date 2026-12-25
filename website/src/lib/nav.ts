@@ -1,12 +1,10 @@
 // The order of the documentation. A page in ../docs that is missing here fails the build, and so does a line here without a page.
 export interface Section {
   title: string;
-  /** What a reader of the section came for. */
   about: string;
   pages: Page[];
 }
-/** A page with pages of its own opens them in place of the menu. */
-export type Page = [id: string, title: string, under?: [id: string, title: string][]];
+type Page = [id: string, title: string, under?: [id: string, title: string][]];
 
 export const sections: Section[] = [
   {
@@ -58,6 +56,7 @@ export const sections: Section[] = [
     pages: [
       ['explanation/local-or-org', 'Local or in an org'],
       ['explanation/how-napex-works', 'How Napex works'],
+      ['explanation/how-features-are-found', 'How we find what to build'],
     ],
   },
 ];

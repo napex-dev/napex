@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterEarlierJobs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: counted 1 1 ;; ran (future Account Sbcv bad co, future Contact Sbcv bad, future Opportunity Sbcv bad co, future earlier, future lead before Sbcv bad, queueable earlier) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.afterEarlierJobs: line 128, column 1"
+    },
+    {
+      "name": "listAllOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConvertLead failed. First exception on row 1; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1: [] | counted 0 0 ;; ran (future Account Sbcv bad co, future Account Sbcv good co, future Contact Sbcv bad, future Contact Sbcv good, future Opportunity Sbcv bad co, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv bad, future lead before Sbcv good) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.allOrNone: line 61, column 1\nClass.Tst_RefusedConvert.listAllOrNone: line 97, column 1"
+    },
+    {
+      "name": "listAllOrNoneRefusedFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConvertLead failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1: [] | counted 0 0 ;; ran (future Account Sbcv bad co, future Account Sbcv good co, future Contact Sbcv bad, future Contact Sbcv good, future Opportunity Sbcv bad co, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv bad, future lead before Sbcv good) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.allOrNone: line 61, column 1\nClass.Tst_RefusedConvert.listAllOrNoneRefusedFirst: line 117, column 1"
+    },
+    {
+      "name": "listPartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true ids true true true & false ids false false false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1 () & true ids true true true | counted 10 10 ;; ran (future Account Sbcv bad co, future Account Sbcv good co, future Account Sbcv other co, future Contact Sbcv bad, future Contact Sbcv good, future Contact Sbcv other, future Opportunity Sbcv bad co, future Opportunity Sbcv good co, future Opportunity Sbcv other co, future lead after Sbcv good, future lead after Sbcv other, future lead before Sbcv bad, future lead before Sbcv good, future lead before Sbcv other, queueable Account Sbcv good co, queueable Account Sbcv other co, queueable Contact Sbcv good, queueable Contact Sbcv other, queueable Opportunity Sbcv good co, queueable Opportunity Sbcv other co, queueable lead after Sbcv good, queueable lead after Sbcv other, queueable lead before Sbcv good, queueable lead before Sbcv other) | counted 0 0 | accounts (Sbcv good co, Sbcv other co) | contacts (Sbcv good, Sbcv other) | opportunities (Sbcv good co, Sbcv other co) | converted (Sbcv good, Sbcv other)",
+      "stackTrace": "Class.Tst_RefusedConvert.partial: line 72, column 1\nClass.Tst_RefusedConvert.listPartial: line 102, column 1"
+    },
+    {
+      "name": "listPartialRefusedAfterTheWrite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: true ids true true true & false ids false false false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of AfterUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv late\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1 () | counted 5 5 ;; ran (future Account Sbcv good co, future Account Sbcv late co, future Contact Sbcv good, future Contact Sbcv late, future Opportunity Sbcv good co, future Opportunity Sbcv late co, future lead after Sbcv good, future lead after Sbcv late, future lead before Sbcv good, future lead before Sbcv late, queueable Account Sbcv good co, queueable Contact Sbcv good, queueable Opportunity Sbcv good co, queueable lead after Sbcv good, queueable lead before Sbcv good) | counted 0 0 | accounts (Sbcv good co) | contacts (Sbcv good) | opportunities (Sbcv good co) | converted (Sbcv good)",
+      "stackTrace": "Class.Tst_RefusedConvert.partial: line 72, column 1\nClass.Tst_RefusedConvert.listPartialRefusedAfterTheWrite: line 112, column 1"
+    },
+    {
+      "name": "listPartialRefusedFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: false ids false false false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1 () & true ids true true true | counted 5 5 ;; ran (future Account Sbcv bad co, future Account Sbcv good co, future Contact Sbcv bad, future Contact Sbcv good, future Opportunity Sbcv bad co, future Opportunity Sbcv good co, future lead after Sbcv good, future lead before Sbcv bad, future lead before Sbcv good, queueable Account Sbcv good co, queueable Contact Sbcv good, queueable Opportunity Sbcv good co, queueable lead after Sbcv good, queueable lead before Sbcv good) | counted 0 0 | accounts (Sbcv good co) | contacts (Sbcv good) | opportunities (Sbcv good co) | converted (Sbcv good)",
+      "stackTrace": "Class.Tst_RefusedConvert.partial: line 72, column 1\nClass.Tst_RefusedConvert.listPartialRefusedFirst: line 107, column 1"
+    },
+    {
+      "name": "oneAllOrNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConvertLead failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1: [] | counted 0 0 ;; ran (future Account Sbcv bad co, future Contact Sbcv bad, future Opportunity Sbcv bad co, future lead before Sbcv bad) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.allOrNone: line 61, column 1\nClass.Tst_RefusedConvert.oneAllOrNone: line 77, column 1"
+    },
+    {
+      "name": "oneAllOrNoneRefusedAfterTheWrite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ConvertLead failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of AfterUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv late\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1: [] | counted 0 0 ;; ran (future Account Sbcv late co, future Contact Sbcv late, future Opportunity Sbcv late co, future lead after Sbcv late, future lead before Sbcv late) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.allOrNone: line 61, column 1\nClass.Tst_RefusedConvert.oneAllOrNoneRefusedAfterTheWrite: line 87, column 1"
+    },
+    {
+      "name": "onePartial",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: false ids false false false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of BeforeUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv bad\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1 () | counted 0 0 ;; ran (future Account Sbcv bad co, future Contact Sbcv bad, future Opportunity Sbcv bad co, future lead before Sbcv bad) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.partial: line 72, column 1\nClass.Tst_RefusedConvert.onePartial: line 82, column 1"
+    },
+    {
+      "name": "onePartialRefusedAfterTheWrite",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: false ids false false false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY There was an error converting the lead. Please resolve the following error and try again: \nSb_ConvertLeadTrg: execution of AfterUpdate\n\ncaused by: Sb_ConvertException: refused Sbcv late\n\nTrigger.Sb_ConvertLeadTrg: line 7, column 1 () | counted 0 0 ;; ran (future Account Sbcv late co, future Contact Sbcv late, future Opportunity Sbcv late co, future lead after Sbcv late, future lead before Sbcv late) | counted 0 0 | accounts () | contacts () | opportunities () | converted ()",
+      "stackTrace": "Class.Tst_RefusedConvert.partial: line 72, column 1\nClass.Tst_RefusedConvert.onePartialRefusedAfterTheWrite: line 92, column 1"
+    }
+  ]
+}

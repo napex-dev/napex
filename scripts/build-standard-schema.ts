@@ -1,11 +1,8 @@
-// Maintainer script: builds the standard schema of an org variant at the scratch org's API version (docs/explanation/design/project.md).
-//   node scripts/build-standard-schema.ts <scratch-org-alias> [variant]
-// Reads only. Refuses an org that is not a scratch org, or whose settings are not the variant's.
-// Writes packages/mirror/standard/<variant>/v<apiVersion>.json.gz and .manifest.json; commit both.
-import { openScratchOrg } from '../packages/conformance/src/scratch-org.ts';
-import { DEFAULT_VARIANT, settingsMismatch, variantSettings } from '../packages/conformance/src/variants.ts';
-import { buildStandardSchema } from '../packages/mirror/src/index.ts';
-import { mirrorFromOrg, sfRest, sfSettingsFiles } from '../packages/org-reader/src/index.ts';
+// Builds a standard schema from a scratch org, read-only: `node scripts/build-standard-schema.ts <scratch-org-alias> [variant]`; commit the output.
+import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
+import { DEFAULT_VARIANT, settingsMismatch, variantSettings } from '../packages/conformance/src/scratch-orgs/variants.ts';
+import { buildStandardSchema } from '../packages/schema/src/index.ts';
+import { schemaFromOrg, connectOrg, sfSettingsFiles } from '../packages/real-org/src/index.ts';
 
 const [org, variant = DEFAULT_VARIANT] = process.argv.slice(2);
 if (!org) {
@@ -14,20 +11,20 @@ if (!org) {
 }
 
 await openScratchOrg(org);
-const { apiVersion, instanceUrl, rest } = await sfRest(org);
-const mirror = await mirrorFromOrg(org, apiVersion, rest, {
+const { apiVersion, instanceUrl, rest } = await connectOrg(org);
+const read = await schemaFromOrg(org, apiVersion, rest, {
   instanceUrl,
   settingsFiles: sfSettingsFiles(org),
   progress: (e) => process.stderr.write(`\r${e.step} ${e.done}/${e.total}   `),
 });
 process.stderr.write('\n');
 
-const mismatch = settingsMismatch(variantSettings(variant), mirror.settings ?? {});
+const mismatch = settingsMismatch(variantSettings(variant), read.settings ?? {});
 if (mismatch.length) {
   console.error(`${org} is not an org of the ${variant} variant: ${mismatch.join('; ')}`);
   process.exit(1);
 }
-for (const skip of mirror.skipped) console.error(`skipped ${skip}`);
-const { manifest } = buildStandardSchema(mirror, variant);
+for (const skip of read.skipped) console.error(`skipped ${skip}`);
+const { manifest } = buildStandardSchema(read, variant);
 const fields = manifest.objects.reduce((n, o) => n + o.fields, 0);
 console.log(`${variant} v${manifest.apiVersion}: ${manifest.objects.length} standard objects, ${fields} fields`);

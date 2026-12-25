@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "xxABxx/ab Has Lit Not "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ab/b Has Lit Logic Prec "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ab/c Lit Logic Prec "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ab/ Has Lit Prec "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ab/null Lit Prec "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "/a Not "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null/a Not "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null/null Not "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "/ Has Not "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zz/b null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "zz/c Not "
+    }
+  ],
+  "exception": null
+}

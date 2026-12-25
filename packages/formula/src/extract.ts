@@ -28,17 +28,6 @@ export function extractFields(formula: string): string[] {
   return Array.from(seen);
 }
 
-/**
- * Extract and categorize field references from a formula string.
- *
- * Categories:
- * - objectFields: regular fields (no $ prefix)
- * - globals: $-prefixed fields keyed by prefix (e.g. $User, $Organization)
- * - customMetadata: $CustomMetadata.* fields
- * - customLabels: $Label.* fields
- * - customSettings: $Setup.* fields
- * - customPermissions: $Permission.* fields
- */
 export function extractFieldsByCategory(formula: string): ExtractedFields {
   const fields = extractFields(formula);
 
@@ -74,7 +63,6 @@ export function extractFieldsByCategory(formula: string): ExtractedFields {
         result.customPermissions.push(field);
         break;
       default:
-        // All other $-prefixed globals ($User, $Organization, $Profile, etc.)
         if (!result.globals[firstPart]) {
           result.globals[firstPart] = [];
         }

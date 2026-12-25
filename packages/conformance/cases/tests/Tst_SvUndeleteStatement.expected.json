@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "databaseTypedList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException Access to entity 'Contact' denied",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteStatement.databaseTypedList: line 28, column 1"
+    },
+    {
+      "name": "readableTypedRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException Undelete failed. First exception on row 0 with id 0019X00002cWdQuQAK; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Entity type is not undeletable: []",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteStatement.readableTypedRecord: line 27, column 1"
+    },
+    {
+      "name": "sobjectVariable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException Access to entity 'Contact' denied",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteStatement.sobjectVariable: line 25, column 1"
+    },
+    {
+      "name": "typedList",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException Access to entity 'Contact' denied",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteStatement.typedList: line 26, column 1"
+    },
+    {
+      "name": "typedRecord",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.SecurityException Access to entity 'Contact' denied",
+      "stackTrace": "External entry point\nClass.Tst_SvUndeleteStatement.typedRecord: line 24, column 1"
+    }
+  ]
+}

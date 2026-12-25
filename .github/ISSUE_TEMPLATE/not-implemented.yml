@@ -1,26 +1,24 @@
-name: Not implemented
-description: Napex stopped with "not implemented".
+name: Missing feature
+description: Something Salesforce does that Napex does not do yet, or a test that stopped with "not implemented".
+title: "Missing feature: "
 labels: [enhancement, needs-triage]
 body:
   - type: input
     id: message
     attributes:
-      label: Message
-      placeholder: "not implemented: Approval.isLocked(String)"
+      label: What is missing?
+      description: A feature, class or method, or the "not implemented" message.
+      placeholder: "Approval.isLocked(String)"
     validations:
       required: true
   - type: textarea
     id: apex
     attributes:
-      label: Apex that shows it
-      description: As short as you can make it. No code, names or data from a customer's org.
+      label: Apex that needs it
+      description: If you have it, as short as you can make it. No code, names or data from a customer's org.
       render: apex
-    validations:
-      required: true
   - type: input
     id: version
     attributes:
       label: Napex version
       placeholder: 0.1.1
-    validations:
-      required: true

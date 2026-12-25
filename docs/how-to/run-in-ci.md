@@ -4,7 +4,7 @@ Run your Apex tests on every pull request. No org, no login, no secrets.
 
 ## GitHub Actions
 
-Add `.github/workflows/apex.yml`:
+Add a workflow file, `apex.yml`, to `.github/workflows`:
 
 ```yaml
 name: Apex tests

@@ -1,0 +1,21 @@
+{
+  "about": "the record type getRecord answers for a Lead without one",
+  "records": {
+    "it": {
+      "apiName": "Lead",
+      "fields": {
+        "LastName": "Sb One",
+        "Company": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Lead.Id"
+      ]
+    }
+  }
+}

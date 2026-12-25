@@ -39,7 +39,7 @@ $ napex test InvoiceServiceTest.roundsToCents
 
 ## Read the results as data
 
-`--json` gives each method an `outcome` (`Pass`, `Fail`...), a `message` and a `stackTrace`. The [exit code](../reference/cli/index.md#exit-codes) is `0` only when every test passed.
+[`--json`](../reference/cli/test.md#--json) gives each method in `classes[].methods` an `outcome` (`Pass`, `Fail`), a `message` and a `stackTrace`. The [exit code](../reference/cli/index.md#exit-codes) is `0` only when every test passed.
 
 ## Before you release
 

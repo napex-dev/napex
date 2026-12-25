@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "first saved"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "username DUPLICATE_USERNAME | Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address).  | (Username)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "username case DUPLICATE_USERNAME | Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address).  | (Username)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "username of running user DUPLICATE_USERNAME | Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address).  | (Username)"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "nickname DUPLICATE_COMM_NICKNAME | Duplicate Nickname.<br>Another user has already selected this nickname.<br>Please select another. | (CommunityNickname)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "federation FIELD_INTEGRITY_EXCEPTION | This Federation ID is already in use. Use a different Federation ID.: SAML Federation ID | (FederationIdentifier)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "alias and email saved"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "twins saved"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "twins DUPLICATE_USERNAME | Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address).  | (Username)"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "mover saved"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "update to taken DUPLICATE_USERNAME | Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address).  | (Username)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "update to own saved"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "thrown DUPLICATE_USERNAME (Username) | Insert failed. First exception on row 0; first error: DUPLICATE_USERNAME, Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address). : [Username]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "group Regular saved"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "group Regular DUPLICATE_DEVELOPER_NAME | This Developer Name already exists or has been previously used.  Please choose a different name. | (DeveloperName)"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "group Queue saved"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "role saved"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "role developer name DUPLICATE_DEVELOPER_NAME | This Developer Name already exists or has been previously used.  Please choose a different name. | (DeveloperName)"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "role same name saved"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "group again Queue DUPLICATE_DEVELOPER_NAME | This Developer Name already exists or has been previously used.  Please choose a different name. | (DeveloperName)"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "group again Regular DUPLICATE_DEVELOPER_NAME | This Developer Name already exists or has been previously used.  Please choose a different name. | (DeveloperName)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "role developer name case DUPLICATE_DEVELOPER_NAME | This Developer Name already exists or has been previously used.  Please choose a different name. | (DeveloperName)"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "permission set saved"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "permission set name DUPLICATE_DEVELOPER_NAME | The API name you entered is already in use. Enter a unique API name. | (Name)"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "blank saved saved"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "nickname defaulted 2"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "nickname case saved"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "federation case saved"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "permission set name case DUPLICATE_DEVELOPER_NAME | The API name you entered is already in use. Enter a unique API name. | (Name)"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "update username case DUPLICATE_USERNAME | Duplicate Username.<br>The username already exists in this or another Salesforce organization. Usernames must be unique across all Salesforce organizations. To resolve, use a different username (it doesn't need to match the user's email address).  | (Username)"
+    }
+  ],
+  "exception": null
+}

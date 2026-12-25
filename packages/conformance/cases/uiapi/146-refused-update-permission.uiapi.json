@@ -1,0 +1,29 @@
+{
+  "about": "updateRecord of an object the user may not edit",
+  "records": {
+    "it": {
+      "apiName": "Lead",
+      "fields": {
+        "LastName": "Sb",
+        "Company": "Sb"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "LastName": "Sb"
+        }
+      }
+    }
+  }
+}

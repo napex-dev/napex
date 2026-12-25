@@ -2,15 +2,12 @@
 
 import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { slashed } from '@napex/mirror';
+import { slashed } from '@napex/schema';
 
-/** The path of `to` as reached from the folder `from`. */
 export const shownPath = (from: string, to: string): string => slashed(relative(from, to));
 
-/** The folder that holds packages/, in a clone and in the installed package. */
 const INSTALL = new URL('../../../', import.meta.url);
 
-/** `text` with the files of the install named from its root, and a dependency's from its node_modules: a report file leaves the machine. */
 export const withoutInstallPaths = (text: string): string =>
   text
     .replaceAll(INSTALL.href, '')

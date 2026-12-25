@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "flowCurrentDate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Pacific/Kiritimati today true gmt true | Pacific/Pago_Pago today true gmt false",
+      "stackTrace": "External entry point\nClass.Tst_RunAsUserInFormulas.flowCurrentDate: line 50, column 1"
+    },
+    {
+      "name": "formulaGlobals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: TEXT($User.LocaleSidKey) differs inside runAs true | TEXT($User.TimeZoneSidKey) differs inside runAs true | $User.LastName differs inside runAs true",
+      "stackTrace": "External entry point\nClass.Tst_RunAsUserInFormulas.formulaGlobals: line 33, column 1"
+    }
+  ]
+}

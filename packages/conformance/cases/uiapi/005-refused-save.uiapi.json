@@ -1,0 +1,4 @@
+{
+  "about": "createRecord without a required field: the error of a refused save",
+  "request": { "adapter": "lightning/uiRecordApi.createRecord", "args": { "recordInput": { "apiName": "Account", "fields": {} } } }
+}

@@ -1,63 +1,155 @@
 ---
-// What Napex does: the three large things first, then the smaller ones, then what it cannot do yet. Every picture is of a real run.
-import { Image } from 'astro:assets';
-import callDark from '../assets/preview/call-wide-dark.png';
-import callLight from '../assets/preview/call-wide-light.png';
 import Site from '../layouts/Site.astro';
-import { demo, n } from '../lib/data.ts';
-import service from '../../../examples/invoices/force-app/main/default/classes/InvoiceService.cls?raw';
+import { n } from '../lib/data.ts';
+import { builtModules, componentGroups, components, modules } from '../lib/lightning.ts';
+import { areas, LABELS, topics } from '../lib/platform.ts';
+import { namespaces, supported, untouched } from '../lib/supported.ts';
 
-// One bar for every test class of NPSP, as high as it has tests, in the order they finished.
-const classes = demo.run.classes as [number, string, number, number, number, string][];
-const most = Math.max(...classes.map((row) => row[2]));
-const bars = classes.map(([, , pass, fail, gap], i) => ({ x: i * 3, h: 3 + 97 * Math.sqrt(pass / most), kind: fail ? 'bad' : gap ? 'gap' : 'ok' }));
-
-// `napex test InvoiceServiceTest.addsVat --coverage`: 2 of 9 lines.
-const hit = new Set([5, 6]), missed = new Set([10, 11, 15, 16, 17, 18, 19]);
-const source = service.split('\n').map((text, i) => ({ text, line: i + 1 })).slice(3, 20);
-
-const today = ['SOQL, SOSL and DML', 'Triggers and record-triggered flows', 'Validation rules and roll-ups', 'Queueable, batch, scheduled and future', 'Sharing, object and field permissions', 'Managed packages, as stubs or fakes'];
-const missing = ['Approval processes', 'Outbound messages', 'Multi-currency orgs', 'Fuzzy duplicate matching', 'Assignment and escalation rules', 'Process Builder'];
+const FIRST = 12;
+const chevron = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>';
+const parts = (text: string) => text.split('`');
 ---
-<Site title="Features: local Apex tests, LWC preview and coverage | Napex" description="Run Apex tests, preview Lightning web components, measure code coverage and find missing metadata, without a Salesforce org. What runs today and what does not.">
-  <main id="main" class="wrap features">
-    <header>
-      <h1>Test, preview and check Apex before you deploy</h1>
-      <div class="act"><a class="btn" href="/tutorials/getting-started">Get started</a></div>
-    </header>
-
-    <div class="bento">
-      <section class="tile full tall">
-        <div class="say"><h2>Run every test</h2><p>All your test classes, in parallel, each test on a clean database.</p><a href="/reference/cli/test">napex test --all</a></div>
-        <figure>
-          <svg class="sky" viewBox={`0 0 ${classes.length * 3} 100`} preserveAspectRatio="none" role="img" aria-label={`${classes.length} test classes of NPSP`}>{bars.map((bar) => <rect class={bar.kind} x={bar.x} y={100 - bar.h} width="2" height={bar.h} />)}</svg>
-          <figcaption>NPSP: {classes.length} classes, {n(demo.tests)} tests, {demo.seconds} seconds</figcaption>
-        </figure>
-      </section>
-
-      <section class="tile full side-by-side">
-        <div class="say"><h2>Preview components</h2><p>Your Lightning web components in the browser, calling your real Apex. Mock a call, switch user, save and it reloads.</p><a href="/reference/cli/preview">napex preview</a></div>
-        <div class="crop"><Image class="light" src={callLight} width={1600} format="webp" quality={85} alt="The invoiceList component after a click on Pay, with the Apex calls it made" /><Image class="dark" src={callDark} width={1600} format="webp" quality={85} alt="The invoiceList component after a click on Pay, with the Apex calls it made" /></div>
-      </section>
-
-      <section class="tile wide">
-        <div class="say"><h2>See what your tests miss</h2><p>Line coverage, counted as the org counts it.</p><a href="/reference/cli/test#--coverage">napex test --coverage</a></div>
-        <pre class="cover" tabindex="0">{source.map(({ text, line }) => <span class:list={{ hit: hit.has(line), missed: missed.has(line) }}><i>{line}</i>{text || ' '}</span>)}</pre>
-      </section>
-      <section class="tile narrow">
-        <div class="say"><h2>Test only what you changed</h2><p>The tests that name your class, for a fast loop.</p><a href="/reference/cli/test#--covering">napex test --covering</a></div>
-        <div class="big"><strong>0.3 s</strong><span>for one test, from command to answer</span></div>
-      </section>
-
-      <section class="tile third"><h3>Find missing metadata</h3><p>Before a deploy finds it.</p><pre class="shell" tabindex="0"><i>$</i> napex check{'\n\n'}<s>◆</s> missing field{'\n'}  Invoice__c.Region__c</pre></section>
-      <section class="tile third"><h3>Run in CI without an org</h3><p>No login and no secrets.</p><pre class="shell" tabindex="0">steps:{'\n'}  - uses: actions/checkout@v7{'\n'}  - uses: <u>napex-dev/napex-action@v1</u></pre></section>
-      <section class="tile third"><h3>Try a script</h3><p>Anonymous Apex on your own data.</p><pre class="shell" tabindex="0"><i>$</i> napex run try.apex{'\n\n'}  1 │ 100.00{'\n'}<u>✓</u> completed</pre></section>
+<Site title="Features: local Apex tests, LWC preview and coverage | Napex" description={`Run Apex tests, preview Lightning web components and measure code coverage without a Salesforce org. Search ${topics.length} features, ${components.all} base components and ${n(supported.methods)} Apex methods.`}>
+  <main id="main" class="wrap plain library">
+    <div class="shelf" id="shelf">
+      <div class="spaces" role="group" aria-label="Show">
+        <span>Features</span>
+        {areas.map(({ id, name }, i) => <button type="button" data-to={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}
+        <span>Lightning web components</span>
+        <button type="button" data-to="components" aria-pressed="false">Base components</button>
+        <button type="button" data-to="modules" aria-pressed="false">Wires and modules</button>
+        <span>Apex classes</span>
+        {namespaces.map(({ name }) => <button type="button" data-to={name} aria-pressed="false">{name}</button>)}
+        <button type="button" data-to="unbuilt" aria-pressed="false">Other namespaces</button>
+      </div>
+      <div class="page">
+        <header>
+          <div><h1>Features</h1><p>What Napex runs on your machine, and what it does not run yet.</p></div>
+        </header>
+        <select id="area" aria-label="Show">
+          <optgroup label="Features">{areas.map(({ id, name }) => <option value={id}>{name}</option>)}</optgroup>
+          <optgroup label="Lightning web components"><option value="components">Base components</option><option value="modules">Wires and modules</option></optgroup>
+          <optgroup label="Apex classes">{namespaces.map(({ name }) => <option value={name}>{name} classes</option>)}<option value="unbuilt">Other namespaces</option></optgroup>
+        </select>
+        <div id="browse">
+          {areas.map((area, i) => (
+            <div data-space={area.id} hidden={i > 0}>
+              <h2>{area.name}{area.more && <a href={area.more[1]}>{area.more[0]}</a>}</h2>
+              <div class="classes">
+                {area.topics.map((topic) => (
+                  <details data-topic={topic.id} data-state={topic.state} data-words={topic.words}>
+                    <summary><h3 id={topic.id}>{topic.name}</h3><small class={topic.state}><span>{LABELS[topic.state]}</span></small><Fragment set:html={chevron} /></summary>
+                    <p>{parts(topic.text).map((part, at) => (at % 2 ? <code>{part}</code> : part))}{topic.more && <> <a href={topic.more[1]}>{topic.more[0]}</a></>}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div data-space="components" hidden>
+            <h2>Base components <small>{components.runs.length} of {components.all} run</small></h2>
+            <div class="classes">
+              {componentGroups.map(({ name, runs, missing, state, count }) => (
+                <details data-group={name}>
+                  <summary><h3>{name}</h3><small class={state}>{count}</small><Fragment set:html={chevron} /></summary>
+                  {runs.length > 0 && <ul class="runs">{runs.map((each) => <li data-name={each.full}>{each.short}</li>)}</ul>}
+                  {missing.length > 0 && <>{runs.length > 0 && <h4>Not built yet</h4>}<ul class="lacks">{missing.map((each) => <li data-name={each.full}>{each.short}</li>)}</ul></>}
+                </details>
+              ))}
+            </div>
+          </div>
+          <div data-space="modules" hidden>
+            <h2>Wires and modules <small>{builtModules} of {modules.length} built</small></h2>
+            <div class="classes more">
+              {modules.map(({ name, runs, missing, state, count }) => (
+                <details data-module={name} data-state={state}>
+                  <summary><h3 class="code" id={name}>{name}</h3><small class={state}>{count}</small><Fragment set:html={chevron} /></summary>
+                  {runs.length > 0 ? <ul class="runs">{runs.map((each) => <li>{each}</li>)}</ul> : missing.length === 0 && <p>{state === 'missing' ? 'Not built yet.' : 'Works in the preview.'}</p>}
+                  {missing.length > 0 && <><h4>Not built yet</h4><ul class="lacks">{missing.map((each) => <li>{each}</li>)}</ul></>}
+                </details>
+              ))}
+            </div>
+            <button type="button" class="btn quiet all">Show all {modules.length} modules</button>
+          </div>
+          {namespaces.map((namespace) => (
+            <div data-space={namespace.name} hidden>
+              <h2>{namespace.name} classes <small>{namespace.built.length} of {namespace.built.length + namespace.unbuilt.length} built</small></h2>
+              <div class:list={['classes', { more: namespace.built.length + namespace.unbuilt.length > FIRST }]}>
+                {[...namespace.built, ...namespace.unbuilt].map(({ name, runs, missing, state, count }) => (
+                  <details data-class={`${namespace.name}.${name}`} data-state={state}>
+                    <summary><h3 class="code" id={`${namespace.name}.${name}`}>{name}</h3><small class={state}>{count}</small><Fragment set:html={chevron} /></summary>
+                    {runs.length > 0 ? <ul class="runs">{runs.map((method) => <li>{method}</li>)}</ul> : missing.length === 0 && <p>{state === 'missing' ? 'Not built yet.' : 'Runs locally.'} It has no methods of its own.</p>}
+                    {missing.length > 0 && <><h4>Not built yet</h4><ul class="lacks">{missing.map((method) => <li>{method}</li>)}</ul></>}
+                  </details>
+                ))}
+              </div>
+              {namespace.built.length + namespace.unbuilt.length > FIRST && <button type="button" class="btn quiet all">Show all {namespace.built.length + namespace.unbuilt.length} classes</button>}
+            </div>
+          ))}
+          <div data-space="unbuilt" hidden>
+            <h2>Other namespaces <small>0 of {untouched.length} built</small></h2>
+            <div class="classes"><ul class="lacks">{untouched.map((name) => <li data-name={name}>{name}</li>)}</ul></div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <section class="support">
-      <h2>What runs today</h2>
-      <div><ul>{today.map((item) => <li>{item}</li>)}</ul><div class="soon"><h3>Not yet</h3><ul>{missing.map((item) => <li>{item}</li>)}</ul></div></div>
-      <p class="fine">Napex is pre-alpha. A test that needs a missing feature stops with <code>not implemented</code>. Assignment and escalation rules and Process Builder are skipped without a message. <a href="/reference/compatibility">Full list</a></p>
-    </section>
   </main>
+  <script>
+    import { short } from '../lib/find.ts';
+    const at = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const browse = at('browse'), shelf = at('shelf'), area = at<HTMLSelectElement>('area');
+    const spaces = [...browse.querySelectorAll<HTMLElement>('[data-space]')], buttons = [...shelf.querySelectorAll<HTMLElement>('[data-to]')];
+
+    const places = new Map<string, HTMLElement>();
+    const place = (name: string, element: HTMLElement) => { if (!places.has(name)) places.set(name, element); };
+    for (const title of browse.querySelectorAll<HTMLElement>('h3[id]')) place(title.id, title);
+    for (const title of browse.querySelectorAll<HTMLElement>('[data-topic] h3')) place(title.textContent!, title);
+    for (const one of browse.querySelectorAll<HTMLElement>('li[data-name]')) place(one.dataset.name!, one);
+    for (const one of browse.querySelectorAll<HTMLElement>('[data-class], [data-module]')) {
+      const { module } = one.dataset, name = module ?? short(one.dataset.class!);
+      place(name, one.querySelector('h3')!);
+      for (const member of one.querySelectorAll('li')) place(`${name}.${member.textContent}${module ? '' : '()'}`, member);
+    }
+
+    const choose = (name: string) => {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.to === name));
+      for (const space of spaces) space.hidden = space.dataset.space !== name;
+      area.value = name;
+      const rail = buttons[0]!.parentElement!, button = buttons.find((each) => each.dataset.to === name)!;
+      const top = button.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+      if (top < 0 || top + button.offsetHeight > rail.clientHeight - 56) rail.scrollTop += top - rail.clientHeight / 2;
+    };
+    const pick = (name: string) => {
+      choose(name);
+      history.replaceState(null, '', `#${name}`);
+      scrollTo(0, 0);
+    };
+    const answer = () => {
+      const asked = decodeURIComponent(location.hash.slice(1));
+      browse.querySelector('.hit')?.classList.remove('hit');
+      if (spaces.some((space) => space.dataset.space === asked)) { choose(asked); scrollTo(0, 0); return; }
+      const found = places.get(asked) ?? places.get(short(asked));
+      if (!found) return;
+      choose(found.closest<HTMLElement>('[data-space]')!.dataset.space!);
+      found.closest('.more')?.classList.remove('more');
+      const row = found.closest('details');
+      if (row) row.open = true;
+      if (found.matches('li')) found.classList.add('hit');
+      found.scrollIntoView({ block: 'center' });
+    };
+    for (const button of buttons) button.onclick = () => pick(button.dataset.to!);
+    for (const all of browse.querySelectorAll<HTMLElement>('.all')) all.onclick = () => all.previousElementSibling!.classList.remove('more');
+    area.onchange = () => pick(area.value);
+    browse.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const rows = [...browse.querySelectorAll<HTMLElement>('summary, .all')].filter((row) => row.offsetParent), now = rows.indexOf(document.activeElement as HTMLElement);
+      if (now < 0) return;
+      event.preventDefault();
+      const next = rows[now + (event.key === 'ArrowDown' ? 1 : -1)];
+      next?.focus({ preventScroll: true });
+      next?.scrollIntoView({ block: 'nearest' });
+    });
+    addEventListener('hashchange', answer);
+    choose(area.value);
+    answer();
+  </script>
 </Site>

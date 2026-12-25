@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Sb Fault Later</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Good</name>
+        <label>Good</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Bad</targetReference></connector>
+        <inputAssignments>
+            <field>Name</field>
+            <value><stringValue>Good</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value><stringValue>made</stringValue></value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Bad</name>
+        <label>Bad</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        
+        <inputAssignments>
+            <field>Name</field>
+            <value><stringValue>Bad</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mode__c</field>
+            <value><stringValue>this mode is much longer than the forty characters of the field</stringValue></value>
+        </inputAssignments>
+        <object>Sb_Flow__c</object>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Good</targetReference></connector>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,22 @@
+{
+  "about": "the record type getRecord answers for a Event without one",
+  "records": {
+    "it": {
+      "apiName": "Event",
+      "fields": {
+        "Subject": "Sb One",
+        "ActivityDateTime": "2030-01-31T10:00:00Z",
+        "DurationInMinutes": 30
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Event.Id"
+      ]
+    }
+  }
+}

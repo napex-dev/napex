@@ -21,7 +21,6 @@ import {
 
 const ctx: FormulaContext = { record: {} };
 
-/** Format a FormulaValue to match test-case string conventions */
 function formatResult(val: FormulaValue): FormulaValue {
   if (val instanceof Date) {
     const y = val.getUTCFullYear();
@@ -30,7 +29,6 @@ function formatResult(val: FormulaValue): FormulaValue {
     const h = val.getUTCHours();
     const mi = val.getUTCMinutes();
     const s = val.getUTCSeconds();
-    // If it has time component, format as datetime
     if (h !== 0 || mi !== 0 || s !== 0) {
       return `${y}-${mo}-${d} ${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
@@ -48,7 +46,6 @@ function formatResult(val: FormulaValue): FormulaValue {
 }
 
 function normalizeResult(result: FormulaValue, expected: FormulaValue): FormulaValue {
-  // If expected is a number and result is SfTime, extract timeInMillis
   if (typeof expected === 'number' && result !== null && typeof result === 'object' && 'timeInMillis' in result) {
     return (result as SfTime).timeInMillis;
   }
@@ -70,8 +67,6 @@ function runTestCases(cases: Array<{ formula: string; expected: FormulaValue; de
   }
 }
 
-// ── Test-case-driven tests ───────────────────────────────────────────
-
 describe('DATE', () => runTestCases(DATE_TESTS));
 describe('DAY', () => runTestCases(DAY_TESTS));
 describe('MONTH', () => runTestCases(MONTH_TESTS));
@@ -86,8 +81,6 @@ describe('DAYOFYEAR', () => runTestCases(DAYOFYEAR_TESTS));
 describe('ISOWEEK', () => runTestCases(ISOWEEK_TESTS));
 describe('ISOYEAR', () => runTestCases(ISOYEAR_TESTS));
 describe('UNIXTIMESTAMP', () => runTestCases(UNIXTIMESTAMP_TESTS));
-
-// ── Additional hand-written tests ────────────────────────────────────
 
 describe('DATE – additional', () => {
   it('constructs a date at UTC midnight', () => {
@@ -118,7 +111,7 @@ describe('DATE – additional', () => {
   });
 
   it('rejects day out of range', () => {
-    expect(() => evaluateFormula('DATE(2024, 4, 31)', ctx)).toThrow(FormulaError); // April has 30 days
+    expect(() => evaluateFormula('DATE(2024, 4, 31)', ctx)).toThrow(FormulaError);
   });
 });
 
@@ -261,7 +254,6 @@ describe('TIMENOW', () => {
     const now = new Date('2024-01-15T10:30:45.123Z');
     const result = evaluateFormula('TIMENOW()', ctx, { now }) as SfTime;
     expect(result).toHaveProperty('timeInMillis');
-    // 10*3600000 + 30*60000 + 45*1000 + 123 = 37845123
     expect(result.timeInMillis).toBe(37845123);
   });
 });
@@ -322,7 +314,6 @@ describe('FROMUNIXTIME', () => {
   });
 });
 
-// Date.UTC maps years 0-99 onto 1900-1999, so these must not go through it
 describe('years below 100', () => {
   const iso = (formula: string) => (evaluateFormula(formula, ctx) as Date).toISOString();
 

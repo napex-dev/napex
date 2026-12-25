@@ -1,0 +1,23 @@
+{
+  "about": "deleteRecord of an object the user may not delete",
+  "records": {
+    "it": {
+      "apiName": "Sb_Parent__c",
+      "fields": {
+        "Name": "Sb"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.deleteRecord",
+    "args": {
+      "recordId": "@it"
+    }
+  }
+}

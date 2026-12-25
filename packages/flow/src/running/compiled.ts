@@ -1,0 +1,76 @@
+// Flow runner: the shapes of a compiled flow (elements as closures, steps, the frame that holds a run's state) that every element module builds and the scheduler runs.
+
+import type { FlowDefinition, XmlNode } from '@napex/schema';
+import type { ApexObject, RecordFlowError, RecordFlowRow, SObjectDescribe, Value } from '@napex/apex-model';
+import type { FlowHost } from './host.ts';
+
+export interface Frame {
+  host: FlowHost;
+  flow: CompiledFlow;
+  slots: Value[];
+  record: ApexObject | undefined;
+  prior: ApexObject | undefined;
+  recordWritable: boolean;
+  recordIsCopy: boolean;
+  faultMessage?: string;
+  customErrors?: Map<string, RecordFlowError>;
+}
+
+export type Read = (fr: Frame) => Value;
+export type Write = (fr: Frame, v: Value) => void;
+
+export type Step = Element | null | Wait<any>;
+
+export interface Element {
+  name: string;
+  run(fr: Frame): Step;
+}
+
+export interface Fault {
+  code: string;
+  message: string;
+  unhandled: string;
+}
+
+export interface Batch<R> {
+  perform(entries: Entry<R>[]): void;
+}
+
+export interface Entry<R> {
+  frame: Frame;
+  request: R;
+  fault?: Fault;
+}
+
+export interface Wait<R> {
+  batch: Batch<R>;
+  request: R;
+  then: Element | null;
+  onFault?: Element | null;
+}
+
+export interface EntryConditions {
+  admits(host: FlowHost, object: SObjectDescribe, row: RecordFlowRow): boolean;
+}
+
+export interface CompiledFlow {
+  def: FlowDefinition;
+  slots: number;
+  start: Element | null;
+  entry: EntryConditions | null;
+  bindings: ReadonlyMap<string, FlowDefinition | undefined>;
+}
+
+export interface Build {
+  def: FlowDefinition;
+  existingSlot(name: string): number | undefined;
+  slotOf(name: string): number;
+  slotNamed(name: string): number | undefined;
+  outputSlot(element: string, output: string): number;
+  outputSlots(element: string): ReadonlyMap<string, number>;
+  link(node: XmlNode, connector?: string): () => Element | null;
+  element(name: string | undefined): () => Element | null;
+  resolveFlow(name: string): { def: FlowDefinition; compiled(): CompiledFlow } | undefined;
+}
+
+export const isWait = (s: Step): s is Wait<any> => s !== null && 'batch' in s;

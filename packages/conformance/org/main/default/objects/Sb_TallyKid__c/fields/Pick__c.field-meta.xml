@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pick__c</fullName>
+    <label>Pick</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Cherry</fullName><default>false</default><label>Cherry</label></value>
+            <value><fullName>Apple</fullName><default>false</default><label>Apple</label></value>
+            <value><fullName>Banana</fullName><default>false</default><label>Banana</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

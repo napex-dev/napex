@@ -1,13 +1,24 @@
-[
-  "cache/013-capacity-used.apex",
-  "coverage/Tst_CovFolds.cls",
-  "coverage/Tst_CovSteps.cls",
-  "dml/367-text-too-long-and-the-before-triggers.apex",
-  "dml/501-npsp-standard-duplicate-rules.apex",
-  "formulaeval/020-decimal-repeating-results.apex",
-  "formulaeval/021-decimal-whole-results.apex",
-  "order/006-plan-probe-enhanced-email-off.apex",
-  "strings/135-null-string-arguments-of-missing-methods.apex",
-  "tests/Tst_ApexClassRows.cls",
-  "workflow/007-two-rules-set-one-field.apex"
-]
+{
+  "cache/013-capacity-used.apex": "not-implemented: not implemented: getCapacity() of a Platform Cache partition holding values (cache/013-capacity-used.apex:8:41)",
+  "coverage/Tst_CovFolds.cls": "fail",
+  "coverage/Tst_CovSteps.cls": "fail",
+  "dml/501-npsp-standard-duplicate-rules.apex": "fail",
+  "dml/557-save-a-record-whose-put-id-is-no-id.apex": "not-implemented: not implemented: a DML statement on a record whose Id was put as a text that is no Id (dml/557-save-a-record-whose-put-id-is-no-id.apex:5:11)",
+  "formulaeval/020-decimal-repeating-results.apex": "not-implemented: not implemented: FormulaEval: a number result for the return type DECIMAL (formulaeval/020-decimal-repeating-results.apex:2:16)",
+  "formulaeval/021-decimal-whole-results.apex": "not-implemented: not implemented: FormulaEval: a number result for the return type DECIMAL (formulaeval/021-decimal-whole-results.apex:2:16)",
+  "formulaeval/029-long-literals.apex": "not-implemented: not implemented: FormulaEval: a formula the parser refuses (a number literal with more digits than a double holds at line 1, column 12) (formulaeval/029-long-literals.apex:5:24)",
+  "formulaeval/030-long-numbers-as-text.apex": "not-implemented: not implemented: FormulaEval: a formula the parser refuses (a number literal with more digits than a double holds at line 1, column 6) (formulaeval/030-long-numbers-as-text.apex:5:24)",
+  "formulaeval/031-includes-picklist.apex": "not-implemented: not implemented: FormulaEval formula: Field pick__c is a picklist field. Picklist fields are only supported in certain functions. (formulaeval/031-includes-picklist.apex:5:24)",
+  "formulaeval/033-quotient-times-divisor.apex": "not-implemented: not implemented: FormulaEval formula: TEXT of a number with more than 15 significant digits (formulaeval/033-quotient-times-divisor.apex:6:24)",
+  "order/006-plan-probe-enhanced-email-off.apex": "not-implemented: not implemented: org setting enhancedEmail = false (no recording covers it) (order/006-plan-probe-enhanced-email-off.apex:8:1)",
+  "strings/135-null-string-arguments-of-missing-methods.apex": "not-implemented: not implemented: String.indexOfAny(null) (strings/135-null-string-arguments-of-missing-methods.apex:3:38)",
+  "tests/Tst_ApexClassRows.cls": "fail",
+  "uiapi/003-refused-object.uiapi.json": "not-implemented: not implemented: the permissions of the Standard Platform User profile, which the source does not hold (<anonymous>:0:0)",
+  "uiapi/028-save-lead.uiapi.json": "fail",
+  "uiapi/032-refused-delete.uiapi.json": "fail",
+  "uiapi/033-object-junctions.uiapi.json": "fail",
+  "uiapi/105-name-parts.uiapi.json": "not-implemented: not implemented: the message of INVALID_FIELD for the column MiddleName of Contact (<anonymous>:0:0)",
+  "uiapi/126-unknown-field.uiapi.json": "not-implemented: not implemented: the message of INVALID_FIELD for the column Nothing__c of Account (<anonymous>:0:0)",
+  "uiapi/130-unknown-relationship.uiapi.json": "not-implemented: not implemented: the message of INVALID_FIELD for the column Nothing.Name of Account (<anonymous>:0:0)",
+  "workflow/007-two-rules-set-one-field.apex": "not-implemented: not implemented: workflow rules: two rules that set Sb_Wf__c.Note__c to different values (workflow/007-two-rules-set-one-field.apex:3:1)"
+}

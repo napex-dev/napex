@@ -1,0 +1,5 @@
+{
+  "about": "updateRecord of one field: the record the save answers with",
+  "records": { "account": { "apiName": "Account", "fields": { "Name": "Sb Before" } } },
+  "request": { "adapter": "lightning/uiRecordApi.updateRecord", "args": { "recordInput": { "fields": { "Id": "@account", "Name": "Sb After" } } } }
+}

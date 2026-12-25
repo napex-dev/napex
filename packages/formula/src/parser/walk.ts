@@ -2,7 +2,6 @@ import { FormulaError } from '../evaluator/errors.ts';
 import { Budget, MAX_ARGS, MAX_AST_NODES, MAX_AST_TEXT, MAX_TREE_DEPTH } from '../limits.ts';
 import type { ASTNode } from './ast.ts';
 
-/** Walk in pre-order. Only ancestors are active, so shared subtrees are visited once per occurrence. */
 export function walkAST(node: ASTNode, visitor: (node: ASTNode) => void): void {
   const active = new Set<ASTNode>();
   const stack = [{ node, exit: false }];
@@ -39,7 +38,6 @@ export function walkAST(node: ASTNode, visitor: (node: ASTNode) => void): void {
 }
 
 export function validateAST(node: ASTNode): void {
-  // Bound input before quoting strings or joining field paths in the recursive converter.
   const text = new Budget(MAX_AST_TEXT, 'Formula exceeds AST text limit');
   walkAST(node, current => {
     switch (current.type) {

@@ -1,0 +1,16 @@
+{
+  "about": "createRecord of a field nobody writes",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Account",
+        "fields": {
+          "Name": "Sb",
+          "CreatedDate": "2026-01-01T00:00:00.000Z",
+          "Twice__c": 1
+        }
+      }
+    }
+  }
+}

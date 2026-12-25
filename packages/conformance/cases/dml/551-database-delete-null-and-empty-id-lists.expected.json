@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "ids System.NullPointerException SObject passed into Delete was null."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "idsFlag System.NullPointerException SObject passed into Delete was null."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "idsLevel System.NullPointerException SObject passed into Delete was null."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "idsFlagLevel System.NullPointerException SObject passed into Delete was null."
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "records System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "recordsFlag System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "recordsLevel System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "recordsFlagLevel System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "accounts System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "id System.ListException DML statement found null SObject at position 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "idFlag System.ListException DML statement found null SObject at position 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "record System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "sobject System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "dml 2 2"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "emptyIds 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "emptyIdsFlag 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "emptyIdsLevel 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "emptyIdsFlagLevel 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "emptyRecords 0"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "dml 2 2"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Q90__a FIELD_INTEGRITY_EXCEPTION | API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores. | (Name)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Q90_a ok"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Q90a_ FIELD_INTEGRITY_EXCEPTION | API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores. | (Name)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "_Q90a FIELD_INTEGRITY_EXCEPTION | API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores. | (Name)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "9Q90 FIELD_INTEGRITY_EXCEPTION | API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores. | (Name)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Q90 a FIELD_INTEGRITY_EXCEPTION | API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores. | (Name)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Q90-a FIELD_INTEGRITY_EXCEPTION | API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores. | (Name)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update false API Name: The Permission Set API Name can only contain underscores and alphanumeric characters. It must be unique, begin with a letter, not include spaces, not end with an underscore, and not contain two consecutive underscores."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "deleted"
+    }
+  ],
+  "exception": null
+}

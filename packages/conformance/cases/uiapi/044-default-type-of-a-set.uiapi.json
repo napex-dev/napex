@@ -1,0 +1,16 @@
+{
+  "about": "the record type of an object with one that a permission set adds",
+  "records": {},
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getObjectInfo",
+    "args": {
+      "objectApiName": "Sb_RtOne__c"
+    }
+  }
+}

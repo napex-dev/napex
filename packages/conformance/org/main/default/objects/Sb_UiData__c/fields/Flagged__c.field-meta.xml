@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flagged__c</fullName>
+    <label>Flagged</label>
+    <type>Picklist</type>
+    <valueSet><controllingField>Yes__c</controllingField><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>when_on</fullName><default>false</default><label>When on</label></value><value><fullName>when_off</fullName><default>false</default><label>When off</label></value><value><fullName>both</fullName><default>false</default><label>Both</label></value></valueSetDefinition><valueSettings><controllingFieldValue>checked</controllingFieldValue><valueName>when_on</valueName></valueSettings><valueSettings><controllingFieldValue>unchecked</controllingFieldValue><valueName>when_off</valueName></valueSettings><valueSettings><controllingFieldValue>checked</controllingFieldValue><controllingFieldValue>unchecked</controllingFieldValue><valueName>both</valueName></valueSettings></valueSet>
+</CustomField>

@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "idPrefixes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: first 0+ 1+ 2+ 3+ 4+ 5+ 6+ 7+ 8+ 9+ a+ b+ c+ d+ e+ f+ g+ h+ i+ j+ k+ l+ m+ n+ o+ p+ q+ r+ s+ t+ u+ v+ w+ x+ y+ z+ A- B- C- D- E- F- G- H- I- J- K- L- M- N- O- P- Q- R- S- T- U- V- W- X- Y- Z- \nsecond 0+ 1+ 2+ 3+ 4+ 5+ 6+ 7+ 8+ 9+ a+ b+ c+ d+ e+ f+ g+ h+ i+ j+ k+ l+ m+ n+ o+ p+ q+ r+ s+ t+ u+ v+ w+ x+ y+ z+ A+ B+ C+ D+ E+ F+ G+ H+ I+ J+ K+ L+ M+ N+ O+ P+ Q+ R+ S+ T+ U+ V+ W+ X+ Y+ Z+ \nthird 0+ 1+ 2+ 3+ 4+ 5+ 6+ 7+ 8+ 9+ a+ b+ c+ d+ e+ f+ g+ h+ i+ j+ k+ l+ m+ n+ o+ p+ q+ r+ s+ t+ u+ v+ w+ x+ y+ z+ A+ B+ C+ D+ E+ F+ G+ H+ I+ J+ K+ L+ M+ N+ O+ P+ Q+ R+ S+ T+ U+ V+ W+ X+ Y+ Z+ \ncustom ++++++++----++\nprefixes ++++++++++++++\ntails ++---+--\nfixed -+-++++--",
+      "stackTrace": "Class.Tst_Q90More.show: line 4, column 1\nClass.Tst_Q90More.idPrefixes: line 37, column 1"
+    },
+    {
+      "name": "leadEmail",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: lead mixed.lead@example.com\ncase mixed.case@example.com\ncontact [padded.mail@example.com]\ngroup mixed.lead@example.com",
+      "stackTrace": "Class.Tst_Q90More.show: line 4, column 1\nClass.Tst_Q90More.leadEmail: line 80, column 1"
+    },
+    {
+      "name": "macNames",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: hmac-sha1 104152c5bfdca07b\nhmac-sha256 5031fe3d989c6d15\nHmac-SHA256 5031fe3d989c6d15\nHMAC-SHA256 5031fe3d989c6d15\nhmac-SHA256 5031fe3d989c6d15\nhmac-sha-256 -\nhmac-sha512 3c5953a18f7303ec\nhmac-sha384 c5f97ad9fd1020c1\nhmac-sha224 19424d4210e50d7a\nhmac-md5 9d5c73ef85594d34\nhmac-SHA1 104152c5bfdca07b\nhmacsha-256 -\nhmac-sha3-256 b102a8999ec76676\nhmacsha1 104152c5bfdca07b\nhmacsha512 3c5953a18f7303ec\nhmacsha384 c5f97ad9fd1020c1\nhmacmd5 9d5c73ef85594d34\nHmacSHA3-224 f98c73c8d7f4c11f\nHmacSHA3-512 752bf49d54115aaa\nhmacsha3_256 -\nhmac_sha256 -\nhmac-sha_256 -\n HmacSHA256 -",
+      "stackTrace": "Class.Tst_Q90More.show: line 4, column 1\nClass.Tst_Q90More.macNames: line 54, column 1"
+    },
+    {
+      "name": "ownDomains",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: ORG_MY_DOMAIN demo-app-0000-dev-ed null\nLIGHTNING_DOMAIN demo-app-0000-dev-ed null\nSystem.InvalidParameterValueException: Hostname must belong to this org\nvf upper demo-app-0000-dev-ed--mypkg.scratch.vf.force.com",
+      "stackTrace": "Class.Tst_Q90More.show: line 4, column 1\nClass.Tst_Q90More.ownDomains: line 95, column 1"
+    }
+  ]
+}

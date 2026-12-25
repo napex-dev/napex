@@ -1,0 +1,14 @@
+{
+  "about": "createRecord: the record the save answers with",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Account",
+        "fields": {
+          "Name": "Sb Made"
+        }
+      }
+    }
+  }
+}

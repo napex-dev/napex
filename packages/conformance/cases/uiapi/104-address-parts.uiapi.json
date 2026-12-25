@@ -1,0 +1,35 @@
+{
+  "about": "a compound address and its parts",
+  "records": {
+    "it": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb",
+        "BillingStreet": "Main 1\nSecond floor",
+        "BillingCity": "Aarhus",
+        "BillingState": "Mid",
+        "BillingPostalCode": "8000",
+        "BillingCountry": "Denmark",
+        "BillingLatitude": 56.15,
+        "BillingLongitude": 10.2
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Account.BillingAddress",
+        "Account.BillingStreet",
+        "Account.BillingCity",
+        "Account.BillingState",
+        "Account.BillingPostalCode",
+        "Account.BillingCountry",
+        "Account.BillingLatitude",
+        "Account.ShippingAddress",
+        "Account.AnnualRevenue"
+      ]
+    }
+  }
+}

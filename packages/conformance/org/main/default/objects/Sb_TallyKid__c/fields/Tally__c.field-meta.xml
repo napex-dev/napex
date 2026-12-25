@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tally__c</fullName>
+    <label>Tally</label>
+    <referenceTo>Sb_Tally__c</referenceTo>
+    <relationshipLabel>Kids</relationshipLabel>
+    <relationshipName>Kids</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <type>MasterDetail</type>
+</CustomField>

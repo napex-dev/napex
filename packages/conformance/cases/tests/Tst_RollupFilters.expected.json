@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "dayPickAndFlag",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 4 March: NeList HasNot HasNotList DayLt EqBlank DayNe PickNe | 5 March: NeList HasNot HasNotList DayGe EqBlank PickNe | 3 May: NeList HasNot HasNotList DayGe EqBlank DayNe PickNe | Apple on: NeList HasNot HasNotList PickEqList FlagEq EqBlank | Banana: NeList HasNot HasNotList PickEqList PickHas EqBlank PickNe | Cherry: NeList HasNot HasNotList EqBlank PickNe | apple: NeList HasNot HasNotList PickEqList EqBlank | empty: NeList HasNot HasNotList EqBlank PickNe",
+      "stackTrace": "External entry point\nClass.Tst_RollupFilters.observe: line 26, column 1\nClass.Tst_RollupFilters.dayPickAndFlag: line 64, column 1"
+    },
+    {
+      "name": "number",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: 1: NeList HasNot HasNotList NumEqList NumLt NumLe EqBlank PickNe | 2: NeList HasNot HasNotList NumNeList NumLt NumLe EqBlank PickNe | 3: NeList HasNot HasNotList NumEqList NumLe NumGe EqBlank PickNe | 3.01: NeList HasNot HasNotList NumNeList NumGe EqBlank PickNe | 13: NeList HasNot HasNotList NumNeList NumGe EqBlank PickNe | -1: NeList HasNot HasNotList NumNeList NumLt NumLe EqBlank PickNe | 0: NeList HasNot HasNotList NumNeList NumLt NumLe EqBlank PickNe | null: NeList HasNot HasNotList EqBlank PickNe",
+      "stackTrace": "External entry point\nClass.Tst_RollupFilters.observe: line 26, column 1\nClass.Tst_RollupFilters.number: line 50, column 1"
+    },
+    {
+      "name": "text",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \"Red\": EqList Has HasList HasNotList Starts StartsList NeBlank EqSpaced PickNe | \"red\": NeList Has HasList HasNotList NeBlank PickNe | \"Blue\": EqList HasList HasNot HasNotList StartsList NeBlank EqSpaced PickNe | \"Red,Blue\": NeList EqQuoted Has HasList Starts StartsList NeBlank PickNe | \"Reddish\": NeList Has HasList HasNotList Starts StartsList NeBlank PickNe | \"Lulu\": NeList HasList HasNot HasNotList NeBlank PickNe | \"Bled\": NeList Has HasList HasNotList StartsList NeBlank PickNe | \"ed,lu\": NeList Has HasList NeBlank PickNe | \" Red\": EqList Has HasList HasNotList Starts StartsList NeBlank EqSpaced PickNe | \"Green\": NeList HasNot HasNotList NeBlank PickNe | \"Re\": NeList HasNot HasNotList Starts StartsList NeBlank PickNe | \"null\": NeList HasNot HasNotList EqBlank PickNe",
+      "stackTrace": "External entry point\nClass.Tst_RollupFilters.observe: line 26, column 1\nClass.Tst_RollupFilters.texts: line 36, column 1\nClass.Tst_RollupFilters.text: line 39, column 1"
+    },
+    {
+      "name": "textCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: \"RED\": NeList HasNot HasNotList NeBlank PickNe | \"rED\": NeList HasNot HasNotList NeBlank PickNe | \"LU\": NeList HasNot HasNotList NeBlank PickNe | \"ReD\": NeList HasNot HasNotList Starts StartsList NeBlank PickNe | \"blue\": NeList HasList HasNot HasNotList NeBlank PickNe | \"BLUE\": NeList HasNot HasNotList NeBlank PickNe",
+      "stackTrace": "External entry point\nClass.Tst_RollupFilters.observe: line 26, column 1\nClass.Tst_RollupFilters.texts: line 36, column 1\nClass.Tst_RollupFilters.textCase: line 41, column 1"
+    }
+  ]
+}

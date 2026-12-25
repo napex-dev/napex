@@ -1,0 +1,180 @@
+// One entry for each element the runner builds, over a fake host; the list of entries must be the list of elements.
+
+import { describe, expect, it } from 'vitest';
+import { ApexException, string, type InvocableAction, type Value } from '@napex/apex-model';
+import { assign, fakeFlows, flow, listValue, literal, read, record, recordStart, reference, sobjectNamed, startAt, to, variable, widget } from '../running/fake-flow-host.ts';
+import * as elements from './index.ts';
+
+const out = variable('vOut', 'String', 'output');
+
+const call = (actionType: string, actionName: string, body: string, next?: string) =>
+  `<actionCalls><name>Call</name><actionName>${actionName}</actionName><actionType>${actionType}</actionType>${body}${to(next)}</actionCalls>`;
+const input = (name: string, value: string) => `<inputParameters><name>${name}</name><value>${value}</value></inputParameters>`;
+const output = (name: string, target: string) => `<outputParameters><assignToReference>${target}</assignToReference><name>${name}</name></outputParameters>`;
+
+const shout = (requests: Value[][]): InvocableAction => ({
+  inputs: [{ name: 'names', type: { name: 'String', args: [] }, required: true }],
+  outputs: [],
+  call: (all) => {
+    requests.push(all.map((r) => r.get('names')!));
+    return all.map((r) => new Map([['output', string(`${(r.get('names') as { v: string }).v}!`)]]));
+  },
+});
+
+const triggering = (body: string, first: string) => flow('Triggered', `${body}${recordStart(first)}`);
+const found = (rows: ReturnType<typeof record>[]) => ({ queryMany: (queries: readonly unknown[]) => queries.map(() => rows) });
+const get = (next: string, extra = '') => `<recordLookups><name>Get</name><object>Widget__c</object><storeOutputAutomatically>true</storeOutputAutomatically>${extra}${to(next)}</recordLookups>`;
+const where = (field: string, operator: string, value: string) => `<filters><field>${field}</field><operator>${operator}</operator><value>${value}</value></filters>`;
+const tagged = `<inputAssignments><field>Tag__c</field><value>${literal('set')}</value></inputAssignments>`;
+
+const TESTS: Record<keyof typeof elements, () => void> = {
+  actionCalls() {
+    const requests: Value[][] = [];
+    const action = flow('Shout', `${variable('vIn', 'String', 'input')}${out}${call('apex', 'Shout', input('names', reference('vIn')) + output('output', 'vOut'))}${startAt('Call')}`);
+    expect(fakeFlows([action], { invocable: () => shout(requests) }).invoke({ vIn: string('a') })).toEqual({ vOut: 'a!' });
+
+    const saving = triggering(call('apex', 'Shout', input('names', reference('$Record.Name'))), 'Call');
+    fakeFlows([saving], { invocable: () => shout(requests) }).save([record(widget, { Name: 'b' }), record(widget, { Name: 'c' })]);
+    expect(requests.map((r) => r.map((v) => (v as { v: string }).v))).toEqual([['a'], ['b', 'c']]);
+  },
+
+  assignments() {
+    const copy = flow('Copy', `${variable('vIn', 'String', 'input')}${out}${assign('Put', 'vOut', reference('vIn'))}${startAt('Put')}`);
+    expect(fakeFlows([copy]).invoke({ VIN: string('hello') })).toEqual({ vOut: 'hello' });
+
+    const add = (target: string) => `<assignments><name>Put</name><assignmentItems><assignToReference>${target}</assignToReference><operator>Add</operator><value>${reference('vIn')}</value></assignmentItems></assignments>${startAt('Put')}`;
+    const text = flow('Text', `${variable('vIn', 'String', 'input')}${out}${add('vOut')}`);
+    expect([fakeFlows([text]).invoke({ vIn: string('a') }), fakeFlows([text]).invoke()]).toEqual([{ vOut: 'a' }, { vOut: '' }]);
+    const list = flow('List', `${variable('vIn', 'String', 'input')}${variable('vOut', 'String', 'output', true)}${add('vOut')}`);
+    const added = (inputs: Record<string, Value>) => (fakeFlows([list]).invoke(inputs).vOut as { native: { items: Value[] } }).native.items;
+    expect([added({ vIn: string('a') }), added({})]).toEqual([[string('a')], [null]]);
+    const prefilled = (dataType: string, use: string) => `<variables><name>vOut</name><dataType>${dataType}</dataType><${use}>true</${use}><value>${literal('start-')}</value></variables>`;
+    const defaulted = flow('Defaulted', `${variable('vIn', 'String', 'input')}${prefilled('String', 'isOutput')}${add('vOut')}`);
+    expect(fakeFlows([defaulted]).invoke({ vIn: string('a') })).toEqual({ vOut: 'start-a' });
+    const unrecorded = flow('Unrecorded', `${variable('vIn', 'String', 'input')}${prefilled('Date', 'isOutput')}${add('vOut')}`);
+    expect(() => fakeFlows([unrecorded]).invoke()).toThrow('flow Unrecorded.vOut: the default value of a Date variable');
+  },
+
+  customErrors() {
+    const stop = `<customErrors><name>Stop</name><customErrorMessages><errorMessage>no {!$Record.Name}</errorMessage><isFieldError>true</isFieldError><fieldSelection>tag__c</fieldSelection></customErrorMessages></customErrors>`;
+    expect(fakeFlows([triggering(stop, 'Stop')]).save([record(widget, { Name: 'x' })])).toEqual([{ row: 0, errors: [{ code: 'FIELD_CUSTOM_VALIDATION_EXCEPTION', message: 'no x', fields: ['Tag__c'] }] }]);
+  },
+
+  decisions() {
+    const rule = `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vIn</leftValueReference><operator>EqualTo</operator><rightValue>${literal('YES')}</rightValue></conditions>${to('Then')}</rules>${to('Else', 'defaultConnector')}</decisions>`;
+    const pick = flow('Pick', `${variable('vIn', 'String', 'input')}${out}${rule}${assign('Then', 'vOut', literal('then'))}${assign('Else', 'vOut', literal('else'))}${startAt('Which')}`);
+    const flows = fakeFlows([pick]);
+    expect([flows.invoke({ vIn: string('yes') }), flows.invoke({ vIn: string('no') })]).toEqual([{ vOut: 'then' }, { vOut: 'else' }]);
+  },
+
+  loops() {
+    const loop = `<loops><name>Each</name><collectionReference>vIn</collectionReference><iterationOrder>Desc</iterationOrder>${to('Put', 'nextValueConnector')}</loops>`;
+    const last = flow('Last', `${variable('vIn', 'String', 'input', true)}${out}${loop}${assign('Put', 'vOut', reference('Each'), 'Each')}${startAt('Each')}`);
+    expect(fakeFlows([last]).invoke({ vIn: listValue([string('first'), string('second')]) })).toEqual({ vOut: 'first' });
+  },
+
+  recordCreates() {
+    const make = `<recordCreates><name>Make</name><object>Widget__c</object><inputAssignments><field>Name</field><value>${reference('$Record.Name')}</value></inputAssignments></recordCreates>`;
+    const flows = fakeFlows([triggering(make, 'Make')]);
+    flows.save([record(widget, { Name: 'a' }), record(widget, { Name: 'b' })]);
+    expect(flows.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Name'))])).toEqual([['insert', ['a', 'b']]]);
+  },
+
+  recordDeletes() {
+    const remove = `<recordDeletes><name>Delete</name><inputReference>Get</inputReference></recordDeletes>`;
+    const flows = fakeFlows([flow('Remove', `${get('Delete')}${remove}${startAt('Get')}`)], found([record(widget, { Name: 'gone' })]));
+    flows.invoke();
+    expect(flows.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Name'))])).toEqual([['delete', ['gone']]]);
+  },
+
+  recordLookups() {
+    const lookup = get('Put', where('Name', 'EqualTo', reference('vIn')) + '<getFirstRecordOnly>true</getFirstRecordOnly>');
+    const tag = flow('Read', `${variable('vIn', 'String', 'input')}${out}${lookup}${assign('Put', 'vOut', reference('Get.Tag__c'))}${startAt('Get')}`);
+    const flows = fakeFlows([tag], found([record(widget, { Tag__c: 'seen' })]));
+    expect(flows.invoke({ vIn: string('key') })).toEqual({ vOut: 'seen' });
+  },
+
+  recordUpdates() {
+    const own = `<recordUpdates><name>Put</name><inputReference>$Record</inputReference>${tagged}</recordUpdates>`;
+    const before = fakeFlows([triggering(own, 'Put')]);
+    const row = record(widget);
+    before.save([row], { phase: 'before' });
+    expect([read(row, 'Tag__c'), before.saved]).toEqual(['set', []]);
+
+    const after = fakeFlows([triggering(own, 'Put')]);
+    after.save([record(widget)]);
+    expect(after.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Tag__c'))])).toEqual([['update', ['set']]]);
+
+    const filtered = `<recordUpdates><name>Put</name><object>Widget__c</object>${where('Name', 'EqualTo', literal('hit'))}${tagged}</recordUpdates>`;
+    const matched = record(widget);
+    const query = fakeFlows([triggering(filtered, 'Put')], found([matched]));
+    query.save([record(widget)]);
+    expect(query.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Tag__c'))])).toEqual([['update', ['set']]]);
+  },
+
+  subflows() {
+    const child = flow('Child', `${variable('vIn', 'String', 'input')}${out}${assign('Put', 'vOut', reference('vIn'))}${startAt('Put')}`);
+    const calls = `<subflows><name>Call</name><flowName>Child</flowName><inputAssignments><name>vIn</name><value>${reference('vNote')}</value></inputAssignments><outputAssignments><assignToReference>vOut</assignToReference><name>vOut</name></outputAssignments></subflows>`;
+    const outer = flow('Outer', `${variable('vNote', 'String', 'input')}${out}${calls}${startAt('Call')}`);
+    expect(fakeFlows([outer, child]).invoke({ vNote: string('hi') })).toEqual({ vOut: 'hi' });
+  },
+};
+
+describe('the flow elements', () => {
+  it('each have a test here', () => {
+    expect(Object.keys(TESTS).sort()).toEqual(Object.keys(elements).sort());
+  });
+
+  for (const [kind, test] of Object.entries(TESTS)) it(kind, test);
+});
+
+describe('an element the runner cannot run', () => {
+  const stops = (definition: ReturnType<typeof flow>, others: ReturnType<typeof flow>[] = [], stated = {}) => () => fakeFlows([definition, ...others], stated, [widget, sobjectNamed('Gadget__c')]).invoke();
+  const saving = (body: string, first: string, stated = {}) => () => fakeFlows([triggering(body, first)], stated).save([record(widget)]);
+
+  it('is a gap naming flow and element when an interview reaches it, and not before', () => {
+    const screens = '<screens><name>Later</name></screens>';
+    expect(stops(flow('Reaches', `${out}${screens}${startAt('Later')}`))).toThrow('flow Reaches.Later: element screens');
+    expect(fakeFlows([flow('Skips', `${out}${assign('Put', 'vOut', literal('x'))}${screens}${startAt('Put')}`)]).invoke()).toEqual({ vOut: 'x' });
+  });
+
+  it.each<[string, () => unknown, string]>([
+    ['an operator of Update Records', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${where('Name', 'Contains', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: filter operator Contains'],
+    ['a fault connector beside filters', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${to('Upd', 'faultConnector')}${where('Name', 'EqualTo', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: Update Records with filters and faultConnector'],
+    ['a class without an @InvocableMethod', saving(call('apex', 'Missing_Class', ''), 'Call'), "flow Triggered.Call: Apex class Missing_Class has no @InvocableMethod in the project's source"],
+    ['Send Email without an address', saving(call('emailSimple', 'emailSimple', input('emailSubject', literal('s'))), 'Call'), 'flow Triggered.Call: Send Email without an address'],
+    ['Send Email that logs the email', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs the email (logEmailOnSend)'],
+    ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
+    ['a subflow that is not in the source', stops(flow('Outer', `<subflows><name>Call</name><flowName>Gone</flowName></subflows>${startAt('Call')}`)), 'flow Outer.Call: subflow Gone is not in the source'],
+    ['a screen flow as a subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Screen</flowName></subflows>${startAt('Call')}`), [flow('Screen', '', 'Flow')]), 'subflow Screen of the process type Flow, which the org does not deploy'],
+    ['a record-triggered subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Rec</flowName></subflows>${startAt('Call')}`), [flow('Rec', recordStart('x'))]), 'subflow Rec is a RecordAfterSave flow, which the org does not deploy'],
+  ])('is a gap for %s', (_, run, message) => {
+    expect(run).toThrow(message);
+  });
+
+  it('is a gap for an action in a before-save flow', () => {
+    const flows = fakeFlows([flow('Calls', call('apex', 'Act', '') + recordStart('Call', 'RecordBeforeSave'))]);
+    expect(() => flows.save([record(widget)], { phase: 'before' })).toThrow('flow Calls.Call: an action in a before-save flow');
+  });
+
+  it('sends no email alert whose template the source lacks', () => {
+    const emailAlerts = [{ name: 'Mail', template: 'unfiled$public/Gone', templateInSource: false }];
+    const flows = fakeFlows([flow('Mails', call('emailAlert', 'Widget__c.Mail', '') + startAt('Call'))], {}, [sobjectNamed('Widget__c', [], { emailAlerts })]);
+    expect(() => flows.invoke()).toThrow("email template unfiled$public/Gone of email alert Widget__c.Mail is not in the project's source");
+  });
+});
+
+describe('a required @InvocableVariable input that is null', () => {
+  it('fails the flow with a FlowException', () => {
+    const flows = fakeFlows([flow('Shout', `${variable('vIn')}${call('apex', 'Shout', input('names', reference('vIn')))}${startAt('Call')}`)], { invocable: () => shout([]) });
+    expect(() => flows.invoke()).toThrow(ApexException);
+  });
+});
+
+describe('a formula that reads no record', () => {
+  it('is evaluated for an autolaunched flow, with no object', () => {
+    const formulas = `<formulas><name>fText</name><dataType>String</dataType><expression>"a" &amp; "b"</expression></formulas>`;
+    const flows = fakeFlows([flow('Adds', `${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: (f) => string(`${f.object?.name ?? 'no object'}: ${f.expression}`) });
+    expect(flows.invoke()).toEqual({ vOut: 'no object: "a" & "b"' });
+  });
+});

@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "-- the transaction that started them"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncBatch null BatchApex Holding 0/0 errors=0 null done=false mine=true parent=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncRows later Future Queued 0/0 errors=0 null done=false mine=true parent=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncRows later Future Queued 0/0 errors=0 null done=false mine=true parent=false"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "-- later"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncBatch null BatchApex Completed 3/3 errors=1 First error: Divide by 0 done=true mine=true parent=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncBatch null BatchApexWorker Completed 3/3 errors=1 null done=true mine=true parent=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncRows later Future Completed 0/0 errors=0 null done=true mine=true parent=false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb_AsyncRows later Future Failed 0/0 errors=0 First error: Divide by 0 done=true mine=true parent=false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_Async execute Sb_Scope 1 seen=1 held=1 dml=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_Async execute Sb_Scope 3 seen=1 held=1 dml=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_Async finish seen=1 held=1 dml=0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_Async future seen=1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Sb_Async start seen=1 held=1 dml=0"
+    }
+  ],
+  "exception": null
+}

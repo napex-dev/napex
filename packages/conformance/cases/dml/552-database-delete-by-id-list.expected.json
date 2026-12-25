@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "one true true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "partial true "
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "partial false ENTITY_IS_DELETED"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "level true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "System.ListException DML statement found null SObject at position 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "System.ListException DML statement found null SObject at position 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "set true"
+    }
+  ],
+  "exception": null
+}

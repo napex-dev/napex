@@ -14,7 +14,7 @@ Modify All Data does not grant field-level security: in user mode the org refuse
 
 ## One view of the running user's access
 
-Callers ask `accessView(ctx)`, and `held-sets.ts` alone turns assignments into the sets a user holds. This was worked out in three places before, and they disagreed. A view lives for one operation, so an assignment made in a test counts at the next question, and a save of many records reads the rows once.
+Callers ask `accessView(run, caller)`: the run holds the rows and the user, the caller says which class and API version asks. `held-sets.ts` alone turns assignments into the sets a user holds. This was worked out in three places before, and they disagreed. A view lives for one operation, so an assignment made in a test counts at the next question, and a save of many records reads the rows once.
 
 A muting set takes permissions from members the user holds only through that group. Muting a user permission has no effect in a test.
 
@@ -26,7 +26,7 @@ A criteria-based sharing rule gives nothing in a test: the org recalculates afte
 
 ## Defaults and profiles
 
-A standard object without a `<sharingModel>` in source takes the default of a fresh Developer Edition org. Contract Manager, Marketing User and Solution Manager follow recordings. No recorded org has the Read Only profile, so by judgment it reads what a Standard User reads and changes nothing.
+A standard object without a `<sharingModel>` in source takes the default of a fresh Developer Edition org. Contract Manager, Marketing User and Solution Manager follow recordings. New access behaviour has a recording, or it stops with a Gap ([Principles](principles.md#recording-or-gap)). The Read Only profile is in no recorded org and raises a Gap.
 
 A user that was never inserted, made with `Profile = new Profile(Name = ...)`, has that profile's permissions. An optional picklist of Task or Event needs a field permission.
 
@@ -56,7 +56,7 @@ Share rows are made as the org makes them: a new record of a Private (or Read) o
 
 A restricted user's access comes from its profile and its permission sets):
 
-- **Profiles** of source (`profiles/*.profile-meta.xml`: `objectPermissions`, `fieldPermissions`, user permissions) and the built-in ones: System Administrator, Minimum Access (no grants of its own), Standard User, Contract Manager, Marketing User, Solution Manager and Read Only.
+- **Profiles** of source (`profiles/*.profile-meta.xml`: `objectPermissions`, `fieldPermissions`, user permissions) and the built-in ones: System Administrator, Minimum Access (no grants of its own), Standard User, Contract Manager, Marketing User and Solution Manager. Read Only raises a Gap.
 - **Permission sets**, assigned in the run or in the test (`PermissionSetAssignment`). A change inside a test takes effect for the next `runAs`.
 - **Permission set groups**: the members count as if assigned. A **muting permission set** of the group takes permissions away from members the user holds only through the group (object and field permissions; muting a user permission has no effect in a test).
 - **What is permissioned**: custom objects, the standard sales objects the profiles list, and optional fields. A required field, Name, and Task and Event fields are not field permissions; a standard field is when some set of source grants it.
@@ -75,6 +75,6 @@ A restricted user's access comes from its profile and its permission sets):
 | Administrator in user mode | Recorded | `tests/Tst_AdminUserMode` |
 | Permission set groups, muting sets, View All Data, assignments in a test | Recorded | `tests/Tst_PermissionSetKinds` |
 | Source profile, Standard User, Minimum Access, Contract Manager, Marketing User, Solution Manager | Recorded | `tests/Tst_CustomProfile`, `Tst_ProfileObjectAccess`, `Tst_MinimumAccessStandard` |
-| Read Only profile | **Documentation** (the recorded org has no such profile): it reads what the Standard User reads and changes nothing | [Principles design](principles.md) order 3 |
+| Read Only profile | **Gap**: no recorded org has it | [Principles design](principles.md#recording-or-gap) |
 | Criteria-based sharing rules give nothing inside a test | Recorded | `tests/Tst_SharingRules` |
-| The Id prefix of a share row | Own choice: the org's is not recorded | `platform/share.ts` |
+| Share rows: Id prefix, a repeated share, owner rows | tests/Tst_ShareRepeat, tests/Tst_StdShareRepeat: a repeated share keeps its Id and takes the later level | `objects/share.ts` |

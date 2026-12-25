@@ -1,2 +1,1 @@
-npm run --silent check:structure
-npm run --silent typecheck
+node scripts/run-checks.mjs

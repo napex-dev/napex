@@ -5,23 +5,16 @@ This package is in pre-alpha and therefore you are allowed and even encouraged t
 
 ## Where code goes
 
-Recipes for a native class or method, a save behaviour, a flow element, a language feature, a conformance case or a scratch-org recording: `docs/agents/recipes.md`. Read it before searching the code; it names the files and commands for each.
+To start, read this file, `docs/agents/glossary.md` for the words, and the one recipe of `docs/agents/recipes.md` for your change: a native class or method, a save behaviour, a flow element, a language feature, a conformance case or a scratch-org recording. Read the recipe before searching the code; it names the files and commands.
 
-Several agents edit this repo in parallel, so each change lands in the smallest file that owns its concern.
-
-`Interpreter` (`runtime/src/interpreter.ts`), `Checker` (`types/src/checker.ts`) and `Mapper` (`parser/src/map.ts`) are **core classes**: state, public entry points, and the statement/expression dispatch switch. A core class gains only a field, an entry point, or a dispatch `case` that calls into a module.
-
-All other logic is a free function in the sibling folder (`interpreter/`, `checker/`, `map/`) that takes the instance first: `binaryOp(rt, e, frame)`. The first parameter is `rt` (Interpreter), `ck` (Checker) or `mp` (Mapper); Mapper functions are named `mapX`. Each module's first line states the concern it owns: read those lines (`head -1 packages/runtime/src/interpreter/*.ts`) to pick the module. Shared types and helpers (`Frame`, `Scope`, `Place`) are exported from the core file.
-
-The interpreter compiles Apex to closures that every test run shares (docs/explanation/design/language.md): a function in `interpreter/compile-*.ts` takes `b` (Build), works out what the source settles, and returns a closure that gets the run as its arguments. A closure or a cache never holds a value of a run.
-
-- Split a module once it passes about 400 lines or mixes two concerns, and give the new module its own first-line concern.
-- Write lists that every feature appends to (plugin lists, registries, exports) one entry per line.
-- Give functions names distinct from the locals at their call sites: `placeOf`, `buildQuery`, `targetOf`.
-- Finish with `npm run typecheck`, `npm test` and `npm run check:conformance` all green. A case that fails the recording and is not in `packages/conformance/known-gaps.json` is a regression; remove a case from that list when its feature lands.
-
-Native library code (Apex's `String`, `Schema`, `Database`...) lives in `packages/stdlib/src/`, one plugin per file. The first line of each file states its concern: `head -1 packages/stdlib/src/*.ts`. A plugin is listed in `packages/stdlib/src/index.ts` in the export block and in the `stdlib` array.
-
+- A **part** is a folder or package named for what an org does, and its `index.ts` is its one **entry**: import nothing else of it.
+- Imports go down only, in the order of `scripts/import-order.json`. A lower part that needs a higher one declares a **port**, and `project` connects it.
+- A native class is an adapter: it reads its arguments, calls a part and shapes the result. No org rule lives there.
+- Split where the reason to change differs, and join files that change together. File length is not a reason.
+- No two files of a name in a package, `index.ts` apart, and no folder named utils, helpers, common, shared, core or platform.
+- A test sits with its part and calls the entry, with small fakes for the ports. Delete code, tests and docs that stand in the way of a better design: only the recordings are fixed.
+- Write no comments (`npm run check:comments`): a name, a type or a case says it, and a decision goes in a decision record.
+- Finish with `npm run typecheck`, `npm test`, `npm run check:structure`, `npm run check:comments`, `npm run check:exports`, `npm run check:paths` and `npm run check:conformance` green. Baselines and known gaps only shrink.
 
 ## Agent skills
 

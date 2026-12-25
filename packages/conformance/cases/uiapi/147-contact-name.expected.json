@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "records": {"account":"001HF00000RIJEWYA5","it":"003HF00000Lu7fqYAB"},
+  "users": {"running":"User User"},
+  "status": 200,
+  "body": {
+    "apiName": "Contact",
+    "childRelationships": {},
+    "eTag": "cd86db96cf72e31259a59b701bf9328e",
+    "fields": {"Account":{"displayValue":"Sb Holder","value":{"apiName":"Account","childRelationships":{},"eTag":"21586a72da8634612b284ba49e066e73","fields":{"AnnualRevenue":{"displayValue":"$5,000","value":5000},"Id":{"displayValue":null,"value":"001HF00000RIJEWYA5"},"Name":{"displayValue":null,"value":"Sb Holder"}},"id":"001HF00000RIJEWYA5","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-24T13:30:55.000Z","recordTypeId":"012000000000000AAA","recordTypeInfo":null,"systemModstamp":"2026-12-24T13:30:55.000Z","weakEtag":1798119055000}},"AccountId":{"displayValue":null,"value":"001HF00000RIJEWYA5"},"FirstName":{"displayValue":null,"value":"Ada"},"LastName":{"displayValue":null,"value":"Sb"},"MailingCity":{"displayValue":null,"value":null},"MailingCountry":{"displayValue":null,"value":null},"MailingGeocodeAccuracy":{"displayValue":null,"value":null},"MailingLatitude":{"displayValue":null,"value":null},"MailingLongitude":{"displayValue":null,"value":null},"MailingPostalCode":{"displayValue":null,"value":null},"MailingState":{"displayValue":null,"value":null},"MailingStreet":{"displayValue":null,"value":null},"Name":{"displayValue":null,"value":"Ada Sb"},"Salutation":{"displayValue":"Mr.","value":"Mr."}},
+    "id": "003HF00000Lu7fqYAB",
+    "lastModifiedById": "005HF000006Z2LFYA0",
+    "lastModifiedDate": "2026-12-24T13:30:56.000Z",
+    "recordTypeId": "012000000000000AAA",
+    "recordTypeInfo": null,
+    "systemModstamp": "2026-12-24T13:30:56.000Z",
+    "weakEtag": 1798119056000
+  }
+}

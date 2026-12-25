@@ -1,0 +1,21 @@
+{
+  "about": "a lookup to a user or a group, as getRecord nests it",
+  "records": {
+    "it": {
+      "apiName": "Lead",
+      "fields": {
+        "LastName": "Sb One",
+        "Company": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Lead.Owner.Name"
+      ]
+    }
+  }
+}

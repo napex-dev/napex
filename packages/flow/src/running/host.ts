@@ -1,0 +1,36 @@
+// Flow runner: what an interview needs of the program that runs it. The project connects the real one; tests give a fake (fake-flow-host.ts).
+
+import type { ApexObject, Census, FlowFormula, InvocableAction, Query, RenderedEmail, SObjectDescribe, SourceLoc, Value } from '@napex/apex-model';
+
+export type Statement = 'insert' | 'update' | 'delete';
+
+interface FlowSaving {
+  save(statement: Statement, rows: ApexObject[]): void;
+}
+
+interface FlowQuerying {
+  queryMany(queries: readonly Query[]): ApexObject[][];
+  hasOrgWideAddress(address: Value): boolean;
+}
+
+interface FlowFormulas {
+  evaluateFormula(formula: FlowFormula): Value;
+  clock(): { date: Value; datetime: Value };
+  userRoleField(field: string): Value;
+}
+
+export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
+  readonly loc: SourceLoc;
+  readonly census: Census | undefined;
+  sobject(name: string): SObjectDescribe | undefined;
+  customLabel(name: string): string | undefined;
+  invocable(className: string): InvocableAction | undefined;
+  renderEmailTemplate(templateId: string, whoId: string | null, whatId: string | null): RenderedEmail;
+  listOf(object: string, rows: ApexObject[]): Value;
+  textList(items: Value[]): Value;
+  entriesOf(map: Value): [Value, Value][];
+  textOf(value: Value): string;
+  equals(a: Value, b: Value): boolean;
+  warn(message: string): void;
+  runningTest(): boolean;
+}

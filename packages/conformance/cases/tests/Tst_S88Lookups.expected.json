@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "badChecksum",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: contact account false [MALFORMED_ID | Account ID: id value of incorrect type: <001> | (AccountId)]\naccount parent false [MALFORMED_ID | Parent Account ID: id value of incorrect type: <001> | (ParentId)]\ncustom false [MALFORMED_ID | Parent: id value of incorrect type: <custom> | (Parent__c)]\ntask what false [MALFORMED_ID | Related To ID: id value of incorrect type: <001> | (WhatId)]\nowner false [MALFORMED_ID | Owner ID: id value of incorrect type: <005> | (OwnerId)]\nunknown campaign false [MALFORMED_ID | Campaign ID: id value of incorrect type: <701> | (CampaignId)]",
+      "stackTrace": "Class.Tst_S88Lookups.badChecksum: line 29, column 1"
+    },
+    {
+      "name": "blanks",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: multi null\nmulti null\ncombobox null\ncombobox null\nnull count 2",
+      "stackTrace": "Class.Tst_S88Lookups.blanks: line 129, column 1"
+    },
+    {
+      "name": "deletedTargets",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: campaign false [ENTITY_IS_DELETED | entity is deleted | ()]\ncase false [ENTITY_IS_DELETED | entity is deleted | ()]\ncustom false [ENTITY_IS_DELETED | entity is deleted | ()]",
+      "stackTrace": "Class.Tst_S88Lookups.deletedTargets: line 62, column 1"
+    },
+    {
+      "name": "names",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: middle false suffix false\ncontact \"Ada Sbs88\" Dr. \"Ada\"\ncontact \"Sbs88\" Ms. \"null\"\ncontact \"Ada Sbs88\" null \"Ada\"\nfiltered 0 2\nlead \"Bo Sbs88\"\nthrough a lookup \"Ada Sbs88\"",
+      "stackTrace": "Class.Tst_S88Lookups.names: line 113, column 1"
+    },
+    {
+      "name": "nothingThere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: account owner group false [FIELD_INTEGRITY_EXCEPTION | Owner ID: id value of incorrect type: <00G> | (OwnerId)]\ncustom owner group false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\ncase owner group false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\nlead owner group false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\ncase owner user false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\ntask owner group false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\naccount owner org false [FIELD_INTEGRITY_EXCEPTION | Owner ID: id value of incorrect type: 00D000000000001EAA | (OwnerId)]\nopportunity campaign false [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id: <701> | ()]\nopportunity pricebook false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\ncase parent false [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id: <500> | ()]\ncontact reports to false [INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY | insufficient access rights on cross-reference id: <003> | ()]\ntask who false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]\ntask what case false [INVALID_CROSS_REFERENCE_KEY | invalid cross reference id | ()]",
+      "stackTrace": "Class.Tst_S88Lookups.nothingThere: line 47, column 1"
+    },
+    {
+      "name": "numbers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: Sbs88 number 1.005 of 5 number 1.005\nSbs88 number 1.015 of 5 number 1.015\nSbs88 number -1.005 of 5 number -1.005\nSbs88 number 1.0049 of 5 number 1.0049\nSbs88 number 12.345678 of 5 number 12.345678\n1.005 in memory 1.005 2.505\n1.015 in memory 1.015 2.515\n-1.005 in memory -1.005 0.495\n1.0049 in memory 1.0049 2.5049\n12.345678 in memory 12.345678 13.845678\nread -1.005 0.495\nread 1.0049 2.5049\nread 1.005 2.505\nread 1.015 2.515\nread 12.345678 13.845678\nsum 14.365578\nwhere exact 1 rounded 0\namount 2.675\nrounds past the digits false [NUMBER_OUTSIDE_VALID_RANGE | Sb Num: value outside of valid range on numeric field: the number 999999.995 is too large; please enter a value with no more than 6 digits and 2 decimal places | (Sb_Num__c)]\nnegative past the digits false [NUMBER_OUTSIDE_VALID_RANGE | Sb Num: value outside of valid range on numeric field: the number -1000000 is too large; please enter a value with no more than 6 digits and 2 decimal places | (Sb_Num__c)]\nwhole past the digits false [NUMBER_OUTSIDE_VALID_RANGE | Sb Num: value outside of valid range on numeric field: the number 1234567.5 is too large; please enter a value with no more than 6 digits and 2 decimal places | (Sb_Num__c)]\nmost digits true\ncurrency past the digits false [NUMBER_OUTSIDE_VALID_RANGE | Annual Revenue: value outside of valid range on numeric field: the number 1234567890123456789.0 is too large; please enter a value with no more than 18 digits and 0 decimal places | (AnnualRevenue)]\nupdate past the digits false [NUMBER_OUTSIDE_VALID_RANGE | Sb Num: value outside of valid range on numeric field: the number 2000000 is too large; please enter a value with no more than 6 digits and 2 decimal places | (Sb_Num__c)]",
+      "stackTrace": "Class.Tst_S88Lookups.numbers: line 90, column 1"
+    }
+  ]
+}

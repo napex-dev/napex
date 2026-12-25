@@ -1,0 +1,29 @@
+{
+  "about": "currency, percent, date and picklist of an opportunity",
+  "records": {
+    "it": {
+      "apiName": "Opportunity",
+      "fields": {
+        "Name": "Sb",
+        "StageName": "Prospecting",
+        "CloseDate": "2026-01-31",
+        "Amount": 1000.5
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Opportunity.Amount",
+        "Opportunity.Probability",
+        "Opportunity.CloseDate",
+        "Opportunity.StageName",
+        "Opportunity.IsClosed",
+        "Opportunity.ExpectedRevenue",
+        "Opportunity.FiscalYear"
+      ]
+    }
+  }
+}

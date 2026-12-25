@@ -1,0 +1,27 @@
+{
+  "about": "a record type a permission set adds",
+  "records": {
+    "it": {
+      "apiName": "Sb_RtPick__c",
+      "fields": {
+        "Name": "Sb Typed",
+        "RecordTypeId": "@recordType:Sb_RtPick__c.Sb_RtFirst"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Sb_RtPick__c.Name"
+      ]
+    }
+  }
+}

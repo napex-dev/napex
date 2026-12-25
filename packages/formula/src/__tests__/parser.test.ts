@@ -189,7 +189,6 @@ describe('Parser', () => {
     });
 
     it('exponent is BELOW multiply: 2 * 3 ^ 4', () => {
-      // Salesforce-specific: ^ binds less tightly than *
       expect(parse('2 * 3 ^ 4')).toEqual({
         type: 'BinaryExpression',
         operator: '^',
@@ -204,7 +203,6 @@ describe('Parser', () => {
     });
 
     it('exponent is LEFT-associative: 2 ^ 3 ^ 2', () => {
-      // Salesforce-specific: NOT right-associative like math
       expect(parse('2 ^ 3 ^ 2')).toEqual({
         type: 'BinaryExpression',
         operator: '^',
@@ -219,7 +217,6 @@ describe('Parser', () => {
     });
 
     it('concat is same level as add: 1 + 2 & "x"', () => {
-      // Left-associative at same level means (1 + 2) & "x"
       expect(parse('1 + 2 & "x"')).toEqual({
         type: 'BinaryExpression',
         operator: '&',

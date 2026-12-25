@@ -3,6 +3,7 @@
 import { MAX_TEXT } from '../limits.ts';
 import { FormulaError } from '../evaluator/errors.ts';
 import { isDateOnly } from '../evaluator/coercion.ts';
+import { plainDecimal, significantDigits } from '../evaluator/decimal.ts';
 import type { SfTime } from '../evaluator/context.ts';
 
 export function caseSafeId(id: string): string {
@@ -22,12 +23,8 @@ export function caseSafeId(id: string): string {
 }
 
 export function formatNumber(n: number): string {
-  if (Number.isInteger(n)) return n.toString();
-  // Avoid scientific notation
-  const s = String(n);
-  if (!s.includes('e') && !s.includes('E')) return s;
-  // Handle scientific notation
-  return n.toPrecision(15).replace(/\.?0+$/, '');
+  if (significantDigits(n) > 15) throw new FormulaError('TEXT of a number with more than 15 significant digits');
+  return plainDecimal(n);
 }
 
 function padDate(n: number, width: number): string {
@@ -35,12 +32,10 @@ function padDate(n: number, width: number): string {
 }
 
 export function formatDateValue(d: Date): string {
-  // Four digits, so years below 1000 read back through DATEVALUE and DATETIMEVALUE
   const y = padDate(d.getUTCFullYear(), 4);
   const m = padDate(d.getUTCMonth() + 1, 2);
   const day = padDate(d.getUTCDate(), 2);
 
-  // Date-only values (not marked as DateTime and zero time parts) use short format
   if (isDateOnly(d)) {
     return `${y}-${m}-${day}`;
   }
@@ -65,7 +60,6 @@ export function htmlEncode(text: string): string {
 }
 
 export function htmlUrl(url: string, allowContact: boolean = false): string {
-  // A relative reference may only contain a colon after a path, query or fragment delimiter.
   const value = url.trim();
   for (const char of value) {
     const code = char.charCodeAt(0);
@@ -78,14 +72,9 @@ export function htmlUrl(url: string, allowContact: boolean = false): string {
   return htmlEncode(value);
 }
 
-/**
- * Length of `text.split(oldStr).join(newStr)` without building it. Counting stops once the result
- * is past `MAX_TEXT`, so the return value is only exact up to that point.
- */
 export function substitutedLength(text: string, oldStr: string, newStr: string): number {
   const growth = newStr.length - oldStr.length;
   if (growth <= 0) return text.length;
-  // An empty search splits between every code unit
   if (oldStr === '') return text.length + (text.length - 1) * growth;
   let size = text.length;
   for (let pos = text.indexOf(oldStr); pos !== -1 && size <= MAX_TEXT; pos = text.indexOf(oldStr, pos + oldStr.length)) {
@@ -108,18 +97,8 @@ export function unicodeEscape(ch: string): string {
   return '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0');
 }
 
-/**
- * Longest result `LPAD` / `RPAD` will build. The requested length comes straight from the formula
- * or a record field, so without a ceiling a value like `1e9` would try to allocate a gigabyte-scale
- * string and stall or kill the host process.
- */
 const MAX_PAD_LENGTH = 65_536;
 
-/**
- * Build the padding for `LPAD` / `RPAD`: `padStr` repeated and cut to exactly `needed` characters.
- * A blank pad string behaves like an omitted one (a single space) — the previous loop never made
- * progress on `''` and hung forever.
- */
 export function buildPad(padStr: string, needed: number): string {
   const unit = padStr === '' ? ' ' : padStr;
   return unit.repeat(Math.ceil(needed / unit.length)).substring(0, needed);

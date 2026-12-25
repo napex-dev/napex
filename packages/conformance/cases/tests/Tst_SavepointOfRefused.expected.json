@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "rolledBackAfterTheRefusal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: refused System.TypeException Savepoint does not exist in this context set in Sbjx point bad | (Sbjx after the refusal)",
+      "stackTrace": "Class.Tst_SavepointOfRefused.rolledBackAfterTheRefusal: line 38, column 1"
+    },
+    {
+      "name": "rolledBackInTheRetry",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: saved FIELD_CUSTOM_VALIDATION_EXCEPTION set in Sbjx point good, rolled back in Sbjx point bad, System.TypeException Savepoint does not exist in this context | (Sbjx in the retry, Sbjx point good)",
+      "stackTrace": "Class.Tst_SavepointOfRefused.rolledBackInTheRetry: line 20, column 1"
+    }
+  ]
+}

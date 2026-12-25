@@ -1,7 +1,4 @@
-// Records a real `napex test --all` and draws it as the animated terminal of the README and the website: `npm run demo -- <project>`.
-// The lines appear at the moments they were printed, so the animation is as fast as the run. The published one is of
-// https://github.com/SalesforceFoundation/NPSP, whose .napexrc names the five packages it depends on and three folders under unpackaged/
-// (pre/account_record_types, pre/opportunity_record_types and config/core_instrumentation_mock_classes) as --source.
+// Records a real `napex test --all` and draws it as the animated terminal of the README and website: `npm run demo -- <project>`.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -14,7 +11,6 @@ if (!project) {
   process.exit(2);
 }
 
-/** Each printed line, with the milliseconds since the start. */
 function record() {
   return new Promise((done, failed) => {
     const lines = [];
@@ -30,10 +26,10 @@ function record() {
   });
 }
 
-await record(); // Fills the parse cache, as a second run on anyone's machine has it.
+await record();
 const lines = await record();
 const found = lines.findIndex((line) => line.text.startsWith(" top gaps"));
-if (found > 0) lines.splice(found); // The summary is the last thing on the screen.
+if (found > 0) lines.splice(found);
 
 const COMMAND = "napex test --all";
 const ROWS = 17, LINE = 23, SIZE = 14, WIDTH = 860, BAR = 44, PAD = 24;
@@ -41,11 +37,9 @@ const HEIGHT = BAR + PAD * 2 + ROWS * LINE;
 const TYPE_AT = 700, TYPED = TYPE_AT + 1100, RUN = TYPED + 350, HOLD = 6500;
 const total = RUN + lines.at(-1).at + HOLD;
 const pct = (ms) => `${((100 * ms) / total).toFixed(3)}%`;
-/** A longer line wraps, as in a terminal of this width. */
 const COLUMNS = /.{1,94}/g;
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
-/** A line's text with the colours the terminal gives it. */
 function paint(text) {
   const mark = text.match(/^( )([✓✗◆○])( \S+)(.*)$/);
   if (mark) {
@@ -62,11 +56,10 @@ const y = (row) => BAR + PAD + row * LINE + SIZE;
 const css = [];
 const body = rows.map((row, i) => {
   if (!i || !row.text) return "";
-  if (i >= ROWS) return `<text x="${PAD}" y="${y(i)}">${paint(row.text)}</text>`; // The scroll reveals it.
+  if (i >= ROWS) return `<text x="${PAD}" y="${y(i)}">${paint(row.text)}</text>`;
   css.push(`@keyframes l${i}{0%{opacity:0}${pct(row.at)}{opacity:1}}.l${i}{animation-name:l${i}}`);
   return `<text class="l l${i}" x="${PAD}" y="${y(i)}">${paint(row.text)}</text>`;
 });
-// The view follows the last line, as a terminal does.
 const steps = new Map();
 rows.forEach((row, i) => i >= ROWS && steps.set(pct(Math.round(row.at / 30) * 30), -(i - ROWS + 1) * LINE));
 const scroll = [...steps].map(([at, by]) => `${at}{transform:translateY(${by}px)}`);
@@ -103,7 +96,6 @@ mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, svg);
 console.log(`${out}  ${(svg.length / 1024).toFixed(1)} KB, ${(total / 1000).toFixed(1)} s a loop`);
 
-// The website draws the same run itself: when each class was done, and what it counted.
 const classes = lines.flatMap(({ at, text }) => {
   const line = text.match(/^ [✓✗◆] (\S+)  (\d+) pass · (\d+) fail · (\d+) not implemented  (.+)$/);
   return line ? [[Math.round(at), line[1], +line[2], +line[3], +line[4], line[5]]] : [];

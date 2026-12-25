@@ -1,0 +1,15 @@
+{
+  "about": "createRecord of a custom object",
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Sb_Trig__c",
+        "fields": {
+          "Code__c": "c",
+          "Note__c": "n"
+        }
+      }
+    }
+  }
+}

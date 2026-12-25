@@ -1,0 +1,36 @@
+{
+  "about": "a compound name and its parts, and a parent with a name",
+  "records": {
+    "account": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb Holder",
+        "AnnualRevenue": 5000
+      }
+    },
+    "it": {
+      "apiName": "Contact",
+      "fields": {
+        "Salutation": "Mr.",
+        "FirstName": "Ada",
+        "LastName": "Sb",
+        "AccountId": "@account"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Contact.Name",
+        "Contact.Salutation",
+        "Contact.FirstName",
+        "Contact.LastName",
+        "Contact.Account.Name",
+        "Contact.Account.AnnualRevenue",
+        "Contact.MailingAddress"
+      ]
+    }
+  }
+}

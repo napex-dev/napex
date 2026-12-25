@@ -1,0 +1,10 @@
+{
+  "about": "a dependent picklist of a record type that lists some values",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getPicklistValues",
+    "args": {
+      "recordTypeId": "@recordType:Sb_UiData__c.Sb_UiSome",
+      "fieldApiName": "Sb_UiData__c.Model__c"
+    }
+  }
+}

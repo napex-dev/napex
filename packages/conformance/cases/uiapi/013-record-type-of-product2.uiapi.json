@@ -1,0 +1,20 @@
+{
+  "about": "the record type getRecord answers for a Product2 without one",
+  "records": {
+    "it": {
+      "apiName": "Product2",
+      "fields": {
+        "Name": "Sb One"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Product2.Id"
+      ]
+    }
+  }
+}

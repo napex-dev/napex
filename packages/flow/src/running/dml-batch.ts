@@ -1,0 +1,40 @@
+// Flow runner: what the DML elements share: the batch that saves the rows of every interview waiting at the element in one statement, and Update and Delete Records of a variable's records.
+
+import { childText, hasChild, type FlowElement } from '@napex/schema';
+import type { ApexObject } from '@napex/apex-model';
+import type { Statement } from './host.ts';
+import { recordsIn } from '../resources/collections.ts';
+import type { Batch, Build, Element, Entry } from './compiled.ts';
+import { faulting, type Doing } from './fault.ts';
+import { flowGap } from './gap.ts';
+import { compileRead } from '../resources/references.ts';
+
+export function dmlBatch(element: string, statement: Statement, doing: Doing | undefined, saved?: (entries: Entry<ApexObject[]>[]) => void): Batch<ApexObject[]> {
+  return {
+    perform(entries) {
+      const first = entries[0]!.frame;
+      faulting(entries, element, doing, (saving) => first.host.save(statement, saving.flatMap((e) => e.request)));
+      saved?.(entries.filter((e) => !e.fault));
+    },
+  };
+}
+
+export function compileVariableDml(b: Build, el: FlowElement, spec: { statement: 'update' | 'delete'; label: string; unbuilt: string[] }): Element {
+  const input = childText(el.node, 'inputReference');
+  const unbuilt = spec.unbuilt.find((tag) => hasChild(el.node, tag)) ?? (/^\$record/i.test(input ?? '$record') ? 'inputReference ' + (input ?? 'none') : undefined);
+  const read = input && !unbuilt ? compileRead(b, el.name, input) : undefined;
+  const next = b.link(el.node);
+  const batch = dmlBatch(el.name, spec.statement, undefined);
+  return {
+    name: el.name,
+    run(fr) {
+      if (unbuilt || !read) throw flowGap(fr, el.name, `${spec.label} with ${unbuilt ?? 'no inputReference'}`);
+      const rows = recordsIn(read(fr));
+      if (!rows.length) {
+        if (spec.statement === 'update') return next();
+        throw flowGap(fr, el.name, `${spec.label} of no record`);
+      }
+      return { batch, request: rows, then: next() };
+    },
+  };
+}

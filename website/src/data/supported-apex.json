@@ -1,0 +1,4390 @@
+{
+ "objects": 1439,
+ "namespaces": [
+  {
+   "name": "ApexPages",
+   "classes": [
+    {
+     "name": "Action",
+     "runs": [
+      "getExpression",
+      "invoke"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Component",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "IdeaStandardController",
+     "runs": [],
+     "missing": [
+      "getCommentList"
+     ],
+     "built": false
+    },
+    {
+     "name": "IdeaStandardSetController",
+     "runs": [],
+     "missing": [
+      "getIdeaList"
+     ],
+     "built": false
+    },
+    {
+     "name": "KnowledgeArticleVersionStandardController",
+     "runs": [],
+     "missing": [
+      "getSourceId",
+      "setDataCategory"
+     ],
+     "built": false
+    },
+    {
+     "name": "Message",
+     "runs": [
+      "getComponentLabel",
+      "getDetail",
+      "getSeverity",
+      "getSummary"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Severity",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "StandardController",
+     "runs": [
+      "addFields",
+      "cancel",
+      "edit",
+      "getId",
+      "getRecord",
+      "save",
+      "view"
+     ],
+     "missing": [
+      "delete",
+      "reset"
+     ],
+     "built": true
+    },
+    {
+     "name": "StandardSetController",
+     "runs": [
+      "cancel",
+      "first",
+      "getFilterId",
+      "getHasNext",
+      "getHasPrevious",
+      "getPageNumber",
+      "getPageSize",
+      "getRecords",
+      "getResultSize",
+      "getSelected",
+      "last",
+      "next",
+      "previous",
+      "save",
+      "setPageSize",
+      "setSelected",
+      "setpageNumber"
+     ],
+     "missing": [
+      "getCompleteResult",
+      "getListViewOptions",
+      "getRecord",
+      "setFilterID"
+     ],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Approval",
+   "classes": [
+    {
+     "name": "LockResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "ProcessRequest",
+     "runs": [],
+     "missing": [
+      "getComments",
+      "getNextApproverIds",
+      "setComments",
+      "setNextApproverIds"
+     ],
+     "built": false
+    },
+    {
+     "name": "ProcessResult",
+     "runs": [
+      "getEntityId",
+      "getErrors",
+      "getInstanceId",
+      "getInstanceStatus",
+      "getNewWorkitemIds",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "ProcessSubmitRequest",
+     "runs": [],
+     "missing": [
+      "getObjectId",
+      "getProcessDefinitionNameOrId",
+      "getSkipEntryCriteria",
+      "getSubmitterId",
+      "setObjectId",
+      "setProcessDefinitionNameOrId",
+      "setSkipEntryCriteria",
+      "setSubmitterId"
+     ],
+     "built": false
+    },
+    {
+     "name": "ProcessWorkitemRequest",
+     "runs": [],
+     "missing": [
+      "getAction",
+      "getWorkitemId",
+      "setAction",
+      "setWorkitemId"
+     ],
+     "built": false
+    },
+    {
+     "name": "UnlockResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Auth",
+   "classes": [
+    {
+     "name": "AuthConfiguration",
+     "runs": [],
+     "missing": [
+      "getAllowInternalUserLoginEnabled",
+      "getAuthConfig",
+      "getAuthConfigProviders",
+      "getAuthProviderSsoDomainUrl",
+      "getAuthProviderSsoUrl",
+      "getAuthProviders",
+      "getBackgroundColor",
+      "getCertificateLoginEnabled",
+      "getCertificateLoginUrl",
+      "getDefaultProfileForRegistration",
+      "getFooterText",
+      "getForgotPasswordUrl",
+      "getHeadlessForgotPasswordEnabled",
+      "getHeadlessFrgtPswEnabled",
+      "getHeadlessPasswordlessLoginEnabled",
+      "getHeadlessRegistrationEnabled",
+      "getLoginRightFrameUrl",
+      "getLogoUrl",
+      "getSamlProviders",
+      "getSamlSsoUrl",
+      "getSelfRegistrationEnabled",
+      "getSelfRegistrationUrl",
+      "getStartUrl",
+      "getUsernamePasswordEnabled",
+      "isCommunityUsingSiteAsContainer"
+     ],
+     "built": false
+    },
+    {
+     "name": "AuthProviderCallbackState",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "AuthProviderPlugin",
+     "runs": [],
+     "missing": [
+      "getCustomMetadataType",
+      "getUserInfo",
+      "handleCallback",
+      "initiate"
+     ],
+     "built": false
+    },
+    {
+     "name": "AuthProviderPluginClass",
+     "runs": [],
+     "missing": [
+      "getCustomMetadataType",
+      "getUserInfo",
+      "handleCallback",
+      "initiate",
+      "refresh"
+     ],
+     "built": false
+    },
+    {
+     "name": "AuthProviderTokenResponse",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "AuthToken",
+     "runs": [],
+     "missing": [
+      "getAccessToken",
+      "getAccessTokenMap",
+      "refreshAccessToken",
+      "revokeAccess"
+     ],
+     "built": false
+    },
+    {
+     "name": "CommunitiesUtil",
+     "runs": [],
+     "missing": [
+      "getLogoutUrl",
+      "getUserDisplayName",
+      "isGuestUser",
+      "isInternalUser"
+     ],
+     "built": false
+    },
+    {
+     "name": "ConfigurableSelfRegHandler",
+     "runs": [],
+     "missing": [
+      "createUser"
+     ],
+     "built": false
+    },
+    {
+     "name": "ConfirmUserRegistrationHandler",
+     "runs": [],
+     "missing": [
+      "confirmUser"
+     ],
+     "built": false
+    },
+    {
+     "name": "ConnectedAppPlugin",
+     "runs": [],
+     "missing": [
+      "authorize",
+      "customAttributes",
+      "modifySAMLResponse",
+      "refresh"
+     ],
+     "built": false
+    },
+    {
+     "name": "CustomOneTimePasswordDeliveryHandler",
+     "runs": [],
+     "missing": [
+      "sendOneTimePassword"
+     ],
+     "built": false
+    },
+    {
+     "name": "CustomOneTimePasswordDeliveryResult",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "ExternalClientAppOauthHandler",
+     "runs": [],
+     "missing": [
+      "authorize",
+      "customAttributes",
+      "refresh"
+     ],
+     "built": false
+    },
+    {
+     "name": "GeneratedUserData",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "HeadlessSelfRegistrationHandler",
+     "runs": [],
+     "missing": [
+      "createUser"
+     ],
+     "built": false
+    },
+    {
+     "name": "HeadlessUserDiscoveryHandler",
+     "runs": [],
+     "missing": [
+      "discoverUserFromLoginHint"
+     ],
+     "built": false
+    },
+    {
+     "name": "HeadlessUserDiscoveryResponse",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "HttpCalloutMockUtil",
+     "runs": [],
+     "missing": [
+      "setHttpMock"
+     ],
+     "built": false
+    },
+    {
+     "name": "IntegratingAppType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "InvocationContext",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "JsonValueOutput",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "JWS",
+     "runs": [
+      "getCompactSerialization"
+     ],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "JWT",
+     "runs": [
+      "getAdditionalClaims",
+      "getAud",
+      "getIss",
+      "getSub",
+      "getValidityLength",
+      "setAdditionalClaims",
+      "setAud",
+      "setIss",
+      "setSub",
+      "setValidityLength",
+      "toJSONString"
+     ],
+     "missing": [
+      "clone",
+      "getNbfClockSkew",
+      "setNbfClockSkew"
+     ],
+     "built": true
+    },
+    {
+     "name": "JWTBearerTokenExchange",
+     "runs": [
+      "getAccessToken",
+      "getGrantType"
+     ],
+     "missing": [
+      "clone",
+      "getHttpResponse",
+      "getJWS",
+      "getTokenEndpoint",
+      "setGrantType",
+      "setJWS",
+      "setTokenEndpoint"
+     ],
+     "built": true
+    },
+    {
+     "name": "JWTUtil",
+     "runs": [],
+     "missing": [
+      "generateDPoPProofForToken",
+      "parseJWTFromStringWithoutValidation",
+      "validateJWTWithCert",
+      "validateJWTWithKey",
+      "validateJWTWithKeysEndpoint"
+     ],
+     "built": false
+    },
+    {
+     "name": "LightningLoginEligibility",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "LoginDiscoveryHandler",
+     "runs": [],
+     "missing": [
+      "login"
+     ],
+     "built": false
+    },
+    {
+     "name": "LoginDiscoveryMethod",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "MyDomainLoginDiscoveryHandler",
+     "runs": [],
+     "missing": [
+      "login"
+     ],
+     "built": false
+    },
+    {
+     "name": "Oauth2TokenExchangeHandler",
+     "runs": [],
+     "missing": [
+      "getUserForTokenSubject",
+      "validateIncomingToken"
+     ],
+     "built": false
+    },
+    {
+     "name": "OAuth2TokenExchangeType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "OAuthRefreshResult",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "OauthToken",
+     "runs": [],
+     "missing": [
+      "revokeToken"
+     ],
+     "built": false
+    },
+    {
+     "name": "OauthTokenType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "RegistrationHandler",
+     "runs": [],
+     "missing": [
+      "createUser",
+      "updateUser"
+     ],
+     "built": false
+    },
+    {
+     "name": "SamlJitHandler",
+     "runs": [],
+     "missing": [
+      "createUser",
+      "updateUser"
+     ],
+     "built": false
+    },
+    {
+     "name": "SessionLevel",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "SessionManagement",
+     "runs": [],
+     "missing": [
+      "finishLoginDiscovery",
+      "finishLoginFlow",
+      "generateVerificationUrl",
+      "getCurrentSession",
+      "getLightningLoginEligibility",
+      "getQrCode",
+      "getRequiredSessionLevelForProfile",
+      "ignoreForConcurrentSessionLimit",
+      "inOrgNetworkRange",
+      "isIpAllowedForProfile",
+      "setSessionLevel",
+      "validateTotpTokenForKey",
+      "validateTotpTokenForUser",
+      "verifyDeviceFlow"
+     ],
+     "built": false
+    },
+    {
+     "name": "Test",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "TokenValidationResult",
+     "runs": [],
+     "missing": [
+      "getCustomErrorMessage",
+      "getData",
+      "getToken",
+      "getTokenType",
+      "getUserData"
+     ],
+     "built": false
+    },
+    {
+     "name": "UserData",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "VerificationAction",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "VerificationMethod",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "VerificationPolicy",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "VerificationResult",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    }
+   ]
+  },
+  {
+   "name": "Cache",
+   "classes": [
+    {
+     "name": "CacheBuilder",
+     "runs": [],
+     "missing": [
+      "doLoad"
+     ],
+     "built": false
+    },
+    {
+     "name": "Org",
+     "runs": [
+      "contains",
+      "get",
+      "getPartition",
+      "put",
+      "remove"
+     ],
+     "missing": [
+      "getAvgGetSize",
+      "getAvgGetTime",
+      "getAvgValueSize",
+      "getCapacity",
+      "getKeys",
+      "getMaxGetSize",
+      "getMaxGetTime",
+      "getMaxValueSize",
+      "getMissRate",
+      "getName",
+      "getNumKeys"
+     ],
+     "built": true
+    },
+    {
+     "name": "OrgPartition",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Partition",
+     "runs": [
+      "contains",
+      "createFullyQualifiedKey",
+      "createFullyQualifiedPartition",
+      "get",
+      "getCapacity",
+      "getKeys",
+      "getName",
+      "isAvailable",
+      "put",
+      "remove"
+     ],
+     "missing": [
+      "getAvgGetSize",
+      "getAvgGetTime",
+      "getAvgValueSize",
+      "getMaxGetSize",
+      "getMaxGetTime",
+      "getMaxValueSize",
+      "getMissRate",
+      "getNumKeys",
+      "validateCacheBuilder",
+      "validateKey",
+      "validateKeyValue",
+      "validateKeys",
+      "validatePartitionName"
+     ],
+     "built": true
+    },
+    {
+     "name": "Session",
+     "runs": [
+      "contains",
+      "get",
+      "getPartition",
+      "isAvailable",
+      "put",
+      "remove"
+     ],
+     "missing": [
+      "getAvgGetSize",
+      "getAvgGetTime",
+      "getAvgValueSize",
+      "getCapacity",
+      "getKeys",
+      "getMaxGetSize",
+      "getMaxGetTime",
+      "getMaxValueSize",
+      "getMissRate",
+      "getName",
+      "getNumKeys"
+     ],
+     "built": true
+    },
+    {
+     "name": "SessionPartition",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Visibility",
+     "runs": [],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Compression",
+   "classes": [
+    {
+     "name": "Level",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "Method",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "ZipEntry",
+     "runs": [
+      "getComment",
+      "getCompressedSize",
+      "getLastModifiedTime",
+      "getName",
+      "getUncompressedSize"
+     ],
+     "missing": [
+      "equals",
+      "getContent",
+      "getCrc",
+      "getMethod",
+      "hashcode",
+      "setComment",
+      "setContent",
+      "setLastModifiedTime",
+      "setMethod",
+      "toString"
+     ],
+     "built": true
+    },
+    {
+     "name": "ZipReader",
+     "runs": [
+      "extract",
+      "getEntries",
+      "getEntriesMap",
+      "getEntry"
+     ],
+     "missing": [
+      "getEntryNames"
+     ],
+     "built": true
+    },
+    {
+     "name": "ZipWriter",
+     "runs": [
+      "addEntry",
+      "getArchive"
+     ],
+     "missing": [
+      "getEntries",
+      "getEntry",
+      "getEntryNames",
+      "getLevel",
+      "getMethod",
+      "removeEntry",
+      "setLevel",
+      "setMethod"
+     ],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Database",
+   "classes": [
+    {
+     "name": "Batchable",
+     "runs": [
+      "execute",
+      "finish",
+      "start"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "BatchableContext",
+     "runs": [
+      "getChildJobId",
+      "getJobId"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Cursor",
+     "runs": [
+      "fetch",
+      "getNumRecords"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "CursorFetchResult",
+     "runs": [
+      "getNextIndex",
+      "getRecords"
+     ],
+     "missing": [
+      "getNumDeletedRecords",
+      "isDone"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeletedRecord",
+     "runs": [],
+     "missing": [
+      "getDeletedDate",
+      "getId"
+     ],
+     "built": false
+    },
+    {
+     "name": "DeleteResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DMLOptions",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DmlOptions.AssignmentRuleHeader",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DMLOptions.DuplicateRuleHeader",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DmlOptions.EmailHeader",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DuplicateError",
+     "runs": [
+      "getDuplicateResult"
+     ],
+     "missing": [
+      "getFields",
+      "getMessage",
+      "getStatusCode"
+     ],
+     "built": true
+    },
+    {
+     "name": "EmptyRecycleBinResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Error",
+     "runs": [
+      "getFields",
+      "getMessage",
+      "getStatusCode"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "GetDeletedResult",
+     "runs": [],
+     "missing": [
+      "getDeletedRecords",
+      "getEarliestDateAvailable",
+      "getLatestDateCovered"
+     ],
+     "built": false
+    },
+    {
+     "name": "GetUpdatedResult",
+     "runs": [],
+     "missing": [
+      "getIds",
+      "getLatestDateCovered"
+     ],
+     "built": false
+    },
+    {
+     "name": "LeadConvert",
+     "runs": [
+      "getAccountId",
+      "getContactId",
+      "getConvertedStatus",
+      "getLeadID",
+      "getOpportunityId",
+      "getOpportunityName",
+      "getOwnerID",
+      "isDoNotCreateOpportunity",
+      "isSendNotificationEmail",
+      "setAccountId",
+      "setContactId",
+      "setConvertedStatus",
+      "setDoNotCreateOpportunity",
+      "setLeadId",
+      "setOpportunityId",
+      "setOpportunityName",
+      "setOwnerId",
+      "setSendNotificationEmail"
+     ],
+     "missing": [
+      "getRelatedPersonAccountId",
+      "getRelatedPersonAccountRecord",
+      "isOverWriteLeadSource",
+      "setOverwriteLeadSource",
+      "setRelatedPersonAccountId"
+     ],
+     "built": true
+    },
+    {
+     "name": "LeadConvertResult",
+     "runs": [
+      "getAccountId",
+      "getContactId",
+      "getErrors",
+      "getLeadId",
+      "getOpportunityId",
+      "getRelatedPersonAccountId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "MergeResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "getMergedRecordIds",
+      "getUpdatedRelatedIds",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "PaginationCursor",
+     "runs": [
+      "fetchPage",
+      "getNumRecords"
+     ],
+     "missing": [
+      "fetchDeleted"
+     ],
+     "built": true
+    },
+    {
+     "name": "QueryLocator",
+     "runs": [
+      "getQuery",
+      "iterator"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "QueryLocatorIterator",
+     "runs": [
+      "hasNext",
+      "next"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "QueryOptions",
+     "runs": [],
+     "missing": [
+      "builder",
+      "getDataspace",
+      "getExplicitNamespace",
+      "getHonorEmptyStrings"
+     ],
+     "built": false
+    },
+    {
+     "name": "QueryOptionsBuilder",
+     "runs": [],
+     "missing": [
+      "build",
+      "withDataspace",
+      "withExplicitNamespace",
+      "withHonorEmptyStrings"
+     ],
+     "built": false
+    },
+    {
+     "name": "SaveResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "UndeleteResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "UpsertResult",
+     "runs": [
+      "getErrors",
+      "getId",
+      "isCreated",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Datacloud",
+   "classes": [
+    {
+     "name": "AdditionalInformationMap",
+     "runs": [],
+     "missing": [
+      "getName",
+      "getValue"
+     ],
+     "built": false
+    },
+    {
+     "name": "DuplicateResult",
+     "runs": [
+      "getDuplicateRule",
+      "getErrorMessage",
+      "getMatchResults",
+      "isAllowSave"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FieldDiff",
+     "runs": [],
+     "missing": [
+      "getDifference",
+      "getName"
+     ],
+     "built": false
+    },
+    {
+     "name": "FindDuplicates",
+     "runs": [
+      "findDuplicates"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FindDuplicatesByIds",
+     "runs": [
+      "findDuplicatesByIds"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FindDuplicatesResult",
+     "runs": [
+      "getDuplicateResults",
+      "getErrors",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "MatchRecord",
+     "runs": [
+      "getMatchConfidence",
+      "getRecord"
+     ],
+     "missing": [
+      "getAdditionalInformation",
+      "getFieldDiffs"
+     ],
+     "built": true
+    },
+    {
+     "name": "MatchResult",
+     "runs": [
+      "getEntityType",
+      "getMatchRecords",
+      "getRule",
+      "getSize",
+      "isSuccess"
+     ],
+     "missing": [
+      "getErrors",
+      "getMatchEngine"
+     ],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Dom",
+   "classes": [
+    {
+     "name": "Document",
+     "runs": [
+      "createRootElement",
+      "getRootElement",
+      "load",
+      "toXmlString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "XmlNode",
+     "runs": [
+      "addChildElement",
+      "addTextNode",
+      "getAttribute",
+      "getAttributeCount",
+      "getAttributeKeyAt",
+      "getAttributeValue",
+      "getChildElement",
+      "getChildElements",
+      "getChildren",
+      "getName",
+      "getNamespace",
+      "getNodeType",
+      "getParent",
+      "getText",
+      "setAttribute"
+     ],
+     "missing": [
+      "addCommentNode",
+      "getAttributeKeyNsAt",
+      "getAttributeValueNs",
+      "getNamespaceFor",
+      "getPrefixFor",
+      "insertBefore",
+      "removeAttribute",
+      "removeChild",
+      "setAttributeNs",
+      "setNamespace"
+     ],
+     "built": true
+    },
+    {
+     "name": "XmlNodeType",
+     "runs": [],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "EventBus",
+   "classes": [
+    {
+     "name": "ChangeEventHeader",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "EventPublishFailureCallback",
+     "runs": [],
+     "missing": [
+      "onFailure"
+     ],
+     "built": false
+    },
+    {
+     "name": "EventPublishSuccessCallback",
+     "runs": [],
+     "missing": [
+      "onSuccess"
+     ],
+     "built": false
+    },
+    {
+     "name": "FailureResult",
+     "runs": [],
+     "missing": [
+      "getEventUuids"
+     ],
+     "built": false
+    },
+    {
+     "name": "SuccessResult",
+     "runs": [],
+     "missing": [
+      "getEventUuids"
+     ],
+     "built": false
+    },
+    {
+     "name": "TestBroker",
+     "runs": [
+      "deliver"
+     ],
+     "missing": [
+      "fail"
+     ],
+     "built": true
+    },
+    {
+     "name": "TriggerContext",
+     "runs": [],
+     "missing": [
+      "currentContext",
+      "getResumeCheckpoint",
+      "setResumeCheckpoint"
+     ],
+     "built": false
+    }
+   ]
+  },
+  {
+   "name": "Flow",
+   "classes": [
+    {
+     "name": "Interview",
+     "runs": [
+      "createInterview",
+      "getVariableValue",
+      "start"
+     ],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "FormulaEval",
+   "classes": [
+    {
+     "name": "FormulaBuilder",
+     "runs": [
+      "build",
+      "parseAsTemplate",
+      "withFormula",
+      "withGlobalVariables",
+      "withReturnType",
+      "withType"
+     ],
+     "missing": [
+      "treatNumericNullAsZero"
+     ],
+     "built": true
+    },
+    {
+     "name": "FormulaGlobal",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FormulaInstance",
+     "runs": [
+      "evaluate",
+      "getReferencedFields"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FormulaReturnType",
+     "runs": [],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Invocable",
+   "classes": [
+    {
+     "name": "Action",
+     "runs": [
+      "addInvocation",
+      "clearInvocations",
+      "createCustomAction",
+      "invoke",
+      "setInvocationParameter",
+      "setInvocations"
+     ],
+     "missing": [
+      "clone",
+      "createStandardAction",
+      "getDescribe",
+      "getName",
+      "getNamespace",
+      "getType",
+      "getVersion",
+      "isStandard"
+     ],
+     "built": true
+    },
+    {
+     "name": "Action.AdditionalAttribute",
+     "runs": [],
+     "missing": [
+      "getApexClass",
+      "getDataType",
+      "getIsCollection",
+      "getName",
+      "getValue",
+      "getValueAsBooleanList",
+      "getValueAsDateList",
+      "getValueAsDoubleList",
+      "getValueAsIntegerList",
+      "getValueAsList",
+      "getValueAsLongList",
+      "getValueAsStringList"
+     ],
+     "built": false
+    },
+    {
+     "name": "Action.DescribeResult",
+     "runs": [],
+     "missing": [
+      "getAction",
+      "getAllowsTransactionControl",
+      "getCapabilityTypes",
+      "getCategory",
+      "getConfigurationEditor",
+      "getDescription",
+      "getGenericTypes",
+      "getHasCallout",
+      "getHasSystemGeneratedOutput",
+      "getIconId",
+      "getIconName",
+      "getInputs",
+      "getLabel",
+      "getMethodDescription",
+      "getMethodLabel",
+      "getMethodName",
+      "getName",
+      "getOutputs",
+      "getTargetEntityName",
+      "getType"
+     ],
+     "built": false
+    },
+    {
+     "name": "Action.Error",
+     "runs": [
+      "getCode",
+      "getMessage"
+     ],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "Action.GenericType",
+     "runs": [],
+     "missing": [
+      "getDescription",
+      "getLabel",
+      "getName",
+      "getSuperType"
+     ],
+     "built": false
+    },
+    {
+     "name": "Action.InputParameter",
+     "runs": [],
+     "missing": [
+      "getAdditionalAttributes",
+      "getApexClass",
+      "getByteLength",
+      "getConfiguration",
+      "getDefaultValue",
+      "getDescription",
+      "getLabel",
+      "getMaxOccurs",
+      "getName",
+      "getPicklistValues",
+      "getPlaceholderText",
+      "getRequired",
+      "getSObjectType",
+      "getSetupReferenceType",
+      "getToolingType",
+      "getType"
+     ],
+     "built": false
+    },
+    {
+     "name": "Action.OutputParameter",
+     "runs": [],
+     "missing": [
+      "getAdditionalAttributes",
+      "getApexClass",
+      "getDescription",
+      "getLabel",
+      "getMaxOccurs",
+      "getName",
+      "getPicklistValues",
+      "getSObjectType",
+      "getType"
+     ],
+     "built": false
+    },
+    {
+     "name": "Action.PicklistValue",
+     "runs": [],
+     "missing": [
+      "getActive",
+      "getDefaultValue",
+      "getLabel",
+      "getValidFor",
+      "getValue"
+     ],
+     "built": false
+    },
+    {
+     "name": "Action.Result",
+     "runs": [
+      "getErrors",
+      "getOutputParameters",
+      "isSuccess"
+     ],
+     "missing": [
+      "clone",
+      "getAction",
+      "getInvocationParameters"
+     ],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Messaging",
+   "classes": [
+    {
+     "name": "ActionableNotification",
+     "runs": [],
+     "missing": [
+      "getActionIdentifier",
+      "getNotificationTypeId",
+      "getRecipientId",
+      "getSenderId",
+      "getTargetId",
+      "getTargetPageRef"
+     ],
+     "built": false
+    },
+    {
+     "name": "ActionableNotification.Builder",
+     "runs": [],
+     "missing": [
+      "build",
+      "withActionIdentifier",
+      "withNotificationTypeId",
+      "withRecipientId",
+      "withSenderId",
+      "withTargetId",
+      "withTargetPageRef"
+     ],
+     "built": false
+    },
+    {
+     "name": "ActionError",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "ActionResult",
+     "runs": [],
+     "missing": [
+      "getErrorCode",
+      "getMessage",
+      "isSuccess"
+     ],
+     "built": false
+    },
+    {
+     "name": "ActionResult.Builder",
+     "runs": [],
+     "missing": [
+      "build",
+      "withErrorCode",
+      "withMessage",
+      "withSuccess"
+     ],
+     "built": false
+    },
+    {
+     "name": "AttachmentRetrievalOption",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "CustomNotification",
+     "runs": [],
+     "missing": [
+      "send",
+      "setBody",
+      "setNotificationTypeId",
+      "setSenderId",
+      "setTargetId",
+      "setTargetPageRef",
+      "setTitle"
+     ],
+     "built": false
+    },
+    {
+     "name": "Email",
+     "runs": [],
+     "missing": [
+      "setBccSender",
+      "setReplyTo",
+      "setSaveAsActivity",
+      "setSenderDisplayName",
+      "setTemplateID",
+      "setUseSignature"
+     ],
+     "built": false
+    },
+    {
+     "name": "EmailFileAttachment",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "InboundEmail",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "InboundEmail.AuthenticationResult",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "InboundEmail.AuthenticationResultField",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "InboundEmail.BinaryAttachment",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "InboundEmail.Header",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "InboundEmail.TextAttachment",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "InboundEmailResult",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "InboundEnvelope",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "MassEmailMessage",
+     "runs": [],
+     "missing": [
+      "setDescription",
+      "setTargetObjectIds",
+      "setWhatIds"
+     ],
+     "built": false
+    },
+    {
+     "name": "NotificationActionHandler",
+     "runs": [],
+     "missing": [
+      "executeAction"
+     ],
+     "built": false
+    },
+    {
+     "name": "PushNotification",
+     "runs": [],
+     "missing": [
+      "send",
+      "setPayload",
+      "setTtl"
+     ],
+     "built": false
+    },
+    {
+     "name": "PushNotificationPayload",
+     "runs": [],
+     "missing": [
+      "apple"
+     ],
+     "built": false
+    },
+    {
+     "name": "RenderEmailTemplateBodyResult",
+     "runs": [],
+     "missing": [
+      "getErrors",
+      "getMergedBody",
+      "getSuccess"
+     ],
+     "built": false
+    },
+    {
+     "name": "RenderEmailTemplateError",
+     "runs": [],
+     "missing": [
+      "getFieldName",
+      "getMessage",
+      "getOffset",
+      "getStatusCode"
+     ],
+     "built": false
+    },
+    {
+     "name": "SendEmailError",
+     "runs": [
+      "getFields",
+      "getMessage",
+      "getStatusCode",
+      "getTargetObjectId"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SendEmailResult",
+     "runs": [
+      "getErrors",
+      "isSuccess"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SingleEmailMessage",
+     "runs": [
+      "setBccAddresses",
+      "setCcAddresses",
+      "setCharset",
+      "setHtmlBody",
+      "setOrgWideEmailAddressId",
+      "setPlainTextBody",
+      "setSubject",
+      "setTargetObjectId",
+      "setTemplateId",
+      "setToAddresses",
+      "setTreatTargetObjectAsRecipient",
+      "setWhatId"
+     ],
+     "missing": [
+      "getCustomHeaders",
+      "getOneClickPost",
+      "getTemplateName",
+      "setCustomHeaders",
+      "setDocumentAttachments",
+      "setEntityAttachments",
+      "setFileAttachments",
+      "setInReplyTo",
+      "setOneClickPost",
+      "setOptOutPolicy",
+      "setReferences",
+      "setTreatBodiesAsTemplate",
+      "setUnsubscribeComment",
+      "setUnsubscribeUrls"
+     ],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "Metadata",
+   "classes": [
+    {
+     "name": "AnalyticsCloudComponentLayoutItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "ConsoleComponent",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "Container",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "CustomConsoleComponents",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "CustomMetadata",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "CustomMetadataValue",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeployCallback",
+     "runs": [
+      "handleResult"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DeployCallbackContext",
+     "runs": [
+      "getCallbackJobId"
+     ],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeployContainer",
+     "runs": [
+      "addMetadata",
+      "getMetadata"
+     ],
+     "missing": [
+      "clone",
+      "removeMetadata",
+      "removeMetadataByFullName"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeployDetails",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeployMessage",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeployProblemType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "DeployResult",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "DeployStatus",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FeedItemTypeEnum",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "FeedLayout",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "FeedLayoutComponent",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "FeedLayoutComponentType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "FeedLayoutFilter",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "FeedLayoutFilterPosition",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "FeedLayoutFilterType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "Layout",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "LayoutColumn",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "LayoutHeader",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "LayoutItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "LayoutSection",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "LayoutSectionStyle",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "Metadata",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": true
+    },
+    {
+     "name": "MetadataType",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "MetadataValue",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "MiniLayout",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "Operations",
+     "runs": [
+      "enqueueDeployment"
+     ],
+     "missing": [
+      "clone",
+      "retrieve"
+     ],
+     "built": true
+    },
+    {
+     "name": "PlatformActionList",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "PlatformActionListContextEnum",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "PlatformActionListItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "PlatformActionTypeEnum",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "PrimaryTabComponents",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "QuickActionList",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "QuickActionListItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "RelatedContent",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "RelatedContentItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "RelatedList",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "RelatedListItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "ReportChartComponentLayoutItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "ReportChartComponentSize",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "SidebarComponent",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "SortOrder",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "StatusCode",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "SubtabComponents",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "SummaryLayout",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "SummaryLayoutItem",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "SummaryLayoutStyleEnum",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "UiBehavior",
+     "runs": [],
+     "missing": [],
+     "built": false
+    }
+   ]
+  },
+  {
+   "name": "Schema",
+   "classes": [
+    {
+     "name": "ChildRelationship",
+     "runs": [
+      "getChildSObject",
+      "getField",
+      "getRelationshipName",
+      "isCascadeDelete",
+      "isDeprecatedAndHidden",
+      "isRestrictedDelete"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DataCategory",
+     "runs": [],
+     "missing": [
+      "getChildCategories",
+      "getLabel",
+      "getName"
+     ],
+     "built": false
+    },
+    {
+     "name": "DataCategoryGroupSobjectTypePair",
+     "runs": [],
+     "missing": [
+      "getDataCategoryGroupName",
+      "getSobject",
+      "setDataCategoryGroupName",
+      "setSobject"
+     ],
+     "built": false
+    },
+    {
+     "name": "DescribeColorResult",
+     "runs": [],
+     "missing": [
+      "getColor",
+      "getContext",
+      "getTheme"
+     ],
+     "built": false
+    },
+    {
+     "name": "DescribeDataCategoryGroupResult",
+     "runs": [],
+     "missing": [
+      "getCategoryCount",
+      "getDescription",
+      "getLabel",
+      "getName",
+      "getSobject"
+     ],
+     "built": false
+    },
+    {
+     "name": "DescribeDataCategoryGroupStructureResult",
+     "runs": [],
+     "missing": [
+      "getDescription",
+      "getLabel",
+      "getName",
+      "getSobject",
+      "getTopCategories"
+     ],
+     "built": false
+    },
+    {
+     "name": "DescribeFieldResult",
+     "runs": [
+      "getDefaultValue",
+      "getDefaultValueFormula",
+      "getInlineHelpText",
+      "getLabel",
+      "getLength",
+      "getLocalName",
+      "getName",
+      "getPicklistValues",
+      "getPrecision",
+      "getReferenceTo",
+      "getRelationshipName",
+      "getRelationshipOrder",
+      "getSOAPType",
+      "getSObjectField",
+      "getScale",
+      "getType",
+      "isAccessible",
+      "isAutoNumber",
+      "isCalculated",
+      "isCascadeDelete",
+      "isCaseSensitive",
+      "isCreateable",
+      "isCustom",
+      "isDefaultedOnCreate",
+      "isDeprecatedAndHidden",
+      "isEncrypted",
+      "isExternalID",
+      "isFilterable",
+      "isGroupable",
+      "isIdLookup",
+      "isNameField",
+      "isNillable",
+      "isPermissionable",
+      "isRestrictedPicklist",
+      "isSortable",
+      "isUnique",
+      "isUpdateable"
+     ],
+     "missing": [
+      "getByteLength",
+      "getCalculatedFormula",
+      "getController",
+      "getDigits",
+      "getReferenceTargetField",
+      "getSObjectType",
+      "isAiPredictionField",
+      "isDependentPicklist",
+      "isFormulaTreatNullNumberAsZero",
+      "isHtmlFormatted",
+      "isNamePointing",
+      "isRestrictedDelete",
+      "isSearchPrefilterable",
+      "isWriteRequiresMasterRead"
+     ],
+     "built": true
+    },
+    {
+     "name": "DescribeIconResult",
+     "runs": [],
+     "missing": [
+      "getContentType",
+      "getHeight",
+      "getTheme",
+      "getUrl",
+      "getWidth"
+     ],
+     "built": false
+    },
+    {
+     "name": "DescribeSObjectResult",
+     "runs": [
+      "equals",
+      "getChildRelationships",
+      "getKeyPrefix",
+      "getLabel",
+      "getLabelPlural",
+      "getLocalName",
+      "getName",
+      "getRecordTypeInfos",
+      "getRecordTypeInfosByDeveloperName",
+      "getRecordTypeInfosById",
+      "getRecordTypeInfosByName",
+      "getSobjectType",
+      "hashCode",
+      "isAccessible",
+      "isCreateable",
+      "isCustom",
+      "isCustomSetting",
+      "isDeletable",
+      "isDeprecatedAndHidden",
+      "isFeedEnabled",
+      "isMergeable",
+      "isQueryable",
+      "isSearchable",
+      "isUndeletable",
+      "isUpdateable"
+     ],
+     "missing": [
+      "getAssociateParentEntity",
+      "getDataTranslationEnabled",
+      "getDefaultImplementation",
+      "getFieldSets",
+      "getFields",
+      "getHasSubtypes",
+      "getImplementedBy",
+      "getImplementsInterfaces",
+      "getIsInterface",
+      "getSObjectDescribeOption",
+      "isMruEnabled",
+      "toString"
+     ],
+     "built": true
+    },
+    {
+     "name": "DescribeTabResult",
+     "runs": [],
+     "missing": [
+      "getColors",
+      "getIconUrl",
+      "getIcons",
+      "getLabel",
+      "getMiniIconUrl",
+      "getSobjectName",
+      "getUrl",
+      "isCustom"
+     ],
+     "built": false
+    },
+    {
+     "name": "DescribeTabSetResult",
+     "runs": [],
+     "missing": [
+      "getDescription",
+      "getLabel",
+      "getLogoUrl",
+      "getNamespace",
+      "getTabs",
+      "isSelected"
+     ],
+     "built": false
+    },
+    {
+     "name": "DisplayType",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FieldDescribeOptions",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "FieldSet",
+     "runs": [
+      "getDescription",
+      "getFields",
+      "getLabel",
+      "getName",
+      "getNamespace",
+      "getSObjectType"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FieldSetMember",
+     "runs": [
+      "getDBRequired",
+      "getFieldPath",
+      "getLabel",
+      "getRequired",
+      "getSObjectField",
+      "getType"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "PicklistEntry",
+     "runs": [
+      "getLabel",
+      "getValue",
+      "isActive",
+      "isDefaultValue"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "RecordTypeInfo",
+     "runs": [
+      "getDeveloperName",
+      "getName",
+      "getRecordTypeId",
+      "isActive",
+      "isAvailable",
+      "isDefaultRecordTypeMapping",
+      "isMaster"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SOAPType",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SObjectDescribeOptions",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SObjectField",
+     "runs": [
+      "getDescribe"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SObjectType",
+     "runs": [
+      "getDescribe",
+      "newSObject"
+     ],
+     "missing": [],
+     "built": true
+    }
+   ]
+  },
+  {
+   "name": "System",
+   "classes": [
+    {
+     "name": "AccessLevel",
+     "runs": [],
+     "missing": [
+      "withPermissionSetId"
+     ],
+     "built": true
+    },
+    {
+     "name": "AccessType",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Address",
+     "runs": [
+      "getCity",
+      "getCountry",
+      "getCountryCode",
+      "getDistance",
+      "getGeocodeAccuracy",
+      "getLatitude",
+      "getLongitude",
+      "getPostalCode",
+      "getState",
+      "getStateCode",
+      "getStreet"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Answers",
+     "runs": [],
+     "missing": [
+      "findSimilar",
+      "setBestReply"
+     ],
+     "built": false
+    },
+    {
+     "name": "ApexPages",
+     "runs": [
+      "addMessage",
+      "addMessages",
+      "currentPage",
+      "getMessages",
+      "hasMessages"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Approval",
+     "runs": [],
+     "missing": [
+      "isLocked",
+      "lock",
+      "process",
+      "unlock"
+     ],
+     "built": false
+    },
+    {
+     "name": "Assert",
+     "runs": [
+      "areEqual",
+      "areNotEqual",
+      "fail",
+      "isFalse",
+      "isInstanceOfType",
+      "isNotInstanceOfType",
+      "isNotNull",
+      "isNull",
+      "isTrue"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "AsyncInfo",
+     "runs": [
+      "getCurrentQueueableStackDepth",
+      "getMaximumQueueableStackDepth",
+      "hasMaxStackDepth"
+     ],
+     "missing": [
+      "getMinimumQueueableDelayInMinutes"
+     ],
+     "built": true
+    },
+    {
+     "name": "AsyncOptions",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Blob",
+     "runs": [
+      "size",
+      "toPdf",
+      "toString",
+      "valueOf"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Boolean",
+     "runs": [
+      "valueOf"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "BusinessHours",
+     "runs": [],
+     "missing": [
+      "add",
+      "addGmt",
+      "diff",
+      "isWithin",
+      "nextStartDate"
+     ],
+     "built": false
+    },
+    {
+     "name": "Callable",
+     "runs": [
+      "call"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "CallbackStatus",
+     "runs": [],
+     "missing": [],
+     "built": false
+    },
+    {
+     "name": "Cases",
+     "runs": [],
+     "missing": [
+      "generateThreadingMessageId",
+      "getCaseIdFromEmailHeaders",
+      "getCaseIdFromEmailThreadId"
+     ],
+     "built": false
+    },
+    {
+     "name": "Collator",
+     "runs": [],
+     "missing": [
+      "compare",
+      "getInstance"
+     ],
+     "built": false
+    },
+    {
+     "name": "Comparable",
+     "runs": [
+      "compareTo"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Comparator",
+     "runs": [
+      "compare"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Continuation",
+     "runs": [],
+     "missing": [
+      "addHttpRequest",
+      "getRequests",
+      "getResponse"
+     ],
+     "built": false
+    },
+    {
+     "name": "Cookie",
+     "runs": [],
+     "missing": [
+      "getDomain",
+      "getMaxAge",
+      "getName",
+      "getPath",
+      "getSameSite",
+      "getValue",
+      "isHttpOnly",
+      "isSecure"
+     ],
+     "built": false
+    },
+    {
+     "name": "Crypto",
+     "runs": [
+      "decryptWithManagedIV",
+      "encryptWithManagedIV",
+      "generateAesKey",
+      "generateDigest",
+      "generateMac",
+      "getRandomInteger",
+      "getRandomLong"
+     ],
+     "missing": [
+      "decrypt",
+      "encrypt",
+      "generateKeyPair",
+      "getPrivateKey",
+      "getPublicKey",
+      "parseJwe",
+      "sign",
+      "signWithCertificate",
+      "signXML",
+      "verify",
+      "verifyHMac"
+     ],
+     "built": true
+    },
+    {
+     "name": "Database",
+     "runs": [
+      "convertLead",
+      "countQuery",
+      "countQueryWithBinds",
+      "delete",
+      "emptyRecycleBin",
+      "executeBatch",
+      "getCursor",
+      "getCursorWithBinds",
+      "getPaginationCursor",
+      "getPaginationCursorWithBinds",
+      "getQueryLocator",
+      "getQueryLocatorWithBinds",
+      "insert",
+      "merge",
+      "query",
+      "queryWithBinds",
+      "releaseSavepoint",
+      "rollback",
+      "setSavepoint",
+      "undelete",
+      "update",
+      "upsert"
+     ],
+     "missing": [
+      "deleteAsync",
+      "deleteImmediate",
+      "getAsyncDeleteResult",
+      "getAsyncLocator",
+      "getAsyncSaveResult",
+      "getDeleted",
+      "getUpdated",
+      "insertAsync",
+      "insertImmediate",
+      "updateAsync",
+      "updateImmediate"
+     ],
+     "built": true
+    },
+    {
+     "name": "Date",
+     "runs": [
+      "addDays",
+      "addMonths",
+      "addYears",
+      "day",
+      "dayOfYear",
+      "daysBetween",
+      "daysInMonth",
+      "format",
+      "isLeapYear",
+      "isSameDay",
+      "month",
+      "monthsBetween",
+      "newInstance",
+      "parse",
+      "toStartOfMonth",
+      "toStartOfWeek",
+      "today",
+      "valueOf",
+      "year"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Datetime",
+     "runs": [
+      "addDays",
+      "addHours",
+      "addMinutes",
+      "addMonths",
+      "addSeconds",
+      "addYears",
+      "date",
+      "dateGMT",
+      "day",
+      "dayGmt",
+      "dayOfYear",
+      "dayOfYearGmt",
+      "format",
+      "formatGmt",
+      "formatLong",
+      "getTime",
+      "hour",
+      "hourGmt",
+      "isSameDay",
+      "millisecond",
+      "millisecondGmt",
+      "minute",
+      "minuteGmt",
+      "month",
+      "monthGmt",
+      "newInstance",
+      "newInstanceGmt",
+      "now",
+      "parse",
+      "second",
+      "secondGmt",
+      "time",
+      "timeGmt",
+      "valueOf",
+      "valueOfGmt",
+      "year",
+      "yearGmt"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Decimal",
+     "runs": [
+      "abs",
+      "divide",
+      "doubleValue",
+      "format",
+      "intValue",
+      "longValue",
+      "pow",
+      "precision",
+      "round",
+      "scale",
+      "setScale",
+      "stripTrailingZeros",
+      "toPlainString",
+      "valueOf"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Domain",
+     "runs": [
+      "getDomainType",
+      "getMyDomainName",
+      "getSandboxName"
+     ],
+     "missing": [
+      "getPackageName",
+      "getSitesSubdomainName"
+     ],
+     "built": true
+    },
+    {
+     "name": "DomainCreator",
+     "runs": [
+      "getLightningHostname",
+      "getOrgMyDomainHostname",
+      "getVisualforceHostname"
+     ],
+     "missing": [
+      "getContentHostname",
+      "getExperienceCloudSitesBuilderHostname",
+      "getExperienceCloudSitesHostname",
+      "getExperienceCloudSitesLivePreviewHostname",
+      "getExperienceCloudSitesPreviewHostname",
+      "getLightningContainerComponentHostname",
+      "getSalesforceSitesHostname",
+      "getSetupHostname"
+     ],
+     "built": true
+    },
+    {
+     "name": "DomainParser",
+     "runs": [
+      "parse"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "DomainType",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Double",
+     "runs": [
+      "format",
+      "intValue",
+      "longValue",
+      "valueOf"
+     ],
+     "missing": [
+      "round"
+     ],
+     "built": true
+    },
+    {
+     "name": "EmailMessages",
+     "runs": [],
+     "missing": [
+      "getFormattedThreadingToken",
+      "getRecordIdFromEmail"
+     ],
+     "built": false
+    },
+    {
+     "name": "EncodingUtil",
+     "runs": [
+      "base64Decode",
+      "base64Encode",
+      "convertFromHex",
+      "convertToHex",
+      "urlDecode",
+      "urlEncode"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "EventBus",
+     "runs": [
+      "publish"
+     ],
+     "missing": [
+      "getOperationId",
+      "publishWithAccessLevel"
+     ],
+     "built": true
+    },
+    {
+     "name": "Exception",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "ExternalServiceTest",
+     "runs": [],
+     "missing": [
+      "sendCallback"
+     ],
+     "built": false
+    },
+    {
+     "name": "FeatureManagement",
+     "runs": [
+      "checkPackageBooleanValue",
+      "checkPackageDateValue",
+      "checkPackageIntegerValue",
+      "checkPermission",
+      "setPackageBooleanValue",
+      "setPackageDateValue",
+      "setPackageIntegerValue"
+     ],
+     "missing": [
+      "changeProtection"
+     ],
+     "built": true
+    },
+    {
+     "name": "Finalizer",
+     "runs": [
+      "execute"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FinalizerContext",
+     "runs": [
+      "getAsyncApexJobId",
+      "getException",
+      "getRequestId",
+      "getResult"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FlexQueue",
+     "runs": [],
+     "missing": [
+      "moveAfterJob",
+      "moveBeforeJob",
+      "moveJobToEnd",
+      "moveJobToFront"
+     ],
+     "built": false
+    },
+    {
+     "name": "Formula",
+     "runs": [
+      "builder",
+      "recalculateFormulas"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "FormulaRecalcFieldError",
+     "runs": [],
+     "missing": [
+      "getFieldError",
+      "getFieldName"
+     ],
+     "built": true
+    },
+    {
+     "name": "FormulaRecalcResult",
+     "runs": [
+      "getErrors",
+      "isSuccess"
+     ],
+     "missing": [
+      "getSObject"
+     ],
+     "built": true
+    },
+    {
+     "name": "Http",
+     "runs": [
+      "send"
+     ],
+     "missing": [
+      "toString"
+     ],
+     "built": true
+    },
+    {
+     "name": "HttpCalloutMock",
+     "runs": [
+      "respond"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "HttpRequest",
+     "runs": [
+      "getBody",
+      "getBodyAsBlob",
+      "getCompressed",
+      "getEndpoint",
+      "getHeader",
+      "getMethod",
+      "setBody",
+      "setBodyAsBlob",
+      "setCompressed",
+      "setEndpoint",
+      "setHeader",
+      "setMethod",
+      "setTimeout",
+      "toString"
+     ],
+     "missing": [
+      "getBodyDocument",
+      "setBodyDocument",
+      "setClientCertificate",
+      "setClientCertificateName"
+     ],
+     "built": true
+    },
+    {
+     "name": "HttpResponse",
+     "runs": [
+      "getBody",
+      "getBodyAsBlob",
+      "getHeader",
+      "getHeaderKeys",
+      "getStatus",
+      "getStatusCode",
+      "setBody",
+      "setBodyAsBlob",
+      "setHeader",
+      "setStatus",
+      "setStatusCode",
+      "toString"
+     ],
+     "missing": [
+      "getBodyDocument",
+      "getXmlStreamReader"
+     ],
+     "built": true
+    },
+    {
+     "name": "Id",
+     "runs": [
+      "getSObjectType",
+      "to15",
+      "valueOf"
+     ],
+     "missing": [
+      "addError"
+     ],
+     "built": true
+    },
+    {
+     "name": "Ideas",
+     "runs": [],
+     "missing": [
+      "findSimilar",
+      "getAllRecentReplies",
+      "getReadRecentReplies",
+      "getUnreadRecentReplies",
+      "markRead"
+     ],
+     "built": false
+    },
+    {
+     "name": "InstallHandler",
+     "runs": [
+      "onInstall"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Integer",
+     "runs": [
+      "format",
+      "valueOf"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "IntegrationTest",
+     "runs": [],
+     "missing": [
+      "commitTestOnly"
+     ],
+     "built": false
+    },
+    {
+     "name": "JSON",
+     "runs": [
+      "createGenerator",
+      "createParser",
+      "deserialize",
+      "deserializeStrict",
+      "deserializeUntyped",
+      "serialize",
+      "serializePretty"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "JSONGenerator",
+     "runs": [
+      "close",
+      "getAsString",
+      "isClosed",
+      "writeBlob",
+      "writeBlobField",
+      "writeBoolean",
+      "writeBooleanField",
+      "writeDate",
+      "writeDateField",
+      "writeDateTime",
+      "writeDateTimeField",
+      "writeEndArray",
+      "writeEndObject",
+      "writeFieldName",
+      "writeId",
+      "writeIdField",
+      "writeNull",
+      "writeNullField",
+      "writeNumber",
+      "writeNumberField",
+      "writeObject",
+      "writeObjectField",
+      "writeStartArray",
+      "writeStartObject",
+      "writeString",
+      "writeStringField",
+      "writeTime",
+      "writeTimeField"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "JSONParser",
+     "runs": [
+      "clearCurrentToken",
+      "getBlobValue",
+      "getBooleanValue",
+      "getCurrentName",
+      "getCurrentToken",
+      "getDateValue",
+      "getDatetimeValue",
+      "getDecimalValue",
+      "getDoubleValue",
+      "getIdValue",
+      "getIntegerValue",
+      "getLongValue",
+      "getText",
+      "getTimeValue",
+      "hasCurrentToken",
+      "nextToken",
+      "nextValue",
+      "readValueAs",
+      "readValueAsStrict",
+      "skipChildren"
+     ],
+     "missing": [
+      "getLastClearedToken"
+     ],
+     "built": true
+    },
+    {
+     "name": "JSONToken",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "JweToken",
+     "runs": [],
+     "missing": [
+      "getAad",
+      "getAlgorithm",
+      "getCiphertext",
+      "getEncryptedKey",
+      "getEncryptionAlgorithm",
+      "getEphemeralPublicKey",
+      "getIv",
+      "getTag",
+      "toString"
+     ],
+     "built": false
+    },
+    {
+     "name": "Label",
+     "runs": [],
+     "missing": [
+      "get",
+      "translationExists"
+     ],
+     "built": false
+    },
+    {
+     "name": "Limits",
+     "runs": [
+      "getAggregateQueries",
+      "getApexCursorRows",
+      "getApexCursors",
+      "getApexPaginationCursorRows",
+      "getApexPaginationCursors",
+      "getAsyncCalls",
+      "getCallouts",
+      "getCpuTime",
+      "getDMLRows",
+      "getDMLStatements",
+      "getEmailInvocations",
+      "getFetchCallsOnApexCursor",
+      "getFutureCalls",
+      "getHeapSize",
+      "getLimitAggregateQueries",
+      "getLimitApexCursorRows",
+      "getLimitApexCursors",
+      "getLimitApexPaginationCursorRows",
+      "getLimitApexPaginationCursors",
+      "getLimitAsyncCalls",
+      "getLimitCallouts",
+      "getLimitCpuTime",
+      "getLimitDMLRows",
+      "getLimitDMLStatements",
+      "getLimitEmailInvocations",
+      "getLimitFetchCallsOnApexCursor",
+      "getLimitFutureCalls",
+      "getLimitHeapSize",
+      "getLimitMobilePushApexCalls",
+      "getLimitPublishImmediateDML",
+      "getLimitQueries",
+      "getLimitQueryLocatorRows",
+      "getLimitQueryRows",
+      "getLimitQueueableJobs",
+      "getLimitSoslQueries",
+      "getMobilePushApexCalls",
+      "getPublishImmediateDML",
+      "getQueries",
+      "getQueryLocatorRows",
+      "getQueryRows",
+      "getQueueableJobs",
+      "getSoslQueries"
+     ],
+     "missing": [
+      "getChildRelationshipsDescribes",
+      "getDataCloudCursorRows",
+      "getDataCloudCursors",
+      "getDataCloudFlexCredits",
+      "getFindSimilarCalls",
+      "getLimitDataCloudCursorRows",
+      "getLimitDataCloudCursors",
+      "getLimitDataCloudFlexCredits",
+      "getLimitFindSimilarCalls",
+      "getLimitRunAs",
+      "getLimitSavepointRollbacks",
+      "getLimitSavepoints",
+      "getRunAs",
+      "getSavepointRollbacks",
+      "getSavepoints"
+     ],
+     "built": true
+    },
+    {
+     "name": "List",
+     "runs": [
+      "add",
+      "addAll",
+      "clear",
+      "clone",
+      "contains",
+      "deepClone",
+      "equals",
+      "get",
+      "getSObjectType",
+      "hashCode",
+      "indexOf",
+      "isEmpty",
+      "iterator",
+      "remove",
+      "set",
+      "size",
+      "sort",
+      "toString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Location",
+     "runs": [
+      "getDistance",
+      "getLatitude",
+      "getLongitude",
+      "newInstance"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "LoggingLevel",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Long",
+     "runs": [
+      "format",
+      "intValue",
+      "valueOf"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Map",
+     "runs": [
+      "clear",
+      "clone",
+      "containsKey",
+      "deepClone",
+      "equals",
+      "get",
+      "hashCode",
+      "isEmpty",
+      "keySet",
+      "put",
+      "putAll",
+      "remove",
+      "size",
+      "toString",
+      "values"
+     ],
+     "missing": [
+      "getSObjectType"
+     ],
+     "built": true
+    },
+    {
+     "name": "Matcher",
+     "runs": [
+      "end",
+      "find",
+      "group",
+      "groupCount",
+      "hasAnchoringBounds",
+      "hasTransparentBounds",
+      "hitEnd",
+      "lookingAt",
+      "matches",
+      "pattern",
+      "quoteReplacement",
+      "region",
+      "regionEnd",
+      "regionStart",
+      "replaceAll",
+      "replaceFirst",
+      "requireEnd",
+      "reset",
+      "start",
+      "useAnchoringBounds",
+      "usePattern",
+      "useTransparentBounds"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Math",
+     "runs": [
+      "abs",
+      "ceil",
+      "floor",
+      "max",
+      "min",
+      "mod",
+      "pow",
+      "random",
+      "rint",
+      "round",
+      "roundToLong",
+      "sqrt"
+     ],
+     "missing": [
+      "acos",
+      "asin",
+      "atan",
+      "atan2",
+      "cbrt",
+      "cos",
+      "cosh",
+      "exp",
+      "log",
+      "log10",
+      "signum",
+      "sin",
+      "sinh",
+      "tan",
+      "tanh"
+     ],
+     "built": true
+    },
+    {
+     "name": "Messaging",
+     "runs": [
+      "renderStoredEmailTemplate",
+      "reserveSingleEmailCapacity",
+      "sendEmail"
+     ],
+     "missing": [
+      "extractInboundEmail",
+      "renderEmailTemplate",
+      "reserveMassEmailCapacity",
+      "sendEmailMessage"
+     ],
+     "built": true
+    },
+    {
+     "name": "MultiStaticResourceCalloutMock",
+     "runs": [],
+     "missing": [
+      "setHeader",
+      "setStaticResource",
+      "setStatus",
+      "setStatusCode"
+     ],
+     "built": false
+    },
+    {
+     "name": "Network",
+     "runs": [
+      "communitiesLanding",
+      "createExternalUserAsync",
+      "forwardToAuthPage",
+      "getNetworkId"
+     ],
+     "missing": [
+      "createRecordAsync",
+      "getLoginUrl",
+      "getLogoutUrl",
+      "getSelfRegUrl",
+      "loadAllPackageDefaultNetworkDashboardSettings",
+      "loadAllPackageDefaultNetworkPulseSettings"
+     ],
+     "built": true
+    },
+    {
+     "name": "Object",
+     "runs": [],
+     "missing": [
+      "equals",
+      "hashCode",
+      "toString"
+     ],
+     "built": false
+    },
+    {
+     "name": "OrgLimit",
+     "runs": [
+      "getLimit",
+      "getName",
+      "getValue",
+      "toString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "OrgLimits",
+     "runs": [
+      "getAll",
+      "getMap"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Packaging",
+     "runs": [],
+     "missing": [
+      "getCurrentPackageId"
+     ],
+     "built": false
+    },
+    {
+     "name": "PageReference",
+     "runs": [
+      "getParameters",
+      "getRedirect",
+      "getUrl",
+      "setRedirect"
+     ],
+     "missing": [
+      "forResource",
+      "getAnchor",
+      "getContent",
+      "getContentAsPDF",
+      "getCookies",
+      "getHeaders",
+      "getRedirectCode",
+      "setAnchor",
+      "setCookies",
+      "setRedirectCode"
+     ],
+     "built": true
+    },
+    {
+     "name": "ParentJobResult",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Pattern",
+     "runs": [
+      "compile",
+      "matcher",
+      "matches",
+      "pattern",
+      "quote",
+      "split"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Queueable",
+     "runs": [
+      "execute"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "QueueableContext",
+     "runs": [
+      "getJobId"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "QueueableDuplicateSignature",
+     "runs": [],
+     "missing": [
+      "toString"
+     ],
+     "built": true
+    },
+    {
+     "name": "QueueableDuplicateSignature.Builder",
+     "runs": [
+      "addId",
+      "addInteger",
+      "addString",
+      "build"
+     ],
+     "missing": [
+      "getMaxSize",
+      "getRemainingSize",
+      "getSize"
+     ],
+     "built": true
+    },
+    {
+     "name": "QuickAction",
+     "runs": [],
+     "missing": [
+      "describeAvailableQuickActions",
+      "describeQuickActions",
+      "performQuickAction",
+      "performQuickActions"
+     ],
+     "built": false
+    },
+    {
+     "name": "Quiddity",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Request",
+     "runs": [
+      "getCurrent",
+      "getQuiddity",
+      "getRequestId"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "ResetPasswordResult",
+     "runs": [],
+     "missing": [
+      "getPassword"
+     ],
+     "built": false
+    },
+    {
+     "name": "RestContext",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "RestRequest",
+     "runs": [
+      "addHeader",
+      "addParameter"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "RestResponse",
+     "runs": [
+      "addHeader"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SandboxPostCopy",
+     "runs": [],
+     "missing": [
+      "runApexClass"
+     ],
+     "built": false
+    },
+    {
+     "name": "Schedulable",
+     "runs": [
+      "execute"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SchedulableContext",
+     "runs": [
+      "getTriggerId"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Schema",
+     "runs": [
+      "describeSObjects",
+      "getGlobalDescribe"
+     ],
+     "missing": [
+      "describeDataCategoryGroupStructures",
+      "describeDataCategoryGroups",
+      "describeTabs"
+     ],
+     "built": true
+    },
+    {
+     "name": "Search",
+     "runs": [
+      "query"
+     ],
+     "missing": [
+      "find",
+      "suggest"
+     ],
+     "built": true
+    },
+    {
+     "name": "Security",
+     "runs": [
+      "stripInaccessible"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SelectOption",
+     "runs": [
+      "getDisabled",
+      "getEscapeItem",
+      "getLabel",
+      "getValue",
+      "setDisabled",
+      "setEscapeItem",
+      "setLabel",
+      "setValue"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Set",
+     "runs": [
+      "add",
+      "addAll",
+      "clear",
+      "clone",
+      "contains",
+      "containsAll",
+      "equals",
+      "hashCode",
+      "isEmpty",
+      "remove",
+      "removeAll",
+      "retainAll",
+      "size",
+      "toString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Site",
+     "runs": [
+      "changePassword",
+      "createExternalUser",
+      "createPortalUser",
+      "forgotPassword",
+      "getAdminEmail",
+      "getAdminId",
+      "getBaseCustomUrl",
+      "getBaseRequestUrl",
+      "getBaseSecureUrl",
+      "getBaseUrl",
+      "getDomain",
+      "getErrorDescription",
+      "getErrorMessage",
+      "getMasterLabel",
+      "getName",
+      "getOriginalUrl",
+      "getPathPrefix",
+      "getSiteId",
+      "getSiteType",
+      "getTemplate",
+      "isLoginEnabled",
+      "isPasswordExpired",
+      "isRegistrationEnabled",
+      "isValidUsername",
+      "login",
+      "setExperienceId",
+      "setPortalUserAsAuthProvider"
+     ],
+     "missing": [
+      "createPersonAccountPortalUser",
+      "getAnalyticsTrackingCode",
+      "getBaseInsecureUrl",
+      "getCurrentSiteUrl",
+      "getCustomWebAddress",
+      "getExperienceId",
+      "getPasswordPolicyStatement",
+      "getPrefix",
+      "getSiteTypeLabel",
+      "passwordlessLogin",
+      "validatePassword"
+     ],
+     "built": true
+    },
+    {
+     "name": "SObject",
+     "runs": [
+      "addError",
+      "clone",
+      "get",
+      "getErrors",
+      "getPopulatedFieldsAsMap",
+      "getSObject",
+      "getSObjectType",
+      "getSObjects",
+      "hasErrors",
+      "isSet",
+      "put",
+      "putSObject",
+      "setOptions"
+     ],
+     "missing": [
+      "clear",
+      "getCloneSourceId",
+      "getOptions",
+      "getQuickActionName",
+      "isClone",
+      "recalculateFormulas"
+     ],
+     "built": true
+    },
+    {
+     "name": "SObjectAccessDecision",
+     "runs": [
+      "getModifiedIndexes",
+      "getRecords",
+      "getRemovedFields"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "SoqlStubProvider",
+     "runs": [],
+     "missing": [
+      "handleSoqlQuery"
+     ],
+     "built": false
+    },
+    {
+     "name": "StaticResourceCalloutMock",
+     "runs": [],
+     "missing": [
+      "setHeader",
+      "setStaticResource",
+      "setStatus",
+      "setStatusCode"
+     ],
+     "built": false
+    },
+    {
+     "name": "String",
+     "runs": [
+      "abbreviate",
+      "capitalize",
+      "charAt",
+      "compareTo",
+      "contains",
+      "containsAny",
+      "containsIgnoreCase",
+      "containsNone",
+      "containsOnly",
+      "countMatches",
+      "deleteWhitespace",
+      "difference",
+      "endsWith",
+      "endsWithIgnoreCase",
+      "equals",
+      "equalsIgnoreCase",
+      "escapeEcmaScript",
+      "escapeHtml4",
+      "escapeSingleQuotes",
+      "escapeXml",
+      "format",
+      "fromCharArray",
+      "getChars",
+      "hashCode",
+      "indexOf",
+      "indexOfIgnoreCase",
+      "isAllLowerCase",
+      "isAllUpperCase",
+      "isAlpha",
+      "isAlphanumeric",
+      "isBlank",
+      "isEmpty",
+      "isNotBlank",
+      "isNotEmpty",
+      "isNumeric",
+      "isWhitespace",
+      "join",
+      "lastIndexOf",
+      "left",
+      "leftPad",
+      "length",
+      "mid",
+      "normalizeSpace",
+      "remove",
+      "removeEnd",
+      "removeEndIgnoreCase",
+      "removeStart",
+      "removeStartIgnoreCase",
+      "repeat",
+      "replace",
+      "replaceAll",
+      "replaceFirst",
+      "reverse",
+      "right",
+      "rightPad",
+      "split",
+      "splitByCharacterType",
+      "startsWith",
+      "startsWithIgnoreCase",
+      "stripHtmlTags",
+      "substring",
+      "substringAfter",
+      "substringAfterLast",
+      "substringBefore",
+      "substringBeforeLast",
+      "substringBetween",
+      "template",
+      "toLowerCase",
+      "toUpperCase",
+      "trim",
+      "uncapitalize",
+      "unescapeHtml4",
+      "unescapeJava",
+      "unescapeXml",
+      "valueOf",
+      "valueOfGmt"
+     ],
+     "missing": [
+      "center",
+      "codePointAt",
+      "codePointBefore",
+      "codePointCount",
+      "containsWhitespace",
+      "escapeCsv",
+      "escapeHtml3",
+      "escapeJava",
+      "escapeUnicode",
+      "getCommonPrefix",
+      "getLevenshteinDistance",
+      "indexOfAny",
+      "indexOfAnyBut",
+      "indexOfChar",
+      "indexOfDifference",
+      "isAlphaSpace",
+      "isAlphanumericSpace",
+      "isAsciiPrintable",
+      "isNumericSpace",
+      "lastIndexOfChar",
+      "lastIndexOfIgnoreCase",
+      "offsetByCodePoints",
+      "splitByCharacterTypeCamelCase",
+      "swapCase",
+      "unescapeCsv",
+      "unescapeEcmaScript",
+      "unescapeHtml3",
+      "unescapeUnicode"
+     ],
+     "built": true
+    },
+    {
+     "name": "StubProvider",
+     "runs": [
+      "handleMethodCall"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "System",
+     "runs": [
+      "abortJob",
+      "assert",
+      "assertEquals",
+      "assertNotEquals",
+      "attachFinalizer",
+      "currentPageReference",
+      "currentTimeMillis",
+      "debug",
+      "enqueueJob",
+      "isBatch",
+      "isFuture",
+      "isQueueable",
+      "isScheduled",
+      "now",
+      "schedule",
+      "today"
+     ],
+     "missing": [
+      "equals",
+      "getApplicationReadWriteMode",
+      "getQuiddityShortCode",
+      "hashCode",
+      "isFunctionCallback",
+      "isRunningElasticCompute",
+      "movePassword",
+      "pauseJobById",
+      "pauseJobByName",
+      "process",
+      "purgeOldAsyncJobs",
+      "requestVersion",
+      "resetPassword",
+      "resetPasswordWithEmailTemplate",
+      "resumeJobById",
+      "resumeJobByName",
+      "runAs",
+      "scheduleBatch",
+      "setPassword",
+      "submit"
+     ],
+     "built": true
+    },
+    {
+     "name": "Test",
+     "runs": [
+      "calculatePermissionSetGroup",
+      "createStub",
+      "getEventBus",
+      "getStandardPricebookId",
+      "isRunningTest",
+      "setCreatedDate",
+      "setCurrentPage",
+      "setCurrentPageReference",
+      "setFixedSearchResults",
+      "setMock",
+      "startTest",
+      "stopTest",
+      "testInstall",
+      "testUninstall"
+     ],
+     "missing": [
+      "clearApexPageMessages",
+      "createSoqlStub",
+      "createStubQueryRow",
+      "createStubQueryRows",
+      "enableChangeDataCapture",
+      "enqueueBatchJobs",
+      "getFlexQueueOrder",
+      "invokeContinuationMethod",
+      "isSoqlStubDefined",
+      "loadData",
+      "newSendEmailQuickActionDefaults",
+      "setContinuationResponse",
+      "setReadOnlyApplicationMode",
+      "testNotificationActionHandler",
+      "testSandboxPostCopyScript"
+     ],
+     "built": true
+    },
+    {
+     "name": "Time",
+     "runs": [
+      "addHours",
+      "addMilliseconds",
+      "addMinutes",
+      "addSeconds",
+      "hour",
+      "millisecond",
+      "minute",
+      "newInstance",
+      "second"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "TimeZone",
+     "runs": [
+      "getDisplayName",
+      "getID",
+      "getOffset",
+      "getTimeZone",
+      "toString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Trigger",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "TriggerOperation",
+     "runs": [],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Type",
+     "runs": [
+      "equals",
+      "forName",
+      "getName",
+      "hashCode",
+      "isAssignableFrom",
+      "newInstance",
+      "toString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "UninstallHandler",
+     "runs": [
+      "onUninstall"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "URL",
+     "runs": [
+      "getAuthority",
+      "getDefaultPort",
+      "getFile",
+      "getFileFieldURL",
+      "getHost",
+      "getOrgDomainUrl",
+      "getPath",
+      "getPort",
+      "getProtocol",
+      "getQuery",
+      "getRef",
+      "getSalesforceBaseUrl",
+      "getUserInfo",
+      "toExternalForm"
+     ],
+     "missing": [
+      "getCurrentRequestUrl",
+      "sameFile"
+     ],
+     "built": true
+    },
+    {
+     "name": "UserInfo",
+     "runs": [
+      "getDefaultCurrency",
+      "getFirstName",
+      "getLanguage",
+      "getLastName",
+      "getLocale",
+      "getName",
+      "getOrganizationId",
+      "getOrganizationName",
+      "getProfileId",
+      "getSessionId",
+      "getTimeZone",
+      "getUiTheme",
+      "getUiThemeDisplayed",
+      "getUserEmail",
+      "getUserId",
+      "getUserName",
+      "getUserRoleId",
+      "getUserType",
+      "isCurrentUserLicensed",
+      "isMultiCurrencyOrganization"
+     ],
+     "missing": [
+      "getCurrentUvid",
+      "hasPackageLicense",
+      "isCurrentUserLicensedForPackage"
+     ],
+     "built": true
+    },
+    {
+     "name": "UserManagement",
+     "runs": [],
+     "missing": [
+      "clone",
+      "deregisterVerificationMethod",
+      "formatPhoneNumber",
+      "initPasswordlessLogin",
+      "initRegisterVerificationMethod",
+      "initSelfRegistration",
+      "initVerificationMethod",
+      "obfuscateUser",
+      "registerVerificationMethod",
+      "sendAsyncEmailConfirmation",
+      "verifyPasswordlessLogin",
+      "verifyRegisterVerificationMethod",
+      "verifySelfRegistration",
+      "verifyVerificationMethod"
+     ],
+     "built": false
+    },
+    {
+     "name": "UUID",
+     "runs": [
+      "equals",
+      "fromString",
+      "hashCode",
+      "randomUUID",
+      "toString"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "Version",
+     "runs": [
+      "compareTo",
+      "major",
+      "minor",
+      "patch"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "WebServiceCallout",
+     "runs": [
+      "invoke"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "WebServiceMock",
+     "runs": [
+      "doInvoke"
+     ],
+     "missing": [],
+     "built": true
+    },
+    {
+     "name": "XmlStreamReader",
+     "runs": [],
+     "missing": [
+      "getAttributeCount",
+      "getAttributeLocalName",
+      "getAttributeNamespace",
+      "getAttributePrefix",
+      "getAttributeType",
+      "getAttributeValue",
+      "getAttributeValueAt",
+      "getEventType",
+      "getLocalName",
+      "getLocation",
+      "getNamespace",
+      "getNamespaceCount",
+      "getNamespacePrefix",
+      "getNamespaceURI",
+      "getNamespaceURIAt",
+      "getPIData",
+      "getPITarget",
+      "getPrefix",
+      "getText",
+      "getVersion",
+      "hasName",
+      "hasNext",
+      "hasText",
+      "isCharacters",
+      "isEndElement",
+      "isStartElement",
+      "isWhiteSpace",
+      "next",
+      "nextTag",
+      "setCoalescing",
+      "setNamespaceAware",
+      "toString"
+     ],
+     "built": false
+    },
+    {
+     "name": "XmlStreamWriter",
+     "runs": [
+      "close",
+      "getXmlString",
+      "writeAttribute",
+      "writeCData",
+      "writeCharacters",
+      "writeComment",
+      "writeDefaultNamespace",
+      "writeEmptyElement",
+      "writeEndDocument",
+      "writeEndElement",
+      "writeNamespace",
+      "writeStartDocument",
+      "writeStartElement"
+     ],
+     "missing": [
+      "setDefaultNamespace",
+      "writeProcessingInstruction"
+     ],
+     "built": true
+    },
+    {
+     "name": "XmlTag",
+     "runs": [],
+     "missing": [],
+     "built": false
+    }
+   ]
+  },
+  {
+   "name": "VisualEditor",
+   "classes": [
+    {
+     "name": "DataRow",
+     "runs": [
+      "getLabel",
+      "getValue",
+      "isSelected"
+     ],
+     "missing": [
+      "clone",
+      "compareTo"
+     ],
+     "built": true
+    },
+    {
+     "name": "DesignTimePageContext",
+     "runs": [],
+     "missing": [
+      "clone"
+     ],
+     "built": false
+    },
+    {
+     "name": "DynamicPickList",
+     "runs": [
+      "getLabel"
+     ],
+     "missing": [
+      "clone",
+      "getDefaultValue",
+      "getValues",
+      "isValid"
+     ],
+     "built": true
+    },
+    {
+     "name": "DynamicPickListRows",
+     "runs": [
+      "addRow",
+      "get",
+      "getDataRows",
+      "size"
+     ],
+     "missing": [
+      "addAllRows",
+      "clone",
+      "containsAllRows",
+      "setContainsAllRows",
+      "sort"
+     ],
+     "built": true
+    }
+   ]
+  }
+ ],
+ "untouched": [
+  "AppLauncher",
+  "Canvas",
+  "ChatterAnswers",
+  "CommerceBuyGrp",
+  "CommerceExtension",
+  "CommercePayments",
+  "CommerceTax",
+  "ConnectApi",
+  "DataSource",
+  "DataWeave",
+  "embeddedai",
+  "flowuiruntime",
+  "Functions",
+  "ise_bots_apex",
+  "IsvPartners",
+  "KbManagement",
+  "LxScheduler",
+  "Pref_center",
+  "Process",
+  "QuickAction",
+  "Reports",
+  "RichMessaging",
+  "Search",
+  "setup_flow_performance",
+  "SF_Archive",
+  "Sfc",
+  "Sfdc_Checkout",
+  "Sfdc_Enablement",
+  "sfdc_surveys",
+  "sfdw",
+  "sfsqlquery",
+  "Site",
+  "Support",
+  "TxnSecurity",
+  "UserProvisioning",
+  "Wave"
+ ]
+}

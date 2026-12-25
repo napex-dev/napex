@@ -1,15 +1,6 @@
-// Exact decimal arithmetic for formula numbers: Salesforce computes with decimals, so 0.1 + 0.2 = 0.3.
-//
-// Formula numbers stay JS numbers between operations. Each operation reads its operands as the
-// decimals they print as (the shortest round-trip digits), computes exactly with bigints, and
-// returns the nearest JS number to the exact result.
-//
-// Only operands of at most 15 significant digits are read as decimals. A longer one is the
-// rounded result of a division, which Salesforce carries to 34 digits: 6/11*11 is 6 there,
-// and float arithmetic gets that right where reading 0.5454545454545454 as exact gives 5.99…
+// Exact decimal arithmetic for formula numbers, because Salesforce computes with decimals: 0.1 + 0.2 = 0.3.
 
 interface Exact {
-  /** value = unscaled / 10^scale */
   unscaled: bigint;
   scale: number;
 }
@@ -37,13 +28,12 @@ function aligned(a: number, b: number): [bigint, bigint, number] {
 
 const MAX_DIGITS = 15;
 
-function significantDigits(n: number): number {
+export function significantDigits(n: number): number {
   const m = /^-?(\d+)(?:\.(\d+))?(?:e[+-]\d+)?$/.exec(String(n));
   if (!m) return Infinity;
   return `${m[1]}${m[2] ?? ''}`.replace(/^0+/, '').replace(/0+$/, '').length;
 }
 
-/** Whether both operands are finite decimals of at most 15 digits, so exact arithmetic applies. */
 function exactable(a: number, b: number): boolean {
   return Number.isFinite(a) && Number.isFinite(b) && significantDigits(a) <= MAX_DIGITS && significantDigits(b) <= MAX_DIGITS;
 }
@@ -67,9 +57,40 @@ export function decimalMultiply(a: number, b: number): number {
   return numberOf({ unscaled: x.unscaled * y.unscaled, scale: x.scale + y.scale });
 }
 
-/** Remainder with the sign of the dividend, as Java's BigDecimal.remainder. Divisor must not be 0. */
+export function dividesExactly(dividend: number, divisor: number, quotient: number): boolean {
+  if (![dividend, divisor, quotient].every(Number.isFinite)) return true;
+  const q = exactOf(quotient);
+  const d = exactOf(divisor);
+  const n = exactOf(dividend);
+  return q.unscaled * d.unscaled * 10n ** BigInt(n.scale) === n.unscaled * 10n ** BigInt(q.scale + d.scale);
+}
+
 export function decimalRemainder(a: number, b: number): number {
   if (!exactable(a, b)) return a % b;
   const [x, y, scale] = aligned(a, b);
   return numberOf({ unscaled: x % y, scale });
 }
+
+export function decimalRound(n: number, places: number): number {
+  if (!Number.isFinite(n)) return n;
+  if (places < 0 && Math.abs(n) < 10 ** -places) return 0;
+  const { unscaled, scale } = exactOf(n);
+  if (scale <= places) return n;
+  const divisor = 10n ** BigInt(scale - places);
+  const magnitude = unscaled < 0n ? -unscaled : unscaled;
+  const rounded = magnitude / divisor + ((magnitude % divisor) * 2n >= divisor ? 1n : 0n);
+  const signed = unscaled < 0n ? -rounded : rounded;
+  return numberOf(places < 0 ? { unscaled: signed * 10n ** BigInt(-places), scale: 0 } : { unscaled: signed, scale: places });
+}
+
+export function plainDecimal(n: number): string {
+  const m = /^(-?)(\d)(?:\.(\d+))?e([+-]\d+)$/.exec(String(n));
+  if (!m) return String(n);
+  const digits = `${m[2]}${m[3] ?? ''}`;
+  const point = 1 + Number(m[4]);
+  return point <= 0 ? `${m[1]}0.${'0'.repeat(-point)}${digits}` : `${m[1]}${digits.padEnd(point, '0')}`;
+}
+
+const digitsOf = (text: string): string => text.split('e')[0]!.replace(/[-.]/g, '').replace(/^0+/, '').replace(/0+$/, '');
+
+export const heldByADouble = (literal: string): boolean => digitsOf(literal) === digitsOf(String(Number(literal)));

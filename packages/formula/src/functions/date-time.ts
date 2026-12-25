@@ -3,8 +3,6 @@ import { FormulaError } from '../evaluator/errors.ts';
 import { toNumber, isDate, isDateTime, isSfTime, markDateTime, strictUtcDate, utcDate } from '../evaluator/coercion.ts';
 import type { FormulaValue, SfTime } from '../evaluator/context.ts';
 
-// ── Helpers ──────────────────────────────────────────────────────────
-
 function isLeapYear(y: number): boolean {
   return y % 400 === 0 || (y % 100 !== 0 && y % 4 === 0);
 }
@@ -20,15 +18,12 @@ function addMonthsToDate(date: Date, months: number): Date {
   const lastDayOfOriginalMonth = utcDate(d.getUTCFullYear(), d.getUTCMonth() + 1, 0).getUTCDate();
   const isLastDay = originalDay === lastDayOfOriginalMonth;
 
-  // Advance to a safe position: move to first of next month if on last day
   if (isLastDay) {
     d.setUTCDate(1);
     d.setUTCMonth(d.getUTCMonth() + months);
-    // Now go to last day of the resulting month
     const lastDay = utcDate(d.getUTCFullYear(), d.getUTCMonth() + 1, 0).getUTCDate();
     d.setUTCDate(lastDay);
   } else {
-    // Set day to 1 first to avoid overflow, then set month, then clamp day
     d.setUTCDate(1);
     d.setUTCMonth(d.getUTCMonth() + months);
     const maxDay = utcDate(d.getUTCFullYear(), d.getUTCMonth() + 1, 0).getUTCDate();
@@ -38,10 +33,8 @@ function addMonthsToDate(date: Date, months: number): Date {
 }
 
 function isoWeekDate(date: Date): { isoYear: number; isoWeek: number } {
-  // ISO 8601 week number algorithm
   const d = utcDate(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-  // Set to nearest Thursday: current date + 4 - current day number (Mon=1, Sun=7)
-  const dayNum = d.getUTCDay() || 7; // Convert Sun=0 to Sun=7
+  const dayNum = d.getUTCDay() || 7;
   d.setUTCDate(d.getUTCDate() + 4 - dayNum);
   const isoYear = d.getUTCFullYear();
   const yearStart = utcDate(isoYear, 0, 1);
@@ -49,10 +42,7 @@ function isoWeekDate(date: Date): { isoYear: number; isoWeek: number } {
   return { isoYear, isoWeek: weekNo };
 }
 
-// ── Registration ─────────────────────────────────────────────────────
-
 export function registerDateTimeFunctions(registry: FunctionRegistry): void {
-  // ADDMONTHS(date, n)
   registry.register('ADDMONTHS', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 2)
       throw new FormulaError("Incorrect number of parameters for function 'ADDMONTHS()'. Expected 2, received " + ctx.args.length);
@@ -66,7 +56,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return addMonthsToDate(dateVal, months);
   });
 
-  // DATE(year, month, day)
   registry.register('DATE', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 3)
       throw new FormulaError("Incorrect number of parameters for function 'DATE()'. Expected 3, received " + ctx.args.length);
@@ -90,16 +79,13 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return utcDate(y, m - 1, d);
   });
 
-  // DATEVALUE(text|datetime)
   registry.register('DATEVALUE', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'DATEVALUE()'. Expected 1, received " + ctx.args.length);
     const val = ctx.evaluate(ctx.args[0]!);
     if (val === null) return null;
     if (isDate(val)) {
-      // A Datetime's date in the user's time zone: 23:30 GMT is the next day in Paris (Napex case soql/072)
       if (isDateTime(val) && ctx.options.localDate) return ctx.options.localDate(val);
-      // Strip time part: return date-only at UTC midnight
       return utcDate(val.getUTCFullYear(), val.getUTCMonth(), val.getUTCDate());
     }
     if (typeof val === 'string') {
@@ -115,7 +101,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     throw new FormulaError('DATEVALUE: argument must be a string or date');
   });
 
-  // DATETIMEVALUE(text)
   registry.register('DATETIMEVALUE', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'DATETIMEVALUE()'. Expected 1, received " + ctx.args.length);
@@ -140,7 +125,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return markDateTime(utcDate(y, mo - 1, d, h, mi, s));
   });
 
-  // DAY(date)
   registry.register('DAY', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'DAY()'. Expected 1, received " + ctx.args.length);
@@ -150,7 +134,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return val.getUTCDate();
   });
 
-  // HOUR(timeOrDatetime)
   registry.register('HOUR', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'HOUR()'. Expected 1, received " + ctx.args.length);
@@ -161,7 +144,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     throw new FormulaError('HOUR: argument must be a time or datetime');
   });
 
-  // MILLISECOND(time)
   registry.register('MILLISECOND', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'MILLISECOND()'. Expected 1, received " + ctx.args.length);
@@ -171,7 +153,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     throw new FormulaError('MILLISECOND: argument must be a time');
   });
 
-  // MINUTE(timeOrDatetime)
   registry.register('MINUTE', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'MINUTE()'. Expected 1, received " + ctx.args.length);
@@ -182,7 +163,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     throw new FormulaError('MINUTE: argument must be a time or datetime');
   });
 
-  // MONTH(date)
   registry.register('MONTH', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'MONTH()'. Expected 1, received " + ctx.args.length);
@@ -192,14 +172,12 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return val.getUTCMonth() + 1;
   });
 
-  // NOW()
   registry.register('NOW', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 0)
       throw new FormulaError("Incorrect number of parameters for function 'NOW()'. Expected 0, received " + ctx.args.length);
     return markDateTime(ctx.options.now ? new Date(ctx.options.now.getTime()) : new Date());
   });
 
-  // SECOND(timeOrDatetime)
   registry.register('SECOND', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'SECOND()'. Expected 1, received " + ctx.args.length);
@@ -210,7 +188,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     throw new FormulaError('SECOND: argument must be a time or datetime');
   });
 
-  // TIMENOW()
   registry.register('TIMENOW', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 0)
       throw new FormulaError("Incorrect number of parameters for function 'TIMENOW()'. Expected 0, received " + ctx.args.length);
@@ -219,17 +196,14 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return { timeInMillis: ms } as SfTime;
   });
 
-  // TIMEVALUE(text)
   registry.register('TIMEVALUE', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'TIMEVALUE()'. Expected 1, received " + ctx.args.length);
     const val = ctx.evaluate(ctx.args[0]!);
     if (val === null) return null;
-    // A Datetime's time of day in GMT (Napex case soql/072)
     if (isDate(val)) return { timeInMillis: ((val.getTime() % 86400000) + 86400000) % 86400000 } as SfTime;
     if (typeof val !== 'string') throw new FormulaError('TIMEVALUE: argument must be a string or a Date/Time');
     const trimmed = val.trim();
-    // Match HH:mm:ss or HH:mm:ss.SSS (strict: no trailing chars)
     const match = trimmed.match(/^(\d{1,2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?$/);
     if (!match) throw new FormulaError(`TIMEVALUE: invalid time string "${val}"`);
     const h = parseInt(match[1]!, 10);
@@ -243,7 +217,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return { timeInMillis } as SfTime;
   });
 
-  // TODAY()
   registry.register('TODAY', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 0)
       throw new FormulaError("Incorrect number of parameters for function 'TODAY()'. Expected 0, received " + ctx.args.length);
@@ -252,7 +225,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return utcDate(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   });
 
-  // WEEKDAY(date)
   registry.register('WEEKDAY', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'WEEKDAY()'. Expected 1, received " + ctx.args.length);
@@ -262,7 +234,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return val.getUTCDay() + 1;
   });
 
-  // YEAR(date)
   registry.register('YEAR', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'YEAR()'. Expected 1, received " + ctx.args.length);
@@ -272,7 +243,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return val.getUTCFullYear();
   });
 
-  // ISOWEEK(date)
   registry.register('ISOWEEK', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'ISOWEEK()'. Expected 1, received " + ctx.args.length);
@@ -282,7 +252,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return isoWeekDate(val).isoWeek;
   });
 
-  // ISOYEAR(date)
   registry.register('ISOYEAR', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'ISOYEAR()'. Expected 1, received " + ctx.args.length);
@@ -292,7 +261,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return isoWeekDate(val).isoYear;
   });
 
-  // DAYOFYEAR(date)
   registry.register('DAYOFYEAR', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'DAYOFYEAR()'. Expected 1, received " + ctx.args.length);
@@ -303,7 +271,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return Math.floor((val.getTime() - start.getTime()) / 86400000) + 1;
   });
 
-  // UNIXTIMESTAMP(datetime)
   registry.register('UNIXTIMESTAMP', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'UNIXTIMESTAMP()'. Expected 1, received " + ctx.args.length);
@@ -313,10 +280,6 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
     return Math.floor(val.getTime() / 1000);
   });
 
-  // TEXT(value) - basic implementation for date/time formatting
-  // TEXT is registered in text.ts (more complete implementation with SfTime and date-only support)
-
-  // FROMUNIXTIME(seconds) - needed for UNIXTIMESTAMP test cases
   registry.register('FROMUNIXTIME', (ctx: FunctionContext): FormulaValue => {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'FROMUNIXTIME()'. Expected 1, received " + ctx.args.length);

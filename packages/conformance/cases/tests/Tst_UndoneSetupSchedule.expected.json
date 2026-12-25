@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "keptName",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: System.AsyncException The Apex job named \"Sbjs kept\" is already scheduled for execution. | ran (Sbja ran setup kept) jobs (ScheduledApex Queued) crons (Sbjs kept)",
+      "stackTrace": "Class.Tst_UndoneSetupSchedule.keptName: line 43, column 1"
+    },
+    {
+      "name": "nameRefusedInTheSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled | ran (Sbja ran method, Sbja ran setup kept) jobs (ScheduledApex Queued, ScheduledApex Queued) crons (Sbjs kept, Sbjs refused)",
+      "stackTrace": "Class.Tst_UndoneSetupSchedule.nameRefusedInTheSetup: line 53, column 1"
+    },
+    {
+      "name": "nameRolledBackInTheSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: scheduled | ran (Sbja ran method, Sbja ran setup kept) jobs (ScheduledApex Queued, ScheduledApex Queued) crons (Sbjs kept, Sbjs rolled back)",
+      "stackTrace": "Class.Tst_UndoneSetupSchedule.nameRolledBackInTheSetup: line 48, column 1"
+    }
+  ]
+}

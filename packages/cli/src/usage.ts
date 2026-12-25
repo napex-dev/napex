@@ -1,7 +1,7 @@
 // The usage text: the usage lines of the command registry and the project flags every project-opening command takes.
 
 import pc from 'picocolors';
-import { COMMANDS } from './commands.ts';
+import { COMMANDS, type Command } from './commands.ts';
 
 const PROJECT_FLAG_HELP = `${pc.bold('project flags')} (run, test, preview, gaps, check, fake; also one per line in .napexrc: user config folder, home, project; NAPEX_NO_RC=1 skips the files)
   --source <namespace>=<folder>    a source folder loaded under a namespace, repeatable (every .napexrc adds; the command line replaces them)
@@ -19,6 +19,6 @@ const PROJECT_FLAG_HELP = `${pc.bold('project flags')} (run, test, preview, gaps
 ${pc.bold('command flags in .napexrc')}: --seed <dir>, --jobs <n>, --target-org <org> and --allow-gaps may stand in a .napexrc too, for the commands that take them
 ${pc.bold('switches')} take =on (or =true) and =off (or =false), in a file and on the command line, which wins`;
 
-export function usageText(): string {
-  return `${pc.bold('usage')}\n${COMMANDS.flatMap((c) => c.usage.map((u) => `  ${u}`)).join('\n')}\n\n${PROJECT_FLAG_HELP}`;
+export function usageText(command?: Command): string {
+  return `${pc.bold('usage')}\n${(command ? [command] : COMMANDS).flatMap((c) => c.usage.map((u) => `  ${u}`)).join('\n')}\n\n${PROJECT_FLAG_HELP}`;
 }

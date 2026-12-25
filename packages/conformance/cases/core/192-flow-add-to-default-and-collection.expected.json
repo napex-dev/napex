@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "1 default start-a"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 default nothing to add start-"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "3 empty collection 1 (a)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "4 emptied collection 1 (a)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "5 filled collection 2 (x, a)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "6 filled collection null to add 2 (x, null)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "7 empty collection null to add 1 (null)"
+    }
+  ],
+  "exception": null
+}

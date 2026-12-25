@@ -1,0 +1,26 @@
+{
+  "about": "a record the user may not see",
+  "records": {
+    "it": {
+      "apiName": "Sb_Private__c",
+      "fields": {
+        "Name": "Sb Theirs"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Sb_Private__c.Name"
+      ]
+    }
+  }
+}

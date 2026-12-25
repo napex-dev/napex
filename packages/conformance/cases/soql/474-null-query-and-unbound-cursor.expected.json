@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "locator System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "locator level System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cursor System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cursor binds System.QueryException: Key 'x' does not exist in the bindMap"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "pagination binds System.QueryException: Key 'x' does not exist in the bindMap"
+    }
+  ],
+  "exception": null
+}

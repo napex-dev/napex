@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "=== Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "--- master already breaks the rule"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg refused by the rule. ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "--- master set to break the rule, not all or none"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg refused by the rule. ()"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "--- flows and workflow"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "description d[before] set Hot"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "after flow tasks 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "--- unchanged master that meets the entry conditions"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "inserted d[before]"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "description d[before][before] after flow tasks 1"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "=== Contact"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "--- master already breaks the rule"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg refused by the rule. ()"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "--- master set to break the rule, not all or none"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION Sbg refused by the rule. ()"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "loser live 1"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "--- flows and workflow"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "description d[before] set wf"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "after flow tasks 1"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "--- unchanged master that meets the entry conditions"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "inserted d[before]"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "description d[before][before] after flow tasks 1"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "=== duplicate rules"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "contact merged"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "loser live 0"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "lead merged"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "loser live 0"
+    }
+  ],
+  "exception": null
+}

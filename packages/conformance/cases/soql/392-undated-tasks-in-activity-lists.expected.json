@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "open yesterday"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "open today"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "open undated 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "open undated 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "open tomorrow"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "closed undated 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "closed tomorrow"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "closed today"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "closed yesterday"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "closed undated 2"
+    }
+  ],
+  "exception": null
+}

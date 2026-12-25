@@ -16,10 +16,6 @@ export function isDate(value: FormulaValue): value is Date {
   return value instanceof Date;
 }
 
-/**
- * A UTC date from calendar components. `Date.UTC` maps years 0-99 onto 1900-1999, so the year goes
- * through `setUTCFullYear`, which takes it literally. Out-of-range components roll over as usual.
- */
 export function utcDate(year: number, monthIndex: number, day: number, hours: number = 0, minutes: number = 0, seconds: number = 0): Date {
   const d = new Date(0);
   d.setUTCFullYear(year, monthIndex, day);
@@ -27,10 +23,6 @@ export function utcDate(year: number, monthIndex: number, day: number, hours: nu
   return d;
 }
 
-/**
- * Like `utcDate` with a 1-based month, but returns null unless the components name a real date and
- * time in years 1-9999, so nothing is silently rolled over into a different day.
- */
 export function strictUtcDate(
   year: number,
   month: number,
@@ -47,24 +39,20 @@ export function strictUtcDate(
 
 const DATETIME_MARKER = Symbol('isDateTime');
 
-/** Mark a Date object as a DateTime (has meaningful time component) */
 export function markDateTime(d: Date): Date {
   (d as unknown as Record<symbol, boolean>)[DATETIME_MARKER] = true;
   return d;
 }
 
-/** Check if a Date was explicitly marked as DateTime */
 export function isDateTime(d: Date): boolean {
   return (d as unknown as Record<symbol, boolean>)[DATETIME_MARKER] === true;
 }
 
-/** Check if a Date is date-only (not marked as DateTime and has zero time parts) */
 export function isDateOnly(d: Date): boolean {
   if (isDateTime(d)) return false;
   return d.getUTCHours() === 0 && d.getUTCMinutes() === 0 && d.getUTCSeconds() === 0 && d.getUTCMilliseconds() === 0;
 }
 
-/** The Salesforce type name of a runtime value, for error messages. */
 export function describeValueType(value: FormulaValue): string {
   if (value === null || value === undefined) return 'Null';
   if (typeof value === 'number') return 'Number';

@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A sbusibonly"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the savepoint 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the rollback 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D after the rollback 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D end of the trigger 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibonly:sbusibonly:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibonly:sbusibonly:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A sbusibagain"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the savepoint 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the rollback 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D after the rollback 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D end of the trigger 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibagain target:idle:again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibagain:sbusibagain:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibagain target:idle:again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibagain:sbusibagain:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A sbusibkept"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the savepoint 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the rollback 2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D after the rollback 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D end of the trigger 2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibkept target:idle:again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibkept target:idle:kept"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibkept:sbusibkept:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibkept target:idle:again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibkept target:idle:kept"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibkept:sbusibkept:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "A sbusibplain"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the savepoint 1"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D before the rollback 2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D after the rollback 2"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "D end of the trigger 3"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibplain target:idle:again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibplain target:idle:kept"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibplain target:idle:undone"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C a:Sbu sbusibplain:sbusibplain:first"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibplain target:idle:again"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibplain target:idle:kept"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibplain target:idle:undone"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "C c:Sbu sbusibplain:sbusibplain:first"
+    }
+  ],
+  "exception": null
+}

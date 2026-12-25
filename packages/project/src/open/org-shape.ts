@@ -1,0 +1,258 @@
+// What an org adds to the objects of its source that source does not say: key prefixes, the Master record type, the lookups whose targets are the org's own objects, and the History and Share objects it makes (docs/explanation/design/project.md).
+
+import { idSuffix, type ChildRelationship, type RecordType } from '@napex/apex-model';
+import type { FieldSchema, SObjectSchema } from '@napex/schema';
+
+const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+function prefixStart(name: string): { lead: string; free: number } {
+  if (/__e$/i.test(name)) return { lead: 'e0', free: 1 };
+  if (/__mdt$/i.test(name)) return { lead: 'm', free: 2 };
+  if (/__b$/i.test(name)) return { lead: 'k', free: 2 };
+  return { lead: 'a', free: 2 };
+}
+
+const hash = (text: string): number => {
+  let h = 2166136261;
+  for (const c of text.toLowerCase()) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return h;
+};
+
+export function keyPrefixes(objects: SObjectSchema[], taken: Iterable<string>): Map<string, string> {
+  const used = new Set([...taken, ...objects.flatMap((o) => (o.keyPrefix ? [o.keyPrefix] : []))].map((p) => p.toLowerCase()));
+  const out = new Map<string, string>();
+  for (const o of objects.filter((x) => !x.keyPrefix).sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))) {
+    const { lead, free } = prefixStart(o.name);
+    const space = ALPHABET.length ** free;
+    const start = lead === 'm' ? 0 : hash(o.name) % space;
+    for (let i = 0; i < space; i++) {
+      const n = (start + i) % space;
+      const tail = free === 1 ? ALPHABET[n]! : `${ALPHABET[Math.floor(n / ALPHABET.length)]}${ALPHABET[n % ALPHABET.length]}`;
+      const prefix = `${lead}${tail}`;
+      if (used.has(prefix.toLowerCase())) continue;
+      used.add(prefix.toLowerCase());
+      out.set(o.name.toLowerCase(), prefix);
+      break;
+    }
+  }
+  return out;
+}
+
+const MASTER: RecordType = { developerName: 'Master', name: 'Master', id: '012000000000000AAA', active: true, master: true };
+
+export function withMaster(name: string, recordTypes: readonly RecordType[] | undefined): readonly RecordType[] | undefined {
+  if (!recordTypes?.length && !/__c$/i.test(name)) return recordTypes;
+  const own = (recordTypes ?? []).filter((r) => !r.master);
+  return [...own, own.length ? MASTER : { ...MASTER, default: true }];
+}
+
+const MIDDLE_NAME_OBJECTS = ['contact', 'lead', 'user'];
+
+export function withMiddleName(o: SObjectSchema): SObjectSchema {
+  if (!MIDDLE_NAME_OBJECTS.includes(o.name.toLowerCase()) || o.fields.some((f) => f.name === 'MiddleName')) return o;
+  const at = o.fields.findIndex((f) => f.name === 'FirstName');
+  const field: FieldSchema = { name: 'MiddleName', label: 'Middle Name', type: 'string', length: 40, nillable: true, createable: true, updateable: true };
+  return { ...o, fields: at < 0 ? [...o.fields, field] : [...o.fields.slice(0, at + 1), field, ...o.fields.slice(at + 1)] };
+}
+
+function recordTypeId(object: string, developerName: string): string {
+  const n = hash(`${object}.${developerName}`);
+  const id15 = `012${ALPHABET[(n >>> 25) % 36]}0${String(n % 10 ** 7).padStart(7, '0')}${ALPHABET[(n >>> 20) % 36]}${ALPHABET[(n >>> 15) % 36]}${ALPHABET[(n >>> 10) % 36]}`;
+  return id15 + idSuffix(id15);
+}
+
+export function withCustomMetadataIds<R extends Record<string, string | number | boolean | null>>(type: string, keyPrefix: string, records: R[]): R[] {
+  return records.map((r) => {
+    if (r.Id) return r;
+    const id15 = `${keyPrefix}SB2${String(hash(`${type}.${r.NamespacePrefix ? `${r.NamespacePrefix}__` : ''}${String(r.DeveloperName)}`) % 10 ** 8).padStart(9, '0')}`;
+    return { ...r, Id: id15 + idSuffix(id15) };
+  });
+}
+
+export function withRecordTypeIds(object: string, recordTypes: readonly RecordType[] | undefined): readonly RecordType[] | undefined {
+  return recordTypes?.map((r) => (r.id || r.master ? r : { ...r, id: recordTypeId(object, r.developerName) }));
+}
+
+export function recordTypeRows(o: SObjectSchema): Record<string, string | boolean | null>[] {
+  return (o.recordTypes ?? []).filter((r) => !r.master && r.id).map((r) => ({ Id: r.id!, DeveloperName: r.developerName, Name: r.name, SobjectType: o.name, IsActive: !!r.active, NamespacePrefix: null, Description: null }));
+}
+
+function hasShare(o: SObjectSchema): boolean {
+  return [o.sharingModel, o.externalSharingModel].some((model) => model === 'Private' || model === 'Read');
+}
+
+type PlatformChild = [child: string, field: string, relationship: string | undefined, cascade: boolean];
+
+const CUSTOM_CHILDREN: PlatformChild[] = [
+  ['AIInsightValue', 'SobjectLookupValueId', undefined, true],
+  ['AIRecordInsight', 'TargetId', undefined, false],
+  ['ActivityRecurrence2', 'WhatId', undefined, false],
+  ['ActivityRecurrence2Exception', 'WhatId', undefined, false],
+  ['ApprovalSubmission', 'RelatedRecordId', 'ApprovalSubmissions', false],
+  ['ApprovalWorkItem', 'RelatedRecordId', 'ApprovalWorkItems', false],
+  ['AttachedContentDocument', 'LinkedEntityId', 'AttachedContentDocuments', true],
+  ['Attachment', 'ParentId', 'Attachments', true],
+  ['CollaborationGroupRecord', 'RecordId', 'RecordAssociatedGroups', true],
+  ['CollaborationGroupRecordChangeEvent', 'RecordId', undefined, false],
+  ['CombinedAttachment', 'ParentId', 'CombinedAttachments', true],
+  ['ContactRequest', 'WhatId', 'ContactRequests', false],
+  ['ContentDistribution', 'RelatedRecordId', undefined, true],
+  ['ContentDocumentLink', 'LinkedEntityId', 'ContentDocumentLinks', true],
+  ['ContentDocumentLinkChangeEvent', 'LinkedEntityId', undefined, false],
+  ['ContentVersion', 'FirstPublishLocationId', undefined, false],
+  ['ContentVersionChangeEvent', 'FirstPublishLocationId', undefined, false],
+  ['DuplicateRecordItem', 'RecordId', 'DuplicateRecordItems', true],
+  ['EmailMessageChangeEvent', 'RelatedToId', undefined, false],
+  ['EntitySubscription', 'ParentId', 'FeedSubscriptionsForEntity', true],
+  ['EventChangeEvent', 'WhatId', undefined, false],
+  ['EventRelationChangeEvent', 'RelationId', undefined, false],
+  ['FeedComment', 'ParentId', undefined, false],
+  ['FeedItem', 'ParentId', undefined, true],
+  ['FinanceBalanceSnapshot', 'LegalEntityId', 'FinanceBalanceSnapshots', false],
+  ['FinanceBalanceSnapshot', 'ReferenceEntityId', 'FinanceBalanceSnapshots', false],
+  ['FinanceBalanceSnapshotChangeEvent', 'LegalEntityId', undefined, false],
+  ['FinanceBalanceSnapshotChangeEvent', 'ReferenceEntityId', undefined, false],
+  ['FinanceTransaction', 'DestinationEntityId', 'DestinationFinanceTransactions', false],
+  ['FinanceTransaction', 'LegalEntityId', 'FinanceTransactions', false],
+  ['FinanceTransaction', 'ParentReferenceEntityId', 'ParentFinanceTransactions', false],
+  ['FinanceTransaction', 'ReferenceEntityId', 'FinanceTransactions', false],
+  ['FinanceTransaction', 'SourceEntityId', 'SourceFinanceTransactions', false],
+  ['FinanceTransactionChangeEvent', 'DestinationEntityId', undefined, false],
+  ['FinanceTransactionChangeEvent', 'LegalEntityId', undefined, false],
+  ['FinanceTransactionChangeEvent', 'ParentReferenceEntityId', undefined, false],
+  ['FinanceTransactionChangeEvent', 'ReferenceEntityId', undefined, false],
+  ['FinanceTransactionChangeEvent', 'SourceEntityId', undefined, false],
+  ['FlowExecutionErrorEvent', 'ContextRecordId', undefined, false],
+  ['FlowOrchestrationWorkItem', 'RelatedRecordId', 'FlowOrchestrationWorkItems', false],
+  ['FlowRecordRelation', 'RelatedRecordId', undefined, false],
+  ['Note', 'ParentId', 'Notes', true],
+  ['NoteAndAttachment', 'ParentId', 'NotesAndAttachments', true],
+  ['ProcessException', 'AttachedToId', 'ProcessExceptions', true],
+  ['ProcessExceptionChangeEvent', 'AttachedToId', undefined, false],
+  ['ProcessExceptionEvent', 'AttachedToId', undefined, false],
+  ['ProcessInstance', 'TargetObjectId', 'ProcessInstances', true],
+  ['ProcessInstanceChangeEvent', 'TargetObjectId', undefined, false],
+  ['ProcessInstanceHistory', 'TargetObjectId', 'ProcessSteps', false],
+  ['RecordAction', 'RecordId', 'RecordActions', true],
+  ['RecordActionHistory', 'ParentRecordId', 'RecordActionHistories', false],
+  ['TaskChangeEvent', 'WhatId', undefined, false],
+  ['TopicAssignment', 'EntityId', 'TopicAssignments', true],
+  ['UserDefinedLabelAssignment', 'ItemId', 'UserDefinedLabelAssignments', true],
+];
+
+const ACTIVITY_CHILDREN: PlatformChild[] = [
+  ['Task', 'WhatId', 'Tasks', true],
+  ['Event', 'WhatId', 'Events', true],
+  ['ActivityHistory', 'WhatId', 'ActivityHistories', true],
+  ['OpenActivity', 'WhatId', 'OpenActivities', true],
+  ['EmailMessage', 'RelatedToId', 'Emails', false],
+  ['OutgoingEmail', 'RelatedToId', undefined, false],
+];
+
+export function withPlatformChildren(o: SObjectSchema, children: readonly ChildRelationship[] | undefined): readonly ChildRelationship[] | undefined {
+  if (!/__c$/i.test(o.name) || o.customSetting) return children;
+  const stem = o.name.slice(0, -'__c'.length);
+  const added: PlatformChild[] = [
+    ...CUSTOM_CHILDREN,
+    ...(o.activities ? ACTIVITY_CHILDREN : []),
+    ...(o.history ? [[`${stem}__History`, 'ParentId', 'Histories', true] as PlatformChild] : []),
+    ...(hasShare(o) ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
+  ];
+  const have = new Set((children ?? []).filter((r) => r.relationshipName).map((r) => r.relationshipName!.toLowerCase()));
+  return [
+    ...(children ?? []),
+    ...added
+      .filter(([, , name]) => !name || !have.has(name.toLowerCase()))
+      .map(([childSObject, field, relationshipName, cascade]) => ({ childSObject, field, ...(relationshipName && { relationshipName }), ...(cascade && { cascadeDelete: true as const }) })),
+  ];
+}
+
+export interface OrgTargets {
+  activities: string[];
+  attachable: string[];
+}
+
+export function orgTargets(source: SObjectSchema[]): OrgTargets {
+  const custom = source.filter((o) => /__c$/i.test(o.name));
+  return { activities: custom.filter((o) => o.activities).map((o) => o.name), attachable: custom.map((o) => o.name) };
+}
+
+const ATTACHABLE_LOOKUPS = ['contentdocumentlink.linkedentityid', 'contentversion.firstpublishlocationid', 'note.parentid', 'attachment.parentid'];
+const ACTIVITY_LOOKUPS = ['task.whatid', 'event.whatid', 'emailmessage.relatedtoid'];
+
+export function withOrgTargets(name: string, fields: readonly FieldSchema[], targets: OrgTargets): readonly FieldSchema[] {
+  return fields.map((f) => {
+    const key = `${name}.${f.name}`.toLowerCase();
+    const extra = ATTACHABLE_LOOKUPS.includes(key) ? targets.attachable : ACTIVITY_LOOKUPS.includes(key) ? targets.activities : [];
+    return extra.length && f.referenceTo ? { ...f, referenceTo: [...f.referenceTo, ...extra.filter((t) => !f.referenceTo!.includes(t))] } : f;
+  });
+}
+
+const FEATURE_WRITABLE = ['emailmessage.isexternallyvisible'];
+
+const STANDARD_SHARES = new Set(['AccountShare', 'OpportunityShare', 'CaseShare', 'LeadShare', 'ContactShare']);
+
+export function withShareCascade(name: string, fields: readonly FieldSchema[]): readonly FieldSchema[] {
+  if (!STANDARD_SHARES.has(name)) return fields;
+  const parent = `${name.slice(0, -'Share'.length)}Id`;
+  return fields.map((f) => (f.name === parent ? { ...f, cascadeDelete: true } : f));
+}
+
+export function withFeatureWritable(name: string, fields: readonly FieldSchema[]): readonly FieldSchema[] {
+  return fields.map((f) => (FEATURE_WRITABLE.includes(`${name}.${f.name}`.toLowerCase()) ? { ...f, createable: true, updateable: true } : f));
+}
+
+const audit = (n: string, label: string, type: string, referenceTo?: string): FieldSchema => ({ name: n, label, type, defaultedOnCreate: true, ...(referenceTo && { referenceTo: [referenceTo], relationshipName: n.slice(0, -2) }) });
+
+function historyOf(parent: SObjectSchema, name: string): SObjectSchema {
+  return {
+    name,
+    label: `${parent.label} History`,
+    custom: true,
+    queryable: true,
+    fields: [
+      { name: 'Id', label: 'History ID', type: 'id', defaultedOnCreate: true, idLookup: true },
+      audit('IsDeleted', 'Deleted', 'boolean'),
+      { name: 'ParentId', label: `${parent.label} ID`, type: 'reference', referenceTo: [parent.name], relationshipName: 'Parent' },
+      audit('CreatedById', 'Created By ID', 'reference', 'User'),
+      audit('CreatedDate', 'Created Date', 'datetime'),
+      { name: 'Field', label: 'Field', type: 'picklist', length: 255, restrictedPicklist: true },
+      { name: 'DataType', label: 'Data Type', type: 'string', length: 255, nillable: true },
+      { name: 'OldValue', label: 'Old Value', type: 'anyType', nillable: true },
+      { name: 'NewValue', label: 'New Value', type: 'anyType', nillable: true },
+    ],
+  };
+}
+
+function shareOf(parent: SObjectSchema, name: string): SObjectSchema {
+  return {
+    name,
+    label: `${parent.label} Share`,
+    custom: true,
+    queryable: true,
+    createable: true,
+    updateable: true,
+    deletable: true,
+    fields: [
+      { name: 'Id', label: 'Share ID', type: 'id', defaultedOnCreate: true, idLookup: true },
+      { name: 'ParentId', label: 'Parent ID', type: 'reference', createable: true, cascadeDelete: true, referenceTo: [parent.name], relationshipName: 'Parent' },
+      { name: 'UserOrGroupId', label: 'User/Group ID', type: 'reference', createable: true, referenceTo: ['Group', 'User'], relationshipName: 'UserOrGroup' },
+      { name: 'AccessLevel', label: 'Access Level', type: 'picklist', length: 40, createable: true, updateable: true, restrictedPicklist: true, picklist: ['Read', 'Edit', 'All'].map((value) => ({ value, label: value, active: true })) },
+      { name: 'RowCause', label: 'Row Cause', type: 'picklist', length: 40, nillable: true, createable: true, defaultedOnCreate: true, picklist: [...(parent.sharingReasons ?? []), 'Manual'].map((value) => ({ value, label: value, active: true as const })) },
+      audit('LastModifiedDate', 'Last Modified Date', 'datetime'),
+      audit('LastModifiedById', 'Last Modified By ID', 'reference', 'User'),
+      audit('IsDeleted', 'Deleted', 'boolean'),
+    ],
+  };
+}
+
+export function implicitObjects(source: SObjectSchema[]): SObjectSchema[] {
+  const names = new Set(source.map((o) => o.name.toLowerCase()));
+  const out: SObjectSchema[] = [];
+  for (const o of source.filter((x) => /__c$/i.test(x.name) && !x.customSetting)) {
+    const stem = o.name.slice(0, -'__c'.length);
+    if (o.history && !names.has(`${stem}__history`.toLowerCase())) out.push(historyOf(o, `${stem}__History`));
+    if (hasShare(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`));
+  }
+  return out;
+}

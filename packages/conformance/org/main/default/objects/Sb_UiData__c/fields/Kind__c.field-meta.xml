@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Kind__c</fullName>
+    <label>Kind</label>
+    <type>Picklist</type>
+    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted><value><fullName>car</fullName><default>true</default><label>A car</label></value><value><fullName>bike</fullName><default>false</default><label>A bike</label></value><value><fullName>boat</fullName><default>false</default><label>A boat</label></value></valueSetDefinition></valueSet>
+</CustomField>

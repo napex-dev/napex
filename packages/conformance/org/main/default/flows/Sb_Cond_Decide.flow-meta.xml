@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Add_Has</name>
+        <label>Add Has</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vOut</assignToReference>
+            <operator>Add</operator>
+            <value><stringValue>Has </stringValue></value>
+        </assignmentItems>
+        <connector><targetReference>Lit</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Add_Lit</name>
+        <label>Add Lit</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vOut</assignToReference>
+            <operator>Add</operator>
+            <value><stringValue>Lit </stringValue></value>
+        </assignmentItems>
+        <connector><targetReference>Logic</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Add_Logic</name>
+        <label>Add Logic</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vOut</assignToReference>
+            <operator>Add</operator>
+            <value><stringValue>Logic </stringValue></value>
+        </assignmentItems>
+        <connector><targetReference>Not</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Add_Not</name>
+        <label>Add Not</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vOut</assignToReference>
+            <operator>Add</operator>
+            <value><stringValue>Not </stringValue></value>
+        </assignmentItems>
+        <connector><targetReference>Prec</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Add_Prec</name>
+        <label>Add Prec</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vOut</assignToReference>
+            <operator>Add</operator>
+            <value><stringValue>Prec </stringValue></value>
+        </assignmentItems>
+        
+    </assignments>
+    <decisions>
+        <name>Has</name>
+        <label>Has</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector><targetReference>Lit</targetReference></defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Has</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>vText</leftValueReference><operator>Contains</operator><rightValue><elementReference>vPart</elementReference></rightValue></conditions>
+            <connector><targetReference>Add_Has</targetReference></connector>
+            <label>Yes Has</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Lit</name>
+        <label>Lit</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector><targetReference>Logic</targetReference></defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Lit</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>vText</leftValueReference><operator>Contains</operator><rightValue><stringValue>Ab</stringValue></rightValue></conditions>
+            <connector><targetReference>Add_Lit</targetReference></connector>
+            <label>Yes Lit</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Logic</name>
+        <label>Logic</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector><targetReference>Not</targetReference></defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Logic</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions><leftValueReference>vText</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>ab</stringValue></rightValue></conditions><conditions><leftValueReference>vPart</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>b</stringValue></rightValue></conditions><conditions><leftValueReference>vPart</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>c</stringValue></rightValue></conditions>
+            <connector><targetReference>Add_Logic</targetReference></connector>
+            <label>Yes Logic</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Not</name>
+        <label>Not</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector><targetReference>Prec</targetReference></defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Not</name>
+            <conditionLogic>NOT 1 AND 2</conditionLogic>
+            <conditions><leftValueReference>vText</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>ab</stringValue></rightValue></conditions><conditions><leftValueReference>vPart</leftValueReference><operator>NotEqualTo</operator><rightValue><stringValue>b</stringValue></rightValue></conditions>
+            <connector><targetReference>Add_Not</targetReference></connector>
+            <label>Yes Not</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Prec</name>
+        <label>Prec</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Prec</name>
+            <conditionLogic>1 OR (2 AND 3)</conditionLogic>
+            <conditions><leftValueReference>vText</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>ab</stringValue></rightValue></conditions><conditions><leftValueReference>vPart</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>b</stringValue></rightValue></conditions><conditions><leftValueReference>vPart</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>c</stringValue></rightValue></conditions>
+            <connector><targetReference>Add_Prec</targetReference></connector>
+            <label>Yes Prec</label>
+        </rules>
+    </decisions>
+    <label>Sb Cond Decide</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Has</targetReference></connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>vOut</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>vPart</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>vText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

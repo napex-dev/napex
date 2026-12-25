@@ -1,0 +1,106 @@
+/* The frame: a Lightning page's background around the component, and the preview's own notices outside it, in the colours of the interface (packages/lightning/preview/ui/ui.css) and always light. */
+
+html,
+body {
+  background: #f3f2f2;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#stage {
+  padding: 12px;
+}
+
+/* A lightning-quick-action-panel in the quick action modal brings its own header: one header, not two. */
+.slds-modal__container:has(.sbx-quick-action-panel) > .slds-modal__header {
+  display: none;
+}
+
+.slds-modal__content:has(.sbx-quick-action-panel) {
+  padding: 0 !important;
+  border-radius: 0.25rem;
+}
+
+#sbx-gaps {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 20000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: min(520px, calc(100vw - 16px));
+  max-height: 40vh;
+  overflow: auto;
+  font: 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+
+.sbx-gap,
+.sbx-notice {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fdf6e6;
+  color: #6b4a0b;
+  border: 1px solid #dcc18a;
+  overflow-wrap: anywhere;
+}
+
+.sbx-error {
+  background: #fdf1ef;
+  color: #a32817;
+  border-color: #e6b3aa;
+  cursor: pointer;
+}
+
+.sbx-notice {
+  background: #14150f;
+  color: #f6f6f2;
+  border-color: #14150f;
+}
+
+/* Says what on this page is not the org's answer; below the component, so that it covers none of it. */
+#sbx-mocks {
+  position: sticky;
+  bottom: 8px;
+  z-index: 19000;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin: 8px 8px 8px auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #dcc18a;
+  background: #fdf6e6;
+  color: #6b4a0b;
+  font: 12px/1.5 ui-sans-serif, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+/* The toasts are lightning-toast's own. It has no `pester` mode, which is without a close button, and its fade takes no
+   notice of reduced motion; kept at a millisecond, so that its end is still heard. */
+.sbx-pester .slds-notify__close {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fix-notify_toast_animation {
+    animation-duration: 1ms !important;
+  }
+}
+
+#sbx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40000;
+  overflow: auto;
+  padding: 24px;
+  background: rgb(20 21 15 / 96%);
+  color: #f6f6f2;
+  font: 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+#sbx-overlay h2 { margin: 0 0 4px; font: 600 13px ui-monospace, Menlo, monospace; color: #ff8573; }
+#sbx-overlay p { margin: 0 0 8px; }
+#sbx-overlay pre { margin: 0 0 20px; padding: 12px; border-radius: 8px; background: #0e0f0a; overflow: auto; font: 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre; }
+.sbx-overlay-close { border: 1px solid #67685f; border-radius: 6px; background: none; color: inherit; padding: 4px 12px; cursor: pointer; }

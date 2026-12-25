@@ -1,0 +1,12 @@
+{
+  "about": "getRecord of a text that is no Id",
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "nonsense",
+      "fields": [
+        "Account.Name"
+      ]
+    }
+  }
+}

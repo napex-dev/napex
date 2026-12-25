@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "administratorAssigns",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_BareA available false default false | Sb_BareB available false default false || Master available true default true | Sb_BareA available false default false | Sb_BareB available false default false | inserted null",
+      "stackTrace": "External entry point\nClass.Tst_GrantedRecordType.administratorAssigns: line 55, column 1"
+    },
+    {
+      "name": "administratorAssignsFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_BareA available false default false | Sb_BareB available false default false | inserted null",
+      "stackTrace": "External entry point\nClass.Tst_GrantedRecordType.administratorAssignsFirst: line 60, column 1"
+    },
+    {
+      "name": "anotherAdministrator",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_ValCase available true default false | Sb_ValMarks available true default false | Sb_ValOdd available true default false | Sb_ValOne available true default false | Sb_ValTwo available true default false || Master available true default true | Sb_ValCase available false default false | Sb_ValMarks available false default false | Sb_ValOdd available false default false | Sb_ValOne available false default false | Sb_ValTwo available false default false",
+      "stackTrace": "External entry point\nClass.Tst_GrantedRecordType.anotherAdministrator: line 67, column 1"
+    },
+    {
+      "name": "platformUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_DefA available false default false | Sb_DefB available false default false | Master available true default true | Sb_StrictOdd available false default false | Sb_StrictOne available false default false",
+      "stackTrace": "External entry point\nClass.Tst_GrantedRecordType.platformUser: line 41, column 1"
+    },
+    {
+      "name": "platformUserWithSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Master available true default true | Sb_BareA available true default false | Sb_BareB available false default false | inserted Sb_BareA",
+      "stackTrace": "External entry point\nClass.Tst_GrantedRecordType.platformUserWithSet: line 49, column 1"
+    }
+  ]
+}

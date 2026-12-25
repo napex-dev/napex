@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "backreferences",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: grouped [aa] matches=false replaced=#a first=#a split=,a\nempty capture [b] matches=true replaced=# first=# split=\nforward  matches=false replaced=a aa first=a aa split=a aa\nno such group  matches=false replaced=b first=b split=b",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.backreferences: line 85, column 1"
+    },
+    {
+      "name": "collectionHashes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: integer 991\nlong 32 31 32 -2045923504\nboolean 1262 1268\ndouble 31 1073217567 -1073741793 1079574559 -1507852254 1644339326\ndecimal 31 497 4683 3131 60 0 63 -1584216549 -382715984\nstring 96385 31\nnull 31 empty 1\ndate 199816621 2086587349\ndatetime 251157436 2083405764\ntime 50829036\nid -1002649010\nblob 4097\nset 4 467\nnested 63",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.collectionHashes: line 157, column 1"
+    },
+    {
+      "name": "compareOrder",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2 calls 1 md5 2fc69714ac6064710c80d81caa39f79d head 11:48\n8 calls 18 md5 bc03bad74dd36f0dc2e4041583dd58a1 head 11:48 48:85 85:21 48:21 11:21 58:95 95:31 58:31 95:68 58:68 85:31 11:31 21:31 48:31 48:58 85:58 85:68 85:95\n31 calls 129 md5 b1fc615758a69c0fae4691e1658e94c9 head 11:48 48:85 21:58 58:95 95:31 58:31 21:31 85:21 11:21 48:21 48:31 48:58 85:58 85:95 68:4 68:41 4:41 68:78 14:51 51:88 88\n32 calls 138 md5 7128eb367e3122b1bad4f7206b556f70 head 11:48 48:85 85:21 48:21 11:21 58:95 95:31 58:31 95:68 58:68 85:31 11:31 21:31 48:31 48:58 85:58 85:68 85:95 4:41 41:78 7\n33 calls 142 md5 47e85e5799595b0e063eaebaefdade65 head 11:48 48:85 85:21 48:21 11:21 58:95 95:31 58:31 95:68 58:68 85:31 11:31 21:31 48:31 48:58 85:58 85:68 85:95 4:41 41:78 7\n40 calls 179 md5 6411ad14f665c62858b08b5dc6ce4b60 head 11:48 48:85 85:21 48:21 11:21 85:58 48:58 95:31 95:68 31:68 95:4 68:4 31:4 95:41 68:41 31:41 85:4 11:4 11:31 21:31 48:31\n70 calls 370 md5 60c21bdaf0937dcee1dd393c98cb45b9 head 11:48 48:85 85:21 48:21 11:21 58:95 95:31 58:31 95:68 58:68 85:31 11:31 21:31 48:31 48:58 85:58 85:68 85:95 4:41 41:78 7",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.compareOrder: line 199, column 1"
+    },
+    {
+      "name": "datetimeTails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 2024-01-02 03:04:05 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 03:04:056 => local 2024-01-02 11:04:56.000 gmt 2024-01-02 03:04:56.000\n2024-01-02 03:04:0567 => local 2024-01-02 11:13:27.000 gmt 2024-01-02 03:13:27.000\n2024-01-02 03:04:05.5 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 03:04:05abc => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 03:04:05 6 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 03:04:05Z => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 03:004:05 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 003:04:05 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-002 03:04:05 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000\n2024-01-02 03:04:5 => local 2024-01-02 11:04:05.000 gmt 2024-01-02 03:04:05.000",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.datetimeTails: line 119, column 1"
+    },
+    {
+      "name": "hostnames",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: org demo-app-0000-dev-ed.scratch.my.salesforce.com\nlightning demo-app-0000-dev-ed.scratch.lightning.force.com\nvf demo-app-0000-dev-ed--abc.scratch.vf.force.com\nvf c demo-app-0000-dev-ed--c.scratch.vf.force.com",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.hostnames: line 209, column 1"
+    },
+    {
+      "name": "idPositions",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: at 0 a+ Z- 9+ _- -- \nat 1 a+ Z+ 9+ _- -- \nat 2 a+ Z+ 9+ _- -- \nat 3 a+ Z+ 9+ _- -- \nat 4 a+ Z+ 9+ _- -- \nat 5 a+ Z+ 9+ _- -- \nat 6 a+ Z+ 9+ _- -- \nat 7 a+ Z+ 9+ _- -- \nat 8 a+ Z+ 9+ _- -- \nat 9 a+ Z+ 9+ _- -- \nat 10 a+ Z+ 9+ _- -- \nat 11 a+ Z+ 9+ _- -- \nat 12 a+ Z+ 9+ _- -- \nat 13 a+ Z+ 9+ _- -- \nat 14 a+ Z+ 9+ _- -- \nzzz000000000001 ok zzz000000000001AAA\n000000000000000 System.StringException: Invalid id: 000000000000000\nabcdefghijklmno System.StringException: Invalid id: abcdefghijklmno\nabcde0ghijklmno System.StringException: Invalid id: abcde0ghijklmno\nABC1D2000000001 System.StringException: Invalid id: ABC1D2000000001\n001000000000001AAA ok 001000000000001AAA\n001000000000001AAB System.StringException: Invalid id: 001000000000001AAB\n001000000000001aaa System.StringException: Invalid id: 001000000000001aaa\n00100000000000 System.StringException: Invalid id: 00100000000000\n0010000000000011 System.StringException: Invalid id: 0010000000000011\n00100000000000111 System.StringException: Invalid id: 00100000000000111",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.idPositions: line 32, column 1"
+    },
+    {
+      "name": "macNames",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: HmacSHA256 5031fe3d989c6d15\nhmacsha256 5031fe3d989c6d15\nHMACSHA256 5031fe3d989c6d15\nHmacSHA-256 System.SecurityException: Algorithm HmacSHA-256 not available\nhmac-sha256 5031fe3d989c6d15\nHmacSHA-1 System.SecurityException: Algorithm HmacSHA-1 not available\nHmacSHA-512 System.SecurityException: Algorithm HmacSHA-512 not available\nHmacSHA-384 System.SecurityException: Algorithm HmacSHA-384 not available\nHmacMD-5 System.SecurityException: Algorithm HmacMD-5 not available\nHmacSHA224 19424d4210e50d7a\nHmacSHA-224 System.SecurityException: Algorithm HmacSHA-224 not available\nHmacSHA3-256 b102a8999ec76676\nHmacSHA_256 System.SecurityException: Algorithm HmacSHA_256 not available\nSHA256 System.SecurityException: Algorithm SHA256 not available",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.macNames: line 102, column 1"
+    },
+    {
+      "name": "negativeParts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: month -1 2023-11-05 00:00:00\nmonth 0 2023-12-05 00:00:00\nday -3 2024-02-26 00:00:00\nday 0 2024-02-29 00:00:00\nboth 2022-09-21 00:00:00\nhour -1 2024-03-04 23:00:00\nminute -5 2024-03-04 23:55:00\nsecond -5 2024-03-04 23:59:55\ngmt month -1 2023-10-30 00:00:00\nlocal day -1 2024-02-28 00:00:00\nlocal hour -1 2024-03-04 23:00:00\ntime -1 22:58:58.999Z",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.negativeParts: line 137, column 1"
+    },
+    {
+      "name": "referenceHashes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: stable true true\ndistinct true\nequals false false true\nafter change true\nset 2",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.referenceHashes: line 174, column 1"
+    },
+    {
+      "name": "valueOfObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: date 2024-03-05\ndate object 2024-03-05 00:00:00\ndate concat 2024-03-05 00:00:00\ndatetime 2024-03-05 06:07:09\ndatetime object 2024-03-05 14:07:09\ndatetime concat 2024-03-05 14:07:09\ndatetime typed concat 2024-03-05 14:07:09\ntime object 14:07:09.005Z\ndecimal object 1.50\ndouble object 1.5\nlong object 5\nblob object Blob[2]\nlist (2024-03-05 00:00:00, 2024-03-05 14:07:09)\nvalueOfGmt 2024-03-05 14:07:09",
+      "stackTrace": "Class.Tst_Q90Text.show: line 4, column 1\nClass.Tst_Q90Text.valueOfObject: line 62, column 1"
+    }
+  ]
+}

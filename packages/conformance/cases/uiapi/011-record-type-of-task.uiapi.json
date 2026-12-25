@@ -1,0 +1,20 @@
+{
+  "about": "the record type getRecord answers for a Task without one",
+  "records": {
+    "it": {
+      "apiName": "Task",
+      "fields": {
+        "Subject": "Sb One"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Task.Id"
+      ]
+    }
+  }
+}

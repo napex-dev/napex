@@ -1,0 +1,6 @@
+{
+  "about": "getRecord of a Lead by a user whose licence does not give the object",
+  "records": { "lead": { "apiName": "Lead", "fields": { "LastName": "Sb Refused", "Company": "Sb" } } },
+  "user": { "profile": "Standard Platform User" },
+  "request": { "adapter": "lightning/uiRecordApi.getRecord", "args": { "recordId": "@lead", "fields": ["Lead.LastName"] } }
+}

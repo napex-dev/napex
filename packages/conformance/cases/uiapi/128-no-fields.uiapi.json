@@ -1,0 +1,17 @@
+{
+  "about": "getRecord naming neither fields nor layouts",
+  "records": {
+    "it": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it"
+    }
+  }
+}

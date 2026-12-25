@@ -1,0 +1,23 @@
+{
+  "about": "updateRecord of a Lead",
+  "records": {
+    "it": {
+      "apiName": "Lead",
+      "fields": {
+        "LastName": "Sb One",
+        "Company": "Sb"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.updateRecord",
+    "args": {
+      "recordInput": {
+        "fields": {
+          "Id": "@it",
+          "Title": "Sb"
+        }
+      }
+    }
+  }
+}

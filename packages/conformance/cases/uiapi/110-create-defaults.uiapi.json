@@ -1,0 +1,9 @@
+{
+  "about": "getRecordCreateDefaults of a custom object",
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecordCreateDefaults",
+    "args": {
+      "objectApiName": "Sb_Trig__c"
+    }
+  }
+}

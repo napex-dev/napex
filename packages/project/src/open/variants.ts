@@ -1,0 +1,33 @@
+// Which org variant's standard schema a run reads: the one a one-way setting flag needs (docs/explanation/design/saves.md, docs/explanation/design/project.md).
+
+import { idSuffix, type RecordType } from '@napex/apex-model';
+import type { OrgSetting } from '@napex/schema';
+import type { ProjectFlags } from './settings.ts';
+
+const VARIANT_OF: Partial<Record<OrgSetting, string>> = {
+  personAccounts: 'person-accounts',
+  contactsToMultipleAccounts: 'multi-account-contacts',
+};
+
+const localId = (n: number) => {
+  const id15 = `012000000000${String(n).padStart(3, '0')}`;
+  return id15 + idSuffix(id15);
+};
+
+export function variantRecordTypes(variant: string | undefined): Record<string, RecordType[]> {
+  if (variant !== 'person-accounts') return {};
+  return {
+    account: [
+      { developerName: 'Business_Account', name: 'Business Account', id: localId(1), active: true, default: true },
+      { developerName: 'PersonAccount', name: 'Person Account', id: localId(2), active: true },
+    ],
+  };
+}
+
+export function variantFor(flags: ProjectFlags): string | undefined {
+  const needed = Object.entries(flags.settings ?? {}).flatMap(([name, on]) => (on && name in VARIANT_OF ? [{ name, variant: VARIANT_OF[name as OrgSetting]! }] : []));
+  if (needed.length > 1) throw new Error(`${needed.map((n) => n.name).join(' and ')} together: no org variant has both`);
+  const [one] = needed;
+  if (one && flags.variant && flags.variant !== one.variant) throw new Error(`${one.name} needs the ${one.variant} variant, but the variant is ${flags.variant}`);
+  return one?.variant ?? flags.variant;
+}

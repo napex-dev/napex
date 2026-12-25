@@ -78,6 +78,8 @@ With `--json` the preview writes one JSON object per line: first the URL and any
 
 ## What works
 
+[Every base component and wire](https://napex.dev/features#components) is on the Features page.
+
 | Part | Support |
 | --- | --- |
 | Apex, wired and imperative | Yes |

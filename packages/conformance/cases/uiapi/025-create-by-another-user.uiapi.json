@@ -1,0 +1,28 @@
+{
+  "about": "createRecord after records another user made: who the save stamps",
+  "records": {
+    "it": {
+      "apiName": "Sb_Parent__c",
+      "fields": {
+        "Name": "Sb Before"
+      }
+    }
+  },
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Sb_Parent__c",
+        "fields": {
+          "Name": "Sb Made"
+        }
+      }
+    }
+  }
+}

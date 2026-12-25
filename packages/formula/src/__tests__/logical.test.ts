@@ -9,8 +9,6 @@ function eval_(formula: string, ctx: FormulaContext = emptyCtx) {
   return evaluateFormula(formula, ctx);
 }
 
-// ── IF ─────────────────────────────────────────────────────────────
-
 describe('IF', () => {
   it('returns then-branch when true', () => {
     expect(eval_('IF(true, "yes", "no")')).toBe('yes');
@@ -29,13 +27,10 @@ describe('IF', () => {
   });
 
   it('is lazy: does not evaluate the unused branch', () => {
-    // 1/0 would throw FormulaError if evaluated
     expect(eval_('IF(false, 1/0, 42)')).toBe(42);
     expect(eval_('IF(true, 42, 1/0)')).toBe(42);
   });
 });
-
-// ── IFS ────────────────────────────────────────────────────────────
 
 describe('IFS', () => {
   it('returns result for first true condition', () => {
@@ -50,8 +45,6 @@ describe('IFS', () => {
     expect(eval_('IFS(true, "first", true, "second", "else")')).toBe('first');
   });
 });
-
-// ── CASE ───────────────────────────────────────────────────────────
 
 describe('CASE', () => {
   it('matches a numeric value', () => {
@@ -71,8 +64,6 @@ describe('CASE', () => {
   });
 });
 
-// ── AND ────────────────────────────────────────────────────────────
-
 describe('AND', () => {
   it('returns true when all true', () => {
     expect(eval_('AND(true, true)')).toBe(true);
@@ -87,7 +78,6 @@ describe('AND', () => {
   });
 
   it('short-circuits on false', () => {
-    // 1/0 would throw if evaluated
     expect(eval_('AND(false, 1/0 = 0)')).toBe(false);
   });
 
@@ -96,8 +86,6 @@ describe('AND', () => {
     expect(eval_('AND(true, true, false, true)')).toBe(false);
   });
 });
-
-// ── OR ─────────────────────────────────────────────────────────────
 
 describe('OR', () => {
   it('returns true when any true', () => {
@@ -117,8 +105,6 @@ describe('OR', () => {
   });
 });
 
-// ── NOT ────────────────────────────────────────────────────────────
-
 describe('NOT', () => {
   it('negates true', () => {
     expect(eval_('NOT(true)')).toBe(false);
@@ -132,8 +118,6 @@ describe('NOT', () => {
     expect(eval_('NOT(null)')).toBeNull();
   });
 });
-
-// ── ISBLANK ────────────────────────────────────────────────────────
 
 describe('ISBLANK', () => {
   it('returns true for null', () => {
@@ -153,8 +137,6 @@ describe('ISBLANK', () => {
   });
 });
 
-// ── ISNULL ─────────────────────────────────────────────────────────
-
 describe('ISNULL', () => {
   it('returns true for null', () => {
     expect(eval_('ISNULL(null)')).toBe(true);
@@ -168,8 +150,6 @@ describe('ISNULL', () => {
     expect(eval_('ISNULL(0)')).toBe(false);
   });
 });
-
-// ── ISNUMBER ───────────────────────────────────────────────────────
 
 describe('ISNUMBER', () => {
   it('returns true for numeric string', () => {
@@ -197,8 +177,6 @@ describe('ISNUMBER', () => {
   });
 });
 
-// ── BLANKVALUE ─────────────────────────────────────────────────────
-
 describe('BLANKVALUE', () => {
   it('returns default for null', () => {
     expect(eval_('BLANKVALUE(null, "default")')).toBe('default');
@@ -221,8 +199,6 @@ describe('BLANKVALUE', () => {
   });
 });
 
-// ── NULLVALUE ──────────────────────────────────────────────────────
-
 describe('NULLVALUE', () => {
   it('returns null for null in string context (SF quirk)', () => {
     expect(eval_('NULLVALUE(null, "default")')).toBeNull();
@@ -241,8 +217,6 @@ describe('NULLVALUE', () => {
   });
 });
 
-// ── IFERROR ────────────────────────────────────────────────────────
-
 describe('IFERROR', () => {
   it('returns fallback on division by zero', () => {
     expect(eval_('IFERROR(1/0, 0)')).toBe(0);
@@ -253,12 +227,9 @@ describe('IFERROR', () => {
   });
 
   it('catches formula errors but not unexpected errors', () => {
-    // Normal evaluation should work fine
     expect(eval_('IFERROR(10 + 5, -1)')).toBe(15);
   });
 });
-
-// ── ISNEW ──────────────────────────────────────────────────────────
 
 describe('ISNEW', () => {
   it('returns true when record is new', () => {
@@ -274,8 +245,6 @@ describe('ISNEW', () => {
   });
 });
 
-// ── ISCLONE ────────────────────────────────────────────────────────
-
 describe('ISCLONE', () => {
   it('returns true when record is a clone', () => {
     expect(eval_('ISCLONE()', { record: {}, isClone: true })).toBe(true);
@@ -289,8 +258,6 @@ describe('ISCLONE', () => {
     expect(eval_('ISCLONE()', { record: {} })).toBe(false);
   });
 });
-
-// ── ISCHANGED ──────────────────────────────────────────────────────
 
 describe('ISCHANGED', () => {
   it('returns true when field value has changed', () => {
@@ -313,7 +280,6 @@ describe('ISCHANGED', () => {
     const ctx: FormulaContext = {
       record: { Status: 'Open' },
     };
-    // current = 'Open', prior = null → different
     expect(eval_('ISCHANGED(Status)', ctx)).toBe(true);
   });
 
@@ -421,8 +387,6 @@ describe('ISCHANGED', () => {
     });
   });
 });
-
-// ── PRIORVALUE ─────────────────────────────────────────────────────
 
 describe('PRIORVALUE', () => {
   it('returns the prior value of a field', () => {

@@ -16,7 +16,7 @@ No agent or no scratch org? [Open an issue](https://github.com/napex-dev/napex/i
 
 ## Set up
 
-You need Node.js 24 or newer. New behaviour also needs the Salesforce CLI and a scratch org, to record what the org does.
+You need Node.js 24 or newer. New behaviour also needs the Salesforce CLI and a scratch org, to record what the org does; without one it can only raise a Gap.
 
 ```sh
 git clone https://github.com/napex-dev/napex.git
@@ -33,11 +33,15 @@ npm test
 npm run typecheck
 npm test
 npm run check:structure
+npm run check:comments
+npm run check:hidden
+npm run check:exports
+npm run check:paths
 npm run check:conformance
 ```
 
 - One concern per pull request.
-- New behaviour comes with a recording from a real org. Never change a recording to match Napex.
+- New behaviour comes with a recording from a real org, or raises a Gap ([coding standards](CODING_STANDARDS.md)). Never change a recording to match Napex.
 - **No code, names or data from a customer's org.**
 
 [Architecture](docs/agents/architecture.md) · [Design decisions](docs/explanation/design/index.md) · [Releasing](docs/agents/releasing.md) · [Code of conduct](CODE_OF_CONDUCT.md)

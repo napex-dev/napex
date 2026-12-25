@@ -1,0 +1,4 @@
+{
+  "about": "getRecord of an Id no record has",
+  "request": { "adapter": "lightning/uiRecordApi.getRecord", "args": { "recordId": "001000000000000AAA", "fields": ["Account.Name"] } }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@napex/apex-interpreter",
+  "version": "0.0.0",
+  "description": "The Apex interpreter.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@napex/apex-parser": "*",
+    "@napex/apex-model": "*",
+    "@napex/apex-type-checker": "*",
+    "@napex/apex-values": "*"
+  }
+}

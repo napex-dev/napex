@@ -1,0 +1,29 @@
+{
+  "apiVersion": "68.0",
+  "records": {"it":"a04HF000001TxybYAC"},
+  "users": {"running":"User User","case":"Sb UI API"},
+  "status": 200,
+  "body": {
+    "apiName": "Sb_Parent__c",
+    "childRelationships": {},
+    "eTag": "c34b574f7add49844a0de838404a9796",
+    "fields": {
+      "CreatedBy": {"displayValue":"User User","value":{"apiName":"User","childRelationships":{},"eTag":"67c42ed6b97bdf9c4e49931bb6fe651a","fields":{"Id":{"displayValue":null,"value":"005HF000006Z2LFYA0"},"Name":{"displayValue":null,"value":"User User"}},"id":"005HF000006Z2LFYA0","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-24T12:59:53.000Z","recordTypeId":null,"recordTypeInfo":null,"systemModstamp":"2026-12-24T12:59:53.000Z","weakEtag":1798117193000}},
+      "CreatedById": {"displayValue":null,"value":"005HF000006Z2LFYA0"},
+      "CreatedDate": {"displayValue":"12/24/2026, 5:00 AM","value":"2026-12-24T13:00:52.000Z"},
+      "LastModifiedBy": {"displayValue":"Sb UI API","value":{"apiName":"User","childRelationships":{},"eTag":"3dd782ec7df82dea63528a3db1fb86ec","fields":{"Id":{"displayValue":null,"value":"005HF000006bixBYAQ"},"Name":{"displayValue":null,"value":"Sb UI API"}},"id":"005HF000006bixBYAQ","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-24T13:00:10.000Z","recordTypeId":null,"recordTypeInfo":null,"systemModstamp":"2026-12-24T13:00:15.000Z","weakEtag":1798117215000}},
+      "LastModifiedById": {"displayValue":null,"value":"005HF000006bixBYAQ"},
+      "LastModifiedDate": {"displayValue":"12/24/2026, 5:00 AM","value":"2026-12-24T13:00:53.000Z"},
+      "Name": {"displayValue":null,"value":"Sb After"},
+      "Owner": {"displayValue":"User User","value":{"apiName":"Name","childRelationships":{},"eTag":"22819dccf22776af61c0413be7c1b093","fields":{"Id":{"displayValue":null,"value":"005HF000006Z2LFYA0"},"Name":{"displayValue":null,"value":"User User"}},"id":"005HF000006Z2LFYA0","lastModifiedById":null,"lastModifiedDate":null,"recordTypeId":null,"recordTypeInfo":null,"systemModstamp":null,"weakEtag":0}},
+      "OwnerId": {"displayValue":null,"value":"005HF000006Z2LFYA0"}
+    },
+    "id": "a04HF000001TxybYAC",
+    "lastModifiedById": "005HF000006bixBYAQ",
+    "lastModifiedDate": "2026-12-24T13:00:53.000Z",
+    "recordTypeId": "012HF000005clmDYAQ",
+    "recordTypeInfo": {"available":false,"defaultRecordTypeMapping":false,"master":false,"name":"Sb Alpha","recordTypeId":"012HF000005clmDYAQ"},
+    "systemModstamp": "2026-12-24T13:00:53.000Z",
+    "weakEtag": 1798117253000
+  }
+}

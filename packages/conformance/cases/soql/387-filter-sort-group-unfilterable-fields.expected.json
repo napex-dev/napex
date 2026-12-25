@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 27,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be sorted in a query call"
+    },
+    {
+      "line": 33,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be grouped in a query call"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Description does not support aggregate operator COUNT"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Description does not support aggregate operator COUNT_DISTINCT"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Description does not support aggregate operator MIN"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 63,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be sorted in a query call"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Description' can not be filtered in a query call"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "System.QueryException: Address fields can only be filtered using Distance expressions"
+    },
+    {
+      "line": 87,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'BillingAddress' can not be sorted in a query call"
+    },
+    {
+      "line": 93,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'BillingAddress' can not be grouped in a query call"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Body' can not be filtered in a query call"
+    },
+    {
+      "line": 105,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Body' can not be sorted in a query call"
+    },
+    {
+      "line": 113,
+      "level": "DEBUG",
+      "message": "System.QueryException: field 'Long__c' can not be filtered in a query call"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Hist__c WHERE Area__c = 'a' ORDER BY Area__c -> 0"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Sb_Hist__c WHERE Multi__c = 'a' -> 0"
+    },
+    {
+      "line": 129,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Multi__c' can not be sorted in a query call"
+    },
+    {
+      "line": 135,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Multi__c' can not be grouped in a query call"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "System.QueryException: field Multi__c does not support aggregate operator COUNT_DISTINCT"
+    },
+    {
+      "line": 147,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Amount__c' can not be grouped in a query call"
+    },
+    {
+      "line": 153,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Money__c' can not be grouped in a query call"
+    },
+    {
+      "line": 159,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Rate__c' can not be grouped in a query call"
+    },
+    {
+      "line": 165,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'When__c' can not be grouped in a query call"
+    },
+    {
+      "line": 171,
+      "level": "DEBUG",
+      "message": "SELECT COUNT_DISTINCT(Amount__c) c FROM Sb_Hist__c -> 1"
+    },
+    {
+      "line": 177,
+      "level": "DEBUG",
+      "message": "SELECT COUNT_DISTINCT(When__c) c FROM Sb_Hist__c -> 1"
+    },
+    {
+      "line": 183,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'CreatedDate' can not be grouped in a query call"
+    },
+    {
+      "line": 189,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'AnnualRevenue' can not be grouped in a query call"
+    },
+    {
+      "line": 195,
+      "level": "DEBUG",
+      "message": "SELECT NumberOfEmployees FROM Account GROUP BY NumberOfEmployees -> 0"
+    }
+  ],
+  "exception": null
+}

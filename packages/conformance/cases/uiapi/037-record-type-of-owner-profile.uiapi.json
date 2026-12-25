@@ -1,0 +1,20 @@
+{
+  "about": "the Profile and the User a record looks up",
+  "records": {
+    "it": {
+      "apiName": "Account",
+      "fields": {
+        "Name": "Sb One"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Account.Owner.Profile.Name"
+      ]
+    }
+  }
+}

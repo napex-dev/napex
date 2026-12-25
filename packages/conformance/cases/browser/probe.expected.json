@@ -1,0 +1,81 @@
+{
+  "report": {
+    "missingRecord": {"keys":["body","errorType","headers","ok","status","statusText"],"status":404,"statusText":"Not Found","ok":false,"headers":[],"errorType":"fetchResponse","body":["errorCode","id","message","statusCode"],"bodyId":"999e9c9c-bef9-9999-ae99-999f999d9999","bodyStatusCode":404,"errorCode":"NOT_FOUND"},
+    "picklist": {"keys":["controllerValues","defaultValue","url","values"],"valueKeys":["attributes","label","validFor","value"],"defaultKeys":["attributes","label","validFor","value"]},
+    "lookupNameFields": {"AccountId":[{"apiName":"Account","nameFields":["Name"]}],"ContactId":[{"apiName":"Contact","nameFields":["FirstName","LastName","Name"]}]},
+    "objectInfoKeys": ["apiName","associateEntityType","associateParentEntity","childRelationships","compactLayoutable","createable","custom","defaultRecordTypeId","deletable","dependentFields","feedEnabled","fields","keyPrefix","label","labelPlural","layoutable","mruEnabled","nameFields","queryable","recordTypeInfos","searchLayoutable","searchable","themeInfo","updateable"],
+    "apexArguments": {
+      "empty": {"value":"name=null count=6 tag=initial made=constructor watched=null sets=0 hidden=hidden"},
+      "named": {"value":"name=null count=6 tag=initial made=constructor watched=null sets=0 hidden=hidden"},
+      "nulls": {"value":"name=null count=6 tag=initial made=constructor watched=null sets=1 hidden=hidden"},
+      "all": {"value":"name=null count=6 tag=initial made=constructor watched=w sets=1 hidden=hidden"},
+      "otherCase": {"value":"name=null count=6 tag=initial made=constructor watched=null sets=0 hidden=hidden"},
+      "omitted": {"value":"null"},
+      "nullArgument": {"value":"null"},
+      "list": {"value":["name=null count=6 tag=initial made=constructor watched=null sets=0 hidden=hidden","null","name=null count=6 tag=initial made=constructor watched=null sets=0 hidden=hidden"]},
+      "noDefaultConstructor": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":500,"statusText":"Server Error","ok":false,"headers":[],"errorType":"fetchResponse","body":["message"],"bodyId":false},"message":"An internal server error has occurred\nError ID: 1763224669-167946 (-1279386781)"},
+      "thrown": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":500,"statusText":"Server Error","ok":false,"headers":[],"errorType":"fetchResponse","body":["message"],"bodyId":false},"message":"Sb failed"},
+      "fields": {"value":"name=null count=null unmarked=null"},
+      "fieldsOtherCase": {"value":"name=null count=null unmarked=null"},
+      "fieldsWrongType": {"value":"name=null count=null unmarked=null"},
+      "plain": {"value":"name=null count=null kept=k"},
+      "plainEmpty": {"value":"name=null count=null kept=null"},
+      "plainOtherCase": {"value":"name=null count=null kept=null"},
+      "plainWrongType": {"value":"name=null count=null kept=null"},
+      "started": {"value":"name=initial count=2 built=1"},
+      "startedEmpty": {"value":"name=initial count=null built=1"},
+      "startedOtherCase": {"value":"name=initial count=2 built=1"},
+      "startedWrongType": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":500,"statusText":"Server Error","ok":false,"headers":[],"errorType":"fetchResponse","body":["message"],"bodyId":false},"message":"Value provided is invalid for action parameter 'arg' of type 'Sb_ProbeStarted'"},
+      "built": {"value":"name=null count=2 built=yes"},
+      "builtEmpty": {"value":"name=null count=null built=yes"},
+      "builtOtherCase": {"value":"name=null count=2 built=yes"},
+      "builtWrongType": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":500,"statusText":"Server Error","ok":false,"headers":[],"errorType":"fetchResponse","body":["message"],"bodyId":false},"message":"Value provided is invalid for action parameter 'arg' of type 'Sb_ProbeBuilt'"}
+    },
+    "wires": {"first":{"emitted":[["apex","Sb Probe"],["otherField","1"],["parentOfContact","Sb Probe"],["record","Sb Probe"],["unrelated","Sb Probe"]]},"updateRecord":{"emitted":[["otherField","1"],["parentOfContact","Sb Probe 2"],["record","Sb Probe 2"]]},"updateRecordSameValue":{"emitted":[["otherField","1"],["parentOfContact","Sb Probe 2"],["record","Sb Probe 2"]]},"apexWrite":{"emitted":[]},"notifyRecordUpdateAvailable":{"emitted":[["otherField","1"],["parentOfContact","Sb Probe 3"],["record","Sb Probe 3"]]},"refusedUpdate":{"emitted":[],"refused":{"keys":["body","errorType","headers","ok","status","statusText"],"status":400,"statusText":"Bad Request","ok":false,"headers":[],"errorType":"fetchResponse","body":["enhancedErrorType","id","message","output","statusCode"],"bodyId":"eb9999fa-b999-9b99-9bdf-fd999999d9fd","bodyStatusCode":400,"outputKeys":["errors","fieldErrors"],"fieldErrors":["Name"]}},"createChild":{"emitted":[]},"deleteContact":{"emitted":[["parentOfContact","error 404"]]}},
+    "handover": {
+      "record": ["apiName","childRelationships","fields","id","lastModifiedById","lastModifiedDate","recordTypeId","recordTypeInfo","systemModstamp"],
+      "field": ["displayValue","value"],
+      "assigned": "TypeError",
+      "created": ["apiName","childRelationships","fields","id","lastModifiedById","lastModifiedDate","recordTypeId","recordTypeInfo","systemModstamp"],
+      "refusedCreate": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":400,"statusText":"Bad Request","ok":false,"headers":[],"errorType":"fetchResponse","body":["errorCode","id","message","statusCode"],"bodyId":"99999999","bodyStatusCode":400,"errorCode":"POST_BODY_PARSE_ERROR"},"message":"Unparseable number: \"x\""},
+      "refusedUpdate": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":400,"statusText":"Bad Request","ok":false,"headers":[],"errorType":"fetchResponse","body":["enhancedErrorType","id","message","output","statusCode"],"bodyId":"ef99def9-9b99-99f9-9b99-9ee99c9c9999","bodyStatusCode":400,"outputKeys":["errors","fieldErrors"],"fieldErrors":[]},"message":"An error occurred while trying to update the record. Please try again."},
+      "refusedDelete": {"error":{"keys":["body","errorType","headers","ok","status","statusText"],"status":400,"statusText":"Bad Request","ok":false,"headers":[],"errorType":"fetchResponse","body":["enhancedErrorType","id","message","output","statusCode"],"bodyId":"99fb99c9-e99e-999c-a999-ceb99a99c9ee","bodyStatusCode":400,"outputKeys":["errors","fieldErrors"],"fieldErrors":[]},"message":"An error occurred while trying to update the record. Please try again."}
+    },
+    "picker": {"first":{"events":[["ready",null,null]],"value":"undefined","valid":true},"setValue":{"events":[["ready",null,null]],"value":"an id","valid":true},"userClears":{"events":[["change",["recordId"],null]],"value":"null","valid":true},"setValueAgain":{"events":[["ready",null,null]],"value":"an id","valid":true},"clearSelection":{"events":[],"value":"undefined","valid":true},"setValueOutsideFilter":{"events":[["ready",null,null]],"value":"an id","valid":true},"setValueNull":{"events":[],"value":"null","valid":true},"setValueMissing":{"events":[["error",["error"],null],["ready",null,null]],"value":"an id","valid":true}},
+    "pickerErrors": {"object":{"loaded":[["error",["error"],["errorCode","message","output"],"ERR_RP003"]],"searched":[],"valid":"TypeError"},"displayField":{"loaded":[["ready"]],"searched":[["error",["error"],["errorCode","message","output"],"ERR_RP008"]],"valid":false},"matchingField":{"loaded":[["ready"]],"searched":[["error",["error"],["errorCode","message","output"],"ERR_RP008"]],"valid":false}},
+    "editForm": {
+      "first": {"events":[["load",["layout","objectInfos","picklistValues","record"],{"records":"undefined","objectInfos":"object","record":"object","picklistValues":"object"}],["load",["layout","objectInfos","picklistValues","record"],{"records":"undefined","objectInfos":"object","record":"object","picklistValues":"object"}]],"fields":{"name":{"value":null,"dirty":false,"valid":true},"whole":{"value":null,"dirty":false,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}},
+      "setValue": {"events":[],"fields":{"name":{"value":null,"dirty":false,"valid":true},"whole":{"value":9,"dirty":true,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":true,"dirty":true,"valid":true}}},
+      "userTypes": {"events":[["change","name",["value"],"typed"],["change","yes",["checked","value"],{"checked":false,"value":false}]],"fields":{"name":{"value":"typed","dirty":true,"valid":true},"whole":{"value":9,"dirty":true,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}},
+      "clean": {"events":[],"fields":{"name":{"value":"typed","dirty":true,"valid":true},"whole":{"value":9,"dirty":false,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}},
+      "reset": {"events":[],"fields":{"name":{"value":null,"dirty":false,"valid":true},"whole":{"value":null,"dirty":false,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}},
+      "submitMissingName": {"events":[["success",["apiName","childRelationships","fields","id","lastModifiedById","lastModifiedDate","recordTypeId","recordTypeInfo","systemModstamp"],{"apiName":"Sb_UiData__c","id":"an id","fields":true}]],"fields":{"name":{"value":null,"dirty":false,"valid":true},"whole":{"value":null,"dirty":false,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}},
+      "submitFields": {"events":[["success",["apiName","childRelationships","fields","id","lastModifiedById","lastModifiedDate","recordTypeId","recordTypeInfo","systemModstamp"],{"apiName":"Sb_UiData__c","id":"an id","fields":true}]],"fields":{"name":{"value":null,"dirty":false,"valid":true},"whole":{"value":null,"dirty":false,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}},
+      "submitRefused": {"events":[["error",["detail","message","output"],{"body":["detail","message","output"],"outputKeys":[],"fieldErrors":"undefined"}]],"fields":{"name":{"value":null,"dirty":false,"valid":true},"whole":{"value":null,"dirty":false,"valid":true},"kind":{"value":"car","dirty":false,"valid":true},"yes":{"value":false,"dirty":false,"valid":true}}}
+    },
+    "recordForm": {
+      "view": {"events":[["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}],["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}]]},
+      "savedByUser": {"events":[["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}],["cancel",[],null],["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}],["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}],["submit",["fields"],{"fields":["Name","Whole__c"],"prevented":false}],["success",["apiName","childRelationships","fields","id","lastModifiedById","lastModifiedDate","recordTypeId","recordTypeInfo","systemModstamp"],{"apiName":"Sb_UiData__c","id":"an id","fields":true}],["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}],["load",["layoutUserStates","layouts","objectInfos","picklistValues","records"],{"records":"object","objectInfos":"object","record":"undefined","picklistValues":"object"}]]}
+    }
+  },
+  "view": {
+    "search-plain \"Zorv\"": "Zorv 001 | Zorv 038 | Zorv 075 | Mid Zorv Word | Zorv 007 | Zorv 044 | Zorv 081 | Abzorv Inside | Zorv 013 | Zorv 050 | Zorv 087 | Zorv 019 | Zorv 056 | Zorv 093 | Zorv 025 | Zorv 062 | Zorv 099 | Zorv 031 | Zorv 068 | Zorv 105 | Zorv 037 | Zorv 074 | Zorv 006 | Zorv 043 | Zorv 080 | Zorv 012 | Zorv 049 | Zorv 086 | Zorv 018 | Zorv 055 | Zorv 092 | Zorv 024 | Zorv 061 | Zorv 098 | Zorv 030 | Zorv 067 | Zorv 104 | Zorv 036 | Zorv 073 | Zorv 005 | Zorv 042 | Zorv 079 | Zorv 011 | Zorv 048 | Zorv 085 | Zorv 017 | Zorv 054 | Zorv 091 | Zorv 023 | Zorv 060 | Zorv 097 | Zorv 029 | Zorv 066 | Zorv 103 | Zorv 035 | Zorv 072 | Zorv 004 | Zorv 041 | Zorv 078 | Zorv 010 | Zorv 047 | Zorv 084 | Zorv 016 | Zorv 053 | Zorv 090 | Zorv 022 | Zorv 059 | Zorv 096 | Zorv 028 | Zorv 065 | Zorv 102 | Zorv 034 | Zorv 071 | Zorv 003 | Zorv 040 | Zorv 077 | Zorv 009 | Zorv 046 | Zorv 083 | Zorv 015 | Zorv 052 | Zorv 089 | Zorv 021 | Zorv 058 | Zorv 095 | Zorv 027 | Zorv 064 | Zorv 101 | Zorv 033 | Zorv 070 | Zorv 002 | Zorv 039 | Zorv 076 | Zorv 008 | Zorv 045 | Zorv 082 | Zorv 014 | Zorv 051 | Zorv 088 | Zorv 020",
+    "search-plain \"z\"": "Zorv 001 | Zorv 038 | Zorv 075 | Mid Zorv Word | Zorv 007 | Zorv 044 | Zorv 081 | Abzorv Inside | Zorv 013 | Zorv 050 | Zorv 087 | Zorv 019 | Zorv 056 | Zorv 093 | Zorv 025 | Zorv 062 | Zorv 099 | Zorv 031 | Zorv 068 | Zorv 105 | Zorv 037 | Zorv 074 | Zorv 006 | Zorv 043 | Zorv 080 | Zorv 012 | Zorv 049 | Zorv 086 | Zorv 018 | Zorv 055 | Zorv 092 | Zorv 024 | Zorv 061 | Zorv 098 | Zorv 030 | Zorv 067 | Zorv 104 | Zorv 036 | Zorv 073 | Zorv 005 | Zorv 042 | Zorv 079 | Zorv 011 | Zorv 048 | Zorv 085 | Zorv 017 | Zorv 054 | Zorv 091 | Zorv 023 | Zorv 060 | Zorv 097 | Zorv 029 | Zorv 066 | Zorv 103 | Zorv 035 | Zorv 072 | Zorv 004 | Zorv 041 | Zorv 078 | Zorv 010 | Zorv 047 | Zorv 084 | Zorv 016 | Zorv 053 | Zorv 090 | Zorv 022 | Zorv 059 | Zorv 096 | Zorv 028 | Zorv 065 | Zorv 102 | Zorv 034 | Zorv 071 | Zorv 003 | Zorv 040 | Zorv 077 | Zorv 009 | Zorv 046 | Zorv 083 | Zorv 015 | Zorv 052 | Zorv 089 | Zorv 021 | Zorv 058 | Zorv 095 | Zorv 027 | Zorv 064 | Zorv 101 | Zorv 033 | Zorv 070 | Zorv 002 | Zorv 039 | Zorv 076 | Zorv 008 | Zorv 045 | Zorv 082 | Zorv 014 | Zorv 051 | Zorv 088 | Zorv 020",
+    "search-plain \" Word\"": "Mid Zorv Word",
+    "search-plain \" Word \"": "",
+    "search-plain \"Zo%v\"": "",
+    "search-plain \"Z_rv\"": "",
+    "search-plain \"nothing such\"": "",
+    "search-matching \"Qelm\"": "Yarn Start Qelm 2 | Qelm Name 1 | Yarn Inside 4 Qelm",
+    "search-matching \"elm\"": "Yarn Start Qelm 2 | Yarn Inside 4 Qelm",
+    "wrong-object": "nothing to type into",
+    "wrong-displayField": "",
+    "wrong-matchingField": "",
+    "day": "Day 3/4/2026",
+    "stamp": "Stamp 3/4/2026, 7:06 AM",
+    "time": "At 3:06 PM",
+    "money": "Money $1,234.50",
+    "ratio": "Ratio 12.50%",
+    "amount": "Amount 1,234,567.891"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "converted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 1 1 | true | 2 2 2",
+      "stackTrace": "Class.Tst_RefusedConvertCounts.convert: line 20, column 1\nClass.Tst_RefusedConvertCounts.converted: line 25, column 1"
+    },
+    {
+      "name": "refusedByAnException",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 1 1 | false | 1 1 1",
+      "stackTrace": "Class.Tst_RefusedConvertCounts.convert: line 20, column 1\nClass.Tst_RefusedConvertCounts.refusedByAnException: line 30, column 1"
+    },
+    {
+      "name": "refusedByTheStatus",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 1 1 1 | false | 1 1 1",
+      "stackTrace": "Class.Tst_RefusedConvertCounts.convert: line 20, column 1\nClass.Tst_RefusedConvertCounts.refusedByTheStatus: line 35, column 1"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "about": "createRecord of a record owned by another",
+  "user": {
+    "profile": "Sb_UiApi",
+    "permissionSets": [
+      "Sb_RecordTypes"
+    ]
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.createRecord",
+    "args": {
+      "recordInput": {
+        "apiName": "Sb_Private__c",
+        "fields": {
+          "Name": "Sb Given",
+          "OwnerId": "@runningUser"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <custom>true</custom>
+    <description>A custom profile whose default record type of Sb_RtDef__c is not the administrator's, for a switched user's new record (tests/Tst_SwitchedUserRecordType).</description>
+    <userLicense>Salesforce</userLicense>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_RtDef__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_RtStrict__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <recordTypeVisibilities><default>true</default><recordType>Sb_RtDef__c.Sb_DefA</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><default>false</default><recordType>Sb_RtDef__c.Sb_DefB</recordType><visible>true</visible></recordTypeVisibilities>
+</Profile>

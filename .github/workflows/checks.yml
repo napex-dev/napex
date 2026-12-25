@@ -17,6 +17,10 @@ on:
         description: The most one job may take. Windows runners are several times slower than Linux ones.
         type: number
         default: 15
+      browser:
+        description: Whether to run the preview's browser tests too.
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -30,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         node: ${{ fromJSON(inputs.node-versions) }}
-        check: [typecheck, test, check:structure, check:conformance]
+        check: [typecheck, test, check:structure, check:comments, check:hidden, check:exports, check:paths, check:conformance]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,3 +45,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.check }}
+
+  browser:
+    name: preview in a browser
+    if: inputs.browser
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

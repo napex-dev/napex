@@ -1,0 +1,215 @@
+// Object and field permissions: who may read, create, edit and delete an object and read or edit a field, from what the held sets grant (docs/explanation/design/access.md, cases tests/Tst_FieldAccess, Tst_UserModeAccess).
+
+import { NotImplementedError, type FieldDescribe, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
+import { strictMode, systemMode } from '../access-mode.ts';
+import { BUILT_IN_OBJECTS, OPENED_BY, UNRECORDED_PROFILES, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
+import { flag, type Held, type Route } from './held-sets.ts';
+import { type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
+
+export type ObjectOp = 'read' | 'create' | 'edit' | 'delete';
+export type FieldOp = 'read' | 'edit';
+
+interface SetGrants {
+  objects: Map<string, { read: boolean; create: boolean; edit: boolean; delete: boolean; viewAll: boolean; modifyAll: boolean }>;
+  fields: Map<string, { read: boolean; edit: boolean }>;
+}
+
+interface Index {
+  sets: Map<string, SetGrants>;
+  permissioned: Set<string>;
+}
+function indexOf(run: OrgRun): Index {
+  const rows = [rowsNamed(run, 'FieldPermissions'), rowsNamed(run, 'ObjectPermissions'), rowsNamed(run, 'PermissionSet')] as const;
+  const held = MADE.get(rows[0]);
+  if (held && held.objects === rows[1] && held.permissionSets === rows[2]) return held.index;
+  const [fieldRows, objects, permissionSets] = rows;
+  const sets = new Map<string, SetGrants>();
+  const grantsOf = (id: string): SetGrants => sets.get(id) ?? (sets.set(id, { objects: new Map(), fields: new Map() }), sets.get(id)!);
+  const permissioned = new Set<string>();
+  const listedOnly = new Set(permissionSets.filter((s) => flag(s, 'IsOwnedByProfile') && !flag(s, 'IsCustom') && text(s, 'Description') !== SOURCE_PROFILE).map((s) => s.id));
+  for (const r of objects) {
+    const parent = text(r, 'ParentId');
+    const object = text(r, 'SobjectType');
+    if (!parent || !object || listedOnly.has(parent)) continue;
+    grantsOf(parent).objects.set(object.toLowerCase(), {
+      read: flag(r, 'PermissionsRead'),
+      create: flag(r, 'PermissionsCreate'),
+      edit: flag(r, 'PermissionsEdit'),
+      delete: flag(r, 'PermissionsDelete'),
+      viewAll: flag(r, 'PermissionsViewAllRecords'),
+      modifyAll: flag(r, 'PermissionsModifyAllRecords'),
+    });
+  }
+  for (const r of fieldRows) {
+    const parent = text(r, 'ParentId');
+    const field = text(r, 'Field');
+    if (!parent || !field) continue;
+    grantsOf(parent).fields.set(field.toLowerCase(), { read: flag(r, 'PermissionsRead'), edit: flag(r, 'PermissionsEdit') });
+    permissioned.add(field.toLowerCase());
+  }
+  const index = { sets, permissioned };
+  MADE.set(fieldRows, { objects, permissionSets, index });
+  return index;
+}
+
+const MADE = new WeakMap<readonly StoredRecord[], { objects: readonly StoredRecord[]; permissionSets: readonly StoredRecord[]; index: Index }>();
+
+export const SOURCE_PROFILE = 'Profile defined in source';
+export const BUILT_IN_PROFILE_SET = 'Built-in profile';
+
+const NO_ACCESS_PROFILES = /^Minimum Access/i;
+
+type ObjectGrant = SetGrants['objects'] extends Map<string, infer G> ? G : never;
+
+function objectGrant(index: Index, route: Route, object: string): ObjectGrant | undefined {
+  const g = index.sets.get(route.id)?.objects.get(object);
+  if (!g || !route.muting.length) return g;
+  const out = { ...g };
+  for (const m of route.muting) {
+    const x = index.sets.get(m)?.objects.get(object);
+    if (!x) continue;
+    for (const key of ['read', 'create', 'edit', 'delete', 'viewAll', 'modifyAll'] as const) if (x[key]) out[key] = false;
+  }
+  return out;
+}
+
+function fieldGrant(index: Index, route: Route, field: string): { read: boolean; edit: boolean } | undefined {
+  const g = index.sets.get(route.id)?.fields.get(field);
+  if (!g || !route.muting.length) return g;
+  const out = { ...g };
+  for (const m of route.muting) {
+    const x = index.sets.get(m)?.fields.get(field);
+    if (!x) continue;
+    if (x.read) out.read = false;
+    if (x.edit) out.edit = false;
+  }
+  return out;
+}
+
+export interface Restriction {
+  held: Held;
+  modifyAll: boolean;
+  admin: boolean;
+  builtIn: BuiltInProfile | null;
+}
+
+export function restrictionOf(run: OrgRun, loc: SourceLoc, held: Held): Restriction | null {
+  const { profile } = held;
+  if (!profile) return null;
+  const admin = profile.name === 'System Administrator';
+  const own = rowsNamed(run, 'PermissionSet').find((s) => text(s, 'ProfileId') === profile.id && ((admin && text(s, 'Description') !== BUILT_IN_PROFILE_SET) || text(s, 'Description') === SOURCE_PROFILE || indexOf(run).sets.has(s.id)));
+  if (!own && UNRECORDED_PROFILES.has(profile.name)) throw new NotImplementedError(`the permissions of the ${profile.name} profile`, loc);
+  const builtIn = own || admin ? null : builtInProfile(profile.name);
+  if (!own && !admin && !builtIn) return null;
+  if (admin && !own) return null;
+  return { held, modifyAll: held.rows.some((s) => flag(s, 'PermissionsModifyAllData')), admin, builtIn };
+}
+
+export function recordGrants(run: OrgRun, d: SObjectDescribe, held: Held): { viewAll: boolean; modifyAll: boolean } {
+  const index = indexOf(run);
+  let viewAll = false;
+  let modifyAll = false;
+  for (const route of held.routes) {
+    const g = objectGrant(index, route, d.name.toLowerCase());
+    if (!g) continue;
+    modifyAll ||= g.modifyAll;
+    viewAll ||= g.viewAll || g.modifyAll;
+  }
+  return { viewAll, modifyAll };
+}
+
+const STANDARD_OBJECTS = new Set([
+  'account', 'contact', 'opportunity', 'lead', 'case', 'campaign', 'contract', 'order', 'asset', 'product2', 'pricebook2', 'quote', 'solution',
+]);
+
+const SOURCE_SETUP: ReadonlySet<string> = new Set(['user', 'profile', 'task', 'event']);
+
+function checked(d: SObjectDescribe, builtIn: BuiltInProfile | null): boolean {
+  if (/__c$/i.test(d.name)) return !d.customSetting || !!builtIn;
+  const name = d.name.toLowerCase();
+  return STANDARD_OBJECTS.has(name) || !!builtIn?.objects.has(name);
+}
+
+const isOptionalActivityPicklist = (d: SObjectDescribe, f: FieldDescribe): boolean => (d.name === 'Task' || d.name === 'Event') && f.type === 'picklist' && !!f.nillable && !!(f.createable || f.updateable);
+
+const mayBeChecked = (d: SObjectDescribe): boolean => /__c$/i.test(d.name) || STANDARD_OBJECTS.has(d.name.toLowerCase()) || BUILT_IN_OBJECTS.has(d.name.toLowerCase());
+
+function builtInGrants(loc: SourceLoc, builtIn: BuiltInProfile, held: readonly StoredRecord[], d: SObjectDescribe, op: ObjectOp): boolean {
+  if (/__c$/i.test(d.name)) return false;
+  const name = d.name.toLowerCase();
+  const grant = builtIn.objects.get(name);
+  if (!grant && builtIn.gapUnlisted) throw new NotImplementedError(`the ${builtIn.name} profile's access to ${d.name}`, loc);
+  if (grant?.[op]) return true;
+  const opener = OPENED_BY.get(name);
+  return !!grant?.read && !!opener && held.some((s) => flag(s, opener));
+}
+
+export function canObject(run: OrgRun, loc: SourceLoc, restriction: () => Restriction | null, d: SObjectDescribe, op: ObjectOp): boolean {
+  if (systemMode(run) || !mayBeChecked(d)) return true;
+  return permits(run, loc, restriction(), d, op);
+}
+
+function sourceSetupGrant(held: readonly StoredRecord[], d: SObjectDescribe, op: ObjectOp): boolean | undefined {
+  const name = d.name.toLowerCase();
+  if (name === 'user') return op !== 'delete';
+  if (name === 'profile') return op === 'read' && held.some((s) => flag(s, 'PermissionsViewSetup'));
+  const opener = OPENED_BY.get(name);
+  if (!opener) return undefined;
+  return op === 'read' || held.some((s) => flag(s, opener));
+}
+
+export function permits(run: OrgRun, loc: SourceLoc, mine: Restriction | null, d: SObjectDescribe, op: ObjectOp): boolean {
+  if (!mayBeChecked(d) || (!checked(d, mine?.builtIn ?? null) && !(mine && !mine.builtIn && SOURCE_SETUP.has(d.name.toLowerCase())))) return true;
+  if (!mine || mine.modifyAll || mine.admin) return true;
+  if (op === 'read' && mine.held.rows.some((s) => flag(s, 'PermissionsViewAllData'))) return true;
+  const setup = mine.builtIn ? undefined : sourceSetupGrant(mine.held.rows, d, op);
+  if (setup !== undefined) return setup;
+  if (mine.builtIn && builtInGrants(loc, mine.builtIn, mine.held.rows, d, op)) return true;
+  const index = indexOf(run);
+  return mine.held.routes.some((route) => {
+    const g = objectGrant(index, route, d.name.toLowerCase());
+    return !!g && (g.modifyAll || (op === 'read' ? g.read || g.viewAll : g[op]));
+  });
+}
+
+function permissionable(run: OrgRun, d: SObjectDescribe, f: FieldDescribe, mine: Restriction | null): boolean {
+  if (!checked(d, mine?.builtIn ?? null)) return false;
+  if (/__c$/i.test(f.name)) return (f.nillable === true || f.type === 'boolean') && !f.cascadeDelete && !f.autoNumber;
+  const { permissioned } = indexOf(run);
+  if (permissioned.has(`${d.name}.${f.name}`.toLowerCase())) return true;
+  if (NO_ACCESS_PROFILES.test(mine?.held.profile?.name ?? '') && (isOptionalActivityPicklist(d, f) || (STANDARD_OBJECTS.has(d.name.toLowerCase()) && !!f.nillable && f.type !== 'reference' && !!(f.createable || f.updateable)))) return true;
+  const prefix = `${d.name}.`.toLowerCase();
+  return !/__c$/i.test(d.name) && !!f.nillable && f.type !== 'reference' && !!(f.createable || f.updateable) && [...permissioned].some((p) => p.startsWith(prefix));
+}
+
+function listedForProfile(run: OrgRun, mine: Restriction, field: string, standardFields: boolean): boolean {
+  const { sets } = indexOf(run);
+  const own = new Set(mine.held.rows.filter((s) => flag(s, 'IsOwnedByProfile')).map((s) => s.id));
+  return mine.held.routes.some((route) => (!standardFields || own.has(route.id)) && sets.get(route.id)?.fields.has(field));
+}
+
+export function canField(run: OrgRun, loc: SourceLoc, restriction: () => Restriction | null, d: SObjectDescribe, f: FieldDescribe, op: FieldOp, explicit: boolean): boolean {
+  if (systemMode(run)) return true;
+  const mine = restriction();
+  if (mine?.admin && (!/__c$/i.test(f.name) || !(explicit || strictMode(run)))) return true;
+  const builtIn = mine?.builtIn ?? null;
+  if (builtIn && !(!builtIn.standardFields && isOptionalActivityPicklist(d, f)) && !/__c$/i.test(f.name) && !/__c$/i.test(d.name) && !listedForProfile(run, mine!, `${d.name}.${f.name}`.toLowerCase(), builtIn.standardFields)) {
+    if (builtIn.standardFields ? checked(d, builtIn) : builtIn.objects.has(d.name.toLowerCase())) return canObject(run, loc, restriction, d, op);
+  }
+  if (!permissionable(run, d, f, mine)) return !checked(d, builtIn) || (op === 'read' ? canObject(run, loc, restriction, d, 'read') : canObject(run, loc, restriction, d, 'create') || canObject(run, loc, restriction, d, 'edit'));
+
+  if (!mine || (mine.modifyAll && !mine.admin)) return true;
+  const index = indexOf(run);
+  return mine.held.routes.some((route) => {
+    const g = fieldGrant(index, route, `${d.name}.${f.name}`.toLowerCase());
+    return !!g && (op === 'read' ? g.read || g.edit : g.edit);
+  });
+}
+
+export function refuseUnrecordedGrants(run: OrgRun, loc: SourceLoc, d: SObjectDescribe, rows: readonly StoredRecord[]): void {
+  if (!rows.length) return;
+  const profiles = new Set(rowsNamed(run, 'Profile').filter((p) => UNRECORDED_PROFILES.has(text(p, 'Name') ?? '')).map((p) => p.id));
+  if (!profiles.size) return;
+  const sets = new Set(rowsNamed(run, 'PermissionSet').filter((s) => profiles.has(text(s, 'ProfileId') ?? '')).map((s) => s.id));
+  if (rows.some((r) => sets.has(text(r, 'ParentId') ?? ''))) throw new NotImplementedError(`the ${d.name} rows of the Read Only profile`, loc);
+}

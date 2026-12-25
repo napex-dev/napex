@@ -1,0 +1,20 @@
+{
+  "about": "the record type getRecord answers for a Group without one",
+  "records": {
+    "it": {
+      "apiName": "Group",
+      "fields": {
+        "Name": "Sb One"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Group.Id"
+      ]
+    }
+  }
+}

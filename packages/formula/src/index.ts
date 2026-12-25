@@ -1,13 +1,12 @@
 import { Parser } from './parser/index.ts';
 import { Evaluator } from './evaluator/evaluator.ts';
-import { createDefaultRegistry } from './functions/registry.ts';
+import { createDefaultRegistry } from './functions/default-registry.ts';
 import type { ASTNode } from './parser/ast.ts';
 import type { FormulaValue, FormulaContext, FormulaReturnType, EvaluationOptions } from './evaluator/context.ts';
 import { FunctionRegistry } from './functions/registry.ts';
 import { FormulaError } from './evaluator/errors.ts';
 import { describeValueType, isDate, isSfTime } from './evaluator/coercion.ts';
 
-/** Map FormulaReturnType to its display name for error messages. */
 function returnTypeDisplayName(rt: FormulaReturnType): string {
   switch (rt) {
     case 'number':
@@ -25,9 +24,8 @@ function returnTypeDisplayName(rt: FormulaReturnType): string {
   }
 }
 
-/** Check if a result value is compatible with the declared return type. */
 function isCompatibleReturnType(value: FormulaValue, returnType: FormulaReturnType): boolean {
-  if (value === null) return true; // null is compatible with any return type
+  if (value === null) return true;
   switch (returnType) {
     case 'number':
       return typeof value === 'number';
@@ -49,7 +47,6 @@ export function evaluateFormula(formula: string, context: FormulaContext, option
   const evaluator = new Evaluator(registry, context, options);
   const result = evaluator.evaluate(ast);
 
-  // Validate return type when provided
   if (options?.returnType && !isCompatibleReturnType(result, options.returnType)) {
     const actual = describeValueType(result);
     const expected = returnTypeDisplayName(options.returnType);
@@ -67,7 +64,6 @@ export function createEvaluator(registry?: FunctionRegistry, context?: FormulaCo
   return new Evaluator(registry ?? createDefaultRegistry(), context ?? { record: {} }, options);
 }
 
-// Re-export types
 export type {
   FormulaValue,
   FormulaContext,
@@ -80,7 +76,8 @@ export type {
 export type { ASTNode } from './parser/ast.ts';
 export { isFormulaValue, isFormulaRecord } from './evaluator/context.ts';
 export { FormulaError, LexerError, ParseError } from './evaluator/errors.ts';
-export { FunctionRegistry, createDefaultRegistry } from './functions/registry.ts';
+export { FunctionRegistry } from './functions/registry.ts';
+export { createDefaultRegistry } from './functions/default-registry.ts';
 export { Parser } from './parser/index.ts';
 export { Evaluator } from './evaluator/evaluator.ts';
 export { isBlank, isSfTime, isGeoLocation, isDate, isDateOnly, markDateTime, toNumber, toText, toBoolean } from './evaluator/coercion.ts';

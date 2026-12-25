@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
@@ -12,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/*/src", "packages/*/test", "packages/*/e2e"]
+  "include": ["packages/*/src", "packages/*/test", "packages/apex/*/src", "packages/apex/*/test", "packages/lightning/*/src", "packages/lightning/*/test", "packages/lightning/*/e2e"]
 }

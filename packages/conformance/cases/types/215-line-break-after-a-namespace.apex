@@ -1,0 +1,2 @@
+System
+    .debug(1);

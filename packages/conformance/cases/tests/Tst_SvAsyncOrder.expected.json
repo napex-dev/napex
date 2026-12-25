@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "batchThenFuture",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught future rows 1",
+      "stackTrace": "External entry point\nClass.Tst_SvAsyncOrder.batchThenFuture: line 42, column 1"
+    },
+    {
+      "name": "batchThenQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: queueable,caught",
+      "stackTrace": "External entry point\nClass.Tst_SvAsyncOrder.batchThenQueueable: line 28, column 1"
+    },
+    {
+      "name": "publishThenSetupDml",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: saved",
+      "stackTrace": "External entry point\nClass.Tst_SvAsyncOrder.publishThenSetupDml: line 54, column 1"
+    }
+  ]
+}

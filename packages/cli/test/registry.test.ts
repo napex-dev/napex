@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COMMANDS, commandOf } from '../src/commands.ts';
 import { OWN_FLAGS, splitArgv } from '../src/flags.ts';
@@ -37,6 +40,15 @@ describe('a command line', () => {
     expect(inv.value('--jobs')).toBe('3');
     expect(inv.verbose).toBe(true);
     expect(inv.json).toBe(false);
+  });
+
+  it('takes the org a recording writes to from the command line only', () => {
+    const home = mkdtempSync(join(tmpdir(), 'napex-home-'));
+    writeFileSync(join(home, '.napexrc'), '--target-org my-dev-scratch\n');
+    const orgOf = (name: string, ...more: string[]) => invocationOf(commandOf(name.split(' '))!, [...name.split(' '), ...more], { cwd: home, home, configHome: home, env: {} }).value('--target-org');
+    expect(orgOf('check')).toBe('my-dev-scratch');
+    expect(orgOf('conformance record')).toBeUndefined();
+    expect(orgOf('conformance record', '--target-org', 'named')).toBe('named');
   });
 
   it('refuses a flag the command does not take, and --variant on any', () => {

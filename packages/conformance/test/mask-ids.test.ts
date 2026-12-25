@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { idSuffix, isId18 } from '@napex/plugin-api';
+import { idSuffix, isId18 } from '@napex/apex-model';
 import { maskIds } from '@napex/conformance';
 
 describe('record Ids', () => {
   it('computes the 18-character suffix as the org does', () => {
-    // Ids the scratch org gave (a probe run).
     expect(idSuffix('0019X00002bd4K4')).toBe('QAI');
     expect(idSuffix('0039X00002K8XYZ')).toBe('QA3');
     expect(isId18('0069X00000jOMQUQA4')).toBe(true);

@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CASE(NULL, NULL, \"match\", \"other\") = other"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CASE(NULL, \"\", \"match\", \"other\") = other"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "IF(NULL = NULL, \"equal\", \"not\") = not"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "IF(\"\" = NULL, \"equal\", \"not\") = equal"
+    }
+  ],
+  "exception": null
+}

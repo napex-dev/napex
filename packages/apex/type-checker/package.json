@@ -1,0 +1,13 @@
+{
+  "name": "@napex/apex-type-checker",
+  "version": "0.0.0",
+  "description": "The Apex type checker.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@napex/apex-parser": "*",
+    "@napex/apex-model": "*"
+  }
+}

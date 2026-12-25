@@ -1,0 +1,21 @@
+{
+  "about": "the record type getRecord answers for a Solution without one",
+  "records": {
+    "it": {
+      "apiName": "Solution",
+      "fields": {
+        "SolutionName": "Sb One",
+        "Status": "Draft"
+      }
+    }
+  },
+  "request": {
+    "adapter": "lightning/uiRecordApi.getRecord",
+    "args": {
+      "recordId": "@it",
+      "fields": [
+        "Solution.Id"
+      ]
+    }
+  }
+}

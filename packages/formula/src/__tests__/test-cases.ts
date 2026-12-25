@@ -53,10 +53,6 @@
  *   - Numbers use standard JS number type
  */
 
-// ============================================================================
-// OPERATOR TESTS
-// ============================================================================
-
 export const ADDITION_TESTS = [
   { formula: '1+37', expected: 38 },
   { formula: 'null + 37', expected: null, description: 'null propagates in arithmetic' },
@@ -88,7 +84,6 @@ export const DIVISION_TESTS = [
   { formula: '4/2', expected: 2 },
   { formula: '4/null', expected: null },
   { formula: 'null/4', expected: null },
-  // Division by zero should throw an error
   { formula: '1/0', expected: 'ERROR', description: 'division by zero throws' },
   { formula: 'true / 2', expected: 'ERROR', description: 'boolean rejected in division' },
   { formula: '"test" / 2', expected: 'ERROR', description: 'string rejected in division' },
@@ -98,7 +93,6 @@ export const EXPONENT_TESTS = [
   { formula: '2^3', expected: 8 },
   { formula: '0^0', expected: 1 },
   { formula: '0.0^0.0', expected: 1 },
-  // Overflow protection: 64^64 should throw (log10(64)*64 > 64)
   { formula: '64^64', expected: 'ERROR', description: 'power overflow' },
   { formula: 'true ^ 2', expected: 'ERROR', description: 'boolean rejected in exponent' },
   { formula: '"test" ^ 2', expected: 'ERROR', description: 'string rejected in exponent' },
@@ -115,33 +109,22 @@ export const UNARY_TESTS = [
   { formula: '!"hello"', expected: 'ERROR', description: 'NOT on string rejected' },
 ];
 
-// ============================================================================
-// OPERATOR PRECEDENCE TESTS (CRITICAL — verified from ANTLR grammar)
-// ============================================================================
-
 export const PRECEDENCE_TESTS = [
-  // Standard: * / higher than + -
   { formula: '1 + 2 * 3 + 4 / 2', expected: 9, description: '1 + (2*3) + (4/2) = 1+6+2' },
   { formula: '(1 + 2) * (3 + 4) / 2', expected: 10.5, description: '3 * 7 / 2' },
 
-  // CRITICAL: ^ is BELOW * / in Salesforce (unusual!)
-  // In the real ANTLR grammar, multiplicativeExpression handles ^,
-  // and exponentExpression (deeper/tighter) handles * /
-  // So 2 * 3 ^ 4 = (2 * 3) ^ 4 = 6^4 = 1296
   {
     formula: '2 * 3 ^ 4',
     expected: 1296,
     description: 'SF precedence: * binds tighter than ^, so (2*3)^4 = 6^4 = 1296, NOT 2*(3^4)=162',
   },
 
-  // ^ is LEFT-associative in Salesforce (unusual!)
   {
     formula: '2 ^ 3 ^ 2',
     expected: 64,
     description: 'SF: left-assoc, so (2^3)^2 = 8^2 = 64, NOT 2^(3^2)=2^9=512',
   },
 
-  // & (concat) is at the SAME precedence level as + / -
   {
     formula: '1 + 2 & "x"',
     expected: '3x',
@@ -149,23 +132,16 @@ export const PRECEDENCE_TESTS = [
   },
 ];
 
-// ============================================================================
-// EQUALITY / COMPARISON TESTS
-// ============================================================================
-
 export const EQUALITY_TESTS = [
-  // Basic equality
   { formula: '1=1', expected: true },
   { formula: '37=1', expected: false },
   { formula: '"ab"="ab"', expected: true },
   { formula: '"ab"="ba"', expected: false },
   { formula: '"ab"=""', expected: false },
 
-  // Null equality — STRING context: null coerced to ""
   { formula: 'null=""', expected: true, description: 'string context: null = "" is true' },
   { formula: 'null="ab"', expected: false, description: 'string context: null coerced to ""' },
 
-  // Not-equal
   { formula: '1 <> 1', expected: false },
   { formula: '37<>1', expected: true },
   { formula: '"ab"<>"ab"', expected: false },
@@ -174,7 +150,6 @@ export const EQUALITY_TESTS = [
   { formula: 'null<>""', expected: false, description: 'string context: null = ""' },
   { formula: 'null<>"ab"', expected: true },
 
-  // Null equality — NUMERIC context: three-valued logic (returns null)
   { formula: '37=null', expected: null, description: 'numeric context: null propagates' },
   { formula: '37<>null', expected: null },
 ];
@@ -191,28 +166,21 @@ export const COMPARISON_TESTS = [
   { formula: '37>=37', expected: true },
   { formula: '36>=37', expected: false },
 
-  // String comparison (lexicographic, case-sensitive)
   { formula: '"5" > "4"', expected: true },
   { formula: '"5" <= "4"', expected: false },
   { formula: '"Foo" > "FOO"', expected: true, description: 'lowercase > uppercase in ASCII' },
   { formula: '"Foo" > null', expected: null },
   { formula: 'null > "foo"', expected: null },
 
-  // Date comparison
   { formula: 'date(2014, 3, 20) <= date(2015, 3, 20)', expected: true },
   { formula: 'date(2015, 3, 20) <= date(2015, 3, 20)', expected: true },
   { formula: 'null <= date(2015, 3, 20)', expected: null },
 
-  // Time comparison
   { formula: 'timeValue("12:34:56.789") = timeValue("12:34:56.789")', expected: true },
   { formula: 'timeValue("01:34:56.789") = timeValue("12:34:56.789")', expected: false },
   { formula: 'timeValue("01:34:56.789") < timeValue("12:34:56.789")', expected: true },
   { formula: 'timeValue("01:34:56.789") > timeValue("12:34:56.789")', expected: false },
 ];
-
-// ============================================================================
-// STRING CONCATENATION TESTS
-// ============================================================================
 
 export const CONCAT_TESTS = [
   { formula: '"abc" & "def"', expected: 'abcdef' },
@@ -220,20 +188,12 @@ export const CONCAT_TESTS = [
   { formula: 'null & "abc"', expected: 'abc' },
 ];
 
-// ============================================================================
-// BOOLEAN TESTS
-// ============================================================================
-
 export const BOOLEAN_TESTS = [
   { formula: 'true', expected: true },
   { formula: 'false', expected: false },
   { formula: 'null', expected: null },
   { formula: '3+null', expected: null },
 ];
-
-// ============================================================================
-// LOGICAL FUNCTION TESTS
-// ============================================================================
 
 export const NOT_TESTS = [
   { formula: 'not false', expected: true },
@@ -259,10 +219,6 @@ export const OR_TESTS = [
   { formula: 'or(1=1, 1/0=0)', expected: true, description: 'short-circuit: 1/0 never evaluated' },
 ];
 
-// ============================================================================
-// IF / IFS / CASE TESTS
-// ============================================================================
-
 export const IF_TESTS = [
   { formula: 'if(1=1, 1, 0)', expected: 1 },
   { formula: 'if(1=37, 1, 0)', expected: 0 },
@@ -286,7 +242,6 @@ export const IFS_TESTS = [
 ];
 
 export const IFS_ERROR_TESTS = [
-  // IFS requires odd number of args, minimum 3
   { formula: 'ifs()', expected: 'ERROR', description: 'wrong number of arguments (0)' },
   { formula: 'ifs(null)', expected: 'ERROR', description: 'wrong number of arguments (1)' },
   { formula: 'ifs(null, 1)', expected: 'ERROR', description: 'wrong number of arguments (2)' },
@@ -315,10 +270,6 @@ export const CASE_TESTS = [
   },
 ];
 
-// ============================================================================
-// NULL HANDLING FUNCTION TESTS
-// ============================================================================
-
 export const ISNULL_TESTS = [
   { formula: 'isnull(null)', expected: true },
   { formula: 'isnull(5)', expected: false },
@@ -333,15 +284,9 @@ export const NULLVALUE_TESTS = [
   { formula: 'nullvalue(null, 6)', expected: 6, description: 'null returns second arg' },
   { formula: '5 = nullvalue(null, 6)', expected: false },
   { formula: 'nullvalue("abc", "123")', expected: 'abc' },
-  // Note: NULLVALUE with string type has special behavior
-  // In the real engine, string-typed NULLVALUE is optimized away
   { formula: 'nullvalue("", "123")', expected: null, description: 'NULLVALUE: empty string in string context' },
   { formula: 'nullvalue(null, "123")', expected: null, description: 'NULLVALUE: null string context' },
 ];
-
-// ============================================================================
-// MATH FUNCTION TESTS
-// ============================================================================
 
 export const ABS_TESTS = [
   { formula: 'abs(3.5)', expected: 3.5 },
@@ -398,7 +343,6 @@ export const ROUND_TESTS = [
 ];
 
 export const CEILING_TESTS = [
-  // CEILING: rounds toward ZERO for negatives (NOT Math.ceil!)
   { formula: 'ceiling(1.3)', expected: 2 },
   { formula: 'ceiling(1.7)', expected: 2 },
   { formula: 'ceiling(-1.3)', expected: -2, description: 'toward zero = away from zero, rounds UP magnitude' },
@@ -411,7 +355,6 @@ export const CEILING_TESTS = [
 ];
 
 export const FLOOR_TESTS = [
-  // FLOOR: rounds toward ZERO for negatives (NOT Math.floor!)
   { formula: 'floor(1.3)', expected: 1 },
   { formula: 'floor(1.7)', expected: 1 },
   { formula: 'floor(-1.3)', expected: -1, description: 'toward zero = rounds DOWN magnitude' },
@@ -424,8 +367,6 @@ export const FLOOR_TESTS = [
 ];
 
 export const MCEILING_TESTS = [
-  // MCEILING: true mathematical ceiling (always toward +infinity)
-  // Same as Math.ceil()
   { formula: 'mceiling(1.3)', expected: 2 },
   { formula: 'mceiling(1.7)', expected: 2 },
   { formula: 'mceiling(-1.3)', expected: -1, description: 'Math.ceil(-1.3) = -1' },
@@ -438,8 +379,6 @@ export const MCEILING_TESTS = [
 ];
 
 export const MFLOOR_TESTS = [
-  // MFLOOR: true mathematical floor (always toward -infinity)
-  // Same as Math.floor()
   { formula: 'mfloor(1.3)', expected: 1 },
   { formula: 'mfloor(1.7)', expected: 1 },
   { formula: 'mfloor(-1.3)', expected: -2, description: 'Math.floor(-1.3) = -2' },
@@ -452,10 +391,6 @@ export const MFLOOR_TESTS = [
 ];
 
 export const PI_TESTS = [{ formula: 'ROUND(PI(),7)', expected: 3.1415927 }];
-
-// ============================================================================
-// TEXT FUNCTION TESTS
-// ============================================================================
 
 export const TEXT_TESTS = [
   { formula: 'text(123456)', expected: '123456' },
@@ -510,7 +445,6 @@ export const RIGHT_TESTS = [
 ];
 
 export const MID_TESTS = [
-  // MID is 1-based
   { formula: 'mid("123456", 4, 2)', expected: '45' },
   { formula: 'mid("123456", 4, 37)', expected: '456', description: 'length exceeds string = to end' },
   { formula: 'mid("123456", -4, 2)', expected: '12', description: 'negative start clamped to 1' },
@@ -524,7 +458,6 @@ export const MID_TESTS = [
 ];
 
 export const FIND_TESTS = [
-  // FIND is 1-based, returns 0 if not found
   { formula: 'find("asman", "Doug Chasman")', expected: 8 },
   { formula: 'find("w", "Something wicked this way comes", 15)', expected: 23, description: 'with start position' },
   { formula: 'find("apple", "Doug Chasman")', expected: 0, description: 'not found = 0' },
@@ -552,8 +485,6 @@ export const LOWER_TESTS = [
 ];
 
 export const SUBSTITUTE_TESTS = [
-  // SUBSTITUTE(source, old, new)
-  // null source → null, null old → null, null new → treated as ""
   { formula: 'SUBSTITUTE("Hello World", "World", "Earth")', expected: 'Hello Earth' },
   { formula: 'SUBSTITUTE("Hello; Text;", ";", "")', expected: 'Hello Text' },
 ];
@@ -605,10 +536,6 @@ export const ISNUMBER_TESTS = [
   { formula: 'ISNUMBER("No")', expected: false },
 ];
 
-// ============================================================================
-// DATE / TIME FUNCTION TESTS
-// ============================================================================
-
 export const DATE_TESTS = [
   { formula: 'date(1958, 1, 15)', expected: '1958-01-15' },
   { formula: 'date(1958, null, 15)', expected: null },
@@ -630,54 +557,40 @@ export const YEAR_TESTS = [
 ];
 
 export const WEEKDAY_TESTS = [
-  // 1=Sunday, 2=Monday, ..., 7=Saturday
   { formula: 'WEEKDAY(DATE(2016,11,3))', expected: 5, description: 'Thursday = 5' },
   { formula: 'WEEKDAY(DATE(1969,2,12))', expected: 4, description: 'Wednesday = 4' },
 ];
 
 export const ADDMONTHS_TESTS = [
-  // End-of-month semantics
   { formula: 'ADDMONTHS(date(2020, 1, 31), 1)', expected: '2020-02-29', description: 'Jan 31 + 1mo = Feb 29 (2020 leap)' },
   { formula: 'ADDMONTHS(date(2020, 4, 30), 3)', expected: '2020-07-31', description: 'Apr 30 + 3mo = Jul 31 (last day)' },
   { formula: 'ADDMONTHS(date(2019, 2, 28), -1)', expected: '2019-01-31', description: 'Feb 28 - 1mo = Jan 31 (last day)' },
   { formula: 'ADDMONTHS(date(2020, 7, 31), -3)', expected: '2020-04-30', description: 'Jul 31 - 3mo = Apr 30 (last day)' },
   { formula: 'ADDMONTHS(date(2020, 1, 30), 1)', expected: '2020-02-29', description: 'Jan 30 + 1mo = Feb 29' },
   { formula: 'ADDMONTHS(date(2020, 5, 30), -3)', expected: '2020-02-29', description: 'May 30 - 3mo = Feb 29' },
-  // Non-end-of-month (day preserved)
   { formula: 'ADDMONTHS(date(2020, 1, 25), 1)', expected: '2020-02-25' },
   { formula: 'ADDMONTHS(date(2020, 5, 10), -3)', expected: '2020-02-10' },
-  // Fractional months truncated
   { formula: 'ADDMONTHS(date(2020, 1, 25), 0.5)', expected: '2020-01-25', description: 'fractional months truncated to 0' },
   { formula: 'ADDMONTHS(date(2020, 2, 29), -0.8)', expected: '2020-02-29', description: 'fractional months truncated to 0' },
 ];
 
 export const DATEVALUE_TESTS = [
-  // dateValue on dateTimeValue
   { formula: 'dateValue(dateTimeValue("2004-12-31 11:32:10"))', expected: '2004-12-31' },
 ];
 
 export const DATETIMEVALUE_TESTS = [
   { formula: 'DATETIMEVALUE("2016-02-29 13:15:10")', expected: '2016-02-29 13:15:10' },
-  // Lenient month/day parsing (single digits OK)
   { formula: 'DATETIMEVALUE("2016-3-1 13:15:10")', expected: '2016-03-01 13:15:10' },
-  // Trailing space OK
   { formula: 'DATETIMEVALUE("2016-3-1 13:15:10 ")', expected: '2016-03-01 13:15:10' },
 ];
 
 export const TIMEVALUE_TESTS = [
   { formula: 'timeValue("12:34:56.789")', expected: '12:34:56.789' },
-  // Adding 86400000ms (24h) to a time wraps around
   { formula: '(timeValue("12:34:56.789")+86400000) = timeValue("12:34:56.789")', expected: true, description: 'time wraps at 24h' },
-  // Invalid format
   { formula: 'timeValue("12:34:56.789Z")', expected: 'ERROR', description: 'Z suffix not allowed' },
 ];
 
-// ============================================================================
-// DATE ARITHMETIC TESTS
-// ============================================================================
-
 export const DATE_ARITHMETIC_TESTS = [
-  // Date + Number (fractional days truncated for Date)
   { formula: 'date(2005, 4, 5) + 0.7', expected: '2005-04-05', description: 'truncated: +0 days' },
   { formula: 'date(2005, 4, 5) + 1.9', expected: '2005-04-06', description: 'truncated: +1 day' },
   { formula: 'date(2005, 4, 5) + 0.5 + 0.5', expected: '2005-04-05', description: 'each add truncated separately' },
@@ -685,7 +598,6 @@ export const DATE_ARITHMETIC_TESTS = [
   { formula: 'date(2005, 4, 5) + (-0.7)', expected: '2005-04-05', description: 'truncated toward zero: +0 days' },
   { formula: 'date(2005, 4, 5) + (-1.9)', expected: '2005-04-04', description: 'truncated toward zero: -1 day' },
 
-  // Date + Date → error (Salesforce rejects this)
   { formula: 'date(2005, 4, 5) + date(2005, 4, 1)', expected: 'ERROR', description: 'Date + Date rejected' },
   {
     formula: 'DATETIMEVALUE("2016-02-29 13:15:10") + DATETIMEVALUE("2016-03-01 13:15:10")',
@@ -693,38 +605,31 @@ export const DATE_ARITHMETIC_TESTS = [
     description: 'DateTime + DateTime rejected',
   },
 
-  // Date - Date (returns number of days)
   { formula: 'date(2005, 4, 5) - date(2005, 4, 1)', expected: 4 },
   { formula: 'date(2005, 4, 10) - date(2005, 4, 9)', expected: 1 },
 
-  // DateTime arithmetic
   { formula: 'DATETIMEVALUE("2016-02-29 13:15:10")+1.0', expected: '2016-03-01 13:15:10', description: '+1 day' },
   { formula: 'DATETIMEVALUE("2016-02-29 13:15:10")-1.0', expected: '2016-02-28 13:15:10', description: '-1 day' },
   { formula: 'DATETIMEVALUE("2016-02-29 13:15:10")+0.166667', expected: '2016-02-29 17:15:10', description: '+~4 hours' },
   { formula: '1.0+DATETIMEVALUE("2016-02-29 13:15:10")', expected: '2016-03-01 13:15:10', description: 'commutative' },
   { formula: '3.6+DATETIMEVALUE("2016-02-29 13:15:10")', expected: '2016-03-04 03:39:10', description: '+3.6 days' },
 
-  // DateValue from DateTime arithmetic
   { formula: 'dateValue(dateTimeValue("2004-12-31 11:32:10")+3.00)', expected: '2005-01-03' },
   { formula: 'dateValue(dateTimeValue("2004-12-31 11:32:10")+3.60)', expected: '2005-01-04' },
   { formula: 'dateValue(dateTimeValue("2004-02-28 10:34:00")+4.60)', expected: '2004-03-04' },
 
-  // Date/Time type guard errors
   { formula: 'date(2005, 4, 5) + true', expected: 'ERROR', description: 'Date + Boolean rejected' },
   { formula: '"text" - date(2005, 4, 5)', expected: 'ERROR', description: 'String - Date rejected' },
   { formula: 'true - date(2005, 4, 5)', expected: 'ERROR', description: 'Boolean - Date rejected' },
   { formula: 'date(2005, 4, 5) - "text"', expected: 'ERROR', description: 'Date - String rejected' },
   { formula: 'date(2005, 4, 5) - true', expected: 'ERROR', description: 'Date - Boolean rejected' },
 
-  // Time + Number / Time - Number
   { formula: 'timeValue("08:34:56.789") + 3600000', expected: 34496789, description: 'Time + 1h in ms' },
   { formula: 'timeValue("08:34:56.789") - 3600000', expected: 27296789, description: 'Time - 1h in ms' },
 
-  // Time + Time → error (can subtract but not add)
   { formula: 'timeValue("08:34:56.789") + timeValue("06:34:56.789")', expected: 'ERROR', description: 'Time + Time rejected' },
   { formula: '"text" - timeValue("08:34:56.789")', expected: 'ERROR', description: 'String - Time rejected' },
 
-  // Time arithmetic (milliseconds)
   { formula: 'timeValue("08:34:56.789") - timeValue("06:34:56.789")', expected: 7200000, description: '2h in ms' },
   {
     formula: 'timeValue("10:34:56.789") - timeValue("12:34:56.789")',
@@ -733,10 +638,6 @@ export const DATE_ARITHMETIC_TESTS = [
   },
   { formula: 'timeValue("12:34:56.789") - timeValue("12:34:56.789")', expected: 0 },
 ];
-
-// ============================================================================
-// OPTIONAL / EXTENDED FUNCTION TESTS
-// ============================================================================
 
 export const CHR_ASCII_TESTS = [
   { formula: 'CHR(0)', expected: null },
@@ -779,12 +680,7 @@ export const UNIXTIMESTAMP_TESTS = [
   { formula: 'TEXT(FROMUNIXTIME(1132074000))', expected: '2005-11-15 17:00:00Z' },
 ];
 
-// ============================================================================
-// SHORT-CIRCUIT / LAZY EVALUATION TESTS
-// ============================================================================
-
 export const SHORT_CIRCUIT_TESTS = [
-  // These formulas contain 1/0 which would throw, but short-circuit prevents evaluation
   { formula: 'AND(1<>1, 1/0=0)', expected: false, description: 'AND short-circuits on first false' },
   { formula: 'OR(1=1, 1/0=0)', expected: true, description: 'OR short-circuits on first true' },
   { formula: 'IF(false, 1/0, 37)', expected: 37, description: 'IF lazy: false branch not evaluated' },
@@ -792,22 +688,13 @@ export const SHORT_CIRCUIT_TESTS = [
   { formula: 'IFS(false, 1/0, 37)', expected: 37, description: 'IFS lazy: false branches not evaluated' },
 ];
 
-// ============================================================================
-// INTEGRATION / COMPLEX FORMULA TESTS
-// ============================================================================
-
 export const COMPLEX_FORMULA_TESTS = [
   { formula: 'IF(ISBLANK(null), 0, 42)', expected: 0 },
   { formula: 'IF(AND(10 > 0, NOT(ISBLANK("hello"))), UPPER(LEFT("hello", 3)) & "-" & TEXT(ROUND(10.41, 0)), "N/A")', expected: 'HEL-10' },
   { formula: 'CASE(MONTH(DATE(2024,3,15)), 1, "Q1", 2, "Q1", 3, "Q1", 4, "Q2", 5, "Q2", 6, "Q2", "Other")', expected: 'Q1' },
 ];
 
-// ============================================================================
-// ALL TEST SUITES COMBINED
-// ============================================================================
-
 export const ALL_TEST_SUITES = {
-  // Operators
   addition: ADDITION_TESTS,
   subtraction: SUBTRACTION_TESTS,
   multiplication: MULTIPLICATION_TESTS,
@@ -820,7 +707,6 @@ export const ALL_TEST_SUITES = {
   concat: CONCAT_TESTS,
   boolean: BOOLEAN_TESTS,
 
-  // Logical functions
   not: NOT_TESTS,
   and: AND_TESTS,
   or: OR_TESTS,
@@ -831,7 +717,6 @@ export const ALL_TEST_SUITES = {
   isnull: ISNULL_TESTS,
   nullvalue: NULLVALUE_TESTS,
 
-  // Math functions
   abs: ABS_TESTS,
   sqrt: SQRT_TESTS,
   expLnLog: EXP_LN_LOG_TESTS,
@@ -845,7 +730,6 @@ export const ALL_TEST_SUITES = {
   mfloor: MFLOOR_TESTS,
   pi: PI_TESTS,
 
-  // Text functions
   text: TEXT_TESTS,
   value: VALUE_TESTS,
   len: LEN_TESTS,
@@ -863,7 +747,6 @@ export const ALL_TEST_SUITES = {
   lpad: LPAD_TESTS,
   isnumber: ISNUMBER_TESTS,
 
-  // Date/time functions
   date: DATE_TESTS,
   day: DAY_TESTS,
   month: MONTH_TESTS,
@@ -875,7 +758,6 @@ export const ALL_TEST_SUITES = {
   timevalue: TIMEVALUE_TESTS,
   dateArithmetic: DATE_ARITHMETIC_TESTS,
 
-  // Extended functions
   chrAscii: CHR_ASCII_TESTS,
   initcap: INITCAP_TESTS,
   dayofyear: DAYOFYEAR_TESTS,
@@ -883,14 +765,9 @@ export const ALL_TEST_SUITES = {
   isoyear: ISOYEAR_TESTS,
   unixTimestamp: UNIXTIMESTAMP_TESTS,
 
-  // Short-circuit / lazy evaluation
   shortCircuit: SHORT_CIRCUIT_TESTS,
 
-  // Complex / integration
   complex: COMPLEX_FORMULA_TESTS,
 };
 
-/**
- * Total test case count (for reference)
- */
 export const TOTAL_TEST_CASES = Object.values(ALL_TEST_SUITES).reduce((sum, suite) => sum + suite.length, 0);

@@ -6,5 +6,4 @@ const git = (...args: string[]) => {
 };
 const whole = git('rev-parse', '--is-shallow-repository') === 'false';
 
-/** `id` is the path in docs/ without .md, or the page's path on the site. */
 export const changedAt = (id: string): string | undefined => (whole && git('log', '-1', '--format=%cI', '--', `../docs/${id}.md`, `../docs/${id}/index.md`)) || undefined;

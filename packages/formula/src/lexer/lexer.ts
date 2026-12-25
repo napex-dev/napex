@@ -1,12 +1,9 @@
 import { MAX_SOURCE, MAX_TOKENS } from '../limits.ts';
+import { heldByADouble } from '../evaluator/decimal.ts';
 import { LexerError } from '../evaluator/errors.ts';
 import { type Token, TokenType } from './tokens.ts';
 
 export interface LexerOptions {
-  /**
-   * Emit `Comment` tokens instead of silently skipping block comments.
-   * Used by the formatter to preserve comments; the parser does not accept comment tokens.
-   */
   preserveComments?: boolean;
 }
 
@@ -28,37 +25,31 @@ export class Lexer {
     while (this.pos < this.source.length) {
       const ch = this.source[this.pos]!;
 
-      // Whitespace
       if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') {
         this.advance();
         continue;
       }
 
-      // Block comment
       if (ch === '/' && this.peek(1) === '*') {
         this.readBlockComment();
         continue;
       }
 
-      // Number literal
       if (ch >= '0' && ch <= '9') {
         this.readNumber();
         continue;
       }
 
-      // String literal
       if (ch === '"' || ch === "'") {
         this.readString(ch);
         continue;
       }
 
-      // Identifier / keyword
       if (this.isIdentStart(ch)) {
         this.readIdentifier();
         continue;
       }
 
-      // Operators and delimiters
       const startLine = this.line;
       const startCol = this.column;
 
@@ -156,13 +147,11 @@ export class Lexer {
     return this.source[this.pos + offset];
   }
 
-  /** Push a token that ends at the current position (call after consuming the token's characters). */
   private pushToken(type: TokenType, value: string, line: number, column: number, start: number): void {
     if (type !== TokenType.EOF && this.tokens.length >= MAX_TOKENS) throw new LexerError('Formula exceeds token limit', line, column);
     this.tokens.push({ type, value, line, column, start, end: this.pos });
   }
 
-  /** Consume `value.length` characters starting at the current position and push the resulting token. */
   private pushOperator(type: TokenType, value: string, line: number, column: number): void {
     const start = this.pos;
     for (let i = 0; i < value.length; i++) {
@@ -192,7 +181,6 @@ export class Lexer {
     const startLine = this.line;
     const startCol = this.column;
     const start = this.pos;
-    // Skip '/*'
     this.advance();
     this.advance();
 
@@ -237,6 +225,7 @@ export class Lexer {
       }
     }
 
+    if (!heldByADouble(value)) throw new LexerError('a number literal with more digits than a double holds', startLine, startCol);
     this.pushToken(TokenType.NumberLiteral, value, startLine, startCol, start);
   }
 
@@ -244,7 +233,7 @@ export class Lexer {
     const startLine = this.line;
     const startCol = this.column;
     const start = this.pos;
-    this.advance(); // skip opening quote
+    this.advance();
     let value = '';
 
     while (this.pos < this.source.length) {
@@ -287,7 +276,7 @@ export class Lexer {
       }
 
       if (ch === quote) {
-        this.advance(); // skip closing quote
+        this.advance();
         this.pushToken(TokenType.StringLiteral, value, startLine, startCol, start);
         return;
       }

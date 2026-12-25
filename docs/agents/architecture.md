@@ -4,77 +4,49 @@ Napex is a TypeScript monorepo of npm workspaces under `packages/`. It runs dire
 
 ## Packages
 
+Two folders group packages: `apex` holds the language and `lightning` what a component sees. A package is named after its folder: `packages/apex/values` is `@napex/apex-values`.
+
 | Package | Owns |
 | --- | --- |
-| `cli` | The `napex` command, its human and `--json` output, and the parallel test runner |
-| `preview` | The component preview ([Preview design](../explanation/design/preview.md)): the server for this machine, the LWC compiler and base components, the side panel, the browser stand-ins for `lightning/*` and `@salesforce/*`, the log and hot reload. It calls Apex through a `LiveOrg` in a worker thread (`workerorg.ts`), stopped through a shared flag the interpreter reads on loops and calls (`runtime/src/interpreter/stop.ts`) |
-| `parser` | Turns Apex source into Napex's own AST, through `@apexdevtools/apex-parser`. Holds the parse cache |
-| `types` | The type checker. Resolves names and types and reports compile errors |
-| `runtime` | The interpreter: values, frames, statements, expressions, exceptions, the native class registry |
-| `plugin-api` | The public contract for plugins: values, errors, SObject describes, queries, Ids |
-| `stdlib` | The standard library as plugins: `System`, collections, `Database`, SOQL, `JSON`, `Schema`, `Http`, `Crypto`, dates, triggers, async and more |
+| `org` | The simulated org, which knows no Apex runtime: records, formulas, access, querying, saving and jobs, each its own entry (`@napex/org/records`) |
+| `apex/parser` | Turns Apex source into Napex's own AST, through `@apexdevtools/apex-parser`. Holds the parse cache |
+| `apex/type-checker` | The type checker. Resolves names and types and reports compile errors |
+| `apex/interpreter` | Runs Apex: compiles it to closures, holds the loaded program and each run of it, the native class registry |
+| `apex/classes` | What Apex code can call: thin adapters over the org. `apex/classes/apex-host` answers the org's ports with a running program's context |
+| `apex/values` | Apex's strings, dates, numbers, regex and collections, which know no org |
+| `apex/model` | What every part shares: Apex values, errors, Ids, SObject describes, parsed queries, and the contract of a native class |
+| `flow` | Compiles a Flow to closures and runs its interviews, through the ports a program fills |
 | `formula` | A vendored formula engine (MIT) that computes formula fields |
-| `mirror` | The schema format, the standard schema that ships with Napex, and the reader that turns source files into schema ([Project design](../explanation/design/project.md)) |
-| `org-reader` | Maintainer tooling, not used by the CLI: reads an org's describes into the schema format, to build the standard schema and the conformance org data |
-| `managed` | Reads managed package signatures and turns them into stubs and fake templates |
-| `sf` | Runs the Salesforce CLI, for the few commands that read an org, and reads why it failed |
-| `project` | Opens the sfdx project: sources, the project schema (standard schema plus source), `.napexrc` flags, setup records, packages, caches, reachability |
+| `schema` | The schema format, the standard schema that ships with Napex, and the reader that turns source files into schema ([Project design](../explanation/design/project.md)) |
+| `lightning/preview` | The component preview ([Preview design](../explanation/design/preview.md)): the server for this machine, the LWC compiler and base components, the side panel, the browser stand-ins for `lightning/*` and `@salesforce/*`, the log and hot reload. Its parts are folders of `src`: `server`, `session` (what a running preview holds), `states`, `modules` (compiling) and `org`. What the preview asks the live org is declared once, in `org/questions.ts`; `org/workerorg.ts` asks it of a worker thread, stopped through a shared flag the runtime reads on loops and calls (`interpreter/src/run/stop.ts`) |
+| `lightning/data` | The UI API of a live org: record types, picklists, layouts, field access on writes. `project/src/live` hands it the sources and the API version |
+| `project` | Opens the sfdx project: sources, the project schema (standard schema plus source), `.napexrc` flags, setup records, packages, caches, reachability, and the one module that connects a run's ports. A folder for each: `open`, `setup`, `run`, `check` (a check of the project, the retrieval of what is missing and the gap scan), `testing` (the parallel test runner, coverage and covering tests) and `live`; the last three have entries of their own, and `run` and `test` load neither `check` nor `live` |
+| `cli` | The `napex` command: each command reads its flags, calls one thing and writes the answer as terminal text, JSON, JUnit or LCOV. Also `napex docs`: the index of Salesforce's guides in the user cache ([Principles design](../explanation/design/principles.md)) |
+| `real-org` | Reads a real org through the Salesforce CLI: its describes into the schema format, for the standard schema and the conformance org data, and a managed package's signatures for `napex package add` |
 | `conformance` | Runs conformance cases locally and records them in scratch orgs. Holds the cases |
-| `docs` | Builds the index of Salesforce's guides in the user cache and looks names up in it ([Principles design](../explanation/design/principles.md)) |
 
-## Core classes and modules
+## Parts and imports
 
-Three classes hold the core: `Interpreter` (`runtime`), `Checker` (`types`) and `Mapper` (`parser`). Each core class owns its state, its public entry points and the dispatch `switch` over statements and expressions. Nothing else lives there.
+A **part** is a folder or package with one **entry**, its `index.ts`. Imports go down only, in the order of `scripts/import-order.json`; parts of one layer do not import each other. A lower part that needs a higher one declares a **port**, and `project` connects it, as with the flow runner.
 
-All other logic is a free function in a sibling folder (`interpreter/`, `checker/`, `map/`) that takes the instance as its first parameter:
+`npm run check:structure` refuses an import up or sideways, one around an entry, a cycle outside one recursive walk of a tree, two files of one name in a package and a folder name that says nothing. It has no list of exceptions.
 
-```ts
-// packages/runtime/src/interpreter/operators.ts
-export function binaryOp(rt: Interpreter, e: BinaryExpr, frame: Frame): Value { ... }
-```
-
-The first line of each module states the concern it owns. To find where something goes, read those lines:
-
-```sh
-head -1 packages/runtime/src/interpreter/*.ts
-```
-
-Several agents edit the repository in parallel, so changes land in the smallest module that owns them. That keeps merge conflicts rare. [CLAUDE.md](../../CLAUDE.md) lists the rules.
+`org` declares what it needs of its caller (`OrgHost` and its other ports) and takes plain values; `apex/classes/src/apex-host` is the adapter from a `NativeContext`.
 
 ## The live org
 
-A component preview keeps one org alive across a component's calls ([Preview design](../explanation/design/preview.md)). `openLiveOrg` (`project/src/live.ts`, contract in `live-org.ts`) runs each call and each queued job as a transaction (`runtime/src/interpreter/transaction.ts`): the carried run states of the last one that succeeded are copied in, as a test method gets `@TestSetup`'s, and are kept only if it succeeds, which is the rollback; the Id counters are the live org's own, so no rollback rewinds them. A cached value is rebound to the transaction that reads it (`stdlib/src/cache-carry.ts`, `runtime/src/interpreter/adopt.ts`). What crosses to the component is in `stdlib`: values (`aura-values.ts`) and errors (`aura-errors.ts`). A job that fails rolls back, and a transaction of its own then marks its `AsyncApexJob` row Failed. A reload opens the project again and lays what transactions changed over the new seed (`stdlib/src/record-carry.ts`).
+A component preview keeps one org alive across a component's calls ([Preview design](../explanation/design/preview.md)). `openLiveOrg` (`@napex/project/live`, contract in `project/src/live/live-org.ts`) runs each call, UI API request and queued job as a transaction (`interpreter/src/run/transaction.ts`). One owner, `liveTransactions` (`project/src/live/live-transactions.ts`), holds what is committed, and starts and finishes them all: the carried run states of the last one that succeeded are copied in, as a test method gets `@TestSetup`'s, and are kept only if it succeeds, which is the rollback; the Id counters are the live org's own, so no rollback rewinds them. A cached value is rebound to the transaction that reads it (`org/src/records/run/platform-cache/carry.ts`, `interpreter/src/run/adopt.ts`). What crosses to the component is in `apex-classes`: values (`aura-values.ts`) and errors (`aura-errors.ts`). A job that fails rolls back, and a transaction of its own then marks its `AsyncApexJob` row Failed. A reload opens the project again and lays what transactions changed over the new seed (`org/src/records/store/record-carry.ts`).
 
 ## The preview's interface
 
-The pages around a previewed component are a React app with [shadcn](https://ui.shadcn.com) components in `packages/preview/ui` ([docs/explanation/design/preview.md](../explanation/design/preview.md)). The frame the component runs in is plain JavaScript in `packages/preview/src/client`.
+The pages around a previewed component are a React app with [shadcn](https://ui.shadcn.com) components in `packages/lightning/preview/ui` ([docs/explanation/design/preview.md](../explanation/design/preview.md)). The frame the component runs in is plain JavaScript in `packages/lightning/preview/src/client`.
 
 - `napex preview` builds the interface when it is missing or older than its source. After a change, start the preview again.
-- `npm run test:browser` drives it in Chromium (`npx playwright install chromium` once). CI runs it on `main`, after the merge.
-- Take a control from shadcn before writing one, and a colour from the tokens in `packages/preview/ui/ui.css`.
+- `npm run test:browser` drives it in Chromium (`npx playwright install chromium` once). CI runs it on `main`, after the merge, and a release runs it before it pushes or publishes.
+- Take a control from shadcn before writing one, and a colour from the tokens in `packages/lightning/preview/ui/ui.css`.
 
-## Plugins
+## Native classes
 
-A plugin registers native classes through the same API that the standard library uses:
-
-```ts
-import { definePlugin, string } from '@napex/plugin-api';
-
-export const userInfoPlugin = definePlugin({
-  name: 'stdlib/userinfo',
-  register(r) {
-    r.defineClass('UserInfo', {
-      namespace: 'System',
-      statics: {
-        getUserId: [{ params: [], returns: 'Id', impl: () => string(RUNNING_USER_ID) }],
-      },
-    });
-  },
-});
-```
-
-`defineClass` takes static methods, instance methods, constructors and a superclass. An array of methods declares overloads. Names are case-insensitive, as in Apex. The SOQL engine is a plugin too, registered with `defineQueryEngine`.
-
-The standard library registers one plugin per line in `packages/stdlib/src/index.ts`, so parallel changes don't collide.
+A file defines its native classes with `defineNativeClasses` and `defineClass` from `@napex/apex-model`; the SOQL engine is registered the same way (`defineQueryEngine`). `builtInClasses` (`packages/apex/classes/src/index.ts`) lists them all.
 
 The decisions that hold are in [docs/explanation/design](../explanation/design/index.md).

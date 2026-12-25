@@ -1,0 +1,48 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "statements 2 rows 5"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cnt1:rev_bulkfail cnt2:rev_bulkfail cnt3:rev_bulkfail"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cnt1:ok1 cnt3:ok3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cnt1:rev_bulkfail cnt3:rev_bulkfail"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cnt1:ok1 cnt3:ok3"
+    }
+  ],
+  "exception": null
+}

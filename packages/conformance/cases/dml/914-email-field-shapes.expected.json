@@ -1,0 +1,373 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[not an email] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: not an email | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: not an email | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b..dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b..dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b..dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[å@b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: å@b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: å@b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.c] insert ok [a@b.c] || custom ok [a@b.c]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.dk] insert ok [a@b.dk] || custom ok [a@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[.a@b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: .a@b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: .a@b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a.@b.dk] insert ok [a.@b.dk] || custom ok [a.@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a..b@b.dk] insert ok [a..b@b.dk] || custom ok [a..b@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@.b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@.b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@.b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.dk.] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b.dk. | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b.dk. | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@-b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@-b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@-b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b-.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b-.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b-.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b_c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b_c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b_c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a_@b.dk] insert ok [a_@b.dk] || custom ok [a_@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[\"a b\"@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: &quot;a b&quot;@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: &quot;a b&quot;@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[\"ab\"@c.dk] insert ok [\"ab\"@c.dk] || custom ok [\"ab\"@c.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a+b@c.dk] insert ok [a+b@c.dk] || custom ok [a+b@c.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[o'neil@c.dk] insert ok [o'neil@c.dk] || custom ok [o'neil@c.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a!#$%&*=?^`{|}~-/@b.dk] insert ok [a!#$%&*=?^`{|}~-/@b.dk] || custom ok [a!#$%&*=?^`{|}~-/@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a(b)@c.dk] insert ok [a@c.dk] || custom ok [a@c.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a,b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a,b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a,b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a;b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a;b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a;b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a:b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a:b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a:b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a<b>@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a&lt;b&gt;@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a&lt;b&gt;@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a[b]@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a[b]@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a[b]@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a\\b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a\\b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a\\b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a\"b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a&quot;b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a&quot;b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@@b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@@b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@@b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b@c.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[@b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: @b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: @b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@ | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@ | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.123] insert ok [a@b.123] || custom ok [a@b.123]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@1.2.3.4] insert ok [a@1.2.3.4] || custom ok [a@1.2.3.4]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@[1.2.3.4]] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@[1.2.3.4] | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@[1.2.3.4] | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@localhost] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@localhost | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@localhost | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.d-k] insert ok [a@b.d-k] || custom ok [a@b.d-k]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.dk-] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b.dk- | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b.dk- | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@bø.dk] insert ok [a@xn--b-5ga.dk] || custom ok [a@xn--b-5ga.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.dø] insert ok [a@b.xn--d-5ga] || custom ok [a@b.xn--d-5ga]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[é@b.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: é@b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: é@b.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b .dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b .dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b .dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@b.dk,c@d.dk] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b.dk,c@d.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b.dk,c@d.dk | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[A.B@C.DK] insert ok [a.b@c.dk] || custom ok [a.b@c.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[  spaced@b.dk  ] insert ok [spaced@b.dk] || custom ok [spaced@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[ not@anemail ] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: not@anemail | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: not@anemail | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[] insert ok [null] || custom ok [null]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[   ] insert ok [null] || custom ok [null]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.dk] insert ok [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.dk] || custom ok [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.dk] insert ok [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.dk] || custom ok [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk] insert ok [a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk] || custom ok [a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk] insert ok [a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk] || custom ok [a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk] insert STRING_TOO_LONG | Email: data value too large: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk (max length=80) | (Email) || custom STRING_TOO_LONG | Mail__c: data value too large: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dk (max length=80) | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] insert INVALID_EMAIL_ADDRESS | Email: invalid email address: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | (Mail__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "[null] insert ok [null] || custom ok [null]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[not an email] update INVALID_EMAIL_ADDRESS | Email: invalid email address: not an email | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: not an email | (Mail__c)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[a@b] update INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b | (Mail__c)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[a b@c.dk] update INVALID_EMAIL_ADDRESS | Email: invalid email address: a b@c.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a b@c.dk | (Mail__c)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[a@b..dk] update INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b..dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: a@b..dk | (Mail__c)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[å@b.dk] update INVALID_EMAIL_ADDRESS | Email: invalid email address: å@b.dk | (Email) || custom INVALID_EMAIL_ADDRESS | Mail__c: invalid email address: å@b.dk | (Mail__c)"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[a@b.c] update ok || custom ok"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "[ ok@b.dk ] update ok || custom ok"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "held [ok@b.dk]"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "in memory Ab.Cd+Ef@Gh.Example.DK stored ab.cd+ef@gh.example.dk"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "found by the upper case 1"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "lead INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 1; first error: INVALID_EMAIL_ADDRESS, Email: invalid email address: a@b: [Email]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "INVALID_EMAIL_ADDRESS (Email) 1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "phone and url ok"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "typed ok"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "[12] [http://a b] 1.23456"
+    }
+  ],
+  "exception": null
+}

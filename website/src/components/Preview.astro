@@ -5,9 +5,9 @@ import type { ImageMetadata } from 'astro';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/preview/*.png', { eager: true });
 const file = (name: string) => files[`../assets/preview/${name}.png`]!.default;
 const moments = [
-  ['live', 'Component', 'The invoiceList component shows four open invoices, next to the Apex call that loaded them'],
-  ['call', 'Apex calls', 'After a click on Pay, a toast says Invoice paid, three invoices are left and the panel lists the calls'],
-  ['mock', 'Mocks', 'The markPaid call is mocked with an error, and the component shows it'],
+  ['live', 'Component', 'The invoiceList component shows four open invoices, next to the Apex call that loaded them', 'The invoiceList component shows four open invoices'],
+  ['call', 'Apex calls', 'After a click on Pay, a toast says Invoice paid, three invoices are left and the panel lists the calls', 'The Calls tab lists three Apex calls and shows the arguments of markPaid'],
+  ['mock', 'Mocks', 'The markPaid call is mocked with an error, and the component shows it', 'The Mocks tab makes markPaid answer with an error, while openInvoices stays real'],
 ] as const;
 ---
 <div class="moments" data-now="live">
@@ -15,8 +15,8 @@ const moments = [
     {moments.map(([id, title]) => <button type="button" data-to={id} aria-pressed={id === 'live' ? 'true' : 'false'}>{title}</button>)}
   </div>
   <div class="shots">
-    {moments.map(([id, , alt]) => ['wide', 'phone'].map((size) => ['light', 'dark'].map((theme) => (
-      <Image class:list={[id, size, theme]} src={file(`${id}-${size}-${theme}`)} width={size === 'wide' ? 1600 : 804} format="webp" quality={85} alt={alt} loading="lazy" />
+    {moments.map(([id, , wide, phone]) => ['wide', 'phone'].map((size) => ['light', 'dark'].map((theme) => (
+      <Image class:list={[id, size, theme]} src={file(`${id}-${size}-${theme}`)} width={size === 'wide' ? 1600 : 804} format="webp" quality={85} alt={size === 'wide' ? wide : phone} loading="lazy" />
     ))))}
   </div>
 </div>

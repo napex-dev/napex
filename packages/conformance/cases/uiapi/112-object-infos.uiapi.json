@@ -1,0 +1,12 @@
+{
+  "about": "getObjectInfos of an object and a name that is none",
+  "request": {
+    "adapter": "lightning/uiObjectInfoApi.getObjectInfos",
+    "args": {
+      "objectApiNames": [
+        "Sb_UiData__c",
+        "Sb_Nothing__c"
+      ]
+    }
+  }
+}

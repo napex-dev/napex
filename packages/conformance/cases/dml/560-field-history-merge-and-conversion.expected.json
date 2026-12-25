@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h converted | accountCreatedFromLead | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h existing | accountUpdatedByLead | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h existing | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h loser two | created | Text | null | null | true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h loser | created | Text | null | null | true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h master renamed | Industry | DynamicEnum | Banking | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h master renamed | TextName | Text | sbs88h master | sbs88h master renamed | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h master renamed | accountMerged | Text | sbs88h loser, sbs88h loser two | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "account sbs88h master renamed | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h kept | Title | Text | a | c | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h kept | contactMerged | Text | sbs88h lost | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h kept | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h lead | contactCreatedFromLead | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h lost | created | Text | null | null | true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h present | Title | Text | null | filled | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h present | contactUpdatedByLead | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contact sbs88h present | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h lead | Status | DynamicEnum | Open - Not Contacted | Closed - Converted | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h lead | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h lead | leadConverted | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h lkept | Company | Text | sbs88h one | sbs88h three | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h lkept | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h lkept | leadMerged | Text | sbs88h llost, sbs88h two | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h llost | created | Text | null | null | true"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h present | Status | DynamicEnum | Open - Not Contacted | Closed - Converted | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h present | created | Text | null | null | false"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "lead sbs88h present | leadConverted | Text | null | null | false"
+    }
+  ],
+  "exception": null
+}

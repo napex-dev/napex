@@ -1,72 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Salesforce's Standard Contact Matching Rule, as its help article documents it:
-  https://help.salesforce.com/s/articleView?id=sales.matching_rules_standard_contact_rule.htm
-  Matching methods: https://help.salesforce.com/s/articleView?id=sf.matching_rules_matching_methods.htm
-  A retrieve returns the standard rules empty, so the items and the equation below are written from that documentation.
-  Every method but Exact is fuzzy (FirstName, LastName, Title, CompanyName, Phone, Street, City, Zip): Napex does not evaluate
-  them, and an insert this rule would evaluate stops with a Gap (docs/explanation/design/saves.md). The article's "Account Name" is Account.Name.
-  Items:
-    1. FirstName (FirstName)
-    2. LastName (LastName)
-    3. Title (Title)
-    4. Account.Name (CompanyName)
-    5. Email (Exact)
-    6. Phone (Phone)
-    7. MailingStreet (Street)
-    8. MailingCity (City)
-    9. MailingPostalCode (Zip)
+  Salesforce's Standard Contact Matching Rule as an org gives it: a retrieve and a query of MatchingRuleItem return no items and no filter logic,
+  so Napex does not evaluate it, and a save or a search this rule would evaluate stops with a Gap.
 -->
 <MatchingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <matchingRules>
         <fullName>Standard_Contact_Match_Rule_v1_1</fullName>
         <label>Standard_Contact_Match_Rule_v1_1</label>
-        <booleanFilter>(1 AND 2 AND 3 AND 4) OR (1 AND 2 AND 5) OR (1 AND 2 AND 6 AND 4) OR (1 AND 2 AND 7 AND (8 OR 9 OR 6)) OR (1 AND 2 AND 7 AND 3) OR (1 AND 2 AND 3 AND 5) OR (1 AND 2 AND 6)</booleanFilter>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>FirstName</fieldName>
-            <matchingMethod>FirstName</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>LastName</fieldName>
-            <matchingMethod>LastName</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Title</fieldName>
-            <matchingMethod>Title</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Account.Name</fieldName>
-            <matchingMethod>CompanyName</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Email</fieldName>
-            <matchingMethod>Exact</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>Phone</fieldName>
-            <matchingMethod>Phone</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>MailingStreet</fieldName>
-            <matchingMethod>Street</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>MailingCity</fieldName>
-            <matchingMethod>City</matchingMethod>
-        </matchingRuleItems>
-        <matchingRuleItems>
-            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>MailingPostalCode</fieldName>
-            <matchingMethod>Zip</matchingMethod>
-        </matchingRuleItems>
         <ruleStatus>Active</ruleStatus>
     </matchingRules>
 </MatchingRules>

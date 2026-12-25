@@ -1,0 +1,27 @@
+{
+  "apiVersion": "68.0",
+  "records": {"account":"001HF00000RIIg0YAH","it":"003HF00000Lu616YAB"},
+  "users": {"running":"User User"},
+  "status": 200,
+  "body": {
+    "apiName": "Contact",
+    "childRelationships": {},
+    "eTag": "b5de6eb182856671e16293ac314ee33f",
+    "fields": {
+      "Account": {"displayValue":"Sb Holder","value":{"apiName":"Account","childRelationships":{},"eTag":"20904063b6c48219d2b6366077c140f1","fields":{"Id":{"displayValue":null,"value":"001HF00000RIIg0YAH"},"Name":{"displayValue":null,"value":"Sb Holder"}},"id":"001HF00000RIIg0YAH","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-24T12:52:33.000Z","recordTypeId":"012000000000000AAA","recordTypeInfo":null,"systemModstamp":"2026-12-24T12:52:33.000Z","weakEtag":1798116753000}},
+      "AccountId": {"displayValue":null,"value":"001HF00000RIIg0YAH"},
+      "CreatedBy": {"displayValue":"User User","value":{"apiName":"User","childRelationships":{},"eTag":"f47fa6a68af8b7932682ea7311ce5a9e","fields":{"Id":{"displayValue":null,"value":"005HF000006Z2LFYA0"},"Name":{"displayValue":null,"value":"User User"}},"id":"005HF000006Z2LFYA0","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-21T07:50:24.000Z","recordTypeId":null,"recordTypeInfo":null,"systemModstamp":"2026-12-22T14:42:05.000Z","weakEtag":1797950525000}},
+      "CreatedById": {"displayValue":null,"value":"005HF000006Z2LFYA0"},
+      "Name": {"displayValue":null,"value":"Sb One"},
+      "Owner": {"displayValue":"User User","value":{"apiName":"User","childRelationships":{},"eTag":"f47fa6a68af8b7932682ea7311ce5a9e","fields":{"Id":{"displayValue":null,"value":"005HF000006Z2LFYA0"},"Name":{"displayValue":null,"value":"User User"}},"id":"005HF000006Z2LFYA0","lastModifiedById":"005HF000006Z2LFYA0","lastModifiedDate":"2026-12-21T07:50:24.000Z","recordTypeId":null,"recordTypeInfo":null,"systemModstamp":"2026-12-22T14:42:05.000Z","weakEtag":1797950525000}},
+      "OwnerId": {"displayValue":null,"value":"005HF000006Z2LFYA0"}
+    },
+    "id": "003HF00000Lu616YAB",
+    "lastModifiedById": "005HF000006Z2LFYA0",
+    "lastModifiedDate": "2026-12-24T12:52:33.000Z",
+    "recordTypeId": "012000000000000AAA",
+    "recordTypeInfo": null,
+    "systemModstamp": "2026-12-24T12:52:33.000Z",
+    "weakEtag": 1798116753000
+  }
+}

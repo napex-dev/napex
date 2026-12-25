@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "customProfile",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: User true/true/true/false | Profile false/false/false/false | Task true/false/false/false | Event true/false/false/false | users 1 | profiles System.QueryException sObject type 'Profile' is not supported. | tasks 1 | events 1 | update self ok | update other System.DmlException Update failed. First exception on row 0 with id <id18>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id15>: [] | insert task System.TypeException DML operation INSERT not allowed on Task | update task System.TypeException DML operation UPDATE not allowed on Task | delete task System.TypeException DML operation DELETE not allowed on Task | insert event System.TypeException DML operation INSERT not allowed on Event | update event System.TypeException DML operation UPDATE not allowed on Event | delete event System.TypeException DML operation DELETE not allowed on Event",
+      "stackTrace": "External entry point\nClass.Tst_SetupObjectAccess.customProfile: line 81, column 1"
+    },
+    {
+      "name": "minimumAccessWithSharing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: User true/true/true/false | Profile false/false/false/false | Task true/true/true/true | Event true/true/true/true | users 1 | profiles System.QueryException sObject type 'Profile' is not supported. | tasks 1 | events 1 | update self ok | update other System.DmlException Update failed. First exception on row 0 with id <id18>; first error: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, insufficient access rights on cross-reference id: <id15>: [] | insert task ok | update task ok | delete task ok | insert event ok | update event ok | delete event ok",
+      "stackTrace": "External entry point\nClass.Tst_SetupObjectAccess.minimumAccessWithSharing: line 82, column 1"
+    },
+    {
+      "name": "profileWithoutViewSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: false/false/false/false count System.QueryException sObject type 'Profile' is not supported. parent System.QueryException No such relation 'Profile' on entity 'User'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_SetupObjectAccess.profileWithoutViewSetup: line 75, column 1"
+    },
+    {
+      "name": "profileWithViewSetup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: true/false/false/false count 1 parent Sb_Custom",
+      "stackTrace": "External entry point\nClass.Tst_SetupObjectAccess.profileWithViewSetup: line 79, column 1"
+    }
+  ]
+}

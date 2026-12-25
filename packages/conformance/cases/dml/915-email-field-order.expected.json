@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before trigger fixes it INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail break a@b.dk"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "before trigger breaks it CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Dml_MailTrg: data changed by trigger for field Email: invalid email address: (value has been hidden) | ()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "left as given INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "with addError INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "without LastName INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "with a reference not there INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "with a text too long INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail rule a@b.dk"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT Sbmail rule a@b.dk"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "with a validation rule INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE Sbmail break a@b.dk"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "before update trigger breaks it CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Dml_MailTrg: data changed by trigger for field Email: invalid email address: (value has been hidden) | ()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "title before email INVALID_EMAIL_ADDRESS | Email: invalid email address: a@b | (Email)"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "escaped INVALID_EMAIL_ADDRESS | Email: invalid email address: A&amp;B &#39;&lt;c&gt;@D.dk | (Email)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "insert with an Id INVALID_FIELD_FOR_INSERT_UPDATE | cannot specify Id in an insert call | (Id)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "update without an Id MISSING_ARGUMENT | Id not specified in an update call | ()"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "breaks it without a required name STRING_TOO_LONG | Title: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=128) | (Title)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT Sbmail break a@b.dk"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_MailTrg: data changed by trigger for field Email: invalid email address: (value has been hidden): []"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY ()"
+    }
+  ],
+  "exception": null
+}

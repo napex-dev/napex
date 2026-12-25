@@ -2,9 +2,11 @@
 
 ## One order of execution, one path
 
-A save is one module, `packages/stdlib/src/order-of-execution/`, with one entry point: `save(ctx, { verb, rows, allOrNone, options })`. The DML statement, `Database` methods, flows, `EventBus.publish`, `StandardController` and records the platform creates all call it. There is no shortcut for an object without triggers: two paths had drifted apart before. If saves get slower, fix it inside the module.
+A save is one part, `packages/org/src/saving/`, with one entry point: `save(host, { verb, rows, allOrNone, options })`. The DML statement, `Database` methods, flows, `EventBus.publish`, `StandardController` and records the platform creates all call it. There is no shortcut for an object without triggers: two paths had drifted apart before. If saves get slower, fix it inside the module.
 
-Phases are plain functions with names from a closed list, in the order Salesforce documents. A phase runs what the object has at that point; nothing is registered. A misnamed phase fails the typecheck.
+Phases are plain functions with names from a closed list, in the order Salesforce documents; they are in `saving/phases/`, and `phases/names.ts` lists the order. A phase runs what the object has at that point; nothing is registered. A misnamed phase fails the typecheck.
+
+The `SaveHost` is all a save knows of the program around it. Saving declares the ports for triggers and flows there, and `classes/src/apex-host/` fills them. The trigger port only answers which triggers an object has for an event, each with its name and a way to run it. Saving sets up what `Trigger.new` and the rest return, runs the triggers in order and decides whether a failure stops the rest: it does in a save, and does not when platform events are delivered. With `--trace`, each phase writes a line with its object and rows, and a line for each row it refuses; a phase that does nothing writes none, and a run without the flag builds no line.
 
 A phase that is not built stops with a Gap for a record that source's automation may run for. Assignment, auto-response and escalation rules have no reader yet and are [skipped silently](../../reference/compatibility.md#not-built).
 
@@ -18,7 +20,7 @@ ContentVersion.insert = standardInsert
   .after('write', createContentDocument)
 ```
 
-- The plans of one object family live in one file of `packages/stdlib/src/platform/`. New behaviour is an edit there, never to the save.
+- The plans of one object family live in one file of `packages/org/src/saving/objects/`. New behaviour is an edit there, never to the save.
 - A record the platform creates has a plan of its own, because the org runs a different selection of phases for each. A plan names the **plan probe** recording that pins it; one without is a Gap.
 - A plan is per object and verb, never per row: one insert can mix business and person accounts, and triggers see one batch.
 - A difference names the org setting it needs. A setting with a value no recording covers is a Gap.
@@ -28,13 +30,45 @@ ContentVersion.insert = standardInsert
 
 A save runs before triggers, checks, the write and after triggers as one **attempt**. When rows fail and the operation is not all or none, the org undoes the attempt and makes another with the rest, so triggers run twice. When every row fails there is no second attempt.
 
+## The undo point
+
+A refused DML and a rolled-back savepoint take back more than records, and not the same things. An **undo point** has an outcome for each: `refuse()` and `rollBack()`. Every kind of state an org run holds is one field of `OrgRun` (`packages/org/src/records/run/run-state.ts`), and one table (`org-run.ts`) says how each is made, undone and carried, so a kind that leaves one out does not compile. A save call takes a point before its first group of rows, and each attempt takes its own. A failed attempt goes back to the attempt's point. All or none goes back to the call's, so the rows of types saved earlier are undone in full, with their jobs. `Database.setSavepoint` takes a point and `Database.rollback` rolls back to it.
+
+| State | `refuse()` | `rollBack()` |
+| --- | --- | --- |
+| Records | undone | undone |
+| Queueables | dropped | dropped |
+| `@future` calls | still run | still run |
+| Counts in `Limits`: DML, queries, searches, immediate publishes, async calls, the Queueable count | as they were | kept |
+| Pending DML, for callouts | still pending | as at the savepoint |
+| Batch and scheduled jobs | dropped | dropped |
+| Scheduled job names | free again, but see below | free again, but see below |
+| Savepoints set since | gone | gone after the one rolled back to |
+| `System.abortJob` | undone, the job runs | undone, the job runs |
+
+A refusal is as if the statement had not run, apart from what the org cannot take back. A rollback takes back data and queued jobs, and leaves what was counted. The evidence is in the cases tests/Tst_RefusedListJobs, tests/Tst_JobsOfRefusedDml, tests/Tst_JobsAfterUndo, tests/Tst_JobsAfterUndoNext and tests/Tst_HttpDml. A savepoint set inside refused work is gone with it: the second attempt of a partial save cannot roll back to one the first attempt set (case tests/Tst_SavepointOfRefused).
+
+The org does not fully take back a dropped scheduled job. `System.schedule` accepts its name again, but the new job never runs: at `Test.stopTest` it is `Aborted` and its `CronTrigger` is gone. The same holds in the second attempt of a partial save, so a trigger that schedules a job named after a surviving row leaves it unrun (cases tests/Tst_JobsAfterUndo, tests/Tst_JobsAfterUndoNext). A job that was scheduled and then aborted in the undone work counts too (case tests/Tst_UndoneScheduleEdges). The name is forgotten when `@TestSetup` ends, so an undo there does not stop a job of the test method (case tests/Tst_UndoneSetupSchedule).
+
+A scheduled job runs at `Test.stopTest` when its name is scheduled then. This has an odd result without any undo: an aborted job runs after all when a later job takes its name (case tests/Tst_UndoneScheduleEdges).
+
+A `@future` call has no `AsyncApexJob` row in a test until it runs, so a test cannot abort one (case tests/Tst_UndoneScheduleEdges).
+
+Published platform events are not in the list. In a test the org delivers an event published by the undone work, after commit or immediately, after a refusal and after a rollback alike, and one delivery per publish: a row tried again publishes twice. Only what `Limits` counted for the publish goes back with a refusal (case events/Tst_UndoneEvents). This says nothing about a whole transaction that fails.
+
+Lead conversion takes a point for the whole list and one for each conversion. A refused conversion goes back to its own point. All or none still converts the rest, whatever refused the first, so their `@future` calls run, and then goes back to the list's point. Its exception reports every refused lead, the first one in the message (cases tests/Tst_RefusedConvert, tests/Tst_RefusedConvertStatus). Before that, a list converts in bulk: the triggers see every row. After a validation rule, `addError` or a Lead trigger's exception the bulk attempt goes back, keeping its `@future` calls, and each lead converts again by itself (case tests/Tst_RefusedConvertBulk). `addError` in a conversion trigger refuses its lead as a validation rule does (case dml/911). Another refusal of a list, a lead named twice and an existing Account or Contact with update triggers are Gaps.
+
+Duplicate signatures and the transaction's first DML, which decides mixed DML, are not in the list either: the org takes neither back. A dropped Queueable's signature still refuses the next one, on a row tried again too, and DML that was refused or rolled back still counts as the transaction's first (cases tests/Tst_UndoneSignature, tests/Tst_UndoneMixedDml).
+
+After-save flow runs are not in the list, because nothing is remembered past a save. A record's after-save flows are skipped only in a save nested in another save of that record, which runs them itself, when its own after-save flows are due, on the record as then stored. A before update trigger cannot start such a nested save: the org refuses to update or delete a record from inside its own before update trigger, also through another record or a parent save, with `SELF_REFERENCE_FROM_TRIGGER` (cases dml/548, 549, 550). Saves of a record that come one after another each run them, in a trigger too, with or without a rollback between (cases dml/545, 546, 547).
+
 ## Triggers see copies, on a stack of their own
 
 A before trigger's changes are saved, but the caller's record does not get them; only its `Id` is set. After triggers and `Trigger.old` get read-only records. A trigger's exception fails every row of the event, and its stack trace starts at the trigger. Several triggers on one object run in load order, which the org does not promise. Records deleted through a cascade fire no triggers.
 
 ## Save checks
 
-Validation rules, required fields, unique fields and duplicate rules run in the order the org was recorded to use, with its codes and messages. Definitions come from source. Exact duplicate matching is built, and a fuzzy method is a Gap until it is recorded.
+Validation rules, required fields, unique fields and duplicate rules run in the order the org was recorded to use, with its codes and messages. A check is a function of the row, its schema and the little it reads beside them (`saving/checks/checked.ts`). Definitions come from source. Exact duplicate matching is built, and a fuzzy method is a Gap until it is recorded.
 
 ## A child's change saves its parent
 
@@ -42,7 +76,11 @@ The org saves a parent when a child is inserted, deleted, undeleted or moved, an
 
 ## Flow order
 
-Flows of one object and trigger type run in this order: trigger order 1 to 1,000, then those without one, then 1,001 to 2,000. Ties, and the flows without a trigger order, go by API name. The org orders the latter by activation date, which a flow file does not hold. This is a known difference; give a flow a trigger order when its place matters.
+Flows of one object and trigger type run in this order: trigger order 1 to 1,000, then those without one, then 1,001 to 2,000. Ties, and the flows without a trigger order, go by API name. The org orders the latter by activation date, which a flow file does not hold. This is a known difference; give a flow a trigger order when its place matters. A run in which a phase of a save runs more than one such flow of one object warns, naming them:
+
+```
+flows Alpha and Zeta run before save on Widget__c without a trigger order: the org runs them by activation date, which source does not hold, and this run took them by API name. Give each a trigger order
+```
 
 ## Workflow rules
 

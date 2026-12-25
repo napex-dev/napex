@@ -5,84 +5,127 @@ The steps and files for the changes made most often. Each recipe names every fil
 ## Every change
 
 1. **Worktree ready.** In a new worktree run `npm ci --ignore-scripts --prefer-offline`. It takes about a second and links `@napex/*` to this worktree's own packages. A symlink to the main checkout's `node_modules` points them at the main checkout's copy instead. Done when `npm run typecheck` passes.
-2. **Read the docs.** `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, with the page, and `not documented` where they are silent on exceptions or null (docs/explanation/design/principles.md). If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of what the docs state and what they leave open.
-3. **Record** what they leave open. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet:
-   `npm run -s napex -- conformance record --target-org sandbar-conformance-sb <filter> <filter>...`
-   A filter is a substring of the case path. Done when every case has its `*.expected.json`, or a [documented outcome](#a-documented-outcome). The recording is the spec, error text included, and wins over the docs. When the org's behaviour looks wrong, it is still the behaviour to match.
+2. **Find what to record.** New behaviour has a recording, or it stops with a [Gap](#gaps) (docs/explanation/design/principles.md). `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, which tells what to probe and is not evidence. If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of the values, errors, nulls and orders the change depends on.
+3. **Record** every one of them. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet. A run takes a free org of the pool, and waits when every one is taken. A variant's case names its org with `--target-org`:
+   `npm run -s napex -- conformance record <filter> <filter>...`
+   A filter is a substring of the case path. Done when every case has its `*.expected.json`, and what cannot be recorded raises a Gap. The recording is the spec, error text included, and wins over the docs. When the org's behaviour looks wrong, it is still the behaviour to match.
 4. **Red.** `npm run -s napex -- conformance check <filter> --verbose` fails or reports `not implemented`.
 5. **Build** by the recipe for the change, below.
-6. **Green.** Use the filtered check while building, because the full check takes about 10 s. Finish with `npm run typecheck`, `npm test` and `npm run check:conformance`, all passing. A case that now passes comes off `packages/conformance/known-gaps.json`.
+6. **Green.** While building, run only what covers the change: `npm run -s napex -- conformance check <filter>` and `npx vitest run <path>`. A filtered run starts at once; a full conformance check or full test run waits while another one runs on this machine, in any worktree. Finish with one full run of each: `npm run typecheck`, `npm test` and every `npm run check:*` script, all passing. A case that now passes comes off `packages/conformance/known-gaps.json`, which holds how each other case does not match: `check:conformance` fails on a change either way.
 
 ## Cases
 
-Cases live in `packages/conformance/cases/<area>/`. Create one with the next free number: `npm run -s napex -- conformance new <area> <slug>` writes `cases/<area>/NNN-<slug>.apex` with a header line and prints its path. Parallel branches pick the same number; that clash is resolved at merge time: the guard (`packages/conformance/test/numbering.test.ts`, part of `npm test` and so of the pre-commit hook) fails on two cases of an area with one number prefix, on a `known-gaps.json` entry with no case file, and on a `case area/NNN` comment that cites a case that does not exist, and its message names both files. Give the later case the area's next free number (`git mv` the `.apex` and its `.expected.json`) and repoint the comments that cite it.
+Cases live in `packages/conformance/cases/<area>/`. Create one with the next free number: `npm run -s napex -- conformance new <area> <slug>` writes `cases/<area>/NNN-<slug>.apex` with a header line and prints its path (`tests` and `coverage`: a `Tst_<Slug>.cls` stub). Parallel branches pick the same number; that clash is resolved at merge time: the guard (`packages/conformance/src/numbering.test.ts`, part of `npm test` and so of the pre-commit hook) fails on two cases of an area with one number prefix, on a `known-gaps.json` entry with no case file, and on a `case area/NNN` citation of a case that does not exist, and its message names both files. Give the later case the area's next free number (`git mv` the `.apex` and its `.expected.json`) and repoint what cites it.
+
+Each kind is an adapter listed in `packages/conformance/src/kinds.ts`: how its cases are found, stubbed, run here, recorded, written and compared. `record` is one run over them, `packages/conformance/src/record/recording-run.ts`.
 
 | Kind | Files | Runs as |
 | --- | --- | --- |
 | Script | `NNN-name.apex` | Anonymous Apex |
 | Script with classes | `NNN-name.apex` and `classes/*.cls`, `classes/*.trigger` in the area | Anonymous Apex, after the recorder deploys the classes |
+| Several transactions | `NNN-name.apex` with `// next transaction` lines | The scripts between the lines, one after another, each committed; an uncaught exception is a debug line of level EXCEPTION and the next one still runs. The async jobs a script queued run after it. `// next transaction after 8 seconds` waits first: the recorder in real time, Napex by moving its clock |
+| Compile | `NNN-name.compile.cls` in `cases/compile/`: classes between `// next class` lines, a class at another version after its own `// apiVersion: 66.0` line | A check-only deploy; each class's problem and line, or none |
 | Test class | `cases/tests/Tst_Name.cls` | An Apex test run, outcome per method |
+| UI API | `NNN-name.uiapi.json` in `cases/uiapi/` | A request to the org's UI API; the status and body go to `NNN-name.expected.json` ([UI API cases](#ui-api-cases)) |
 | Coverage | `cases/coverage/Tst_Name.cls` with a `// coverage` line at the top, the code under test in `classes/` | A test run; the lines the org counted and covered go to `Tst_Name.coverage.json` |
 
 A case shows each value it depends on with `System.debug`, one value per line, and covers the edges: null, empty, the error message. A case for an org variant or a switched setting starts with a `// variant:` or `// switch:` line (`packages/conformance/org/README.md`).
 
-### A documented outcome
+## UI API cases
 
-A script case whose every line the docs settle needs no org. Write `NNN-name.documented.json` beside it: a recording's fields plus `"source": { "guide", "version", "page", "quote" }`, copied from what `napex docs` prints. A case that shows an error message, an exception type, null or an order the docs do not state is recorded instead. Recording a case deletes its documented outcome.
+`npm run -s napex -- conformance new uiapi <slug>` writes the stub; `record` and `check` take it like any case, and one `record` run records them all over one connection.
+
+```json
+{
+  "about": "what the case shows",
+  "variant": "person-accounts",
+  "records": {
+    "account": { "apiName": "Account", "fields": { "Name": "Sb" } },
+    "contact": { "apiName": "Contact", "fields": { "LastName": "Sb", "AccountId": "@account" } }
+  },
+  "user": { "profile": "Standard Platform User", "permissionSets": ["Sb_Sharing"] },
+  "request": { "adapter": "lightning/uiRecordApi.getRecord", "args": { "recordId": "@contact", "fields": ["Contact.Name"] } }
+}
+```
+
+- `request` is what a component's adapter is configured with (the preview's `UiCall`). The org is asked through the REST resource in `packages/conformance/src/uiapi/uiapi-route.ts`; an adapter or argument it lacks is added there.
+- `records` are made in this order, in the org by REST and in the preview by `createRecord`, and deleted after the run. `@<name>` stands for a record's Id, `@runningUser` and `@caseUser` for a user's. Leave out `variant` and `records` when not needed.
+- `user` asks as a user of that profile and those permission sets; without it the recording user asks. The recorder makes the org user once and keeps it. A scratch org has one free `Salesforce` licence and three `Salesforce Platform` licences, so reuse a choice.
+- Ids, the two users' names, the etags and the times the save itself sets are masked. Everything else, the status included, is compared.
+- A case that does not match goes in `known-gaps.json` with an issue: `"<area>/<file>": "fail"`, `"not-implemented: <feature>"` or `"crashed"`.
+
+A record field written `"@recordType:Sb_RtPick__c.Sb_RtFirst"` (object and record type name) is replaced by that record type's Id, in the org and in the preview.
+
+## Browser probe
+
+What only a browser shows (wires after a write, events and methods of base components, record forms, what a component is handed, i18n values) is recorded by one component, `packages/conformance/org/main/default/lwc/sbProbe`, with `classes/Sb_Probe*.cls`; `lwc/sbProbeI18n` prints the `@salesforce/i18n` values alone.
+
+1. Add the behaviour to the probe: put what it sees in `this.log.<section>`, masked of ids and of anything that changes per run. A step that needs a person (typing, clicking) goes in `packages/conformance/src/record/probe-drive.ts`. Where it waits for what it set off to end, it is `await this.settle()`, never a timer of its own: the driver ends it, after 4 seconds in the org and when the page is quiet in the preview.
+2. Record: `node --experimental-transform-types packages/conformance/src/record/probe-record.ts <pool alias>`. It deploys the probe, takes the org's lock, sets the user's locale for each run and leaves the user at rest, and writes `cases/browser/probe.expected.json` (en_US) and `i18n.expected.json` (each locale of its list). The login URL holds a session: it is never printed or saved.
+3. Compare with the preview: `npm run test:browser -- probe.spec`, and `packages/lightning/preview/src/modules/locale.test.ts` for the i18n values. A locale not in `packages/lightning/preview/src/modules/locale.ts` `ORG_LOCALES` is a Gap: record it, then add its row.
 
 ## The scratch org
 
-- Aliases: `sandbar-conformance-sb` (default variant), `sandbar-conformance-person` (person-accounts), `sandbar-conformance-acr` (multi-account-contacts), and `sandbar-conformance-old` for email cases once `-sb` has used its 15 single emails for the day.
+- Aliases: the default variant is the pool of `packages/conformance/org/pool.json`; `sandbar-conformance-person` (person-accounts) and `sandbar-conformance-acr` (multi-account-contacts) are variants. How to build, check and replace an org: `packages/conformance/org/README.md`.
 - The recorder deploys only a case's `classes/` folder. A new object, field, flow, validation rule or duplicate rule goes in `packages/conformance/org/main/default/`. Then:
   1. grant each new field in `permissionsets/Sb_Conformance.permissionset-meta.xml`;
-  2. deploy only the new paths: `cd packages/conformance/org && sf project deploy start -o sandbar-conformance-sb -d <path> -d <path>`. Other recordings share the org, so deploys add and never replace;
+  2. deploy only the new paths to every org of the pool: `cd packages/conformance/org && sf project deploy start -o <alias> -d <path> -d <path>`. Other recordings share the orgs, so deploys add and never replace;
   3. add a `delete` line for a new object to `org/clean.apex` and one bullet to `org/README.md`.
 - To learn whether the org accepts some metadata, run the same deploy with `--dry-run`.
 
 ## Gaps
 
-What neither a recording nor the docs pin down raises a **Gap**: `throw new NotImplementedError('<feature>', ctx.loc)`, with the feature named as a user would search for it. A path with neither always raises its Gap, even where a default value looks right. Variants of the same thing:
+What no recording pins down raises a **Gap**, whatever the docs say: `throw new NotImplementedError('<feature>', ctx.loc)`, with the feature named as a user would search for it. A path without a recording always raises its Gap, even where a default value looks right. Variants of the same thing:
 
-- Flow construct: `flowGap(fr, element, feature)`, or `gapElement(name, feature)` for an element (`packages/flow/src/flow-runner/gap.ts`). It is raised when an interview reaches the construct, never when the flow compiles.
-- Org setting: `settingOf(ctx, settings, setting)` (`packages/stdlib/src/order-of-execution/save-plan.ts`).
+- Flow construct: `flowGap(fr, element, feature)`, or `gapElement(name, feature)` for an element (`packages/flow/src/running/gap.ts`). It is raised when an interview reaches the construct, never when the flow compiles.
+- Org setting: `settingOf(at.host, settings, setting)` (`packages/org/src/saving/order-of-execution/save-plan.ts`).
 
 ## A native class or method
 
-A native class is an Apex class written in TypeScript: `System`, `Database`, `Schema`, `String`... The model to copy is `packages/stdlib/src/featuremanagement.ts`, about 50 lines.
+A native class is an Apex class written in TypeScript: `System`, `Database`, `Schema`, `String`... The model to copy is `packages/apex/classes/src/system/featuremanagement.ts`, about 50 lines.
 
-1. Find the plugin that owns the area: `head -1 packages/stdlib/src/*.ts`. Add the method to its `r.defineClass(...)`.
-2. A new area gets a new file, `packages/stdlib/src/<area>.ts`. Its first line states the concern and names its cases. It exports `definePlugin({ name: 'stdlib/<area>', register(r) { r.defineClass('Name', { namespace: 'System', statics, instance, constructors }) } })`.
-3. A new plugin takes 3 lines in `packages/stdlib/src/index.ts`: the import, the `export {` block, and the `stdlib` array. `packages/runtime/test/stdlib-plugins.test.ts` checks that the lists agree.
-4. A signature is `params: ['String'], returns: 'Boolean', impl: (ctx, args) => ...`, and an array of them makes overloads. The type checker reads signatures from the registry, so a native class needs no checker change.
+1. Find the file that owns the class: `grep -rn "defineClass('<Name>'" packages/apex/classes/src packages/apex/values/src`. Add the method to its `r.defineClass(...)`.
+2. A new class gets a file in the part it belongs to (`scripts/import-order.json`). It exports `defineNativeClasses({ name: 'apex-classes/<area>', register(r) { r.defineClass('Name', { namespace: 'System', statics, instance, constructors }) } })`. The method only adapts: what the org does goes in the part that owns it.
+3. A new file takes one line in its part's class list: `packages/apex/classes/src/native-classes.ts`, or `packages/apex/values/src/value-classes.ts` for a class that asks nothing of the org. `builtInClasses` (`packages/apex/classes/src/index.ts`) is whatever those two files export.
+4. A signature is `params: ['String'], returns: 'Boolean', impl: (ctx, args) => ...`, and an array of them makes overloads. The type checker reads signatures from the registry, so a native class needs no checker change. The generated `packages/apex/classes/src/system/documented-methods.ts` (`scripts/build-method-names.ts`) lists what Apex documents on `List`, `Set`, `Map`, `SObject` and `String` only, and a new method leaves it as it is. With no org to record in, the method declares its signature and throws its [Gap](#gaps). Its case waits for the recording: `check:conformance` fails on an unrecorded case, so put the case's script in an issue and leave it out of the commit.
 
-Building blocks: values come from `@napex/plugin-api` (`string`, `boolean`, `integer`, `decimal`); the org's rows come from `rowsNamed(ctx, 'Object')` (`packages/stdlib/src/org-store.ts`); everything a method can ask the runtime is on `NativeContext` (`packages/plugin-api/src/index.ts`). For a unit test that conformance cannot reach, copy `packages/runtime/test/email.test.ts`: `orgRuntime({ objects, ... })` (`packages/runtime/test/org-runtime.ts`), then `runTests`. A test without a runtime takes its context from `nativeContext` (`packages/plugin-api/test/org-kit.ts`).
+Building blocks: values come from `@napex/apex-model` (`string`, `boolean`, `integer`, `decimal`); the org's rows come from `rowsNamed(orgRun(ctx), 'Object')`, and what the org holds during a run is on `OrgRun` (`packages/org/src/records/run/run-state.ts`; a new kind of state is a field there and an entry in `org-run.ts`); everything a method can ask the runtime is on `NativeContext` (`packages/apex/model/src/contract.ts`). A test of what Apex sees is a conformance case. A unit test of what conformance cannot reach calls the part with fakes: copy `packages/org/src/saving/save.test.ts` (`fakeHost`), or take a method's context from `nativeContext` (`@napex/apex-model/org-kit`). A test that needs a whole runtime sits in `packages/project`.
 
 ## What the platform does on a save
 
-Fills, refusals and records the platform creates belong to a save plan of an object family, in the platform layer (docs/explanation/design/saves.md). The model to copy is `packages/stdlib/src/platform/content-version.ts`.
+Fills, refusals and records the platform creates belong to a save plan of an object family, in the platform layer (docs/explanation/design/saves.md). The model to copy is `packages/org/src/saving/objects/content-version.ts`.
 
-1. Find the family: `head -1 packages/stdlib/src/platform/*.ts`. A new family is a new file there plus one line in the `PLATFORM` list in `platform/index.ts`.
-2. A plan is the standard plan plus differences: `STANDARD.before('<phase>', fn, { touches: [...] }).after(...).pinnedBy(PROBE)`. The phases are `standardPlan` in `order-of-execution/plan.ts`: `systemValidation`, `beforeSaveFlows`, `beforeTriggers`, `customValidation`, `duplicateRules`, `write`, `afterTriggers`, ..., `afterSaveFlows`, `parentSave`, `commit`.
+1. Find the object's family among the files of `packages/org/src/saving/objects/`. A new family is a new file there plus one line in the `PLATFORM` list in `objects/index.ts`.
+2. A plan is the standard plan plus differences: `STANDARD.before('<phase>', fn, { touches: [...] }).after(...).pinnedBy(PROBE)`. The phases are `standardPlan` in `phases/names.ts`: `systemValidation`, `copies`, `beforeSaveFlows`, `beforeTriggers`, `customValidation`, `deleteRestrictions`, `duplicateRules`, `write`, `afterTriggers`, ..., `afterSaveFlows`, `parentSave`, `commit`.
 3. Records the plan makes go in `created: [{ object, by, plans }]`.
 4. Add a row to the behaviour table at the top of the family's file.
-5. A behaviour that every object has belongs to its phase module in `packages/stdlib/src/order-of-execution/` (`head -1` to find it), not to a family.
+5. A behaviour that every object has belongs to its phase module in `packages/org/src/saving/phases/`, not to a family: a rule of one object goes in `saving/objects/`, a general check in `saving/checks/`. The folder `checks/` spans phases: each file is called by the phase that needs it (`systemValidation` for the values given, `customValidation` and `duplicateRules` for the record after the before triggers).
 
-For a unit test, copy `packages/stdlib/test/platform-email.test.ts`: it runs phases on a bare attempt.
+A refusal is `failRow` with the status code, text and fields the recording shows, in the phase where the recording puts it among the triggers (no recording: a [Gap](#gaps)):
+
+```ts
+const refuseName: Phase = (at) => {
+  for (const row of liveRows(at)) if (text(sobject(row.incoming!).fields, 'Name') === 'x') failRow(at, row, [{ code: '<STATUS_CODE>', message: '<recorded text>', fields: ['Name'] }]);
+};
+// STANDARD.before('write', refuseName, { touches: [] })
+```
+
+For a unit test, copy `packages/org/src/saving/email/platform-email.test.ts`: it runs phases on a bare attempt.
 
 ## A flow element or operator
 
-1. An element lives in its own module under `packages/flow/src/flow-runner/` (`head -1` to find it). A new element kind gets a `case` in `compileElement` in `packages/flow/src/flow-runner.ts` that calls its module. Operators live in `conditions.ts` (Decisions) and `entry.ts` (entry conditions).
+1. An element is a file in `packages/flow/src/elements/` (record elements in `elements/records/`) and a line in `elements/index.ts` that names it for its tag, with its entry in `elements/elements.test.ts`. What it needs from the program around it is in `running/host.ts`. Operators and the join of conditions live in `resources/conditions.ts`; Decisions and `running/entry.ts` (entry conditions) build on them.
 2. A flow compiles once into closures (docs/explanation/design/language.md). Run state arrives through the `Frame`, never through captured variables.
 3. The case's flow goes in `packages/conformance/org/main/default/flows/Sb_<Name>.flow-meta.xml`, active. Put it on its own object, or gate it on a field value, so that other cases never start it. Deploy it, then record.
 
 ## A language feature
 
-Syntax, types and statements go through all three core classes, and each gains only a dispatch `case` (see "Where code goes" in `CLAUDE.md`):
+Syntax, types and statements go through the parser, the checker and the runtime. The `switch` over statements and expressions of each (`map.ts`, `checker.ts`, `compile.ts`) calls the code for the concern:
 
-1. the AST node in `packages/parser/src/ast.ts`, mapped by a `mapX` function in `packages/parser/src/map/`;
-2. its type rules in `packages/types/src/checker/`. A compile error's text matches the recording's `compileProblem` exactly;
-3. running it in `packages/runtime/src/interpreter/`;
-4. its coverage (docs/explanation/design/coverage.md): which of its lines count, as a `case` in `interpreter/coverage-lines.ts` (the switches there are exhaustive), and a probe (`interpreter/probes.ts`) where the compiled form runs each of them. `packages/runtime/test/coverage-probes.test.ts` fails on a line that counts and has no probe; add the syntax to a class of `cases/coverage/`, which also records what the org counts.
+1. the AST node in `packages/apex/parser/src/ast.ts`, mapped by a `mapX` function in `packages/apex/parser/src/map/`;
+2. its type rules in `packages/apex/type-checker/src/`. A compile error's text matches the recording's `compileProblem` exactly;
+3. running it in `packages/apex/interpreter/src/`, compiling in `compile/`;
+4. its coverage (docs/explanation/design/coverage.md): which of its lines count, as a `case` in `coverage/coverage-lines.ts` (the switches there are exhaustive), and a probe (`coverage/probes.ts`) where the compiled form runs each of them. `packages/apex/interpreter/src/coverage/coverage-probes.test.ts` fails on a line that counts and has no probe; add the syntax to a class of `cases/coverage/`, which also records what the org counts.
 
 ## The suites
 
@@ -92,13 +135,15 @@ Napex's yardsticks (docs/explanation/design/principles.md). Each runs in seconds
 - SOQL Lib: `cd $P/vendor/btcdev/soql-lib && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 - DML Lib: `cd $P/vendor/btcdev/dml-lib-4.0.0 && NAPEX_NO_RC=1 $S/bin/napex test --all --json`
 
-`jq '.summary.methods, .summary.gaps'` shows the counts and the Gaps ranked by methods. A behaviour question no recording settles is decided by the order in docs/explanation/design/principles.md, not handed to the user.
+`npm run yardstick -- <folder that holds the NebulaLogger and npsp clones> --against <checkout>` runs this checkout and another one in turn and says what differs: each project's passes before and after, what is lost and what is gained (conformance cases and test methods, named one by one), and whether a warm run, a cold run or a one-line script is slower. Only a lost result (a method or case that passed, a class that ran) or a time over its limit fails it. `--against` is a second checkout with its own `node_modules`, such as the tip of the branch you merge into, or a commit unpacked with `git archive <commit> | tar -x -C <folder>`. A time difference is sure when every round falls on the same side. Run it on an otherwise idle machine.
+
+`jq '.summary.methods, .summary.gaps'` shows the counts and the Gaps ranked by methods. A behaviour question no recording settles is not handed to the user: record it, or raise a Gap (docs/explanation/design/principles.md).
 
 ## Closing a project's Gaps
 
 Work in batches; fixing one Gap and running again shows only the next one.
 
-1. **Scan.** `napex gaps --all --json` in the project folder lists the missing members, ranked (docs/explanation/design/language.md). Take those with `direct` above 0 first; leave those with `reached` 0. Split the list by the stdlib file that owns each class, so parallel agents do not share a file.
+1. **Scan.** `napex gaps --all --json` in the project folder lists the missing members, ranked (docs/explanation/design/language.md). Take those with `direct` above 0 first; leave those with `reached` 0. Split the list by the file that owns each class, so parallel agents do not share a file.
 2. **Record the batch in one run**, then build it by [A native class or method](#a-native-class-or-method).
 3. **Census.** `napex test --all --census --json` lists the Gaps that depend on a value, all at once. Batch those the same way.
 4. Repeat from 3 while the census finds new Gaps.

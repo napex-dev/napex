@@ -19,9 +19,11 @@ These stop the test with `not implemented`:
 - Fuzzy matching in duplicate rules, and rules that match another object.
 - Teams, territories and external users in [record sharing](permissions.md#what-raises-a-gap).
 - Multi-currency orgs.
+- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform and adding to a number.
+- Some [SOQL clauses and functions](https://napex.dev/features#soql-and-sosl), such as `FIELDS(ALL)`, `INCLUDES` and `CALENDAR_MONTH`.
 
 > [!WARNING]
-> These are skipped **without a message**: assignment, auto-response and escalation rules, entitlement processes, and Process Builder.
+> These are skipped **without a message**: assignment, auto-response and escalation rules, entitlement processes, Process Builder, and flows started by a platform event or a schedule.
 
 > [!NOTE]
 > `Blob.toPdf` makes the org's own file for plain text in paragraphs. For other markup the file has the text without its layout, so its size and number of pages differ from the org's.

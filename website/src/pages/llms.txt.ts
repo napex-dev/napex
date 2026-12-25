@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { AGENT, conformance, demo, n, percent } from '../lib/data.ts';
 import { components, modules } from '../lib/lightning.ts';
-import { areas, LABELS, topics } from '../lib/platform.ts';
+import { groups, LABELS, topics } from '../lib/platform.ts';
 import { supported } from '../lib/supported.ts';
 import { pagesOf, sections, urlOf } from '../lib/nav.ts';
 import { seoOf } from '../lib/seo.ts';
@@ -26,7 +26,7 @@ export const GET: APIRoute = () => new Response(`# Napex
 
 How Napex handles ${topics.length} platform features. The list may not be complete.
 
-${areas.flatMap((area) => area.topics).map((topic) => `- ${topic.name} (${LABELS[topic.state].toLowerCase()}): ${topic.text}`).join('\n')}
+${groups.map((group) => group.areas.map((area) => `### ${group.name}: ${area.name}\n\n${area.topics.map((topic) => `- ${topic.name} (${LABELS[topic.state].toLowerCase()}): ${topic.text}`).join('\n')}`).join('\n\n')).join('\n\n')}
 
 ## Instructions for agents
 

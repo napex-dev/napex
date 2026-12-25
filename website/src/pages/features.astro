@@ -2,20 +2,18 @@
 import Site from '../layouts/Site.astro';
 import { n } from '../lib/data.ts';
 import { builtModules, componentGroups, components, modules } from '../lib/lightning.ts';
-import { areas, LABELS, topics } from '../lib/platform.ts';
+import { areas, groups, LABELS, slug, topics } from '../lib/platform.ts';
 import { namespaces, supported, untouched } from '../lib/supported.ts';
 
 const FIRST = 12;
 const chevron = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>';
 const parts = (text: string) => text.split('`');
 ---
-<Site title="Features: local Apex tests, LWC preview and coverage | Napex" description={`Run Apex tests, preview Lightning web components and measure code coverage without a Salesforce org. Search ${topics.length} features, ${components.all} base components and ${n(supported.methods)} Apex methods.`}>
+<Site title="Features: local Apex tests, flows and LWC preview | Napex" description={`Run Apex tests with your flows, preview Lightning web components and measure code coverage without a Salesforce org. Search ${topics.length} features, ${components.all} base components and ${n(supported.methods)} Apex methods.`}>
   <main id="main" class="wrap plain library">
     <div class="shelf" id="shelf">
       <div class="spaces" role="group" aria-label="Show">
-        <span>Features</span>
-        {areas.map(({ id, name }, i) => <button type="button" data-to={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}
-        <span>Lightning web components</span>
+        {groups.map((group) => <><span>{group.name}</span>{group.areas.map(({ id, name }) => <button type="button" data-to={id} aria-pressed={id === areas[0]!.id ? 'true' : 'false'}>{name}</button>)}</>)}
         <button type="button" data-to="components" aria-pressed="false">Base components</button>
         <button type="button" data-to="modules" aria-pressed="false">Wires and modules</button>
         <span>Apex classes</span>
@@ -27,13 +25,12 @@ const parts = (text: string) => text.split('`');
           <div><h1>Features</h1><p>What Napex runs on your machine, and what it does not run yet.</p></div>
         </header>
         <select id="area" aria-label="Show">
-          <optgroup label="Features">{areas.map(({ id, name }) => <option value={id}>{name}</option>)}</optgroup>
-          <optgroup label="Lightning web components"><option value="components">Base components</option><option value="modules">Wires and modules</option></optgroup>
+          {groups.map((group) => <optgroup label={group.name}>{group.areas.map(({ id, name }) => <option value={id}>{name}</option>)}{group.name === 'Lightning web components' && <><option value="components">Base components</option><option value="modules">Wires and modules</option></>}</optgroup>)}
           <optgroup label="Apex classes">{namespaces.map(({ name }) => <option value={name}>{name} classes</option>)}<option value="unbuilt">Other namespaces</option></optgroup>
         </select>
         <div id="browse">
           {areas.map((area, i) => (
-            <div data-space={area.id} hidden={i > 0}>
+            <div data-space={area.id} data-group={slug(area.group)} hidden={i > 0}>
               <h2>{area.name}{area.more && <a href={area.more[1]}>{area.more[0]}</a>}</h2>
               <div class="classes">
                 {area.topics.map((topic) => (
@@ -127,6 +124,8 @@ const parts = (text: string) => text.split('`');
       const asked = decodeURIComponent(location.hash.slice(1));
       browse.querySelector('.hit')?.classList.remove('hit');
       if (spaces.some((space) => space.dataset.space === asked)) { choose(asked); scrollTo(0, 0); return; }
+      const first = spaces.find((space) => space.dataset.group === asked);
+      if (first) { choose(first.dataset.space!); scrollTo(0, 0); return; }
       const found = places.get(asked) ?? places.get(short(asked));
       if (!found) return;
       choose(found.closest<HTMLElement>('[data-space]')!.dataset.space!);

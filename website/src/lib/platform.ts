@@ -11,8 +11,10 @@ const PACKAGES: Topic['more'] = ['Fake a managed package', '/how-to/fake-a-manag
 const PREVIEW: Topic['more'] = ['Read the docs', '/reference/preview'];
 const DATA: Topic['more'] = ['Seed data', '/reference/configuration#seed-data'];
 
-const AREAS: { name: string; more?: Topic['more']; topics: Topic[] }[] = [
-  { name: 'Permissions and sharing', more: ACCESS, topics: [
+type Group = 'Features' | 'Flows' | 'SOQL and SOSL' | 'Lightning web components';
+
+const AREAS: { name: string; group: Group; more?: Topic['more']; topics: Topic[] }[] = [
+  { name: 'Permissions and sharing', group: 'Features', more: ACCESS, topics: [
     { name: 'Permission sets', state: 'runs', words: 'permset assignment', text: 'Read from your source. Assign one in a test with `PermissionSetAssignment`, or to the default user with `--assign-perms`.', seen: 'tests/Tst_PermissionSetKinds.cls' },
     { name: 'Permission set groups', state: 'runs', words: 'psg', text: 'A user gets everything the member permission sets give, less what a muting permission set takes away. Assign a group in a test, or with `--assign-psg`.', seen: 'tests/Tst_PermissionSetKinds.cls' },
     { name: 'Muting permission sets', state: 'runs', words: 'mute muted psg', text: 'Takes object, field and custom permissions away from what a user gets through the group. A permission the user also holds another way stays. Muting a user permission has no effect in a test, as in an org.', seen: 'tests/Tst_MutedAccess.cls' },
@@ -29,7 +31,7 @@ const AREAS: { name: string; more?: Topic['more']; topics: Topic[] }[] = [
     { name: 'Territories', state: 'missing', words: 'territory management', text: 'Access given through a territory stops the test with `not implemented`.' },
     { name: 'External users', state: 'missing', words: 'experience cloud community portal guest external sharing model', text: 'Record access of external users stops the test with `not implemented`.' },
   ] },
-  { name: 'Saving records', topics: [
+  { name: 'Saving records', group: 'Features', topics: [
     { name: 'Apex triggers', state: 'runs', words: 'trigger before after insert update delete undelete', text: 'All trigger events run. A partial save runs the triggers again for the rows that are left, as in an org.', seen: 'triggers/001-insert-fires-before-and-after.apex' },
     { name: 'Order of execution', state: 'partly', words: 'save order', text: 'Triggers, checks, workflow rules, flows and parent saves run in the order Salesforce documents. Assignment, escalation and entitlement steps are skipped.', seen: 'triggers/025-before-save-flow-sets-field-before-trigger.apex' },
     { name: 'Validation rules', state: 'runs', words: 'formula error message', text: 'Read from your source, with the error message, field and code an org gives.', seen: 'dml/142-validation-rules.apex' },
@@ -53,17 +55,7 @@ const AREAS: { name: string; more?: Topic['more']; topics: Topic[] }[] = [
     { name: 'Escalation rules and entitlements', state: 'missing', words: 'entitlement process milestones case', text: 'Skipped without a message.' },
     { name: 'Process Builder', state: 'missing', words: 'processes', text: 'Skipped without a message.' },
   ] },
-  { name: 'Flows', topics: [
-    { name: 'Record-triggered flows', state: 'runs', words: 'before save after save delete flow trigger order', text: 'Before-save, after-save and before-delete flows run with every save. Without a trigger order they run by name, where an org uses the activation date.', seen: 'triggers/040-flow-trigger-types.apex' },
-    { name: 'Autolaunched flows and subflows', state: 'runs', words: 'flow.interview invocable', text: 'Start one from Apex with `Flow.Interview`, or call it from another flow.', seen: 'dml/160-record-triggered-flow-calls-subflow.apex' },
-    { name: 'Flow elements', state: 'partly', words: 'get records create update delete decision loop assignment custom error action transform collection sort filter wait', text: 'Get, Create, Update and Delete Records, Decision, Assignment, Loop, Subflow, Custom Error, Apex actions, Send Email and email alerts run. Any other element stops the test when the flow reaches it.', seen: 'dml/202-flow-bulk-apex-action-one-invocable-call.apex' },
-    { name: 'Asynchronous and scheduled paths', state: 'runs', words: 'run asynchronously flow scheduled path', text: 'They do not run in a test, because an org does not run them there either.', seen: 'tests/Tst_FlowAsync.cls' },
-    { name: 'Screen flows', state: 'never', words: 'flow screens', text: 'Not run, by design. Napex has no screens for them.' },
-  ] },
-  { name: 'Queries and data', topics: [
-    { name: 'SOQL', state: 'runs', words: 'query subquery relationship aggregate group by dynamic typeof', text: 'Relationships, subqueries, aggregates and dynamic queries run in memory. Without `ORDER BY`, rows come in the order they were inserted.', seen: 'soql/137-typeof-else.apex' },
-    { name: 'SOSL', state: 'runs', words: 'search find setfixedsearchresults', text: 'A search in a test finds nothing until you call `Test.setFixedSearchResults`, as in an org.', seen: 'tests/Tst_Sosl.cls' },
-    { name: 'Apex cursors', state: 'runs', words: 'pagination cursor', text: '`Database.getCursor` and pagination cursors work, with their limits.', seen: 'soql/151-cursor.apex' },
+  { name: 'Data and metadata', group: 'Features', topics: [
     { name: 'Custom metadata types', state: 'runs', words: 'mdt cmdt', text: 'Records come from your source, by query or by `getInstance` and `getAll`.', seen: 'metadata/003-getinstance-name.apex' },
     { name: 'Custom settings', state: 'runs', words: 'hierarchy list getinstance getorgdefaults', text: 'Hierarchy and list settings, with the organization, profile and user levels.', seen: 'settings/003-hier-user-precedence.apex' },
     { name: 'Custom labels and translations', state: 'runs', words: 'system.label translation workbench tolabel', text: 'Read from your source, translated into the language of the user.', seen: 'tests/Tst_TranslatedLabels.cls' },
@@ -73,7 +65,7 @@ const AREAS: { name: string; more?: Topic['more']; topics: Topic[] }[] = [
     { name: 'Contacts to multiple accounts', state: 'runs', words: 'accountcontactrelation', text: 'Turn it on with `--contacts-to-multiple-accounts`. It cannot be combined with person accounts.', more: ORG, seen: 'contacts/001-plan-probe-account-contact-relation.apex' },
     { name: 'Multi-currency', state: 'missing', words: 'multiple currencies currencyisocode', text: 'Saving a record in a multi-currency org stops with `not implemented`.', more: ORG },
   ] },
-  { name: 'Async and events', topics: [
+  { name: 'Async and events', group: 'Features', topics: [
     { name: 'Queueable Apex', state: 'runs', words: 'enqueuejob finalizer chain async', text: 'Runs at `Test.stopTest`, with finalizers.', seen: 'tests/Tst_Queueable.cls' },
     { name: 'Batch Apex', state: 'runs', words: 'executebatch batchable async', text: 'Runs at `Test.stopTest`, with one `execute`. More records than the batch size is the same error as in an org.', seen: 'tests/Tst_Batch.cls' },
     { name: 'Scheduled Apex', state: 'runs', words: 'schedulable cron system.schedule async', text: 'A scheduled job runs once at `Test.stopTest`. A job written as an inner class does not run, as in an org.', seen: 'tests/Tst_ScheduleTopLevel.cls' },
@@ -82,14 +74,88 @@ const AREAS: { name: string; more?: Topic['more']; topics: Topic[] }[] = [
     { name: 'Change Data Capture', state: 'missing', words: 'cdc change events', text: 'A save publishes no change event. A test can build one and hand it to your code.' },
     { name: 'Governor limits', state: 'partly', words: 'limitexception too many soql queries 101 dml rows', text: 'Too many queries, DML statements or DML rows stops the test with a `LimitException`. Going over other limits can stop with `not implemented`.', seen: 'tests/Tst_Limits.cls' },
   ] },
-  { name: 'Callouts and email', topics: [
+  { name: 'Callouts and email', group: 'Features', topics: [
     { name: 'HTTP callouts', state: 'runs', words: 'rest http httpcalloutmock integration named credential', text: 'Answered by your `HttpCalloutMock`. Nothing is sent. Endpoints with a named credential work too.', seen: 'tests/Tst_Http.cls' },
     { name: 'SOAP callouts', state: 'runs', words: 'web service webservicemock wsdl', text: 'Answered by your `WebServiceMock`. Nothing is sent.', seen: 'tests/Tst_WebServiceMock.cls' },
     { name: 'Apex REST services', state: 'runs', words: 'restresource restcontext endpoint', text: 'Test an `@RestResource` class by setting `RestContext`.', seen: 'tests/Tst_Rest.cls' },
     { name: 'Email', state: 'runs', words: 'sendemail messaging singleemailmessage template', text: '`Messaging.sendEmail` checks and counts the email as an org does. Nothing is sent.', seen: 'tests/Tst_Email.cls' },
     { name: 'Platform Cache', state: 'runs', words: 'org session partition', text: 'Org and session cache work in memory, with expiry.', seen: 'tests/Tst_Cache.cls' },
   ] },
-  { name: 'Component preview', more: PREVIEW, topics: [
+  { name: 'Tools and testing', group: 'Features', topics: [
+    { name: 'Code coverage', state: 'runs', words: 'percent lines 75%', text: 'Line coverage, counted as the org counts it. Run `napex test --coverage`.', more: ['napex test', '/reference/cli/test'] },
+    { name: 'Missing metadata check', state: 'runs', words: 'napex check deploy errors', text: '`napex check` lists objects, fields and labels your code uses that your source does not have.', more: ['napex check', '/reference/cli/check'] },
+    { name: 'Gap check', state: 'runs', words: 'napex gaps not implemented unsupported whole project', text: '`napex gaps` lists everything your project uses that Napex cannot run yet.', more: ['napex gaps', '/reference/cli/gaps'] },
+    { name: 'Continuous integration', state: 'runs', words: 'ci github actions pipeline', text: 'Run your tests on every pull request, with no org and no login.', more: ['Run in CI', '/how-to/run-in-ci'] },
+    { name: 'Managed packages', state: 'partly', words: 'namespace installed package', text: 'Their code is hidden, so every method returns `null` until you write a fake.', more: PACKAGES },
+    { name: 'Stub API', state: 'runs', words: 'createstub stubprovider mocking', text: '`Test.createStub` works, so mocking libraries built on it can run.', seen: 'tests/Tst_StubCalls.cls' },
+    { name: 'Run as another user', state: 'runs', words: 'system.runas', text: '`System.runAs` switches the user, with the permissions and sharing of that user.', seen: 'tests/Tst_RunAs.cls' },
+    { name: 'Visualforce controllers', state: 'runs', words: 'standardcontroller pagereference apexpages', text: 'Controllers, `PageReference` and page messages work in tests.', seen: 'tests/Tst_StandardController.cls' },
+  ] },
+  { name: 'Flow types', group: 'Flows', topics: [
+    { name: 'Record-triggered flows', state: 'runs', words: 'before save after save delete flow trigger order', text: 'Before-save, after-save and before-delete flows run with every save. Without a trigger order they run by name, where an org uses the activation date.', seen: 'triggers/040-flow-trigger-types.apex' },
+    { name: 'Autolaunched flows', state: 'runs', words: 'flow.interview start from apex invocable.action input output variables', text: 'Start one from Apex with `Flow.Interview`, and read its output variables.', seen: 'core/035-flow-interview-autolaunched.apex' },
+    { name: 'Platform event-triggered flows', state: 'missing', words: 'flow eventbus publish subscribe', text: 'Skipped without a message when the event is published.' },
+    { name: 'Schedule-triggered flows', state: 'missing', words: 'scheduled flow daily weekly batch', text: 'Nothing starts one on its schedule, and there is no message.' },
+    { name: 'Screen flows', state: 'never', words: 'flow screens', text: 'Not run, by design. Napex has no screens for them.' },
+  ] },
+  { name: 'Flow elements', group: 'Flows', topics: [
+    { name: 'Get Records', state: 'partly', words: 'flow element lookup query filter sort recordlookups', text: 'Finds the first record or all of them, with custom logic, a sort field and chosen fields. Filters compare with equals, not equal, greater, less and is null. Contains, Starts With, Ends With, In and a fault path stop the test.', seen: 'dml/260-flow-get-records-custom-logic.apex' },
+    { name: 'Create Records', state: 'partly', words: 'flow element insert recordcreates', text: 'Creates one record or a collection, with one DML statement for all the records of a save. A fault path works. An empty collection stops the test.', seen: 'dml/200-flow-bulk-get-and-create-share-one-query-and-dml.apex' },
+    { name: 'Update Records', state: 'partly', words: 'flow element recordupdates', text: 'Updates the triggering record, the records of a variable, or those that match filters. A fault path works for the triggering record only.', seen: 'dml/239-flow-update-records-with-filters.apex' },
+    { name: 'Delete Records', state: 'partly', words: 'flow element recorddeletes', text: 'Deletes the records of a variable. Deleting by filters, and a fault path, stop the test.', seen: 'dml/174-flow-update-and-delete-records.apex' },
+    { name: 'Flow decisions', state: 'partly', words: 'decision element outcome condition operator ischanged isblank contains', text: 'Compares text, numbers and checkboxes, with is null, is blank, is changed and custom logic. Comparing dates, Starts With, Ends With and In stop the test.', seen: 'dml/1014-flow-decision-contains-and-condition-logic.apex' },
+    { name: 'Flow assignments', state: 'partly', words: 'assignment element add subtract counter collection', text: 'Sets variables and record fields, and adds text to a text variable or a text collection. Adding a number, adding a record to a collection, and Subtract stop the test.', seen: 'core/191-flow-add-to-text.apex' },
+    { name: 'Flow loops', state: 'runs', words: 'loop element for each iterate collection', text: 'Goes through a collection in either direction.', seen: 'dml/171-flow-decision-and-loop.apex' },
+    { name: 'Subflows', state: 'partly', words: 'subflow element call another flow', text: 'Runs another flow of your source and hands its outputs back to variables. Outputs stored automatically, and a fault inside the subflow, stop the test.', seen: 'dml/160-record-triggered-flow-calls-subflow.apex' },
+    { name: 'Custom Error', state: 'runs', words: 'flow element customerrors refuse save message', text: 'Refuses the save, with your message on the record or on a field.', seen: 'dml/363-custom-error-from-a-flow.apex' },
+    { name: 'Apex actions in flows', state: 'runs', words: 'flow invocablemethod invocablevariable actioncalls', text: 'Calls your `@InvocableMethod` once for all the records of a save, as in an org.', seen: 'dml/202-flow-bulk-apex-action-one-invocable-call.apex' },
+    { name: 'Send Email and email alerts in flows', state: 'partly', words: 'flow action emailsimple emailalert template', text: 'Checked as in an org, and nothing is sent. Logging the email, and a fault path for an email that is refused, stop the test.', seen: 'dml/256-flow-send-email-inputs.apex' },
+    { name: 'Other flow actions', state: 'missing', words: 'flow post to chatter submit for approval custom notification quick action', text: 'Post to Chatter, Submit for Approval, custom notifications and other standard actions stop the test when the flow reaches them.' },
+    { name: 'Other flow elements', state: 'missing', words: 'flow transform collection sort filter wait roll back records', text: 'Transform, Collection Sort, Collection Filter, Wait and Roll Back Records stop the test when the flow reaches them.' },
+  ] },
+  { name: 'Flow paths and resources', group: 'Flows', topics: [
+    { name: 'Flow entry conditions', state: 'partly', words: 'start filter formula ischanged only when updated to meet criteria record-triggered', text: 'Conditions, custom logic, formulas and "only when updated to meet the conditions" work. Starts With, Ends With and In stop the test.', seen: 'triggers/041-flow-entry-conditions.apex' },
+    { name: 'Asynchronous and scheduled paths', state: 'runs', words: 'run asynchronously flow scheduled path', text: 'They do not run in a test, because an org does not run them there either.', seen: 'tests/Tst_FlowAsync.cls' },
+    { name: 'Fault paths', state: 'partly', words: 'flow fault connector error handling $flow.faultmessage', text: 'Work for Create Records, Apex actions and an update of the triggering record, with the text of the org in `$Flow.FaultMessage`. Without one, a failed create or Apex action fails the save as in an org.', seen: 'dml/182-flow-fault-connector-reads-fault-message.apex' },
+    { name: 'Flow formulas and text templates', state: 'partly', words: 'flow resource formula merge field texttemplate', text: 'Formulas read the triggering record, its parents, other formulas and the record a Get Records found. A formula that reads a flow variable stops the test. Text templates read variables too.', seen: 'dml/246-flow-formula-reads-get-records-field.apex' },
+    { name: 'Flow variables and constants', state: 'partly', words: 'flow resource variable constant default value collection', text: 'Variables hold text, numbers, checkboxes, dates, records and collections. A default text works on a variable that is not an input. Any other default value, and reading a constant, stops the test.', seen: 'core/192-flow-add-to-default-and-collection.apex' },
+    { name: 'Flow global variables', state: 'partly', words: 'flow $record $record__prior $label $userrole $user $profile $permission $setup $api $custommetadata $organization', text: '`$Record`, `$Record__Prior`, `$Label`, `$UserRole`, `$Flow.CurrentDate` and `$Flow.CurrentDateTime` work, and `$Setup` in formulas. `$User`, `$Profile`, `$Permission`, `$Organization` and `$CustomMetadata` stop the test.', seen: 'dml/259-flow-label-global.apex' },
+  ] },
+  { name: 'SOQL fields', group: 'SOQL and SOSL', topics: [
+    { name: 'Fields and aliases', state: 'runs', words: 'soql select query object alias from', text: 'Any field of the object, and aliases in `FROM`. An unknown field or object is the same error as in an org.', seen: 'soql/236-from-alias-in-clauses.apex' },
+    { name: 'Parent fields', state: 'runs', words: 'soql relationship lookup dot notation', text: 'Read, filter and sort through lookups, as in `Account.Owner.Name`.', seen: 'soql/008-parent-field.apex' },
+    { name: 'Child subqueries', state: 'runs', words: 'soql relationship nested inner query', text: 'Return the child records, with their own filter, order and limit.', seen: 'soql/328-subquery-valid-relationships.apex' },
+    { name: 'TYPEOF', state: 'runs', words: 'soql polymorphic what who owner', text: 'Picks fields by the type of the related record.', seen: 'soql/137-typeof-else.apex' },
+    { name: 'toLabel and FORMAT', state: 'partly', words: 'soql translate picklist currency locale convertcurrency', text: '`toLabel` gives the translated label. `FORMAT` works in the `en_US` locale only. `convertCurrency` stops the test.', seen: 'soql/101-to-label-in-soql.apex' },
+    { name: 'FIELDS keyword', state: 'missing', words: 'soql fields(all) fields(standard) fields(custom) select star', text: '`FIELDS(ALL)`, `FIELDS(STANDARD)` and `FIELDS(CUSTOM)` stop the test.' },
+  ] },
+  { name: 'SOQL filters', group: 'SOQL and SOSL', topics: [
+    { name: 'WHERE conditions', state: 'runs', words: 'soql filter and or not like in null comparison operator', text: 'Comparisons, `LIKE`, `IN`, `NOT IN`, `AND`, `OR` and `NOT`, with the rules an org has for null and letter case.', seen: 'soql/021-and-or-not.apex' },
+    { name: 'Bind variables', state: 'runs', words: 'soql colon variable', text: 'Values, lists and sets, in inline and dynamic queries.', seen: 'soql/012-bind-variables.apex' },
+    { name: 'Semi-joins and anti-joins', state: 'runs', words: 'soql in select subquery not in where', text: '`IN` and `NOT IN` with a query inside.', seen: 'soql/063-with-semi-join.apex' },
+    { name: 'Date literals', state: 'partly', words: 'soql today yesterday last_n_days this_week this_month this_quarter this_year fiscal', text: '`TODAY`, `THIS_WEEK`, `THIS_QUARTER`, `LAST_YEAR`, `LAST_N_DAYS:n` and others work. `LAST_N_YEARS:n` and fiscal periods, such as `THIS_FISCAL_YEAR`, stop the test.', seen: 'soql/159-this-week-this-month.apex' },
+    { name: 'Date functions', state: 'partly', words: 'soql calendar_year calendar_month day_only hour_in_day fiscal_year converttimezone group by month', text: '`CALENDAR_YEAR` and `FISCAL_YEAR` work in every clause, with a fiscal year that starts in January. `CALENDAR_MONTH`, `DAY_ONLY`, `HOUR_IN_DAY` and the others stop the test.', seen: 'soql/130-calendar-year-alias.apex' },
+    { name: 'Multi-select picklist filters', state: 'missing', words: 'soql includes excludes multipicklist', text: '`INCLUDES` and `EXCLUDES` stop the test.' },
+    { name: 'Distance and location', state: 'missing', words: 'soql geolocation distance', text: '`DISTANCE` and `GEOLOCATION` stop the test.' },
+    { name: 'Data categories', state: 'missing', words: 'soql with data category knowledge', text: '`WITH DATA CATEGORY` stops the test.' },
+  ] },
+  { name: 'SOQL sorting and totals', group: 'SOQL and SOSL', topics: [
+    { name: 'Order, limit and offset', state: 'runs', words: 'soql order by nulls first last limit offset sort', text: 'Text, numbers and picklists sort as in an org. Without `ORDER BY`, rows come in the order they were inserted.', seen: 'soql/018-order-by-nulls.apex' },
+    { name: 'Aggregate functions', state: 'partly', words: 'soql count sum avg min max count_distinct aggregateresult', text: '`COUNT`, `COUNT_DISTINCT`, `SUM`, `AVG`, `MIN` and `MAX`. `MIN` and `MAX` of a picklist stop the test.', seen: 'soql/049-aggregate-functions.apex' },
+    { name: 'GROUP BY and HAVING', state: 'runs', words: 'soql group aggregate', text: 'Groups by fields and parent fields, with filters on the totals.', seen: 'soql/054-aggregate-parent-group.apex' },
+    { name: 'ROLLUP and CUBE', state: 'runs', words: 'soql group by rollup cube grouping subtotal', text: 'Give subtotals, with `GROUPING` to tell them apart.', seen: 'soql/211-group-by-rollup-with-grouping.apex' },
+  ] },
+  { name: 'Running SOQL and SOSL', group: 'SOQL and SOSL', topics: [
+    { name: 'Dynamic SOQL', state: 'runs', words: 'database.query querywithbinds countquery string', text: '`Database.query` and `Database.queryWithBinds`, with the errors of an org.', seen: 'soql/041-query-with-binds.apex' },
+    { name: 'Permissions in queries', state: 'runs', words: 'soql with user_mode system_mode security_enforced fls', text: '`WITH USER_MODE` and `WITH SYSTEM_MODE` work, inline and dynamic. `WITH SECURITY_ENFORCED` is refused where an org refuses it.', seen: 'soql/062-with-user-mode-inline.apex' },
+    { name: 'Deleted records', state: 'runs', words: 'soql all rows isdeleted recycle bin', text: '`ALL ROWS` finds deleted records too.', seen: 'soql/391-child-subquery-all-rows.apex' },
+    { name: 'Record locking', state: 'runs', words: 'soql for update lock', text: '`FOR UPDATE` is accepted.', seen: 'soql/047-query-for-update-security.apex' },
+    { name: 'Query locators', state: 'runs', words: 'database.getquerylocator batch iterator', text: 'Work in a batch class and with an iterator.', seen: 'soql/153-query-locator-iterator.apex' },
+    { name: 'Apex cursors', state: 'runs', words: 'pagination cursor', text: '`Database.getCursor` and pagination cursors work, with their limits.', seen: 'soql/151-cursor.apex' },
+    { name: 'SOSL', state: 'runs', words: 'search find setfixedsearchresults', text: 'A search in a test finds nothing until you call `Test.setFixedSearchResults`, as in an org.', seen: 'tests/Tst_Sosl.cls' },
+    { name: 'Scope, view and tracking clauses', state: 'missing', words: 'soql using scope for view for reference update tracking viewstat', text: '`USING SCOPE`, `FOR VIEW`, `FOR REFERENCE` and `UPDATE TRACKING` stop the test.' },
+  ] },
+  { name: 'Component preview', group: 'Lightning web components', more: PREVIEW, topics: [
     { name: 'Lightning web component preview', state: 'runs', words: 'lwc component browser', text: 'See your components in a browser, calling your real Apex. Nothing is deployed.' },
     { name: 'Apex in components', state: 'runs', words: 'lwc wire imperative auraenabled cacheable refreshapex', text: 'Wired and imperative calls run your real Apex. `refreshApex` works.' },
     { name: 'Lightning base components', state: 'partly', words: 'lwc standard components lightning-button lightning-datatable slds', text: `${components.runs.length} of ${components.all} run, most of them Salesforce's own published code. One that is not built shows as a box with its name.`, more: ['See the components', '/features#components'] },
@@ -108,16 +174,6 @@ const AREAS: { name: string; more?: Topic['more']; topics: Topic[] }[] = [
     { name: 'Console tabs in components', state: 'missing', words: 'lwc workspace api platformworkspaceapi service console opentab', text: '`lightning/platformWorkspaceApi` is not built yet.' },
     { name: 'Apex continuations', state: 'missing', words: 'lwc continuation long running callout apexcontinuation', text: '`@salesforce/apexContinuation` is not built yet.' },
   ] },
-  { name: 'Tools and testing', topics: [
-    { name: 'Code coverage', state: 'runs', words: 'percent lines 75%', text: 'Line coverage, counted as the org counts it. Run `napex test --coverage`.', more: ['napex test', '/reference/cli/test'] },
-    { name: 'Missing metadata check', state: 'runs', words: 'napex check deploy errors', text: '`napex check` lists objects, fields and labels your code uses that your source does not have.', more: ['napex check', '/reference/cli/check'] },
-    { name: 'Gap check', state: 'runs', words: 'napex gaps not implemented unsupported whole project', text: '`napex gaps` lists everything your project uses that Napex cannot run yet.', more: ['napex gaps', '/reference/cli/gaps'] },
-    { name: 'Continuous integration', state: 'runs', words: 'ci github actions pipeline', text: 'Run your tests on every pull request, with no org and no login.', more: ['Run in CI', '/how-to/run-in-ci'] },
-    { name: 'Managed packages', state: 'partly', words: 'namespace installed package', text: 'Their code is hidden, so every method returns `null` until you write a fake.', more: PACKAGES },
-    { name: 'Stub API', state: 'runs', words: 'createstub stubprovider mocking', text: '`Test.createStub` works, so mocking libraries built on it can run.', seen: 'tests/Tst_StubCalls.cls' },
-    { name: 'Run as another user', state: 'runs', words: 'system.runas', text: '`System.runAs` switches the user, with the permissions and sharing of that user.', seen: 'tests/Tst_RunAs.cls' },
-    { name: 'Visualforce controllers', state: 'runs', words: 'standardcontroller pagereference apexpages', text: 'Controllers, `PageReference` and page messages work in tests.', seen: 'tests/Tst_StandardController.cls' },
-  ] },
 ];
 
 const known = readFileSync(join(process.cwd(), '../docs/reference/compatibility.md'), 'utf8');
@@ -127,7 +183,8 @@ for (const { name, seen } of AREAS.flatMap((area) => area.topics)) {
   if (known.includes(`\`${seen}\``)) throw new Error(`src/lib/platform.ts bases "${name}" on ${seen}, which does not match the org`);
 }
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 export const LABELS: Record<State, string> = { runs: 'Runs locally', partly: 'Partly', missing: 'Not built yet', never: 'Not run' };
 export const areas = AREAS.map((area) => ({ ...area, id: slug(area.name), topics: area.topics.map((topic) => ({ ...topic, id: slug(topic.name) })) }));
+export const groups = [...new Set(areas.map(({ group }) => group))].map((name) => ({ name, id: slug(name), areas: areas.filter(({ group }) => group === name) }));
 export const topics = areas.flatMap((area) => area.topics);

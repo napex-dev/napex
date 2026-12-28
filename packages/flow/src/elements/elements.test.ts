@@ -1,7 +1,7 @@
 // One entry for each element the runner builds, over a fake host; the list of entries must be the list of elements.
 
 import { describe, expect, it } from 'vitest';
-import { ApexException, string, type InvocableAction, type Value } from '@napex/apex-model';
+import { ApexException, string, type InvocableAction, type LoggedEmail, type Value } from '@napex/apex-model';
 import { assign, fakeFlows, flow, listValue, literal, read, record, recordStart, reference, sobjectNamed, startAt, to, variable, widget } from '../running/fake-flow-host.ts';
 import * as elements from './index.ts';
 
@@ -144,6 +144,7 @@ describe('an element the runner cannot run', () => {
     ['a class without an @InvocableMethod', saving(call('apex', 'Missing_Class', ''), 'Call'), "flow Triggered.Call: Apex class Missing_Class has no @InvocableMethod in the project's source"],
     ['Send Email without an address', saving(call('emailSimple', 'emailSimple', input('emailSubject', literal('s'))), 'Call'), 'flow Triggered.Call: Send Email without an address'],
     ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
+    ['Send Email that logs an email from the default workflow user', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('senderType', literal('DefaultWorkflowUser')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs an email from another sender'],
     ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
     ['a subflow that is not in the source', stops(flow('Outer', `<subflows><name>Call</name><flowName>Gone</flowName></subflows>${startAt('Call')}`)), 'flow Outer.Call: subflow Gone is not in the source'],
     ['a screen flow as a subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Screen</flowName></subflows>${startAt('Call')}`), [flow('Screen', '', 'Flow')]), 'subflow Screen of the process type Flow, which the org does not deploy'],
@@ -155,6 +156,14 @@ describe('an element the runner cannot run', () => {
   it('is a gap for an action in a before-save flow', () => {
     const flows = fakeFlows([flow('Calls', call('apex', 'Act', '') + recordStart('Call', 'RecordBeforeSave'))]);
     expect(() => flows.save([record(widget)], { phase: 'before' })).toThrow('flow Calls.Call: an action in a before-save flow');
+  });
+
+  it('logs an email from the org-wide address it names', () => {
+    const logged: LoggedEmail[] = [];
+    const inputs = { emailAddresses: 'a@b.co', emailSubject: 's', emailBody: 'b', senderType: 'OrgWideEmailAddress', senderAddress: 'shared@example.com' };
+    const body = Object.entries(inputs).map(([name, value]) => input(name, literal(value))).join('') + input('logEmailOnSend', '<booleanValue>true</booleanValue>');
+    fakeFlows([flow('Mails', call('emailSimple', 'emailSimple', body) + startAt('Call'))], { logEmail: (mail) => (logged.push(mail), null) }).invoke();
+    expect(logged).toEqual([{ addresses: ['a@b.co'], recipientId: null, relatedId: null, orgWideAddress: 'shared@example.com', subject: 's', body: 'b' }]);
   });
 
   it('sends no email alert whose template the source lacks', () => {

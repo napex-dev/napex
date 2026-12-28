@@ -7,7 +7,7 @@ import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formul
 import { runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
-import { logEmail, save, type Verb } from '@napex/org/saving';
+import { logEmail, orgWideIdOf, save, type Verb } from '@napex/org/saving';
 import { saveHost } from './apex-save-host.ts';
 
 export function entriesOf(ctx: NativeContext, map: Value): [Value, Value][] {
@@ -25,7 +25,7 @@ export const flowHost = (ctx: NativeContext) => ({
   },
   save: (verb: Verb, rows: ApexObject[]) => void save(saveHost(ctx), { verb, rows, allOrNone: true, refusalStops: true }),
   queryMany: (queries: readonly Query[]) => queryMany(orgRun(ctx), querierOf(ctx), queries),
-  hasOrgWideAddress: (address: Value) => ctx.items(ctx.query('SELECT Id FROM OrgWideEmailAddress WHERE Address = :address', new Map([['address', address]])))!.length > 0,
+  hasOrgWideAddress: (address: string) => orgWideIdOf(saveHost(ctx), address) !== null,
   evaluateFormula: (formula: FlowFormula) => evaluateFlowFormula(formulaHostOf(ctx), formula),
   clock: () => flowClock({ timeZone: runningTimeZone(orgRun(ctx), ctx.loc) }),
   timeZone: () => runningTimeZone(orgRun(ctx), ctx.loc),

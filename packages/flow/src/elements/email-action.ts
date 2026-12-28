@@ -84,10 +84,10 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
   const hasFaultPath = hasChild(el.node, 'faultConnector');
   const refuse = (fr: Frame, code: string, text: string, hidesCode?: true): Step => {
     if (hasFaultPath) throw flowGap(fr, el.name, `Send Email that fails (${code}) on a path with a fault connector`);
-    return { batch: refusal, request: { code, message: text, unhandled: `${text} Error ID: 1-1 (1)`, ...(hidesCode && { hidesCode }) }, then: next() };
+    return { batch: refusal, request: { code, message: text, unhandled: fr.host.runningTest() ? text : `${text} Error ID: 1-1 (1)`, ...(hidesCode && { hidesCode }) }, then: next() };
   };
   const named = (fr: Frame, name: string) => inputs.find((i) => i.name === name)?.read(fr);
-  type To = Pick<LoggedEmail, 'addresses' | 'recipientId' | 'relatedId'>;
+  type To = Pick<LoggedEmail, 'addresses' | 'recipientId' | 'relatedId' | 'orgWideAddress'>;
   type Gap = (what: string) => Error;
   const written = (fr: Frame, to: To, gap: Gap): LoggedEmail => {
     const subject = named(fr, 'emailSubject');
@@ -112,11 +112,12 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
     if (!fromTemplate && inputs.some((i) => i.name === 'emailTemplateId')) throw gap('a template without useEmailTemplate');
     if (isTrue(named(fr, 'sendRichBody'))) throw gap('a rich text body');
     const sender = named(fr, 'senderType');
-    if (sender !== undefined && !(sender?.t === 'String' && sender.v === 'CurrentUser')) throw gap('an email from another sender');
+    const fromOrgWide = sender?.t === 'String' && sender.v === 'OrgWideEmailAddress';
+    if (!fromOrgWide && sender !== undefined && !(sender?.t === 'String' && sender.v === 'CurrentUser')) throw gap('an email from another sender');
     const list = inputs.find((i) => i.name === 'recipientAddresses');
     if (list && !list.list) throw gap('an email to a collection of addresses');
     const addresses = [named(fr, 'emailAddresses'), ...(list?.list?.(fr) ?? [])].flatMap((a) => (a?.t === 'String' && !isBlank(a) ? [a.v] : []));
-    const to = { addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')) };
+    const to = { addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')), ...(fromOrgWide && { orgWideAddress: idOf(named(fr, 'senderAddress')) ?? '' }) };
     const mail = fromTemplate ? templated(fr, to, gap) : written(fr, to, gap);
     if ('code' in mail) return refuse(fr, mail.code, mail.text);
     const refused = fr.host.logEmail(mail);
@@ -145,7 +146,7 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
       }
       if (sender?.t === 'String' && sender.v === 'OrgWideEmailAddress') {
         const address = named(fr, 'senderAddress');
-        const found = address?.t === 'String' && fr.host.hasOrgWideAddress(address);
+        const found = address?.t === 'String' && fr.host.hasOrgWideAddress(address.v);
         if (!found) return refuse(fr, 'INVALID_ARGUMENT_TYPE', 'Org-Wide Email provided is not valid. Please fix and try again.\n');
       }
       for (const i of inputs) i.read(fr);

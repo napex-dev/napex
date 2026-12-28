@@ -37,7 +37,8 @@ export function startInterview(flows: Flows, host: FlowHost, interview: Intervie
   refuseStart(def, host);
   const frame = interviewFrame(host, compiledFlow(flows, def), interview.inputs);
   try {
-    if (advance([frame], frame.flow).length) throw unhandledFault();
+    const [failure] = advance([frame], frame.flow);
+    if (failure) throw host.runningTest() ? new ApexException('System.FlowException', failure.fault.unhandled) : unhandledFault();
   } finally {
     interview.outputs = outputsOf(frame);
   }

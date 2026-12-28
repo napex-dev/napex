@@ -15,9 +15,9 @@ The leading space and other oddities of the messages are recorded behaviour. Err
 ## In the code
 
 - `packages/flow/src/elements/email-action.ts`, `refusal`: The work of an email the org refused: the interview's fault is the one it made (a batch so that the scheduler fails or routes it like any element's).
-- `packages/flow/src/running/fault.ts`, `UNHANDLED_FAULT`: What the org tells Apex when an interview fails with no fault path: the cause stays in the org's logs (cases core/039, core/040): the recorded message starts with a space.
+- `packages/flow/src/running/fault.ts`, `UNHANDLED_FAULT`: What the org tells Apex when an interview fails with no fault path: the cause stays in the org's logs (cases core/039, core/040). The recorded message starts with a space. In a test Apex reads the cause itself, `Fault.unhandled` (case tests/Tst_FlowInterviewFault).
 - `packages/flow/src/running/fault.ts`, `isFault`: Whether an Apex exception thrown inside an element is a fault of the flow: one no catch clause could catch (a limit, an assertion) ends the run instead.
-- `packages/flow/src/running/fault.ts`, `Fault.unhandled`: The cause as the org reports it when nothing handles the fault: the message with its link taken out, and an error number after an Apex error.
+- `packages/flow/src/running/fault.ts`, `Fault.unhandled`: The cause as the org reports it when nothing handles the fault: the message with its link taken out, and an error number after an Apex error or a refused email, though not in a test (cases tests/Tst_S88Refusals, tests/Tst_FlowEmailLogOrgWideRefused).
 - `packages/flow/src/running/fault.ts`, `apexFault`: The fault of an exception an Apex action's method threw (cases dml/180, 182). The org numbers the error it reports with random digits, and in a test reports no number (case tests/Tst_S88Refusals), so the digits are drawn anew for each fault and no code can depend on them.
 - `packages/flow/src/running/interview.ts`, `startInterview`: A fault no fault connector handles fails the start with the org's one generic text, whatever the cause (cases core/040, dml/183).
 - `packages/flow/src/running/interview.ts`, `startInterview`: An interview that failed has started all the same: its outputs read back as they stood (case core/040).

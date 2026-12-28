@@ -3,7 +3,7 @@
 import type { SaveHost } from '../save-host.ts';
 import type { SObjectDescribe } from '@napex/apex-model';
 import { MS_PER_DAY, NotImplementedError, boolean, dateValue, datetimeValue, nowMs, string, type Value, unreadScalar } from '@napex/apex-model';
-import { runningTimeZone, runningUserId } from '../../records/index.ts';
+import { rowsNamed, runningTimeZone, runningUserId } from '../../records/index.ts';
 import type { StoredFields } from '../../records/index.ts';
 import { offsetAt } from '@napex/apex-values';
 
@@ -36,6 +36,9 @@ function orgWideSender(host: SaveHost, id: string, part: 'address' | 'name'): st
   const address = heldText(host, id, 'address');
   return address === address?.toLowerCase() ? address : undefined;
 }
+
+export const orgWideIdOf = (host: SaveHost, address: string): string | null =>
+  rowsNamed(host.run, 'OrgWideEmailAddress').find((row) => !row.deleted && heldText(host, row.id, 'address') === address)?.id ?? null;
 
 function userSender(host: SaveHost, part: 'address' | 'name'): string | undefined {
   const user = runningUserId(host.run);

@@ -24,6 +24,7 @@ export type LoggedEmail = {
   addresses: string[];
   recipientId: string | null;
   relatedId: string | null;
+  orgWideAddress?: string;
 } & ({ subject: string; body: string; templateId?: undefined } | { templateId: string });
 
 export interface LogRefusal {

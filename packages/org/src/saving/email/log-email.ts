@@ -2,7 +2,7 @@
 
 import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
 import type { SaveHost } from '../save-host.ts';
-import { insertUnstamped, isId, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
+import { insertUnstamped, isId, orgWideIdOf, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
 import { textOfHtml, trackedHtml } from './html-body.ts';
 import { renderStoredTemplate } from './stored-template.ts';
 
@@ -62,6 +62,8 @@ function gapUnlessRecordedTemplateRefusal(host: SaveHost, mail: LoggedEmail & { 
   if ('code' in contentOf(host, mail.templateId, mail.recipientId, mail.relatedId)) throw gap(host, 'an email whose template fails to render and whose recipient is refused');
 }
 
+const templateNotFound = (templateId: string): LogRefusal => ({ code: 'INVALID_INPUT', text: `email template id not found: ${templateId}\n` });
+
 const trimmed = (subject: string): string => subject.replace(/ +$/, '');
 
 function contentOf(host: SaveHost, templateId: string, whoId: string | null, whatId: string | null): Content | LogRefusal {
@@ -70,7 +72,7 @@ function contentOf(host: SaveHost, templateId: string, whoId: string | null, wha
     rendered = renderStoredTemplate(host, templateId, whoId, whatId, 'send');
   } catch (e) {
     if (!(e instanceof ApexException)) throw e;
-    if (e.message.startsWith('INVALID_ID_FIELD: The supplied templateId')) return { code: 'INVALID_INPUT', text: `email template id not found: ${templateId}\n` };
+    if (e.message.startsWith('INVALID_ID_FIELD: The supplied templateId')) return templateNotFound(templateId);
     const render = /^EMAIL_TEMPLATE_[A-Z_]+: ([^]*)$/.exec(e.message.trim());
     if (!render) throw gap(host, `an email from a template that fails to render (${e.message.trim()})`);
     return { code: 'EMAIL_TEMPLATE_PROCESSING_ERROR', text: `${render[1]}\n` };
@@ -87,6 +89,12 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
   if (others.length || address?.includes(',')) throw gap(host, 'several addresses');
   if (address !== undefined && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(address)) throw gap(host, `an email to the address ${address}`);
   if (address === undefined && mail.recipientId === null) throw gap(host, 'an email without a recipient');
+
+  const orgWideId = mail.orgWideAddress === undefined ? null : orgWideIdOf(host, mail.orgWideAddress);
+  if (mail.orgWideAddress !== undefined && orgWideId === null) {
+    if (mail.templateId !== undefined && !mail.templateId.startsWith('00X')) return templateNotFound(mail.templateId);
+    return { code: 'INVALID_ARGUMENT_TYPE', text: 'Org-Wide Email provided is not valid. Please fix and try again.\n' };
+  }
 
   const found = mail.recipientId === null ? null : recipientOf(host, mail.recipientId);
   if (found && 'code' in found) {
@@ -109,14 +117,14 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
   if (refused) return refused;
 
   const to = found?.address ?? address!;
-  const messageId = saveEmailActivity(host, { ...content, whoId: found?.id ?? null, whatId: mail.relatedId, to: [to], cc: null, bcc: null, orgWideId: null });
-  saveRelations(host, messageId, found, to);
+  const messageId = saveEmailActivity(host, { ...content, whoId: found?.id ?? null, whatId: mail.relatedId, to: [to], cc: null, bcc: null, orgWideId });
+  saveRelations(host, messageId, found, to, orgWideId);
   return null;
 }
 
 const idAndType = (r: Recipient): [string, Value][] => [['RelationId', string(r.id)], ['RelationObjectType', string(r.object)]];
 
-function saveRelations(host: SaveHost, messageId: string, recipient: Recipient | null, to: string): void {
+function saveRelations(host: SaveHost, messageId: string, recipient: Recipient | null, to: string, orgWideId: string | null): void {
   const relation = host.sobject('EmailMessageRelation');
   if (!relation) throw new NotImplementedError('the relations of a logged email, in a schema without EmailMessageRelation', host.loc, 'project-data');
   const insert = (values: [string, Value][]) => insertUnstamped(host, relation, [['EmailMessageId', string(messageId)], ...values]);
@@ -125,5 +133,5 @@ function saveRelations(host: SaveHost, messageId: string, recipient: Recipient |
     ['RelationAddress', string(to)],
     ...(recipient ? idAndType(recipient) : []),
   ]);
-  insert([['RelationType', string('FromAddress')], ['RelationAddress', senderOf(host, 'FromAddress', null)]]);
+  insert([['RelationType', string('FromAddress')], ['RelationAddress', senderOf(host, 'FromAddress', orgWideId)]]);
 }

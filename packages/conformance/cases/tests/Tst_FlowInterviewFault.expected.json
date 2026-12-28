@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "failedAction",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.FlowException [An Apex error occurred: System.IllegalArgumentException: boom x\n]",
+      "stackTrace": "External entry point\nClass.Tst_FlowInterviewFault.report: line 11, column 1\nClass.Tst_FlowInterviewFault.failedAction: line 21, column 1"
+    },
+    {
+      "name": "failedSave",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.FlowException [This error occurred when the flow tried to create records: STRING_TOO_LONG: Mode: data value too large: this mode is much longer than the forty characters of the field (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.]",
+      "stackTrace": "External entry point\nClass.Tst_FlowInterviewFault.report: line 11, column 1\nClass.Tst_FlowInterviewFault.failedSave: line 16, column 1"
+    }
+  ]
+}

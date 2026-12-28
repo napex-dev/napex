@@ -1,11 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import { fakeHost } from '../../../test/fake-host.ts';
-import type { LoggedEmail } from '@napex/apex-model';
+import { string, type LoggedEmail, type SObjectDescribe } from '@napex/apex-model';
 import { logEmail } from './log-email.ts';
 
 const mail = (stated: Partial<LoggedEmail> = {}): LoggedEmail => ({ addresses: ['a@example.com'], recipientId: null, relatedId: null, subject: 's', body: 'b', ...stated });
 
+const orgWide: SObjectDescribe = { name: 'OrgWideEmailAddress', keyPrefix: '0D2', fields: [{ name: 'Id', type: 'id' }, { name: 'Address', type: 'string' }] };
+
+function hostWithOrgWide(address: string) {
+  const { host } = fakeHost([orgWide]);
+  host.run.store.records.insert(orgWide, new Map([['address', { name: 'Address', value: string(address) }]]));
+  return host;
+}
+
+const invalidSender = { code: 'INVALID_ARGUMENT_TYPE', text: 'Org-Wide Email provided is not valid. Please fix and try again.\n' };
+
 describe('logEmail', () => {
+  it.each(['', 'gone@example.com', 'SHARED@example.com'])('refuses the org-wide address "%s", before its recipient and related record', (orgWideAddress) => {
+    const host = hostWithOrgWide('shared@example.com');
+    expect(logEmail(host, mail({ orgWideAddress, relatedId: 'abc' }))).toEqual(invalidSender);
+    expect(logEmail(host, mail({ orgWideAddress, addresses: [], recipientId: 'abc' }))).toEqual(invalidSender);
+  });
+
+  it('refuses a template Id that is none before the org-wide address', () => {
+    const template = { addresses: ['a@example.com'], recipientId: null, relatedId: null, orgWideAddress: 'gone@example.com', templateId: 'abc' };
+    expect(logEmail(hostWithOrgWide('shared@example.com'), template)).toEqual({ code: 'INVALID_INPUT', text: 'email template id not found: abc\n' });
+  });
+
+  it('goes on to the recipient with an org-wide address the org has', () => {
+    expect(logEmail(hostWithOrgWide('shared@example.com'), mail({ orgWideAddress: 'shared@example.com', relatedId: 'abc' }))).toEqual({ code: 'MALFORMED_ID', text: 'bad id abc\n' });
+  });
+
   it('stops at several addresses, whose order the org does not keep', () => {
     const { host } = fakeHost([]);
     expect(() => logEmail(host, mail({ addresses: ['a@example.com', 'b@example.com'] }))).toThrow('several addresses');

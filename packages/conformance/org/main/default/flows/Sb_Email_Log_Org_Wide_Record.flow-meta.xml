@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Written</name>
+        <label>Send Written</label>
+        <locationX>0</locationX>
+        <locationY>100</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>senderType</name><value><stringValue>OrgWideEmailAddress</stringValue></value></inputParameters>
+        <inputParameters><name>senderAddress</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>emailAddresses</name><value><elementReference>fTo</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>from the organisation</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><stringValue>See Spot run.</stringValue></value></inputParameters>
+        <inputParameters><name>recipientId</name><value><elementReference>fRecipient</elementReference></value></inputParameters>
+        <inputParameters><name>relatedRecordId</name><value><elementReference>fId</elementReference></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><elementReference>fLog</elementReference></value></inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Template</name>
+        <label>Send Template</label>
+        <locationX>0</locationX>
+        <locationY>200</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>senderType</name><value><stringValue>OrgWideEmailAddress</stringValue></value></inputParameters>
+        <inputParameters><name>senderAddress</name><value><elementReference>$Record.Note__c</elementReference></value></inputParameters>
+        <inputParameters><name>useEmailTemplate</name><value><booleanValue>true</booleanValue></value></inputParameters>
+        <inputParameters><name>emailTemplateId</name><value><elementReference>fId</elementReference></value></inputParameters>
+        <inputParameters><name>recipientId</name><value><elementReference>fRecipient</elementReference></value></inputParameters>
+        <inputParameters><name>logEmailOnSend</name><value><elementReference>fLog</elementReference></value></inputParameters>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>From_Template</name>
+        <label>From Template</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector><targetReference>Send_Written</targetReference></defaultConnector>
+        <defaultConnectorLabel>Written</defaultConnectorLabel>
+        <rules>
+            <name>Templated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fKind</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue><stringValue>otml_</stringValue></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Template</targetReference></connector>
+            <label>Templated</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>fId</name>
+        <dataType>String</dataType>
+        <expression>IF(LEN({!$Record.Mode__c}) &gt; 5, MID({!$Record.Mode__c}, 6, 18), &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>fKind</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.Mode__c}, 5)</expression>
+    </formulas>
+    <formulas>
+        <name>fLog</name>
+        <dataType>Boolean</dataType>
+        <expression>LEFT({!$Record.Mode__c}, 5) &lt;&gt; &apos;ounl_&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>fRecipient</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Name} = &apos;none&apos;, &apos;&apos;, {!$Record.Name})</expression>
+    </formulas>
+    <formulas>
+        <name>fTo</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Name} = &apos;none&apos;, &apos;sandbar-nobody@example.com&apos;, &apos;&apos;)</expression>
+    </formulas>
+    <interviewLabel>Sb Email Log Org Wide Record</interviewLabel>
+    <label>Sb Email Log Org Wide Record</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>From_Template</targetReference></connector>
+        <filterFormula>OR(BEGINS({!$Record.Mode__c}, &apos;olog_&apos;), BEGINS({!$Record.Mode__c}, &apos;otml_&apos;), BEGINS({!$Record.Mode__c}, &apos;ounl_&apos;))</filterFormula>
+        <object>Sb_Flow__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

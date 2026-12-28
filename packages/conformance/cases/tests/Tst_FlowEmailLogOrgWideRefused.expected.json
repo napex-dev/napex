@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "blankSender",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.blankSender: line 106, column 1"
+    },
+    {
+      "name": "missingSender",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSender: line 101, column 1"
+    },
+    {
+      "name": "missingSenderAndBadRecipient",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndBadRecipient: line 116, column 1"
+    },
+    {
+      "name": "missingSenderAndBadRelated",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndBadRelated: line 126, column 1"
+    },
+    {
+      "name": "missingSenderAndMissingRelated",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndMissingRelated: line 131, column 1"
+    },
+    {
+      "name": "missingSenderAndMissingTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_INPUT, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: email template id not found: abc\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndMissingTemplate: line 136, column 1"
+    },
+    {
+      "name": "missingSenderAndMuteRecipient",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndMuteRecipient: line 121, column 1"
+    },
+    {
+      "name": "missingSenderAndMuteRecipientOfTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndMuteRecipientOfTemplate: line 151, column 1"
+    },
+    {
+      "name": "missingSenderAndNoRecipientOfTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Recipient ID is required when using templates\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndNoRecipientOfTemplate: line 161, column 1"
+    },
+    {
+      "name": "missingSenderAndNoTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Because you didn't specify an Email Template ID, the Subject parameter is required.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndNoTemplate: line 156, column 1"
+    },
+    {
+      "name": "missingSenderAndTemplateThatFails",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderAndTemplateThatFails: line 166, column 1"
+    },
+    {
+      "name": "missingSenderOfTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.missingSenderOfTemplate: line 111, column 1"
+    },
+    {
+      "name": "muteRecipient",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. The target object's email address \"null\" is not valid\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.muteRecipient: line 141, column 1"
+    },
+    {
+      "name": "muteRecipientOfInterview",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.FlowException: The target object's email address \"null\" is not valid\\n",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.logged: line 56, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.muteRecipientOfInterview: line 171, column 1"
+    },
+    {
+      "name": "senderInCapitals",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.FlowException: Org-Wide Email provided is not valid. Please fix and try again.\\n",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.logged: line 56, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.senderInCapitals: line 96, column 1"
+    },
+    {
+      "name": "senderInCapitalsNotLogged",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException: Insert failed. First exception on row 0; first error: INVALID_ARGUMENT_TYPE, We can't save this record because the “Sb Email Log Org Wide Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Org-Wide Email provided is not valid. Please fix and try again.\\n: []",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWideRefused.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWideRefused.senderInCapitalsNotLogged: line 146, column 1"
+    }
+  ]
+}

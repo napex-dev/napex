@@ -10,7 +10,7 @@ interface FlowSaving {
 
 interface FlowQuerying {
   queryMany(queries: readonly Query[]): ApexObject[][];
-  hasOrgWideAddress(address: Value): boolean;
+  hasOrgWideAddress(address: string): boolean;
 }
 
 interface FlowFormulas {

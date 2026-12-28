@@ -1,4 +1,4 @@
-// The labels of standard objects and fields for a user of another language, and those of the fields the platform gives a custom object, a custom setting, a share, a history and a custom metadata type.
+// The labels of standard objects and fields for a user of another language, and those of the fields the platform gives a custom object, a custom setting, a share, a history, a platform event and a custom metadata type.
 // A language the org does not have fails the insert of the user.
 // Observations are reported through Assert.fail so the recording carries them in the method's message.
 @IsTest
@@ -66,7 +66,7 @@ private class Tst_StandardLabelLanguages {
             for (SObjectField f : new List<SObjectField>{ Sb_Hier__c.Name, Sb_Hier__c.SetupOwnerId, Sb_List__c.Name, Sb_Hist__c.Name }) {
                 out.add(f.getDescribe().getSObjectType() + '.' + f + ' ' + f.getDescribe().getLabel());
             }
-            for (String name : new List<String>{ 'Sb_Parent__Share', 'Sb_Hist__History', 'Sb_KinAnt__mdt' }) {
+            for (String name : new List<String>{ 'Sb_Parent__Share', 'Sb_Hist__History', 'Sb_Event__e', 'Sb_KinAnt__mdt' }) {
                 SObjectType t = Schema.getGlobalDescribe().get(name);
                 if (t == null) {
                     out.add(name + ' none');

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { brotliCompressSync, brotliDecompressSync, constants } from 'node:zlib';
-import type { ObjectTranslation, StandardLabels } from '@napex/apex-model';
+import { labelledKind, labelledParent, type LabelledKind, type ObjectTranslation, type StandardLabels } from '@napex/apex-model';
 
 export interface LabelledObject {
   name: string;
@@ -12,8 +12,6 @@ export interface LabelledObject {
 }
 
 const labelsFile = (apiVersion: string, language: string) => join('labels', `v${apiVersion}-${language}.json.br`);
-
-const DERIVED = /^(\w+)__(share|history|changeevent)$/i;
 
 const byName = <T>(entries: Iterable<[string, T]>): Record<string, T> => Object.fromEntries([...entries].sort(([a], [b]) => (a < b ? -1 : 1)));
 
@@ -38,7 +36,7 @@ function agreed(translations: readonly ObjectTranslation[]): ObjectTranslation {
 export function standardLabelsOf(objects: readonly LabelledObject[]): StandardLabels {
   const labels = new Map(objects.map((o) => [o.name, o.label]));
   const standard = new Map<string, ObjectTranslation>();
-  const kinds = new Map<string, ObjectTranslation[]>();
+  const kinds = new Map<LabelledKind, ObjectTranslation[]>();
   for (const { name, label, labelPlural, customSetting, fields } of objects) {
     const own = byName(Object.entries(fields).filter(([field]) => !field.includes('__')));
     if (!name.includes('__')) {
@@ -51,8 +49,9 @@ export function standardLabelsOf(objects: readonly LabelledObject[]): StandardLa
       standard.set(name, { ...(label && { label }), ...(labelPlural && { labelPlural }), fields: byName(Object.entries({ ...known?.fields, ...own })) });
       continue;
     }
-    const kind = customSetting ? 'customsetting' : name.slice(name.lastIndexOf('__') + 2).toLowerCase();
-    const parent = labels.get(`${DERIVED.exec(name)?.[1]}__c`);
+    const kind = labelledKind(name, customSetting);
+    if (!kind) continue;
+    const parent = labels.get(labelledParent(name) ?? '');
     const pattern = (text: string | undefined) => (parent && text?.endsWith(parent) ? `${text.slice(0, -parent.length)}{0}` : undefined);
     kinds.set(kind, [...(kinds.get(kind) ?? []), { label: pattern(label), labelPlural: pattern(labelPlural), fields: own }]);
   }

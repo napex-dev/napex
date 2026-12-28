@@ -24,12 +24,13 @@ describe('the labels of the standard objects in a language', () => {
       object('B__c', 'B', { Id: 'Registro', Name: 'B Name' }),
       object('A__Share', 'Compartir: A', { RowCause: 'Causa' }),
       object('B__Share', 'Compartir: B', { RowCause: 'Causa' }),
+      object('A__ChangeEvent', 'Cambiar evento: A', { Name: '<Entity>' }),
       object('S__c', 'S', { Name: 'Nombre' }, true),
     ]);
     expect(objects).toEqual({});
     expect(customKinds).toEqual({
       c: { fields: { Id: 'Registro' } },
-      customsetting: { fields: { Name: 'Nombre' } },
+      customSetting: { fields: { Name: 'Nombre' } },
       share: { label: 'Compartir: {0}', labelPlural: 'Compartir: {0}', fields: { RowCause: 'Causa' } },
     });
   });

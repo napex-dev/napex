@@ -86,7 +86,7 @@
  },
  "NPSP": {
   "total": 3999,
-  "pass": 3991,
+  "pass": 3994,
   "open": {
    "BDE_BatchDataEntry_TEST": "none pass",
    "CONV_Account_Conversion_BATCH_TEST": [
@@ -95,11 +95,6 @@
    "ERR_Notifier_TEST": [
     "shouldNotEmailErrorsWithHeapLimit",
     "shouldNotPostErrorsToChatterWithHeapLimit"
-   ],
-   "OPP_OpportunityNaming_TEST": [
-    "shouldGenerateOppNameWhenNonEnglishUserClicksRefreshName",
-    "shouldGenerateOppNameWhenNonEnglishUserCreatesAnOpp",
-    "shouldGenerateOppNameWhenNonEnglishUserExecutesTheBatch"
    ],
    "RD2_EntryFormController_TEST": [
     "shouldReturnFalseWhenUserIsMissingPermissions"

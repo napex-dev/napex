@@ -1,5 +1,6 @@
 // The private check that refuses a decision record admitting a guess without a Gap.
 
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { folderWith, runScript } from '../repo-script';
 
@@ -47,6 +48,6 @@ describe('a decision record', () => {
   it('fails, and does not pass, where the folder of records is missing', () => {
     const r = runScript('check-decisions.mjs', '--root', folderWith({ 'README.md': '' }));
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain('docs/agents/adr');
+    expect(r.stderr).toContain(join('docs', 'agents', 'adr'));
   });
 });

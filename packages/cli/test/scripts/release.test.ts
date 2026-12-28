@@ -88,6 +88,33 @@ async function publish(tarball: string, held: Record<string, string>) {
   return { status, output, sent };
 }
 
+function betaVersion(version: string, ...args: string[]) {
+  const dir = mkdtempSync(join(tmpdir(), 'napex-beta-'));
+  mkdirSync(join(dir, 'scripts'));
+  cpSync(`${repo}/scripts/beta-version.mjs`, join(dir, 'scripts/beta-version.mjs'));
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ version }));
+  return spawnSync(process.execPath, [join(dir, 'scripts/beta-version.mjs'), ...args], { encoding: 'utf8' });
+}
+
+describe('the version of a beta', () => {
+  it.each([
+    ['0.4.0', '13', '0.5.0-beta.13'],
+    ['0.4.2', '14', '0.5.0-beta.14'],
+    ['0.9.0', '15', '0.10.0-beta.15'],
+  ])('after %s in build %s is %s', (version, build, beta) => {
+    const r = betaVersion(version, build);
+    expect(r.stderr).toBe('');
+    expect(r.stdout).toBe(`${beta}\n`);
+  });
+
+  it.each([
+    ['no build number', '0.4.0', []],
+    ['a version that is itself a beta', '0.5.0-beta.1', ['2']],
+  ])('is refused with %s', (_, version, args) => {
+    expect(betaVersion(version, ...args).status).toBe(1);
+  });
+});
+
 describe('publishing the packed package', () => {
   const tarball = tarballOf('@napex/cli', '0.2.0');
 
@@ -99,6 +126,15 @@ describe('publishing the packed package', () => {
     expect(r.status, r.output).toBe(0);
     expect(r.sent).toHaveLength(1);
     expect(r.sent[0]).toContain(readFileSync(tarball).toString('base64'));
+  });
+
+  it.each([
+    ['0.2.0', 'latest'],
+    ['0.3.0-beta.7', 'beta'],
+  ])('publishes %s under the tag %s alone', async (packed, tag) => {
+    const r = await publish(tarballOf('@napex/cli', packed), { '0.1.0': 'sha512-other' });
+    expect(r.status, r.output).toBe(0);
+    expect((JSON.parse(r.sent[0]!) as { 'dist-tags': object })['dist-tags']).toEqual({ [tag]: packed });
   });
 
   it('sends nothing, and passes, when the registry has this tarball as this version', async () => {

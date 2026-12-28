@@ -135,7 +135,8 @@ const { version, description, keywords, homepage, bugs, license, repository, eng
 
 function readmeOfPackage(readme) {
   const repo = repository.url.replace(/^git\+/, "").replace(/\.git$/, "");
-  const absolute = (target) => `${repo}/${/\.(svg|png|jpg|gif)$/.test(target) ? "raw" : "blob"}/v${version}/${target}`;
+  const ref = version.includes("-") ? "main" : `v${version}`;
+  const absolute = (target) => `${repo}/${/\.(svg|png|jpg|gif)$/.test(target) ? "raw" : "blob"}/${ref}/${target}`;
   return readme.replace(/(\]\(|(?:href|src|srcset)=")(?![a-z]+:|#)([^)"\s]+)/g, (_, opening, target) => opening + absolute(target));
 }
 writeText(join(stage, "README.md"), readmeOfPackage(readFileSync(join(root, "README.md"), "utf8")));

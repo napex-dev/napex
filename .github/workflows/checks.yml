@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         node: ${{ fromJSON(inputs.node-versions) }}
-        check: [typecheck, test, check:structure, check:comments, check:hidden, check:exports, check:paths, check:conformance]
+        check: [typecheck, test, check:structure, check:comments, check:hidden, check:exports, check:paths, check:decisions, check:conformance]
     steps:
       - uses: actions/checkout@v7
         with:

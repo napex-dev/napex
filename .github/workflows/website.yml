@@ -1,15 +1,9 @@
-# Builds napex.dev from website/ and docs/, and publishes it to GitHub Pages from main. A pull request builds it in ci.yml.
+# Builds napex.dev from website/ and docs/, and publishes it to GitHub Pages from a version tag, so that the site describes
+# the version npm installs. release.yml calls it once that version is out. A pull request builds it in ci.yml.
 name: Website
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - website/**
-      - docs/**
-      - examples/**
-      - packages/conformance/coverage-history.json
-      - .github/workflows/website.yml
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -43,7 +37,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.repository == 'napex-dev/napex'
+    if: startsWith(github.ref, 'refs/tags/v') && github.repository == 'napex-dev/napex'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

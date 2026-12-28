@@ -18,9 +18,10 @@ function published() {
   }
 }
 
+const channel = version.includes("-") ? "beta" : "latest";
 const integrity = published();
 if (!integrity) {
-  execFileSync("npm", ["publish", `./${basename(tarball)}`, "--access", "public"], { ...inFolder, shell, stdio: "inherit" });
+  execFileSync("npm", ["publish", `./${basename(tarball)}`, "--access", "public", "--tag", channel], { ...inFolder, shell, stdio: "inherit" });
 } else if (integrity === `sha512-${createHash("sha512").update(readFileSync(tarball)).digest("base64")}`) {
   console.log(`${name}@${version} is already on npm, with these files: nothing to publish.`);
 } else {

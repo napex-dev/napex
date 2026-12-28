@@ -1,12 +1,16 @@
-# A pushed version tag publishes @napex/cli: all checks, then the package packed, installed in an empty folder and
-# tested there, and only then that same tarball is published, through npm's trusted publishing (no token is stored).
-# After that the tag gets its GitHub release.
+# Publishes @napex/cli: a merge to main as a beta, under the npm tag `beta`, and a pushed version tag as a release, under
+# `latest`. Both run all checks, then the package is packed, installed in an empty folder and tested there, and only then
+# that same tarball is published, through npm's trusted publishing (no token is stored). A release then gets its GitHub
+# release, and napex.dev is built from its tag.
 # Started by hand it is a dry run: everything but the publish job. npm's trusted publisher names this file.
 name: Release
 
 on:
   push:
     tags: ["v*"]
+    branches: [main]
+    # These change nothing in the package. GitHub does not look at them for a tag.
+    paths-ignore: ["docs/**/*.md", "website/**", ".claude/**", ".github/ISSUE_TEMPLATE/**", "CLAUDE.md", "CONTRIBUTING.md"]
   workflow_dispatch:
     inputs:
       tag:
@@ -15,6 +19,11 @@ on:
 
 permissions:
   contents: read
+
+# Betas are published in the order of the merges. Of several that wait, only the newest runs.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   checks:
@@ -41,6 +50,9 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         run: node scripts/check-tag.mjs "$TAG"
       - run: npm ci
+      - name: A build of main gets the version of a beta
+        if: github.ref == 'refs/heads/main'
+        run: npm version "$(node scripts/beta-version.mjs "$GITHUB_RUN_NUMBER")" --no-git-tag-version
       - name: Pack
         run: npm run build:package -- --out "$RUNNER_TEMP/dist"
       - name: Install the tarball in an empty folder
@@ -59,8 +71,8 @@ jobs:
   publish:
     name: Publish to npm
     needs: [checks, windows, package]
-    # Only a pushed tag, and only in the public repo: a tag in a fork publishes nothing.
-    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'napex-dev/napex'
+    # Only a push, and only in this repo: a fork publishes nothing.
+    if: github.event_name == 'push' && github.repository == 'napex-dev/napex'
     # npm's trusted publishing takes GitHub's own runners only.
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -86,6 +98,7 @@ jobs:
   github-release:
     name: Make the GitHub release
     needs: publish
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -104,3 +117,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: gh release view "$TAG" || gh release create "$TAG" "$RUNNER_TEMP"/dist/*.tgz --verify-tag --notes-file ".github/release-notes/$TAG.md" --title "$TAG"
+
+  website:
+    name: Website
+    needs: publish
+    if: github.ref_type == 'tag'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/website.yml

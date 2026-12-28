@@ -8,7 +8,13 @@ For maintainers: the npm package, and how a version gets out.
 
 `npm test` builds it and runs it outside the repo. To run the CLI tests against an install of your own, name its folder: `NAPEX_CLI=<folder>/node_modules/@napex/cli npx vitest run packages/cli/test`.
 
+## A beta
+
+Every merge to `main` that changes more than documentation is published as a beta, such as `0.5.0-beta.13`: `npm install -g @napex/cli@beta`. Nobody writes a version or notes for it. [release.yml](../../.github/workflows/release.yml) makes the version from the one in `package.json` and the number of its run.
+
 ## A release
+
+Releases are made once a week, or sooner for an urgent fix. When `main` holds work that is not ready, an urgent fix goes on a branch `release/<version>` made from the last tag, and to `main` as well.
 
 A release is one pushed version tag, which starts [release.yml](../../.github/workflows/release.yml).
 
@@ -23,7 +29,7 @@ The workflow runs all checks, on Linux and on Windows, packs the package, instal
 
 For a dry run, which does everything but publish, run the Release workflow by hand (Actions → Release → Run workflow, or `gh workflow run release.yml`).
 
-Once the package is out, the workflow makes the GitHub release, with the tarball and the notes written for that version.
+Once the package is out, the workflow makes the GitHub release, with the tarball and the notes written for that version, and publishes napex.dev from the tag. A merge to `main` does not change the site.
 
 ### Setting up trusted publishing
 

@@ -1,5 +1,5 @@
-# The checks on Windows: those of checks.yml, and the packed package installed there. ci.yml calls it for every push
-# to main and release.yml before it publishes. It needs no secrets and no org.
+# The checks on Windows: those of checks.yml, and the packed package installed there. release.yml calls it before
+# it publishes. It needs no secrets and no org.
 name: Windows
 
 on:

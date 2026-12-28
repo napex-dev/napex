@@ -44,6 +44,8 @@ Changing the recorder's debug level changes every recording.
 
 Sending from an org-wide email address rests on one real send in a sandbox: it succeeds and counts as one email invocation. A unit test in `packages/org/src/saving/email/email.test.ts` pins it. An org-wide address together with `setSenderDisplayName` is a Gap.
 
+A project's custom metadata file over a package's record rests on a deploy by hand in a scratch org (#420). Over Async Lib's `btcdev__QueueableJobSetting__mdt` record `All`, the deployed file's label and values applied, a field it left out kept what the record held (the package's `btcdev__QueueableJobName__c`), `xsi:nil` cleared a value, and a file without a label was refused. No case holds it: the recorder deploys only a case's classes, and an override changes a record that other cases read in an org they share. A unit test in `packages/schema/src/layering/layering.test.ts` pins the merge. A file without a label over a package's record is a Gap.
+
 ## Private code stays out
 
 No class, name, figure or fake from a private org enters the repository. What comes of a run on private code stays in the gitignored `private/` folder. Conformance cases use made-up `Sb_` objects.

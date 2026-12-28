@@ -19,6 +19,7 @@ import { textBlockOpeningProblem } from './map/text-block.ts';
 import { blankFromAs } from './map/from-as.ts';
 import { parsedAroundReserved, reservedAt, type Token } from './map/reserved-names.ts';
 import { nameCollectionReceivers } from './map/collection-receiver.ts';
+import { readArrayCreators } from './map/array-creator.ts';
 
 export class ApexSyntaxError extends Error {
   readonly errors: { line: number; col: number; message: string; org?: true }[];
@@ -67,10 +68,11 @@ function shortened(msg: string, found: string | undefined): string {
   return `unexpected ${found === '<EOF>' ? 'end of file' : `'${found}'`}.`;
 }
 
-function makeParser(source: string, file: string, { asWritten = false } = {}) {
+function makeParser(source: string, file: string, { asWritten = false, unworded }: { asWritten?: boolean; unworded?: string } = {}) {
   const listener = new CollectingListener(source, asWritten);
   const { parser } = ApexParserFactory.createLexerAndParser(blankFromAs(source), listener);
   nameCollectionReceivers(parser);
+  listener.errors.push(...readArrayCreators(parser, unworded));
   return {
     parser,
     listener,
@@ -91,9 +93,9 @@ function parseTypeDeclUncached(source: string, file: string): A.ClassDecl | A.Un
   });
 }
 
-function namedUnit<U, R>(source: string, file: string, read: (parser: ApexParser) => U, map: (m: Mapper, unit: U) => R): R {
+function namedUnit<U, R>(source: string, file: string, read: (parser: ApexParser) => U, map: (m: Mapper, unit: U) => R, unworded?: string): R {
   const { parsed, words, confirm } = parsedAroundReserved(source, (text) => {
-    const made = makeParser(text, file);
+    const made = makeParser(text, file, { unworded });
     return { ...made, unit: read(made.parser) };
   });
   const m = new Mapper(file, words);
@@ -146,7 +148,7 @@ function parseAnonymousUncached(source: string, file: string): A.AnonymousUnit {
       modifiers: member.modifier_list(),
     }));
     return mapUnit(m, members, unit);
-  });
+  }, 'anonymous Apex');
 }
 
 export function parseTrigger(source: string, file = '<trigger>'): A.TriggerDecl {
@@ -163,5 +165,5 @@ function parseTriggerUncached(source: string, file: string): A.TriggerDecl {
       modifiers: member.modifier_list(),
     }));
     return { kind: 'Trigger', name: name!, sobject: sobject!, events, unit: mapUnit(m, members, unit.triggerBlock()), loc: m.loc(unit) };
-  });
+  }, 'a trigger');
 }

@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "empty {} 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "keys {counter} same map false old size 1"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "by name counter 1 / -1 true true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "by prefixed null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "by upper found"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "name after set counter"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "second set {b, counter}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "replace {b, counter} 4"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "odd {a b@c, apex__pre, b, counter, gone}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "odd entry a b@c -> a b@c [x y@z]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "odd entry apex__pre -> apex__pre [v]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "odd entry b -> b [2]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "odd entry counter -> Counter [4]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "odd entry gone -> gone [null]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "after empty list 5"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "set null ok 5"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "set null element ok 5"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "put direct {direct}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "url /apex/Sb_Page headers 0"
+    }
+  ],
+  "exception": null
+}

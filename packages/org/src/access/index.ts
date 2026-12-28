@@ -9,5 +9,6 @@ export { noteFormerOwner } from './sharing/former-owners.ts';
 export { undescribed, unseen } from './permissions/hidden-fields.ts';
 export { takesFieldPermissions } from './permissions/permissionable-fields.ts';
 export type { RecordGrants } from './sharing/sharing.ts';
+export { FILE_NO_ACCESS } from './sharing/files.ts';
 export { ACCESS_TYPES, type AccessType, keepsField, keepsObject } from './permissions/inaccessible.ts';
 export { type AccessDecision, stripInaccessible } from './permissions/strip-inaccessible.ts';

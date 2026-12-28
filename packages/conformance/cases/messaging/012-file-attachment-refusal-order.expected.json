@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "type, null, no body success=false | INVALID_CONTENT_TYPE: An invalid value (one) was specified for contentType. fields=(fileAttachments, one) | REQUIRED_FIELD_MISSING: File attachment is null. fields=(fileAttachments) | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "bad file on account success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments)"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "tasks 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "bad file and missing account success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "two bad addresses success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: bad one fields=(toAddresses, bad one) | INVALID_EMAIL_ADDRESS: Email address is invalid: bad two fields=(toAddresses, bad two) | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments)"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "as Email No body supplied for the file attachment."
+    }
+  ],
+  "exception": null
+}

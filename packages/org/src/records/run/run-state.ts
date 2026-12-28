@@ -66,6 +66,7 @@ export interface OrgState {
   search: { fixedIds: string[] };
   referencedObjects: Set<string>;
   loadedIds: Map<string, string>;
+  entityCache: EntityCache;
   loadedMetadata: Map<string, readonly MetadataRow[]>;
 }
 
@@ -169,6 +170,11 @@ interface SaveState {
   firstDml: Map<object | null, { setup: boolean; object: string }>;
   insertedTaskStatus: Map<string, string>;
   heldRollups?: Map<string, Mark>;
+}
+
+interface EntityCache {
+  versionData: Map<string, Value>;
+  documents: Map<string, StoredFields>;
 }
 
 interface HeldHistoryRow {

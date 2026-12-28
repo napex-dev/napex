@@ -1,0 +1,1588 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30;] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30;67] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30a] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('a' (code 97)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30abc] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('a' (code 97)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('_' (code 95)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30e] !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30e+] !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,9]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30ex] !System.JSONException: Unexpected character ('x' (code 120)) in numeric value: Exponent indicator not followed by a digit at input location [1,2]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30.] !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30.x] !System.JSONException: Unexpected character ('x' (code 120)) in numeric value: Decimal point not followed by a digit at input location [1,2]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30\"] VALUE_NUMBER_INT 30 VALUE_STRING !System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30-] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-inputNo digit following minus sign at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30+] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30:] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (':' (code 58)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30/] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('/' (code 47)): maybe a (non-standard) comment? (not recognized as one since Feature 'ALLOW_COMMENTS' not enabled for parser) at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1.5;] VALUE_NUMBER_FLOAT 1.5 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,5]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1.5abc] VALUE_NUMBER_FLOAT 1.5 !System.JSONException: Unexpected character ('a' (code 97)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,5]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1.5.] VALUE_NUMBER_FLOAT 1.5 !System.JSONException: Unexpected character ('.' (code 46)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,5]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1.5e] !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,9]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1.5\"] VALUE_NUMBER_FLOAT 1.5 VALUE_STRING !System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at input location [1,9]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1.5-] VALUE_NUMBER_FLOAT 1.5 !System.JSONException: Unexpected end-of-inputNo digit following minus sign at input location [1,9]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[1e5x] VALUE_NUMBER_FLOAT 1e5 !System.JSONException: Unexpected character ('x' (code 120)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,5]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[-5;] VALUE_NUMBER_INT -5 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[-5x] VALUE_NUMBER_INT -5 !System.JSONException: Unexpected character ('x' (code 120)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[-5e] !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[-5.] !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[-1.5\"] VALUE_NUMBER_FLOAT -1.5 VALUE_STRING !System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at input location [1,11]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[-1.5-] VALUE_NUMBER_FLOAT -1.5 !System.JSONException: Unexpected end-of-inputNo digit following minus sign at input location [1,11]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[0x1A] VALUE_NUMBER_INT 0 !System.JSONException: Unexpected character ('x' (code 120)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,3]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[30,5] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (',' (code 44)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1;2]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1;]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1;] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1a]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('a' (code 97)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1e]] START_ARRAY !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Exponent indicator not followed by a digit at input location [1,3]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1.]] START_ARRAY !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Decimal point not followed by a digit at input location [1,3]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1\"]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1{]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('{' (code 123)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1-]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('-' (code 45)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[1.5x]] START_ARRAY VALUE_NUMBER_FLOAT 1.5 !System.JSONException: Unexpected character ('x' (code 120)): was expecting comma to separate ARRAY entries at input location [1,6]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[-1;2]] START_ARRAY VALUE_NUMBER_INT -1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,5]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[[1;2]]] START_ARRAY START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,5]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;\"b\":2}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1a}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('a' (code 97)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1e}] START_OBJECT !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Exponent indicator not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1.}] START_OBJECT !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1\"}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1{}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('{' (code 123)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1-}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('-' (code 45)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":-1.5;}] START_OBJECT FIELD_NAME VALUE_NUMBER_FLOAT -1.5 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at input location [1,11]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1.5x}] START_OBJECT FIELD_NAME VALUE_NUMBER_FLOAT 1.5 !System.JSONException: Unexpected character ('x' (code 120)): was expecting comma to separate OBJECT entries at input location [1,10]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":[1;2]}] START_OBJECT FIELD_NAME START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,9]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[[{\"a\":1;}]] START_ARRAY START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at input location [1,9]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "1 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Illegal character ((CTRL-CHAR, code 1)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "1 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Illegal character ((CTRL-CHAR, code 1)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "1 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Illegal character ((CTRL-CHAR, code 1)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "11 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Illegal character ((CTRL-CHAR, code 11)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "11 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Illegal character ((CTRL-CHAR, code 11)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "11 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Illegal character ((CTRL-CHAR, code 11)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "12 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Illegal character ((CTRL-CHAR, code 12)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "12 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Illegal character ((CTRL-CHAR, code 12)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "12 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Illegal character ((CTRL-CHAR, code 12)): only regular white space (\\r, \\n, \\t) is allowed between tokens at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "160 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (' ' (code 160)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "160 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (' ' (code 160)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "160 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (' ' (code 160)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "233 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('é' (code 233)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "233 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('é' (code 233)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "233 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('é' (code 233)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "33 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('!' (code 33)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "33 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('!' (code 33)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "33 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('!' (code 33)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "34 [30_C_] VALUE_NUMBER_INT 30 VALUE_STRING !System.JSONException: Unexpected end-of-input: was expecting closing quote for a string value at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "34 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "34 [{_C_a_C_:1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "35 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('#' (code 35)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "35 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('#' (code 35)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "35 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('#' (code 35)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "36 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('$' (code 36)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "36 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('$' (code 36)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "36 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('$' (code 36)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "37 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('%' (code 37)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "37 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('%' (code 37)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "37 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('%' (code 37)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "38 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('&' (code 38)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "38 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('&' (code 38)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "38 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('&' (code 38)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "39 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (''' (code 39)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "39 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (''' (code 39)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "39 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (''' (code 39)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "40 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('(' (code 40)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "40 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('(' (code 40)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "40 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('(' (code 40)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "41 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (')' (code 41)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "41 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (')' (code 41)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "41 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (')' (code 41)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "42 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('*' (code 42)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "42 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('*' (code 42)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "42 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('*' (code 42)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "43 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "43 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('+' (code 43)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "43 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('+' (code 43)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "44 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (',' (code 44)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "44 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (']' (code 93)): expected a value at input location [1,5]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "44 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('}' (code 125)): was expecting double-quote to start field name at input location [1,9]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "45 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-inputNo digit following minus sign at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "45 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('-' (code 45)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "45 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('-' (code 45)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "46 [30_C_] !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "46 [[1_C_]] START_ARRAY !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Decimal point not followed by a digit at input location [1,3]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "46 [{\"a\":1_C_}] START_OBJECT !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "47 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('/' (code 47)): maybe a (non-standard) comment? (not recognized as one since Feature 'ALLOW_COMMENTS' not enabled for parser) at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "47 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('/' (code 47)): maybe a (non-standard) comment? (not recognized as one since Feature 'ALLOW_COMMENTS' not enabled for parser) at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "47 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('/' (code 47)): maybe a (non-standard) comment? (not recognized as one since Feature 'ALLOW_COMMENTS' not enabled for parser) at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "58 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (':' (code 58)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "58 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (':' (code 58)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "58 [{\"a\"_C_1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (':' (code 58)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "59 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "59 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "59 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "60 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('<' (code 60)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "60 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('<' (code 60)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "60 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('<' (code 60)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "61 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('=' (code 61)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "61 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('=' (code 61)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "61 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('=' (code 61)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "62 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('>' (code 62)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "62 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('>' (code 62)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "62 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('>' (code 62)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "63 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('?' (code 63)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "63 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('?' (code 63)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "63 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('?' (code 63)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "64 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('@' (code 64)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "64 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('@' (code 64)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "64 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('@' (code 64)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "65 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('A' (code 65)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "65 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('A' (code 65)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "65 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('A' (code 65)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "66 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('B' (code 66)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "66 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('B' (code 66)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "66 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('B' (code 66)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "67 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('C' (code 67)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "67 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('C' (code 67)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "67 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('C' (code 67)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "68 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('D' (code 68)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "68 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('D' (code 68)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "68 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('D' (code 68)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "69 [30_C_] !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "69 [[1_C_]] START_ARRAY !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Exponent indicator not followed by a digit at input location [1,3]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "69 [{\"a\":1_C_}] START_OBJECT !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Exponent indicator not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "70 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('F' (code 70)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "70 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('F' (code 70)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "70 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('F' (code 70)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "71 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('G' (code 71)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "71 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('G' (code 71)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "71 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('G' (code 71)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "72 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('H' (code 72)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "72 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('H' (code 72)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "72 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('H' (code 72)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "73 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('I' (code 73)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "73 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('I' (code 73)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "73 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('I' (code 73)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "74 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('J' (code 74)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "74 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('J' (code 74)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "74 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('J' (code 74)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "75 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('K' (code 75)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "75 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('K' (code 75)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "75 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('K' (code 75)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "76 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('L' (code 76)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "76 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('L' (code 76)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "76 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('L' (code 76)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "77 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('M' (code 77)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "77 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('M' (code 77)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "77 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('M' (code 77)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "78 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "78 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('N' (code 78)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "78 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('N' (code 78)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "79 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('O' (code 79)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "79 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('O' (code 79)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "79 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('O' (code 79)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "80 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('P' (code 80)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "80 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('P' (code 80)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "80 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('P' (code 80)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "81 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('Q' (code 81)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "81 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('Q' (code 81)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "81 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('Q' (code 81)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "82 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('R' (code 82)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "82 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('R' (code 82)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "82 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('R' (code 82)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "83 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('S' (code 83)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "83 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('S' (code 83)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "83 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('S' (code 83)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "84 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('T' (code 84)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "84 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('T' (code 84)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "84 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('T' (code 84)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "85 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('U' (code 85)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "85 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('U' (code 85)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "85 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('U' (code 85)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "86 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('V' (code 86)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "86 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('V' (code 86)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "86 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('V' (code 86)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "87 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('W' (code 87)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "87 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('W' (code 87)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "87 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('W' (code 87)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "88 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('X' (code 88)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "88 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('X' (code 88)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "88 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('X' (code 88)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "89 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('Y' (code 89)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "89 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('Y' (code 89)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "89 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('Y' (code 89)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "90 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('Z' (code 90)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "90 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('Z' (code 90)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "90 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('Z' (code 90)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "92 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('\\' (code 92)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "92 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('\\' (code 92)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "92 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('\\' (code 92)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "94 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('^' (code 94)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "94 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('^' (code 94)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "94 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('^' (code 94)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "95 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('_' (code 95)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "95 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('_' (code 95)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "95 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('_' (code 95)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "96 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('`' (code 96)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "96 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('`' (code 96)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "96 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('`' (code 96)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "97 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('a' (code 97)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "97 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('a' (code 97)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "97 [{\"_C_\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('a' (code 97)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "98 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('b' (code 98)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "98 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('b' (code 98)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "98 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('b' (code 98)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "99 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('c' (code 99)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "99 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('c' (code 99)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "99 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('c' (code 99)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "100 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('d' (code 100)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "100 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('d' (code 100)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "100 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('d' (code 100)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "101 [30_C_] !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "101 [[1_C_]] START_ARRAY !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Exponent indicator not followed by a digit at input location [1,3]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "101 [{\"a\":1_C_}] START_OBJECT !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Exponent indicator not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "102 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "102 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('f' (code 102)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "102 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('f' (code 102)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "103 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('g' (code 103)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "103 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('g' (code 103)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "103 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('g' (code 103)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "104 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('h' (code 104)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "104 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('h' (code 104)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "104 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('h' (code 104)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "105 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('i' (code 105)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "105 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('i' (code 105)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "105 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('i' (code 105)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "106 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('j' (code 106)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "106 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('j' (code 106)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "106 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('j' (code 106)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "107 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('k' (code 107)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "107 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('k' (code 107)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "107 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('k' (code 107)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "108 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('l' (code 108)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "108 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('l' (code 108)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "108 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('l' (code 108)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "109 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('m' (code 109)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "109 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('m' (code 109)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "109 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('m' (code 109)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "110 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "110 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('n' (code 110)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "110 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('n' (code 110)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "111 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('o' (code 111)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "111 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('o' (code 111)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "111 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('o' (code 111)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "112 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('p' (code 112)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "112 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('p' (code 112)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "112 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('p' (code 112)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "113 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('q' (code 113)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "113 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('q' (code 113)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "113 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('q' (code 113)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "114 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('r' (code 114)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "114 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('r' (code 114)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "114 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('r' (code 114)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "115 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('s' (code 115)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "115 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('s' (code 115)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "115 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('s' (code 115)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "116 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected end-of-input in a value at input location [1,7]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "116 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('t' (code 116)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "116 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('t' (code 116)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "117 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('u' (code 117)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "117 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('u' (code 117)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "117 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('u' (code 117)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "118 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('v' (code 118)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "118 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('v' (code 118)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "118 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('v' (code 118)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "119 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('w' (code 119)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "119 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('w' (code 119)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "119 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('w' (code 119)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "120 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('x' (code 120)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "120 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('x' (code 120)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "120 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('x' (code 120)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "121 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('y' (code 121)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "121 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('y' (code 121)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "121 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('y' (code 121)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "122 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('z' (code 122)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "122 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('z' (code 122)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "122 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('z' (code 122)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "124 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('|' (code 124)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "124 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('|' (code 124)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "124 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('|' (code 124)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "126 [30_C_] VALUE_NUMBER_INT 30 !System.JSONException: Unexpected character ('~' (code 126)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "126 [[1_C_]] START_ARRAY VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('~' (code 126)): was expecting comma to separate ARRAY entries at input location [1,4]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "126 [{\"a\":1_C_}] START_OBJECT FIELD_NAME VALUE_NUMBER_INT 1 !System.JSONException: Unexpected character ('~' (code 126)): was expecting comma to separate OBJECT entries at input location [1,8]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readValueAs [30;67] 30 !System.JSONException: Unexpected character (';' (code 59)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,4]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readValueAs [1.5] 1 null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readValueAs [1.5abc] 1 !System.JSONException: Unexpected character ('a' (code 97)): expected a valid value (number, String, array, object, 'true', 'false' or 'null') at input location [1,5]"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readValueAs [-1.7] -1 null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "readValueAs [[1.5]] !System.JSONException: For input string: \"1.5\" at [line:1, column:2]"
+    }
+  ],
+  "exception": null
+}

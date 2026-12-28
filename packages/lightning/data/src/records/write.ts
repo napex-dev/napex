@@ -59,6 +59,7 @@ function recordOf(ui: Ui, verb: 'create' | 'update', d: SObjectSchema, fields: A
 
 function save(ui: Ui, verb: 'create' | 'update' | 'delete', d: SObjectDescribe, record: ApexObject): string {
   const [result] = saveChecked(saveHost(ui.ctx), { verb: verb === 'create' ? 'insert' : verb, rows: [record], allOrNone: false, entry: 'statement' });
+  if (result!.errors.length > 1 && result!.errors[0]!.added) gap(ui, `${verb}Record refused with several errors a trigger adds`);
   if (result!.errors.length) failWith(ui, d, result!.errors.map((e) => ({ code: e.code, message: e.message, fields: e.fields })));
   return result!.id!;
 }

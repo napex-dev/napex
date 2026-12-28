@@ -2,7 +2,7 @@
 
 import { ApexException, type NativeContext, type Value } from '@napex/apex-model';
 
-import { failAtEnd, failChar, failInString, failOpen as failEnd, failPlus, failValue, jsonError, numberEnd, startsWord, unrecorded, wordEnd } from './json-errors.ts';
+import { failAfterNumber, failAtEnd, failChar, failInString, failOpen as failEnd, failPlus, failValue, jsonError, numberEnd, recordedAfterNumber, startsWord, unrecorded, wordEnd } from './json-errors.ts';
 import { isDigit, SIMPLE_ESCAPES } from './json-chars.ts';
 import { type Node } from './json-node.ts';
 
@@ -79,6 +79,7 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
           continue;
         }
         if (src[i] === '}') return i++, rd.depth--, open.pop(), node;
+        if (i === numberEnded) return failAfterNumber(rd, i, 'OBJECT');
         return failChar(rd, i, ': was expecting comma to separate OBJECT entries');
       }
     }
@@ -103,6 +104,7 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
           continue;
         }
         if (src[i] === ']') return i++, rd.depth--, open.pop(), node;
+        if (i === numberEnded) return failAfterNumber(rd, i, 'ARRAY');
         return failChar(rd, i, ': was expecting comma to separate ARRAY entries');
       }
     }
@@ -151,7 +153,9 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
   ws();
   if (i >= src.length) throw jsonError(`${forType ? 'No' : 'no'} content to map to Object due to end of input`);
   try {
-    return value();
+    const root = value();
+    if (i === numberEnded && i < src.length && !recordedAfterNumber(src[i]!)) unrecorded(rd, 'text running on after a number');
+    return root;
   } catch (e) {
     if (!forType || !(e instanceof ApexException) || open.length === 0) throw e;
     open.forEach((node, k) => {

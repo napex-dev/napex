@@ -1,0 +1,738 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== mixed"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 22 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 2 Column: 9 text true name false ws false [a]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 4 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 6 text true name false ws false [x]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 10 text true name false ws false [&]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 12 text true name false ws false [y]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 3 Column: 19 text true name false ws false [c]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 21 text true name false ws false [z]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 3 Column: 27 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 29 text true name false ws false [w]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 41 text true name false ws true [ ]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 43 text true name false ws false [v]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 47 text true name false ws false [A]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 51 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 4 Column: 9 text true name false ws false [e]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== doctype"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 22 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "DTD Line: 2 Column: 31 text true name false ws false [<!DOCTYPE a [<!ENTITY t \"T\">]>]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 4 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 6 text true name false ws false [1]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 9 text true name false ws false [T2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 12 text true name false ws false [T]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 16 text true name false ws false [T]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 19 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 19 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 24 text true name false ws false [T]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 26 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== multi line"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 1 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 2 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 4 Column: 6 text true name false ws false [two\\nlines]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 5 Column: 2 text true name false ws true [\\n]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 6 Column: 3 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 6 Column: 3 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 7 Column: 2 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== empty entity and crlf attribute"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 1 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 4 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 text true name false ws false []]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== brackets"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 1 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 9 text true name false ws false [a]b]]]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 11 text true name false ws false [c]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 14 text true name false ws false [<]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 15 text true name false ws false []]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 19 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== space after root name"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 1 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 5 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 10 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== coalescing mixed"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 22 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 2 Column: 9 text true name false ws false [a]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 4 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 15 text true name false ws false [x&y]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 3 Column: 19 text true name false ws false [c]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 22 text true name false ws false [z]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 3 Column: 27 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 49 text true name false ws false [w vA]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 51 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 4 Column: 9 text true name false ws false [e]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== coalescing doctype"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 22 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "DTD Line: 2 Column: 31 text true name false ws false [<!DOCTYPE a [<!ENTITY t \"T\">]>]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 4 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 16 text true name false ws false [1T2TT]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 19 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 19 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 24 text true name false ws false [T]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 26 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== long"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 1 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 20009 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 27709 text true name false ws false 7700"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 47716 text true name false ws false 20000"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 67728 text true name false ws false 20000"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 75428 text true name false ws false 7700"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 75432 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "System.XmlStreamReader[Size=20008, XML='<a>\nabcdefghijabcdefghijabcdefghijabcdefghijabc...']"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "System.XmlStreamReader[Size=0, XML='']"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6 text true name false ws false [x]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6 text true name false ws false [x]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== switched late"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6 text true name false ws false [x]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 18 text true name false ws false [y]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 20 text true name false ws false [z]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 36 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 38 text true name false ws false [m]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 42 text true name false ws false [&]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 45 text true name false ws false [n]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 49 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 53 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "START_ELEMENT [][p:a]null"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "count 0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "uri0 null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "uri p nullnull[http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "value [1]nullnull"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "START_ELEMENT [][b]null"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "count 0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "uri0 null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "uri p nullnull[http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "value nullnullnull"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "END_ELEMENT [][b]null"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "count 0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "uri0 null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "uri p nullnull[http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "END_ELEMENT [][p:a]null"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "count 0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "uri0 null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "uri p nullnull[http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT nullnullnull"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current event state is END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "uri p nullnull[http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "== unaware unbound and repeated"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT Line: 1 Column: 1 text false name false ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 15 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 15 text false name true ws false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1 text false name false ws false"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "value [1]"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "past null false END_DOCUMENT"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "past null false END_DOCUMENT"
+    }
+  ],
+  "exception": null
+}

@@ -3,6 +3,7 @@ import { holdsNaN, uncatchableException, ApexException, NotImplementedError, boo
 
 import { charsOf, stringOfChars } from './string-chars.ts';
 import { fillFormatPattern } from './string-format.ts';
+import { checkCase } from '../regex/regex-case.ts';
 import { replaceMatches, translate } from '../regex/regex.ts';
 import { lowerCase, swapCase, upperCase } from './string-case.ts';
 import { indexOfAny, indexOfAnyBut, indexOfDifference, indexOfIgnoreCase, lastIndexOfIgnoreCase, levenshteinDistance } from './string-search.ts';
@@ -64,14 +65,15 @@ function center(t: string, size: number, pad: string): string {
   return gap <= 0 ? t : t.padStart(t.length + Math.floor(gap / 2), pad || ' ').padEnd(size, pad || ' ');
 }
 
-function regex(ctx: NativeContext, pattern: string, flags = 'g'): RegExp {
+function regex(ctx: NativeContext, pattern: string, input: string, flags = 'g'): RegExp {
   const t = translate(ctx.loc, pattern);
+  checkCase(ctx.loc, t, input);
   return new RegExp(t.source, t.flags + flags);
 }
 
 function split(ctx: NativeContext, text: string, pattern: string, limit: number): string[] {
   if (text === '') return [''];
-  const re = regex(ctx, pattern);
+  const re = regex(ctx, pattern, text);
   const parts: string[] = [];
   let last = 0;
   for (const m of text.matchAll(re)) {

@@ -12,7 +12,7 @@
 
 import { NotImplementedError, findField, string, type Value } from '@napex/apex-model';
 import type { CreatedFields } from '../order-of-execution/types.ts';
-import { addedError } from '../order-of-execution/fire.ts';
+import { addedErrors } from '../order-of-execution/fire.ts';
 import { failRow } from '../order-of-execution/refusal.ts';
 import { sobject } from '../order-of-execution/rows.ts';
 import { STANDARD, type PlatformFamily } from '../order-of-execution/save-plan.ts';
@@ -42,7 +42,7 @@ const LETTERHEAD = { code: 'FIELD_INTEGRITY_EXCEPTION', message: 'The task you a
 
 const fillTemplate: Phase = (at: Attempt) => {
   for (const row of liveRows(at)) {
-    if (!row.incoming || addedError(row.incoming)) continue;
+    if (!row.incoming || addedErrors(row.incoming, row.kind)) continue;
     const type = textOf(row, 'TemplateType');
     if (type === 'html' && textOf(row, 'BrandTemplateId') === null) {
       failRow(at, row, [LETTERHEAD]);

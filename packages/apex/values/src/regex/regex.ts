@@ -11,7 +11,8 @@ import {
   required,
 } from '@napex/apex-model';
 import { newState, resetState, search, setRegion, type MatcherState } from './regex-matcher.ts';
-import { checkCase, matchesOf, regexFor, replaceMatches, type Hit } from './regex-replace.ts';
+import { checkCase } from './regex-case.ts';
+import { matchesOf, regexFor, replaceMatches, type Hit } from './regex-replace.ts';
 import { translate, type Translated } from './regex-translate.ts';
 
 export { replaceMatches, translate };

@@ -47,6 +47,7 @@ The ticket and this file are enough to start. Open the rest when its case comes 
 
 - **Building a change:** `docs/agents/recipes.md`, only "Every change" and the one section for your change (`grep -n '^## '` lists them). It names the files to touch, so read it before searching the code.
 - **Changing an existing function:** `grep -rn "<function or file>" docs/explanation/design`, then the section that matches.
+- **Why code looks odd:** the same grep in `docs/agents/adr`. Record a new oddity under "In the code" of the record it belongs to.
 - **An unfamiliar project word:** grep it in `docs/agents/glossary.md`.
 - **The map above is not enough:** `docs/agents/architecture.md` says what each package owns.
 - **Creating or linking issues:** they live in napex-dev/napex, through `gh`. One issue is one fix, with a type, an area and a state label; there are no parent issues and no sub-issues, and only a `Spec:` issue holds several fixes. The rules and commands are in `docs/agents/issue-tracker.md`, labels in `docs/agents/triage-labels.md`.

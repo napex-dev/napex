@@ -21,4 +21,4 @@ These pages describe the present, so edit them in the pull request that changes 
 
 Code points here by page: `docs/explanation/design/saves.md`.
 
-These pages replaced 60 numbered decision records in December 2026. The records are in the history: `git show v0.1.1:docs/adr/README.md`. A number such as `#123` in the code or in a conformance case from before the repository was public refers to the private repository where Napex was first developed.
+These pages replaced 60 numbered decision records in December 2026. The records are in the history: `git show v0.1.1:docs/adr/README.md`. A number such as `#123` in the code, a conformance case or a decision record from version 0.4.0 or before, or from the move to this repository right after it, refers to the archived private repository where Napex was first developed.

@@ -24,6 +24,10 @@ In `System.runAs`, a user gets a record from any of these:
 
 Criteria-based sharing rules give nothing in a test. The org behaves the same.
 
+## Who sees a file
+
+A file does not follow the list above. In `System.runAs`, a user reads it as its owner, through a `ContentDocumentLink` to themselves, the organization or a record they see, or with View All Data. Only the owner and Modify All Data delete it.
+
 ## Objects and fields
 
 Access comes from the user's profile, permission sets and permission set groups, less what a muting permission set takes away.
@@ -33,6 +37,7 @@ Access comes from the user's profile, permission sets and permission set groups,
 ## What raises a Gap
 
 - Account, opportunity and case teams.
+- A file shared with a group or a library, and `UserRecordAccess` of a file.
 - Territories, external users and `externalSharingModel`.
 - The permissions of the Read Only profile.
 - The owner share row of a standard object with a private or read default, other than Account, Lead, Case and Opportunity.

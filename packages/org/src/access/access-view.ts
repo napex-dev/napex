@@ -1,11 +1,12 @@
 // The access view: the one module callers ask what the running user may do — held sets, object and field permissions, custom permissions, Apex classes, record visibility, record types and what a save is refused for (docs/explanation/design/access.md).
 
-import type { FieldDescribe, SObjectDescribe } from '@napex/apex-model';
+import { NotImplementedError, type ApexObject, type FieldDescribe, type SObjectDescribe } from '@napex/apex-model';
 import { securityEnforced, systemByVersion, systemMode, type Caller } from './access-mode.ts';
 import { canField, canObject, grantsEvent, permits, restrictionOf, type FieldOp, type ObjectOp, type Restriction } from './permissions/object-and-field-access.ts';
 import { reachesClass } from './permissions/class-access.ts';
 import { grantsCustomPermission } from './permissions/custom-permissions.ts';
 import { heldBy, type Held } from './permissions/held-sets.ts';
+import { withFileRefusals } from './permissions/file-refusals.ts';
 import { fieldsAheadOf, saveCheckOf, type Refusal, type Saving, type Upserting } from './permissions/save-refusals.ts';
 import { Visibility, type RecordGrants } from './sharing/sharing.ts';
 import { recordTypesFor } from './permissions/user-record-types.ts';
@@ -32,7 +33,7 @@ export class AccessView {
   private ownRecords(): Visibility | null {
     if (this.visibility !== undefined) return this.visibility;
     const { profile } = this.mine();
-    return (this.visibility = profile && profile.name !== 'System Administrator' ? new Visibility(this.run, this.caller.loc, this.mine()) : null);
+    return (this.visibility = profile && profile.name !== 'System Administrator' ? new Visibility(this.run, this.caller.loc, this.mine(), (d) => permits(this.run, this.caller.loc, this.restrictionNow(), d, 'read')) : null);
   }
 
   private records(): Visibility | null {
@@ -113,12 +114,26 @@ export class AccessView {
     return sees.grants(recordId, (d, op) => permits(this.run, this.caller.loc, this.restrictionNow(), d, op));
   }
 
+  publishRefusal(location: string): Refusal | undefined {
+    const mine = runningUserId(this.run);
+    const toUser = location.startsWith('005');
+    if (toUser && location.slice(0, 15) !== mine.slice(0, 15)) return { code: 'INVALID_ID_FIELD', message: 'You must specify a FirstPublishLocation where you have publish permission.', fields: ['FirstPublishLocationId'] };
+    if (toUser || !this.ownRecords() || this.recordAccess(location).read) return undefined;
+    if (!this.enforcedOnSave()) throw new NotImplementedError('a file published in system mode to a record the user may not read', this.caller.loc);
+    return { code: 'INVALID_CROSS_REFERENCE_KEY', message: 'invalid cross reference id', fields: [] };
+  }
+
   private saveChecking() {
     return { run: this.run, caller: this.caller, mine: this.mine, canObject: (d: SObjectDescribe, op: ObjectOp) => this.canObject(d, op), canField: (d: SObjectDescribe, f: FieldDescribe, op: 'read' | 'edit') => this.canField(d, f, op) };
   }
 
   saveCheck(saving: Saving): ReturnType<typeof saveCheckOf> {
     return saveCheckOf(this.saveChecking(), saving, this.enforcedOnSave(), saving.verb === 'insert' ? null : this.records());
+  }
+
+  fileCheck(rows: ApexObject[], verb: string, allOrNone: boolean, check: ((row: ApexObject) => Refusal | undefined) | undefined): ((row: ApexObject) => Refusal | undefined) | undefined {
+    const saving = { run: this.run, loc: this.caller.loc, records: this.records(), userMode: this.enforcedOnSave() };
+    return withFileRefusals(saving, rows, verb, allOrNone, check);
   }
 
   fieldsAhead(upsert: Upserting, allOrNone: boolean): { index: number; refusal: Refusal } | undefined {

@@ -1,5 +1,6 @@
 // Order of execution, phase custom validation: the errors a trigger added to a row, then the validation rules, the required fields and the save path's own checks, on the record the before triggers left.
 
+import { NotImplementedError, isPlatformEvent } from '@napex/apex-model';
 import { checkedOrg } from '../checks/checked-org.ts';
 import { fieldErrors, truncateText } from '../checks/field-checks.ts';
 import { canonicalMultiPicklists } from '../order-of-execution/picklist-values.ts';
@@ -7,7 +8,7 @@ import { lookupFilterRefusals } from '../checks/lookup-filter.ts';
 import { customValidationErrors } from '../checks/save-checks.ts';
 import type { SaveCheck } from '../checks/checked.ts';
 import { restrictedDeleteRefusal } from '../order-of-execution/delete-relations.ts';
-import { addedError } from '../order-of-execution/fire.ts';
+import { addedErrors } from '../order-of-execution/fire.ts';
 import { failRow } from '../order-of-execution/refusal.ts';
 import { ownFields, sobject } from '../order-of-execution/rows.ts';
 import { liveRows, type Attempt, type AttemptRow, type Phase } from '../order-of-execution/types.ts';
@@ -22,9 +23,10 @@ export const customValidation: Phase = (at) => {
   at.checked = liveRows(at);
   for (const row of at.checked) {
     if (row.kind === 'undelete') continue;
-    const added = addedError(row.incoming ?? row.outgoing);
+    const added = addedErrors(row.incoming ?? row.outgoing, row.kind);
     if (added) {
-      failRow(at, row, [added]);
+      if (isPlatformEvent(at.describe) && added.length > 1) throw new NotImplementedError('publishing a platform event that holds several errors', at.host.loc);
+      failRow(at, row, added);
       continue;
     }
     if (!row.incoming) continue;

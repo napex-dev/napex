@@ -1,4 +1,4 @@
-// Jackson's error messages for malformed JSON text (cases json/024-028): what it says, and where it says it was.
+// Jackson's error messages for malformed JSON text (cases json/024-028, 154-155): what it says, and where it says it was.
 
 import { ApexException, NotImplementedError, type NativeContext } from '@napex/apex-model';
 import { isIdentifier } from './json-chars.ts';
@@ -10,6 +10,35 @@ const VALUE_EXPECTED = "expected a valid value (number, String, array, object, '
 const WORDS: Record<string, string> = { t: 'true', f: 'false', n: 'null', N: 'NaN' };
 
 const codeOf = (c: string) => `'${c}' (code ${c.codePointAt(0)})`;
+
+export const recordedAfterNumber = (c: string) => c.charCodeAt(0) < 127 || (c.charCodeAt(0) >= 160 && c.charCodeAt(0) <= 255);
+
+export function separatorFault(c: string): string | undefined {
+  if (c < ' ') return `Illegal character ((CTRL-CHAR, code ${c.charCodeAt(0)})): only regular white space (\\r, \\n, \\t) is allowed between tokens`;
+  if (c === '/') return `Unexpected character (${codeOf(c)}): maybe a (non-standard) comment? (not recognized as one since Feature 'ALLOW_COMMENTS' not enabled for parser)`;
+  return undefined;
+}
+
+export function fractionFault(src: string, at: number, part: 'point' | 'exponent'): string | undefined {
+  const named = part === 'point' ? 'Decimal point' : 'Exponent indicator';
+  const c = src[at];
+  if (c === undefined) return part === 'point' ? `Unexpected character (${codeOf('.')}) in numeric value: ${named} not followed by a digit` : 'Unexpected end-of-inputexpected a digit for number exponent';
+  if (c < ' ' || c > '~' || c === '[' || (part === 'exponent' && (src[at - 1] === '+' || src[at - 1] === '-'))) return undefined;
+  return `Unexpected character (${codeOf(c)}) in numeric value: ${named} not followed by a digit`;
+}
+
+export function failAfterNumber(rd: Reading, at: number, kind: 'OBJECT' | 'ARRAY'): never {
+  const c = rd.src[at]!;
+  if (!recordedAfterNumber(c)) unrecorded(rd, 'text running on after a number');
+  const fault = separatorFault(c);
+  if (fault !== undefined) return failAt(rd, fault, at + 2);
+  const close = kind === 'ARRAY' ? ']' : '}';
+  const mismatched = c === (kind === 'ARRAY' ? '}' : ']');
+  if (c !== '[' && !mismatched) return failChar(rd, at, `: was expecting comma to separate ${kind} entries`);
+  if (rd.src.includes('\n')) unrecorded(rd, 'the location of an error in text of several lines');
+  const found = mismatched ? `Unexpected close marker '${c}': expected '${close}' (for ${kind} starting at ` : "Unexpected character ('";
+  throw jsonError(`${found}[line:1, column:${at + 2}]`);
+}
 
 export interface Reading {
   ctx: NativeContext;
@@ -75,13 +104,17 @@ export const startsWord = (c: string) => WORDS[c] !== undefined;
 
 export function numberEnd(rd: Reading, start: number): number {
   const { src } = rd;
+  const fraction = (at: number, part: 'point' | 'exponent'): never => {
+    const fault = fractionFault(src, at, part);
+    const atEnd = at >= src.length;
+    if (fault === undefined || (atEnd && rd.depth > 0)) return unrecorded(rd, part === 'point' ? 'a decimal point without a digit' : 'an exponent without a digit');
+    return atEnd ? failAtEnd(rd, fault) : failAt(rd, fault, start + 2);
+  };
   return scanNumber(src, start, {
     minusWithoutDigit: () => unrecorded(rd, 'a minus sign without a digit'),
     leadingZero: (_, afterMinus) => (afterMinus ? unrecorded(rd, 'a leading zero after a minus sign') : failAt(rd, 'Invalid numeric value: Leading zeroes not allowed', start + 2)),
-    pointWithoutDigit: (i, atEnd) =>
-      atEnd ? unrecorded(rd, 'a decimal point at the end of the text') : failAt(rd, `Unexpected character (${codeOf(src[i]!)}) in numeric value: Decimal point not followed by a digit`, start + 2),
-    exponentWithoutDigit: () => unrecorded(rd, 'an exponent without a digit'),
-    trailingText: () => unrecorded(rd, 'text running on after a number'),
+    pointWithoutDigit: (i) => fraction(i, 'point'),
+    exponentWithoutDigit: (i) => fraction(i, 'exponent'),
   }).end;
 }
 

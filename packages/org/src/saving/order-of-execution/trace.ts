@@ -1,7 +1,7 @@
 // The trace of a save: one line a step, indented by how deep among saves it is (`--trace`, docs/explanation/design/saves.md).
 
 import type { SaveHost } from '../save-host.ts';
-import { addedError } from './fire.ts';
+import { addedErrors } from './fire.ts';
 import type { Attempt, AttemptRow, RowError } from './types.ts';
 
 const why = (e: RowError): string => `${e.code}: ${e.message}${e.fields.length ? ` [${e.fields.join(', ')}]` : ''}`;
@@ -14,7 +14,7 @@ export function traceRefused(host: SaveHost, object: string, kind: string, step:
   traceSave(host, object, kind, `${step}: row ${index} refused: ${errors.map(why).join('; ')}`);
 }
 
-const added = (row: AttemptRow): RowError | null => addedError(row.incoming ?? row.outgoing);
+const added = (row: AttemptRow): RowError[] | null => addedErrors(row.incoming ?? row.outgoing, row.kind);
 
 export function tracedPhase(at: Attempt, name: string, run: () => void): void {
   const { host, describe } = at;
@@ -27,8 +27,7 @@ export function tracedPhase(at: Attempt, name: string, run: () => void): void {
   run();
   for (const r of at.rows) {
     if (before.has(r.index) || marked.has(r.index)) continue;
-    const late = added(r);
-    const errors = at.errors.get(r.index) ?? (late && [late]);
+    const errors = at.errors.get(r.index) ?? added(r);
     if (errors) traceRefused(host, describe.name, kind, name, r.index, errors);
   }
 }

@@ -40,6 +40,7 @@ import {
 import type { ParserRuleContext } from 'antlr4';
 import * as A from '../ast.ts';
 import { Mapper, listOf, unescapeString } from './mapper.ts';
+import { arrayDepth } from './array-creator.ts';
 import { mapTypeRef } from './type-ref.ts';
 import { textBlockValue } from './text-block.ts';
 import { mapSoql } from './soql.ts';
@@ -191,7 +192,8 @@ function mapNewExpr(mp: Mapper, creator: CreatorContext, ctx: ParserRuleContext)
   }
   const array = creator.arrayCreatorRest();
   if (array) {
-    const type = listOf(named, named.loc);
+    let type = listOf(named, named.loc);
+    for (let i = arrayDepth(mp, array); i > 0; i--) type = listOf(type, named.loc);
     const size = array.expression();
     if (size) return { ...base, type, init: { kind: 'Size', size: mapExpr(mp, size) } };
     return { ...base, type, init: { kind: 'Elements', values: mapArgs(mp, array.arrayInitializer()) } };

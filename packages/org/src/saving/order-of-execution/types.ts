@@ -29,6 +29,7 @@ export type { TriggerOp };
 export interface RowError extends FieldError {
   duplicate?: DuplicateFound;
   chain?: TriggerChain;
+  added?: true;
 }
 
 export interface RowResult {
@@ -78,7 +79,8 @@ export interface AttemptRow {
   id: string | null;
   kind: TriggerOp;
   prior?: StoredRecord;
-  filled?: Map<string, { name: string; value: Value }>;
+  filled?: CreatedFields;
+  shown?: CreatedFields;
   incoming?: ApexObject;
   outgoing?: ApexObject;
   reserved?: string;

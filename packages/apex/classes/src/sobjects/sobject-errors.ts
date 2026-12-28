@@ -62,8 +62,12 @@ export function errorFieldNamed(self: Value, name: Value): string | null {
 
 export const hasErrors = (self: Value): Value => boolean((stateOf(self).errors?.length ?? 0) > 0);
 
-export const getErrors = (ctx: NativeContext, self: Value): Value =>
-  ctx.listOf('Database.Error', (stateOf(self).errors ?? []).map((e) => errorValue(ctx, { code: 'FIELD_CUSTOM_VALIDATION_EXCEPTION', message: e.message, fields: e.fields })));
+const fieldKey = (e: { fields: string[] }): string => (e.fields[0] ?? '').toLowerCase();
+
+export const getErrors = (ctx: NativeContext, self: Value): Value => {
+  const byField = [...(stateOf(self).errors ?? [])].sort((a, b) => fieldKey(a).localeCompare(fieldKey(b)));
+  return ctx.listOf('Database.Error', byField.map((e) => errorValue(ctx, { code: 'FIELD_CUSTOM_VALIDATION_EXCEPTION', message: e.message, fields: e.fields })));
+};
 
 function lookup(s: SObjectState, name: Value): FieldDescribe {
   const token = name?.t === 'Ref' ? sobjectFieldOf(name.v) : undefined;

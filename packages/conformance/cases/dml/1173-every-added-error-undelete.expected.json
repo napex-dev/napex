@@ -1,0 +1,303 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete fine held 0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete mixed held 6"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m4 record a ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m2 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m6 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m3 site (Site)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m1 website (Website)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete records held 1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held r9 first ()"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete fine held 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "success true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | m1 website | (Website)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | m6 phone second | (Website)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | m4 record a | (Website)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | m3 site | (Website)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | m7 number | (Website)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | m2 fax | (Website)"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | ()"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | ()"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | r9 first | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete fine held 0"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete mixed held 6"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m4 record a ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m2 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m6 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m3 site (Site)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m1 website (Website)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after undelete records held 1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held r9 first ()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Undelete failed. First exception on row 1 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, m1 website: [Website]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "numDml 3"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "1 | m1 website | (Website)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "2 | x1 record | ()"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "3 | r9 first | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "m2 fax (Website)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    }
+  ],
+  "exception": null
+}

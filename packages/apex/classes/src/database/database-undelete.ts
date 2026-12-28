@@ -1,9 +1,9 @@
-// Database.undelete and Database.UndeleteResult (case soql/129).
+// Database.undelete and Database.UndeleteResult (cases soql/129, dml/1169, async/043).
 
 import { saveHost } from '../apex-host/index.ts';
-import { RESULT_MEMBERS, resultJson, resultValue } from './database-results.ts';
-import { NotImplementedError, defineNativeClasses, nullPointer, sobjectOf, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
-import { undelete } from '@napex/org/saving';
+import { RESULT_MEMBERS, result, resultJson, resultValue, succeeded } from './database-results.ts';
+import { NotImplementedError, defineNativeClasses, nullPointer, sobjectOf, string, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
+import { undelete, type RowResult } from '@napex/org/saving';
 import { accessFlag, withAccessLevels } from './access-level.ts';
 import { allOrNone, asSObjectsOf } from './dml-call.ts';
 
@@ -25,8 +25,9 @@ export function undeleteTargets(ctx: NativeContext, v: Value | undefined): (stri
 export const undeleteClasses = defineNativeClasses({
   name: 'apex-classes/undelete',
   register(r) {
-    const one = (ctx: NativeContext, v: Value | undefined, all = true) => resultValue(ctx, 'UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all, asSObjectsOf(v ?? null))[0]!);
-    const many = (ctx: NativeContext, v: Value | undefined, all = true) => ctx.listOf('Database.UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all, asSObjectsOf(v ?? null)).map((res) => resultValue(ctx, 'UndeleteResult', res)));
+    const resultOf = (ctx: NativeContext, row: RowResult) => resultValue(ctx, 'UndeleteResult', { ...row, errorsAbsent: !row.errors.length });
+    const one = (ctx: NativeContext, v: Value | undefined, all = true) => resultOf(ctx, undelete(saveHost(ctx), undeleteTargets(ctx, v), all, asSObjectsOf(v ?? null))[0]!);
+    const many = (ctx: NativeContext, v: Value | undefined, all = true) => ctx.listOf('Database.UndeleteResult', undelete(saveHost(ctx), undeleteTargets(ctx, v), all, asSObjectsOf(v ?? null)).map((row) => resultOf(ctx, row)));
     r.defineClass('Database', {
       statics: withAccessLevels({
         undelete: [
@@ -43,6 +44,21 @@ export const undeleteClasses = defineNativeClasses({
       }),
     });
     r.defineClass('UndeleteResult', {
-      notSerializable: 'unrecorded', namespace: 'Database', json: resultJson, instance: RESULT_MEMBERS });
+      namespace: 'Database',
+      notSerializable: { inSetsAndMaps: true },
+      json: resultJson,
+      instance: {
+        ...RESULT_MEMBERS,
+        toString: {
+          params: [],
+          returns: 'String',
+          impl: (ctx: NativeContext, self: Value) => {
+            const res = result(self).result;
+            if (!succeeded(res)) throw new NotImplementedError('the text of a failed Database.UndeleteResult', ctx.loc);
+            return string(`Database.UndeleteResult[getErrors=null;getId=${res.id};isSuccess=true;]`);
+          },
+        },
+      },
+    });
   },
 });

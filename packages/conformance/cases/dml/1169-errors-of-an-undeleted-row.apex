@@ -1,0 +1,84 @@
+// getErrors() of a successful result: an UndeleteResult in each form of the call, beside SaveResult, UpsertResult and DeleteResult. The JSON and debug text of an UndeleteResult.
+List<Account> rows = new List<Account>();
+for (Integer i = 0; i < 28; i++) { rows.add(new Account(Name = 'Sb_Und ' + i)); }
+insert rows;
+delete rows;
+Database.UndeleteResult r0 = Database.undelete(rows[0]);
+System.debug('undelete record ' + r0.isSuccess() + ' ' + r0.getErrors());
+Database.UndeleteResult r1 = Database.undelete(rows[1], true);
+System.debug('undelete record allOrNone ' + r1.isSuccess() + ' ' + r1.getErrors());
+Database.UndeleteResult r2 = Database.undelete(rows[2], false);
+System.debug('undelete record partial ' + r2.isSuccess() + ' ' + r2.getErrors());
+Database.UndeleteResult r5 = Database.undelete(rows[5], true, AccessLevel.USER_MODE);
+System.debug('undelete record user allOrNone ' + r5.isSuccess() + ' ' + r5.getErrors());
+Database.UndeleteResult r6 = Database.undelete(rows[6], false, AccessLevel.USER_MODE);
+System.debug('undelete record user partial ' + r6.isSuccess() + ' ' + r6.getErrors());
+Database.UndeleteResult r7 = Database.undelete(rows[7].Id);
+System.debug('undelete id ' + r7.isSuccess() + ' ' + r7.getErrors());
+Database.UndeleteResult r8 = Database.undelete(rows[8].Id, true);
+System.debug('undelete id allOrNone ' + r8.isSuccess() + ' ' + r8.getErrors());
+Database.UndeleteResult r9 = Database.undelete(rows[9].Id, false);
+System.debug('undelete id partial ' + r9.isSuccess() + ' ' + r9.getErrors());
+Database.UndeleteResult r12 = Database.undelete(rows[12].Id, true, AccessLevel.USER_MODE);
+System.debug('undelete id user allOrNone ' + r12.isSuccess() + ' ' + r12.getErrors());
+Database.UndeleteResult r13 = Database.undelete(rows[13].Id, false, AccessLevel.USER_MODE);
+System.debug('undelete id user partial ' + r13.isSuccess() + ' ' + r13.getErrors());
+Database.UndeleteResult r14 = Database.undelete(new List<Account>{ rows[14] })[0];
+System.debug('undelete records ' + r14.isSuccess() + ' ' + r14.getErrors());
+Database.UndeleteResult r15 = Database.undelete(new List<Account>{ rows[15] }, true)[0];
+System.debug('undelete records allOrNone ' + r15.isSuccess() + ' ' + r15.getErrors());
+Database.UndeleteResult r16 = Database.undelete(new List<Account>{ rows[16] }, false)[0];
+System.debug('undelete records partial ' + r16.isSuccess() + ' ' + r16.getErrors());
+Database.UndeleteResult r19 = Database.undelete(new List<Account>{ rows[19] }, true, AccessLevel.USER_MODE)[0];
+System.debug('undelete records user allOrNone ' + r19.isSuccess() + ' ' + r19.getErrors());
+Database.UndeleteResult r20 = Database.undelete(new List<Account>{ rows[20] }, false, AccessLevel.USER_MODE)[0];
+System.debug('undelete records user partial ' + r20.isSuccess() + ' ' + r20.getErrors());
+Database.UndeleteResult r21 = Database.undelete(new List<Id>{ rows[21].Id })[0];
+System.debug('undelete ids ' + r21.isSuccess() + ' ' + r21.getErrors());
+Database.UndeleteResult r22 = Database.undelete(new List<Id>{ rows[22].Id }, true)[0];
+System.debug('undelete ids allOrNone ' + r22.isSuccess() + ' ' + r22.getErrors());
+Database.UndeleteResult r23 = Database.undelete(new List<Id>{ rows[23].Id }, false)[0];
+System.debug('undelete ids partial ' + r23.isSuccess() + ' ' + r23.getErrors());
+Database.UndeleteResult r26 = Database.undelete(new List<Id>{ rows[26].Id }, true, AccessLevel.USER_MODE)[0];
+System.debug('undelete ids user allOrNone ' + r26.isSuccess() + ' ' + r26.getErrors());
+Database.UndeleteResult r27 = Database.undelete(new List<Id>{ rows[27].Id }, false, AccessLevel.USER_MODE)[0];
+System.debug('undelete ids user partial ' + r27.isSuccess() + ' ' + r27.getErrors());
+System.debug(r0.getErrors() == null);
+try {
+    for (Database.Error e : r0.getErrors()) {
+        System.debug(e);
+    }
+    System.debug('looped');
+} catch (Exception e) {
+    System.debug(e.getTypeName() + ' ' + e.getMessage());
+}
+System.debug(JSON.serialize(r0));
+System.debug(r0);
+System.debug(String.valueOf(r0));
+delete new List<Account>{ rows[0], rows[1] };
+List<Database.UndeleteResult> both = Database.undelete(new List<Account>{ rows[0], rows[1] });
+System.debug(JSON.serialize(both));
+System.debug(both);
+Database.UndeleteResult read = (Database.UndeleteResult) JSON.deserialize(JSON.serialize(r0), Database.UndeleteResult.class);
+System.debug(read.getErrors());
+Account oneuserallOrNone = new Account(Name = 'Sb_Und one userallOrNone');
+System.debug('insert user allOrNone ' + Database.insert(oneuserallOrNone, true, AccessLevel.USER_MODE).getErrors());
+System.debug('update user allOrNone ' + Database.update(oneuserallOrNone, true, AccessLevel.USER_MODE).getErrors());
+System.debug('upsert update user allOrNone ' + Database.upsert(oneuserallOrNone, true, AccessLevel.USER_MODE).getErrors());
+System.debug('upsert insert user allOrNone ' + Database.upsert(new Account(Name = 'Sb_Und up userallOrNone'), true, AccessLevel.USER_MODE).getErrors());
+System.debug('delete user allOrNone ' + Database.delete(oneuserallOrNone, true, AccessLevel.USER_MODE).getErrors());
+Account oneuserpartial = new Account(Name = 'Sb_Und one userpartial');
+System.debug('insert user partial ' + Database.insert(oneuserpartial, false, AccessLevel.USER_MODE).getErrors());
+System.debug('update user partial ' + Database.update(oneuserpartial, false, AccessLevel.USER_MODE).getErrors());
+System.debug('upsert update user partial ' + Database.upsert(oneuserpartial, false, AccessLevel.USER_MODE).getErrors());
+System.debug('upsert insert user partial ' + Database.upsert(new Account(Name = 'Sb_Und up userpartial'), false, AccessLevel.USER_MODE).getErrors());
+System.debug('delete user partial ' + Database.delete(oneuserpartial, false, AccessLevel.USER_MODE).getErrors());
+Account plain = new Account(Name = 'Sb_Und plain');
+System.debug('insert ' + Database.insert(plain).getErrors());
+System.debug('upsert ' + Database.upsert(plain).getErrors());
+System.debug('delete ' + Database.delete(plain).getErrors());
+List<Account> listed = new List<Account>{ new Account(Name = 'Sb_Und listed') };
+System.debug('insert list ' + Database.insert(listed)[0].getErrors());
+System.debug('upsert list ' + Database.upsert(listed)[0].getErrors());
+System.debug('delete list ' + Database.delete(listed)[0].getErrors());
+delete [SELECT Id FROM Account WHERE Name LIKE 'Sb_Und%'];

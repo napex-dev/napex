@@ -1,0 +1,508 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a\\r\\nb</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 2 [a\\nb]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 6"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a\\r\\nb</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 4 [a\\nb]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 6"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>\\r\\nab</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 [\\nab]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>\\r\\nab</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 [\\nab]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>ab\\r\\n</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 1 [ab\\n]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>ab\\r\\n</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 3 [ab\\n]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a\\r\\n\\r\\nb\\r\\nc</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 2 [a\\n\\nb]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 4 Column: 4 [\\nc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 4 Column: 6"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a\\r\\n\\r\\nb\\r\\nc</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 4 Column: 4 [a\\n\\nb\\nc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 4 Column: 6"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a\\rb\\rc\\rd</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 1 [a\\nb]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 4 Column: 1 [\\nc\\nd]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 4 Column: 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a\\rb\\rc\\rd</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 4 Column: 3 [a\\nb\\nc\\nd]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 4 Column: 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>\\r\\n  <b/>\\r\\n</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 4 [\\n  ]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 3 [\\n]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>\\r\\n  <b/>\\r\\n</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 4 [\\n  ]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 7"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 3 [\\n]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a><!--x\\r\\ny--><![CDATA[x\\r\\ny]]><?p x\\r\\ny?></a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 2 Column: 5 [x\\ny]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 5 [x\\ny]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 4 Column: 4 [x\\ny]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 4 Column: 8"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a><!--x\\r\\ny--><![CDATA[x\\r\\ny]]><?p x\\r\\ny?></a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 2 Column: 5 [x\\ny]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 7 [x\\ny]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 4 Column: 4 [x\\ny]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 4 Column: 8"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a&amp;\\r\\nb\\r&amp;c</a>] false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6 [a]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 10 [&]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 0 [\\nb\\n]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 5 [&]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 8 [c]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 10"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== [<a>a&amp;\\r\\nb\\r&amp;c</a>] true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 8 [a&\\nb\\n&c]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 10"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "[p][a][u]1"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "[p][b][u]1[u]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "[p][a][u]"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "deep 241"
+    }
+  ],
+  "exception": null
+}

@@ -1,5 +1,6 @@
 // Workflow rules, running them over saved rows: which rules fire for a row, the field updates they make, and the re-evaluation that a changed field asks for (cases workflow/001-008).
 
+import { severalAdded } from '../../order-of-execution/fire.ts';
 import { sameSaved } from '../../order-of-execution/field-history.ts';
 import type { SaveHost } from '../../save-host.ts';
 import { NotImplementedError, findField, string, type SObjectDescribe, type Value, type WorkflowFieldUpdate, type WorkflowRule, type WorkflowTask } from '@napex/apex-model';
@@ -87,6 +88,7 @@ function save(at: Attempt, changes: Change[], priors: Map<string, StoredFields>)
   const id = findField(d, 'Id')!;
   const records = changes.map((c) => record(d, new Map([['id', { name: id.name, value: string(c.state.row.savedAs!) }], ...c.values])));
   const results = at.saveRefire(records, priors);
+  if (results.some((r) => severalAdded(r.errors))) gap(at.host, 'a workflow field update whose triggers add several errors to a record');
   for (const [i, c] of changes.entries()) if (results[i]!.errors.length) at.errors.set(c.state.row.index, results[i]!.errors);
 }
 

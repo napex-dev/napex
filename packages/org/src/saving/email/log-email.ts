@@ -109,7 +109,7 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
   if (refused) return refused;
 
   const to = found?.address ?? address!;
-  const messageId = saveEmailActivity(host, { ...content, whoId: found?.id ?? null, whatId: mail.relatedId, to: [to], cc: null, bcc: null, orgWide: false });
+  const messageId = saveEmailActivity(host, { ...content, whoId: found?.id ?? null, whatId: mail.relatedId, to: [to], cc: null, bcc: null, orgWideId: null });
   saveRelations(host, messageId, found, to);
   return null;
 }
@@ -125,5 +125,5 @@ function saveRelations(host: SaveHost, messageId: string, recipient: Recipient |
     ['RelationAddress', string(to)],
     ...(recipient ? idAndType(recipient) : []),
   ]);
-  insert([['RelationType', string('FromAddress')], ['RelationAddress', senderOf(host, 'FromAddress', 'address', false)]]);
+  insert([['RelationType', string('FromAddress')], ['RelationAddress', senderOf(host, 'FromAddress', null)]]);
 }

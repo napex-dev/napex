@@ -19,6 +19,7 @@ const RECORDED_METHODS: Record<string, string> = {
   sobject: 'adderror clone get getsobject getsobjects isset put putsobject setoptions',
   httprequest: 'getheader setbody setbodyasblob setcompressed setendpoint setheader setmethod settimeout',
   formulabuilder: 'parseastemplate withformula withglobalvariables withreturntype withtype',
+  singleemailmessage: 'setfileattachments',
 };
 const TAKES_ANYTHING: Record<string, number> = { 'decimal.divide': 2 };
 const HIDDEN: Record<string, string> = { 'datetime.adddays(long)': 'Method is not visible: Datetime Datetime.addDays(Double)' };

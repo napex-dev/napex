@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.UndeleteResult"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.UndeleteResult"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2 2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.UndeleteResult"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "3 3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Database.UndeleteResult"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "4 4"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/UndeleteResult$$r"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "5 5"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: com/salesforce/api/fast/List$$lcom/salesforce/api/Database/UndeleteResult$$r"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "6 6"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Map<String,Database.UndeleteResult>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "7 7"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Map<String,Database.UndeleteResult>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "8 8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Set<Database.UndeleteResult>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "9 9"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "System.SerializationException Not Serializable: Set<Database.UndeleteResult>"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "10 10"
+    }
+  ],
+  "exception": null
+}

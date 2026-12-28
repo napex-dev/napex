@@ -1,0 +1,363 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é ~ é true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é ~ É false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é ~ e false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é ~ E false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)É ~ é false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)É ~ É true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ß ~ ß true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ß ~ ẞ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ß ~ S false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ß ~ s false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ss ~ ß false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ſ ~ ſ true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ſ ~ s false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ſ ~ S false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)s ~ ſ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)s ~ S true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)K ~ K true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)K ~ k false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)K ~ K false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)k ~ K false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)k ~ K true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ı ~ ı true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ı ~ i false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ı ~ I false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ı ~ İ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)İ ~ İ true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)İ ~ i false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)İ ~ I false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)İ ~ ı false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)i ~ ı false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)i ~ İ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)i ~ I true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)I ~ ı false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)I ~ İ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)I ~ i true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)σ ~ σ true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)σ ~ Σ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)σ ~ ς false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)µ ~ µ true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)µ ~ μ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)µ ~ Μ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ǅ ~ ǅ true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ǅ ~ Ǆ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)ǅ ~ ǆ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)abc é ~ ABC é true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)abc é ~ ABC É false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)😀 a ~ 😀 A true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)“x”—y ~ “X”—Y true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\x{E9} ~ é true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\x{E9} ~ É false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\u00E9 ~ É false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\x41 ~ a true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\x{41}é ~ aé true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\x{41}é ~ aÉ false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\0101 ~ a true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\Qa.é\\E ~ A.é true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\Qa.é\\E ~ A.É false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é(?-i)a ~ éa true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é(?-i)a ~ Éa false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)é(?-i)a ~ éA false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "é(?i)a ~ éA true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "é(?i)a ~ ÉA false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "é(?i:a)b ~ éAb true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "é(?i:a)b ~ éAB false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)(?:a|é)x ~ AX true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)(?:a|é)x ~ ÉX false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)(?:a|é)x ~ éX true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "a(?i)b|c ~ aB true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "a(?i)b|c ~ C true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?is)é.x ~ é\nX true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?is)é.x ~ É\nX false"
+    }
+  ],
+  "exception": null
+}

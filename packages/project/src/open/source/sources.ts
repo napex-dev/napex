@@ -8,7 +8,7 @@ import { diskTree, flowDefinitionsUnder, unmanagedTokens, type FlowDefinition, t
 import { readLabels, readTranslatedLabels } from './labels.ts';
 import { readFeatureParameters } from './feature-parameters.ts';
 import type { FeatureParameter } from '@napex/apex-model';
-import type { VisualforceComponent } from '@napex/apex-classes';
+import type { DataWeaveScript, VisualforceComponent } from '@napex/apex-classes';
 import { readComponents, readPages } from './pages.ts';
 
 export function apiVersionOf(file: SourceFile): number | null {
@@ -62,6 +62,7 @@ export interface Project {
   pages: ReadonlySet<string>;
   components: readonly VisualforceComponent[];
   flows: ReadonlyMap<string, FlowDefinition>;
+  dataWeaveScripts: readonly DataWeaveScript[];
   base: string;
 }
 
@@ -103,7 +104,8 @@ export function loadSources(config: ProjectConfig, base: string): Project {
   const pages = readPages(sources.map((s) => s.tree));
   const components = readComponents(sources.map((s) => s.tree));
   const featureParameters = readFeatureParameters(sources);
-  return { config, sources, classes, triggers: [...triggers.values()], labels, translatedLabels, featureParameters, pages, components, flows, base };
+  const dataWeaveScripts = sources.flatMap(({ tree, namespace }) => tree.files('dataWeave').map((file) => ({ name: file.name, ...(namespace && { namespace }) })));
+  return { config, sources, classes, triggers: [...triggers.values()], labels, translatedLabels, featureParameters, pages, components, flows, dataWeaveScripts, base };
 }
 
 function sourceApiVersionOf(base: string): number | null {

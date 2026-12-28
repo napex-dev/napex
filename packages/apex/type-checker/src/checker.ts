@@ -54,6 +54,7 @@ export interface NativeTypeInfo {
   exactConstructors?: boolean;
   hiddenConstructors?: readonly (readonly string[])[];
   notConstructible?: true;
+  abstractClass?: true;
   takesNullLiteral?: true;
   namespace?: string;
   readOnlyFields?: ReadonlySet<string>;

@@ -1,12 +1,22 @@
 // Java regular expression to JS translation (cases regex/*): a Java pattern becomes JS source, flags and a capture-group map.
 import { type SourceLoc } from '@napex/apex-model';
 import { mayReferUnset } from './regex-backrefs.ts';
+import { otherCases } from './regex-case.ts';
 import { HSPACE, TERMINATORS, VSPACE, WS, gap, invalid, lit, property } from './regex-syntax.ts';
 import type { Scope, Translated } from './regex-types.ts';
 
 export type { Translated };
 
 class NeedClassSets extends Error {}
+
+const isSurrogate = (code: number): boolean => code >= 0xd800 && code <= 0xdfff;
+const holdsAstral = (from: number, to: number): boolean => to > 0xffff || (from <= 0xdfff && to >= 0xd800);
+const endsInSurrogate = (source: string): boolean => isSurrogate(source.charCodeAt(source.length - 1));
+
+const CASED = [
+  ['Lu', 'Ll', 'Lt'],
+  ['Lowercase', 'Uppercase'],
+];
 
 export const END = '(?![\\s\\S])';
 export const AT_END = `(?=(?:\\r\\n|[${TERMINATORS}])?${END})`;
@@ -25,9 +35,11 @@ export function translate(loc: SourceLoc | undefined, pattern: string): Translat
 function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Translated {
   let i = 0;
   let out = '';
-  let globalI = false;
   let needUnicode = false;
-  let unicodeCase = false;
+  let anyCase = false;
+  let splitsPairs = false;
+  let asciiRefs = false;
+  let unicodeRefs = false;
   let hasAnchors = false;
   let hasLook = false;
   let usesDollar = false;
@@ -35,7 +47,7 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
   let unpinnedEnds = false;
   let helpers = 0;
   const names: string[] = [];
-  const root: Scope = { s: false, m: false, x: false, mods: [], closer: '', start: 0, capStart: 0, risky: false };
+  const root: Scope = { s: false, m: false, x: false, i: false, u: false, closer: '', start: 0, capStart: 0, risky: false };
   const stack: Scope[] = [root];
   const top = () => stack[stack.length - 1]!;
   let atomStart = -1;
@@ -43,13 +55,43 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
   let quant = null as Quant;
   let lastGroup = { start: -1, capturing: false };
 
-  const escape = (inClass: boolean): string => {
+  const render = (code: number): string => (code <= 0x7e ? lit(String.fromCharCode(code)) : String.fromCodePoint(code));
+  const othersOf = (code: number): number[] => (top().i ? otherCases(loc, pattern, code, top().u) : []);
+  const literal = (code: number): string => {
+    const others = othersOf(code);
+    return others.length === 0 ? render(code) : `[${[code, ...others].map(render).join('')}]`;
+  };
+  const otherCasesOfRange = (from: number, to: number): string => {
+    const found: number[] = [];
+    const last = top().u ? to : Math.min(to, 0x7a);
+    for (let code = from; code <= last; code++) found.push(...othersOf(code).filter((other) => other < from || other > to));
+    found.sort((a, b) => a - b);
+    let out = '';
+    for (let first = 0, last = 0; first < found.length; first = ++last) {
+      while (found[last + 1]! <= found[last]! + 1) last++;
+      out += found[last] === found[first] ? render(found[first]!) : `${render(found[first]!)}-${render(found[last]!)}`;
+    }
+    return out;
+  };
+  const backreference = (name: string): string => {
+    if (!top().i) return `\\k<${name}>`;
+    if (top().u) unicodeRefs = true;
+    else asciiRefs = true;
+    return `(?i:\\k<${name}>)`;
+  };
+
+  const escape = (inClass: boolean): string | number[] => {
     const c = pattern[i + 1];
     if (c === undefined) throw invalid(pattern, 'Unescaped trailing backslash', pattern.length);
     i += 2;
+    if ('WDSHVP'.includes(c)) splitsPairs = true;
     switch (c) {
-      case 'd': case 'D': case 'w': case 'W': case 'n': case 't': case 'r': case 'f':
+      case 'd': case 'D': case 'w': case 'W':
         return `\\${c}`;
+      case 't': return [9];
+      case 'n': return [10];
+      case 'f': return [12];
+      case 'r': return [13];
       case 's':
         return inClass ? WS : `[${WS}]`;
       case 'S':
@@ -74,18 +116,18 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
         hasAnchors = true;
         if (c !== 'z') unpinnedEnds = true;
         return c === 'A' ? '(?<![\\s\\S])' : c === 'z' ? END : AT_END;
-      case 'e': return '\\x1B';
-      case 'a': return '\\x07';
+      case 'e': return [0x1b];
+      case 'a': return [7];
       case 'c': {
         const ch = pattern[i++];
         if (ch === undefined) throw invalid(pattern, 'Illegal control escape sequence', i);
-        return `\\x${(ch.charCodeAt(0) ^ 64).toString(16).padStart(2, '0')}`;
+        return [ch.charCodeAt(0) ^ 64];
       }
       case '0': {
         const m = /^([0-3][0-7]{2}|[0-7]{1,2})/.exec(pattern.slice(i));
         if (!m) throw invalid(pattern, 'Illegal octal escape sequence', i);
         i += m[0].length;
-        return `\\x${parseInt(m[0], 8).toString(16).padStart(2, '0')}`;
+        return [parseInt(m[0], 8)];
       }
       case 'x': {
         const braces = /^\{([0-9A-Fa-f]{1,6})\}/.exec(pattern.slice(i));
@@ -93,18 +135,18 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
           i += braces[0].length;
           const code = parseInt(braces[1]!, 16);
           if (code > 0xffff) throw gap(loc, pattern, '\\x{} above U+FFFF');
-          return `\\u${code.toString(16).padStart(4, '0')}`;
+          return [code];
         }
         if (/^[0-9A-Fa-f]{2}/.test(pattern.slice(i))) {
           i += 2;
-          return `\\x${pattern.slice(i - 2, i)}`;
+          return [parseInt(pattern.slice(i - 2, i), 16)];
         }
         throw gap(loc, pattern, '\\x');
       }
       case 'u':
         if (/^[0-9A-Fa-f]{4}/.test(pattern.slice(i))) {
           i += 4;
-          return `\\u${pattern.slice(i - 4, i)}`;
+          return [parseInt(pattern.slice(i - 4, i), 16)];
         }
         throw gap(loc, pattern, '\\u');
       case 'p': case 'P': {
@@ -113,37 +155,45 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
         i += m[0].length;
         const prop = property(m[1]!);
         if (!prop) throw gap(loc, pattern, `\\${c}{${m[1]}}`);
+        const negated = c === 'P';
         if ('unicode' in prop) {
           needUnicode = true;
-          return `\\${c}{${prop.unicode}}`;
+          const cased = top().i ? CASED.find((group) => group.includes(prop.unicode)) : undefined;
+          if (!cased) return `\\${c}{${prop.unicode}}`;
+          const union = [...new Set([...cased, 'Lt'])].map((name) => `\\p{${name}}`).join('');
+          if (!negated) return inClass ? union : `[${union}]`;
+          if (inClass && !sets) throw new NeedClassSets();
+          return `[^${union}]`;
         }
-        if (c === 'P') {
+        const posix = top().i && (m[1] === 'Lower' || m[1] === 'Upper') ? property('Alpha')! : prop;
+        const body = (posix as { posix: string }).posix;
+        if (negated) {
           if (inClass) throw gap(loc, pattern, '\\P in a class');
-          return `[^${prop.posix}]`;
+          return `[^${body}]`;
         }
-        return inClass ? prop.posix : `[${prop.posix}]`;
+        return inClass ? body : `[${body}]`;
       }
       case 'Q': {
         const end = pattern.indexOf('\\E', i);
         const text = end < 0 ? pattern.slice(i) : pattern.slice(i, end);
         i = end < 0 ? pattern.length : end + 2;
-        return [...text].map(lit).join('');
+        return [...text].map((ch) => ch.codePointAt(0)!);
       }
       case 'k': {
         const m = /^<(\w+)>/.exec(pattern.slice(i));
         if (!m || inClass) throw gap(loc, pattern, '\\k');
         i += m[0].length;
-        return `\\k<${m[1]}>`;
+        return backreference(m[1]!);
       }
       default: {
         if (/[1-9]/.test(c) && !inClass) {
           let n = Number(c);
           while (/\d/.test(pattern[i] ?? '') && n * 10 + Number(pattern[i]) <= names.length) n = n * 10 + Number(pattern[i++]);
           if (n > names.length && stack.length === 1) return '(?!)';
-          return `\\k<${names[n - 1] ?? `_g${n}`}>`;
+          return backreference(names[n - 1] ?? `_g${n}`);
         }
         if (/[0-9A-Za-z]/.test(c)) throw gap(loc, pattern, `\\${c}`);
-        return lit(c);
+        return [c.codePointAt(0)!];
       }
     }
   };
@@ -152,7 +202,23 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
     i++;
     const negated = pattern[i] === '^';
     if (negated) i++;
+    splitsPairs ||= negated;
     const parts = [''];
+    let folded = '';
+    let previous: number | undefined;
+    let rangeFrom: number | undefined;
+    const add = (code: number) => {
+      splitsPairs ||= holdsAstral(rangeFrom ?? code, code);
+      parts[parts.length - 1] += render(code);
+      folded += rangeFrom === undefined ? othersOf(code).map(render).join('') : otherCasesOfRange(rangeFrom, code);
+      previous = rangeFrom === undefined ? code : undefined;
+      rangeFrom = undefined;
+    };
+    const closePart = () => {
+      parts[parts.length - 1] += folded;
+      folded = '';
+      previous = undefined;
+    };
     let first = true;
     for (;;) {
       const c = pattern[i];
@@ -160,53 +226,59 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
       if (c === undefined) throw invalid(pattern, 'Unclosed character class', pattern.length - 1);
       if (c === ']' && !first) {
         i++;
-        const inner = parts.length === 1 ? body : parts.map((p) => `[${p}]`).join('&&');
+        closePart();
+        const inner = parts.length === 1 ? parts[0]! : parts.map((p) => `[${p}]`).join('&&');
         return `[${negated ? '^' : ''}${inner}]`;
       }
       first = false;
       if (c === '[') {
         if (!sets) throw new NeedClassSets();
         parts[parts.length - 1] += charClass();
+        previous = undefined;
       } else if (c === '&' && pattern[i + 1] === '&') {
         if (!sets) throw new NeedClassSets();
+        closePart();
         parts.push('');
         i += 2;
         first = true;
       } else if (c === '\\') {
-        parts[parts.length - 1] += escape(true);
+        const escaped = escape(true);
+        if (typeof escaped === 'string') {
+          parts[parts.length - 1] += escaped;
+          previous = undefined;
+        } else escaped.forEach(add);
       } else if (c === '-' && pattern[i + 1] !== ']' && body !== '' && pattern[i + 1] !== '[') {
         parts[parts.length - 1] += '-';
+        rangeFrom = previous;
         i++;
       } else {
-        parts[parts.length - 1] += lit(c);
-        i++;
+        const code = pattern.codePointAt(i)!;
+        i += String.fromCodePoint(code).length;
+        add(code);
       }
     }
   };
 
-  const applyFlags = (scope: Scope, on: string, off: string): string => {
-    let mod = '';
+  const applyFlags = (scope: Scope, on: string, off: string) => {
     for (const [letters, value] of [[on, true], [off, false]] as const) {
       for (const f of letters) {
-        if (f === 'i') mod += value ? 'i' : '-i';
-        else if (f === 's' || f === 'm' || f === 'x') scope[f] = value;
-        else if (f === 'u') unicodeCase = unicodeCase || value;
+        if (f === 'i' || f === 's' || f === 'm' || f === 'x' || f === 'u') scope[f] = value;
         else throw gap(loc, pattern, `the flag ${f}`);
+        anyCase ||= f === 'i' && value;
       }
     }
-    return mod;
   };
 
   const pushScope = (opener: string, closer: string, flags: Partial<Scope> = {}) => {
-    const parent = top();
-    stack.push({ s: parent.s, m: parent.m, x: parent.x, ...flags, mods: [], closer, start: out.length, capStart: names.length, risky: false });
+    const { s, m, x, i: anyCase, u } = top();
+    stack.push({ s, m, x, i: anyCase, u, ...flags, closer, start: out.length, capStart: names.length, risky: false });
     out += opener;
     atomStart = -1;
   };
 
   const popScope = () => {
     const scope = stack.pop()!;
-    out += ')'.repeat(scope.mods.length) + scope.closer;
+    out += scope.closer;
     atomStart = scope.start;
     lastGroup = { start: scope.start, capturing: names.length > scope.capStart && scope.risky };
     if (scope.risky) top().risky = true;
@@ -234,12 +306,14 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
           i = end < 0 ? pattern.length : end + 2;
           for (const ch of chars) {
             atomStart = out.length;
-            out += lit(ch);
+            out += literal(ch.codePointAt(0)!);
           }
           if (chars.length === 0) atomStart = start;
         } else {
           atomStart = start;
-          out += escape(false);
+          const escaped = escape(false);
+          if (typeof escaped !== 'string') splitsPairs ||= escaped.some(isSurrogate);
+          out += typeof escaped === 'string' ? escaped : escaped.map(literal).join('');
         }
         break;
       }
@@ -271,19 +345,12 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
           const fm = /^\(\?([a-zA-Z]*)(?:-([a-zA-Z]*))?([:)])/.exec(pattern.slice(i));
           if (!fm) throw gap(loc, pattern, 'a group of this kind');
           i += fm[0].length;
-          const leading = out === '' && stack.length === 1 && !root.mods.length;
           if (fm[3] === ':') {
-            const next: Partial<Scope> = { s: scope.s, m: scope.m, x: scope.x };
-            const tmp = { ...scope, ...next } as Scope;
-            const mod = applyFlags(tmp, fm[1]!, fm[2] ?? '');
-            pushScope(`(?${mod}:`, ')', { s: tmp.s, m: tmp.m, x: tmp.x });
+            const flags = { ...scope };
+            applyFlags(flags, fm[1]!, fm[2] ?? '');
+            pushScope('(?:', ')', { s: flags.s, m: flags.m, x: flags.x, i: flags.i, u: flags.u });
           } else {
-            const mod = applyFlags(scope, fm[1]!, fm[2] ?? '');
-            if (mod === 'i' && leading) globalI = true;
-            else if (mod !== '' && (mod !== '-i' || globalI || !leading)) {
-              scope.mods.push(`(?${mod}:`);
-              out += `(?${mod}:`;
-            }
+            applyFlags(scope, fm[1]!, fm[2] ?? '');
             quant = wasQuant;
           }
         }
@@ -296,11 +363,12 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
         break;
       case '|':
         scope.risky = true;
-        out += ')'.repeat(scope.mods.length) + '|' + scope.mods.join('');
+        out += '|';
         atomStart = -1;
         i++;
         break;
       case '.':
+        splitsPairs = true;
         atomStart = out.length;
         out += scope.s ? '[\\s\\S]' : `[^${TERMINATORS}]`;
         i++;
@@ -320,6 +388,7 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
         i++;
         break;
       case '*': case '+': case '?': {
+        splitsPairs ||= endsInSurrogate(out);
         if (wasQuant === 'greedy' && c === '+') {
           const text = out.slice(atomStart);
           out = `${out.slice(0, atomStart)}(?=(?<_p${++helpers}>${text}))\\k<_p${helpers}>`;
@@ -345,20 +414,23 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
         if (atomStart === lastGroup.start && lastGroup.capturing && m[0] !== '{0,1}' && m[0] !== '{1}') {
           looseCaptures = true;
         }
+        splitsPairs ||= endsInSurrogate(out);
         out += m[0];
         i += m[0].length;
         quant = 'greedy';
         break;
       }
-      default:
+      default: {
         atomStart = out.length;
-        out += c === ']' || c === '}' ? `\\${c}` : c;
-        i++;
+        const code = pattern.codePointAt(i)!;
+        const raw = String.fromCodePoint(code);
+        out += othersOf(code).length ? literal(code) : c === ']' || c === '}' ? `\\${c}` : raw;
+        i += raw.length;
+      }
     }
   }
   if (stack.length > 1) throw invalid(pattern, 'Unclosed group', pattern.length);
-  out += ')'.repeat(root.mods.length);
-  const flags = `${globalI ? 'i' : ''}${sets ? 'v' : needUnicode ? 'u' : ''}`;
+  const flags = sets ? 'v' : needUnicode ? 'u' : '';
   try {
     new RegExp(`${out}|`, flags);
   } catch {
@@ -366,5 +438,5 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
   }
   if (looseCaptures && /\\[1-9]|\\k</.test(pattern)) throw gap(loc, pattern, 'a backreference beside a repeated group with an optional or alternative capture');
   if (mayReferUnset(out)) throw gap(loc, pattern, 'a backreference to a group that may have captured nothing');
-  return { pattern, source: out, flags, groups: names.length, names, unicodeCase, hasAnchors, hasLook, usesDollar, looseCaptures, unpinnedEnds };
+  return { pattern, source: out, flags, groups: names.length, names, anyCase, splitsPairs, asciiRefs, unicodeRefs, hasAnchors, hasLook, usesDollar, looseCaptures, unpinnedEnds };
 }

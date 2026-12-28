@@ -24,6 +24,8 @@ export * from './enum-constant.ts';
 export * from './same-boxed.ts';
 export * from './contract.ts';
 
+export const SCALAR_TYPE_NAMES: ReadonlySet<string> = new Set(['blob', 'boolean', 'date', 'datetime', 'decimal', 'double', 'id', 'integer', 'long', 'sobject', 'string', 'time']);
+
 export const CUSTOM_METADATA_CLASS = '$CustomMetadata';
 
 export const CUSTOM_SETTING_CLASS = '$CustomSetting';

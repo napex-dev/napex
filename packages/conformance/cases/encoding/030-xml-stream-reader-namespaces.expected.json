@@ -1,0 +1,1213 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== default and prefixed"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a][urn:d] @[][x]null=[1] @[p][y][urn:p]=[2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [p][b][urn:p] @[p][z][urn:p]=[3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][d]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][d]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [p][b][urn:p]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [p][e][urn:q]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [p][e][urn:q]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a][urn:d]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== none"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][x]null=[1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== xml prefix"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[xml][space][http://www.w3.org/XML/1998/namespace]=[preserve]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== undeclared element prefix"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brief ! System.XmlException: ParseError at [row,col]:[1,7]\nMessage: http://www.w3.org/TR/1999/REC-xml-names-19990114#ElementPrefixUnbound?q&q:a"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== undeclared attribute prefix"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brief ! System.XmlException: ParseError at [row,col]:[1,13]\nMessage: http://www.w3.org/TR/1999/REC-xml-names-19990114#AttributePrefixUnbound?a&q:k&q"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== two colons"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brief ! System.XmlException: ParseError at [row,col]:[1,5]\nMessage: Element type \"a:b\" must be followed by either attribute specifications, \">\" or \"/>\"."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== unaware default and prefixed"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][xmlns]null=[urn:d] @[xmlns][p][http://www.w3.org/2000/xmlns/]=[urn:p] @[][x]null=[1] @[p][y]null=[2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][p:b]null @[p][z]null=[3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][c]null @[][xmlns]null=[]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][d]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][d]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][p:b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][p:e]null @[xmlns][p][http://www.w3.org/2000/xmlns/]=[urn:q]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][p:e]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== unaware none"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][x]null=[1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== unaware xml prefix"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[xml][space][http://www.w3.org/XML/1998/namespace]=[preserve]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== unaware undeclared element prefix"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][q:a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][q:a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- START_ELEMENT count 2 attrs 2"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns null[urn:d]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns [p][urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] [urn:d]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[x] [1]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[y] [2]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value nullnull ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][x] [1]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value []null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][y] [2]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- START_ELEMENT count 0 attrs 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] [urn:d]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[z] [3]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value nullnull ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value []null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][z] [3]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- START_ELEMENT count 1 attrs 0"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns nullnull"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value nullnull ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value []null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- START_ELEMENT count 0 attrs 0"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value nullnull ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value []null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- END_ELEMENT count 0 attrs -"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- END_ELEMENT count 1 attrs -"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns nullnull"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- END_ELEMENT count 0 attrs -"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] [urn:d]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- START_ELEMENT count 1 attrs 0"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns [p][urn:q]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:q]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] [urn:d]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value null[z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value nullnull ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value []null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:d]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:p]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][x] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][y] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope][z] null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "value [urn:nope]null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- END_ELEMENT count 1 attrs -"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns [p][urn:q]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:q]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] [urn:d]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "-- END_ELEMENT count 2 attrs -"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns null[urn:d]"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ns [p][urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [p] [urn:p]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [] [urn:d]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [nope] null"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xml] [http://www.w3.org/XML/1998/namespace]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri [xmlns] [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    }
+  ],
+  "exception": null
+}

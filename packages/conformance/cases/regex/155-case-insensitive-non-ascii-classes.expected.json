@@ -1,0 +1,188 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[é] <é>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^é] <É><e><a><A><ſ><s><S><K><k><K><ı><İ><i><I><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[a-z] <e><a><A><s><S><k><K><i><I>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[A-Z] <e><a><A><s><S><k><K><i><I>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^a-z] <é><É><ſ><K><ı><İ><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^A-Z] <é><É><ſ><K><ı><İ><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[a] <a><A>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^a] <é><É><e><ſ><s><S><K><k><K><ı><İ><i><I><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[k] <k><K>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^k] <é><É><e><a><A><ſ><s><S><K><ı><İ><i><I><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[s] <s><S>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^s] <é><É><e><a><A><ſ><K><k><K><ı><İ><i><I><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[i] <i><I>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^i] <é><É><e><a><A><ſ><s><S><K><k><K><ı><İ><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[ſ] <ſ>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[K] <K>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[İ] <İ>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[ı] <ı>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[à-ÿ] <é><à><ç>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^à-ÿ] <É><e><a><A><ſ><s><S><K><k><K><ı><İ><i><I><ß><À><[><_><`><^><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[X-b] <a><A><[><_><`><^>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^X-b] <é><É><e><ſ><s><S><K><k><K><ı><İ><i><I><ß><à><À><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[\\x41-\\x5A] <e><a><A><s><S><k><K><i><I>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[a-zé] <é><e><a><A><s><S><k><K><i><I>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[a-z&&[^k]] <e><a><A><s><S><i><I>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^a-z&&[^k]] <é><É><ſ><K><k><K><ı><İ><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[[a-c][x-z]] <a><A>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^[a]] <é><É><e><ſ><s><S><K><k><K><ı><İ><i><I><ß><à><À><[><_><`><^><ç><Ç><9>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[a-] <a><A>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[-a] <a><A>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[\\w] <e><a><A><s><S><k><K><i><I><_><9>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[^\\w] <é><É><ſ><K><ı><İ><ß><à><À><[><`><^><ç><Ç>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)\\W <é><É><ſ><K><ı><İ><ß><à><À><[><`><^><ç><Ç>< >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[\\s] < >"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)\\d <9>"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "(?i)[é\\d] <é><9>"
+    }
+  ],
+  "exception": null
+}

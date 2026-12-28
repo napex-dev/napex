@@ -1,4 +1,4 @@
-// Email: the check of the record a single email is related to, and the Task and EmailMessage it leaves (cases messaging/151, 153, tests/Tst_SentEmailFrom, dml/998).
+// Email: the check of the record a single email is related to, and the Task and EmailMessage it leaves (cases messaging/151, 153, 154, tests/Tst_SentEmailFrom, dml/998).
 
 import type { SaveHost } from '../save-host.ts';
 import type { SObjectDescribe } from '@napex/apex-model';
@@ -26,24 +26,42 @@ function unreadText(host: SaveHost, feature: string): Value {
   });
 }
 
-export function senderOf(host: SaveHost, field: string, part: 'address' | 'name', orgWide: boolean): Value {
-  if (orgWide) return unreadText(host, `the ${field} of an email sent from an org-wide address`);
-  const user = host.run.store.records.get(runningUserId(host.run));
-  const held = (name: string) => {
-    const v = user?.fields.get(name)?.value;
-    return v?.t === 'String' && v.v ? v.v : undefined;
-  };
-  const found = part === 'address' ? held('email')?.toLowerCase() : [held('firstname'), held('lastname')].filter(Boolean).join(' ');
-  return found ? string(found) : unreadText(host, `the ${field} of an email sent by a user the run has no ${part} of`);
+function heldText(host: SaveHost, id: string, field: string): string | undefined {
+  const value = host.run.store.records.get(id)?.fields.get(field)?.value;
+  return value?.t === 'String' && value.v.trim() ? value.v : undefined;
+}
+
+function orgWideSender(host: SaveHost, id: string, part: 'address' | 'name'): string | undefined {
+  if (part === 'name') return heldText(host, id, 'displayname');
+  const address = heldText(host, id, 'address');
+  return address === address?.toLowerCase() ? address : undefined;
+}
+
+function userSender(host: SaveHost, part: 'address' | 'name'): string | undefined {
+  const user = runningUserId(host.run);
+  if (part === 'address') return heldText(host, user, 'email')?.toLowerCase();
+  return [heldText(host, user, 'firstname'), heldText(host, user, 'lastname')].filter(Boolean).join(' ') || undefined;
+}
+
+type SenderField = 'FromAddress' | 'FromName' | 'ValidatedFromAddress';
+
+export function senderOf(host: SaveHost, field: SenderField, orgWideId: string | null): Value {
+  const part = field === 'FromName' ? 'name' : 'address';
+  const found = orgWideId === null ? userSender(host, part) : orgWideSender(host, orgWideId, part);
+  if (found) return string(found);
+  const gap = orgWideId === null
+    ? `the ${field} of an email sent by a user the run has no ${part} of`
+    : `the ${field} of an email sent from an org-wide address whose ${part} is ${part === 'address' ? 'missing or not in lower case' : 'missing'}`;
+  return unreadText(host, gap);
 }
 
 export type Body = string | { unread: string } | null;
 
 const bodyValue = (host: SaveHost, body: Body): Value | null => (body === null ? null : typeof body === 'string' ? string(body) : unreadText(host, body.unread));
 
-function description(host: SaveHost, to: string, cc: string, bcc: string, subject: string, body: Body): Value {
+function description(host: SaveHost, to: string, cc: string, bcc: string, subject: string, body: Body, files: readonly string[]): Value {
   if (body !== null && typeof body !== 'string') return unreadText(host, body.unread);
-  return string(`To: ${to}\nCC: ${cc}\nBCC: ${bcc}\nAttachment: --none--\n\nSubject: ${subject}\nBody:\n${body ?? ''}`);
+  return string(`To: ${to}\nCC: ${cc}\nBCC: ${bcc}\nAttachment: ${files.join(', ') || '--none--'}\n\nSubject: ${subject}\nBody:\n${body ?? ''}`);
 }
 
 const fieldsOf = (values: [string, Value][]): StoredFields => new Map(values.map(([n, v]) => [n.toLowerCase(), { name: n, value: v }]));
@@ -56,7 +74,7 @@ export function insertUnstamped(host: SaveHost, describe: SObjectDescribe, value
   return id;
 }
 
-export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWide: boolean }): string {
+export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[] }): string {
   const records = host.run.store.records;
   const task = host.sobject('Task');
   const message = host.sobject('EmailMessage');
@@ -77,7 +95,7 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
       ['WhatId', mail.whatId === null ? null : string(mail.whatId)],
       ['ActivityDate', dateValue(today)],
       ['OwnerId', string(runningUserId(host.run))],
-      ['Description', description(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body)],
+      ['Description', description(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body, mail.files ?? [])],
     ]),
   );
   return insertUnstamped(
@@ -86,9 +104,9 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
     [
       ['Subject', string(subject)],
       ['ToAddress', string(lines(mail.to))],
-      ['FromAddress', senderOf(host, 'FromAddress', 'address', mail.orgWide)],
-      ['FromName', senderOf(host, 'FromName', 'name', mail.orgWide)],
-      ['ValidatedFromAddress', senderOf(host, 'ValidatedFromAddress', 'address', mail.orgWide)],
+      ['FromAddress', senderOf(host, 'FromAddress', mail.orgWideId)],
+      ['FromName', senderOf(host, 'FromName', mail.orgWideId)],
+      ['ValidatedFromAddress', senderOf(host, 'ValidatedFromAddress', mail.orgWideId)],
       ['Status', string('3')],
       ['Incoming', boolean(false)],
       ['TextBody', bodyValue(host, mail.plain)],
@@ -96,6 +114,7 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
       ['RelatedToId', mail.whatId === null ? null : string(mail.whatId)],
       ['ActivityId', taskId === null ? null : string(taskId)],
       ['MessageDate', datetimeValue(now)],
+      ...(mail.files?.length ? [['HasAttachment', boolean(true)] as [string, Value]] : []),
       ...(mail.templateId === undefined ? [] : [['EmailTemplateId', string(mail.templateId)] as [string, Value]]),
     ],
   );

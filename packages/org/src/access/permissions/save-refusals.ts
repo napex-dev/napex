@@ -8,6 +8,7 @@ import type { Caller } from '../access-mode.ts';
 import { ownedBefore } from '../sharing/former-owners.ts';
 import { flag, type Held } from './held-sets.ts';
 import { modelOf, type Visibility } from '../sharing/sharing.ts';
+import { FILE_NO_ACCESS, isFile, isFileLink } from '../sharing/files.ts';
 
 type SaveVerb = 'insert' | 'update' | 'upsert' | 'delete' | 'undelete';
 type RowVerb = Exclude<SaveVerb, 'upsert'>;
@@ -104,10 +105,16 @@ function otherUserRefusal({ run, caller, mine }: Checking, d: SObjectDescribe, v
   return crossReference(id);
 }
 
-function recordRefusal({ run }: Checking, records: Visibility, row: ApexObject, verb: RowVerb, id: string): Refusal | undefined {
+function fileUpdateRefusal(records: Visibility, d: SObjectDescribe, held: StoredRecord, id: string, permissions: boolean): Refusal {
+  if (records.may(d, held, 'read') || (d.name === 'ContentVersion' && !permissions)) return { code: 'INSUFFICIENT_ACCESS_OR_READONLY', message: FILE_NO_ACCESS, fields: [] };
+  return crossReference(id);
+}
+
+function recordRefusal({ run }: Checking, records: Visibility, row: ApexObject, verb: RowVerb, id: string, permissions: boolean): Refusal | undefined {
   const d = sobjectOf(row)!.describe;
   const held = id ? run.store.records.get(id) : undefined;
-  if (!held) return undefined;
+  if (!held || (isFileLink(d) && verb !== 'undelete')) return undefined;
+  if (verb === 'update' && isFile(d) && !records.may(d, held, 'edit')) return fileUpdateRefusal(records, d, held, id, permissions);
   if (verb === 'update' && (!records.may(d, held, 'edit') || (changesOwner(row, held) && records.refusesTransfer(d, held)))) return crossReference(id);
   const refused = { code: 'INSUFFICIENT_ACCESS_OR_READONLY', message: 'insufficient access rights on object id', fields: [] };
   const formerCaseOwner = () => d.name === 'Case' && modelOf(d) === 'ReadWriteTransfer' && ownedBefore(run, id, runningUserId(run));
@@ -125,8 +132,8 @@ function fieldRefusal(checking: Checking, row: ApexObject, verb: RowVerb, upsert
 }
 
 export function saveCheckOf(checking: Checking, saving: Saving, permissions: boolean, records: Visibility | null): ((row: ApexObject) => Refusal | undefined) | undefined {
-  if (!permissions && !records) return undefined;
   const { verb, upsert } = saving;
+  if (!permissions && !records) return undefined;
   return (row) => {
     const s = sobjectOf(row);
     if (!s) return undefined;
@@ -135,7 +142,7 @@ export function saveCheckOf(checking: Checking, saving: Saving, permissions: boo
     const id = idOf(row);
     return (
       (permissions ? (objectRefusal(checking, d, rowVerb, saving) ?? otherUserRefusal(checking, d, rowVerb, id)) : undefined) ??
-      (records ? recordRefusal(checking, records, row, rowVerb, id) : undefined) ??
+      (records ? recordRefusal(checking, records, row, rowVerb, id, permissions) : undefined) ??
       (permissions ? fieldRefusal(checking, row, rowVerb, upsert) : undefined)
     );
   };
@@ -163,7 +170,7 @@ export function fieldsAheadOf(checking: Checking, permissions: boolean, records:
     if (!refusal) continue;
     const refusedForUserOrRecord = rows.some((r) => {
       const verb = rowVerbOf(r, 'upsert');
-      return otherUserRefusal(checking, sobjectOf(r)!.describe, verb, idOf(r)) ?? (records ? recordRefusal(checking, records, r, verb, idOf(r)) : undefined);
+      return otherUserRefusal(checking, sobjectOf(r)!.describe, verb, idOf(r)) ?? (records ? recordRefusal(checking, records, r, verb, idOf(r), permissions) : undefined);
     });
     if (refusedForUserOrRecord) throw new NotImplementedError('an upsert with a record the user may not change and a field the user cannot edit', checking.caller.loc);
     return { index, refusal };

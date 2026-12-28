@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "-- OpportunityContactRole.OpportunityId"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "clone set ok"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "idRemoved set ok"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "queried set Field is not writeable: OpportunityContactRole.OpportunityId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ocr queried put System.SObjectException Field OpportunityId is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ocr clone put ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ocr cloneKeepingId put System.SObjectException Field OpportunityId is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ocr idRemoved put ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "ocr unqueried put System.SObjectException Field OpportunityId is not editable"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "-- CaseComment.ParentId"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "clone set ok"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "idRemoved set ok"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "queried set Field is not writeable: CaseComment.ParentId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "comment queried put System.SObjectException Field ParentId is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "comment clone put ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "comment cloneKeepingId put System.SObjectException Field ParentId is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "comment idRemoved put ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "comment unqueried put System.SObjectException Field ParentId is not editable"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "-- Attachment.ParentId"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "clone set ok"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "idRemoved set ok"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "queried set Field is not writeable: Attachment.ParentId"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "attachment queried put System.SObjectException Field ParentId is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "attachment clone put ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "attachment cloneKeepingId put System.SObjectException Field ParentId is not editable"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "attachment idRemoved put ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "attachment unqueried put System.SObjectException Field ParentId is not editable"
+    }
+  ],
+  "exception": null
+}

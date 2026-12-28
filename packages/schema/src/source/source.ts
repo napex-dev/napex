@@ -1,5 +1,5 @@
 // Reads a schema from source-format metadata: only what was customized, so it is never complete and its standard objects are partial.
-import type { ChildRelationship, FieldSet } from '@napex/apex-model';
+import type { ChildRelationship, CustomMetadataRecord, FieldSet } from '@napex/apex-model';
 import { customMetadataUnder } from './custom-metadata.ts';
 import { compact, type PicklistEntry, type SObjectSchema } from '../format.ts';
 import { childFlag as flag, childText, childrenNamed, type XmlNode } from './xml.ts';
@@ -138,7 +138,8 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
 
   for (const [name, emailAlerts] of emailAlertsUnder(tree, namespace, across.emailTemplates)) assign(name, { emailAlerts });
 
-  const customMetadata = customMetadataUnder(tree, namespace);
+  const unlabelledRecords = new Set<CustomMetadataRecord>();
+  const customMetadata = customMetadataUnder(tree, namespace, unlabelledRecords);
 
   const activity = objects.get('Activity');
   if (activity) {
@@ -186,5 +187,5 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
     }
   }
   const flowNames = [...flows.values()].map((f) => f.name);
-  return { from: { source: tree.root }, complete: false, objects: all, customMetadata, settings: orgSettingsOf(all, settingsFiles), switchedOff, flowNames, objectFiles, ...(namespace && { namespace }) };
+  return { from: { source: tree.root }, complete: false, objects: all, customMetadata, unlabelledRecords, settings: orgSettingsOf(all, settingsFiles), switchedOff, flowNames, objectFiles, ...(namespace && { namespace }) };
 }

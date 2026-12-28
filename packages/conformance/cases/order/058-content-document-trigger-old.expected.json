@@ -1,0 +1,668 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-- A: made in this transaction"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old A1>old A1 sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old A1>old A1 sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "-- A: second version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old A1>old A2 sharing=N>N description=null>null size=null>2 type=null>PDF latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old A1>old A2 sharing=N>N description=null>null size=null>2 type=null>PDF latest=null>null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "-- A: update"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old A1>old A3 sharing=N>N description=null>told size=null>2 type=null>PDF latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old A1>old A3 sharing=N>N description=null>told size=null>2 type=null>PDF latest=null>null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "-- A: third version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old A1>old A4 sharing=N>N description=null>told size=null>4 type=null>CSV latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old A1>old A4 sharing=N>N description=null>told size=null>4 type=null>CSV latest=null>null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "-- B: first save is a new version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old B1>old B2 sharing=N>N description=null>null size=1>2 type=TEXT>PDF latest=B1>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old B1>old B2 sharing=N>N description=null>null size=1>2 type=TEXT>PDF latest=B1>null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "-- B: then another version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old B1>old B3 sharing=N>N description=null>null size=1>3 type=TEXT>CSV latest=B1>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old B1>old B3 sharing=N>N description=null>null size=1>3 type=TEXT>CSV latest=B1>null"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "-- B: then an update"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old B1>old B4 sharing=N>N description=null>told size=1>3 type=TEXT>CSV latest=B1>old B3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old B1>old B4 sharing=N>N description=null>told size=1>3 type=TEXT>CSV latest=B1>old B3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "-- C: queried, then updated"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old C2>old C2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=C1>C1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old C2>old C2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=C1>C1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "-- C: updated again"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old C2>old C3 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=C1>C1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old C2>old C3 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=C1>C1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "-- D: the document updated itself first"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old D1>old D2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old D1>old D2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "-- D: the document again"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old D2>old D3 sharing=N>N description=null>told size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old D2>old D3 sharing=N>N description=null>told size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "-- D: then its version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old D1>old D4 sharing=N>N description=null>told again size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old D1>old D4 sharing=N>N description=null>told again size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "-- D: then the document"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old D4>old D5 sharing=N>N description=told again>told again size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old D4>old D5 sharing=N>N description=told again>told again size=1>1 type=TEXT>TEXT latest=D1>D1"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "-- E: the version, then the document"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old E2>old E2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=E1>E1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old E2>old E2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=E1>E1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old E2>old E3 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=E1>E1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old E2>old E3 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=E1>E1"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "-- E: then a new version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old E2>old E4 sharing=N>N description=told>told size=1>2 type=TEXT>PDF latest=E1>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old E2>old E4 sharing=N>N description=told>told size=1>2 type=TEXT>PDF latest=E1>null"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "-- F: updated and rolled back"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old F2>old F2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=F1>F1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old F2>old F2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=F1>F1"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "-- F: updated after the rollback"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old F3>old F3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=F1>F1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old F3>old F3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=F1>F1"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "-- F: and again"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old F3>old F4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=F1>F1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old F3>old F4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=F1>F1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "-- G: refused by the document"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old G2>old G2 sharing=N>N description=told>told size=1>1 type=TEXT>TEXT latest=G1>G1"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "-- G: updated after the refusal"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old G3>old G3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=G1>G1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old G3>old G3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=G1>G1"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "-- G: and again"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old G3>old G4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=G1>G1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old G3>old G4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=G1>G1"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "-- H: only the description, twice"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old H1>old H1 sharing=N>N description=first>first size=1>1 type=TEXT>TEXT latest=H1>H1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old H1>old H1 sharing=N>N description=first>first size=1>1 type=TEXT>TEXT latest=H1>H1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old H1>old H1 sharing=N>N description=first>second size=1>1 type=TEXT>TEXT latest=H1>H1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old H1>old H1 sharing=N>N description=first>second size=1>1 type=TEXT>TEXT latest=H1>H1"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "-- A: updated in a later transaction"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old A9>old A9 sharing=N>N description=told>told size=4>4 type=CSV>CSV latest=A latest>A latest"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old A9>old A9 sharing=N>N description=told>told size=4>4 type=CSV>CSV latest=A latest>A latest"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- A: and again"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old A9>old A10 sharing=N>N description=told>told size=4>4 type=CSV>CSV latest=A latest>A latest"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old A9>old A10 sharing=N>N description=told>told size=4>4 type=CSV>CSV latest=A latest>A latest"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "-- B: updated in a later transaction"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old B9>old B9 sharing=N>N description=told>told size=3>3 type=CSV>CSV latest=B latest>B latest"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old B9>old B9 sharing=N>N description=told>told size=3>3 type=CSV>CSV latest=B latest>B latest"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "-- B: and again"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old B9>old B10 sharing=N>N description=told>told size=3>3 type=CSV>CSV latest=B latest>B latest"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old B9>old B10 sharing=N>N description=told>told size=3>3 type=CSV>CSV latest=B latest>B latest"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "-- R: a document made with a description, then updated"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old R1>old R1 sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old R1>old R1 sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old R1>old R2 sharing=N>N description=null>told size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old R1>old R2 sharing=N>N description=null>told size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 126,
+      "level": "DEBUG",
+      "message": "-- K: saved before a savepoint that is rolled back"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- K2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old K2>old K2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=K1>K1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old K2>old K2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=K1>K1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- K3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old K2>old K3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=K1>K1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old K2>old K3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=K1>K1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- K4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old K2>old K4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=K1>K1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old K2>old K4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=K1>K1"
+    },
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "-- L: refused after it was saved"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- L2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old L2>old L2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=L1>L1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old L2>old L2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=L1>L1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- L3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old L2>old L3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=L1>L1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- L4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old L2>old L4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=L1>L1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old L2>old L4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=L1>L1"
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "-- M: another document refused and another savepoint rolled back in between"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- M2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old M2>old M2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=M1>M1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old M2>old M2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=M1>M1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- N2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old N2>old N2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=N1>N1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- M3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old M2>old M3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=M1>M1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old M2>old M3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=M1>M1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- N3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old N3>old N3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=N1>N1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old N3>old N3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=N1>N1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- M4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old M2>old M4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=M1>M1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old M2>old M4 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=M1>M1"
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "-- O: a savepoint taken and not rolled back"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- O2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old O2>old O2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=O1>O1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old O2>old O2 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=O1>O1"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "-- O3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old O2>old O3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=O1>O1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old O2>old O3 sharing=N>N description=null>null size=1>1 type=TEXT>TEXT latest=O1>O1"
+    },
+    {
+      "line": 156,
+      "level": "DEBUG",
+      "message": "-- P: the sharing fields"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old P2>old P2 sharing=P>P description=null>null size=1>1 type=TEXT>TEXT latest=P1>P1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old P2>old P2 sharing=P>P description=null>null size=1>1 type=TEXT>TEXT latest=P1>P1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=old P2>old P3 sharing=P>N description=null>null size=1>1 type=TEXT>TEXT latest=P1>P1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=old P2>old P3 sharing=P>N description=null>null size=1>1 type=TEXT>TEXT latest=P1>P1"
+    }
+  ],
+  "exception": null
+}

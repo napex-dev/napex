@@ -15,7 +15,7 @@ export function saveChecked(host: SaveHost, request: SaveRequest): RowResult[] {
   const access = accessView(host.run, host.caller);
   const namedByIds = verb === 'undelete' && (request.asSObjects || rows.some(isFromId));
   const upsert = verb === 'upsert' ? request : undefined;
-  const check = verb === 'merge' ? undefined : access.saveCheck({ verb, allOrNone, byId: namedByIds, upsert });
+  const check = verb === 'merge' ? undefined : access.fileCheck(rows, verb, allOrNone, access.saveCheck({ verb, allOrNone, byId: namedByIds, upsert }));
   if (!check) return save(host, request);
   const ahead = upsert && access.fieldsAhead(upsert, allOrNone);
   if (ahead) {

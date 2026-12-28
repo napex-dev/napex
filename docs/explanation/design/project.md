@@ -14,7 +14,7 @@ Apex, triggers, flows, validation rules and duplicate rules run only when they a
 
 ## Source folders layer as deploying them in order would
 
-Different components add up. Of one component in two folders, the later folder's version is the one the org has, active or not. Profiles merge entry by entry, as deploying them does; permission sets replace. `packages/schema/src/layering/layering.ts` holds a rule for every attribute of the object schema, as a mapped type, so a new attribute fails the typecheck until it has one.
+Different components add up. Of one component in two folders, the later folder's version is the one the org has, active or not. Profiles merge entry by entry, as deploying them does; permission sets replace. A custom metadata record of a folder without a namespace lies over a package's record of the same name field by field, whatever the order of the folders, as deploying it does: the file's label and values apply, and what it leaves out keeps the package's. `packages/schema/src/layering/layering.ts` holds a rule for every attribute of the object schema, as a mapped type, so a new attribute fails the typecheck until it has one.
 
 ## One reader walks a source folder
 

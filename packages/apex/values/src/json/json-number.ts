@@ -7,7 +7,6 @@ export interface NumberFaults {
   leadingZero(i: number, afterMinus: boolean): never;
   pointWithoutDigit(i: number, atEnd: boolean): never;
   exponentWithoutDigit(i: number): never;
-  trailingText(i: number): never;
 }
 
 export function scanNumber(src: string, start: number, faults: NumberFaults): { end: number; float: boolean } {
@@ -34,6 +33,5 @@ export function scanNumber(src: string, start: number, faults: NumberFaults): { 
     if (!isDigit(src[i])) faults.exponentWithoutDigit(i);
     while (isDigit(src[i])) i++;
   }
-  if (i < src.length && !' \t\r\n,]}'.includes(src[i]!)) faults.trailingText(i);
   return { end: i, float };
 }

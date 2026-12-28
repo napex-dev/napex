@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a child whose parent is refused"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | p9 stage | (StageName)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | p5 record | (StageName)"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | p1 amount | (StageName)"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, p9 stage: [StageName]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | p9 stage | (StageName)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "a file whose link is refused"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | k9 record | ()"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | k1 share type | ()"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, k9 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | k9 record | ()"
+    }
+  ],
+  "exception": null
+}

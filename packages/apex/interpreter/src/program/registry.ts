@@ -14,6 +14,7 @@ export interface NativeClass {
   readonly exactConstructors?: boolean;
   readonly hiddenConstructors?: NativeClassDef['hiddenConstructors'];
   readonly notConstructible?: true;
+  readonly abstractClass?: true;
   readonly takesNullLiteral?: true;
   readonly typeParams: readonly string[];
   readonly aliases: readonly string[];
@@ -121,6 +122,7 @@ export class NativeRegistry implements Registry {
     if (def.exactConstructors) cls.exactConstructors = true;
     if (def.hiddenConstructors) cls.hiddenConstructors = def.hiddenConstructors;
     if (def.notConstructible) cls.notConstructible = true;
+    if (def.abstractClass) cls.abstractClass = true;
     if (def.takesNullLiteral) cls.takesNullLiteral = true;
     if (def.typeParams) cls.typeParams = def.typeParams;
     if (def.namespace) cls.namespace = def.namespace;

@@ -1,7 +1,8 @@
 // Matcher state and searching (cases regex/002, 004-006): find, matches and lookingAt over a region.
 import { ApexException, type SourceLoc } from '@napex/apex-model';
 import { endsOf, type Search } from './regex-ends.ts';
-import { checkCase, hitOf, regexFor, type Bound, type Hit } from './regex-replace.ts';
+import { checkCase } from './regex-case.ts';
+import { hitOf, regexFor, type Bound, type Hit } from './regex-replace.ts';
 import { gap } from './regex-syntax.ts';
 import type { Translated } from './regex-translate.ts';
 

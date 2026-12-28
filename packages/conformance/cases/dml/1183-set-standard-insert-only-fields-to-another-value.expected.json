@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1 clone set other ok"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 clone set null ok"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 idRemoved set other ok"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "4 clone other put ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "7 deep clone set other ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "8 new set other ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "9 Field is not writeable: Attachment.ParentId"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "10 new with Id put System.SObjectException Field ParentId is not editable"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "11 Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [Body]: [Body]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12 role clone set other ok"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "13 role clone other put ok"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "14 Field is not writeable: PricebookEntry.Product2Id"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "15 entry clone set ok"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "16 entry queried put System.SObjectException Field Product2Id is not editable"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "17 entry clone put ok"
+    }
+  ],
+  "exception": null
+}

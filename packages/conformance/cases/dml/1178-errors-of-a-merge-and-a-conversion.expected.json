@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a loser a trigger refuses"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before delete fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DELETE_FAILED | f9 website | ()"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before delete fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <id>; first error: DELETE_FAILED, f9 website: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "DELETE_FAILED | f9 website | ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a master a trigger refuses"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before update fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | f9 website | (Website)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | f1 phone second | (Phone)"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | f7 number | (AccountNumber)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before update fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, f9 website: [Website]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | f9 website | (Website)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "a master two rules refuse"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "success false"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbg refused by the rule. | ()"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbg refused by the second rule. | ()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Merge failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Sbg refused by the rule.: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | Sbg refused by the rule. | ()"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "a conversion whose account a trigger refuses false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Account: f9 website | ()"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Account: f9 website: []"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Account: f9 website | ()"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "a conversion of a lead two rules refuse"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | Validation error on Lead: Sbg refused by the rule. | ()"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "ConvertLead failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, Validation error on Lead: Sbg refused by the rule.: []"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

@@ -13,6 +13,7 @@ import {
   idValue,
   integer,
   long,
+  pow10,
   string,
   type ApexType,
   type NativeContext,
@@ -44,6 +45,11 @@ export function parseDecimal(text: string): Decimal {
   const base = Decimal.parse(m[1]!);
   const exp = Number(m[2] ?? 0);
   return new Decimal(base.unscaled, base.scale - exp);
+}
+
+function truncated(text: string): bigint {
+  const { unscaled, scale } = parseDecimal(text);
+  return scale >= 0 ? unscaled / pow10(scale) : unscaled * pow10(-scale);
 }
 
 const bare = (name: string) => name.toLowerCase().replace(/^system\./, '');
@@ -120,7 +126,7 @@ function abstractName(ctx: NativeContext, type: ApexType): string | undefined {
 }
 
 function shapeName(ctx: NativeContext, type: ApexType): string {
-  if (type.args.length && isCollection(type)) return `${type.name}<${type.args.map((a) => shapeName(ctx, a)).join(',')}>`;
+  if (type.args.length && isCollection(type)) return `${type.name}<${type.args.map((a) => (bareName(a) === 'object' ? 'ANY' : shapeName(ctx, a))).join(',')}>`;
   const platform = PLATFORM_INTERFACES.get(bareName(type)) ?? NULL_WANTS_AN_OBJECT.get(bareName(type));
   return (!ctx.userClass(type) && platform) || formatType(type);
 }
@@ -216,7 +222,14 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
       const text = n.k === 'num' ? n.text : n.k === 'str' && /^-?\d+(\.\d+)?$/.test(n.v) ? n.v : unsupported();
       if (name === 'decimal') return decimal(parseDecimal(text));
       if (name === 'double') return double(Number(text));
-      if (!/^-?\d+$/.test(text)) return unsupported();
+      if (!/^-?\d+$/.test(text)) {
+        if (n.k !== 'num') return unsupported();
+        if (n.lead) throw jsonError(`For input string: "${text}" at ${positionOf(ctx, n.lead)}`);
+        const whole = truncated(text);
+        const limit = 2n ** (name === 'integer' ? 31n : 63n);
+        if (whole < -limit || whole >= limit) return unsupported();
+        return name === 'integer' ? integer(Number(whole)) : long(whole);
+      }
       return name === 'integer' ? integer(Number(text)) : long(BigInt(text));
     }
     case 'date':
@@ -237,9 +250,10 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
     }
     case 'map': {
       if (n.k === 'arr' && !n.lead) throw jsonError("Malformed JSON: Expected '{' at the beginning of Map");
-      if (n.k !== 'obj') return unsupported();
       const keyType = (type.args[0]?.name ?? '').toLowerCase();
       if (!['string', 'id', 'integer'].includes(keyType)) return unsupported();
+      if (n.k === 'num') throw shapeError(ctx, n, type, () => jsonError("Malformed JSON: Expected '{' at the beginning of Map"));
+      if (n.k !== 'obj') return unsupported();
       const integerKey = (k: string, first: boolean): Value => {
         if (/^-?\d+$/.test(k) && Number(k) >= INT_MIN && Number(k) <= INT_MAX) return integer(Number(k));
         if (!first || n.lead || k.startsWith('+')) return unsupported();

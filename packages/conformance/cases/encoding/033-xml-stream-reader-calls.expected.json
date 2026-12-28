@@ -1,0 +1,338 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "nextTag 0 [1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": " at [START_ELEMENT]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": " name [a]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nextTag 1 [1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": " at [START_ELEMENT]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": " name [b]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "nextTag 2 ! System.XmlException: ParseError at [row,col]:[1,16]\nMessage: found: CHARACTERS, expected START_ELEMENT or END_ELEMENT"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": " at [CHARACTERS]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": " name null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "text nextTag [2]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "at [END_ELEMENT]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "getAttributeLocalName -1 null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "getAttributeLocalName 1 null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "getAttributeLocalName null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "getAttributeNamespace -1 null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "getAttributeNamespace 1 null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "getAttributeNamespace null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "getAttributePrefix -1 null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "getAttributePrefix 1 null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "getAttributePrefix null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "getAttributeType -1 null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "getAttributeType 1 null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "getAttributeType null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "getAttributeValueAt -1 null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "getAttributeValueAt 1 null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "getAttributeValueAt null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "getNamespacePrefix -1 [xmlns]"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "getNamespacePrefix 1 ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "getNamespacePrefix null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "getNamespaceURIAt -1 [http://www.w3.org/2000/xmlns/]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "getNamespaceURIAt 1 null"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "getNamespaceURIAt null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "value null null ! System.NullPointerException: Argument 2 cannot be null"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "value x [1]"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "uri null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "coalescing null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "aware null ! System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "switched late ok"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "next at end null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "nextTag at end ! System.XmlException: No Such Element: END_DOCUMENT reached: no more elements on the stream."
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "after [END_DOCUMENT]"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "start nextTag [1]"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "end nextTag [2]"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "end nextTag again ! System.XmlException: ParseError at [row,col]:[-1,-1]\nMessage: found: END_DOCUMENT, expected START_ELEMENT or END_ELEMENT"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "0 first [1]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "0 second ! System.XmlException: ParseError at [row,col]:[1,7]\nMessage: found: CHARACTERS, expected START_ELEMENT or END_ELEMENT"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "0 at [CHARACTERS]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "1 first [1]"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "1 second [1]"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "1 at [START_ELEMENT]"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "2 first [1]"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "2 second ! System.XmlException: ParseError at [row,col]:[1,17]\nMessage: found: CHARACTERS, expected START_ELEMENT or END_ELEMENT"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "2 at [CHARACTERS]"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "3 first ! System.XmlException: ParseError at [row,col]:[1,13]\nMessage: found: DTD, expected START_ELEMENT or END_ELEMENT"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "3 second [1]"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "3 at [START_ELEMENT]"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "location [Line: 1 Column: 1]"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "System.XmlStreamReader[Size=4, XML='<a/>']"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 1 Column: 4]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 2 Column: 4]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 2 Column: 13]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 2 Column: 19]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 2 Column: 22]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 3 Column: 3]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: 3 Column: 5]"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "[Line: -1 Column: -1]"
+    }
+  ],
+  "exception": null
+}

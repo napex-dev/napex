@@ -6,7 +6,8 @@ import type { DmlRow, Verb } from './types.ts';
 
 const VERB: Partial<Record<Verb, string>> = { insert: 'Insert', update: 'Update', upsert: 'Upsert', delete: 'Delete', undelete: 'Undelete', merge: 'Merge' };
 
-export function dmlException(loc: SourceLoc, verb: Verb, failed: DmlRow[], rows: ApexObject[]): ApexException {
+export function dmlException(loc: SourceLoc, verb: Verb, errors: DmlRow[], rows: ApexObject[]): ApexException {
+  const failed = errors.filter((e, i) => errors[i - 1]?.index !== e.index);
   const first = failed[0]!;
   const recordedUpsert = first.code.startsWith('INSUFFICIENT_ACCESS') || first.code === 'MISSING_ARGUMENT';
   if (verb === 'upsert' && first.id && !recordedUpsert) throw new NotImplementedError('the message of a failed upsert of a record with an Id', loc);
@@ -16,6 +17,6 @@ export function dmlException(loc: SourceLoc, verb: Verb, failed: DmlRow[], rows:
   );
   err.data = failed;
   if (first.chain) err.triggerChain = first.chain;
-  for (const f of failed) if (f.fields.length) putRecordError(sobject(rows[f.index]!), f.fields[0]!, f.message);
+  for (const e of errors) if (e.fields.length) putRecordError(sobject(rows[e.index]!), e.fields[0]!, e.message);
   return err;
 }

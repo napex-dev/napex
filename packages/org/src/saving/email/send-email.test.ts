@@ -19,4 +19,14 @@ describe('sendEmail', () => {
     for (let i = 0; i < 10; i++) sendEmail(host, [mail()], true);
     expect(() => sendEmail(host, [mail()], true)).toThrow('Too many Email Invocations: 11');
   });
+
+  it('stops at the attachments no recording covers', () => {
+    const { host } = fakeHost([]);
+    const file = { name: 'a.txt', contentType: null, size: 1 };
+    const send = (m: Partial<Email>) => () => sendEmail(host, [mail(m)], false);
+    expect(send({ files: [{ ...file, contentType: 'text/plain;x' }] })).toThrow('attachment content type text/plain;x');
+    expect(send({ files: [{ ...file, size: 3_000_001 }] })).toThrow('more than 3,000,000 bytes');
+    expect(send({ files: [null], orgWideEmailAddressId: '0D2000000000001AAA' })).toThrow('a refused attachment and an org-wide email address');
+    expect(send({ to: ['bad'], cc: ['worse'] })).toThrow('more than one of To, Cc and Bcc');
+  });
 });

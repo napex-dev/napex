@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "samesite [lax] System.InvalidParameterValueException Invalid SameSite value \"lax\". Expected one of: None, Lax, or Secure."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "samesite [STRICT] System.InvalidParameterValueException Invalid SameSite value \"STRICT\". Expected one of: None, Lax, or Secure."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "samesite [none] System.InvalidParameterValueException Invalid SameSite value \"none\". Expected one of: None, Lax, or Secure."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "samesite [Secure] System.InvalidParameterValueException Invalid SameSite value \"Secure\". Expected one of: None, Lax, or Secure."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "samesite [] "
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "full System.Cookie[n=v;path=/x;expires=60;isSecure=true;isHttpOnly=true]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "nulls System.Cookie[n=null;path=/;expires=-1;isSecure=false;isHttpOnly=false]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "raw System.Cookie[a b=x;y=z;path=/;expires=-5;isSecure=false;isHttpOnly=false]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "debug list (System.Cookie[n=v;path=/;expires=0;isSecure=false;isHttpOnly=false])"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "valueOf System.Cookie[n=v;path=/;expires=0;isSecure=false;isHttpOnly=false]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "identical false equal true"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "after put {Mine, a} {Mine, a} other"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "after remove {Mine}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "put null ok 2"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list copied false"
+    }
+  ],
+  "exception": null
+}

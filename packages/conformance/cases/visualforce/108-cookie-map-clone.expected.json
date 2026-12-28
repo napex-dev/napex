@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "copy same map false size 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "copy keys {Zed, alpha} print {Zed=System.Cookie[Zed=1;path="
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "upper null contains false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "same cookie true"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "after put copy {Mid, Zed, alpha} source {Zed, alpha}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "after case put 4 {MID, Mid, Zed, alpha} 4 3 true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "null key ok 5"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "null value ok 6"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "after remove source {alpha} copy false"
+    }
+  ],
+  "exception": null
+}

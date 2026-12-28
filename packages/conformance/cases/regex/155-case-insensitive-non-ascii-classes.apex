@@ -1,0 +1,39 @@
+// case insensitive non ascii classes: say what the case shows, then show each value with System.debug, one per line.
+void m(String p, String s) { System.debug(p + ' ~ ' + s + ' ' + Pattern.matches(p, s)); }
+void m2(String p) { String out = ''; for (String s : new List<String>{'é', 'É', 'e', 'a', 'A', 'ſ', 's', 'S', 'K', 'k', 'K', 'ı', 'İ', 'i', 'I', 'ß', 'à', 'À', '[', '_', '`', '^', 'ç', 'Ç', '9', ' '}) { if (Pattern.matches(p, s)) { out += '<' + s + '>'; } } System.debug(p + ' ' + out); }
+m2('(?i)[é]');
+m2('(?i)[^é]');
+m2('(?i)[a-z]');
+m2('(?i)[A-Z]');
+m2('(?i)[^a-z]');
+m2('(?i)[^A-Z]');
+m2('(?i)[a]');
+m2('(?i)[^a]');
+m2('(?i)[k]');
+m2('(?i)[^k]');
+m2('(?i)[s]');
+m2('(?i)[^s]');
+m2('(?i)[i]');
+m2('(?i)[^i]');
+m2('(?i)[ſ]');
+m2('(?i)[K]');
+m2('(?i)[İ]');
+m2('(?i)[ı]');
+m2('(?i)[à-ÿ]');
+m2('(?i)[^à-ÿ]');
+m2('(?i)[X-b]');
+m2('(?i)[^X-b]');
+m2('(?i)[\\x41-\\x5A]');
+m2('(?i)[a-zé]');
+m2('(?i)[a-z&&[^k]]');
+m2('(?i)[^a-z&&[^k]]');
+m2('(?i)[[a-c][x-z]]');
+m2('(?i)[^[a]]');
+m2('(?i)[a-]');
+m2('(?i)[-a]');
+m2('(?i)[\\w]');
+m2('(?i)[^\\w]');
+m2('(?i)\\W');
+m2('(?i)[\\s]');
+m2('(?i)\\d');
+m2('(?i)[é\\d]');

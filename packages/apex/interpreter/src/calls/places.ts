@@ -93,7 +93,7 @@ export function memberPlace(rt: Run, value: Exclude<Value, null>, name: string, 
 
 export function writeField(rt: Run, loc: A.Loc, s: SObjectState, field: FieldDescribe, v: Value): void {
   const hidden = isReadOnlyYetSettable(field, s.describe) && !oldCodeSets(rt.context(loc), s.describe, field);
-  if (hidden || field.type === 'complexvalue' || (field.createable && !field.updateable && (s.queried || isStored(s)))) {
+  if (hidden || field.type === 'complexvalue' || (field.createable && !field.updateable && isStored(s))) {
     throw new ApexException('System.SObjectException', `Field is not writeable: ${s.describe.name}.${field.name}`);
   }
   setField(s, field, field.type === 'id' ? checkedId(s.describe, v) : v);

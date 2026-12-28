@@ -1,0 +1,508 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- renamed null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=two>renamed description=null>null latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE renamed id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=renamed description=null size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE renamed id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=two>renamed description=null>null latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=true () version=renamed document=renamed"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null described"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=renamed>renamed description=null>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE renamed id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=renamed description=described size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE renamed id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=renamed>renamed description=null>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=true () version=renamed document=renamed"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=renamed>renamed description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE renamed id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=renamed description=described size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE renamed id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=renamed>renamed description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=true () version=renamed document=renamed"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- change me null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=renamed>change me description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE changed by trigger id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=changed by trigger description=described size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE changed by trigger id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=renamed>changed by trigger description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=true () version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- refuse before null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>refuse before description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (FIELD_CUSTOM_VALIDATION_EXCEPTION | refused before | ()) version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- refuse after null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>refuse after description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE refuse after id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=refuse after description=described size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE refuse after id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=changed by trigger>refuse after description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (FIELD_CUSTOM_VALIDATION_EXCEPTION | refused after | ()) version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- refuse document null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>refuse document description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=abcdef oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE refuse document id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=refuse document description=described size=6"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (FIELD_CUSTOM_VALIDATION_EXCEPTION | refused by document | ()) version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- earlier null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=one>earlier description=null>null latest=false number=1 size=3 type=TEXT path=one.txt data=abc oldData=abc document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document changed by trigger. | ()) version=one document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>changed by trigger description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=other bytes oldData=abcdef document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE changed by trigger id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=changed by trigger description=described size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE changed by trigger id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=changed by trigger>changed by trigger description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=other bytes oldData=abcdef document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=true () version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null no title"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>null description=described>no title latest=true number=2 size=6 type=TEXT path=two.txt data=other bytes oldData=other bytes document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (REQUIRED_FIELD_MISSING | Required fields are missing: [Title] | (Title)) version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- refuse before null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=one>refuse before description=null>null latest=false number=1 size=3 type=TEXT path=one.txt data=abc oldData=abc document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (FIELD_CUSTOM_VALIDATION_EXCEPTION | refused before | ()) version=one document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null no title"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=one>null description=null>no title latest=false number=1 size=3 type=TEXT path=one.txt data=abc oldData=abc document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document changed by trigger. | (), REQUIRED_FIELD_MISSING | Required fields are missing: [Title] | (Title)) version=one document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>changed by trigger description=described>described latest=true number=2 size=6 type=TEXT path=two.txt data=other bytes oldData=other bytes document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (FIELD_INTEGRITY_EXCEPTION | You cannot set both of these fields: PathOnClient ContentUrl.: Path On Client, Content URL | (PathOnClient, ContentUrl)) version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=one>one description=null>null latest=false number=1 size=3 type=TEXT path=one.txt data=abc oldData=abc document=true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document changed by trigger. | (), FIELD_INTEGRITY_EXCEPTION | You cannot set both of these fields: PathOnClient ContentUrl.: Path On Client, Content URL | (PathOnClient, ContentUrl)) version=one document=changed by trigger"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "-- null query me"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>changed by trigger description=described>query me latest=true number=2 size=6 type=TEXT path=two.txt data=queried bytes oldData=other bytes document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE changed by trigger id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=changed by trigger description=query me size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE changed by trigger id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=changed by trigger>changed by trigger description=described>query me latest=true number=2 size=6 type=TEXT path=two.txt data=queried bytes oldData=other bytes document=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CV stored data=abcdef"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "success=true () version=changed by trigger document=changed by trigger"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=changed by trigger>later description=query me>query me latest=true number=2 size=6 type=TEXT path=two.txt data=null oldData=null document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE later id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=later description=query me size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE later id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=changed by trigger>later description=query me>query me latest=true number=2 size=6 type=TEXT path=two.txt data=null oldData=null document=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CV stored data=abcdef"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=later>later still description=query me>query me latest=true number=2 size=6 type=TEXT path=two.txt data=null oldData=null document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE later still id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=later still description=query me size=6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE later still id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=later>later still description=query me>query me latest=true number=2 size=6 type=TEXT path=two.txt data=null oldData=null document=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CV stored data=abcdef"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV BEFORE_INSERT three documentId=true id=false fields: number=null latest=false size=0 type=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE three id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=three description=query me size=5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE three id=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CV AFTER_INSERT three documentId=true id=true fields: number=3 latest=true size=5 type=TEXT"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV BEFORE_UPDATE title=three>three renamed description=query me>query me latest=true number=3 size=5 type=TEXT path=three.txt data=three oldData=three document=true"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD BEFORE_UPDATE three renamed id=true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "CD title=three renamed description=query me size=5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "CD AFTER_UPDATE three renamed id=true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "CV AFTER_UPDATE title=three>three renamed description=query me>query me latest=true number=3 size=5 type=TEXT path=three.txt data=three oldData=three document=true"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CV stored data=three"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "document=three renamed"
+    }
+  ],
+  "exception": null
+}

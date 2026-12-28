@@ -1,0 +1,47 @@
+# Object and field permissions follow what the org was recorded to grant, including the built-in profiles
+
+## Context
+
+Source often does not define profiles such as Standard User or Minimum Access, and a retrieved profile lists only some fields. The org's behaviour here does not follow a single rule.
+
+## Decision
+
+A user is restricted only where the run knows the profile's grants: from source, from the org's export, or from the recorded built-in grants. An object a recorded profile leaves out raises a Gap; the Read Only profile is in no recorded org and raises a Gap (0248).
+
+## Consequences
+
+An administrator is held to field permissions only where the org's list gives the profile a set. Changes to the grant tables need a recording, or raise a Gap.
+
+## In the code
+
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `Index`: The grants of every permission set by Id, and the fields some set grants (the permissionable standard ones), made once per run from the rows.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.rows`: Runs that left the seed's rows alone read the same lists (record-store.ts), and so share what is made of them.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.listedOnly`: The rows of the org's own profiles are for queries (case soql/277): what such a profile may do is the run's built-in grants (builtin-profiles.ts).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `SOURCE_PROFILE`: The Description of the permission set of a profile that source defines (setup-permissions.ts in the project package makes it).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `BUILT_IN_PROFILE_SET`: The set of a built-in profile that every run makes (case soql/166): it says nothing of field permissions, so it does not make an administrator restricted.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `NO_ACCESS_PROFILES`: Profiles of the org's standard list that have no access of their own: the run knows only that they have none.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `objectGrant`: The grants of a route for one object, less what the muting sets of its group take away (a muting set lists the permissions it mutes).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `restrictionOf.own`: A profile is restricted when source defines it (its set carries the marker, or lists a grant) or it is a built-in one whose grants the run knows (Standard User, Minimum Access). A System Administrator is held to field permissions (docs/explanation/design/access.md) when the org's list gives its profile a set (below).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `restrictionOf`: An administrator is held to field permissions only where the run knows them: the profile's set in the org's own list (an export, as the conformance runs have). Source makes no set for the Admin profile: a retrieved profile names only the fields retrieved with it, so an org's tests can pass on fields its source profile leaves out.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `STANDARD_OBJECTS`: The standard objects whose access the profiles list; the others are not checked: setup objects (User, Profile), and Task and Event, which user permissions rather than object permissions govern.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `checked`: Whether a run checks the object: a custom object, or a standard one the profiles list. Settings, metadata types and events are not permissioned this way, except for a user of a built-in profile, which grants no custom setting and lists its setup objects (case tests/Tst_ProfileObjectAccess).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `isOptionalActivityPicklist`: An optional picklist of Task or Event (Task.Type), which a built-in profile lists though user permissions govern the objects: unlike the Subject, it needs a field permission that Minimum Access has none of (cases tests/Tst_RunAsUnsavedUser, SOQL Lib's userMode and stripInaccessible tests).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `permits`: View All Data reads every object, with no object permission (case tests/Tst_PermissionSetKinds); it grants no field permission.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `permissionable`: A Minimum Access user has only what its sets grant: an optional standard field no set lists is not theirs (case tests/Tst_Sharing, Case.Subject). The objects only a built-in profile lists (Task, setup objects) go by the object (case tests/Tst_SharingWith: Task.Subject).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `permissionable.prefix`: The source lists the fields it grants of this object, so an optional standard field it leaves out is one the user has no access to (case tests/Tst_SoslAccess: Account.Industry).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `listedForProfile`: Whether a set that decides the field for a built-in profile lists it: the profile's own, and for one that reads no standard field of itself, any set the user holds.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `canField`: An administrator has Modify All Data, which opens every object and standard field, but in user mode a custom field needs a field permission like anyone's (case tests/Tst_AdminUserMode). A call with no mode by the run's own administrator checks nothing: the suites' tests pass in the org that way.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `canField`: A built-in profile reads and edits the standard fields of what it may read and edit: the Standard User on every object it lists, Minimum Access on Task and the setup objects (case tests/Tst_ProfileObjectAccess: Account.Industry, ApexClass.Body, Task.Subject). A field the profile's own set lists goes by the sets. Another set that lists it, held or not, takes nothing from a Standard User, since a set only adds (case tests/Tst_NpspUnheldFieldGrant); Minimum Access goes by the sets the user holds. The optional fields of Task and Event are the exception for Minimum Access: they need a field permission, which it has none of (case tests/Tst_RunAsUnsavedUser: Task.Type).
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `canField`: A field no permission decides (Name, a required field) follows its object: read needs the object's read, a change its create or edit (case tests/Tst_CustomProfile: Account.Name of a read only profile).
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `SETUP_OBJECTS`: Objects the recording shows denied to a Minimum Access user that a profile of source does not decide: setup objects, Document, and Task and Event, which it reads only.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `MINIMUM_ACCESS.objects`: Not enabled in the recording org; Nebula Logger's tests show that the built-in profiles have no access to it.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `standardLike`: The Standard User's grants (recorded in the conformance org, which has no Quote: a standard object missing here raises a Gap for the profile), with the changes a profile makes to them.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `STANDARD_USER_GRANTS.objects`: Not enabled in the recording org; Nebula Logger's tests show that the Standard User profile has no access to it.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `CONTRACT_MANAGER`: Recorded: Contract Manager and Marketing User grant what the Standard User does on every object the case lists, and Solution Manager the whole of Solution (case tests/Tst_ProfileObjectAccess).
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `UNRECORDED_PROFILES`: No conformance org has a Read Only profile, so a restricted read or save by its user, and its ObjectPermissions rows, raise a Gap. NPSP's CRLP_RecalculateBTN_TEST runs a user of it.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `sourceSetupGrant`: What a custom profile gives on User, Profile, Task and Event is what the org describes for its users (tests/Tst_SetupObjectAccess). A user may update its own User and no other.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `CHATTER_EXTERNAL`: Recorded in the conformance org: the Chatter External license reaches almost nothing (case tests/Tst_ProfileObjectAccess chatterExternal; fflib's security tests insert such a user).
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `OPENED_BY`: The user permission of a held set that opens create, edit and delete on an object a built-in profile only reads (case tests/Tst_SharingWith: Sb_Sharing's Edit Tasks).
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `BUILT_IN_OBJECTS`: Every object some built-in profile lists, so a check can skip the others without looking up the user.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `builtInProfile`: The built-in profile of this name, or `null` for a profile the run takes from source or does not restrict.
+- `packages/org/src/access/permissions/builtin-profiles.ts`, `builtInProfile`: The org lists no object permissions for these either (case soql/277).

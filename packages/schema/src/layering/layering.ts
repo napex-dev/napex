@@ -1,5 +1,5 @@
 // How source layers: source folders on one another, source on the standard schema, and source's rules on an org's describe.
-import type { CachePartition, CustomMetadataRecord, FieldDescribe } from '@napex/apex-model';
+import { NotImplementedError, type CachePartition, type CustomMetadataRecord, type FieldDescribe } from '@napex/apex-model';
 import type { ReadSchema, SObjectSchema } from '../format.ts';
 import { layerTranslations } from '../source/translations.ts';
 
@@ -14,6 +14,7 @@ export interface SourceRead extends ReadSchema {
   switchedOff: ReadonlyMap<string, Partial<Record<Switchable, readonly string[]>>>;
   flowNames: readonly string[];
   objectFiles: ReadonlySet<string>;
+  unlabelledRecords?: ReadonlySet<CustomMetadataRecord>;
 }
 
 interface Context {
@@ -218,9 +219,38 @@ function withdraw(objects: Map<string, SObjectSchema>, folder: SourceRead, libra
   }
 }
 
+const recordKey = (r: CustomMetadataRecord): string => `${r.NamespacePrefix ?? ''}.${r.DeveloperName}`.toLowerCase();
+
+function overridden(packaged: CustomMetadataRecord, own: CustomMetadataRecord): CustomMetadataRecord {
+  const stated = new Set(Object.keys(own).map((field) => field.toLowerCase()));
+  const kept = Object.entries(packaged).filter(([field]) => !stated.has(field.toLowerCase()));
+  return { ...Object.fromEntries(kept), ...own };
+}
+
+function layerRecords(folders: readonly FolderContents[]): Map<string, CustomMetadataRecord[]> {
+  const packaged = new Map<string, CustomMetadataRecord[]>();
+  const own = new Map<string, CustomMetadataRecord[]>();
+  for (const folder of folders) {
+    const into = folder.namespace ? packaged : own;
+    for (const [type, records] of folder.customMetadata) into.set(type.toLowerCase(), merged(into.get(type.toLowerCase()), records, recordKey));
+  }
+  const out = new Map(packaged);
+  for (const [type, records] of own) {
+    const below = new Map((packaged.get(type) ?? []).map((r) => [recordKey(r), r]));
+    const above = records.map((r) => {
+      const under = below.get(recordKey(r));
+      if (!under) return r;
+      if (folders.some((f) => f.unlabelledRecords?.has(r))) throw new NotImplementedError(`a custom metadata record without a label over a package's record (${String(r.QualifiedApiName)} of ${type})`);
+      return overridden(under, r);
+    });
+    out.set(type, merged(packaged.get(type), above, recordKey));
+  }
+  for (const records of out.values()) records.sort((x, y) => String(x.DeveloperName).localeCompare(String(y.DeveloperName)));
+  return out;
+}
+
 export function layerFolders(folders: readonly FolderContents[]): LayeredSource {
   const objects = new Map<string, SObjectSchema>();
-  const customMetadata = new Map<string, CustomMetadataRecord[]>();
   let cachePartitions: CachePartition[] = [];
   const filed = new Set<string>();
   const libraries = new Set(folders.flatMap((f) => (f.namespace ? [f.namespace.toLowerCase()] : [])));
@@ -233,11 +263,7 @@ export function layerFolders(folders: readonly FolderContents[]): LayeredSource 
       objects.set(key, seen ? combine('folder', { below: seen, above, belowFiled: filed.has(key), aboveFiled: files.has(key), libraries }) : above);
     }
     for (const key of files) filed.add(key);
-    for (const [type, records] of folder.customMetadata) {
-      const key = type.toLowerCase();
-      customMetadata.set(key, merged(customMetadata.get(key), records, (r) => `${r.NamespacePrefix ?? ''}.${r.DeveloperName}`.toLowerCase(), (x, y) => String(x.DeveloperName).localeCompare(String(y.DeveloperName))));
-    }
     cachePartitions = merged(cachePartitions, folder.cachePartitions, (p) => `${p.namespace}.${p.name}`.toLowerCase());
   }
-  return { objects, customMetadata, cachePartitions };
+  return { objects, customMetadata: layerRecords(folders), cachePartitions };
 }

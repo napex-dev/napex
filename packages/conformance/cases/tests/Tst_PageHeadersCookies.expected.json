@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "currentPageCookies",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before {} | keys {counter} | value 1 | headers {}",
+      "stackTrace": "External entry point\nClass.Tst_PageHeadersCookies.currentPageCookies: line 40, column 1"
+    },
+    {
+      "name": "currentPageHeaders",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before {} | through current [ 192.0.2.44 ] | through held [ 192.0.2.44 ] | next page {}",
+      "stackTrace": "External entry point\nClass.Tst_PageHeadersCookies.currentPageHeaders: line 27, column 1"
+    },
+    {
+      "name": "noPageSet",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: page System.PageReference[null] | headers {}",
+      "stackTrace": "External entry point\nClass.Tst_PageHeadersCookies.noPageSet: line 13, column 1"
+    }
+  ]
+}

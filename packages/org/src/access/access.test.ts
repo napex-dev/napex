@@ -221,3 +221,18 @@ describe('what stripInaccessible keeps', () => {
     expect(keepsField(org.view(), 'CREATABLE', thing, stamp)).toBe(false);
   });
 });
+describe('a file the user does not own', () => {
+  const file = (name: string) => ({ name, fields: [] }) as unknown as SObjectDescribe;
+  const rows = (entity: string) => ({ ContentDocument: [{ Id: '069a', OwnerId: OTHER }], ContentDocumentLink: [{ Id: '06Aa', ContentDocumentId: '069a', LinkedEntityId: entity, ShareType: 'V' }] });
+  const read = (entity: string) => {
+    const org = orgOf(rows(entity));
+    const document = file('ContentDocument');
+    return org.view().readable(document, [...org.run.store.records.rowsOf(org.sobject('ContentDocument'))]);
+  };
+
+  it('is read through a link to the user, and a link to a group is a Gap', () => {
+    expect(read(ME)).toHaveLength(1);
+    expect(read(OTHER)).toHaveLength(0);
+    expect(() => read('0F9000000000001AAA')).toThrow('a file shared with a group or a library');
+  });
+});

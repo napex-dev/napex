@@ -1,0 +1,213 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "fields handled"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: f9 website. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "fields unhandled"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert fields held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f1 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held f9 website (Website)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | We can't save this record because the “Sb_E418_Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: f9 website. You can look up ExceptionCode values in the SOAP API Developer Guide. | ()"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "mixed handled"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert mixed held 6"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m4 record a ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m2 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m6 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m3 site (Site)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m1 website (Website)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: m1 website. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "mixed unhandled"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert mixed held 6"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m4 record a ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m7 number (AccountNumber)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m2 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m6 phone second (Phone)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m3 site (Site)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held m1 website (Website)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | We can't save this record because the “Sb_E418_Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: m1 website. You can look up ExceptionCode values in the SOAP API Developer Guide. | ()"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "records handled"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert records held 1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held r9 first ()"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: r9 first. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "records unhandled"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert records held 1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held r9 first ()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | We can't save this record because the “Sb_E418_Record” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: FIELD_CUSTOM_VALIDATION_EXCEPTION: r9 first. You can look up ExceptionCode values in the SOAP API Developer Guide. | ()"
+    }
+  ],
+  "exception": null
+}

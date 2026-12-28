@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "A body=null filename=null contenttype=null inline=false id=null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "B Messaging.EmailFileAttachment[getBody=null;getContentType=null;getFileName=null;getId=null;getInline=false;]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "C hello hej.txt text/plain true null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "E null null null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "F System.NullPointerException: Cannot set property inline to NULL"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "G pdf p.pdf application/pdf false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "H System.NullPointerException: Cannot set property inline to NULL"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "I [] []"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "J false false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "K false 2"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "L ok"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "M ok"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "N ok"
+    }
+  ],
+  "exception": null
+}

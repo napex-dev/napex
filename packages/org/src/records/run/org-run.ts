@@ -112,6 +112,19 @@ const KINDS: Kinds<OrgState> = {
   search: { fresh: () => ({ fixedIds: [] }), undo: 'stays', carry: 'fresh' },
   referencedObjects: { fresh: () => new Set(), undo: 'stays', carry: 'fresh' },
   loadedIds: { fresh: () => new Map(), undo: 'stays', carry: 'fresh' },
+  entityCache: {
+    fresh: () => ({ versionData: new Map(), documents: new Map() }),
+    undo(cache) {
+      const versionData = new Map(cache.versionData);
+      const documents = new Map(cache.documents);
+      const back = () => {
+        cache.versionData = new Map(versionData);
+        cache.documents = new Map(documents);
+      };
+      return { refuse: back, rollBack: back };
+    },
+    carry: ({ versionData, documents }, { host }) => (host.runningLive() ? { versionData: new Map(), documents: new Map() } : { versionData: new Map(versionData), documents: new Map(documents) }),
+  },
   loadedMetadata: {
     fresh: () => new Map(),
     undo(loaded) {

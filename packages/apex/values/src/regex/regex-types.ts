@@ -6,7 +6,10 @@ export interface Translated {
   flags: string;
   groups: number;
   names: string[];
-  unicodeCase: boolean;
+  anyCase: boolean;
+  splitsPairs: boolean;
+  asciiRefs: boolean;
+  unicodeRefs: boolean;
   hasAnchors: boolean;
   hasLook: boolean;
   usesDollar: boolean;
@@ -18,7 +21,8 @@ export interface Scope {
   s: boolean;
   m: boolean;
   x: boolean;
-  mods: string[];
+  i: boolean;
+  u: boolean;
   closer: string;
   start: number;
   capStart: number;

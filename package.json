@@ -54,6 +54,7 @@
     "docs": "npm run dev --prefix website",
     "docs:build": "npm run build --prefix website",
     "check:hidden": "node scripts/check-hidden.mjs",
+    "check:decisions": "node scripts/check-decisions.mjs",
     "check:exports": "knip --no-progress --no-config-hints",
     "check:paths": "node scripts/check-paths.mjs"
   },

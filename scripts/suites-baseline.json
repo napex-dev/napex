@@ -186,7 +186,7 @@
  },
  "EDA": {
   "total": 2357,
-  "pass": 2341,
+  "pass": 2342,
   "open": {
    "ACCT_AdministrativeNameRefresh_TEST": [
     "newContactNewAdminAccSpanish",
@@ -216,9 +216,6 @@
     "updateContactPrimaryAfflWAccRecTypeUnenforced_Spanish",
     "updateMultipleContactPrimaryAfflWAccRecTypeUnenforced_Spanish"
    ],
-   "COS_StartEndTime_TEST": [
-    "setTimeBlockOnUpdateWithExistingStartEndTimesThrowsError"
-   ],
    "ERR_Notifier_TEST": [
     "shouldNotEmailErrorsWithHeapLimit"
    ],
@@ -237,22 +234,8 @@
  },
  "Portwood": {
   "total": 2719,
-  "pass": 2566,
+  "pass": 2665,
   "open": {
-   "DocGenAiEditGuardTest": [
-    "aDroppedMergeTagIsReportedByName",
-    "aGrowingEditIsNotFlaggedAsShrinkage",
-    "aLostTableIsReported",
-    "addingATableIsNotFlagged",
-    "closingLoopTagsAreNotReportedSeparately",
-    "droppedPageRuleIsReported",
-    "faithfulEditReportsNothing",
-    "severalDroppedTagsAreCounted",
-    "truncationIsReported"
-   ],
-   "DocGenAiHtmlValidatorTest": [
-    "visualforceStyleTagsAreRewritten"
-   ],
    "DocGenBrowserPdfTest": [
     "keepIndividualFilesAttachesEachPdfToItsRecordAndTheJob",
     "keepIndividualFilesServesARecordFileLargerThanOneMiB",
@@ -266,33 +249,8 @@
    "DocGenBulkFlowActionTest": [
     "testUnknownReportFailsOnOutputsNotTheInterview"
    ],
-   "DocGenButtonControllerTest": [
-    "sendGeneratedEmail_generatesAttachmentAndSends",
-    "sendGeneratedEmail_pinnedButton_ignoresTheClientsTemplateChoice",
-    "sendGeneratedEmail_unpinnedButton_acceptsTemplateForTheRecordObject"
-   ],
-   "DocGenCanvasSaveTests": [
-    "aBlankBodyCannotReplaceARealOne",
-    "activatingTheSavedVersionLeavesTheTemplateIntact",
-    "newVersionClonesEveryAuthoringField",
-    "saveSweepsEveryPriorActiveVersion",
-    "savedBodyIsWhatTheVersionServesBack"
-   ],
-   "DocGenControllerCoverageTest": [
-    "generatePdfAsyncEnqueuesQueueable",
-    "pdfStatusIgnoresNewerPdfsFromElsewhere",
-    "pdfStatusReturnsTheFileEachJobSaved"
-   ],
    "DocGenControllerTests": [
-    "guardDoesNotBlockLegitimateEditsOrNewTemplates",
-    "testDeleteContentVersionDocument_unauthorizedAccessDenied",
-    "testGetContentVersionBase64_unauthorizedAccessDenied",
-    "testGetContentVersionSize_unauthorizedAccessDenied",
-    "testImportReportConfigInvalidId",
-    "testSaveDocumentChunkMultiChunk"
-   ],
-   "DocGenDeclineToggleTest": [
-    "declineSignature_allowedByDefault"
+    "testImportReportConfigInvalidId"
    ],
    "DocGenEinsteinProviderTest": [
     "aBlankSettingFallsBackToTheDefaultTemplate",
@@ -301,15 +259,10 @@
    ],
    "DocGenEmailTemplateTest": [
     "assetTags_resolveInEmailBody",
-    "controller_resolveAssetPublicUrl",
-    "messageOverride_replacesMessage"
+    "controller_resolveAssetPublicUrl"
    ],
    "DocGenFieldWritebackCoverageTest": [
     "performWritebackLogsUnusableRelatedRecordIds"
-   ],
-   "DocGenFlowActionVersionTest": [
-    "fileUserCannotSee_reportsNotFound",
-    "viewOnlyUser_getsClearPermissionError"
    ],
    "DocGenFontTest": [
     "authorCanUseVerifiedFontsWithoutManagementPermission",
@@ -332,117 +285,30 @@
     "originalLicenseWhitespaceSurvivesPublication",
     "pinnedRuntimeDoesNotLoadFontBytes",
     "preserveCustomGlyphsWithoutChangingLegacyText",
-    "stableApiNameFontTagSurvivesRevisionChanges",
-    "stagedIsNotPublishedOrRetired"
-   ],
-   "DocGenGiantOfficeTest": [
-    "excelLoopRowIsLiftedAndTheSheetMakesRoomForEveryRecord",
-    "powerPointTableRowLoopIsLifted"
-   ],
-   "DocGenGuidedSigningTest": [
-    "compositeFinalizeAndCertificate",
-    "compositedDrawnPath_firesWriteback",
-    "compositedPath_stampsDocumentHashOnAudit",
-    "multiSigner_uploadVerificationReturnsAllSigners",
-    "sequentialComposite_handsOffToTriggerForNextSigner"
+    "stableApiNameFontTagSurvivesRevisionChanges"
    ],
    "DocGenHtmlTemplateTest": [
     "richTextAbsoluteFileUrlUsesRelativePdfPath",
-    "richTextForeignFileUrlIsDiscarded",
-    "saveAndPublishHtmlBodyUsesTemplatePageSetupWhenActiveVersionHasNone"
-   ],
-   "DocGenLargeBodyTest": [
-    "pageCounterScanMatchesTheRegexOnEdgeCases"
-   ],
-   "DocGenLargeSigningPdfTest": [
-    "stagedUpload_roundTripFinalizesAndCleansUp"
+    "richTextForeignFileUrlIsDiscarded"
    ],
    "DocGenMiscTests": [
     "testAsyncExcelRenumberAllowsPeakAboveBudgetUnderLimit",
-    "testExcelDateAndCheckboxMergeValuesAreTypedCells",
-    "testExcelFormulaRemapSharedAbsoluteAndRunningTotals",
-    "testExcelGenerationRecalculatesAndDropsCalcChain",
-    "testExcelLoopFormulasFollowClonedRows",
-    "testExcelMultilineValueStaysSpreadsheetml",
-    "testExcelNestedLoopInOneRowKeepsOuterFieldOnEveryRow",
-    "testExcelNumericMergeValuesAreNumericCells",
-    "testExcelRenumberRewritesHeadAndTailTogether",
-    "testExcelSelfClosingCellBeforeSharedString",
-    "testExcelSheetRangesFollowLoopRows",
-    "testGetRecordDataV3MultiLevel",
-    "testWordTableRowFieldBeforeLoopRepeatsWithEveryRecord"
-   ],
-   "DocGenPdfMergeFlowActionTest": [
-    "rejectsInaccessiblePrivateFiles"
+    "testGetRecordDataV3MultiLevel"
    ],
    "DocGenPdfMergerTest": [
     "differentNonLatinCharsetsAreNotDeduped",
     "identicalNonLatinDocumentsDedupeFontWithoutCorruption"
    ],
-   "DocGenRichTextBoundaryTest": [
-    "scannerMatchesTheRegexChainOnEdgeCases",
-    "scannerMatchesTheRegexChainOnGeneratedInput"
-   ],
-   "DocGenSarahFixesTest": [
-    "testSaveCompositedSignedPdfNamesFromFormat",
-    "testSendSignerCompletionEmailsNoThrow"
-   ],
    "DocGenSignatureControllerCoverageTest": [
-    "certificateRosterIncludesAuditOfCompletedSigner",
-    "fetchDocumentDataConvertsLegacyDocxAndReusesPublicLink",
-    "resolveClientIpPrefersServerObservedHeaders",
-    "savePdfSignatureReportsRemainingSigners"
-   ],
-   "DocGenSignatureImmutabilityTest": [
-    "protectedSignedFileBlocksDeleteEditAndNewVersion",
-    "unprotectedFilesRemainEditableAndVersionable"
-   ],
-   "DocGenSignaturePdfTests": [
-    "testGuestContext_completionEmails_noSilentFailures",
-    "testSavePdfSignature_noStampingEvent",
-    "testSavePdfSignature_snapshotBacked_leavesInProgressForFinalizer",
-    "testSavePdfSignature_success",
-    "testSnapshotFinalizeQueueable_attachesSignedDocAndHash"
+    "fetchDocumentDataConvertsLegacyDocxAndReusesPublicLink"
    ],
    "DocGenSignatureSenderCoverageTest": [
     "buildSignaturePreviewImageMap_reusesLinksAndSkipsBadSources"
    ],
-   "DocGenSignatureServiceCoverageTest": [
-    "signaturePdfQueueableFinalizesRequest",
-    "signaturePdfQueueableToleratesTempCleanupFailure"
-   ],
    "DocGenSignatureTests": [
-    "compositedPdfDmlFailure_rollsBackSignerAuditAndLogsError",
-    "saveSignature_ignoresFutureSignerPendingPlacements",
-    "saveSignature_persistsValidatedFormFieldJson",
-    "testBuildSignaturePreviewImageMap_createsPublicLinkForHtmlImageSource",
-    "testCaptureClientIp_viaTestContext",
-    "testCompletionEmails_attachmentOverloads_neverThrow",
-    "testDeclineSignature",
-    "testFetchDocumentData_returnsDeclinedCardAfterDecline",
-    "testMultiSignerFlow_twoSigners",
-    "testResolveClientIp_rejectsGarbage",
-    "testSaveSignature_expiredSigner",
-    "testSaveSignature_success",
-    "testTemplateSignaturePdfQueueable_execute",
-    "testTemplateSignaturePdfQueueable_execute_noRelatedRecord",
-    "testTemplateSignaturePdfQueueable_execute_noTemplate",
-    "testTemplateSignaturePdfQueueable_execute_withAuditRecords",
-    "testTemplateSignaturePdfQueueable_withTitleFormat_emptyFalls_v180Issue42",
-    "testTemplateSignaturePdfQueueable_withTitleFormat_v180Issue42",
-    "testTrigger_allSignedWithTemplate"
-   ],
-   "DocGenSignerConsentTest": [
-    "auditConsentText_cannotChange",
-    "certificate_printsAgreedTextEscaped",
-    "saveCompositedSignedPdf_storesBuiltInText",
-    "savePdfSignature_storesTemplateText"
+    "testBuildSignaturePreviewImageMap_createsPublicLinkForHtmlImageSource"
    ],
    "DocGenTemplateSigQueueableCoverageTest": [
-    "finalizeAttachesSignedPdfStampsAuditHashAndMarksSigned",
-    "finalizeClearsAndPurgesTheFrozenSnapshot",
-    "signerFormValuesDoNotBlockFinalize",
-    "titleFormatResolvesAgainstRelatedRecord",
     "unparseableTitleFormatFallsBackToTemplateName"
    ],
    "DocGenTests": [
@@ -455,14 +321,6 @@
     "literalZoneOverridesRunningUser",
     "zoneReadFromRecordField",
     "zoneWithDateKeywordAndNoPattern"
-   ],
-   "DocGenUploadedPdfFeatureTest": [
-    "sequentialCompletionPreservesOriginalAndRejectsStaleOutput"
-   ],
-   "DocGenZeroCoverageTest": [
-    "pdfSaveQueueableEnqueuesAndExecutes",
-    "signaturePdfQueueableExecutesAndShortcircuits",
-    "templateSignaturePdfQueueableExecutesAndShortcircuits"
    ]
   }
  },
@@ -518,7 +376,7 @@
  },
  "kerndx": {
   "total": 6882,
-  "pass": 6513,
+  "pass": 6514,
   "open": {
    "API_Base_TEST": [
     "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
@@ -853,9 +711,6 @@
     "shouldHandleCacheLoadFailure",
     "shouldHandleCacheSaveFailure"
    ],
-   "UTIL_Email_TEST": [
-    "shouldSendEmailWithAttachments"
-   ],
    "UTIL_FeatureFlag_TEST": [
     "permissionSetInsideAssignedGroupDoesNotEnableFlag",
     "userWithAssignedPermissionSetGroupEnablesFlag"
@@ -1135,10 +990,10 @@
   }
  },
  "apex-recipes": {
-  "total": 303,
+  "total": 319,
   "pass": 261,
   "open": {
-   "BasicDataWeaveInApexRecipes_Tests": "does not run",
+   "BasicDataWeaveInApexRecipes_Tests": "none pass",
    "CalloutRecipes_Tests": [
     "insertAccountAndContactsFromUntypedResponsePositive"
    ],
@@ -1150,7 +1005,7 @@
     "getFLSofAccountIDNegative",
     "getFLSofAccountNamePositive"
    ],
-   "CsvToJsonConversionRecipes_Tests": "does not run",
+   "CsvToJsonConversionRecipes_Tests": "none pass",
    "CustomRestEndpointRecipes_Tests": [
     "httpPatchUpdateAccountRecordsNegativeJSONException",
     "httpPostParseAndCreateNewContactsNegative",
@@ -1166,17 +1021,17 @@
     "testUpsertAccountViaUpsertKeywordInSystemModeNegative",
     "testUpsertAccountViaUpsertKeywordInUserModeNegative"
    ],
-   "DataWeaveErrorRecipes_Tests": "does not run",
+   "DataWeaveErrorRecipes_Tests": "none pass",
    "FilesRecipes_Tests": [
     "testGetFilteredAttachmentsForRecords",
     "testPublishContent"
    ],
    "FormattedRecipeDisplayController_Tests": "none pass",
-   "FormattingRecipes_Tests": "does not run",
+   "FormattingRecipes_Tests": "none pass",
    "InboundEmailHandlerRecipes_tests": "does not run",
-   "LoggingRecipes_Tests": "does not run",
-   "MultipleInputRecipes_Tests": "does not run",
-   "ObjectConversionRecipes_Tests": "does not run",
+   "LoggingRecipes_Tests": "none pass",
+   "MultipleInputRecipes_Tests": "none pass",
+   "ObjectConversionRecipes_Tests": "none pass",
    "OrderAppMenu_Tests": "none pass",
    "OrgShape_Tests": "none pass",
    "PSGTestingRecipes": "none pass",

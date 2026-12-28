@@ -112,32 +112,32 @@ export function merge(host: SaveHost, masterRecord: ApexObject, duplicateIds: ()
   const duplicates = duplicateIds();
   countDml(host.run, 1, host.loc);
   const may = (op: 'edit' | 'delete') => !access.enforcedOnSave() || access.canObject(d, op);
-  const refuse = (failure: RowError): Merged => {
-    if (allOrNone) throw dmlException(host.loc, 'merge', [{ ...failure, index: 0, id: masterId }], [masterRecord]);
+  const refuse = (failures: RowError[]): Merged => {
+    if (allOrNone) throw dmlException(host.loc, 'merge', failures.map((failure) => ({ ...failure, index: 0, id: masterId })), [masterRecord]);
     if (masterId === null) throw new NotImplementedError('a merge without a master Id, with allOrNone false', host.loc);
-    return { id: masterId, errors: [failure], merged: null, related: null };
+    return { id: masterId, errors: failures, merged: null, related: null };
   };
   if (!may('edit') || !may('delete')) {
     if (may('edit') || may('delete')) throw new NotImplementedError(`merge of ${d.name} by a user who may edit or delete it but not both`, host.loc);
-    return refuse({ code: 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY', message: `insufficient access rights on entity: ${d.name}`, fields: [] });
+    return refuse([{ code: 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY', message: `insufficient access rights on entity: ${d.name}`, fields: [] }]);
   }
   const refused = refusalOf(host, masterRecord, masterId, duplicates);
-  if (refused) return refuse(refused);
+  if (refused) return refuse([refused]);
   refuseUnbuilt(host, d);
   const id = masterId!;
   const own = { allOrNone: false, uncounted: true, once: true } as const;
   const related: string[] = [];
   const point = undoPoint(host.run);
-  const undone = (failure: RowError): Merged => {
+  const undone = (failures: RowError[]): Merged => {
     point.refuse();
-    return refuse(failure);
+    return refuse(failures);
   };
   const losers = duplicates.map((dup) => recordFromId(d, string(dup)));
   const deleted = save(host, { ...own, verb: 'delete', rows: losers, plan: (plan) => plan.before('customValidation', handOver(d, id, duplicates, related), { touches: [] }).before('write', stopAtARefusal, { touches: [] }) });
   const lost = deleted.flatMap((r) => r.errors)[0];
-  if (lost) return undone(deleteFailed(host, lost));
+  if (lost) return undone([deleteFailed(host, lost)]);
   const [kept] = save(host, { ...own, verb: 'update', rows: [record(d, master.fields)], plan: withoutDuplicateRules });
-  if (kept!.errors[0]) return undone(kept!.errors[0]);
+  if (kept!.errors.length) return undone(kept!.errors);
   historyEvent(host, d, id, `${d.name.toLowerCase()}Merged`, mergedNames(host, d, duplicates));
   return { id, errors: [], merged: duplicates, related };
 }

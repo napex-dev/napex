@@ -1,4 +1,4 @@
-// Platform layer, family ContentVersion: a version makes its ContentDocument and the link that gives its owner access, fills its own fields, and is refused without a file path (docs/explanation/design/saves.md).
+// Platform layer, family ContentVersion: a version makes its ContentDocument and the link that gives its owner access, fills its own fields, is refused without a file path, and its latest one is updated with its document (docs/explanation/design/saves.md).
 //
 // | Behaviour                                                                                     | Phase                    | Org setting | Case                                          | Documentation                            |
 // | --------------------------------------------------------------------------------------------- | ------------------------ | ----------- | --------------------------------------------- | ---------------------------------------- |
@@ -13,20 +13,30 @@
 // | Created documents and links are not DML statements; they have audit fields                    | created plans            | none        | order/004                                     | none                                     |
 //
 // | FirstPublishLocationId defaults to the owner on a new document; one that names a record (ShareType V link) is shared with it; one that is no record is refused | before customValidation, after write | none | dml/140 | object_reference: ContentVersion |
+// | Only the latest version is updated; an earlier one is refused after its before triggers, along with the refusals that follow | after customValidation | none | order/057, dml/1181, dml/1180 | object_reference: ContentVersion |
+// | An update cannot give a file version a ContentUrl                                              | after customValidation   | none        | order/057, dml/1180                           | object_reference: ContentVersion         |
+// | An update keeps the stored VersionData, though its triggers see the bytes sent; they see those bytes, or none, in later updates of the request | before beforeTriggers, before write | none | order/057, dml/1181 | none |
+// | Trigger.old of a document a version saves is the document as first loaded in the request: as inserted, or as at its first save, Title, Description and sharing from the version then latest; a refusal or rollback drops what came after | after copies | none | order/058, tests/Tst_ContentDocumentOld | none |
+// | A new version without a Description or sharing fields takes those of its document; the document takes those a version is given | before write, after write | none | order/059 | object_reference: ContentVersion |
+// | The document takes the Title, and the Description and sharing fields given, and runs its update triggers, whatever was changed | after write | none | order/057, dml/1181, dml/1180 | object_reference: ContentDocument |
 //
-// Not built: every verb but insert of a ContentVersion (a Gap). Documentation is under
+// | A version published to another user, or to a record the user may not read, is refused         | before customValidation  | none        | tests/Tst_FileAccess | object_reference: ContentVersion |
+//
+// Not built: a new OwnerId, the update of a version that has a ContentUrl, and every verb but insert, update and the refused delete of a ContentVersion (each a Gap). Documentation is under
 // developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/ (sforce_api_objects_contentversion.htm): where to look, never the evidence.
 
 import { NotImplementedError, blobOf, boolean, findField, integer, string, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { stringField as text, type StoredFields, runningUserId } from '../../records/index.ts';
+import { accessView, FILE_NO_ACCESS } from '../../access/index.ts';
 import type { CreatedFields } from '../order-of-execution/types.ts';
 import { failRow, refuseOnError } from '../order-of-execution/refusal.ts';
-import { addedError } from '../order-of-execution/fire.ts';
-import { sobject } from '../order-of-execution/rows.ts';
+import { addedErrors } from '../order-of-execution/fire.ts';
+import { record, sobject } from '../order-of-execution/rows.ts';
 import { STANDARD, type PlatformFamily } from '../order-of-execution/save-plan.ts';
 import { createdDescribe, liveRows, type Attempt, type AttemptRow, type Phase, type RowError } from '../order-of-execution/types.ts';
 
 const PROBE = 'order/004-plan-probe-content-document.apex';
+const DOCUMENT_PROBE = 'order/058-content-document-trigger-old.apex';
 
 const BY = 'ContentVersion';
 
@@ -82,8 +92,6 @@ function contentFile(fields: StoredFields): ContentFile {
 
 const NO_PATH: RowError = { code: 'FIELD_INTEGRITY_EXCEPTION', message: 'One of these fields must be set: PathOnClient, ContentUrl.', fields: [] };
 
-const NO_ACCESS = 'You do not have the level of access necessary to perform the operation you requested. Please contact the owner of the record or your administrator if access is necessary.';
-
 const describeOf = (at: Attempt, name: string): SObjectDescribe => createdDescribe(at, name, 'ContentVersion');
 
 const made = new WeakMap<AttemptRow, string>();
@@ -96,12 +104,17 @@ const fillForTriggers: Phase = (at) => {
 
 const createDocument: Phase = (at) => {
   for (const row of liveRows(at)) {
-    if (!row.incoming || addedError(row.incoming)) continue;
+    if (!row.incoming || addedErrors(row.incoming, row.kind)) continue;
     const { fields, describe } = sobject(row.incoming);
     if (refuseOrFillTitle(at, row, fields, describe)) continue;
     const location = text(fields, 'FirstPublishLocationId');
     if (location && (!at.store.records.get(location) || at.store.records.get(location)!.deleted)) {
-      failRow(at, row, [{ code: 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY', message: NO_ACCESS, fields: ['LinkedEntityId'] }]);
+      failRow(at, row, [{ code: 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY', message: FILE_NO_ACCESS, fields: ['LinkedEntityId'] }]);
+      continue;
+    }
+    const refusal = location ? accessView(at.host.run, at.host.caller).publishRefusal(location) : undefined;
+    if (refusal) {
+      failRow(at, row, [refusal]);
       continue;
     }
     const documentId = text(fields, 'ContentDocumentId');
@@ -109,7 +122,10 @@ const createDocument: Phase = (at) => {
       if (!at.store.records.get(documentId) || at.store.records.get(documentId)!.deleted) throw new NotImplementedError(`a ContentVersion of ${documentId}, a ContentDocument that is not there`, at.host.loc);
     } else {
       const doc = describeOf(at, 'ContentDocument');
-      const results = at.saveCreated(BY, 'ContentDocument', 'insert', [new Map([field(doc, 'Title', string(text(fields, 'Title') ?? ''))])]);
+      const inserted: CreatedFields = new Map([field(doc, 'Title', string(text(fields, 'Title') ?? ''))]);
+      const privacy = fields.get('sharingprivacy')?.value;
+      if (privacy && findField(doc, 'SharingPrivacy')) inserted.set(...field(doc, 'SharingPrivacy', privacy));
+      const results = at.saveCreated(BY, 'ContentDocument', 'insert', [inserted]);
       if (refuseOnError(at, row, results)) continue;
       put(describe, fields, 'ContentDocumentId', string(results[0]!.id!));
       made.set(row, results[0]!.id!);
@@ -152,6 +168,19 @@ const refuseNoFile: Phase = (at) => {
   }
 };
 
+const FROM_DOCUMENT = ['Description', 'SharingOption', 'SharingPrivacy'];
+
+function inheritFromDocument(at: Attempt, row: AttemptRow, fields: StoredFields, documentId: string): void {
+  const document = at.store.records.get(documentId)!.fields;
+  const given = sobject(row.record).fields;
+  for (const name of FROM_DOCUMENT) {
+    const key = name.toLowerCase();
+    const f = findField(at.describe, name);
+    const inherited = document.get(key)?.value;
+    if (f && inherited && !given.has(key) && (fields.get(key)?.value?.v ?? f.defaultValue) === f.defaultValue) put(at.describe, fields, name, inherited);
+  }
+}
+
 const fillOwnFields: Phase = (at) => {
   const { store, describe } = at;
   const added = new Map<string, number>();
@@ -161,6 +190,7 @@ const fillOwnFields: Phase = (at) => {
     const path = text(fields, 'PathOnClient');
     if (path !== null && path.trim() !== path) put(describe, fields, 'PathOnClient', string(path.trim()));
     const documentId = text(fields, 'ContentDocumentId')!;
+    if (!made.has(row)) inheritFromDocument(at, row, fields, documentId);
     let versions = added.get(documentId) ?? 0;
     for (const r of store.records.rowsOf(describe)) {
       if (r.fields.get('contentdocumentid')?.value?.v !== documentId) continue;
@@ -185,6 +215,7 @@ const linkAndFollow: Phase = (at) => {
   for (const row of liveRows(at)) {
     if (!row.savedAs) continue;
     const stored = at.store.records.get(row.savedAs)!.fields;
+    at.host.run.entityCache.versionData.set(row.savedAs, stored.get('versiondata')?.value ?? null);
     const documentId = text(stored, 'ContentDocumentId')!;
     if (made.has(row)) {
       const links: CreatedFields = new Map([
@@ -211,15 +242,122 @@ const linkAndFollow: Phase = (at) => {
       if (v) update.set(name.toLowerCase(), { name, value: v });
       else update.set(name.toLowerCase(), { name, value: null });
     }
+    for (const name of FROM_DOCUMENT) {
+      const v = stored.get(name.toLowerCase())?.value;
+      if (v !== undefined) update.set(name.toLowerCase(), { name, value: v });
+    }
     refuseOnError(at, row, at.saveCreated(BY, 'ContentDocument', 'update', [update]));
   }
 };
 
+const showSentData: Phase = (at) => {
+  for (const row of liveRows(at)) {
+    if (!row.incoming) continue;
+    const held = at.host.run.entityCache.versionData.get(row.id!) ?? null;
+    const sent = sobject(row.record).fields.get('versiondata');
+    put(at.describe, sobject(row.outgoing!).fields, 'VersionData', held);
+    put(at.describe, sobject(row.incoming).fields, 'VersionData', sent ? sent.value : held);
+  }
+};
+
+const NOT_LATEST = (title: string): RowError => ({ code: 'INVALID_STATUS', message: `You cannot update a version that is not the latest version of a document. Please use the latest version of document ${title}.`, fields: [] });
+
+const BOTH_PATH_AND_URL: RowError = {
+  code: 'FIELD_INTEGRITY_EXCEPTION',
+  message: 'You cannot set both of these fields: PathOnClient ContentUrl.: Path On Client, Content URL',
+  fields: ['PathOnClient', 'ContentUrl'],
+};
+
+const refuseUpdate: Phase = (at) => {
+  for (const row of at.checked!) {
+    if (addedErrors(row.incoming, row.kind)) continue;
+    const stored = at.store.records.get(row.id!)!.fields;
+    if (text(stored, 'ContentUrl')) throw new NotImplementedError('an update of a ContentVersion that has a ContentUrl', at.host.loc);
+    const given = sobject(row.record).fields;
+    const owner = given.get('ownerid');
+    if (owner && (owner.value?.t === 'String' ? owner.value.v : null) !== text(stored, 'OwnerId')) throw new NotImplementedError('an update of the OwnerId of a ContentVersion', at.host.loc);
+    const refusals: RowError[] = [];
+    if (stored.get('islatest')?.value?.v === false) refusals.push(NOT_LATEST(text(at.store.records.get(text(stored, 'ContentDocumentId')!)!.fields, 'Title')!));
+    if (text(given, 'ContentUrl')) refusals.push(BOTH_PATH_AND_URL);
+    if (refusals.length) failRow(at, row, [...refusals, ...(at.errors.get(row.index) ?? [])]);
+  }
+};
+
+const keepData: Phase = (at) => {
+  for (const row of liveRows(at)) {
+    const { fields } = sobject(row.incoming!);
+    const sent = fields.get('versiondata')?.value ?? null;
+    row.shown = new Map([field(at.describe, 'VersionData', sent)]);
+    at.host.run.entityCache.versionData.set(row.id!, sent);
+    put(at.describe, fields, 'VersionData', at.store.records.get(row.id!)!.fields.get('versiondata')?.value ?? null);
+  }
+};
+
+const followUpdate: Phase = (at) => {
+  const doc = describeOf(at, 'ContentDocument');
+  for (const row of liveRows(at)) {
+    if (!row.savedAs) continue;
+    const stored = at.store.records.get(row.savedAs)!.fields;
+    const documentId = text(stored, 'ContentDocumentId');
+    if (!documentId) continue;
+    const given = sobject(row.record).fields;
+    const update: CreatedFields = new Map([field(doc, 'Id', string(documentId)), field(doc, 'Title', string(text(stored, 'Title')!))]);
+    for (const name of ['Description', 'SharingOption', 'SharingPrivacy']) {
+      const key = name.toLowerCase();
+      if (given.has(key)) update.set(key, { name, value: stored.get(key)?.value ?? null });
+    }
+    refuseOnError(at, row, at.saveCreated(BY, 'ContentDocument', 'update', [update]));
+  }
+};
+
+const FROM_LATEST_VERSION = ['Title', 'Description', 'SharingOption', 'SharingPrivacy'];
+
+function firstLoaded(at: Attempt, stored: StoredFields): StoredFields {
+  const shown = new Map(stored);
+  const latest = at.store.records.get(text(stored, 'LatestPublishedVersionId') ?? '')?.fields;
+  for (const name of latest ? FROM_LATEST_VERSION : []) {
+    const key = name.toLowerCase();
+    if (latest!.has(key) && findField(at.describe, name)) shown.set(key, { name, value: latest!.get(key)!.value });
+  }
+  return shown;
+}
+
+function holdAsFirstLoaded(at: Attempt, id: string, stored: StoredFields): StoredFields {
+  const { documents } = at.host.run.entityCache;
+  const held = documents.get(id) ?? firstLoaded(at, stored);
+  documents.set(id, held);
+  return held;
+}
+
+const holdNewDocument: Phase = (at) => {
+  for (const row of liveRows(at)) if (row.savedAs) holdAsFirstLoaded(at, row.savedAs, at.store.records.get(row.savedAs)!.fields);
+};
+
+const showFirstLoaded: Phase = (at) => {
+  for (const row of liveRows(at)) if (row.prior) row.outgoing = record(at.describe, holdAsFirstLoaded(at, row.id!, row.prior.fields), true);
+};
+
+const holdDocument: Phase = (at) => {
+  for (const row of liveRows(at)) if (row.prior) holdAsFirstLoaded(at, row.id!, row.prior.fields);
+};
+
+const documentInsertPlan = STANDARD.after('write', holdNewDocument, { touches: [] }).pinnedBy(PROBE);
+
+const documentUpdatePlan = STANDARD.after('copies', holdDocument, { touches: [] }).pinnedBy(DOCUMENT_PROBE);
+
+const documentFollowPlan = STANDARD.after('copies', showFirstLoaded, { touches: [] }).pinnedBy(DOCUMENT_PROBE);
+
+const updatePlan = STANDARD.before('beforeTriggers', showSentData, { touches: ['VersionData'] })
+  .after('customValidation', refuseUpdate, { touches: ['ContentUrl', 'OwnerId', 'IsLatest'] })
+  .before('write', keepData, { touches: ['VersionData'] })
+  .after('write', followUpdate, { touches: ['ContentDocumentId', 'Title', 'Description', 'SharingOption', 'SharingPrivacy'] })
+  .pinnedBy('order/057-content-version-update-plan.apex');
+
 const insertPlan = STANDARD.before('beforeTriggers', fillForTriggers, { touches: ['ContentSize'] })
   .before('customValidation', createDocument, { touches: ['ContentDocumentId', 'Title', 'PathOnClient', 'ContentUrl'] })
   .after('customValidation', refuseNoFile, { touches: ['PathOnClient', 'ContentUrl', 'VersionData'] })
-  .before('write', fillOwnFields, { touches: ['PathOnClient', 'ContentDocumentId', 'VersionNumber', 'IsLatest', 'ContentSize', 'FileType', 'FileExtension'] })
-  .after('write', linkAndFollow, { touches: ['ContentDocumentId', 'Title', 'ContentSize', 'FileType', 'FileExtension'] })
+  .before('write', fillOwnFields, { touches: ['PathOnClient', 'ContentDocumentId', 'VersionNumber', 'IsLatest', 'ContentSize', 'FileType', 'FileExtension', 'Description', 'SharingOption', 'SharingPrivacy'] })
+  .after('write', linkAndFollow, { touches: ['ContentDocumentId', 'Title', 'ContentSize', 'FileType', 'FileExtension', 'Description', 'SharingOption', 'SharingPrivacy'] })
   .pinnedBy(PROBE);
 
 export const contentVersion: PlatformFamily = {
@@ -227,11 +365,15 @@ export const contentVersion: PlatformFamily = {
   objects: [
     {
       object: 'ContentVersion',
-      plans: { insert: insertPlan },
+      plans: { insert: insertPlan, update: updatePlan },
+    },
+    {
+      object: 'ContentDocument',
+      plans: { insert: { plain: 'no Apex can insert one' }, update: documentUpdatePlan, delete: { plain: 'its delete is standard' }, undelete: { plain: 'its undelete is standard' } },
     },
   ],
   created: [
-    { object: 'ContentDocument', by: BY, plans: { insert: STANDARD.pinnedBy(PROBE), update: STANDARD.pinnedBy(PROBE) } },
+    { object: 'ContentDocument', by: BY, plans: { insert: documentInsertPlan, update: documentFollowPlan } },
     { object: 'ContentDocumentLink', by: BY, plans: { insert: STANDARD.pinnedBy(PROBE) } },
   ],
 };

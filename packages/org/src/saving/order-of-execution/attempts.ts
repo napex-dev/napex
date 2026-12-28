@@ -28,8 +28,8 @@ export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, 
   const callStart = link.call ?? attemptPoint;
   const throwFailed = () => {
     callStart.refuse();
-    const failed = results.flatMap((res, index) => res.errors.slice(0, 1).map((e) => ({ ...e, index, id: matched?.get(index) ?? idOf(rows[index]!) })));
-    throw dmlException(host.loc, verb, failed, rows);
+    const errors = results.flatMap((res, index) => res.errors.map((e) => ({ ...e, index, id: matched?.get(index) ?? idOf(rows[index]!) })));
+    throw dmlException(host.loc, verb, errors, rows);
   };
   const describe = sobject(rows[indices[0]!]!).describe;
   const { phases, settings } = plan ? phasesOf(host, plan) : phasesFor(host, describe.name, kind);

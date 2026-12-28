@@ -1,0 +1,33 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "updateable ContentUrl\nupdateable Description\nupdateable ExternalDataSourceId\nupdateable ExternalDocumentInfo1\nupdateable ExternalDocumentInfo2\nupdateable OwnerId\nupdateable ReasonForChange\nupdateable SharingOption\nupdateable SharingPrivacy\nupdateable TagCsv\nupdateable Title\nupdateable VersionData\none title=one description=null reason=null latest=false number=1 size=3 type=TEXT ext=txt path=one.txt data=abc\ntwo title=two description=null reason=null latest=true number=2 size=6 type=PDF ext=pdf path=two.pdf data=abcdef"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "title of latest: success=true () statements=1 rows=1\ntitle of latest: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\ntitle of latest: document modified=true\ntwo title=renamed description=null reason=null latest=true number=2 size=6 type=PDF ext=pdf path=two.pdf data=abcdef\nversion modified=true modstamp=true\ndescription of latest: success=true () statements=1 rows=1\ndescription of latest: document title=renamed description=second size=6 type=PDF ext=pdf latestIsTwo=true\ndescription of latest: document modified=true\nreason of latest: success=true () statements=1 rows=1\nreason of latest: document title=renamed description=second size=6 type=PDF ext=pdf latestIsTwo=true\ndescription emptied: success=true () statements=1 rows=1\ndescription emptied: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\nnothing but the id: success=true () statements=1 rows=1\nnothing but the id: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\nsame title: success=true () statements=1 rows=1\nsame title: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\ntwo title=renamed description=null reason=because latest=true number=2 size=6 type=PDF ext=pdf path=two.pdf data=abcdef\ntitle of earlier: success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document renamed. | ()) statements=1 rows=1\ntitle of earlier: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\ndescription of earlier: success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document renamed. | ()) statements=1 rows=1\ndescription of earlier: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\nreason of earlier: success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document renamed. | ()) statements=1 rows=1\nreason of earlier: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\nnothing of earlier: success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document renamed. | ()) statements=1 rows=1\nnothing of earlier: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\none title=one description=null reason=null latest=false number=1 size=3 type=TEXT ext=txt path=one.txt data=abc\ndata of latest: success=true () statements=1 rows=1\ndata of latest: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\ntwo title=renamed description=null reason=because latest=true number=2 size=6 type=PDF ext=pdf path=two.pdf data=abcdef\ndata of latest emptied: success=true () statements=1 rows=1\ndata of latest emptied: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\ntwo title=renamed description=null reason=because latest=true number=2 size=6 type=PDF ext=pdf path=two.pdf data=abcdef\ndata of latest to nothing: success=true () statements=1 rows=1\ndata of latest to nothing: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\ntwo title=renamed description=null reason=because latest=true number=2 size=6 type=PDF ext=pdf path=two.pdf data=abcdef\ndata of earlier: success=false (INVALID_STATUS | You cannot update a version that is not the latest version of a document. Please use the latest version of document renamed. | ()) statements=1 rows=1\ndata of earlier: document title=renamed description=null size=6 type=PDF ext=pdf latestIsTwo=true\none title=one description=null reason=null latest=false number=1 size=3 type=TEXT ext=txt path=one.txt data=abc\nthe inserted record again: success=true () statements=1 rows=1\nthe inserted record again: document title=kept renamed description=null size=4 type=TEXT ext=txt latestIsTwo=false\nkept title=kept renamed description=null reason=null latest=true number=1 size=4 type=TEXT ext=txt path=kept.txt data=kept\na queried record again: success=true () statements=1 rows=1\na queried record again: document title=kept read description=null size=4 type=TEXT ext=txt latestIsTwo=false\nkept title=kept upserted description=null reason=null latest=true number=1 size=4 type=TEXT ext=txt path=kept.txt data=kept"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "version R P info one info two data=shared size=6"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "document R P"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "later data=shared size=6"
+    }
+  ],
+  "exception": null
+}

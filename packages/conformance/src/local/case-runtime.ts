@@ -5,7 +5,7 @@ import { dirname, join, relative } from 'node:path';
 import { runtimeFactory, type Runtime } from '@napex/apex-interpreter';
 import { diskFile, diskTree, flowDefinitionsUnder, slashed } from '@napex/schema';
 import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels } from '@napex/project';
-import { builtInClasses, visualforceComponentsOf } from '@napex/apex-classes';
+import { builtInClasses, dataWeaveScriptClasses, visualforceComponentsOf } from '@napex/apex-classes';
 import { CheckCache } from '@napex/apex-type-checker';
 import { ORG_SOURCE_DIR, VARIANT_SOURCE_DIR, scratchSchema } from './schema.ts';
 import { variantNamespace } from '../scratch-orgs/variants.ts';
@@ -36,8 +36,11 @@ function readOrgSource() {
     featureParameters: readFeatureParameters([{ tree }]),
     components: visualforceComponentsOf(readComponents([tree])),
     pages: readPages([tree]),
+    scripts: scriptsIn(ORG_SOURCE_DIR),
   };
 }
+
+const scriptsIn = (dir: string) => diskTree(dir).files('dataWeave').map(({ name }) => ({ name }));
 
 const variantLabels = (variant: string) => readLabels([{ tree: diskTree(join(VARIANT_SOURCE_DIR, variant)) }]);
 
@@ -66,9 +69,10 @@ function factoryFor(c: Case, casesDir: string, unknown?: Knowledge): () => Runti
   if (!factory) {
     let schema = schemas.get(schemaKey);
     if (!schema) schemas.set(schemaKey, (schema = scratchSchema(c.variant, casesDir, Object.fromEntries(c.switched.map((w) => [w.setting, w.value])))));
-    const { labels, ports, featureParameters, components, pages } = (orgSource ??= readOrgSource());
+    const { labels, ports, featureParameters, components, pages, scripts } = (orgSource ??= readOrgSource());
     const namespace = variantNamespace(c.variant);
-    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
+    const dataWeave = dataWeaveScriptClasses(namespace ? scriptsIn(join(VARIANT_SOURCE_DIR, c.variant)) : scripts, namespace);
+    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
     factories.set(key, (factory = () => made()));
   }
   return factory;

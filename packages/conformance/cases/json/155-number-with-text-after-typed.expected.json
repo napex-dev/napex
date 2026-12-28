@@ -1,0 +1,698 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Integer 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Decimal 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] Integer 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] Decimal 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67;1234,5] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5abc] Integer 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5abc] Decimal 1.5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5abc] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5abc] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5abc] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5abc] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-5x] Integer -5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-5x] Decimal -5"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-5x] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-5x] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-5x] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-5x] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30\"] Integer 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30\"] Decimal 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30\"] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30\"] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30\"] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30\"] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30{] Integer 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30{] Decimal 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30{] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30{] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30{] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30{] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30-] Integer 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30-] Decimal 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30-] List<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30-] List<Row> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30-] Row !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30-] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30e] Integer !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30e] Decimal !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30e] List<Integer> !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30e] List<Row> !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30e] Row !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30e] Map<String,ANY> !System.JSONException: Unexpected end-of-inputexpected a digit for number exponent at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30.] Integer !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30.] Decimal !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30.] List<Integer> !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30.] List<Row> !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30.] Row !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30.] Map<String,ANY> !System.JSONException: Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit at input location [1,7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] String 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Long 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Double 30.0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Object !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Set<Integer> !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Integer strict 30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] List<Integer> strict !System.JSONException: Malformed JSON: Expected '[' at the beginning of List/Set"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30;67] Row strict !System.JSONException: Malformed JSON: Expected '{' at the beginning of object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1;2]] List<Integer> !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at [line:1, column:4]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1;]] List<Integer> !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate ARRAY entries at [line:1, column:4]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1a]] List<Integer> !System.JSONException: Unexpected character ('a' (code 97)): was expecting comma to separate ARRAY entries at [line:1, column:4]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1.5x]] List<Integer> !System.JSONException: For input string: \"1.5\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1e]] List<Integer> !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Exponent indicator not followed by a digit at [line:1, column:3]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1.]] List<Integer> !System.JSONException: Unexpected character (']' (code 93)) in numeric value: Decimal point not followed by a digit at [line:1, column:3]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1\"]] List<Integer> !System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate ARRAY entries at [line:1, column:4]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1{]] List<Integer> !System.JSONException: Unexpected character ('{' (code 123)): was expecting comma to separate ARRAY entries at [line:1, column:4]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1-]] List<Integer> !System.JSONException: Unexpected character ('-' (code 45)): was expecting comma to separate ARRAY entries at [line:1, column:4]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;}] Row !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at [line:1, column:8]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;}] Map<String,ANY> !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;\"b\":\"x\"}] Row !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at [line:1, column:8]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1;\"b\":\"x\"}] Map<String,ANY> !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1a}] Row !System.JSONException: Unexpected character ('a' (code 97)): was expecting comma to separate OBJECT entries at [line:1, column:8]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1a}] Map<String,ANY> !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1e}] Row !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Exponent indicator not followed by a digit at [line:1, column:7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1e}] Map<String,ANY> !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Exponent indicator not followed by a digit at [line:1, column:7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1.}] Row !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Decimal point not followed by a digit at [line:1, column:7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1.}] Map<String,ANY> !System.JSONException: Unexpected character ('}' (code 125)) in numeric value: Decimal point not followed by a digit at [line:1, column:7]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1\"}] Row !System.JSONException: Unexpected character ('\"' (code 34)): was expecting comma to separate OBJECT entries at [line:1, column:8]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1\"}] Map<String,ANY> !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1{}] Row !System.JSONException: Unexpected character ('{' (code 123)): was expecting comma to separate OBJECT entries at [line:1, column:8]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1{}] Map<String,ANY> !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1-}] Row !System.JSONException: Unexpected character ('-' (code 45)): was expecting comma to separate OBJECT entries at [line:1, column:8]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1-}] Map<String,ANY> !System.JSONException: Apex Type unsupported in JSON: Object"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[{\"a\":1;}]] List<Row> !System.JSONException: Unexpected character (';' (code 59)): was expecting comma to separate OBJECT entries at [line:1, column:9]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30] Map<String,Integer> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30] Map<Id,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30] Map<Integer,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[30] Map<String,ANY> strict !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.5] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.5] Map<String,Integer> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.5] Map<Id,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.5] Map<Integer,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.5] Map<String,ANY> strict !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0] Map<String,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0] Map<String,Integer> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0] Map<Id,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0] Map<Integer,ANY> !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0] Map<String,ANY> strict !System.JSONException: Malformed JSON: Expected '{' at the beginning of Map"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[30]] List<Map<String,ANY>> !System.JSONException: Expected Map<String,ANY> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"x\":30}] Map<String,Map<String,ANY>> !System.JSONException: Expected Map<String,ANY> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"m\":30}] Row !System.JSONException: Expected Map<String,ANY> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"m\":30,\"a\":1}] Row strict !System.JSONException: Expected Map<String,ANY> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"m\":-1.5}] Row !System.JSONException: Expected Map<String,ANY> but found null at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5] Integer 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5] Long 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.7] Integer 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.7] Long 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.7] Integer -1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[-1.7] Long -1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[2.5] Integer 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[2.5] Long 2"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0.9] Integer 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[0.9] Long 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.0] Integer 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.0] Long 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1e3] Integer 1000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1e3] Long 1000"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.55e1] Integer 15"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.55e1] Long 15"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[1.5] Integer strict 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1.5]] List<Integer> !System.JSONException: For input string: \"1.5\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1.5]] List<Long> !System.JSONException: For input string: \"1.5\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1,1.7]] List<Integer> !System.JSONException: For input string: \"1.7\" at [line:1, column:3]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1,1.7]] List<Long> !System.JSONException: For input string: \"1.7\" at [line:1, column:3]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[-1.5]] List<Integer> !System.JSONException: For input string: \"-1.5\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[-1.5]] List<Long> !System.JSONException: For input string: \"-1.5\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1.0]] List<Integer> !System.JSONException: For input string: \"1.0\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1.0]] List<Long> !System.JSONException: For input string: \"1.0\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1e3]] List<Integer> !System.JSONException: For input string: \"1e3\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[[1e3]] List<Long> !System.JSONException: For input string: \"1e3\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"a\":1.5}] Row !System.JSONException: For input string: \"1.5\" at [line:1, column:2]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"b\":\"x\",\"a\":1.5}] Row !System.JSONException: For input string: \"1.5\" at [line:1, column:9]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[{\"x\":1.5}] Map<String,Integer> !System.JSONException: For input string: \"1.5\" at [line:1, column:2]"
+    }
+  ],
+  "exception": null
+}

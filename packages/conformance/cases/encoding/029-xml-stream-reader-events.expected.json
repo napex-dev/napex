@@ -1,0 +1,2478 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "== document"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [START_DOCUMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state START_DOCUMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is START_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is START_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is START_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 39]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state START_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state START_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [START_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [root]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state START_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [true]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount [2]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 2 Column: 18]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName [a]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix []"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType [CDATA]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt [1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [CHARACTERS]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText [\\n  ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [true]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [true]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 3 Column: 4]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [START_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [item]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state START_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [true]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount [0]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 3 Column: 9]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [CHARACTERS]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText [one]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [true]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 3 Column: 14]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [END_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [item]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state END_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [true]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 3 Column: 19]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [CHARACTERS]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText [\\n  ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [true]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [true]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 4 Column: 4]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [START_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [empty]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state START_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [true]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount [0]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 4 Column: 11]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [END_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [empty]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state END_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [true]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 4 Column: 11]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [CHARACTERS]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText [\\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [true]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [true]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 5 Column: 3]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [END_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [root]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state END_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [true]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion [1.0]"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [0]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 5 Column: 8]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.NullPointerException: Cannot invoke \"String.equals(Object)\" because \"prefix\" is null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 8"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [END_DOCUMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is END_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is END_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: -1 Column: -1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "== no declaration"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [START_DOCUMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state START_DOCUMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is START_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is START_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is START_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state START_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state START_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 1"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [START_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [a]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix [p]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace [urn:p]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state START_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [true]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is START_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount [1]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [1]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 30]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName [k]"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace [urn:p]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix [p]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType [CDATA]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt [v]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix [p]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt [urn:p]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 5"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [COMMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText [c]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is COMMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is COMMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is COMMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 38]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state COMMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state COMMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 3"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [PROCESSING_INSTRUCTION]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state PROCESSING_INSTRUCTION is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget [pi]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData [some data ]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is PROCESSING_INSTRUCTION is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 55]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state PROCESSING_INSTRUCTION is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state PROCESSING_INSTRUCTION is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 4"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [CHARACTERS]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText [x<y]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [true]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [true]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is CHARACTERS But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 70]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state CHARACTERS is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 2"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [END_ELEMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName [a]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix [p]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace [urn:p]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state END_ELEMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [true]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [true]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is END_ELEMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount [1]"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: 1 Column: 76]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix [p]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt [urn:p]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "next 8"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "  getEventType [END_DOCUMENT]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "  getLocalName null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "  getPrefix null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "  getNamespace null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "  getText ! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the statesCHARACTERS, COMMENT, CDATA, SPACE, ENTITY_REFERENCE, DTD valid for getText() "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "  hasName [false]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  hasText [false]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "  isStartElement [false]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  isEndElement [false]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "  isCharacters [false]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "  isWhiteSpace [false]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "  getPITarget ! System.XmlException: Illegal State: Current state of the parser is END_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  getPIData ! System.XmlException: Illegal State: Current state of the parser is END_DOCUMENT But Expected state is 3"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "  getVersion null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "  getAttributeCount ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeCount()"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "  getNamespaceCount ! System.XmlException: Illegal State: Current event state is END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceCount()."
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "  getLocation [Line: -1 Column: -1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "  getAttributeLocalName ! System.XmlException: Illegal State: null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "  getAttributeNamespace ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeNamespace()"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "  getAttributePrefix ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributePrefix()"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "  getAttributeType ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeType()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "  getAttributeValueAt ! System.XmlException: Illegal State: Current state is not among the states START_ELEMENT , ATTRIBUTEvalid for getAttributeValue()"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "  getNamespacePrefix ! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespacePrefix()."
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "  getNamespaceURIAt ! System.XmlException: Illegal State: Current state END_DOCUMENT is not among the states START_ELEMENT, END_ELEMENT, UNKNOWN_EVENT_TYPE, 13 valid for getNamespaceURI()."
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "values (START_ELEMENT, END_ELEMENT, PROCESSING_INSTRUCTION, CHARACTERS, COMMENT, SPACE, START_DOCUMENT, END_DOCUMENT, ENTITY_REFERENCE, ATTRIBUTE, ...)"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "START_ELEMENT 0"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "END_ELEMENT 1"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION 2"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "CHARACTERS 3"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "COMMENT 4"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "SPACE 5"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "START_DOCUMENT 6"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT 7"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "ENTITY_REFERENCE 8"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "ATTRIBUTE 9"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "DTD 10"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "CDATA 11"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "NAMESPACE 12"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "NOTATION_DECLARATION 13"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "ENTITY_DECLARATION 14"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

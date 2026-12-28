@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "org-wide addresses 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "address in lower case true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "address is mine false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "display name blank false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "display name is mine false"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "success true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "FromAddress: address true, address in lower case true, display name false, my email false, my name false, blank false"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "FromName: address false, address in lower case false, display name true, my email false, my name false, blank false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "ValidatedFromAddress: address true, address in lower case true, display name false, my email false, my name false, blank false"
+    }
+  ],
+  "exception": null
+}

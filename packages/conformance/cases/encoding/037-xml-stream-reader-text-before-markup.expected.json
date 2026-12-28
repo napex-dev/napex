@@ -1,0 +1,703 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 22 <a>xx<![CDATA[c]]></"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 7"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 19"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 23"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 17 <a>xx<!--c--></a>"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 7"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 14"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 18"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 16 <a>xx<?p c?></a>"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 7"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 1 Column: 13"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 17"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 13 <a>xx<b/></a>"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 7"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 10"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 10"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 14"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 28 <a>x&amp;xx<![CDATA["
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 10"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 13"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 25"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 29"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 24 <a>x]xx<![CDATA[c]]>"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 21"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 25"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 24 <a>x\nxx<![CDATA[c]]>"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 16"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 20"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 120 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 104"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 117"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 121"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 115 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 104"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 112"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 116"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 114 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 104"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 1 Column: 111"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 115"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 111 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 104"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 108"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 108"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 112"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 126 <a>x&amp;xxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 10"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 110"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 123"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 127"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 122 <a>x]xxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 65"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 107"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 119"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 123"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 122 <a>x\nxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 60"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 102"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 114"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 118"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8170 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8154"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8167"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8171"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8165 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8154"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 8162"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8166"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8164 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8154"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 1 Column: 8161"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8165"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8161 <a>xxxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8154"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8158"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8158"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8162"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8176 <a>x&amp;xxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 6"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 10"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8160"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8173"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8177"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8172 <a>x]xxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 65"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8157"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8169"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8173"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== 8172 <a>x\nxxxxxxxxxxxxxxx"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 60"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 8152"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 8164"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 8168"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    }
+  ],
+  "exception": null
+}

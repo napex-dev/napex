@@ -12,11 +12,12 @@ For maintainers: the npm package, and how a version gets out.
 
 A release is one pushed version tag, which starts [release.yml](../../.github/workflows/release.yml).
 
-1. In a pull request, set the new version with `npm version <version> --no-git-tag-version`. While the version is `0.x`, a breaking change raises the middle number (`0.1.3` to `0.2.0`), and anything else raises the last one.
+1. Check that no open issue has the label `blocks-release`: `gh issue list --label blocks-release`.
+2. In a pull request, set the new version with `npm version <version> --no-git-tag-version`. While the version is `0.x`, a breaking change raises the middle number (`0.1.3` to `0.2.0`), and anything else raises the last one.
    Write its notes in the same pull request: copy [TEMPLATE.md](../../.github/release-notes/TEMPLATE.md) to `v<version>.md` beside it. Every release follows that template.
    Bring the numbers and the Features page up to date: `npm run coverage`, `npm run benchmark -- <clones>`, `npm run demo -- <NPSP clone>`, the text in `website/src/lib/platform.ts`, and the NPSP seconds in `README.md`.
-2. Merge it.
-3. Tag the merged commit on `main` and push the tag: `git tag v<version> && git push origin v<version>`.
+3. Merge it.
+4. Tag the merged commit on `main` and push the tag: `git tag v<version> && git push origin v<version>`.
 
 The workflow runs all checks, on Linux and on Windows, packs the package, installs it in an empty folder and tests that install. Only then does it publish that same tarball, through npm's [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored anywhere. A tag that does not match the version, or has no notes, stops it, and it publishes from `napex-dev/napex` only.
 

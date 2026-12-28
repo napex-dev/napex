@@ -1,0 +1,548 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "-- first, with a description"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version a description=one sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>a sharing=N>N description=null>one size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>a sharing=N>N description=null>one size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version a description=one sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1 version one A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "1 document one A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 inserted record one null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "-- second, with none"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version b description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>b sharing=N>N description=null>one size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>b sharing=N>N description=null>one size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version b description=one sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2 version one A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "2 document one A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 inserted record null null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "-- third, with its own"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version c description=three sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>c sharing=N>N description=null>three size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>c sharing=N>N description=null>three size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version c description=three sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "3 version three A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 document three A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3 inserted record three null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "-- fourth, with null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version d description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>d sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>d sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version d description=null sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "4 version null A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "4 document null A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "4 inserted record null null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "-- fifth, with none"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version e description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>e sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>e sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version e description=null sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "5 version null A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "5 document null A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "5 inserted record null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "-- sixth, with an empty string"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version f description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>f sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>f sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version f description=null sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "6 version null A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "6 document null A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "6 inserted record  null"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "-- the document updated, then a version"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=f>f sharing=N>N description=null>set on the document size=1>1 type=TEXT>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=f>f sharing=N>N description=null>set on the document size=1>1 type=TEXT>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version g description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>g sharing=N>N description=null>set on the document size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>g sharing=N>N description=null>set on the document size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version g description=set on the document sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "7 version set on the document A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "7 document set on the document A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "7 inserted record null null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "-- a version updated, then a version"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version h description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>h sharing=N>N description=null>set on the document size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>h sharing=N>N description=null>set on the document size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version h description=set on the document sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>h sharing=N>N description=null>set on a version size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>h sharing=N>N description=null>set on a version size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version i description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=a>i sharing=N>N description=null>set on a version size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=a>i sharing=N>N description=null>set on a version size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version i description=set on a version sharing=A N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "8 version set on a version A N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "8 document set on a version A N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "8 inserted record null null"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "-- sharing privacy"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version p description=null sharing=A P"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=p>p sharing=P>P description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=p>p sharing=P>P description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version p description=null sharing=A P"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9 version null A P"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "9 document null A P"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "9 inserted record null P"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version q description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=p>q sharing=P>P description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=p>q sharing=P>P description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version q description=null sharing=A P"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "10 version null A P"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "10 document null A P"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "10 inserted record null null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "-- sharing option"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version r description=null sharing=R N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=r>r sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=r>r sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version r description=null sharing=R N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "12 version null R N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "12 document null R N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "12 inserted record null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version s description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=r>s sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=r>s sharing=N>N description=null>null size=null>1 type=null>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version s description=null sharing=R N"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "13 version null R N"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "13 document null R N"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "13 inserted record null null"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "-- a later transaction follows"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT version j description=null sharing=A N"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE title=i>j sharing=N>N description=set on a version>set on a version size=1>1 type=TEXT>TEXT latest=null>null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE title=i>j sharing=N>N description=set on a version>set on a version size=1>1 type=TEXT>TEXT latest=null>null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT version j description=set on a version sharing=A N"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "11 version set on a version document set on a version"
+    }
+  ],
+  "exception": null
+}

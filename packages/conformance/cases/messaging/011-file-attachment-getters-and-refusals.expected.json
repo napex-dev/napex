@@ -1,0 +1,203 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "A null null null false null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "B hello a.txt text/plain true null"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "C System.NullPointerException: Cannot set property inline to NULL"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "D null / null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "E 1 true false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "F 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "G ()"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "H null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "I (null)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [null] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [application/pdf] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [application/vnd.openxmlformats-officedocument.wordprocessingml.document] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [application/vnd.openxmlformats-officedocument.spreadsheetml.sheet] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [application/vnd.openxmlformats-officedocument.presentationml.presentation] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [application/octet-stream] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [image/png] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [text/csv] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [audio/mpeg] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [video/mp4] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [application/x-sandbar] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [sandbar/pdf] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [pdf] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address) | INVALID_CONTENT_TYPE: An invalid value (pdf) was specified for contentType. fields=(fileAttachments, pdf)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [text/] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address) | INVALID_CONTENT_TYPE: An invalid value (text/) was specified for contentType. fields=(fileAttachments, text/)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [/plain] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address) | INVALID_CONTENT_TYPE: An invalid value (/plain) was specified for contentType. fields=(fileAttachments, /plain)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [text/plain; charset=utf-8] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [TEXT/PLAIN] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [text/pla in] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address) | INVALID_CONTENT_TYPE: An invalid value (text/pla in) was specified for contentType. fields=(fileAttachments, text/pla in)"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "type [ text/plain] success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "no body then null success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) | REQUIRED_FIELD_MISSING: File attachment is null. fields=(fileAttachments)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "null then no body success=false | REQUIRED_FIELD_MISSING: File attachment is null. fields=(fileAttachments) | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "two bad types success=false | INVALID_CONTENT_TYPE: An invalid value (one) was specified for contentType. fields=(fileAttachments, one) | INVALID_CONTENT_TYPE: An invalid value (two) was specified for contentType. fields=(fileAttachments, two)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "bad type and no body success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) | INVALID_CONTENT_TYPE: An invalid value (one) was specified for contentType. fields=(fileAttachments, one)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "no body text and bad file success=false | REQUIRED_FIELD_MISSING: Email body is required. fields=()"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "no recipient and bad file success=false | REQUIRED_FIELD_MISSING: Add a recipient (To, CC, or BCC) to send an email. fields=()"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "bad cc success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: bad cc fields=(ccAddresses, bad cc)"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "bad bcc success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: bad bcc fields=(bccAddresses, bad bcc)"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "all or none System.EmailException: SendEmail failed. First exception on row 0; first error: INVALID_EMAIL_ADDRESS, Email address is invalid: bad to: [toAddresses, bad to]"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "target user false (Messaging.SendEmailError[getMessage=No body supplied for the file attachment.;getStatusCode=REQUIRED_FIELD_MISSING;getTargetObjectId=0059O00001FuvtoQAB;])"
+    }
+  ],
+  "exception": null
+}

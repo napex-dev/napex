@@ -1,6 +1,7 @@
 // Matching and replacing with a translated Java pattern (cases regex/*): hits, replacement strings, find-all and replaceAll.
 import { ApexException, NotImplementedError, type SourceLoc } from '@napex/apex-model';
 import { gap } from './regex-syntax.ts';
+import { checkCase } from './regex-case.ts';
 import type { Translated } from './regex-translate.ts';
 
 export interface Hit {
@@ -46,12 +47,6 @@ export function hitOf(t: Translated, m: RegExpExecArray, offset = 0): Hit {
     for (const name of Object.keys(named)) Object.defineProperty(named, name, { get: unread });
   }
   return { index: spans[0]![0], end: spans[0]![1], groups, spans, named };
-}
-
-export function checkCase(loc: SourceLoc | undefined, t: Translated, input: string): void {
-  if (t.flags.includes('i') && !t.unicodeCase && (/[^\x00-\x7f]/.test(input) || /[^\x00-\x7f]/.test(t.pattern))) {
-    throw gap(loc, t.pattern, 'case-insensitive matching of non-ASCII text');
-  }
 }
 
 function expandReplacement(loc: SourceLoc | undefined, repl: string, hit: Hit): string {

@@ -1,0 +1,1363 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== entities"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[<>&\"'AB]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [<]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [>]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [&]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\"]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [']"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [A]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [😀]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ y]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== entity only"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [&]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== cdata"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [one]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [<two>&amp;]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [three]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS []"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== cdata only"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== comments"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [before]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [one]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [mid]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [two]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT []"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [after]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== instructions"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [first][]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [p][q r  ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [s][]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [last][x]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== whitespace"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ \\n ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\\t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [  x  ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== line ends"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[1 2 3 4\\n5]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x\\ny]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\\nz]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== gt in text"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[>]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [1 > 0 ]] ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== single quotes"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[v\"w]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== unicode"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][aé]null @[][ø]null=[æ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [☃]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][aé]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== doctype"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "11 DTD [<!DOCTYPE a>]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== doctype entity"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "11 DTD [<!DOCTYPE a [<!ENTITY t \"Title\">]>]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[Title]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [Name ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [Title!]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== doctype external"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brief ! System.XmlException: ParseError at [row,col]:[1,47]\nMessage: ParseError"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== byte order mark"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brief ! System.XmlException: ParseError at [row,col]:[1,1]\nMessage: Content is not allowed in prolog."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== standalone"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true entities"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[<>&\"'AB]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x <> & \" ' A😀 y]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false entities"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[<>&\"'AB]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [<]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [>]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [&]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\"]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [']"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [A]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [😀]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ y]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true entity only"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [&]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false entity only"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [&]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true cdata"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [one<two>&amp;three]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false cdata"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [one]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [<two>&amp;]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [three]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS []"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true cdata only"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false cdata only"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true comments"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [before]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [one]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [mid]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [two]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT []"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [after]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false comments"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [before]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [one]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [mid]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [two]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT []"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 COMMENT [after]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true instructions"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [first][]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [p][q r  ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [s][]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [last][x]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false instructions"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [first][]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [p][q r  ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [s][]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "3 PROCESSING_INSTRUCTION [last][x]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true whitespace"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ \\n ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\\t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [  x  ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false whitespace"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ \\n ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][b]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\\t]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [  x  ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][c]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [ ]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing true line ends"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[1 2 3 4\\n5]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x\\ny\\nz]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "== coalescing false line ends"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1 START_ELEMENT [][a]null @[][k]null=[1 2 3 4\\n5]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [x\\ny]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "4 CHARACTERS [\\nz]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "2 END_ELEMENT [][a]null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "8 END_DOCUMENT"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "hasNext false"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "[1.1]"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "[1.1]"
+    }
+  ],
+  "exception": null
+}

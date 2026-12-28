@@ -3,7 +3,7 @@
 import { DEFAULT_USER, type NativeClasses, type SeedRecord, type UserSettings } from '@napex/apex-model';
 import { ApexSyntaxError, runtimeFactory, type RunResult, type Runtime } from '@napex/apex-interpreter';
 import { connectedPorts } from './ports.ts';
-import { builtInClasses, visualforceComponentsOf } from '@napex/apex-classes';
+import { builtInClasses, dataWeaveScriptClasses, visualforceComponentsOf } from '@napex/apex-classes';
 import { isSetupObject } from '@napex/org/saving';
 import type { CheckCache } from '@napex/apex-type-checker';
 import { fakeClasses, packageStubs, type OpenedProject, type SourceUnit } from '../open/index.ts';
@@ -26,7 +26,7 @@ export interface ProjectRun {
   forScript(source: string, warn: (message: string) => void): Runtime;
 }
 
-export const projectClasses = (project: OpenedProject): NativeClasses[] => [...builtInClasses, visualforceComponentsOf(project.components), ...packageStubs(project)];
+export const projectClasses = (project: OpenedProject): NativeClasses[] => [...builtInClasses, visualforceComponentsOf(project.components), dataWeaveScriptClasses(project.dataWeaveScripts, project.namespace), ...packageStubs(project)];
 
 function namespacesOf(project: OpenedProject): string[] {
   return [project.namespace, ...[...(project.config.packages ?? []), ...project.sources].map((p) => p.namespace)].filter((n) => n !== undefined);

@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "bytesAfterARollback",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: data sent, data made",
+      "stackTrace": "Class.Tst_ContentDocumentOld.bytesAfterARollback: line 59, column 1"
+    },
+    {
+      "name": "bytesOfASetupVersion",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: data x",
+      "stackTrace": "Class.Tst_ContentDocumentOld.bytesOfASetupVersion: line 48, column 1"
+    },
+    {
+      "name": "madeInTheMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: made>one null",
+      "stackTrace": "Class.Tst_ContentDocumentOld.madeInTheMethod: line 42, column 1"
+    },
+    {
+      "name": "updatedAcrossStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: setup>one null, setup>two null, setup>three null",
+      "stackTrace": "Class.Tst_ContentDocumentOld.updatedAcrossStartTest: line 24, column 1"
+    },
+    {
+      "name": "updatedInAJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: setup>one null, setup>two null, setup>job1 null, setup>job2 null",
+      "stackTrace": "Class.Tst_ContentDocumentOld.updatedInAJob: line 34, column 1"
+    },
+    {
+      "name": "updatedInTheMethod",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: setup>one null, setup>two null",
+      "stackTrace": "Class.Tst_ContentDocumentOld.updatedInTheMethod: line 14, column 1"
+    }
+  ]
+}

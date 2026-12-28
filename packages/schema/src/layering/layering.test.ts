@@ -281,6 +281,23 @@ describe('two source folders', () => {
     expect(layered.customMetadata.get('lib__t__mdt')!.map((r) => [r.Label, r.DeveloperName, r.NamespacePrefix ?? null, r.QualifiedApiName])).toEqual([['org', 'A', 'lib', 'lib__A']]);
   });
 
+  it("lay the project's record over a library's record of the same name, field by field, whatever the order of the folders", () => {
+    const value = (field: string, text: string) => `<values><field>${field}</field><value>${text}</value></values>`;
+    const record = (label: string, values: string) => `<CustomMetadata ${xmlns}><label>${label}</label>${values}</CustomMetadata>`;
+    const library = schemaOf({ 'customMetadata/T.A.md-meta.xml': record('library', value('Kept__c', 'library') + value('Both__c', 'library')) }, 'lib');
+    const project = schemaOf({ 'customMetadata/lib__T.lib__A.md-meta.xml': record('project', value('lib__both__c', 'project') + value('lib__Own__c', 'project')) });
+    for (const folders of [[library, project], [project, library]]) {
+      expect(layerFolders(folders).customMetadata.get('lib__t__mdt')).toEqual([{ DeveloperName: 'A', NamespacePrefix: 'lib', QualifiedApiName: 'lib__A', MasterLabel: 'project', Label: 'project', lib__Kept__c: 'library', lib__both__c: 'project', lib__Own__c: 'project' }]);
+    }
+  });
+
+  it("stop with a Gap on a file without a label that overrides a library's record, and read a project's own without one", () => {
+    const empty = `<CustomMetadata ${xmlns}></CustomMetadata>`;
+    const library = schemaOf({ 'customMetadata/T.A.md-meta.xml': `<CustomMetadata ${xmlns}><label>library</label></CustomMetadata>` }, 'lib');
+    expect(() => layerFolders([library, schemaOf({ 'customMetadata/lib__T.lib__A.md-meta.xml': empty })])).toThrow("not implemented: a custom metadata record without a label over a package's record (lib__A of lib__t__mdt)");
+    expect(layerFolders([library, schemaOf({ 'customMetadata/lib__T.B.md-meta.xml': empty })]).customMetadata.get('lib__t__mdt')!.map((r) => r.Label)).toEqual(['library', 'B']);
+  });
+
   it("keep a library's rules and the project's rules of one bare name on one object apart", () => {
     const rule = (name: string, active: boolean) => `<ValidationRule ${xmlns}><fullName>${name}</fullName><active>${active}</active><errorConditionFormula>true</errorConditionFormula><errorMessage>no</errorMessage></ValidationRule>`;
     const files = (active: boolean) => ({

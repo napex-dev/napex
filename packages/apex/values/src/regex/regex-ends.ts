@@ -1,5 +1,6 @@
 // Matcher.hitEnd and requireEnd: a backtracking pass over the translated pattern, in the order the org tries it, that notes whether it read the end of the input (cases regex/006, 010, 073).
 import { NotImplementedError, type SourceLoc } from '@napex/apex-model';
+import { jsFold } from './regex-case.ts';
 import { gap } from './regex-syntax.ts';
 import { AT_END, END, LINE_END, TERMINATOR_SET, type Translated } from './regex-translate.ts';
 
@@ -53,21 +54,21 @@ function parse(loc: SourceLoc | undefined, t: Translated): Node {
     if (!src.startsWith(text, i)) throw refuse('this pattern');
     i += text.length;
   };
-  const alt = (mods: string[]): Node => {
-    const branches = [seq(mods)];
+  const alt = (): Node => {
+    const branches = [seq()];
     while (src[i] === '|') {
       i++;
-      branches.push(seq(mods));
+      branches.push(seq());
     }
     return branches.length === 1 ? branches[0]! : { k: 'alt', branches };
   };
-  const seq = (mods: string[]): Node => {
+  const seq = (): Node => {
     const items: Node[] = [];
-    while (i < src.length && src[i] !== '|' && src[i] !== ')') items.push(repeated(atom(mods)));
+    while (i < src.length && src[i] !== '|' && src[i] !== ')') items.push(repeated(atom()));
     return { k: 'seq', items };
   };
-  const atomOf = (text: string, mods: string[]): Node => ({ k: 'atom', test: new RegExp(`${mods.join('')}${text}${')'.repeat(mods.length)}`, `${t.flags}y`) });
-  const atom = (mods: string[]): Node => {
+  const atomOf = (text: string): Node => ({ k: 'atom', test: new RegExp(text, `${t.flags}y`) });
+  const atom = (): Node => {
     const anchor = ANCHORS.find(([text]) => src.startsWith(text, i));
     if (anchor) {
       i += anchor[0].length;
@@ -77,27 +78,32 @@ function parse(loc: SourceLoc | undefined, t: Translated): Node {
     const atomic = /^\(\?=\(\?<(_p\d+)>/.exec(rest);
     if (atomic) {
       i += atomic[0].length;
-      const node = alt(mods);
+      const node = alt();
       take(`))\\k<${atomic[1]}>`);
       return { k: 'atomic', node };
     }
-    const group = /^\((?:\?(?:<([A-Za-z_]\w*)>|([a-z-]*):))?/.exec(rest);
+    const looseRef = /^\(\?i:\\k<(\w+)>\)/.exec(rest);
+    if (looseRef) {
+      i += looseRef[0].length;
+      return { k: 'ref', name: looseRef[1]!, anyCase: true };
+    }
+    const group = /^\((?:\?(?:<([A-Za-z_]\w*)>|:))?/.exec(rest);
     if (group) {
       if (group[0] === '(' && src[i + 1] === '?') throw refuse('a lookaround');
       i += group[0].length;
-      const node = alt(group[2] ? [...mods, `(?${group[2]}:`] : mods);
+      const node = alt();
       take(')');
       return group[1] ? { k: 'capture', name: group[1], node } : node;
     }
     const ref = /^\\k<(\w+)>/.exec(rest);
     if (ref) {
       i += ref[0].length;
-      return { k: 'ref', name: ref[1]!, anyCase: t.flags.includes('i') || mods.length > 0 };
+      return { k: 'ref', name: ref[1]!, anyCase: false };
     }
     if (src[i] === '^' || /^\\[bB]/.test(rest)) throw refuse('an anchor or a word boundary');
     const text = src[i] === '[' ? rest.slice(0, classLength(src, i)) : src[i] === '\\' ? ESCAPE.exec(rest)![0] : String.fromCodePoint(src.codePointAt(i)!);
     i += text.length;
-    return atomOf(text, mods);
+    return atomOf(text);
   };
   const repeated = (node: Node): Node => {
     const q = /^(?:([*+?])|\{(\d+)(,(\d*))?\})(\?)?/.exec(src.slice(i));
@@ -107,7 +113,7 @@ function parse(loc: SourceLoc | undefined, t: Translated): Node {
     const max = q[1] ? (q[1] === '?' ? 1 : Infinity) : !q[3] ? min : q[4] ? Number(q[4]) : Infinity;
     return { k: 'rep', node, min, max, lazy: !!q[5] };
   };
-  const root = alt([]);
+  const root = alt();
   if (i < src.length) throw refuse('this pattern');
   return root;
 }
@@ -119,6 +125,7 @@ function run(loc: SourceLoc | undefined, t: Translated, root: Node, s: Search): 
   const ends: Ends = { hitEnd: false, requireEnd: false };
   const captures = new Map<string, string>();
   let steps = 0;
+  const folded = (part: string): string => [...part].map((c) => jsFold(c, /[uv]/.test(t.flags))).join('');
   const readable = (at: number): boolean => {
     if (at < text.length) return true;
     ends.hitEnd = true;
@@ -174,7 +181,7 @@ function run(loc: SourceLoc | undefined, t: Translated, root: Node, s: Search): 
           return false;
         }
         const found = text.slice(at, at + held.length);
-        const same = node.anyCase ? found.toLowerCase() === held.toLowerCase() : found === held;
+        const same = node.anyCase ? folded(found) === folded(held) : found === held;
         return same && next(at + held.length);
       }
       default:

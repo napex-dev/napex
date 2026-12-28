@@ -41,7 +41,13 @@ function refuseTooDeep({ saves }: OrgRun, trigger: string): RowError | null {
   return { code: 'CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY', message: `${trigger}: maximum trigger depth exceeded\n${lines.join('\n')}`, fields: [], chain: 'depth' };
 }
 
-export function addedError(rec: ApexObject | undefined): RowError | null {
-  const e = rec ? sobject(rec).errors?.[0] : undefined;
-  return e ? { code: 'FIELD_CUSTOM_VALIDATION_EXCEPTION', message: e.message, fields: e.fields } : null;
+export function addedErrors(rec: ApexObject | undefined, op: TriggerOp): RowError[] | null {
+  const errors = rec ? sobject(rec).errors : undefined;
+  if (!errors?.length) return null;
+  const sharedFields = op === 'delete' || op === 'undelete' ? errors[0]!.fields : undefined;
+  return errors.map((e) => ({ code: 'FIELD_CUSTOM_VALIDATION_EXCEPTION', message: e.message, fields: sharedFields ?? e.fields, added: true }));
 }
+
+export const severalAdded = (errors: readonly RowError[]): boolean => errors.length > 1 && !!errors[0]!.added;
+
+export const underFirstFields = (errors: RowError[]): RowError[] => (severalAdded(errors) ? errors.map((e) => ({ ...e, fields: errors[0]!.fields })) : errors);

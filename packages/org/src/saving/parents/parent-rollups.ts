@@ -4,6 +4,7 @@ import { findField, sobjectOf, type ApexObject, type FieldDescribe, type SObject
 import type { StoredFields } from '../../records/index.ts';
 import type { SaveHost } from '../save-host.ts';
 import type { ChildChange, RowError } from '../order-of-execution/types.ts';
+import { underFirstFields } from '../order-of-execution/fire.ts';
 import { fieldValue, fieldsSource, emptyRollupValue, rollupValue } from '../../formulas/index.ts';
 import { atMark, type Mark, type OrgRun, type HeldStore } from '../../records/index.ts';
 import { PLATFORM_ROLLUPS, type PlatformRollup } from './platform-rollups.ts';
@@ -83,7 +84,7 @@ export function parentSaveErrors(host: SaveHost, d: SObjectDescribe, changes: Ch
     }
     if (!touched.size) continue;
     for (const [id, refused] of save(link.parent, [...touched.keys()])) {
-      for (const index of touched.get(id) ?? []) if (!errors.has(index)) errors.set(index, refused);
+      for (const index of touched.get(id) ?? []) if (!errors.has(index)) errors.set(index, underFirstFields(refused));
     }
   }
   return errors;

@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "((a, null), null, ())"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "((a, b), null, (c), (d))"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "[[\"a\",\"b\"],null,[\"c\"],[\"d\"]]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "System.ListException: List index out of bounds: 0"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(((1, 2)), ())"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<String>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<List<Integer>>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Id>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<ANY>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<SObject>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Account>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Row>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Shape>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Color>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Schema.SObjectType>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<System.Type>> to Integer"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Invalid conversion from runtime type List<List<Decimal>> to Integer"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "Sb"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "((RED, null))"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "((null))"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "x"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "System.ListException: List index out of bounds: 2"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "System.ListException: List index out of bounds: 0"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

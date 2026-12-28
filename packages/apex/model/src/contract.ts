@@ -88,6 +88,7 @@ export interface NativeClassDef {
   exactConstructors?: boolean;
   hiddenConstructors?: readonly (readonly string[])[];
   notConstructible?: true;
+  abstractClass?: true;
   takesNullLiteral?: true;
   superclass?: string;
   interfaces?: string[];

@@ -45,6 +45,18 @@ A restricted user sees and changes a record when the first of these gives access
 
 Share rows are made as the org makes them: a new record of a Private (or Read) object gets an owner row (`All`, cause `Owner`); a change of owner moves it and drops the manual rows (Apex-reason rows stay); deleting a record removes its rows and undelete brings them back. A manual share at the level of the default is refused (`FIELD_INTEGRITY_EXCEPTION`), and `All` is `INVALID_ACCESS_LEVEL`.
 
+### Files
+
+A `ContentDocument` and its `ContentVersion` records take none of the rules above but Modify All Data and View All Data. The role hierarchy, share rows and sharing rules say nothing about a file.
+
+- The owner of the document reads, updates and deletes it.
+- A `ContentDocumentLink` shares it with the user it names, with everyone when it names the organization, and with whoever may see the record it names: `V` reads, `C` (to a user) updates too. Neither deletes. `View All Data` only reads.
+- A query of `ContentDocumentLink` returns a link when the user sees what it links to, whether or not the user sees the file.
+- A refused update is `INSUFFICIENT_ACCESS_OR_READONLY` for a user who may read the file, and the cross-reference refusal for one who may not (a `ContentVersion` in system mode: the first).
+- `FirstPublishLocationId` cannot name another user, or a record the user may not read. Nobody deletes a `ContentVersion`, and nobody inserts a link of type `I`.
+
+A link to a group or a library, a `C` link to anything but a user, a linked record the user may see and whose object the user may not read, and `UserRecordAccess` of a file are Gaps.
+
 ### Sharing keywords and access modes
 
 - A class says `with sharing`, `without sharing`, `inherited sharing` or nothing; the nearest class on the call stack that declares one decides, the script and an undeclared class take the caller's, and the entry point (a test class included) is `with sharing`.
@@ -70,6 +82,7 @@ A restricted user's access comes from its profile and its permission sets):
 | --- | --- | --- |
 | Visibility: defaults, owner, hierarchy, share rows, `with`/`without sharing`, Modify All and View All | Recorded | `tests/Tst_Sharing`, `Tst_SharingWith`, `Tst_SharingRules` |
 | Share rows of custom and standard objects: owner row, owner change, delete and undelete, manual shares, `UserRecordAccess` | Recorded (default and `private-defaults` org) | `dml/146`, `tests/Tst_ShareRows`, `Tst_ShareAccess`, `Tst_StdShareRows`, `Tst_StdShareRead`; docs/explanation/design/access.md |
+| Files: owner, links, View All Data, publish location, delete of a version | Recorded | `tests/Tst_FileAccess` |
 | Implicit parent and child sharing, role hierarchy on standard objects | Recorded | `tests/Tst_StdImplicit` |
 | Object and field permissions in user mode, `stripInaccessible`, describe flags | Recorded | `tests/Tst_FieldAccess`, `Tst_UserModeAccess`, `Tst_FieldAccessRelations` |
 | Administrator in user mode | Recorded | `tests/Tst_AdminUserMode` |

@@ -5,6 +5,7 @@ import { NotImplementedError, type Value } from '@napex/apex-model';
 import { countDml } from '../../records/index.ts';
 import type { SaveAttempts } from './attempt-work.ts';
 import { createdPlanFor } from './choose-plan.ts';
+import { severalAdded, underFirstFields } from './fire.ts';
 import { nested } from './once-per-call.ts';
 import { record } from './rows.ts';
 import type { CreatedFields, RowResult } from './types.ts';
@@ -25,5 +26,9 @@ export function saveCreated(
   const results: RowResult[] = rows.map(() => ({ id: null, errors: [] }));
   if (dml) countDml(host.run, rows.length, host.loc);
   nested(host, () => run(host, { verb: kind, allOrNone: false, now }, { kind, rows, indices: rows.map((_, i) => i), results }, { plan }));
-  return results;
+  return results.map((result) => {
+    if (!severalAdded(result.errors)) return result;
+    if (by !== 'ContentVersion' || object !== 'ContentDocumentLink') throw new NotImplementedError(`a ${object} created by ${by} whose triggers add several errors to it`, host.loc);
+    return { ...result, errors: underFirstFields(result.errors) };
+  });
 }

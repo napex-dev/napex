@@ -1,0 +1,23 @@
+# Flow formulas and templates read values through the formula engine and write numbers as the org does
+
+## Context
+
+A formula can read records that Get Records stored, parent fields of $Record and polymorphic lookups.
+
+## Decision
+
+The stored records are passed to the engine as elements, and relationship paths, including Owner:User, are read as a formula field reads them. Numbers written into text lose the zeros their scale adds.
+
+## Consequences
+
+Reading these paths directly from the record would miss the lookup rules.
+
+## In the code
+
+- `packages/flow/src/resources/resources.ts`, `lookupsRead`: The Get Records elements a formula reads a field of (`{!Get_X.Id}`, also through the formulas it names), with the slot each stored its result in. The formula reads the record each found, or blanks when it found none.
+- `packages/flow/src/resources/resources.ts`, `compileRelationshipRead`: A field of `$Record`'s parent (`$Record.Parent__r.Name`), read as a formula field reads it: the engine follows the lookup. The result type is the field's, found by walking the schema along the path; a path the schema does not give raises its gap.
+- `packages/flow/src/resources/resources.ts`, `compileRelationshipRead.expression`: A polymorphic lookup names the object it is read as, `Owner:User`: the type must be one the lookup points to (case triggers/053); the formula engine reads that form itself.
+- `packages/flow/src/resources/resources.ts`, `compileRelationshipRead`: The same read starts at the record a Get Records stored under its own name. It follows the lookup Id the record holds in the interview and reads the parent as it is then, at no query (case triggers/068, 069): it is null when no record was found or the lookup is empty, a checkbox too, and faults when `queriedFields` left the lookup out.
+- `packages/flow/src/resources/resources.ts`, `compileRelationshipRead.type`: A checkbox across two lookups reads null when either lookup is empty or no record was found, so the last lookup's `Id` is read first (case triggers/070); across three it is a Gap. A polymorphic lookup of a got record (`Owner:User`) is Gap `a polymorphic lookup of <element>`. The path is walked in the schema before the record is looked for, so an unrecorded one is a Gap with no record found too.
+- `packages/flow/src/resources/resources.ts`, `dateText`: A Date in a text template is written in the running user's locale, recorded for `en_US` and `da_DK` with the language `en_US`; any other is a Gap (cases dml/1167, 1168).
+- `packages/flow/src/resources/resources.ts`, `plain`: A number as the org writes it into a text: without the zeros its scale adds (case dml/172).

@@ -1,0 +1,1358 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata bracket false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 19 [p]q]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 23"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata brackets false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 22 []p]]q]]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 26"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata lf false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata lf first false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 [\\npq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 10"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata lf last false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 4 [pq\\n]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 8"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata crlf false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata crlf first false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 [\\npq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 10"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata cr false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 4 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 8"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata both false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 7 [p]q\\nr]s]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 11"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata then tag false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 13"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata then text false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 11 [tail]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 13"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across first load false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 116 100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 120"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 9016 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9020"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata at 8100 false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8116 8100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8120"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across buffer with bracket false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 9017 9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9021"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across buffer with lf false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5004 9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5008"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata after long text false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8154 8150:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8266 100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8270"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata bracket true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 21 [p]q]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 23"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata brackets true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 24 []p]]q]]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 26"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata lf true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 7 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata lf first true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 8 [\\npq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 10"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata lf last true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 [pq\\n]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 8"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata crlf true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 7 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata crlf first true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 8 [\\npq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 10"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata cr true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 8"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata both true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 9 [p]q\\nr]s]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 11"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata then tag true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 [p\\nq]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 13"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata then text true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 11 [p\\nqtail]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 13"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across first load true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 118 100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 120"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across buffer true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 9018 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9020"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata at 8100 true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8118 8100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8120"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across buffer with bracket true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 9019 9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9021"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata across buffer with lf true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 5006 9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5008"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== cdata after long text true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8268 8250:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8270"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== comment across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 9011 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 9015"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9015"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9019"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== comment with lf across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 2 Column: 5004 9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5008"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5008"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5012"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== comment before root false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 9008 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 9012"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9012"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== instruction across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 1 Column: 9010 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 9014"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9014"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9018"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== instruction with lf across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PROCESSING_INSTRUCTION Line: 2 Column: 5003 9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5007"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5007"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5011"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== attribute across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 9009 @9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 9013"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9013"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9017"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== attribute with lf across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5003 @9001:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5007"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5007"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5011"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== tags across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 17"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 17"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 30"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 30"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 43"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 43"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8152 @8100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8152"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8193"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8235"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8239"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== white space across buffer false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8183 @8170:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8183"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 8244 60:[        ..        ]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8247"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8247"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8251"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== tag name on the boundary false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8198 @8185:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8198"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 8231"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8231"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 8235"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== comment on the first load false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 111 100:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 115"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 115"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 119"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== end tag after long comment false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 9011 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 3 [\\n]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "== text after long comment false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "COMMENT Line: 1 Column: 9011 9000:[xxxxxxxx..xxxxxxxx]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 9017 [tail]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 9019"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    }
+  ],
+  "exception": null
+}

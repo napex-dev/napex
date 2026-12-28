@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "empty {} 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "same map false 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "exact 203.0.113.9 lower 203.0.113.9 contains true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "case put 1 {X-Forwarded-For} second"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null value System.NullPointerException Value for header 'a' cannot be null. 2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "print {B=2, X-Forwarded-For=second, a=1}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "missing null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null key System.NullPointerException Key value cannot be null."
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "url unchanged /apex/Sb_Page?a=1 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "other page 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "named {}"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "identical false equal true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "removed 2 false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "putAll null System.NullPointerException Value for header 'z' cannot be null."
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "empty value []"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "clone null ok 4 null"
+    }
+  ],
+  "exception": null
+}

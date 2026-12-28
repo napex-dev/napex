@@ -18,8 +18,11 @@ import {
 } from '@napex/apex-model';
 import { MAX_EMAIL_INVOCATIONS, renderStoredTemplate, reserveEmailCapacity, sendEmail, type Email, type EmailError } from '@napex/org/saving';
 import { emailInvocations } from '@napex/org/records';
+import { emailFiles } from './file-attachment.ts';
 
-interface MessageState extends Email {
+interface MessageState extends Omit<Email, 'files'> {
+  files: Value;
+  rendered?: true;
   replyTo: string | null;
   charset: string | null;
   useSignature: boolean;
@@ -28,7 +31,7 @@ interface MessageState extends Email {
 
 const blankMessage = (): MessageState => ({
   to: null, cc: null, bcc: null, subject: null, plainTextBody: null, htmlBody: null, replyTo: null, senderDisplayName: null, charset: null,
-  saveAsActivity: true, useSignature: true, bccSender: false, targetObjectId: null, treatTargetAsRecipient: true, whatId: null, orgWideEmailAddressId: null, templateId: null,
+  saveAsActivity: true, useSignature: true, bccSender: false, targetObjectId: null, treatTargetAsRecipient: true, whatId: null, orgWideEmailAddressId: null, templateId: null, files: null,
 });
 
 interface ResultState {
@@ -36,6 +39,10 @@ interface ResultState {
 }
 
 const msg = (self: Value) => stateOf<MessageState>(self);
+function filesOf(ctx: NativeContext, m: MessageState): Value {
+  if (m.rendered && m.files === null) throw new NotImplementedError('the file attachments of a rendered email template', ctx.loc);
+  return m.files;
+}
 const strings = (ctx: NativeContext, xs: (string | null)[] | null): Value => (xs === null ? null : ctx.listOf('String', xs.map(stringOrNull)));
 
 function stringList(ctx: NativeContext, v: Value | undefined): (string | null)[] | null {
@@ -60,7 +67,7 @@ function send(ctx: NativeContext, list: Value | undefined, allOrNone: boolean): 
   items.forEach((m, i) => {
     if (m === null) throw new ApexException('System.ListException', `DML statement found null SObject at position ${i}`);
   });
-  const results = sendEmail(saveHost(ctx), items.map(msg), allOrNone);
+  const results = sendEmail(saveHost(ctx), items.map((m) => ({ ...msg(m), files: emailFiles(ctx, msg(m).files) })), allOrNone);
   return ctx.listOf('Messaging.SendEmailResult', results.map((errors) => ctx.newObject({ name: 'Messaging.SendEmailResult', args: [] }, { errors } satisfies ResultState)));
 }
 
@@ -89,6 +96,7 @@ export const messagingClasses = defineNativeClasses({
     });
     const getter = (returns: string, impl: (ctx: NativeContext, m: MessageState) => Value) => ({ params: [], returns, impl: (ctx: NativeContext, self: Value) => impl(ctx, msg(self)) });
 
+    r.defineClass('Email', { namespace: 'Messaging', notConstructible: true });
     r.defineClass('SingleEmailMessage', {
       namespace: 'Messaging',
       constructors: [
@@ -99,8 +107,11 @@ export const messagingClasses = defineNativeClasses({
           },
         },
       ],
-      copy: (_ctx, self) => {
+      superclass: 'Messaging.Email',
+      getters: { fileAttachments: { type: 'List<Messaging.EmailFileAttachment>', get: (self, ctx) => filesOf(ctx, self.native as MessageState) } },
+      copy: (ctx, self) => {
         const m = self.native as MessageState;
+        if (m.files !== null) throw new NotImplementedError('clone of a SingleEmailMessage with file attachments', ctx.loc);
         return { ...m, to: m.to && [...m.to], cc: m.cc && [...m.cc], bcc: m.bcc && [...m.bcc] };
       },
       instance: {
@@ -110,6 +121,12 @@ export const messagingClasses = defineNativeClasses({
         getCcAddresses: getter('List<String>', (ctx, m) => strings(ctx, m.cc)),
         setBccAddresses: listSetter('bcc'),
         getBccAddresses: getter('List<String>', (ctx, m) => strings(ctx, m.bcc)),
+        setFileAttachments: {
+          params: ['List<Messaging.EmailFileAttachment>'],
+          returns: 'void',
+          impl: (ctx: NativeContext, self: Value, [v]: Value[]) => void (msg(self).files = v === null || v === undefined ? null : ctx.listOf('Messaging.EmailFileAttachment', [...ctx.items(v)!])),
+        },
+        getFileAttachments: getter('List<Messaging.EmailFileAttachment>', filesOf),
         setSubject: stringSetter('subject', 'setSubject', true),
         getSubject: getter('String', (_c, m) => stringOrNull(m.subject)),
         setPlainTextBody: stringSetter('plainTextBody', 'setPlainTextBody', true),
@@ -183,7 +200,7 @@ export const messagingClasses = defineNativeClasses({
     r.defineClass('AttachmentRetrievalOption', { namespace: 'Messaging', enumValues: ['NONE', 'METADATA_ONLY', 'METADATA_WITH_BODY'] });
     const render = (ctx: NativeContext, t: Value | undefined, who: Value | undefined, what: Value | undefined): Value => {
       const { subject, plainTextBody, htmlBody } = programOf(ctx).renderEmailTemplate(stringIn(t), stringIn(who), stringIn(what));
-      const state: MessageState = { ...blankMessage(), subject, plainTextBody, htmlBody, templateId: stringIn(t), targetObjectId: stringIn(who), whatId: stringIn(what) };
+      const state: MessageState = { ...blankMessage(), subject, plainTextBody, htmlBody, templateId: stringIn(t), targetObjectId: stringIn(who), whatId: stringIn(what), rendered: true };
       return ctx.newObject({ name: 'Messaging.SingleEmailMessage', args: [] }, state);
     };
 
@@ -191,9 +208,9 @@ export const messagingClasses = defineNativeClasses({
       namespace: 'System',
       statics: {
         sendEmail: [
-          { params: ['List<Messaging.SingleEmailMessage>'], returns: 'List<Messaging.SendEmailResult>', impl: (ctx, [list]) => send(ctx, list, true) },
+          { params: ['List<Messaging.Email>'], returns: 'List<Messaging.SendEmailResult>', impl: (ctx, [list]) => send(ctx, list, true) },
           {
-            params: ['List<Messaging.SingleEmailMessage>', 'Boolean'],
+            params: ['List<Messaging.Email>', 'Boolean'],
             returns: 'List<Messaging.SendEmailResult>',
             impl: (ctx, [list, all]) => {
               if (all?.t !== 'Boolean') throw new ApexException('System.NullPointerException', 'Attempt to de-reference a null object');

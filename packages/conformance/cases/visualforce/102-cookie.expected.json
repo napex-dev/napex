@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "five counter 1 /p -1 true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "five defaults demo-app-0000-dev-ed.scratch.my.salesforce.com null false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "six Lax false false 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "seven Strict true demo-app-0000-dev-ed.scratch.my.salesforce.com"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "odd name [a b@c] value [x y@z;=%] path [p q]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "empty [] [/] -1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "null value [null] [/]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "null name System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "empty name []"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "null secure false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "null samesite null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "bogus samesite System.InvalidParameterValueException Invalid SameSite value \"bogus\". Expected one of: None, Lax, or Secure."
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "insecure none None false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "null httponly false"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "toString System.Cookie[counter=1;path=/p;expires=-1;isSecure=true;isHttpOnly=false]"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "equals same false self true"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "qualified true"
+    }
+  ],
+  "exception": null
+}

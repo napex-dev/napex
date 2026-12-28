@@ -1,0 +1,153 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "1 clone of inserted ok"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "2 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "3 clone of queried ok"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "4 put on clone of queried ok"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "5 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "6 deepClone of queried ok"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "7 queried with Id removed ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "8 put on queried with Id removed ok"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "9 Id removed from unqueried ok"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "11 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "12 deserialized without Id ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "13 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 standard field on a clone ok"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "16 inserted clone under two true, original under one true"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "17 before insert moved it true"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "18 Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "trigger dot Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "trigger put Field Parent__c is not editable"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "trigger dot back Field is not writeable: Sb_Child__c.Parent__c"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "trigger clone ok"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "trigger old clone ok"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "md-try true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "md-try under two true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "md-dot false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Dml_MasterTrg: execution of BeforeUpdate\n\ncaused by: System.SObjectException: Field is not writeable: Sb_Child__c.Parent__c\n\nTrigger.Dml_MasterTrg: line 8, column 1 | ()"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "md-dot under two true"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "md-put false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | Dml_MasterTrg: execution of BeforeUpdate\n\ncaused by: System.SObjectException: Field Parent__c is not editable\n\nTrigger.Dml_MasterTrg: line 10, column 1 | ()"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "md-put under two true"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,123 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)😀 a ~ 😀 A true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)(a)\\1 ~ aA true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)(?:😀)+x ~ 😀😀X true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)[a-z é]+ ~ Ab é true"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)[a-z]+ ~ 😀 false"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?iu)😀é ~ 😀É true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "abc 2 5"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "ABC 7 10"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "😀-😀-😀"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "😀-😀ABC😀"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "(😀a, c😀A, C😀)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "(😀a, c😀A, C😀)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "😀+😀+😀"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "😀+😀ABC😀"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "true 7 10"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "😀😀😀"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "true aA 2"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "-?-?-"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "(a, ?, ?)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": ":?:?:"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "true 2"
+    }
+  ],
+  "exception": null
+}

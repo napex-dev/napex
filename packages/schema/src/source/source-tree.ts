@@ -14,6 +14,7 @@ const KINDS = {
   class: [{ suffix: '.cls' }],
   trigger: [{ suffix: '.trigger' }],
   page: [{ suffix: '.page' }],
+  dataWeave: [{ suffix: '.dwl' }],
   component: [{ suffix: '.component' }],
   labels: [{ suffix: '.labels-meta.xml' }, { suffix: '.labels' }],
   translations: [{ suffix: '.translation-meta.xml', folder: 'translations' }, { suffix: '.translation', folder: 'translations' }],

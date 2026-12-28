@@ -120,7 +120,7 @@ export function standardSetupRecords(dir = STANDARD_DIR): Record<string, Record<
   return JSON.parse(readFileSync(join(dir, 'default', 'setup-records.json'), 'utf8'));
 }
 
-const FEATURE_VARIANTS = ['namespaced', 'platform-cache', 'private-defaults'];
+const FEATURE_VARIANTS = ['namespaced', 'org-wide-email', 'platform-cache', 'private-defaults'];
 const schemaVariantOf = (variant: string): string => (FEATURE_VARIANTS.includes(variant) ? 'default' : variant);
 
 type Junction = Pick<ChildRelationship, 'childSObject' | 'field' | 'junctionIdListNames' | 'junctionReferenceTo'> & { object: string };

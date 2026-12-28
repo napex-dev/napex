@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Se_000","problem":{"message":"Illegal assignment from List<List<String>> to List<Blob>","line":5}},
+    {"name":"Sb_Se_001","problem":{"message":"Illegal assignment from List<Blob> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_002","problem":{"message":"Illegal assignment from List<List<String>> to List<Boolean>","line":4}},
+    {"name":"Sb_Se_003","problem":{"message":"Illegal assignment from List<Boolean> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_004","problem":{"message":"Illegal assignment from List<List<String>> to List<Date>","line":4}},
+    {"name":"Sb_Se_005","problem":{"message":"Illegal assignment from List<Date> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_006","problem":{"message":"Illegal assignment from List<List<String>> to List<Datetime>","line":4}},
+    {"name":"Sb_Se_007","problem":{"message":"Illegal assignment from List<Datetime> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_008","problem":{"message":"Illegal assignment from List<List<String>> to List<Decimal>","line":4}},
+    {"name":"Sb_Se_009","problem":{"message":"Illegal assignment from List<Decimal> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_010","problem":{"message":"Illegal assignment from List<List<String>> to List<Double>","line":4}},
+    {"name":"Sb_Se_011","problem":{"message":"Illegal assignment from List<Double> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_012","problem":{"message":"Illegal assignment from List<List<String>> to List<Id>","line":4}},
+    {"name":"Sb_Se_013","problem":{"message":"Illegal assignment from List<Id> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_014","problem":{"message":"Illegal assignment from List<List<String>> to List<Integer>","line":4}},
+    {"name":"Sb_Se_015","problem":{"message":"Illegal assignment from List<Integer> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_016","problem":{"message":"Illegal assignment from List<List<String>> to List<Long>","line":4}},
+    {"name":"Sb_Se_017","problem":{"message":"Illegal assignment from List<Long> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_018","problem":{"message":"Illegal assignment from List<List<String>> to List<String>","line":4}},
+    {"name":"Sb_Se_019","problem":{"message":"Illegal assignment from List<String> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_020","problem":{"message":"Illegal assignment from List<List<String>> to List<Time>","line":4}},
+    {"name":"Sb_Se_021","problem":{"message":"Illegal assignment from List<Time> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_022","problem":{"message":"Illegal assignment from List<List<String>> to List<SObject>","line":4}},
+    {"name":"Sb_Se_023","problem":{"message":"Illegal assignment from List<SObject> to List<List<String>>","line":4}},
+    {"name":"Sb_Se_024","problem":{"message":"Illegal assignment from List<List<String>> to List<Account>","line":4}},
+    {"name":"Sb_Se_025","problem":{"message":"Illegal assignment from List<Account> to List<List<String>>","line":4}}
+  ]
+}

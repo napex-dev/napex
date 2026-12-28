@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{Lower} <a><A>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{Upper} <a><A>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{Alpha} <a><A>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{Lu} <a><A><é><É><ǅ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{Ll} <a><A><é><É><ǅ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{Lt} <a><A><é><É><ǅ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{L} <a><A><é><É><ǅ><ª><ſ><K><ß><中>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\P{Lu} <ª><ⓐ><Ⓐ><1><中>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{javaLowerCase} <a><A><é><É><ǅ><ª><ⓐ><Ⓐ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{javaUpperCase} <a><A><é><É><ǅ><ª><ⓐ><Ⓐ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{IsLowercase} <a><A><é><É><ǅ><ª><ⓐ><Ⓐ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\p{IsUppercase} <a><A><é><É><ǅ><ª><ⓐ><Ⓐ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)[\\p{Lu}] <a><A><é><É><ǅ><ſ><K><ß>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)[^\\p{Lu}] <ª><ⓐ><Ⓐ><1><中>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)[^\\p{Lower}] <é><É><ǅ><ª><ⓐ><Ⓐ><1><ſ><K><ß><中>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\w <a><A><1>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?i)\\W <é><É><ǅ><ª><ⓐ><Ⓐ><ſ><K><ß><中>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?iu)\\p{Lower} <a><A>"
+    },
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "(?iu)\\p{Lu} <a><A><é><É><ǅ><ſ><K><ß>"
+    }
+  ],
+  "exception": null
+}

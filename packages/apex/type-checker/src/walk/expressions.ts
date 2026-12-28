@@ -262,6 +262,7 @@ function compoundPath(ck: Checker, owner: StaticType | undefined, name: string, 
 
 function nativeConstruction(ck: Checker, e: A.NewExpr, native: NativeTypeInfo, args: StaticType[]) {
   if (native.notConstructible) return ck.report(`Type cannot be constructed: ${native.name}`, e.loc);
+  if (native.abstractClass) return ck.report(`Abstract classes cannot be constructed: ${native.name}`, e.loc);
   const own = native.constructors ?? [];
   const exception = ck.natives.lineage(native).some((c) => c.name === 'Exception');
   const hidden = native.hiddenConstructors ?? [];

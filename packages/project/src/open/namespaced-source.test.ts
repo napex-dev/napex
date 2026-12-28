@@ -121,6 +121,22 @@ put(
   ),
 );
 
+const value = (name: string, text: string) => `<values><field>${name}</field><value xsi:type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">${text}</value></values>`;
+const record = (...values: string[]) => `<CustomMetadata ${NS}><label>All</label>${values.join('')}</CustomMetadata>`;
+put(`${PKG}/objects/Setting__mdt/Setting__mdt.object-meta.xml`, `<CustomObject ${NS}><label>Setting</label><pluralLabel>Settings</pluralLabel></CustomObject>`);
+for (const name of ['Value__c', 'Other__c', 'Kept__c']) put(`${PKG}/objects/Setting__mdt/fields/${name}.field-meta.xml`, field(name));
+put(`${PKG}/customMetadata/Setting.All.md-meta.xml`, record(value('Other__c', 'package'), value('Kept__c', 'package')));
+put('force-app/customMetadata/lib__Setting.lib__All.md-meta.xml', record(value('lib__Value__c', 'project'), value('lib__Other__c', 'project')));
+put(
+  'force-app/classes/OverrideTest.cls',
+  test(
+    'OverrideTest',
+    `List<String> read = new List<String>();
+     for (lib__Setting__mdt s : [SELECT QualifiedApiName, lib__Value__c, lib__Other__c, lib__Kept__c FROM lib__Setting__mdt]) read.add(s.QualifiedApiName + ':' + s.lib__Value__c + ':' + s.lib__Other__c + ':' + s.lib__Kept__c);
+     System.assertEquals(new List<String>{ 'lib__All:project:project:package' }, read);`,
+  ),
+);
+
 const flags = { sources: [{ path: join(dir, 'pkg/src'), namespace: 'lib' }] };
 const outcomes = (cls: string) => {
   const r = openSession({ folder: dir, flags }).run(cls);
@@ -130,6 +146,10 @@ const outcomes = (cls: string) => {
 describe('a namespaced source folder', () => {
   it('serves the project the package under its prefix, with lib.Name for a class', () => {
     expect(outcomes('OutsideTest')).toEqual(['m0: Pass', 'm1: Pass', 'm10: Pass', 'm11: Pass', 'm2: Pass', 'm3: Pass', 'm4: Pass', 'm5: Pass', 'm6: Pass', 'm7: Pass', 'm8: Pass', 'm9: Pass']);
+  });
+
+  it("reads the project's record of one of the package's names over the package's, keeping what it leaves out", () => {
+    expect(outcomes('OverrideTest')).toEqual(['m0: Pass']);
   });
 
   it('lets the project name its own members with or without its own namespace', () => {

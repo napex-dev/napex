@@ -1,7 +1,7 @@
 // Interpreter: whether one type is a subtype of another as the type argument of a collection (List<a> is a List<b>).
 
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, formatType, type ApexType } from '@napex/apex-model';
+import { NotImplementedError, SCALAR_TYPE_NAMES, formatType, type ApexType } from '@napex/apex-model';
 import { NUMBER_WIDENS } from '@napex/apex-type-checker';
 import { numericTag } from '../operators/ops.ts';
 import { sameType } from '../program/type-names.ts';
@@ -38,6 +38,8 @@ export function subtype(program: Program, a: ApexType | undefined, b: ApexType |
   const from = a.name.toLowerCase();
   const wanted = b.name.toLowerCase();
   if (sameType(a, b) || (wanted === 'object' && !b.args.length)) return true;
+  const scalar = (name: string) => SCALAR_TYPE_NAMES.has(name) || !!sobjectType(program, name);
+  if ((COLLECTIONS.has(from) && scalar(wanted)) || (scalar(from) && COLLECTIONS.has(wanted))) return false;
   if (numericTag(from) && numericTag(wanted)) return NUMBER_WIDENS[from]!.includes(wanted);
   if (erasesTypeArgs(program, b.name)) return typeNamesOf(program, a).has(program.natives.findClass(b.name)!.name.toLowerCase());
   if (COLLECTIONS.has(wanted) && (erasesTypeArgs(program, a.name) || program.world.named(from))) return false;

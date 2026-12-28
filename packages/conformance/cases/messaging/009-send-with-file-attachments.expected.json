@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "good success=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "type and inline success=false | INVALID_CONTENT_TYPE: An invalid value (no such type) was specified for contentType. fields=(fileAttachments, no such type) target=null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "empty list success=true"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null list success=true"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "invocations 4"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "no name success=true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "empty name success=true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "no body success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "empty body success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "nothing set success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "null element success=false | REQUIRED_FIELD_MISSING: File attachment is null. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "second bad success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "invocations 7"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "all or none System.EmailException: SendEmail failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, No body supplied for the file attachment.: [fileAttachments]"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "invocations 0"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "list changed after success=true"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "attachment changed after success=false | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "no text body success=false | REQUIRED_FIELD_MISSING: Email body is required. fields=() target=null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "bad address and bad file success=false | INVALID_EMAIL_ADDRESS: Email address is invalid: not an address fields=(toAddresses, not an address) target=null | REQUIRED_FIELD_MISSING: No body supplied for the file attachment. fields=(fileAttachments) target=null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "target user success=true"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "three million bytes success=true"
+    }
+  ],
+  "exception": null
+}

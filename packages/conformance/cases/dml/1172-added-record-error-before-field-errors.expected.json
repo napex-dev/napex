@@ -1,0 +1,558 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before insert allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | (Fax)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before insert allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before insert recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, x1 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 | x1 record | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 2"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x3 fax (Fax)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x2 phone (Phone)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after insert allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after insert recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | (Fax)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after insert allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after insert recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 0; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, x1 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 | x1 record | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 2"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x3 fax (Fax)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x2 phone (Phone)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before update allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before update recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | (Fax)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before update allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before update recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Update failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, x1 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 | x1 record | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 2"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x3 fax (Fax)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x2 phone (Phone)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after update allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after update recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | (Fax)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after update allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after update recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Update failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, x1 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 | x1 record | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 2"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x3 fax (Fax)"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "x2 phone (Phone)"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before delete allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before delete recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "before delete allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "before delete recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Delete failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, x1 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 | x1 record | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after delete allOrNone false"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after delete recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x1 record | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x2 phone | ()"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FIELD_CUSTOM_VALIDATION_EXCEPTION | x3 fax | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "after delete allOrNone true"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "after delete recordfirst held 3"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x1 record ()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x3 fax (Fax)"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "held x2 phone (Phone)"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Delete failed. First exception on row 0 with id <id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, x1 record: []"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "1 | x1 record | ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 0"
+    }
+  ],
+  "exception": null
+}

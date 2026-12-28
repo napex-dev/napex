@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "header keys 9n,_u,A2,alpha,b10,b9,Mike,zeta,Zulu-long-header-name"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "header values 9n,_u,A2,alpha,b10,b9,Mike,zeta,Zulu-long-header-name"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "header print {9n=9n, A2=A2, Mike=Mike, Zulu-long-header-name=Zulu-long-header-name, _u=_u, alpha=alpha, b10=b10, b9=b9, zeta=zeta}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "cookie keys 9n,_u,A2,alpha,b10,b9,Mike,zeta,Zulu-long-header-name"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "cookie values 9n,_u,A2,alpha,b10,b9,Mike,zeta,Zulu-long-header-name"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cookie print {9n, A2, Mike, Zulu-long-header-name, _u, alpha, b10, b9, zeta}"
+    }
+  ],
+  "exception": null
+}

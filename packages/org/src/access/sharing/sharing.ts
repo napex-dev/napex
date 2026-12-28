@@ -5,11 +5,8 @@ import { recordGrants, type ObjectOp } from '../permissions/object-and-field-acc
 import { flag, type Held } from '../permissions/held-sets.ts';
 import { type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
 import { SHARING_DEFAULTS } from './sharing-defaults.ts';
-
-type Level = 0 | 1 | 2 | 3;
-const READ: Level = 1;
-const EDIT: Level = 2;
-const ALL: Level = 3;
+import { Files, isFile, isFileLink } from './files.ts';
+import { ALL, EDIT, type Level, READ } from './levels.ts';
 
 export type RecordVerb = 'read' | 'edit' | 'delete' | 'transfer' | 'all' | 'undelete';
 
@@ -150,13 +147,31 @@ export class Visibility {
   private readonly held: Held;
   private readonly viewAllData: boolean;
   private readonly modifyAllData: boolean;
+  private readonly files: Files;
 
-  constructor(run: OrgRun, loc: SourceLoc, held: Held) {
+  constructor(run: OrgRun, loc: SourceLoc, held: Held, readsObject: (d: SObjectDescribe) => boolean) {
     this.run = run;
     this.loc = loc;
     this.held = held;
     this.modifyAllData = held.rows.some((s) => flag(s, 'PermissionsModifyAllData'));
     this.viewAllData = this.modifyAllData || held.rows.some((s) => flag(s, 'PermissionsViewAllData'));
+    this.files = new Files({ run, loc, userId: held.userId, sees: (rec) => this.sees(rec, readsObject) });
+  }
+
+  seesEntity(id: string): boolean {
+    return this.files.seesEntity(id);
+  }
+
+  fileLevel(document: StoredRecord): Level {
+    const level = this.files.level(document.describe, document);
+    if (level < EDIT && this.viewAllData) throw new NotImplementedError('a change to a file by a user with View All Data who does not own it', this.loc);
+    return level;
+  }
+
+  private sees(rec: StoredRecord, readsObject: (d: SObjectDescribe) => boolean): boolean {
+    if (this.level(rec.describe, rec) < READ) return false;
+    if (readsObject(rec.describe)) return true;
+    throw new NotImplementedError(`access to a file linked to a ${rec.describe.name} the user may see and not read`, this.loc);
   }
 
   private get org(): Org {
@@ -176,6 +191,7 @@ export class Visibility {
   grants(recordId: string, permits: (d: SObjectDescribe, op: ObjectOp) => boolean): RecordGrants {
     const held = this.run.store.records.get(recordId);
     if (!held) throw new NotImplementedError('UserRecordAccess of a record the run does not hold, for a user who is not an administrator', this.loc);
+    if (isFile(held.describe) || isFileLink(held.describe)) throw new NotImplementedError(`UserRecordAccess of a ${held.describe.name}, for a user who is not an administrator`, this.loc);
     const has = (verb: RecordVerb, permission: ObjectOp) => !held.deleted && permits(held.describe, permission) && this.may(held.describe, held, verb);
     return { read: has('read', 'read'), edit: has('edit', 'edit'), delete: has('delete', 'delete'), transfer: has('transfer', 'edit'), all: has('all', 'edit') };
   }
@@ -191,7 +207,9 @@ export class Visibility {
   }
 
   readable(d: SObjectDescribe, rows: StoredRecord[]): StoredRecord[] {
-    if (this.viewAllData || !modelOf(d)) return rows;
+    if (this.viewAllData) return rows;
+    if (isFileLink(d)) return rows.filter((r) => this.files.seesLink(r));
+    if (!modelOf(d) && !isFile(d)) return rows;
     return rows.filter((r) => this.level(d, r) >= READ);
   }
 
@@ -230,6 +248,7 @@ export class Visibility {
 
   private level(d: SObjectDescribe, rec: StoredRecord, depth = 0): Level {
     if (this.modifyAllData) return ALL;
+    if (isFile(d)) return Math.max(this.viewAllData ? READ : 0, this.files.level(d, rec)) as Level;
     const grants = recordGrants(this.run, d, this.held);
     if (grants.modifyAll) return ALL;
     let best: Level = this.viewAllData || grants.viewAll ? READ : 0;

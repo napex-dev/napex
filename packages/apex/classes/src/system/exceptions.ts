@@ -134,7 +134,7 @@ function copyState(ctx: NativeContext, self: ApexObject, copy: (v: Value) => Val
   };
 }
 
-const RAISED_ONLY = ['FatalCursorException', 'SerializationException', 'UnsupportedOperationException', 'VisualforceException'];
+const RAISED_ONLY = ['DataWeaveScriptException', 'FatalCursorException', 'SerializationException', 'UnsupportedOperationException', 'VisualforceException'];
 
 export function gapConstructors(name: string): NativeConstructor[] {
   return [[], ['String'], ['Exception'], ['String', 'Exception']].map((params) => ({

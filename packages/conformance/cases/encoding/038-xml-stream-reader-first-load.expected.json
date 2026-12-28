@@ -1,0 +1,848 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== plain before end tag"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 104 100 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 108"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== plain before amp"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 104 100 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 109 1 [&..&]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 112 1 [y..y]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 114"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== plain ends at 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 66 61 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 69"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 69"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 73"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== plain ends at 65"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 66 62 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 70"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 70"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 74"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== plain from 65"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 61"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 61"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 71 10 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 75"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 75"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 79"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== indent over 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 5 [\\n  ..   ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 13"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== indent over 64 before end"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 7 5 [\\n  ..   ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== crlf indent over 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 6 5 [\\n  ..   ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 13"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== spaces over 64 then lf"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 1 5 [   ..  \\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf only at 63"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 2 1 [\\n..\\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf at 62"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 1 60 [xxx..xx\\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf at 63"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 1 61 [xxx..xx\\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf at 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 1 62 [xxx..xx\\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 9"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf after 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 74 70 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 7 6 [\\nyy..yyy]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 14"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf after 64 before end"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 74 70 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 3 1 [\\n..\\n]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== lf before 64, long"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 60 61 [x\\ny..zzz]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 104 42 [zzz..zzz]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 106"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== bracket before 64, long"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 65 61 [x]y..zzz]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 109 42 [zzz..zzz]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 111"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== bracket after 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 75 71 [xxx..xx]]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 77 1 [y..y]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 80"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 80"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 84"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== two lf over 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 3 7 [\\n  ..\\n  ]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 7"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 7"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 11"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== two lf after 64"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 74 70 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 3 Column: 2 4 [\\nq\\n..q\\nr]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 3 Column: 6"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 6"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 3 Column: 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== text over 64 starting with lf"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 57"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 2 Column: 31 31 [\\nww..www]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 2 Column: 35"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 35"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 2 Column: 39"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "== cdata over 64 after text"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "START_ELEMENT Line: 1 Column: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 55 50 [xxx..xxx]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 96 30 [ccc..ccc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "CHARACTERS Line: 1 Column: 99 1 [t..t]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_ELEMENT Line: 1 Column: 101"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "END_DOCUMENT Line: -1 Column: -1"
+    }
+  ],
+  "exception": null
+}

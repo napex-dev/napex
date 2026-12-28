@@ -340,9 +340,9 @@ export interface SObjectFieldState {
 }
 
 export function putRecordError(s: SObjectState, field: string | null, message: string): void {
-  const kept = (s.errors ?? []).filter((e) => (e.fields[0] ?? '').toLowerCase() !== (field ?? '').toLowerCase());
-  kept.push({ message, fields: field === null ? [] : [field] });
-  s.errors = kept.sort((a, b) => (a.fields[0] ?? '').toLowerCase().localeCompare((b.fields[0] ?? '').toLowerCase()));
+  const errors = (s.errors ??= []);
+  const at = errors.findIndex((e) => (e.fields[0] ?? '').toLowerCase() === (field ?? '').toLowerCase());
+  errors[at < 0 ? errors.length : at] = { message, fields: field === null ? [] : [field] };
 }
 
 export function sharingReason(d: SObjectDescribe, name: string): string | undefined {

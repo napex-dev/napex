@@ -1,8 +1,8 @@
-// The token stream behind JSONParser: Jackson's tokens, laziness and error messages (cases jsonstream/008-009, 012-013).
+// The token stream behind JSONParser: Jackson's tokens, laziness and error messages (cases jsonstream/008-009, 012-013, 022).
 import { ApexException, NotImplementedError, type SourceLoc } from '@napex/apex-model';
 import { scanNumber } from './json-number.ts';
 import { isDigit, isIdentifier, SIMPLE_ESCAPES } from './json-chars.ts';
-import { jsonError } from './json-errors.ts';
+import { fractionFault, jsonError, recordedAfterNumber, separatorFault } from './json-errors.ts';
 
 export type TokenType =
   | 'START_OBJECT'
@@ -39,6 +39,7 @@ export class Lexer {
   readonly stack: Open[] = [];
   private i = 0;
   private queued: Token | null = null;
+  private numberEnded = -1;
 
   readonly src: string;
   private readonly loc: SourceLoc | undefined;
@@ -91,9 +92,26 @@ export class Lexer {
     const top = this.stack[this.stack.length - 1];
     if (!top) {
       if (this.i >= this.src.length) return (this.current = null);
-      return this.emit(this.scan('root'));
+      return this.emit(this.i === this.numberEnded ? this.gluedAtRoot() : this.scan('root'));
     }
     return top.kind === 'array' ? this.inArray(top) : this.inObject(top);
+  }
+
+  private gluedAtRoot(): Token {
+    const c = this.src[this.i]!;
+    this.refuseGlued();
+    const last = this.i + 1 === this.src.length;
+    if ('"-+N{[tfn'.includes(c) && !last) this.gap('text running on after a number');
+    if (c === '+' || c === 'N') return this.eof('Unexpected end-of-input in a value');
+    if (isIdentifier(c) && !'tfn'.includes(c)) return this.unexpected(this.i, VALUE_EXPECTED);
+    return this.scan('root');
+  }
+
+  private refuseGlued(): void {
+    const c = this.src[this.i]!;
+    if (!recordedAfterNumber(c)) this.gap('text running on after a number');
+    const fault = separatorFault(c);
+    if (fault !== undefined) this.fail(fault, this.i + 2);
   }
 
   private emit(t: Token): Token {
@@ -122,7 +140,13 @@ export class Lexer {
     }
     if (top.phase === 'afterValue') {
       if (c === '}') this.gap('a close marker that does not match');
-      if (c !== ',') this.unexpected(this.i, 'was expecting comma to separate ARRAY entries');
+      if (c !== ',') {
+        if (this.i === this.numberEnded) {
+          if (c === '[') this.gap('an opening bracket after a number');
+          this.refuseGlued();
+        }
+        this.unexpected(this.i, 'was expecting comma to separate ARRAY entries');
+      }
       this.i++;
       top.phase = 'afterComma';
       this.ws();
@@ -138,7 +162,11 @@ export class Lexer {
       if (this.i >= this.src.length) this.gap('the end of an object');
       const c = this.src[this.i]!;
       if (c === '}') return this.end('END_OBJECT');
-      if (c !== ',') this.gap('a character after an object entry');
+      if (c !== ',') {
+        if (this.i !== this.numberEnded || c === '[' || c === ']') this.gap('a character after an object entry');
+        this.refuseGlued();
+        this.unexpected(this.i, 'was expecting comma to separate OBJECT entries');
+      }
       this.i++;
       top.phase = 'afterComma';
       this.ws();
@@ -198,14 +226,19 @@ export class Lexer {
   private number(): Token {
     const start = this.i;
     const at = (i: number): void => void (this.i = i);
+    const fraction = (i: number, part: 'point' | 'exponent'): never => {
+      const fault = fractionFault(this.src, i, part);
+      const atEnd = i >= this.src.length;
+      if (fault === undefined || (atEnd && part === 'exponent' && this.stack.length > 0)) return this.gap(part === 'point' ? 'a decimal point without a digit' : 'an exponent without a digit');
+      return atEnd ? this.eof(fault) : this.fail(fault, start + 2);
+    };
     const { end, float } = scanNumber(this.src, start, {
       minusWithoutDigit: (i, atEnd) => (at(i), atEnd ? this.eof('Unexpected end-of-inputNo digit following minus sign') : this.gap('a minus sign without a digit')),
       leadingZero: (i, afterMinus) => (at(i), this.fail('Invalid numeric value: Leading zeroes not allowed', afterMinus ? this.gap('a leading zero after a minus sign') : i + 2)),
-      pointWithoutDigit: (i, atEnd) => (at(i), atEnd ? this.eof("Unexpected character ('.' (code 46)) in numeric value: Decimal point not followed by a digit") : this.gap('a decimal point without a digit')),
-      exponentWithoutDigit: (i) => (at(i), this.gap('an exponent without a digit')),
-      trailingText: (i) => (at(i), this.gap('text running on after a number')),
+      pointWithoutDigit: (i) => (at(i), fraction(i, 'point')),
+      exponentWithoutDigit: (i) => (at(i), fraction(i, 'exponent')),
     });
-    this.i = end;
+    this.i = this.numberEnded = end;
     return { type: float ? 'VALUE_NUMBER_FLOAT' : 'VALUE_NUMBER_INT', text: this.src.slice(start, end), start, end };
   }
 

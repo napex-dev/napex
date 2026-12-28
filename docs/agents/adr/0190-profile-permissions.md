@@ -6,7 +6,7 @@ Source often does not define profiles such as Standard User or Minimum Access, a
 
 ## Decision
 
-A user is restricted only where the run knows the profile's grants: from source, from the org's export, or from the recorded built-in grants. An object a recorded profile leaves out raises a Gap; the Read Only profile is in no recorded org and raises a Gap (0248).
+A user is restricted only where the run knows the profile's grants: from source, from the org's export, or from the recorded built-in grants. An object a recorded profile leaves out raises a Gap (0248). The Read Only profile is not built in: orgs made since Spring '21 have none (case soql/498; Developer, Enterprise, Professional and Group scratch orgs of December 2026), so it exists only where source defines it.
 
 ## Consequences
 
@@ -38,7 +38,6 @@ An administrator is held to field permissions only where the org's list gives th
 - `packages/org/src/access/permissions/builtin-profiles.ts`, `standardLike`: The Standard User's grants (recorded in the conformance org, which has no Quote: a standard object missing here raises a Gap for the profile), with the changes a profile makes to them.
 - `packages/org/src/access/permissions/builtin-profiles.ts`, `STANDARD_USER_GRANTS.objects`: Not enabled in the recording org; Nebula Logger's tests show that the Standard User profile has no access to it.
 - `packages/org/src/access/permissions/builtin-profiles.ts`, `CONTRACT_MANAGER`: Recorded: Contract Manager and Marketing User grant what the Standard User does on every object the case lists, and Solution Manager the whole of Solution (case tests/Tst_ProfileObjectAccess).
-- `packages/org/src/access/permissions/builtin-profiles.ts`, `UNRECORDED_PROFILES`: No conformance org has a Read Only profile, so a restricted read or save by its user, and its ObjectPermissions rows, raise a Gap. NPSP's CRLP_RecalculateBTN_TEST runs a user of it.
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `sourceSetupGrant`: What a custom profile gives on User, Profile, Task and Event is what the org describes for its users (tests/Tst_SetupObjectAccess). A user may update its own User and no other.
 - `packages/org/src/access/permissions/builtin-profiles.ts`, `CHATTER_EXTERNAL`: Recorded in the conformance org: the Chatter External license reaches almost nothing (case tests/Tst_ProfileObjectAccess chatterExternal; fflib's security tests insert such a user).
 - `packages/org/src/access/permissions/builtin-profiles.ts`, `OPENED_BY`: The user permission of a held set that opens create, edit and delete on an object a built-in profile only reads (case tests/Tst_SharingWith: Sb_Sharing's Edit Tasks).

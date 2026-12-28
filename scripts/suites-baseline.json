@@ -10,18 +10,8 @@
  },
  "declarative-lookup-rollup-summaries": {
   "total": 863,
-  "pass": 858,
-  "open": {
-   "fflib_QueryFactoryTest": [
-    "checkFieldRead_fail",
-    "checkObjectRead_fail"
-   ],
-   "fflib_SecurityUtilsTest": [
-    "readonly_field_access",
-    "readonly_objectAndField_access",
-    "readonly_object_access"
-   ]
-  }
+  "pass": 863,
+  "open": {}
  },
  "soql-lib": {
   "total": 1062,
@@ -40,13 +30,8 @@
  },
  "fflib-apex-common": {
   "total": 194,
-  "pass": 192,
-  "open": {
-   "fflib_QueryFactoryTest": [
-    "checkFieldRead_fail",
-    "checkObjectRead_fail"
-   ]
-  }
+  "pass": 194,
+  "open": {}
  },
  "apex-fp": {
   "total": 337,
@@ -101,31 +86,11 @@
  },
  "NPSP": {
   "total": 3999,
-  "pass": 3956,
+  "pass": 3989,
   "open": {
-   "ADDR_Validator_TEST": [
-    "hasAccessShouldReturnFalseWhenUserHasNoAcceessOnAddress"
-   ],
    "BDE_BatchDataEntry_TEST": "none pass",
-   "BDI_DataImportFLSService_TEST": [
-    "givenRecordHasLookupFieldPopulatedInMemoryThenAssertFieldInvalidated"
-   ],
-   "BDI_DataImport_TEST2": [
-    "givenUserHasOnlyReadAccessWhenUsingCMTMapThenImportsShouldFail",
-    "givenUserHasOnlyReadAccessWhenUsingHelpTextMapThenImportsShouldFail"
-   ],
    "CONV_Account_Conversion_BATCH_TEST": [
     "testAccountConversion1to1"
-   ],
-   "CON_ContactMerge_TEST": [
-    "loadMergePageFailsWithNoDeleteRecordAccess",
-    "shouldDisplayErrorWithNoDeletePermission"
-   ],
-   "CRLP_RecalculateBTN_TEST": [
-    "test_nopermissions"
-   ],
-   "DonationHistoryController_TEST": [
-    "shouldThrowAccessException"
    ],
    "ERR_Notifier_TEST": [
     "shouldNotEmailErrorsWithHeapLimit",
@@ -140,47 +105,8 @@
     "shouldGenerateOppNameWhenNonEnglishUserCreatesAnOpp",
     "shouldGenerateOppNameWhenNonEnglishUserExecutesTheBatch"
    ],
-   "PMT_RefundController_TEST": [
-    "userWithNoPermissionShouldNotBeAbleToPerformAnyRefundAction"
-   ],
-   "RD2_ElevateInformation_TEST": [
-    "shouldReturnCorrectPermsForLimitedAccessUser",
-    "shouldReturnFalseWhenUserCannotModifyRD"
-   ],
    "RD2_EntryFormController_TEST": [
     "shouldReturnFalseWhenUserIsMissingPermissions"
-   ],
-   "RD2_PauseForm_TEST": [
-    "shouldNotReturnPauseDataWhenUserDoesNotHaveCreateAndEditPermissions"
-   ],
-   "STG_SettingsManager_TEST": [
-    "shouldBlockUpdateRDSettingWhenUserDoesNotHaveUpdatePermission",
-    "shouldPreventUpdateErrorSettingsWhenUserDoesNotHaveUpdatePermission"
-   ],
-   "UTIL_Permissions_TEST": [
-    "readOnlyUserCannotReadCustomFieldException",
-    "readOnlyUserCannotReadCustomObjectException",
-    "readOnlyUserCannotUpdateStandardFieldException",
-    "readOnlyUserCannotUpdateStandardObjectException",
-    "shouldReturnFalseForReadOnlyUserOnCustomObjectAndFields",
-    "shouldReturnFalseForUserWithoutCreateAccessToFieldByString",
-    "shouldReturnFalseForUserWithoutDeleteAccessToCustomFieldByString",
-    "shouldReturnFalseForUserWithoutReadAccessToCustomFieldByString",
-    "shouldReturnFalseForUserWithoutUpdateAccessToFieldByString",
-    "shouldThrowExceptionForUserWithoutCreateAccessToFieldByDescribeFieldResult",
-    "shouldThrowExceptionForUserWithoutCreateAccessToObjectByString",
-    "shouldThrowExceptionForUserWithoutDeleteAccessToObjectByString",
-    "shouldThrowExceptionForUserWithoutEditAccessToObjectByString",
-    "shouldThrowExceptionForUserWithoutReadAccessToObjectByString"
-   ],
-   "fflib_QueryFactoryTest": [
-    "checkFieldRead_fail",
-    "checkObjectRead_fail"
-   ],
-   "fflib_SecurityUtilsTest": [
-    "readonly_field_access",
-    "readonly_objectAndField_access",
-    "readonly_object_access"
    ]
   }
  },
@@ -326,7 +252,7 @@
  },
  "rflib": {
   "total": 1041,
-  "pass": 1013,
+  "pass": 1016,
   "open": {
    "rflib_ApplicationEventArchiverTest": [
     "testExecuteWithNumberOfRetainedDays",
@@ -357,9 +283,6 @@
     "testGetFieldLevelSecurityForAllProfiles_RestApiEnabled_ResultOfLessThanMaxRecordLimitUsesApex",
     "testGetFieldLevelSecurityUser_RestApiDisabled",
     "testGetNonPermissionableFields_StopsBeforeHeapLimit",
-    "testGetObjectLevelSecurityForAllProfiles_RestApiDisabled",
-    "testGetObjectLevelSecurityForAllProfiles_RestApiDisabled_ResultOfMoreThanMaxRecordLimitUsesApexCursor",
-    "testGetObjectLevelSecurityForAllProfiles_RestApiEnabled_ResultOfLessThanMaxRecordLimitUsesApex",
     "testGetObjectLevelSecurityUser_RestApiDisabled"
    ],
    "rflib_PublicGroupMemberManagerCtrlTest": [

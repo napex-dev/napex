@@ -37,14 +37,6 @@ field('Crate__c', 'Quoted__c', '<type>Summary</type><summaryForeignKey>Thing__c.
 write(
   'force-app/classes/Gaps.cls',
   `@IsTest private class Gaps {
-  static User readOnly() {
-    User u = new User(Username = 'ro@napex.example', LastName = 'Ro', Email = 'ro@example.com', Alias = 'ro', TimeZoneSidKey = 'GMT', LocaleSidKey = 'en_US', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'en_US', ProfileId = [SELECT Id FROM Profile WHERE Name = 'Read Only'].Id);
-    insert u;
-    return u;
-  }
-  @IsTest static void readOnlyRead() { System.runAs(readOnly()) { List<Account> a = [SELECT Id FROM Account WITH USER_MODE]; } }
-  @IsTest static void readOnlyGrants() { List<ObjectPermissions> p = [SELECT SObjectType FROM ObjectPermissions WHERE Parent.Profile.Name = 'Read Only']; }
-  @IsTest static void readOnlyUnused() { System.runAs(readOnly()) { System.assertEquals(0, [SELECT COUNT() FROM Account WITH SYSTEM_MODE]); } }
   @IsTest static void quotedList() { Crate__c c = new Crate__c(); insert c; insert new Thing__c(Crate__c = c.Id, Kind__c = 'a'); System.debug([SELECT Quoted__c FROM Crate__c]); }
   @IsTest static void plainRollup() { Box__c b = new Box__c(); insert b; insert new Item__c(Box__c = b.Id, Kind__c = 'a'); System.assertEquals(1, [SELECT Plain__c FROM Box__c].Plain__c); }
   @IsTest static void listedNotAssigned() { System.assertEquals(0, [SELECT COUNT() FROM PermissionSetAssignment WHERE PermissionSet.Name = 'Listed']); }
@@ -62,8 +54,6 @@ const of = (name: string) => outcomes.get(name.toLowerCase())!;
 
 describe('access, sharing and roll-up places that are not recorded', () => {
   it.each([
-    ['readOnlyRead', 'the permissions of the Read Only profile'],
-    ['readOnlyGrants', 'the ObjectPermissions rows of the Read Only profile'],
     ['quotedList', 'a filter value with quotes inside a list'],
     ['hoursFilled', 'the BusinessHoursId the org fills on a new Case'],
     ['campaignOwnerRow', 'the owner share row of Campaign'],
@@ -71,7 +61,7 @@ describe('access, sharing and roll-up places that are not recorded', () => {
     expect(of(name).notImplemented).toContain(feature);
   });
 
-  it.each(['readOnlyUnused', 'plainRollup', 'listedNotAssigned', 'hoursUnread'])('%s runs', (name) => {
+  it.each(['plainRollup', 'listedNotAssigned', 'hoursUnread'])('%s runs', (name) => {
     expect([of(name).outcome, of(name).message]).toEqual(['Pass', null]);
   });
 });

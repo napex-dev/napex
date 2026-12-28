@@ -39,7 +39,6 @@ Access comes from the user's profile, permission sets and permission set groups,
 - Account, opportunity and case teams.
 - A file shared with a group or a library, and `UserRecordAccess` of a file.
 - Territories, external users and `externalSharingModel`.
-- The permissions of the Read Only profile.
 - The owner share row of a standard object with a private or read default, other than Account, Lead, Case and Opportunity.
 - `Case.BusinessHoursId` of a new Case, when the run has a default business hours and the value is read.
 - Transfer of a Task or an Event, of a record owned by a queue, and by a user with a transfer permission.

@@ -22,7 +22,6 @@ const GRANTS: readonly [readonly string[], string][] = [
   [['Cross Org Data Proxy User', 'Standard Platform User'], 'Account:rcud Contact:rcud'],
   [['Contract Manager', 'Standard User'], 'Account:rcud Asset:rcud Campaign:r Case:rcu Contact:rcud Contract:rcud Lead:rcud Opportunity:rcud Order:rcud Pricebook2:r Product2:r Solution:rc'],
   [['System Administrator'], 'Account:rcudvm Asset:rcudvm Campaign:rcudvm Case:rcudvm Contact:rcudvm Contract:rcudvm Lead:rcudvm Opportunity:rcudvm Order:rcudvm Pricebook2:rcudvm Product2:rcudvm Solution:rcudvm'],
-  [['Read Only'], 'Account:r Asset:r Campaign:r Case:r Contact:r Contract:r Lead:r Opportunity:r Order:r Pricebook2:r Product2:r Solution:r'],
 ];
 
 export function builtInObjectPermissions(profile: string, parentId: string): Row[] {

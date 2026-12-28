@@ -1,7 +1,7 @@
 // SOQL: a parsed query goes in and its rows come out, in steps: validate, find rows, filter, group, sort, shape (cases soql/*).
 import { ApexException, findField, isCustomMetadata, type ApexObject, type Query, type SObjectDescribe } from '@napex/apex-model';
 import { countQuery, filterableType, type OrgRun } from '../../records/index.ts';
-import { inMode, refuseUnrecordedGrants } from '../../access/index.ts';
+import { inMode } from '../../access/index.ts';
 import { asking, type Answer, type Asking, type Querier } from '../querier.ts';
 import { semiJoined } from './semi-join.ts';
 import { refuseViewAggregate, sourceRows } from '../views/computed-views.ts';
@@ -53,7 +53,6 @@ function answer(at: Asking, written: Query, read: Read): Answer {
   const columns = aggregate ? aggregateColumns(at, d, q) : undefined;
   const found = at.access.readable(d, sourceRows(at, d, q));
   const matched = q.where ? found.filter((r) => matches(at, d, r, q.where!, q.allRows)) : found;
-  if (d.name === 'ObjectPermissions') refuseUnrecordedGrants(at.run, at.loc, d, matched);
   if (columns) return grouped(at, d, matched, q, columns);
   const rows = arranged(at, d, matched, q);
   const rowsOnly = isCustomMetadata(d) && !selectsLongText(d, q);

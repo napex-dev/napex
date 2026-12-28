@@ -28,7 +28,7 @@ export class AccessView {
 
   private mine = (): Held => (this.held ??= heldBy(this.run, runningUserId(this.run)));
 
-  private restrictionNow = (): Restriction | null => (this.restriction === undefined ? (this.restriction = restrictionOf(this.run, this.caller.loc, this.mine())) : this.restriction);
+  private restrictionNow = (): Restriction | null => (this.restriction === undefined ? (this.restriction = restrictionOf(this.run, this.mine())) : this.restriction);
 
   private ownRecords(): Visibility | null {
     if (this.visibility !== undefined) return this.visibility;

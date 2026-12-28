@@ -3,7 +3,7 @@
 import { customFieldTakesPermissions } from './permissionable-fields.ts';
 import { NotImplementedError, relationshipType, type FieldDescribe, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 import { strictMode, systemMode } from '../access-mode.ts';
-import { BUILT_IN_OBJECTS, OPENED_BY, UNRECORDED_PROFILES, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
+import { BUILT_IN_OBJECTS, OPENED_BY, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
 import { hasRecordedLookups, needsPermission } from './standard-lookups.ts';
 import { flag, type Held, type Route } from './held-sets.ts';
 import { type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
@@ -95,12 +95,11 @@ export interface Restriction {
   builtIn: BuiltInProfile | null;
 }
 
-export function restrictionOf(run: OrgRun, loc: SourceLoc, held: Held): Restriction | null {
+export function restrictionOf(run: OrgRun, held: Held): Restriction | null {
   const { profile } = held;
   if (!profile) return null;
   const admin = profile.name === 'System Administrator';
   const own = rowsNamed(run, 'PermissionSet').find((s) => text(s, 'ProfileId') === profile.id && ((admin && text(s, 'Description') !== BUILT_IN_PROFILE_SET) || text(s, 'Description') === SOURCE_PROFILE || indexOf(run).sets.has(s.id)));
-  if (!own && UNRECORDED_PROFILES.has(profile.name)) throw new NotImplementedError(`the permissions of the ${profile.name} profile`, loc);
   const builtIn = own || admin ? null : builtInProfile(profile.name);
   if (!own && !admin && !builtIn) return null;
   if (admin && !own) return null;
@@ -232,12 +231,4 @@ function granted(run: OrgRun, mine: Restriction, d: SObjectDescribe, f: FieldDes
     const g = fieldGrant(index, route, `${d.name}.${f.name}`.toLowerCase());
     return !!g && (op === 'read' ? g.read || g.edit : g.edit);
   });
-}
-
-export function refuseUnrecordedGrants(run: OrgRun, loc: SourceLoc, d: SObjectDescribe, rows: readonly StoredRecord[]): void {
-  if (!rows.length) return;
-  const profiles = new Set(rowsNamed(run, 'Profile').filter((p) => UNRECORDED_PROFILES.has(text(p, 'Name') ?? '')).map((p) => p.id));
-  if (!profiles.size) return;
-  const sets = new Set(rowsNamed(run, 'PermissionSet').filter((s) => profiles.has(text(s, 'ProfileId') ?? '')).map((s) => s.id));
-  if (rows.some((r) => sets.has(text(r, 'ParentId') ?? ''))) throw new NotImplementedError(`the ${d.name} rows of the Read Only profile`, loc);
 }

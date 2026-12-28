@@ -98,8 +98,6 @@ const NO_GRANTS: ReadonlySet<string> = new Set(['Force.com - Free User', 'Identi
 
 const PROFILES: ReadonlyMap<string, BuiltInProfile> = new Map([STANDARD_USER, CONTRACT_MANAGER, MARKETING_USER, SOLUTION_MANAGER, CHATTER_EXTERNAL].map((p) => [p.name, p]));
 
-export const UNRECORDED_PROFILES: ReadonlySet<string> = new Set(['Read Only']);
-
 export function builtInProfile(name: string): BuiltInProfile | null {
   if (/^Minimum Access/i.test(name) || NO_GRANTS.has(name)) return MINIMUM_ACCESS;
   return PROFILES.get(name) ?? null;

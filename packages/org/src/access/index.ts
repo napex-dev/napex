@@ -2,7 +2,7 @@
 
 export { type Caller, inMode } from './access-mode.ts';
 export { accessView, type AccessView } from './access-view.ts';
-export { BUILT_IN_PROFILE_SET, type ObjectOp, refuseUnrecordedGrants, SOURCE_PROFILE } from './permissions/object-and-field-access.ts';
+export { BUILT_IN_PROFILE_SET, type ObjectOp, SOURCE_PROFILE } from './permissions/object-and-field-access.ts';
 export { idOf } from './permissions/save-refusals.ts';
 export { classEntry } from './permissions/class-entry.ts';
 export { noteFormerOwner } from './sharing/former-owners.ts';

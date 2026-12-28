@@ -4,7 +4,7 @@ import { ApexException, NotImplementedError, string, type LoggedEmail, type LogR
 import type { SaveHost } from '../save-host.ts';
 import { insertUnstamped, isId, orgWideIdOf, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
 import { textOfHtml, trackedHtml } from './html-body.ts';
-import { renderStoredTemplate } from './stored-template.ts';
+import { isTemplateId, renderStoredTemplate, templateOf } from './stored-template.ts';
 
 interface Recipient {
   id: string;
@@ -92,7 +92,10 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
 
   const orgWideId = mail.orgWideAddress === undefined ? null : orgWideIdOf(host, mail.orgWideAddress);
   if (mail.orgWideAddress !== undefined && orgWideId === null) {
-    if (mail.templateId !== undefined && !mail.templateId.startsWith('00X')) return templateNotFound(mail.templateId);
+    if (mail.templateId !== undefined) {
+      if (!isTemplateId(mail.templateId)) return templateNotFound(mail.templateId);
+      templateOf(host, mail.templateId);
+    }
     return { code: 'INVALID_ARGUMENT_TYPE', text: 'Org-Wide Email provided is not valid. Please fix and try again.\n' };
   }
 

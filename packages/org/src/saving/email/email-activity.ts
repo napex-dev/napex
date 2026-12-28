@@ -37,8 +37,14 @@ function orgWideSender(host: SaveHost, id: string, part: 'address' | 'name'): st
   return address === address?.toLowerCase() ? address : undefined;
 }
 
-export const orgWideIdOf = (host: SaveHost, address: string): string | null =>
-  rowsNamed(host.run, 'OrgWideEmailAddress').find((row) => !row.deleted && heldText(host, row.id, 'address') === address)?.id ?? null;
+export function orgWideIdOf(host: SaveHost, address: string): string | null {
+  const held = rowsNamed(host.run, 'OrgWideEmailAddress').filter((row) => !row.deleted).map((row) => ({ id: row.id, address: heldText(host, row.id, 'address') }));
+  const exact = held.find((row) => row.address === address);
+  if (exact) return exact.id;
+  const lower = address.toLowerCase();
+  if (held.some((row) => row.address !== lower && row.address?.toLowerCase() === lower)) throw new NotImplementedError('Send Email from an org-wide address held with capitals and named in another case', host.loc);
+  return null;
+}
 
 function userSender(host: SaveHost, part: 'address' | 'name'): string | undefined {
   const user = runningUserId(host.run);

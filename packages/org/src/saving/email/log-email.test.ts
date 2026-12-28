@@ -22,9 +22,18 @@ describe('logEmail', () => {
     expect(logEmail(host, mail({ orgWideAddress, addresses: [], recipientId: 'abc' }))).toEqual(invalidSender);
   });
 
+  it('stops at an address the org holds with capitals, named in another case', () => {
+    expect(() => logEmail(hostWithOrgWide('Shared@example.com'), mail({ orgWideAddress: 'shared@example.com' }))).toThrow('an org-wide address held with capitals');
+  });
+
   it('refuses a template Id that is none before the org-wide address', () => {
     const template = { addresses: ['a@example.com'], recipientId: null, relatedId: null, orgWideAddress: 'gone@example.com', templateId: 'abc' };
     expect(logEmail(hostWithOrgWide('shared@example.com'), template)).toEqual({ code: 'INVALID_INPUT', text: 'email template id not found: abc\n' });
+  });
+
+  it('stops at a template the run lacks before the org-wide address', () => {
+    const template = { addresses: ['a@example.com'], recipientId: null, relatedId: null, orgWideAddress: 'gone@example.com', templateId: '00X000000000001AAA' };
+    expect(() => logEmail(hostWithOrgWide('shared@example.com'), template)).toThrow('a template that is not in the run');
   });
 
   it('goes on to the recipient with an org-wide address the org has', () => {

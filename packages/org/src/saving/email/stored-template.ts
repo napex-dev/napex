@@ -10,8 +10,10 @@ const textOf = (row: Readonly<StoredRecord>, name: string): string | null => {
   return v?.t === 'String' ? v.v : null;
 };
 
-function templateOf(host: SaveHost, id: string | null): Readonly<StoredRecord> {
-  if (id === null || !/^00X/.test(id)) throw new ApexException('System.EmailTemplateRenderException', `INVALID_ID_FIELD: The supplied templateId is not a valid EmailTemplate ID: ${id}\n`);
+export const isTemplateId = (id: string): boolean => id.startsWith('00X');
+
+export function templateOf(host: SaveHost, id: string | null): Readonly<StoredRecord> {
+  if (id === null || !isTemplateId(id)) throw new ApexException('System.EmailTemplateRenderException', `INVALID_ID_FIELD: The supplied templateId is not a valid EmailTemplate ID: ${id}\n`);
   const row = rowsNamed(host.run, 'EmailTemplate').find((r) => r.id === id);
   if (!row) throw new NotImplementedError('Messaging.renderStoredEmailTemplate of a template that is not in the run', host.loc);
   return row;

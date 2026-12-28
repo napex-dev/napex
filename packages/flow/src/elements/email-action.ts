@@ -51,6 +51,8 @@ const isTrue = (v: Value | undefined): boolean => (v?.t === 'Boolean' && v.v) ||
 
 const idOf = (v: Value | undefined): string | null => (v?.t === 'String' && v.v !== '' ? v.v : null);
 
+const textOf = (v: Value | undefined): string => (v?.t === 'String' ? v.v : '');
+
 const NO_TEMPLATE: Refusal = { code: 'REQUIRED_FIELD_MISSING', text: "Because you didn't specify an Email Template ID, the Subject parameter is required.\n" };
 
 function renderTemplate(fr: Frame, element: string, named: (fr: Frame, name: string) => Value | undefined): Refusal | undefined {
@@ -117,7 +119,7 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
     const list = inputs.find((i) => i.name === 'recipientAddresses');
     if (list && !list.list) throw gap('an email to a collection of addresses');
     const addresses = [named(fr, 'emailAddresses'), ...(list?.list?.(fr) ?? [])].flatMap((a) => (a?.t === 'String' && !isBlank(a) ? [a.v] : []));
-    const to = { addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')), ...(fromOrgWide && { orgWideAddress: idOf(named(fr, 'senderAddress')) ?? '' }) };
+    const to = { addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')), ...(fromOrgWide && { orgWideAddress: textOf(named(fr, 'senderAddress')) }) };
     const mail = fromTemplate ? templated(fr, to, gap) : written(fr, to, gap);
     if ('code' in mail) return refuse(fr, mail.code, mail.text);
     const refused = fr.host.logEmail(mail);

@@ -1150,6 +1150,30 @@
    ]
   },
   {
+   "name": "DataWeave",
+   "classes": [
+    {
+     "name": "Result",
+     "runs": [],
+     "missing": [
+      "getValue",
+      "getValueAsString"
+     ],
+     "built": true
+    },
+    {
+     "name": "Script",
+     "runs": [],
+     "missing": [
+      "createScript",
+      "execute",
+      "toString"
+     ],
+     "built": true
+    }
+   ]
+  },
+  {
    "name": "Dom",
    "classes": [
     {
@@ -1570,13 +1594,13 @@
       "setTemplateID",
       "setUseSignature"
      ],
-     "built": false
+     "built": true
     },
     {
      "name": "EmailFileAttachment",
      "runs": [],
      "missing": [],
-     "built": false
+     "built": true
     },
     {
      "name": "InboundEmail",
@@ -1709,6 +1733,7 @@
       "setBccAddresses",
       "setCcAddresses",
       "setCharset",
+      "setFileAttachments",
       "setHtmlBody",
       "setOrgWideEmailAddressId",
       "setPlainTextBody",
@@ -1726,7 +1751,6 @@
       "setCustomHeaders",
       "setDocumentAttachments",
       "setEntityAttachments",
-      "setFileAttachments",
       "setInReplyTo",
       "setOneClickPost",
       "setOptOutPolicy",
@@ -2648,8 +2672,7 @@
     },
     {
      "name": "Cookie",
-     "runs": [],
-     "missing": [
+     "runs": [
       "getDomain",
       "getMaxAge",
       "getName",
@@ -2659,7 +2682,8 @@
       "isHttpOnly",
       "isSecure"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "Crypto",
@@ -3512,9 +3536,12 @@
     {
      "name": "PageReference",
      "runs": [
+      "getCookies",
+      "getHeaders",
       "getParameters",
       "getRedirect",
       "getUrl",
+      "setCookies",
       "setRedirect"
      ],
      "missing": [
@@ -3522,11 +3549,8 @@
       "getAnchor",
       "getContent",
       "getContentAsPDF",
-      "getCookies",
-      "getHeaders",
       "getRedirectCode",
       "setAnchor",
-      "setCookies",
       "setRedirectCode"
      ],
      "built": true
@@ -4221,8 +4245,7 @@
     },
     {
      "name": "XmlStreamReader",
-     "runs": [],
-     "missing": [
+     "runs": [
       "getAttributeCount",
       "getAttributeLocalName",
       "getAttributeNamespace",
@@ -4256,7 +4279,8 @@
       "setNamespaceAware",
       "toString"
      ],
-     "built": false
+     "missing": [],
+     "built": true
     },
     {
      "name": "XmlStreamWriter",
@@ -4285,7 +4309,7 @@
      "name": "XmlTag",
      "runs": [],
      "missing": [],
-     "built": false
+     "built": true
     }
    ]
   },
@@ -4356,7 +4380,6 @@
   "CommerceTax",
   "ConnectApi",
   "DataSource",
-  "DataWeave",
   "embeddedai",
   "flowuiruntime",
   "Functions",

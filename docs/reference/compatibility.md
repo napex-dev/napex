@@ -3,7 +3,7 @@
 What Napex does as the org does, and what it cannot do yet.
 
 <!-- coverage:summary -->
-**2,535 of 2,720** recorded behaviours match the org (93.2%).
+**2,610 of 2,797** recorded behaviours match the org (93.3%).
 <!-- /coverage:summary -->
 
 Each one is a script that ran in a real org. [How that works](../explanation/how-napex-works.md#checked-against-a-real-org).
@@ -188,6 +188,7 @@ Recorded in an org, and not matched yet. You can [build one](../how-to/contribut
 | `order/006-plan-probe-enhanced-email-off.apex` | Not built | `org setting enhancedEmail = false (no recording covers it)` |
 | `order/054-assignment-rule-by-dml-options.apex` | Not built | `assignment rule Sb_Case_Assign on Case` |
 | `order/055-escalation-rule-match.apex` | Not built | `escalation rule Sb_Case_Escalate on Case` |
+| `regex/161-case-insensitive-astral-splits.apex` | Not built | `the Java regular expression /(?i)(.)\1/ (case-insensitive matching of emoji and other characters above U+FFFF)` |
 | `strings/218-equality-of-sharp-s.apex` | Not built | `System.equals of texts equal in capitals only` |
 | `tests/Tst_ApexClassRows.cls` | Differs |  |
 | `tests/Tst_CacheSizes.cls` | Not built | `getCapacity() of a Platform Cache partition holding values` |
@@ -210,6 +211,7 @@ Recorded in an org, and not matched yet. You can [build one](../how-to/contribut
 | `tests/Tst_ConnectApiReads.cls` | Not built | `type ConnectApi.NamedCredentials` |
 | `tests/Tst_ConnectApiRefresh.cls` | Not built | `type ConnectApi.NamedCredentials` |
 | `tests/Tst_ConnectApiSerializeOutputs.cls` | Not built | `JSON of a ConnectApi.Credential with values` |
+| `tests/Tst_FileLinkUnseen.cls` | Not built | `a ContentDocumentLink to a record the user may not read, in user mode` |
 | `tests/Tst_LoadDataLeadCase.cls` | Not built | `Test.loadData of Case` |
 | `tests/Tst_NamedCalloutTxn.cls` | Not built | `type ConnectApi.NamedCredentials` |
 | `types/241-name-and-hash-of-platform-types.apex` | Not built | `System.hashCode of the Type SObjectType` |

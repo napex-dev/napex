@@ -10,7 +10,7 @@
 <p>
   <a href="https://www.npmjs.com/package/@napex/cli"><img alt="npm" src="https://img.shields.io/npm/v/@napex/cli?style=flat-square&color=14150F"></a>
   <a href="https://github.com/napex-dev/napex/actions/workflows/release.yml?query=branch%3Amain"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/napex-dev/napex/release.yml?branch=main&style=flat-square&label=CI"></a>
-  <a href="https://napex.dev/reference/compatibility"><img alt="Conformance: 2535 of 2720 cases" src="https://img.shields.io/badge/conformance-2535%20%2F%202720-25744A?style=flat-square"></a>
+  <a href="https://napex.dev/reference/compatibility"><img alt="Conformance: 2610 of 2797 cases" src="https://img.shields.io/badge/conformance-2610%20%2F%202797-25744A?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-77786F?style=flat-square"></a>
 </p>
 

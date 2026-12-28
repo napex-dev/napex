@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "machine": {
     "cpu": "Apple M4 Pro",
     "cores": 12,
@@ -12,28 +12,28 @@
       "name": "NPSP",
       "url": "https://github.com/SalesforceFoundation/NPSP",
       "commit": "f5072b4",
-      "first": 25752,
-      "ms": 11660,
-      "pass": 3958,
+      "first": 20811,
+      "ms": 11753,
+      "pass": 3956,
       "fail": 4,
-      "gaps": 37
+      "gaps": 39
     },
     {
       "name": "EDA",
       "url": "https://github.com/SalesforceFoundation/EDA",
       "commit": "b311845",
-      "first": 7367,
-      "ms": 3948,
-      "pass": 2343,
-      "fail": 12,
-      "gaps": 37
+      "first": 6474,
+      "ms": 3704,
+      "pass": 2342,
+      "fail": 5,
+      "gaps": 10
     },
     {
       "name": "NebulaLogger",
       "url": "https://github.com/jongpie/NebulaLogger",
       "commit": "b792ac8",
-      "first": 3821,
-      "ms": 2181,
+      "first": 3606,
+      "ms": 2017,
       "pass": 1448,
       "fail": 1,
       "gaps": 0
@@ -42,8 +42,8 @@
       "name": "declarative-lookup-rollup-summaries",
       "url": "https://github.com/SFDO-Community/declarative-lookup-rollup-summaries",
       "commit": "823eb0a",
-      "first": 3368,
-      "ms": 1432,
+      "first": 3005,
+      "ms": 1348,
       "pass": 858,
       "fail": 0,
       "gaps": 5
@@ -52,8 +52,8 @@
       "name": "fflib-apex-mocks",
       "url": "https://github.com/apex-enterprise-patterns/fflib-apex-mocks",
       "commit": "58fb017",
-      "first": 1397,
-      "ms": 610,
+      "first": 1370,
+      "ms": 603,
       "pass": 484,
       "fail": 0,
       "gaps": 0
@@ -62,8 +62,8 @@
       "name": "trigger-actions-framework",
       "url": "https://github.com/mitchspano/trigger-actions-framework",
       "commit": "22e2ea7",
-      "first": 1159,
-      "ms": 452,
+      "first": 1103,
+      "ms": 449,
       "pass": 172,
       "fail": 0,
       "gaps": 0
@@ -72,8 +72,8 @@
       "name": "SObjectFabricator",
       "url": "https://github.com/mattaddy/SObjectFabricator",
       "commit": "bdf66b2",
-      "first": 968,
-      "ms": 427,
+      "first": 951,
+      "ms": 426,
       "pass": 124,
       "fail": 0,
       "gaps": 0
@@ -82,8 +82,8 @@
       "name": "ApexTestKit",
       "url": "https://github.com/apexfarm/ApexTestKit",
       "commit": "607e657",
-      "first": 1591,
-      "ms": 561,
+      "first": 1581,
+      "ms": 551,
       "pass": 87,
       "fail": 0,
       "gaps": 0

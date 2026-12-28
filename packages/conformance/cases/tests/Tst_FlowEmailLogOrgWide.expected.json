@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "address",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: saved // EmailMessage from the organisation|to sandbar-nobody@example.com|cc null|bcc null|from the address|from name the display name|validated the address|3|false|related null|activity null|dated true|template null // text See Spot run. // html null // relation ToAddress|null|sandbar-nobody@example.com|null // relation FromAddress|null|the address|null",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWide.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWide.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWide.address: line 95, column 1"
+    },
+    {
+      "name": "addressAndRelated",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: saved // Task Email: from the organisation|Completed|Normal|Email|true|who null|what the account|owner me|due 0|To: sandbar-nobody@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: from the organisation\\nBody:\\nSee Spot run. // EmailMessage from the organisation|to sandbar-nobody@example.com|cc null|bcc null|from the address|from name the display name|validated the address|3|false|related the account|activity the task|dated true|template null // text See Spot run. // html null // relation ToAddress|null|sandbar-nobody@example.com|null // relation FromAddress|null|the address|null",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWide.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWide.saved: line 66, column 1\nClass.Tst_FlowEmailLogOrgWide.addressAndRelated: line 100, column 1"
+    },
+    {
+      "name": "contactAndRelated",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: sent, invocations 0 // Task Email: from the organisation|Completed|Normal|Email|true|who the contact|what the account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: from the organisation\\nBody:\\nSee Spot run. // EmailMessage from the organisation|to sandbar-contact@example.com|cc null|bcc null|from the address|from name the display name|validated the address|3|false|related the account|activity the task|dated true|template null // text See Spot run. // html null // relation ToAddress|the contact|sandbar-contact@example.com|Contact // relation FromAddress|null|the address|null",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWide.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWide.logged: line 56, column 1\nClass.Tst_FlowEmailLogOrgWide.contactAndRelated: line 105, column 1"
+    },
+    {
+      "name": "customTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: sent, invocations 0 // Task Email: Hello Carla|Completed|Normal|Email|true|who the contact|what null|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hello Carla\\nBody:\\nOrg Wide // EmailMessage Hello Carla|to sandbar-contact@example.com|cc null|bcc null|from the address|from name the display name|validated the address|3|false|related null|activity the task|dated true|template the template // text Dear Org Wide // html <html><p>Org Wide</p><img alt=\"\" src=\"TRACKER\"></html> // relation ToAddress|the contact|sandbar-contact@example.com|Contact // relation FromAddress|null|the address|null",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWide.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWide.logged: line 56, column 1\nClass.Tst_FlowEmailLogOrgWide.customTemplate: line 115, column 1"
+    },
+    {
+      "name": "textTemplate",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: sent, invocations 0 // Task Email: Hello Carla|Completed|Normal|Email|true|who the contact|what the account|owner me|due 0|To: sandbar-contact@example.com\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hello Carla\\nBody:\\nDear Org Wide // EmailMessage Hello Carla|to sandbar-contact@example.com|cc null|bcc null|from the address|from name the display name|validated the address|3|false|related the account|activity the task|dated true|template the template // text Dear Org Wide // html null // relation ToAddress|the contact|sandbar-contact@example.com|Contact // relation FromAddress|null|the address|null",
+      "stackTrace": "External entry point\nClass.Tst_FlowEmailLogOrgWide.report: line 43, column 1\nClass.Tst_FlowEmailLogOrgWide.logged: line 56, column 1\nClass.Tst_FlowEmailLogOrgWide.textTemplate: line 110, column 1"
+    }
+  ]
+}

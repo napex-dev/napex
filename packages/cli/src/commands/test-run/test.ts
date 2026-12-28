@@ -9,7 +9,7 @@ import { junitRequest } from './junit.ts';
 import { lcovText } from './lcov.ts';
 import { reportFileOf, writeReportFile } from './reportfile.ts';
 import { liveInTerminal, noLive, type Live } from './live.ts';
-import { accessHint, classLine, crashBlock, failureBlock, failureLine, isCompileError, methodLines, oneClassText, severalClassesText, verdictLines } from './testreport.ts';
+import { accessHint, classLine, crashBlock, failureBlock, failureLine, isCompileError, methodLines, oneClassText, severalClassesText, verdictLines, warningLines } from './testreport.ts';
 
 interface CoverageFlags {
   coverage: boolean;
@@ -105,7 +105,6 @@ function narrate(request: TestRequest, several: boolean, cwd: string, live: Live
 
 function print(inv: Invocation, report: TestReport, several: boolean, fileOf: Opened['fileOf']): void {
   const options = { cwd: inv.cwd, verbose: inv.verbose, fileOf };
-  if (!several) warn(new Set(report.classes.flatMap((r) => r.warnings ?? [])));
   if (!several && report.classes[0]!.status === 'crash') return console.error(`\n${crashBlock(report.classes[0]!)}`);
   for (const line of several ? severalClassesText(report, options) : oneClassText(report, options)) console.log(line);
 }
@@ -137,7 +136,7 @@ export async function testCommand(inv: Invocation): Promise<void> {
     if (!inv.json) {
       const hint = accessHint(report);
       if (hint) console.error(hint);
-      if (several) warn(new Set(report.classes.flatMap((r) => r.warnings ?? [])));
+      for (const line of warningLines(report.classes.flatMap((r) => r.warnings ?? []), inv.verbose)) console.error(line);
       console.log(verdictLines(report));
     }
     process.exitCode = report.passed && lcovWritten && junitWritten ? 0 : 1;

@@ -230,6 +230,25 @@ function gapLines({ summary }: TestReport, { verbose }: TextOptions): string[] {
   ];
 }
 
+export function warningLines(warnings: Iterable<string>, verbose: boolean): string[] {
+  const casesOf = new Map<string, string[]>();
+  for (const warning of new Set(warnings)) {
+    const [, about, why] = /^(.*?): (.*)$/s.exec(warning) ?? [, warning, ''];
+    casesOf.set(why!, [...(casesOf.get(why!) ?? []), about!]);
+  }
+  if (!casesOf.size) return [];
+  const blocks = [...casesOf].flatMap(([why, cases]) => {
+    const shown = cases.slice(0, verbose || !why ? undefined : TOP);
+    return [
+      ...shown.flatMap((about) => wrapped(about, '   ', pc.yellow)),
+      ...(cases.length > shown.length ? [pc.dim(`   ${cases.length - shown.length} more with --verbose`)] : []),
+      ...(why ? wrapped(why, '     ', pc.dim) : []),
+      '',
+    ];
+  });
+  return [` ${pc.bold('Warnings')}`, ...blocks];
+}
+
 const placeOf = (at: string): string => at.replace(/^.*\//, '');
 
 const row = (g: CensusGap): string => ` ${String(g.methods).padStart(5)} ${String(g.only).padStart(5)}  ${g.feature}  ${pc.dim(placeOf(g.example))}`;

@@ -1,7 +1,7 @@
 import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import type { ClassResult, MethodSummary, TestReport } from '@napex/project/testing';
-import { failureBlock, severalClassesText, tallyOf, countsLine, verdictLines } from './testreport.ts';
+import { failureBlock, severalClassesText, tallyOf, countsLine, verdictLines, warningLines } from './testreport.ts';
 
 const method = (more: Partial<MethodSummary> = {}): MethodSummary => ({ name: 'pays', outcome: 'Pass', message: null, stackTrace: null, ms: 1, ...more });
 const failed = (message: string, stackTrace = ''): MethodSummary => method({ outcome: 'Fail', message, stackTrace });
@@ -58,6 +58,24 @@ describe('a run of several classes', () => {
   it('lists the first Gaps, and all with --verbose', () => {
     expect(text({ gaps })).toMatch(/feature 4[\s\S]*2 more with --verbose/);
     expect(text({ gaps }, true)).toContain('feature 6');
+  });
+});
+
+describe('the warnings of a run', () => {
+  const shown = (warnings: string[], verbose = false) => lines(warningLines(warnings, verbose).join('\n'));
+
+  it('say what several have in common once, under the cases', () => {
+    expect(shown(['flows A and B run on X: no order. Give one', 'events are late', 'flows C and D run on Y: no order. Give one', 'events are late'])).toEqual(['Warnings', 'flows A and B run on X', 'flows C and D run on Y', 'no order. Give one', 'events are late']);
+  });
+
+  it('list the first cases, and all with --verbose', () => {
+    const many = Array.from({ length: 7 }, (_, i) => `flow ${i}: no order`);
+    expect(shown(many)).toEqual(['Warnings', 'flow 0', 'flow 1', 'flow 2', 'flow 3', 'flow 4', '2 more with --verbose', 'no order']);
+    expect(shown(many, true)).toContain('flow 6');
+  });
+
+  it('are left out when there are none', () => {
+    expect(shown([])).toEqual([]);
   });
 });
 

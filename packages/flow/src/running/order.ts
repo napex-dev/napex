@@ -15,5 +15,5 @@ export function warnOfUnordered(run: RecordFlowRun, ran: readonly FlowDefinition
   const names = ran.filter((def) => def.start.triggerOrder === undefined).map((def) => def.name);
   if (names.length < 2) return;
   const listed = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-  warn(`flows ${listed} run ${run.phase} ${run.event === 'delete' ? 'delete' : 'save'} on ${run.object.name} without a trigger order: the org runs them by activation date, which source does not hold, and this run took them by API name. Give each a trigger order`);
+  warn(`flows ${listed} run ${run.phase} ${run.event === 'delete' ? 'delete' : 'save'} on ${run.object.name}: they have no trigger order, so the org runs them by activation date, which source does not hold, and this run took them by API name. Give each a trigger order`);
 }

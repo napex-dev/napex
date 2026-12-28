@@ -49,6 +49,8 @@ A test that stops before it can pass or fail is listed apart, by who can fix it:
 | **Setup** | Your project lacks something the test needs, such as a package that is not loaded. The line under it says how to fix it |
 | **Gaps** | Napex does not support something the test uses yet |
 
+**Warnings** name what may make a result differ from your org, such as flows without a trigger order. Cases with the same explanation share it.
+
 Without a terminal, in CI and in a pipe, the same report comes without the progress bar.
 
 ## `--covering`

@@ -38,7 +38,7 @@ describe('flows without a trigger order', () => {
 
   it('are named when more than one runs in a phase of a save', () => {
     expect(warningsOf([before('Zeta'), before('Alpha'), before('First', 1)])).toEqual([
-      'flows Alpha and Zeta run before save on Widget__c without a trigger order: the org runs them by activation date, which source does not hold, and this run took them by API name. Give each a trigger order',
+      'flows Alpha and Zeta run before save on Widget__c: they have no trigger order, so the org runs them by activation date, which source does not hold, and this run took them by API name. Give each a trigger order',
     ]);
   });
 

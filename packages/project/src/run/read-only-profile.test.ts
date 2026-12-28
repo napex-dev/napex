@@ -46,14 +46,14 @@ function outcomesOf(files: Record<string, string>) {
   };
 }
 
-describe('the Read Only profile (case soql/498)', () => {
-  it('is not in an org whose source does not define it', () => {
+describe('the Read Only profile', () => {
+  it('is not in an org whose source does not define it (case soql/498)', () => {
     const of = outcomesOf({});
     expect(of('absent')).toEqual(['Pass', null]);
     expect(of('assigned')).toEqual(['Fail', 'System.QueryException: List has no rows for assignment to SObject']);
   });
 
-  it('is a custom profile with the grants its source lists', () => {
+  it('has the grants its source lists', () => {
     const of = outcomesOf({
       'force-app/profiles/Read Only.profile-meta.xml': `<Profile ${NS}><custom>true</custom><userLicense>Salesforce</userLicense><objectPermissions><object>Account</object><allowRead>true</allowRead><allowCreate>false</allowCreate><allowEdit>false</allowEdit><allowDelete>false</allowDelete><viewAllRecords>false</viewAllRecords><modifyAllRecords>false</modifyAllRecords></objectPermissions></Profile>`,
     });

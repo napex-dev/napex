@@ -6,7 +6,7 @@ Source often does not define profiles such as Standard User or Minimum Access, a
 
 ## Decision
 
-A user is restricted only where the run knows the profile's grants: from source, from the org's export, or from the recorded built-in grants. An object a recorded profile leaves out raises a Gap (0248). The Read Only profile is not built in: orgs made since Spring '21 have none (case soql/498; Developer, Enterprise, Professional and Group scratch orgs of December 2026), so it exists only where source defines it.
+A user is restricted only where the run knows the profile's grants: from source, from the org's export, or from the recorded built-in grants. An object a recorded profile leaves out raises a Gap (0248). The Read Only profile is not built in: orgs made since Spring '21 have none (case soql/498, and [by hand](../../explanation/design/principles.md#evidence-from-outside-the-recorder) in other editions), so it exists only where source defines it.
 
 ## Consequences
 

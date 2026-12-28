@@ -88,6 +88,6 @@ A restricted user's access comes from its profile and its permission sets):
 | Administrator in user mode | Recorded | `tests/Tst_AdminUserMode` |
 | Permission set groups, muting sets, View All Data, assignments in a test | Recorded | `tests/Tst_PermissionSetKinds` |
 | Source profile, Standard User, Minimum Access, Contract Manager, Marketing User, Solution Manager | Recorded | `tests/Tst_CustomProfile`, `Tst_ProfileObjectAccess`, `Tst_MinimumAccessStandard` |
-| Read Only profile: a new org has none, so it exists only where source defines it, with the grants source lists | Recorded | `soql/498` |
+| A new org has no Read Only profile | Recorded | `soql/498` |
 | Criteria-based sharing rules give nothing inside a test | Recorded | `tests/Tst_SharingRules` |
 | Share rows: Id prefix, a repeated share, owner rows | tests/Tst_ShareRepeat, tests/Tst_StdShareRepeat: a repeated share keeps its Id and takes the later level | `objects/share.ts` |

@@ -46,6 +46,8 @@ Sending from an org-wide email address rests on one real send in a sandbox: it s
 
 A project's custom metadata file over a package's record rests on a deploy by hand in a scratch org (#420). Over Async Lib's `btcdev__QueueableJobSetting__mdt` record `All`, the deployed file's label and values applied, a field it left out kept what the record held (the package's `btcdev__QueueableJobName__c`), `xsi:nil` cleared a value, and a file without a label was refused. No case holds it: the recorder deploys only a case's classes, and an override changes a record that other cases read in an org they share. A unit test in `packages/schema/src/layering/layering.test.ts` pins the merge. A file without a label over a package's record is a Gap.
 
+That no edition gives a new org the Read Only profile rests on a query by hand of the profiles of a new Enterprise, Professional and Group scratch org (#22): none lists it. The pool's orgs are Developer Edition, where case soql/498 records the same. A check-only deploy of a `Read Only` profile file to the Enterprise org reported it as created, so source can define one.
+
 ## Private code stays out
 
 No class, name, figure or fake from a private org enters the repository. What comes of a run on private code stays in the gitignored `private/` folder. Conformance cases use made-up `Sb_` objects.

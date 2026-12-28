@@ -1,13 +1,13 @@
 // A schema held in memory and read lazily: the standard schema Napex ships, or the org data a conformance case adds to it.
 import type { SchemaIndex, SObjectSchema } from './format.ts';
-import { unprefixed, type CustomMetadataRecord } from '@napex/apex-model';
+import { unprefixed, type CustomMetadataRecord, type StandardLabels } from '@napex/apex-model';
 import { TypeNames } from './types.ts';
 import { checkSettings, settingsFrom, type OrgSettings } from './settings.ts';
 
 export interface StoreContents {
   object(name: string): SObjectSchema | undefined;
   unlisted?(name: string): SObjectSchema | undefined;
-  unlisted?(name: string): SObjectSchema | undefined;
+  labels?(language: string): StandardLabels | undefined;
   customMetadata?(type: string): CustomMetadataRecord[] | undefined;
   records?(sobject: string): CustomMetadataRecord[] | undefined;
 }
@@ -67,6 +67,10 @@ export class SchemaStore {
 
   orgDomain(): string | undefined {
     return this.index.orgDomain;
+  }
+
+  standardLabels(language: string): StandardLabels | undefined {
+    return this.contents.labels?.(language);
   }
 
   customMetadata(type: string): CustomMetadataRecord[] {

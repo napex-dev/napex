@@ -188,6 +188,9 @@ export class CallContext implements NativeContext, ProgramPort {
   cachePartitions(): ReturnType<ProgramPort['cachePartitions']> {
     return this.rt.program.schema?.cachePartitions() ?? [];
   }
+  standardLabels(language: string): ReturnType<ProgramPort['standardLabels']> {
+    return this.rt.program.schema?.standardLabels(language);
+  }
   orgSettings(): OrgSettings {
     return this.rt.program.schema?.orgSettings() ?? unreadSettings();
   }

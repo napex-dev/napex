@@ -5,6 +5,7 @@ import { foldedMap } from '@napex/apex-values';
 import { isDbRequired } from '@napex/org/records';
 import { readAsProperties } from './describe-properties.ts';
 import { displayTypeOf } from './describe-fields.ts';
+import { fieldLabel } from './describe-translations.ts';
 
 export const FIELD_SETS = 'Schema.SObjectTypeFieldSets';
 const FIELD_SET = 'Schema.FieldSet';
@@ -57,13 +58,18 @@ function setNamed(ctx: NativeContext, d: SObjectDescribe, name: string): SetOf |
 
 const memberKey = (m: MemberState): string => `${m.describe.name}.${m.path}.${m.required}`.toLowerCase();
 
+function memberLabel(ctx: NativeContext, { describe, field }: MemberState): string {
+  const label = fieldLabel(ctx, describe, field.name, field.label);
+  if (label === undefined) throw new NotImplementedError(`the label of ${describe.name}.${field.name}, which the schema lacks`, ctx.loc, 'project-data');
+  return label;
+}
+
 function memberJson(ctx: NativeContext, self: ApexObject): JsonValue {
   const m = self.native as MemberState;
   const display = displayTypeOf(ctx, m.describe.name, m.field);
   const apex = display?.t === 'Ref' ? ctx.enumName(display.v) : undefined;
   if (!apex) throw new NotImplementedError(`JSON.serialize of a field set member of the type ${m.field.type}`, ctx.loc);
-  if (m.field.label === undefined) throw new NotImplementedError(`the label of ${m.describe.name}.${m.field.name}, which the schema lacks`, ctx.loc, 'project-data');
-  return { members: [['dbRequired', boolean(isDbRequired(m.field))], ['fieldPath', string(m.path)], ['label', string(m.field.label)], ['required', boolean(m.required)], ['type', string(apex.toLowerCase())], ['typeApex', string(apex)]] };
+  return { members: [['dbRequired', boolean(isDbRequired(m.field))], ['fieldPath', string(m.path)], ['label', string(memberLabel(ctx, m))], ['required', boolean(m.required)], ['type', string(apex.toLowerCase())], ['typeApex', string(apex)]] };
 }
 
 function setValue(d: SObjectDescribe, set: SetOf): Value {
@@ -134,9 +140,7 @@ export const describeFieldSetsClasses = defineNativeClasses({
         hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(memberKey(native<MemberState>(self)))) },
         getFieldPath: { params: [], returns: 'String', impl: (_, self) => string(native<MemberState>(self).path) },
         getLabel: { params: [], returns: 'String', impl: (ctx, self) => {
-            const { describe, field } = native<MemberState>(self);
-            if (field.label === undefined) throw new NotImplementedError(`the label of ${describe.name}.${field.name}, which the schema lacks`, ctx.loc, 'project-data');
-            return string(field.label);
+            return string(memberLabel(ctx, native<MemberState>(self)));
           } },
         getRequired: { params: [], returns: 'Boolean', impl: (_, self) => boolean(native<MemberState>(self).required) },
         getDBRequired: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isDbRequired(native<MemberState>(self).field)) },

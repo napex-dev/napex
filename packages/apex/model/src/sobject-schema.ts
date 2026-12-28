@@ -71,6 +71,11 @@ export interface ObjectTranslation {
   fields?: Record<string, string>;
 }
 
+export interface StandardLabels {
+  objects: Record<string, ObjectTranslation>;
+  customKinds: Record<string, ObjectTranslation>;
+}
+
 export interface RecordType {
   developerName: string;
   name: string;
@@ -320,6 +325,7 @@ export interface OrgSchema {
   orgDomain(): string | undefined;
   orgSettings(): OrgSettings;
   cachePartitions(): readonly CachePartition[];
+  standardLabels(language: string): StandardLabels | undefined;
   hidesFields?: true;
 }
 

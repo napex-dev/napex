@@ -105,6 +105,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     },
     orgDomain: () => DEFAULT_ORG_DOMAIN,
     cachePartitions: () => cachePartitions,
+    standardLabels: (language) => standard.standardLabels(language),
     orgSettings: () => settings,
   };
   const typed = [...new Set([...source.values()].map((o) => o.name).concat(Object.keys(variantRecordTypes)))].map((n) => sobject(n)).filter((o): o is SObjectSchema => !!o?.recordTypes);

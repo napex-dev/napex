@@ -2,7 +2,7 @@
 
 import type { ApexException, SourceLoc } from './errors.ts';
 import type { ApexType, Value } from './values.ts';
-import type { CachePartition } from './sobject-schema.ts';
+import type { CachePartition, StandardLabels } from './sobject-schema.ts';
 import type { FlowRunnerPort, FeatureParameter, NativeContext, RenderedEmail, RunnableTrigger, SeedRecord, TriggerEvent } from './contract.ts';
 import type { InvocableAction } from './flows.ts';
 import type { Census } from './census.ts';
@@ -22,6 +22,7 @@ export interface ProgramPort {
   projectNamespace(): string | undefined;
   customMetadata(type: string): readonly Readonly<Record<string, string | number | boolean | null>>[];
   cachePartitions(): readonly CachePartition[];
+  standardLabels(language: string): StandardLabels | undefined;
   orgData(): readonly SeedRecord[];
   orgHolds(id: string): boolean;
   idCounters(): Map<string, number> | undefined;

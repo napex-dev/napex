@@ -20,6 +20,12 @@ describe('what no recording pins down stops with a Gap (#90)', () => {
     passes(`System.assertEquals('Account', Account.SObjectType.getDescribe().getLabel());`);
   });
 
+  it('the label of a geolocation part for a user of another language', () => {
+    const place: SObjectDescribe = { name: 'Place__c', label: 'Place', fields: [{ name: 'Geo__Latitude__s', type: 'double', label: 'Geo (Latitude)' }] };
+    const runtime = orgRuntime({ objects: [place], user: { timeZone: 'GMT', locale: 'en_US', language: 'es' } });
+    expect(runtime.runAnonymous(`Place__c.Geo__Latitude__s.getDescribe().getLabel();`, 'a.apex').notImplemented).toContain('the label of Place__c.Geo__Latitude__s in the language es');
+  });
+
   it('a loop that waits for a machine value to grow', () => {
     stops(`while (Limits.getHeapSize() < 1000) {}`, 'code that waits for Limits.getHeapSize() to grow');
     stops(`while (Limits.getCpuTime() < 1000) {}`, 'code that waits for Limits.getCpuTime() to grow');

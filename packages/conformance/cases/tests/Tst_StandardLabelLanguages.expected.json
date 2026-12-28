@@ -1,0 +1,91 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "arabic",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: ar: [LanguageLocaleKey]",
+      "stackTrace": "Class.Tst_StandardLabelLanguages.speaking: line 10, column 1\nClass.Tst_StandardLabelLanguages.seenIn: line 15, column 1\nClass.Tst_StandardLabelLanguages.arabic: line 39, column 1"
+    },
+    {
+      "name": "britishEnglish",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey]",
+      "stackTrace": "Class.Tst_StandardLabelLanguages.speaking: line 10, column 1\nClass.Tst_StandardLabelLanguages.seenIn: line 15, column 1\nClass.Tst_StandardLabelLanguages.britishEnglish: line 38, column 1"
+    },
+    {
+      "name": "canadianFrench",
+      "outcome": "Fail",
+      "message": "System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: fr_CA: [LanguageLocaleKey]",
+      "stackTrace": "Class.Tst_StandardLabelLanguages.speaking: line 10, column 1\nClass.Tst_StandardLabelLanguages.seenIn: line 15, column 1\nClass.Tst_StandardLabelLanguages.canadianFrench: line 34, column 1"
+    },
+    {
+      "name": "danish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: da\nAccount Konto / Kontoer\nContact Kontakt / Kontakter\nOpportunity Salgsmulighed / Salgsmuligheder\nLead Emne / Emner\nCase Sag / Sager\nUser Bruger / Brugere\nTask Opgave / Opgaver\nAccountShare Kontodeling / Kontodeling\nOpportunityLineItem Salgsmulighedsprodukt / Salgsmulighedsprodukter\nApexClass Apex-klasse / Apex-klasser\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id Konto-id\nAccount.Name Kontonavn\nAccount.ParentId Overordnet konto-id\nAccount.Industry Branche\nAccount.BillingCity Faktureringsby\nAccount.OwnerId Ejers id\nAccount.CreatedDate Oprettelsesdato\nContact.Email Mail\nContact.AccountId Konto-id\nContact.LastName Efternavn\nOpportunity.StageName Fase\nOpportunity.CloseDate Lukkedato\nOpportunity.IsWon Vundet\nUser.LanguageLocaleKey Sprog\nAccountShare.RowCause Rækkeårsag\nApexClass.Body Brødtekst\nSb_Parent__c.Id Registrerings-id\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId Ejers id\nSb_Parent__c.CreatedById Oprettet af id\nSb_Parent__c.CreatedDate Oprettelsesdato\nSb_Parent__c.IsDeleted Slettet\nSb_Parent__c.SystemModstamp System Modstamp",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.danish: line 35, column 1"
+    },
+    {
+      "name": "english",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: en_US\nAccount Account / Accounts\nContact Contact / Contacts\nOpportunity Opportunity / Opportunities\nLead Lead / Leads\nCase Case / Cases\nUser User / Users\nTask Task / Tasks\nAccountShare Account Share / Account Share\nOpportunityLineItem Opportunity Product / Opportunity Products\nApexClass Apex Class / Apex Classes\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id Account ID\nAccount.Name Account Name\nAccount.ParentId Parent Account ID\nAccount.Industry Industry\nAccount.BillingCity Billing City\nAccount.OwnerId Owner ID\nAccount.CreatedDate Created Date\nContact.Email Email\nContact.AccountId Account ID\nContact.LastName Last Name\nOpportunity.StageName Stage\nOpportunity.CloseDate Close Date\nOpportunity.IsWon Won\nUser.LanguageLocaleKey Language\nAccountShare.RowCause Row Cause\nApexClass.Body Body\nSb_Parent__c.Id Record ID\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId Owner ID\nSb_Parent__c.CreatedById Created By ID\nSb_Parent__c.CreatedDate Created Date\nSb_Parent__c.IsDeleted Deleted\nSb_Parent__c.SystemModstamp System Modstamp",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.english: line 40, column 1"
+    },
+    {
+      "name": "everyFieldOfContact",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Id Id. de contacto\nIsDeleted Eliminado\nMasterRecordId Id. de registro principal\nSalutation Tratamiento\nFirstName Nombre\nName Nombre completo\nOtherStreet Otra calle\nMailingAddress Dirección de correo\nFax Fax de trabajo\nReportsToId Reporta a\nTitle Cargo\nLeadSource Origen del candidato\nBirthdate Fecha de nacimiento\nOwnerId Id. del propietario\nLastActivityDate Última actividad\nEmailBouncedReason Motivo de reenvío de correo electrónico\nPhotoUrl URL de la fotografía\nJigsaw Clave de Data.com",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.everyFieldOfContact: line 60, column 1"
+    },
+    {
+      "name": "everyLanguage",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: de Accounts, Tel. geschäftlich, Wahrscheinlichkeit (%), ID für \"Zuletzt geändert von\"\nes Cuentas, Teléfono de trabajo, Probabilidad (%), Última modificación realizada por el Id.\nfr Comptes, Téléphone (bureau), Probabilité (%), ID dernière modification par\nit Account, Telefono (uff.), Probabilità (%), ID ultima modifica di\nja 取引先, 電話, 確度 (%), 最終更新者 ID\nsv Konton, Telefon till arbetet, Sannolikhet (%), Senast ändrat av ID\nko 계정, 근무지 전화, 성공 확률 (%), 최종 수정자 ID\nzh_TW 帳戶, 商務電話, 可能性 (%), 上次修改者識別碼\nzh_CN 客户, 办公电话, 可能性 (%), 上次修改人 ID\npt_BR Contas, Telefone comercial, Probabilidade (%), Última modificação pelo ID\nnl_NL Accounts, Bedrijfstelefoon, Waarschijnlijkheid (%), ID van laatste wijziging door\nda Kontoer, Firmatelefon, Sandsynlighed (%), Sidst ændret af id\nth บัญชี, โทรศัพท์ที่ทำงาน, ความเป็นไปได้ (%), แก้ไขครั้งล่าสุดโดยรหัสประจำ\nfi Tilit, Puhelin (työ), Todennäköisyys (%), Viimeksi muokannut\nru Организации, Рабочий тел., Вероятность (%), Последнее изменение сделано (код)\nes_MX Cuentas, Teléfono de trabajo, Probabilidad (%), Última modificación realizada por el Id.\nno Kontoer, Firma, telefon, Sannsynlighet (%), ID for sist endret av",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.everyLanguage: line 49, column 1"
+    },
+    {
+      "name": "fieldSetMembers",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Kind__c Kind\nParent__c Parent\nParent__r.Name Sb Parent Name\nName Sb Rec Name {\"dbRequired\":false,\"fieldPath\":\"Name\",\"label\":\"Sb Rec Name\",\"required\":false,\"type\":\"string\",\"typeApex\":\"STRING\"}\nMode__c Mode {\"dbRequired\":false,\"fieldPath\":\"Mode__c\",\"label\":\"Mode\",\"required\":true,\"type\":\"string\",\"typeApex\":\"STRING\"}\nNote__c Note {\"dbRequired\":false,\"fieldPath\":\"Note__c\",\"label\":\"Note\",\"required\":false,\"type\":\"string\",\"typeApex\":\"STRING\"}",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.fieldSetMembers: line 91, column 1"
+    },
+    {
+      "name": "french",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: fr\nAccount Compte / Comptes\nContact Contact / Contacts\nOpportunity Opportunité / Opportunités\nLead Piste / Pistes\nCase Requête / Requêtes\nUser Utilisateur / Utilisateurs\nTask Tâche / Tâches\nAccountShare Partage du compte / Partage du compte\nOpportunityLineItem Produit d'opportunité / Produits d'opportunité\nApexClass Classe Apex / Classes Apex\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id ID du compte\nAccount.Name Nom du compte\nAccount.ParentId ID du compte principal\nAccount.Industry Secteur d'activité\nAccount.BillingCity Ville de facturation\nAccount.OwnerId ID du propriétaire\nAccount.CreatedDate Date de création\nContact.Email Adresse e-mail\nContact.AccountId ID du compte\nContact.LastName Nom\nOpportunity.StageName Étape\nOpportunity.CloseDate Date de clôture\nOpportunity.IsWon Gagnée\nUser.LanguageLocaleKey Langue\nAccountShare.RowCause Cause de ligne\nApexClass.Body Corps\nSb_Parent__c.Id ID d'enregistrement\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId ID du propriétaire\nSb_Parent__c.CreatedById ID créé par\nSb_Parent__c.CreatedDate Date de création\nSb_Parent__c.IsDeleted Supprimé\nSb_Parent__c.SystemModstamp Horodateur des modifications du système",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.french: line 33, column 1"
+    },
+    {
+      "name": "german",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: de\nAccount Account / Accounts\nContact Kontakt / Kontakte\nOpportunity Opportunity / Opportunities\nLead Lead / Leads\nCase Kundenvorgang / Kundenvorgänge\nUser Benutzer / Benutzer\nTask Aufgabe / Aufgaben\nAccountShare Accountfreigabe / Accountfreigabe\nOpportunityLineItem Opportunity-Produkt / Opportunity-Produkte\nApexClass Apex-Klasse / Apex-Klassen\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id Account-ID\nAccount.Name Accountname\nAccount.ParentId ID des übergeordneten Accounts\nAccount.Industry Branche\nAccount.BillingCity Stadt (Rechnungsanschrift)\nAccount.OwnerId Inhaber-ID\nAccount.CreatedDate Erstelldatum\nContact.Email E-Mail\nContact.AccountId Account-ID\nContact.LastName Nachname\nOpportunity.StageName Phase\nOpportunity.CloseDate Schlusstermin\nOpportunity.IsWon Gewonnen\nUser.LanguageLocaleKey Sprache\nAccountShare.RowCause Zeilenursache\nApexClass.Body Text\nSb_Parent__c.Id Datensatz-ID\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId Inhaber-ID\nSb_Parent__c.CreatedById Ersteller-ID\nSb_Parent__c.CreatedDate Erstelldatum\nSb_Parent__c.IsDeleted Gelöscht\nSb_Parent__c.SystemModstamp System Modstamp",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.german: line 36, column 1"
+    },
+    {
+      "name": "japanese",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: ja\nAccount 取引先 / 取引先\nContact 取引先責任者 / 取引先責任者\nOpportunity 商談 / 商談\nLead リード / リード\nCase ケース / ケース\nUser ユーザー / ユーザー\nTask ToDo / ToDo\nAccountShare 取引先の共有 / 取引先の共有\nOpportunityLineItem 商談商品 / 商談商品\nApexClass Apex クラス / Apex クラス\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id 取引先 ID\nAccount.Name 取引先名\nAccount.ParentId 親取引先 ID\nAccount.Industry 業種\nAccount.BillingCity 市区郡(請求先)\nAccount.OwnerId 所有者 ID\nAccount.CreatedDate 作成日\nContact.Email メール\nContact.AccountId 取引先 ID\nContact.LastName 姓\nOpportunity.StageName フェーズ\nOpportunity.CloseDate 完了予定日\nOpportunity.IsWon 成立フラグ\nUser.LanguageLocaleKey 言語\nAccountShare.RowCause テリトリー割り当て方法\nApexClass.Body 本文\nSb_Parent__c.Id カスタムオブジェクト ID\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId 所有者 ID\nSb_Parent__c.CreatedById 作成者 ID\nSb_Parent__c.CreatedDate 作成日\nSb_Parent__c.IsDeleted 削除\nSb_Parent__c.SystemModstamp System Modstamp",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.japanese: line 37, column 1"
+    },
+    {
+      "name": "mexicanSpanish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: es_MX\nAccount Cuenta / Cuentas\nContact Contacto / Contactos\nOpportunity Oportunidad / Oportunidades\nLead Prospecto / Prospectos\nCase Caso / Casos\nUser Usuario / Usuarios\nTask Tarea / Tareas\nAccountShare Colaboración de cuenta / Colaboración de cuenta\nOpportunityLineItem Producto de oportunidad / Productos de oportunidad\nApexClass Clase de Apex / Clases de Apex\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id Id. de la cuenta\nAccount.Name Nombre de la cuenta\nAccount.ParentId Id. de la cuenta principal\nAccount.Industry Industria\nAccount.BillingCity Ciudad de facturación\nAccount.OwnerId Id. del propietario\nAccount.CreatedDate Fecha de creación\nContact.Email Email\nContact.AccountId Id. de la cuenta\nContact.LastName Apellidos\nOpportunity.StageName Etapa\nOpportunity.CloseDate Fecha de cierre\nOpportunity.IsWon Ganadas\nUser.LanguageLocaleKey Idioma\nAccountShare.RowCause Causa del problema\nApexClass.Body Cuerpo\nSb_Parent__c.Id Número de registro\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId Id. del propietario\nSb_Parent__c.CreatedById Creado por el Id.\nSb_Parent__c.CreatedDate Fecha de creación\nSb_Parent__c.IsDeleted Eliminado\nSb_Parent__c.SystemModstamp Modstamp del sistema",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.mexicanSpanish: line 32, column 1"
+    },
+    {
+      "name": "platformFieldsOfCustomObjects",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_Hier__c.Name Nombre\nSb_Hier__c.SetupOwnerId Ubicación\nSb_List__c.Name Nombre\nSb_Hist__c.Name Sb Hist Name\nSb_Parent__Share Compartir: Sb Parent / Compartir: Sb Parent\nSb_Parent__Share.accesslevel Acceso al objeto personalizado\nSb_Parent__Share.id Id. de colaboración de objeto personalizado\nSb_Parent__Share.isdeleted Eliminado\nSb_Parent__Share.lastmodifiedbyid Última modificación realizada por el Id.\nSb_Parent__Share.lastmodifieddate Fecha de la última modificación\nSb_Parent__Share.parentid Id. principal\nSb_Parent__Share.rowcause Causa del problema\nSb_Parent__Share.userorgroupid Id. de grupo o usuario\nSb_Hist__History Historial: Sb Hist / Historial: Sb Hist\nSb_Hist__History.createdbyid Creado por el Id.\nSb_Hist__History.createddate Fecha de creación\nSb_Hist__History.datatype Tipo de datos\nSb_Hist__History.field Campo modificado\nSb_Hist__History.id Id. de historial de entidades\nSb_Hist__History.isdeleted Eliminado\nSb_Hist__History.newvalue Valor nuevo\nSb_Hist__History.oldvalue Valor anterior\nSb_Hist__History.parentid Id. principal\nSb_KinAnt__mdt Sb Kin Ant / Sb Kin Ants\nSb_KinAnt__mdt.developername Nombre de Registro de metadatos personalizado\nSb_KinAnt__mdt.id Id. de Registro de metadatos personalizado\nSb_KinAnt__mdt.label Etiqueta\nSb_KinAnt__mdt.language Idioma principal\nSb_KinAnt__mdt.masterlabel Etiqueta\nSb_KinAnt__mdt.namespaceprefix Prefijo de espacio de nombres\nSb_KinAnt__mdt.qualifiedapiname Nombre de API cualificado\nSb_KinAnt__mdt.systemmodstamp Modstamp del sistema",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.platformFieldsOfCustomObjects: line 82, column 1"
+    },
+    {
+      "name": "spanish",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: es\nAccount Cuenta / Cuentas\nContact Contacto / Contactos\nOpportunity Oportunidad / Oportunidades\nLead Candidato / Candidatos\nCase Caso / Casos\nUser Usuario / Usuarios\nTask Tarea / Tareas\nAccountShare Colaboración de cuenta / Colaboración de cuenta\nOpportunityLineItem Producto de oportunidad / Productos de oportunidad\nApexClass Clase de Apex / Clases de Apex\nSb_Parent__c Sb Parent / Sb Parents\nAccount.Id Id. de la cuenta\nAccount.Name Nombre de la cuenta\nAccount.ParentId Id. de la cuenta principal\nAccount.Industry Sector\nAccount.BillingCity Ciudad de facturación\nAccount.OwnerId Id. del propietario\nAccount.CreatedDate Fecha de creación\nContact.Email Correo electrónico\nContact.AccountId Id. de la cuenta\nContact.LastName Apellidos\nOpportunity.StageName Etapa\nOpportunity.CloseDate Fecha de cierre\nOpportunity.IsWon Ganadas\nUser.LanguageLocaleKey Idioma\nAccountShare.RowCause Causa del problema\nApexClass.Body Cuerpo\nSb_Parent__c.Id Número de registro\nSb_Parent__c.Name Sb Parent Name\nSb_Parent__c.OwnerId Id. del propietario\nSb_Parent__c.CreatedById Creado por el Id.\nSb_Parent__c.CreatedDate Fecha de creación\nSb_Parent__c.IsDeleted Eliminado\nSb_Parent__c.SystemModstamp Modstamp del sistema",
+      "stackTrace": "External entry point\nClass.Tst_StandardLabelLanguages.spanish: line 31, column 1"
+    }
+  ]
+}

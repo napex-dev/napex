@@ -12,6 +12,7 @@ export interface OrgCredentials {
 const SOAP_APIS = {
   apex: { path: 's', namespace: 'http://soap.sforce.com/2006/08/apex' },
   metadata: { path: 'm', namespace: 'http://soap.sforce.com/2006/04/metadata' },
+  partner: { path: 'u', namespace: 'urn:partner.soap.sforce.com' },
 } as const;
 
 export interface OrgConnection {

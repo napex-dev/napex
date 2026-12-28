@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import type { ChildRelationship, DescribeFacts } from '@napex/apex-model';
 import { compact, type ApexTypeNames, type FieldSchema, type ReadSchema, type SchemaIndex, type SObjectSchema } from './format.ts';
 import { SchemaStore } from './store.ts';
+import { readStandardLabels } from './standard-labels.ts';
 import { withPlatformRollups } from './rollups.ts';
 import { storedSettings, type OrgSettings } from './settings.ts';
 
@@ -176,5 +177,5 @@ export function openStandardSchema(apiVersion: string, variant = 'default', dir 
     ...(Object.keys(manifest.settings).length ? { settings: manifest.settings as OrgSettings } : {}),
   };
   const byName = new Map(artifact.objects.map((o) => [o.name, o]));
-  return new SchemaStore(index, { object: (name) => byName.get(name), unlisted: (name) => artifact.unlisted.get(name.toLowerCase()) });
+  return new SchemaStore(index, { object: (name) => byName.get(name), unlisted: (name) => artifact.unlisted.get(name.toLowerCase()), labels: (language) => readStandardLabels(apiVersion, language, dir) });
 }

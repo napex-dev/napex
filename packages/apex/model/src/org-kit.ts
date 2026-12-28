@@ -22,6 +22,7 @@ export function syntheticSchema({ objects = [], ...stated }: Stated<OrgSchema> =
     orgDomain: () => undefined,
     orgSettings: unreadSettings,
     cachePartitions: () => [],
+    standardLabels: () => undefined,
     ...stated,
   };
 }
@@ -54,7 +55,7 @@ export function nativeContext({ objects = [], program = {}, ...stated }: Partial
       freshStatics: () => {},
       idCounters: () => undefined,
       orgData: () => [],
-      customLabel: unstated, labelTranslated: unstated, projectNamespace: unstated, customMetadata: unstated, cachePartitions: unstated, orgHolds: unstated, triggersOn: unstated,
+      customLabel: unstated, labelTranslated: unstated, projectNamespace: unstated, customMetadata: unstated, cachePartitions: unstated, standardLabels: unstated, orgHolds: unstated, triggersOn: unstated,
       copy: unstated, adopt: unstated, stackTraceOf: unstated, onOwnStack: unstated,
       classIsGlobal: unstated, construction: unstated, featureParameters: unstated, hidesFields: unstated, flowRunner: unstated, invocable: unstated, renderEmailTemplate: unstated,
       ...program,

@@ -1,17 +1,20 @@
-# A pull request gets one quick pass: Linux on one Node version, and no checks when only documentation changed. The other
-# Node version, Windows and the browser run after the merge, in release.yml, before main is published as a beta. The ruleset of main requires the one check "CI passed", which reports on every pull request.
+# A pull request, and each merge to main, gets one quick pass: Linux on one Node version, and no checks when only
+# documentation changed. The other Node version, Windows and the browser run in release.yml: every night, by hand, and
+# before anything is published. The ruleset of main requires the one check "CI passed", which reports on every pull request.
 name: CI
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
-# A new push to a pull request ends the run of the one before it.
+# A new push to a pull request ends the run of the one before it. A run on main finishes.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # Not a paths filter on the trigger: a workflow that never starts leaves its required check waiting forever.
@@ -25,7 +28,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          # The merge commit of the pull request and its parents: the first one is main.
+          # The merge commit and its parents: the first one is main before the merge.
           fetch-depth: 2
       # Anything not listed here runs the checks. README.md and docs/assets are not: they ship in the npm package.
       - id: diff

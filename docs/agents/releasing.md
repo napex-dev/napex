@@ -10,7 +10,7 @@ For maintainers: the npm package, and how a version gets out.
 
 ## A beta
 
-Every merge to `main` that changes more than documentation is published as a beta, such as `0.5.0-beta.13`: `npm install -g @napex/cli@beta`. Nobody writes a version or notes for it. [release.yml](../../.github/workflows/release.yml) makes the version from the one in `package.json` and the number of its run.
+Every night, `main` is published as a beta, such as `0.5.0-beta.13`, if more than documentation has changed: `npm install -g @napex/cli@beta`. To publish one now, run `gh workflow run release.yml -f beta=true`. Either way the checks of a release must pass first, Windows included. Nobody writes a version or notes for it. [release.yml](../../.github/workflows/release.yml) makes the version from the one in `package.json` and the number of its run.
 
 ## A release
 
@@ -27,7 +27,7 @@ A release is one pushed version tag, which starts [release.yml](../../.github/wo
 
 The workflow runs all checks, on Linux and on Windows, packs the package, installs it in an empty folder and tests that install. Only then does it publish that same tarball, through npm's [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored anywhere. A tag that does not match the version, or has no notes, stops it, and it publishes from `napex-dev/napex` only.
 
-For a dry run, which does everything but publish, run the Release workflow by hand (Actions → Release → Run workflow, or `gh workflow run release.yml`).
+For a dry run, which does everything but publish, run the Release workflow by hand (Actions → Release → Run workflow, or `gh workflow run release.yml`) and leave `beta` off. With `--ref <branch>` it tests a branch on Windows and on every Node version.
 
 Once the package is out, the workflow makes the GitHub release, with the tarball and the notes written for that version, and publishes napex.dev from the tag. A merge to `main` does not change the site.
 

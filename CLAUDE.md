@@ -67,7 +67,7 @@ Run what covers the change:
 - `npm run -s napex -- conformance check <filter>`
 - `npm run typecheck`
 
-The git hooks run the rest: a commit runs `node scripts/run-checks.mjs`, a push runs `npm test` and `npm run check:conformance`. The push is the one full run, and the only gate before the merge, so push when the work is done and fix what it finds. A subagent stops at its commit; the main agent pushes.
+A commit runs `node scripts/run-checks.mjs`. The pull request runs `npm test` and `npm run check:conformance` on GitHub, and its check "CI passed" is the gate before the merge: do not run either in full on this machine. Push when the work is done, follow it with `gh pr checks --watch`, and fix what it finds. A subagent stops at its commit; the main agent pushes.
 
 `npm run suites` runs once for each pull request that changes what Apex or the org does. `npm run yardstick` is for performance work, run once by the main agent.
 

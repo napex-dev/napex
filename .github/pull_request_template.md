@@ -10,7 +10,7 @@
   **After:**
 
 - [ ] Each new or changed platform behaviour names its recording from a real org, or its Gap
-- [ ] The last commit went through the pre-push hook: `npm test` and `npm run check:conformance` pass
+- [ ] What covers the change passes on the last commit; "CI passed" runs the rest
 - [ ] No code, names or data from a customer's org
 
 ## Merge Danger

@@ -1,4 +1,4 @@
-# Every check of Napex, as one job per check and Node version. It does not start by itself: ci.yml calls it, and a
+# Every check of Napex, on each Node version: the static checks, the tests in three parts, and conformance. It does not start by itself: ci.yml calls it, and a
 # release or another platform calls it the same way. It needs no secrets and no org.
 name: Checks
 
@@ -26,15 +26,15 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: ${{ matrix.check }} (Node ${{ matrix.node }})
+  # The checks of the commit hook. Each takes seconds, less than the setup of a machine of its own.
+  static:
+    name: static checks (Node ${{ matrix.node }})
     runs-on: ${{ inputs.runs-on }}
     timeout-minutes: ${{ inputs.timeout-minutes }}
     strategy:
       fail-fast: false
       matrix:
         node: ${{ fromJSON(inputs.node-versions) }}
-        check: [typecheck, test, check:structure, check:comments, check:hidden, check:exports, check:paths, check:decisions, check:conformance]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,7 +44,46 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run ${{ matrix.check }}
+      - run: node scripts/run-checks.mjs
+
+  test:
+    name: test ${{ matrix.shard }}/3 (Node ${{ matrix.node }})
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.node-versions) }}
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --shard=${{ matrix.shard }}/3
+
+  conformance:
+    name: conformance (Node ${{ matrix.node }})
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.node-versions) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run check:conformance
 
   browser:
     name: preview in a browser

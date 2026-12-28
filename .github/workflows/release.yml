@@ -1,18 +1,22 @@
-# Publishes @napex/cli: a merge to main as a beta, under the npm tag `beta`, and a pushed version tag as a release, under
-# `latest`. Both run all checks, then the package is packed, installed in an empty folder and tested there, and only then
-# that same tarball is published, through npm's trusted publishing (no token is stored). A release then gets its GitHub
-# release, and napex.dev is built from its tag.
-# Started by hand it is a dry run: everything but the publish job. npm's trusted publisher names this file.
+# Publishes @napex/cli: main as a beta, every night it has changed or when started by hand, under the npm tag `beta`, and
+# a pushed version tag as a release, under `latest`. Both must pass all checks on every Node version and on Windows, then
+# the package is packed, installed in an empty folder and tested there, and only then that same tarball is published,
+# through npm's trusted publishing (no token is stored). A release then gets its GitHub release, and napex.dev is built
+# from its tag.
+# Started by hand without `beta` it is a dry run: everything but the publish job. npm's trusted publisher names this file.
 name: Release
 
 on:
   push:
     tags: ["v*"]
-    branches: [main]
-    # These change nothing in the package. GitHub does not look at them for a tag.
-    paths-ignore: ["docs/**/*.md", "website/**", ".claude/**", ".github/ISSUE_TEMPLATE/**", "CLAUDE.md", "CONTRIBUTING.md"]
+  schedule:
+    - cron: "17 2 * * *"
   workflow_dispatch:
     inputs:
+      beta:
+        description: Publish main as a beta when every check passes. Off is a dry run.
+        type: boolean
+        default: false
       tag:
         description: A tag name to check against the version, as a pushed tag would be. Empty checks none.
         type: string
@@ -20,20 +24,58 @@ on:
 permissions:
   contents: read
 
-# Betas are published in the order of the merges. Of several that wait, only the newest runs.
+# One at a time for each ref. Of several that wait, only the newest runs.
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # A night is skipped when main holds nothing new but documentation since the last night that passed.
+  due:
+    name: Is there something to run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - name: A beta comes from main
+        if: inputs.beta && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::A beta is published from main only. Start the run on main, or without beta."
+          exit 1
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+            echo "last night that passed: ${last:-none}"
+            if [ -n "$last" ] && git diff --quiet "$last" HEAD -- . ':(exclude,glob)docs/**/*.md' ':(exclude)website' ':(exclude).claude' ':(exclude).github/ISSUE_TEMPLATE' ':(exclude)CLAUDE.md' ':(exclude)CONTRIBUTING.md'; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   checks:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     uses: ./.github/workflows/checks.yml
 
   windows:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     uses: ./.github/workflows/windows.yml
 
   package:
     name: Pack and test the package
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -71,8 +113,8 @@ jobs:
   publish:
     name: Publish to npm
     needs: [checks, windows, package]
-    # Only a push, and only in this repo: a fork publishes nothing.
-    if: github.event_name == 'push' && github.repository == 'napex-dev/napex'
+    # A version tag, a night, or a run by hand that asks for a beta, and only in this repo: a fork publishes nothing.
+    if: github.repository == 'napex-dev/napex' && (github.ref_type == 'tag' && github.event_name == 'push' || github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.beta))
     # npm's trusted publishing takes GitHub's own runners only.
     runs-on: ubuntu-latest
     timeout-minutes: 10

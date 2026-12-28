@@ -14,7 +14,8 @@ An exception is removed from its list when the work is done. The import order ha
 
 ## In the code
 
-- `.husky/pre-push`: Runs the tests and the conformance check on the machine that pushes, so a failure shows before the pull request's checks start.
+- `.husky/pre-push`: Runs no tests. A full run holds the machine's full-run turn, so sessions that pushed at the same time waited for each other, and the pull request runs the same checks.
+- `.github/workflows/checks.yml`, `static`: One job for all of them: each takes seconds, and a job of its own spends longer on `npm ci`.
 - `scripts/check-conformance.mjs`: Runs the conformance cases and fails when one differs from packages/conformance/known-gaps.json, which holds each case that is not a match and how: fail, crashed, or the Gap it raises. The list is the backlog: a case leaves it when its feature is built, and the check fails until it has.
 - `scripts/import-order.json`: `layers` is the order, top first. A part is a package, or `<package>/<folder under src>`; `files` names the files of a part that is not a folder yet, and a file no part names belongs to the highest part of its package.
 - `scripts/check-structure.mjs`: a test may import any file of its own package, and is left out of the order and the cycles.

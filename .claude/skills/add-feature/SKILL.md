@@ -63,7 +63,7 @@ Done when every part is `joined`.
 ## 5. Check
 
 1. Merge `origin/main` into the feature branch.
-2. Run what covers the feature, by "Checks" in `CLAUDE.md`; the full run is the push in step 6. Then run `napex test --all --json` in the public projects that use the feature, with this branch and with `origin/main`: what passed before still passes.
+2. Run what covers the feature, by "Checks" in `CLAUDE.md`; the full run is the pull request in step 6. Then run `napex test --all --json` in the public projects that use the feature, with this branch and with `origin/main`: what passed before still passes.
 3. Dispatch a fresh reviewer with only the goal, the diff against `origin/main`, `CLAUDE.md` and `CODING_STANDARDS.md`. It reports where the diff breaks a standard, answers without a recording, or misses the goal.
 
 Done when each finding is fixed or has a reason in the pull request, and what covers the feature passes on the last commit.

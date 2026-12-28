@@ -2,39 +2,40 @@
 The standard for the notes of every release. Copy this file to `v<version>.md` in this folder, fill it in and delete this comment.
 
 - Write for someone who runs Napex, not for someone who builds it: name what they can call or see, never a pull request, a branch or an internal part.
+- Open with two short sentences, and what most people will notice first. The changelog on napex.dev shows only what stands above the first heading.
 - One line for each change. Put it under the first heading that fits, and leave out a heading with nothing under it.
 - Compare with the last version npm has.
 - Take the numbers from `npm run coverage`.
 - Before a known issue is carried over, check that it is still there.
 -->
-Napex <version> <the two or three things most people will notice>. <pass> of <cases> recorded org behaviours now match.
+Napex <version> <the one or two things most people will notice>. <pass> of <cases> recorded org behaviours now match.
 
-## ⚠️ Breaking changes
+## Breaking changes
 
 Code and tests that passed in <last version> can now fail, as they do in an org:
 
 - **<What is refused or differs.>** <Which code meets it, with the org's message where there is one.>
 
-## ✨ Added
+## Added
 
 **<Area, such as Flows, Async and events, Apex classes, SOQL>**
 - <What runs now>
 
-## 🔄 Changed
+## Changed
 
 - <What works differently, and does not make a passing test fail>
 
-## 🐛 Fixed
+## Fixed
 
 **<Area, such as Language, Projects, Data>**
 - <What was wrong>
 
-## 🚧 Known issues
+## Known issues
 
 - <A wrong answer that gives no `not implemented` message>
 - The [compatibility page](https://napex.dev/reference/compatibility) lists every recorded behaviour that does not match yet.
 
-## 📦 Upgrade
+## Upgrade
 
 ```sh
 npm install -g @napex/cli@<version>

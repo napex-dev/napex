@@ -12,7 +12,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/')
 const url = new URL(path, Astro.site);
 const image = new URL('/social-preview.png', Astro.site);
 const links = [['/', 'Home'], ['/features', 'Features'], ['/benchmarks', 'Benchmarks'], ['/tutorials/getting-started', 'Docs']] as const;
-const current = links.slice(0, -1).find(([href]) => href === path)?.[0] ?? links.at(-1)![0];
+const current = doc ? links.at(-1)![0] : links.find(([href]) => href === path)?.[0];
 const mark = logo.replaceAll('#14150F', 'currentColor');
 ---
 <!doctype html>
@@ -54,7 +54,7 @@ const mark = logo.replaceAll('#14150F', 'currentColor');
     <footer class="foot">
       <div class="wrap">
         <p>Napex is an independent project, not affiliated with or endorsed by Salesforce. Salesforce and Apex are trademarks of Salesforce, Inc.</p>
-        <nav aria-label="Footer"><a href="/how-to/contribute">Contributing</a><a href="/llms.txt">llms.txt</a><a href={REPO}>GitHub</a><a href="https://www.npmjs.com/package/@napex/cli">npm</a><a href={`${REPO}/releases`}>Releases</a><a href={`${REPO}/blob/main/LICENSE`}>Apache-2.0</a></nav>
+        <nav aria-label="Footer"><a href="/how-to/contribute">Contributing</a><a href="/llms.txt">llms.txt</a><a href={REPO}>GitHub</a><a href="https://www.npmjs.com/package/@napex/cli">npm</a><a href="/changelog">Changelog</a><a href={`${REPO}/blob/main/LICENSE`}>Apache-2.0</a></nav>
       </div>
     </footer>
     <dialog id="search" aria-label="Search"><input id="query" type="text" placeholder="Search features, components, classes and docs" autocomplete="off" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" /><ul id="hits" role="listbox" aria-label="Results"></ul><p id="none" role="status">Type a feature, a class or a topic.</p><a class="btn quiet" id="ask-for" href={MISSING} hidden>Report it on GitHub</a></dialog>

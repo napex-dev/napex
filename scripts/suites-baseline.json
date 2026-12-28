@@ -86,7 +86,7 @@
  },
  "NPSP": {
   "total": 3999,
-  "pass": 3989,
+  "pass": 3991,
   "open": {
    "BDE_BatchDataEntry_TEST": "none pass",
    "CONV_Account_Conversion_BATCH_TEST": [
@@ -95,10 +95,6 @@
    "ERR_Notifier_TEST": [
     "shouldNotEmailErrorsWithHeapLimit",
     "shouldNotPostErrorsToChatterWithHeapLimit"
-   ],
-   "HH_ManageHH_TEST": [
-    "testExistingHHObject",
-    "testNewHHObject"
    ],
    "OPP_OpportunityNaming_TEST": [
     "shouldGenerateOppNameWhenNonEnglishUserClicksRefreshName",

@@ -55,6 +55,18 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
       children.push({ parent, relationship });
     }
   };
+  const addFieldSet = (obj: SObjectSchema, fs: XmlNode, fileName: string) => {
+    const fsName = childText(fs, 'fullName') ?? fileName;
+    const description = childText(fs, 'description');
+    const set: FieldSet = {
+      name: fsName,
+      ...(namespace && { namespace }),
+      label: childText(fs, 'label') ?? fsName,
+      ...(description !== undefined && { description }),
+      fields: childrenNamed(fs, 'displayedFields').map((f) => ({ field: qualifyPath(namespace, childText(f, 'field')) ?? '', required: flag(f, 'isRequired') })),
+    };
+    obj.fieldSets = [...(obj.fieldSets ?? []).filter((s) => s.name !== fsName), set];
+  };
   const dropUntracked = (obj: SObjectSchema, own: XmlNode) => {
     if (childText(own, 'enableHistory') === 'false') delete obj.trackedFields;
   };
@@ -72,6 +84,7 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
       if (xml.children.some((c) => !OBJECT_COMPONENTS.has(c.name))) objectFiles.add(objName);
       for (const f of childrenNamed(xml, 'fields')) addField(obj, f);
       for (const rt of childrenNamed(xml, 'recordTypes')) addRecordType(obj, rt, childText(rt, 'fullName') ?? '');
+      for (const fs of childrenNamed(xml, 'fieldSets')) addFieldSet(obj, fs, '');
       dropUntracked(obj, xml);
       continue;
     }
@@ -89,19 +102,7 @@ export function schemaFromSource(tree: SourceTree, namespace?: string, across: A
       const rt = file.xml();
       addRecordType(obj, rt, childText(rt, 'fullName') ?? file.name);
     }
-    for (const file of source.fieldSets) {
-      const fs = file.xml();
-      const fsName = childText(fs, 'fullName') ?? file.name;
-      const description = childText(fs, 'description');
-      const set: FieldSet = {
-        name: fsName,
-        ...(namespace && { namespace }),
-        label: childText(fs, 'label') ?? fsName,
-        ...(description !== undefined && { description }),
-        fields: childrenNamed(fs, 'displayedFields').map((f) => ({ field: qualifyPath(namespace, childText(f, 'field')) ?? '', required: flag(f, 'isRequired') })),
-      };
-      obj.fieldSets = [...(obj.fieldSets ?? []).filter((s) => s.name !== fsName), set];
-    }
+    for (const file of source.fieldSets) addFieldSet(obj, file.xml(), file.name);
     if (source.meta) dropUntracked(obj, source.meta.xml());
     const validationRules = byNameLaterWins(obj.validationRules, validationRulesIn(source.validationRules, namespace, (rule) => off(objName, 'validationRules', rule)));
     if (validationRules.length) obj.validationRules = validationRules;

@@ -226,6 +226,26 @@ describe('TypeNames', () => {
   });
 });
 
+describe('schemaFromSource field sets', () => {
+  const set = (name: string) =>
+    `<fullName>${name}</fullName><description>Shown on the page</description><displayedFields><field>Size__c</field><isRequired>true</isRequired></displayedFields><displayedFields><field>Name</field><isRequired>false</isRequired></displayedFields><label>${name} page</label>`;
+  const inOneFile = { 'objects/Widget__c.object': `<CustomObject ${xmlns}><fieldSets>${set('First')}</fieldSets><fieldSets>${set('Second')}</fieldSets><label>Widget</label></CustomObject>` };
+  const inTheirOwnFiles = {
+    'objects/Widget__c/Widget__c.object-meta.xml': `<CustomObject ${xmlns}><label>Widget</label></CustomObject>`,
+    'objects/Widget__c/fieldSets/First.fieldSet-meta.xml': `<FieldSet ${xmlns}>${set('First')}</FieldSet>`,
+    'objects/Widget__c/fieldSets/Second.fieldSet-meta.xml': `<FieldSet ${xmlns}>${set('Second')}</FieldSet>`,
+  };
+
+  it.each([
+    ['a whole object file', inOneFile],
+    ['files of their own', inTheirOwnFiles],
+  ])('reads them from %s, under the namespace of a package', (_, files) => {
+    const widget = schemaOf(files, 'pkg').objects.find((o) => o.name === 'pkg__Widget__c')!;
+    const expected = (name: string) => ({ name, namespace: 'pkg', label: `${name} page`, description: 'Shown on the page', fields: [{ field: 'pkg__Size__c', required: true }, { field: 'Name', required: false }] });
+    expect(widget.fieldSets).toEqual([expected('First'), expected('Second')]);
+  });
+});
+
 describe('schemaFromSource object tabs', () => {
   const tab = `<CustomTab ${xmlns}><customObject>true</customObject><motif>Custom59: Can</motif></CustomTab>`;
   const object = `<CustomObject ${xmlns}><label>Thing</label></CustomObject>`;

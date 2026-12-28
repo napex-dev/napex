@@ -2,11 +2,12 @@
 import { censusReport, type CensusReport } from './census.ts';
 import { coverageOfRun, type RunCoverage } from './coverage.ts';
 import { selectCovering, type Covering } from './covering.ts';
-import { findProjectRoot } from '../open/index.ts';
+import { findProjectRoot, type OpenedProject } from '../open/index.ts';
 import { defaultJobs, runTargets, startPool } from './pool.ts';
 import { leavesGreen, summarize, type ClassResult, type RunSummary } from './results.ts';
 import { openSession, type SessionOptions } from './session.ts';
-import { keepTimes, slowestFirst, workersWorthwhile } from './times.ts';
+import { setupProblems } from './setup-problems.ts';
+import { expectedTimes, keepTimes, slowestFirst, workersWorthwhile } from './times.ts';
 
 export interface TestRequest extends SessionOptions {
   targets?: string[];
@@ -21,12 +22,14 @@ export interface TestRequest extends SessionOptions {
 export interface Opened {
   notes: string[];
   seed: { records: number; files: number; warnings: string[] };
-  classes: number;
+  classes: { target: string; expectedMs?: number }[];
   workers: number;
+  fileOf(unit: string, kind: 'class' | 'trigger'): string | undefined;
 }
 
 export interface TestEvents {
   opened?(run: Opened): void;
+  classStarted?(target: string): void;
   classDone?(result: ClassResult): void;
 }
 
@@ -40,6 +43,12 @@ export interface TestReport {
   seedRecords: number;
   warnings: string[];
   classes: ClassResult[];
+}
+
+function fileOf(project: OpenedProject, unit: string, kind: 'class' | 'trigger'): string | undefined {
+  const parts = unit.toLowerCase().split('.');
+  if (kind === 'trigger') return project.triggers.find((t) => t.name.toLowerCase() === parts.at(-1))?.file;
+  return (project.classes.get(parts.slice(0, 2).join('.')) ?? project.classes.get(parts[0]!))?.file;
 }
 
 export async function runTests(request: TestRequest, events: TestEvents = {}): Promise<TestReport> {
@@ -65,17 +74,18 @@ export async function runTests(request: TestRequest, events: TestEvents = {}): P
   events.opened?.({
     notes: project.notes,
     seed: { records: session.orgDataCount, files: session.seedFiles, warnings: session.seedWarnings },
-    classes: ordered.length,
+    classes: expectedTimes(project.base, ordered).map((expectedMs, i) => ({ target: ordered[i]!, expectedMs })),
     workers: Math.min(jobs, ordered.length),
+    fileOf: (unit, kind) => fileOf(project, unit, kind),
   });
-  const classes = await runTargets(options, ordered, jobs, (r) => events.classDone?.(r), session, pool);
+  const classes = await runTargets(options, ordered, jobs, (r) => events.classDone?.(r), session, pool, (target) => events.classStarted?.(target));
   keepTimes(project.base, classes);
   classes.sort((a, b) => a.className.localeCompare(b.className));
   const coverage = request.coverage ? coverageOfRun(project, { asked: all ? 'all' : selection ? 'covering' : 'tests', named: selection?.selected, classes, includePackages, minimum }) : undefined;
   return {
     passed: classes.length > 0 && classes.every((r) => leavesGreen(r, allowGaps)) && (coverage?.verdict?.passed ?? true),
     allowGaps,
-    summary: { ...summarize(classes), ms: Math.round(performance.now() - start) },
+    summary: { ...summarize(classes, setupProblems(project, classes)), ms: Math.round(performance.now() - start) },
     ...(selection && { covering: { units: selection.units, uncovered: selection.uncovered } }),
     ...(request.census && { census: censusReport(classes) }),
     ...(coverage && { coverage }),

@@ -61,7 +61,7 @@ describe('napex test --coverage', () => {
     expect(rows(json.coverage)).toEqual([['Invoices', 'class', 2, 4, [5, 6]]]);
     expect(json.coverage.total).toBeUndefined();
     const text = (await napex(join(shared, CLASSES), 'InvoicesTest.t', '--coverage')).stdout;
-    expect(text).toMatch(/1 pass[\s\S]*coverage\n\s+50\.0%\s+2\/4\s+Invoices\s+Invoices\.cls\n\s+uncovered 5-6/);
+    expect(text).toMatch(/coverage\n\s+50\.0%\s+2\/4\s+Invoices\s+Invoices\.cls\n\s+uncovered 5-6[\s\S]*1 test passed/);
   });
 
   it('holds the file a --covering path names, not the class of the same name', async () => {

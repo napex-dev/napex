@@ -75,10 +75,10 @@ describe('the installed package', () => {
     });
     const passed = napex(dir, 'test', 'PassTest');
     expect(passed.stderr).toBe('');
-    expect(passed.stdout).toContain('1 pass · 0 fail');
+    expect(passed.stdout).toContain('1 test passed');
     expect(passed.status).toBe(0);
     const failed = napex(dir, 'test', 'FailTest');
-    expect(failed.stdout).toContain('Expected: 1, Actual: 2');
+    expect(failed.stdout).toContain('expected 1   got 2');
     expect(failed.status).toBe(1);
   });
 
@@ -86,7 +86,7 @@ describe('the installed package', () => {
     const dir = projectOf(Object.fromEntries(['ATest', 'BTest', 'CTest'].map((n) => [n, testOf(n, 'System.assert(true);')])));
     const r = napex(dir, 'test', '--all', '--jobs', '2');
     expect(r.stderr).toBe('');
-    expect(r.stdout).toContain('3 pass · 0 fail');
+    expect(r.stdout).toContain('All 3 tests passed');
     expect(r.status).toBe(0);
   });
 
@@ -96,10 +96,10 @@ describe('the installed package', () => {
   it('recurses near the limit of Apex on the main thread and on a worker', () => {
     const dir = projectOf({ Deep: DEEP, DeepTest: deepTest('DeepTest'), DeeperTest: deepTest('DeeperTest') });
     const main = napex(dir, 'test', 'DeepTest');
-    expect(main.stdout).toContain('1 pass · 0 fail');
+    expect(main.stdout).toContain('1 test passed');
     expect(main.status).toBe(0);
     const workers = napex(dir, 'test', '--all', '--jobs', '2');
-    expect(workers.stdout).toContain('2 pass · 0 fail');
+    expect(workers.stdout).toContain('All 2 tests passed');
     expect(workers.status).toBe(0);
   });
 
@@ -147,7 +147,7 @@ describe('the installed package', () => {
     const dir = projectOf({ PassTest: testOf('PassTest', 'System.assert(true);') });
     const tested = run(lean, dir, ['test', 'PassTest']);
     expect(tested.stderr).toBe('');
-    expect(tested.stdout).toContain('1 pass · 0 fail');
+    expect(tested.stdout).toContain('1 test passed');
     expect(tested.status).toBe(0);
     const previewed = run(lean, dir, ['preview']);
     expect(previewed.stderr).toMatch(/^napex: `napex preview` needs packages that are not installed: .*@lwc\/compiler.*lightning-base-components/);

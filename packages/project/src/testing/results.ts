@@ -1,6 +1,7 @@
 // What a test run answers about each class and how classes add up.
 import type { CensusHit } from '@napex/apex-model';
 import { ApexSyntaxError, TestRunError, type DebugLine, type TestRun } from '@napex/apex-interpreter';
+import { featureOf, stoppedBy, type SetupProblem, type StoppedBy } from './stops.ts';
 
 export interface MethodSummary {
   name: string;
@@ -9,6 +10,7 @@ export interface MethodSummary {
   stackTrace: string | null;
   ms: number;
   notImplemented?: string;
+  stoppedBy?: StoppedBy;
   seeAllData?: true;
   census?: CensusHit[];
   debug?: DebugLine[];
@@ -45,7 +47,7 @@ export function resultOfRun(target: string, run: TestRun, allDebug = false): Cla
       message: m.message,
       stackTrace: m.stackTrace,
       ms: m.ms ?? 0,
-      ...(m.notImplemented ? { notImplemented: m.notImplemented } : {}),
+      ...(m.notImplemented ? { notImplemented: m.notImplemented, stoppedBy: stoppedBy(m.gapKind) } : {}),
       ...(m.seeAllData ? { seeAllData: true as const } : {}),
       ...(m.census ? { census: m.census } : {}),
       ...linesOf(m.debug, allDebug),
@@ -72,16 +74,9 @@ function finish(r: ClassResult): ClassResult {
 
 export const leavesGreen = (r: ClassResult, allowGaps: boolean): boolean => r.status === 'pass' || (allowGaps && r.status === 'not-implemented');
 
-export function featureOf(message: string): string {
-  return message
-    .replace(/\s*\((?:\/|[A-Za-z]:)[^()]*:\d+(?::\d+)?\)\s*$/, '')
-    .replace(/^not implemented:\s*/i, '')
-    .replace(/'[a-zA-Z0-9]{15}(?:[a-zA-Z0-9]{3})?'/g, "'<id>'")
-    .trim();
-}
-
 interface Gap {
   feature: string;
+  kind: StoppedBy | 'compile-error';
   classes: number;
   methods: number;
   example: string;
@@ -95,23 +90,24 @@ export interface RunSummary {
   empty: number;
   compileErrors: number;
   crashed: number;
-  methods: { total: number; pass: number; fail: number; notImplemented: number };
+  methods: { total: number; pass: number; fail: number; notImplemented: number; setup: number };
   gaps: Gap[];
+  setup: SetupProblem[];
 }
 
-export function summarize(results: ClassResult[]): RunSummary {
+export function summarize(results: ClassResult[], setup: SetupProblem[] = []): RunSummary {
   const count = (s: ClassStatus) => results.filter((r) => r.status === s).length;
   const all = results.flatMap((r) => r.methods);
-  const gaps = new Map<string, { classes: Set<string>; methods: number; example: string }>();
-  const add = (feature: string, cls: string, example: string, methods = 1) => {
-    const g = gaps.get(feature) ?? { classes: new Set<string>(), methods: 0, example };
+  const gaps = new Map<string, { kind: Gap['kind']; classes: Set<string>; methods: number; example: string }>();
+  const add = (feature: string, cls: string, kind: Gap['kind']) => {
+    const g = gaps.get(feature) ?? { kind, classes: new Set<string>(), methods: 0, example: cls };
     g.classes.add(cls);
-    g.methods += methods;
+    g.methods++;
     gaps.set(feature, g);
   };
   for (const r of results) {
-    for (const m of r.methods) if (m.notImplemented) add(featureOf(m.notImplemented), r.className, r.className);
-    if (r.status === 'compile-error') add(`compile error: ${featureOf(r.compileProblem ?? '')}`, r.className, r.className);
+    for (const m of r.methods) if (m.notImplemented) add(featureOf(m.notImplemented), r.className, m.stoppedBy ?? 'gap');
+    if (r.status === 'compile-error') add(`compile error: ${featureOf(r.compileProblem ?? '')}`, r.className, 'compile-error');
   }
   const notImpl = all.filter((m) => m.notImplemented).length;
   return {
@@ -122,9 +118,10 @@ export function summarize(results: ClassResult[]): RunSummary {
     empty: count('empty'),
     compileErrors: count('compile-error'),
     crashed: count('crash'),
-    methods: { total: all.length, pass: all.filter((m) => m.outcome === 'Pass').length, fail: all.filter((m) => m.outcome === 'Fail').length - notImpl, notImplemented: notImpl },
+    methods: { total: all.length, pass: all.filter((m) => m.outcome === 'Pass').length, fail: all.filter((m) => m.outcome === 'Fail').length - notImpl, notImplemented: notImpl, setup: all.filter((m) => m.stoppedBy === 'setup').length },
+    setup,
     gaps: [...gaps.entries()]
-      .map(([feature, g]) => ({ feature, classes: g.classes.size, methods: g.methods, example: g.example }))
+      .map(([feature, g]) => ({ feature, kind: g.kind, classes: g.classes.size, methods: g.methods, example: g.example }))
       .sort((a, b) => b.classes - a.classes || b.methods - a.methods || a.feature.localeCompare(b.feature)),
   };
 }

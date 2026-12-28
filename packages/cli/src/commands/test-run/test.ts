@@ -2,13 +2,14 @@
 
 import pc from 'picocolors';
 import { runTests, TestRefused, type Opened, type TestEvents, type TestReport, type TestRequest } from '@napex/project/testing';
-import { header, sym } from '../../format.ts';
+import { sym } from '../../format.ts';
 import { CliError, need, UsageError, type Invocation } from '../../invocation.ts';
 import { verdictLine } from './coveragetext.ts';
 import { junitRequest } from './junit.ts';
 import { lcovText } from './lcov.ts';
 import { reportFileOf, writeReportFile } from './reportfile.ts';
-import { accessHint, classLine, methodLines, oneClassText, severalClassesText } from './testreport.ts';
+import { liveInTerminal, noLive, type Live } from './live.ts';
+import { accessHint, classLine, crashBlock, failureBlock, failureLine, isCompileError, methodLines, oneClassText, severalClassesText, verdictLines } from './testreport.ts';
 
 interface CoverageFlags {
   coverage: boolean;
@@ -65,38 +66,48 @@ const warn = (lines: Iterable<string>) => {
   for (const w of lines) console.error(` ${pc.yellow(w)}`);
 };
 
-function narrate(request: TestRequest, several: boolean): TestEvents {
-  return {
-    opened({ notes, seed, classes, workers }: Opened) {
-      if (several) console.log(header('test', `${classes} classes${workers > 1 ? `, ${workers} workers` : ''}`));
-      for (const n of notes) console.error(pc.dim(` ${n}`));
-      if (seed.files) console.error(pc.dim(` seed: ${seed.records} records from ${seed.files} files`));
-      warn(seed.warnings);
-    },
-    classDone(r) {
-      if (!several || (request.covering && r.status === 'compile-error')) return;
-      console.log(classLine(r));
-      if (request.debug || request.trace) for (const l of methodLines(r)) console.log(l);
-    },
-  };
+const SHOWN_IN_FULL = 20;
+
+interface Narration {
+  events: TestEvents;
+  fileOf: Opened['fileOf'];
 }
 
-function print(inv: Invocation, report: TestReport, several: boolean): void {
-  const options = { cwd: inv.cwd, verbose: inv.verbose };
-  if (several) {
-    for (const line of severalClassesText(report, options)) console.log(line);
-    return;
-  }
-  warn(new Set(report.classes.flatMap((r) => r.warnings ?? [])));
-  const [only] = report.classes;
-  if (only!.status === 'crash') {
-    console.error(` ${sym.fail} ${only!.error!.message}`);
-    for (const line of methodLines(only!)) console.error(line);
-    return;
-  }
-  const { out, hint } = oneClassText(report, options);
-  for (const line of out) console.log(line);
-  if (hint) console.error(hint);
+function narrate(request: TestRequest, several: boolean, cwd: string, live: Live): Narration {
+  let shown = 0;
+  const narration: Narration = {
+    fileOf: () => undefined,
+    events: {
+      opened(run) {
+        narration.fileOf = run.fileOf;
+        live.above(() => {
+          for (const n of run.notes) console.error(pc.dim(` ${n}`));
+          if (run.seed.files) console.error(pc.dim(` seed: ${run.seed.records} records from ${run.seed.files} files`));
+          warn(run.seed.warnings);
+          if (several) console.log('');
+        });
+        live.opened(run);
+      },
+      classStarted: (target) => live.started(target),
+      classDone(r) {
+        live.done(r);
+        if (!several || (request.covering && r.status === 'compile-error')) return;
+        const places = { cwd, fileOf: narration.fileOf };
+        const lines = request.debug || request.trace ? [classLine(r), ...methodLines(r)] : [];
+        if (r.status === 'crash') lines.push(crashBlock(r));
+        for (const m of r.methods) if (m.outcome === 'Fail' && !m.notImplemented && !isCompileError(m)) lines.push(request.debug || shown++ < SHOWN_IN_FULL ? failureBlock(m, places, r.className) : failureLine(m, r.className));
+        if (lines.length) live.above(() => console.log(lines.join('\n')));
+      },
+    },
+  };
+  return narration;
+}
+
+function print(inv: Invocation, report: TestReport, several: boolean, fileOf: Opened['fileOf']): void {
+  const options = { cwd: inv.cwd, verbose: inv.verbose, fileOf };
+  if (!several) warn(new Set(report.classes.flatMap((r) => r.warnings ?? [])));
+  if (!several && report.classes[0]!.status === 'crash') return console.error(`\n${crashBlock(report.classes[0]!)}`);
+  for (const line of several ? severalClassesText(report, options) : oneClassText(report, options)) console.log(line);
 }
 
 function endCoverage(inv: Invocation, { coverage }: TestReport, lcov: string | undefined): boolean {
@@ -110,22 +121,28 @@ function endCoverage(inv: Invocation, { coverage }: TestReport, lcov: string | u
 export async function testCommand(inv: Invocation): Promise<void> {
   const asked = coverageFlags(inv);
   const junit = junitRequest(inv);
+  let live = noLive;
   try {
     const request = testRequest(inv, asked);
     const several = !!request.all || !!request.covering || !!request.census || request.targets!.length > 1;
-    const report = await runTests(request, inv.json ? {} : narrate(request, several));
+    if (!inv.json) live = await liveInTerminal();
+    const narration = narrate(request, several, inv.cwd, live);
+    const report = await runTests(request, inv.json ? {} : narration.events);
+    live.stop();
     for (const { file, problem } of report.coverage?.uncounted ?? []) console.error(` ${pc.yellow(`coverage leaves out ${file}: ${problem}`)}`);
     if (inv.json) console.log(JSON.stringify(jsonOf(report), null, 2));
-    else print(inv, report, several);
+    else print(inv, report, several, narration.fileOf);
     const lcovWritten = endCoverage(inv, report, asked.lcov);
     const junitWritten = !junit || junit.write(report);
-    if (!inv.json && several) {
+    if (!inv.json) {
       const hint = accessHint(report);
       if (hint) console.error(hint);
-      warn(new Set(report.classes.flatMap((r) => r.warnings ?? [])));
+      if (several) warn(new Set(report.classes.flatMap((r) => r.warnings ?? [])));
+      console.log(verdictLines(report));
     }
     process.exitCode = report.passed && lcovWritten && junitWritten ? 0 : 1;
   } catch (err) {
+    live.stop();
     if (err instanceof UsageError) throw err;
     const { message } = err as Error;
     junit?.stopped(message);

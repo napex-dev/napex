@@ -1,7 +1,8 @@
 // The gap census report of `napex test --census` (docs/explanation/design/tests.md): the Gaps the test methods ran past, ranked by the methods they block, with missing project data apart from the platform's Gaps.
 
 import type { CensusHit, GapKind } from '@napex/apex-model';
-import { featureOf, type ClassResult } from './results.ts';
+import type { ClassResult } from './results.ts';
+import { featureOf } from './stops.ts';
 
 export interface CensusGap {
   feature: string;

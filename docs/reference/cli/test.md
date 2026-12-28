@@ -24,8 +24,32 @@ napex test --all                        # everything
 | `--jobs <n>` | Number of threads. Default: your CPU cores |
 | `--seed <dir>` | [Seed data](../configuration.md#seed-data) for `SeeAllData=true` tests |
 | `--include-packages` | With `--all`, also run the tests in namespaced `--source` folders |
-| `--verbose` | Show every method, and each failure in full |
+| `--verbose` | Show every class and method, and every Gap |
 | `--trace` | Print the [steps of every save](run.md#follow-a-save) under each method |
+
+## What it prints
+
+In a terminal, a progress bar fills up while the tests run. Failures appear as they happen, and the last line is the verdict.
+
+```console
+$ napex test --all
+
+ ✗ InvoiceServiceTest › addsVat
+   VAT is added
+   expected 125.00   got 100.00
+   force-app/main/default/classes/InvoiceServiceTest.cls:12
+
+ ✗ 1 failed · 211 passed                                    1.4 s
+```
+
+A test that stops before it can pass or fail is listed apart, by who can fix it:
+
+| Heading | What it means |
+| --- | --- |
+| **Setup** | Your project lacks something the test needs, such as a package that is not loaded. The line under it says how to fix it |
+| **Gaps** | Napex does not support something the test uses yet |
+
+Without a terminal, in CI and in a pipe, the same report comes without the progress bar.
 
 ## `--covering`
 
@@ -51,7 +75,7 @@ Of the two lines of an `Integer` increment by 1 written over two lines, the org 
 
 ## `--allow-gaps`
 
-A Gap fails the run by default, so a green run means every test passed. With this flag, a run whose only problems are Gaps exits with `0`. Failed tests still fail it.
+A Gap fails the run by default, so a green run means every test passed. With this flag, a run whose only problems are Gaps, or tests that stopped at a setup problem, exits with `0`. Failed tests still fail it.
 
 ## `--census`
 
@@ -73,9 +97,9 @@ One document, the same for one class and for many. The keys in brackets are ther
 
 | Key | What it holds |
 | --- | --- |
-| `summary` | Classes: `classes`, `passing`, `failing`, `notImplemented`, `empty`, `compileErrors`, `crashed`. `methods`: `total`, `pass`, `fail`, `notImplemented`. `gaps`: each `feature`, the `classes` and `methods` it blocks and an `example`. `ms` |
+| `summary` | Classes: `classes`, `passing`, `failing`, `notImplemented`, `empty`, `compileErrors`, `crashed`. `methods`: `total`, `pass`, `fail`, `notImplemented`, and `setup`, those of `notImplemented` that stopped at a setup problem. `gaps`: each `feature`, its `kind` (`gap`, `setup`, `compile-error`), the `classes` and `methods` it blocks and an `example`. `setup`: each `problem`, its `fix`, the `classes` and `methods` it blocks, and the class names in `stops`. `ms` |
 | `classes` | By name: `target`, `className`, `status`, `compileProblem`, `error` (`message`, `frames`), `ms` and `methods` |
-| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, and where they apply `notImplemented`, `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
+| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
 | `warnings` | What the run had to say beside the results |
 | [`covering`] | `units` asked for, and the `uncovered` ones no test class names |
 | [`census`] | `methods`, `blocked`, `gaps`, `projectData` and `compileErrors` |

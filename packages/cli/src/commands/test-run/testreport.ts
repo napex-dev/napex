@@ -1,13 +1,38 @@
-// Terminal output of a test run, written from its result: one class in full, or a line per class and what they add up to.
+// Terminal output of a test run, written from its result: each failure, what the project's setup and Napex itself lack, and one line with the verdict.
 
 import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 import pc from 'picocolors';
-import { FULL_CHECK, type CensusGap, type CensusReport, type ClassResult, type Covering, type RunCoverage, type TestReport } from '@napex/project/testing';
-import { debugBlock, header, sym, testBlock } from '../../format.ts';
+import { featureOf, FULL_CHECK, type CensusGap, type CensusReport, type ClassResult, type Covering, type MethodSummary, type Opened, type RunCoverage, type TestReport } from '@napex/project/testing';
+import { debugBlock, sym } from '../../format.ts';
 import { shownPath } from '../../shownpath.ts';
 import { coverageText } from './coveragetext.ts';
 
-const ms = (n: number) => pc.dim(n < 1000 ? `${n} ms` : `${(n / 1000).toFixed(1)} s`);
+const WIDEST = 100;
+
+export const reportWidth = (): number => Math.min((process.stdout.columns ?? WIDEST + 1) - 1, WIDEST);
+
+export const duration = (ms: number): string => (ms < 1 ? '<1 ms' : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
+
+const shownWidth = (text: string): number => stripVTControlCharacters(text).length;
+
+export const ends = (left: string, right: string, width: number): string => left + ' '.repeat(Math.max(2, width - shownWidth(left) - shownWidth(right))) + right;
+
+const number = (n: number): string => n.toLocaleString('en-US');
+const counted = (n: number, one: string, many = `${one}s`): string => `${number(n)} ${n === 1 ? one : many}`;
+
+function wrapped(text: string, indent: string, paint: (line: string) => string = (line) => line): string[] {
+  const room = process.stdout.isTTY ? reportWidth() - indent.length : Infinity;
+  return text.split('\n').flatMap((line) => {
+    const lines = [''];
+    for (const word of line.split(' ')) {
+      const last = lines.at(-1)!;
+      if (last && last.length + 1 + word.length > room) lines.push(word);
+      else lines[lines.length - 1] = last ? `${last} ${word}` : word;
+    }
+    return lines;
+  }).map((line) => (line ? indent + paint(line) : ''));
+}
 
 const ACCESS_DENIED = /Access to entity '|fields being inaccessible|insufficient access rights on object/;
 
@@ -16,77 +41,193 @@ export function accessHint({ classes }: Pick<TestReport, 'classes'>): string | u
   return pc.yellow(` A test failed for lack of access. The running user holds only the permissions it is given: assign the permission sets the tests need with --assign-perms <set,set> or --assign-psg <group>, or wrap the code in System.runAs.`);
 }
 
-const tally = (pass: number, fail: number, gaps: number) => [pc.green(`${pass} pass`), fail ? pc.red(`${fail} fail`) : pc.dim('0 fail'), gaps ? pc.yellow(`${gaps} not implemented`) : pc.dim('0 not implemented')].join(pc.dim(' · '));
+export interface Places {
+  cwd: string;
+  fileOf: Opened['fileOf'];
+}
 
-function countsOf(r: ClassResult): [pass: number, fail: number, gaps: number] {
-  const failed = r.methods.filter((m) => m.outcome === 'Fail').length;
-  const gaps = r.methods.filter((m) => m.notImplemented).length;
-  return [r.methods.length - failed, failed - gaps, gaps];
+const linkOf = (place: string): string => pc.cyan(place);
+
+function stackLines(trace: string | null, { cwd, fileOf }: Places): string[] {
+  return (trace ?? '').split('\n').filter(Boolean).map((frame, i) => {
+    const [, kind, unit, line] = /^(Class|Trigger)\.(.+?): line (\d+), column \d+$/.exec(frame) ?? [];
+    const file = unit && fileOf(unit, kind === 'Trigger' ? 'trigger' : 'class');
+    const place = file ? `${shownPath(cwd, file)}:${line}` : frame;
+    return `   ${i ? pc.dim(place) : linkOf(place)}`;
+  });
+}
+
+function comparison(message: string): { text: string; expected?: string; actual?: string } {
+  const text = message.replace(/^System\.AssertException: Assertion Failed(?:: )?/, '') || 'Assertion failed';
+  const parts = text.split(/(?:: |^)Expected: /);
+  const values = parts.at(-1)!.split(', Actual: ');
+  if (parts.length !== 2 || values.length !== 2) return { text };
+  return { text: parts[0] || 'Assertion failed', expected: values[0]!, actual: values[1]! };
+}
+
+function comparisonLines(expected: string, actual: string): string[] {
+  if (!/\n/.test(expected + actual) && expected.length + actual.length < 60) return [`   ${pc.dim('expected')} ${pc.green(expected)}   ${pc.dim('got')} ${pc.red(actual)}`];
+  return [`   ${pc.dim('expected')}`, ...wrapped(expected, '     ', pc.green), `   ${pc.dim('got')}`, ...wrapped(actual, '     ', pc.red)];
+}
+
+const COMPILE_ERROR = /^compile error: /;
+
+export const isCompileError = (m: MethodSummary): boolean => COMPILE_ERROR.test(m.message ?? '');
+
+export function failureBlock(m: MethodSummary, places: Places, className?: string): string {
+  const message = m.message ?? '';
+  const place = isCompileError(m) ? placeIn(message, places.cwd) : undefined;
+  const { text, expected, actual } = comparison(place ? withoutPlace(message) : message);
+  return [
+    ` ${sym.fail} ${className ? `${pc.bold(className)} ${pc.dim('›')} ${m.name}` : pc.bold(m.name)}`,
+    ...wrapped(text, '   '),
+    ...(expected === undefined ? [] : comparisonLines(expected, actual!)),
+    ...(place ? [`   ${linkOf(place)}`] : []),
+    ...stackLines(m.stackTrace, places),
+    '',
+  ].join('\n');
+}
+
+export function crashBlock(r: ClassResult): string {
+  return [` ${sym.fail} ${pc.bold(r.className)}`, ...wrapped(r.error?.message ?? 'crashed', '   ', pc.red), ...(r.error?.frames ?? []).map((f) => `   ${pc.dim(f)}`), ''].join('\n');
+}
+
+export function failureLine(m: MethodSummary, className: string): string {
+  return ` ${sym.fail} ${pc.bold(className)} ${pc.dim('›')} ${m.name}  ${pc.dim((m.message ?? '').split('\n')[0]!)}`;
+}
+
+const placeIn = (message: string, cwd: string): string | undefined => {
+  const [, file, line] = /\(((?:\/|[A-Za-z]:)[^()]*?):(\d+)(?::\d+)?\)\s*$/.exec(message) ?? [];
+  return file && `${shownPath(cwd, file)}:${line}`;
+};
+
+const withoutPlace = (message: string): string => message.replace(/\s*\([^()]*\)\s*$/, '');
+
+function stopBlock(m: MethodSummary, cwd: string): string {
+  const place = placeIn(m.notImplemented!, cwd);
+  const why = m.stoppedBy === 'setup' ? 'Your project lacks something this test needs' : 'Napex does not support this yet';
+  return [` ${sym.todo} ${pc.bold(m.name)}`, `   ${pc.yellow(why)}`, ...wrapped(featureOf(m.notImplemented!), '   '), ...(place ? [`   ${linkOf(place)}`] : []), ''].join('\n');
+}
+
+export interface Tally {
+  passed: number;
+  failed: number;
+  gaps: number;
+  setup: number;
+  notCompiled: number;
+  crashed: number;
+  empty: number;
+}
+
+export function tallyOf(classes: readonly ClassResult[]): Tally {
+  const status = (s: ClassResult['status']) => classes.filter((r) => r.status === s).length;
+  const methods = classes.flatMap((r) => r.methods);
+  const stopped = methods.filter((m) => m.notImplemented);
+  const setup = stopped.filter((m) => m.stoppedBy === 'setup').length;
+  const passed = methods.filter((m) => m.outcome === 'Pass').length;
+  return { passed, failed: methods.length - passed - stopped.length, gaps: stopped.length - setup, setup, notCompiled: status('compile-error'), crashed: status('crash'), empty: status('empty') };
+}
+
+export function countsLine(t: Tally): string {
+  const bad = [
+    t.failed && pc.red(pc.bold(`${number(t.failed)} failed`)),
+    t.notCompiled && pc.red(pc.bold(`${counted(t.notCompiled, 'class', 'classes')} did not compile`)),
+    t.crashed && pc.red(pc.bold(`${counted(t.crashed, 'class', 'classes')} did not run`)),
+  ].filter((part) => part !== 0);
+  const stops = [t.setup && pc.yellow(counted(t.setup, 'setup problem')), t.gaps && pc.yellow(counted(t.gaps, 'gap'))].filter((part) => part !== 0);
+  const passed = pc.green(`${number(t.passed)} passed`);
+  const empty = t.empty ? [pc.dim(`${counted(t.empty, 'class', 'classes')} without tests`)] : [];
+  return [...bad, ...(bad.length ? [passed, ...stops] : [...stops, passed]), ...empty].join(pc.dim(' · '));
+}
+
+export function verdictLines({ classes, passed, summary }: Pick<TestReport, 'classes' | 'passed' | 'summary'>): string {
+  const t = tallyOf(classes);
+  const stops = t.gaps + t.setup;
+  const clean = passed && !stops;
+  const onlyStops = stops && !t.failed && !t.notCompiled && !t.crashed && !t.empty;
+  const words = clean ? pc.green(pc.bold(t.passed === 1 ? '1 test passed' : `All ${number(t.passed)} tests passed`)) : classes.length ? countsLine(t) : 'No tests ran';
+  const width = reportWidth();
+  return [` ${pc.dim('─'.repeat(width - 2))}`, ends(` ${passed ? sym.pass : onlyStops ? sym.todo : sym.fail} ${words}`, `${pc.bold(duration(summary.ms))} `, width)].join('\n');
 }
 
 export function classLine(r: ClassResult): string {
   const symbol = { pass: sym.pass, fail: sym.fail, 'compile-error': sym.fail, crash: sym.fail, 'not-implemented': sym.todo, empty: sym.none }[r.status];
-  const detail =
-    r.status === 'crash'
-      ? pc.red(`crashed: ${r.error?.message ?? ''}`)
-      : r.status === 'compile-error'
-        ? pc.red(`compile error: ${r.compileProblem ?? ''}`)
-        : r.status === 'empty'
-          ? pc.dim('no test methods')
-          : tally(...countsOf(r));
-  return ` ${symbol} ${r.className}  ${detail}  ${ms(r.ms)}`;
+  const detail = r.status === 'empty' ? pc.dim('no test methods') : r.status === 'compile-error' ? pc.red('did not compile') : r.status === 'crash' ? pc.red('did not run') : countsLine(tallyOf([r]));
+  return ` ${symbol} ${r.className}  ${detail}  ${pc.dim(duration(r.ms))}`;
 }
 
 export function methodLines(r: ClassResult): string[] {
-  const out = r.methods.flatMap((m) => {
+  return r.methods.flatMap((m) => {
     const trace = m.debug?.filter((d) => d.level === 'TRACE') ?? [];
-    return [
-      ...(m.outcome === 'Fail' ? [`     ${m.notImplemented ? sym.todo : sym.fail} ${m.name}  ${pc.dim(m.notImplemented ?? m.message ?? '')}`] : trace.length ? [`     ${sym.pass} ${m.name}`] : []),
-      ...(trace.length ? [debugBlock(trace, '        ')] : []),
-    ];
+    const line = `     ${m.outcome === 'Pass' ? sym.pass : m.notImplemented ? sym.todo : sym.fail} ${m.name}  ${pc.dim(m.notImplemented ? featureOf(m.notImplemented) : duration(m.ms))}`;
+    return [line, ...(trace.length ? [debugBlock(trace, '        ')] : [])];
   });
-  if (r.error) out.push(...r.error.frames.map((f) => `     ${pc.dim(f)}`));
-  return out;
 }
 
 function coverageBlock(coverage: RunCoverage, { cwd, verbose }: { cwd: string; verbose: boolean }): string {
   return coverageText(coverage, { verbose, columns: process.stdout.columns, pathOf: (file) => shownPath(cwd, join(coverage.base, file)) });
 }
 
-export interface TextOptions {
-  cwd: string;
+export interface TextOptions extends Places {
   verbose: boolean;
 }
 
-export function oneClassText({ classes: [r], summary, seedRecords, coverage }: TestReport, options: TextOptions): { out: string[]; hint?: string } {
-  const out = [header('test', `${r!.className}  ${r!.methods.length} methods`)];
-  if (r!.status === 'compile-error') out.push(` ${sym.fail} ${pc.red('compile error')} ${pc.dim(r!.compileProblem ?? '')}`);
-  for (const m of r!.methods) {
-    out.push(testBlock([m], ' '));
-    if (m.debug) out.push(debugBlock(m.debug, '      '));
+export function oneClassText({ classes: [r], seedRecords, coverage }: TestReport, options: TextOptions): string[] {
+  const { methods, className, status, compileProblem } = r!;
+  const debugOf = (m: MethodSummary) => (m.debug ? [debugBlock(m.debug, '      ')] : []);
+  const passed = methods.filter((m) => m.outcome === 'Pass');
+  const out = ['', ` ${pc.bold(className)}`, ''];
+  for (const m of passed) out.push(ends(` ${sym.pass} ${m.name}`, `${pc.dim(duration(m.ms))} `, reportWidth()), ...debugOf(m));
+  if (passed.length) out.push('');
+  if (status === 'empty') out.push(` ${pc.dim('This class has no test methods.')}`, '');
+  for (const m of methods.filter((x) => x.outcome === 'Fail')) out.push(m.notImplemented ? stopBlock(m, options.cwd) : failureBlock(m, options), ...debugOf(m));
+  if (!seedRecords && methods.some((m) => m.seeAllData)) {
+    out.push(...wrapped("SeeAllData=true tests ran against an empty org. To give them the org's data, export it as <SObject>.csv files and pass --seed <dir>.", ' ', pc.yellow), '');
   }
-  out.push(`\n ${tally(...countsOf(r!))}  ${pc.dim(`${summary.ms} ms`)}`);
-  const hint = accessHint({ classes: [r!] });
-  if (!seedRecords && r!.methods.some((m) => m.seeAllData)) {
-    out.push(pc.yellow(`\n SeeAllData=true tests ran against an empty org. To give them the org's data, export it as <SObject>.csv files and pass --seed <dir>.`));
-  }
-  if (coverage) out.push(`\n${coverageBlock(coverage, options)}`);
-  return { out, hint };
+  return [...out, ...(compileProblem === null ? [] : compileErrorLines([r!], options, [])), ...(coverage ? [coverageBlock(coverage, options), ''] : [])];
 }
 
-function summaryBlock({ summary: s }: TestReport, gaps: TestReport['summary']['gaps'], top = 15): string {
-  const lines = [
-    '',
-    ` ${pc.bold(`${s.passing}/${s.classes} classes fully passing`)}` +
-      pc.dim(` · ${s.failing} failing · ${s.notImplemented} blocked by gaps · ${s.empty} without tests · ${s.compileErrors} compile errors · ${s.crashed} crashed`),
-    ` methods: ${tally(s.methods.pass, s.methods.fail, s.methods.notImplemented)}  ${ms(s.ms)}`,
-  ];
-  if (gaps.length) {
-    lines.push('', ` ${pc.bold('top gaps')} ${pc.dim('(classes blocked · methods)')}`);
-    for (const g of gaps.slice(0, top)) lines.push(`  ${String(g.classes).padStart(4)} ${pc.dim(String(g.methods).padStart(5))}  ${g.feature}`);
-    if (gaps.length > top) lines.push(pc.dim(`  ... ${gaps.length - top} more (--json)`));
+const NAMES_SHOWN = 8;
+
+const namesOf = (names: string[], all: boolean): string => (all || names.length <= NAMES_SHOWN ? names.join(', ') : `${names.slice(0, NAMES_SHOWN).join(', ')} and ${names.length - NAMES_SHOWN} more`);
+
+function compileErrorLines(results: readonly ClassResult[], { cwd, verbose }: TextOptions, explained: readonly string[]): string[] {
+  const stopped = new Map<string, string[]>();
+  for (const r of results) {
+    if (explained.includes(r.className)) continue;
+    const problems = r.status === 'compile-error' ? [r.compileProblem ?? ''] : r.methods.filter(isCompileError).map((m) => m.message!.replace(COMPILE_ERROR, ''));
+    for (const problem of new Set(problems)) stopped.set(problem, [...(stopped.get(problem) ?? []), r.className]);
   }
-  return lines.join('\n');
+  const blocks = [...stopped].sort(([, a], [, b]) => b.length - a.length);
+  return blocks.flatMap(([problem, names]) => {
+    const place = placeIn(problem, cwd);
+    return [` ${sym.fail} ${pc.bold('Compile error')}`, ...wrapped(place ? withoutPlace(problem) : problem, '   ', pc.red), ...(place ? [`   ${linkOf(place)}`] : []), ...wrapped(`stops ${counted(names.length, 'test class', 'test classes')}: ${namesOf(names, verbose)}`, '   ', pc.dim), ''];
+  });
+}
+
+const TOP = 5;
+
+function setupLines({ summary: { setup } }: TestReport, { verbose }: TextOptions): string[] {
+  if (!setup.length) return [];
+  const shown = setup.slice(0, verbose ? undefined : TOP);
+  return [
+    ` ${pc.bold('Setup')}  ${pc.dim('your project lacks something these tests need')}`,
+    ...shown.flatMap(({ problem, fix, stops }) => [...wrapped(problem, '   ', pc.yellow), ...wrapped(`Fix: ${fix}`, '   '), ...wrapped(`stops ${counted(stops.length, 'test class', 'test classes')}: ${namesOf(stops, verbose)}`, '   ', pc.dim), '']),
+    ...(setup.length > shown.length ? [pc.dim(`   ${setup.length - shown.length} more with --verbose`), ''] : []),
+  ];
+}
+
+function gapLines({ summary }: TestReport, { verbose }: TextOptions): string[] {
+  const gaps = summary.gaps.filter((g) => g.kind === 'gap').sort((a, b) => b.methods - a.methods);
+  if (!gaps.length) return [];
+  const shown = gaps.slice(0, verbose ? undefined : TOP);
+  const width = String(shown[0]!.methods).length;
+  return [
+    ` ${pc.bold('Gaps')}  ${pc.dim('Napex does not support these yet')}`,
+    ...shown.map((g) => `   ${pc.yellow(counted(g.methods, 'test').padStart(width + 6))}  ${g.feature}  ${pc.dim(g.classes === 1 ? g.example : `${g.example} and ${g.classes - 1} more`)}`),
+    ...(gaps.length > shown.length ? [pc.dim(`   ${gaps.length - shown.length} more with --verbose`)] : []),
+    '',
+  ];
 }
 
 const placeOf = (at: string): string => at.replace(/^.*\//, '');
@@ -110,19 +251,6 @@ function censusText(report: CensusReport, top = 25): string {
   return out.join('\n');
 }
 
-function compileErrorLines(results: ClassResult[]): string[] {
-  const stopped = new Map<string, string[]>();
-  for (const r of results) {
-    if (r.status !== 'compile-error') continue;
-    const problem = r.compileProblem ?? '';
-    stopped.set(problem, [...(stopped.get(problem) ?? []), r.className]);
-  }
-  return [...stopped].flatMap(([problem, names]) => [
-    ` ${sym.fail} ${pc.red(`compile error: ${problem}`)}`,
-    pc.dim(`     stops ${names.length} test class${names.length === 1 ? '' : 'es'}: ${names.join(', ')}`),
-  ]);
-}
-
 function coveringNote({ units, uncovered }: Covering): string {
   const covered = units.filter((u) => !uncovered.includes(u));
   return [
@@ -132,12 +260,12 @@ function coveringNote({ units, uncovered }: Covering): string {
 }
 
 export function severalClassesText(report: TestReport, options: TextOptions): string[] {
-  const { covering, census, coverage, classes } = report;
-  const gaps = covering ? report.summary.gaps.filter((g) => !g.feature.startsWith('compile error: ')) : report.summary.gaps;
+  const { covering, census, coverage, classes, summary } = report;
   return [
-    ...(covering ? compileErrorLines(classes) : []),
-    summaryBlock(report, gaps) + (census ? `\n\n${censusText(census)}` : ''),
-    ...(coverage ? [`\n${coverageBlock(coverage, options)}`] : []),
-    ...(covering ? [`\n${coveringNote(covering)}`] : []),
+    ...compileErrorLines(classes, options, summary.setup.flatMap((s) => s.stops)),
+    ...setupLines(report, options),
+    ...(census ? [censusText(census), ''] : gapLines(report, options)),
+    ...(coverage ? [coverageBlock(coverage, options), ''] : []),
+    ...(covering ? [coveringNote(covering), ''] : []),
   ];
 }

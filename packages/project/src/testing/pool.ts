@@ -25,7 +25,7 @@ function takeSlot(): (() => void) | undefined {
 export const defaultJobs = () => Math.max(1, Math.min(Math.ceil(availableParallelism() / 2), Math.floor(totalmem() / 2 / (WORKER_HEAP_MB * 1024 * 1024))));
 
 export interface WorkerPool {
-  run(targets: string[], onResult: (r: ClassResult) => void): Promise<ClassResult[]>;
+  run(targets: string[], onResult: (r: ClassResult) => void, onStart?: (target: string) => void): Promise<ClassResult[]>;
   close(): void;
 }
 
@@ -42,6 +42,7 @@ const crash = (target: string, message: string): ClassResult => ({
 export function startPool(opts: SessionOptions, size: number, slot: () => (() => void) | undefined = takeSlot): WorkerPool {
   let queue: string[] | undefined;
   let record: (r: ClassResult) => void = () => {};
+  let started: (target: string) => void = () => {};
   let failure: Error | undefined;
   let live = 0;
   let settle: { resolve: () => void; reject: (e: Error) => void } | undefined;
@@ -55,7 +56,7 @@ export function startPool(opts: SessionOptions, size: number, slot: () => (() =>
     settle?.reject(failure);
   };
 
-  const spawn = (release: () => void = () => {}) => {
+  const spawn = (release: () => void = () => {}, fromTheQuickEnd = false) => {
     const w = new Worker(new URL(`./worker${extname(import.meta.url)}`, import.meta.url), {
       workerData: opts,
       resourceLimits: { stackSizeMb: 256, maxOldGenerationSizeMb: WORKER_HEAP_MB },
@@ -67,10 +68,13 @@ export function startPool(opts: SessionOptions, size: number, slot: () => (() =>
     starting.add(w);
     const next = () => {
       if (!queue) return void waiting.push(next);
-      current = queue.shift();
+      current = fromTheQuickEnd ? queue.pop() : queue.shift();
       if (current === undefined) {
         for (const other of new Set([w, ...starting])) void other.terminate();
-      } else w.postMessage(current);
+      } else {
+        started(current);
+        w.postMessage(current);
+      }
     };
     w.on('message', (m: { ready: true } | { error: string } | { result: ClassResult }) => {
       if ('ready' in m) {
@@ -94,7 +98,7 @@ export function startPool(opts: SessionOptions, size: number, slot: () => (() =>
       if (current !== undefined) {
         record(crash(current, reason));
         current = undefined;
-        if (queue?.length) return spawn(release);
+        if (queue?.length) return spawn(release, fromTheQuickEnd);
       } else if (!ready && (!queue || queue.length)) fail(new Error(reason));
       release();
       if (live === 0) settle?.resolve();
@@ -113,15 +117,16 @@ export function startPool(opts: SessionOptions, size: number, slot: () => (() =>
   };
   const grow = (): boolean => {
     const release = live < size ? slot() : undefined;
-    if (release) spawn(release);
+    if (release) spawn(release, all.size === 0);
     return !!release;
   };
   while (grow());
-  if (live === 0) spawn();
+  if (live === 0) spawn(undefined, true);
 
   return {
-    async run(targets, onResult) {
+    async run(targets, onResult, onStart = () => {}) {
       const results: ClassResult[] = [];
+      started = onStart;
       record = (r) => {
         results.push(r);
         onResult(r);
@@ -149,6 +154,7 @@ export async function runTargets(
   onResult: (r: ClassResult) => void,
   session?: Session,
   pool?: WorkerPool,
+  onStart: (target: string) => void = () => {},
 ): Promise<ClassResult[]> {
   const workers = Math.min(jobs, targets.length);
   if (workers <= 1) {
@@ -156,11 +162,12 @@ export async function runTargets(
     const results: ClassResult[] = [];
     const s = session ?? openSession(opts);
     for (const t of targets) {
+      onStart(t);
       const r = s.run(t);
       results.push(r);
       onResult(r);
     }
     return results;
   }
-  return (pool ?? startPool(opts, workers)).run(targets, onResult);
+  return (pool ?? startPool(opts, workers)).run(targets, onResult, onStart);
 }

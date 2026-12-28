@@ -11,25 +11,27 @@ if (!project) {
   process.exit(2);
 }
 
+const CLASS = /^ [✓✗◆○] (\w[\w.]*)  (.+)  (\S+ m?s)$/;
+const VERDICT = /^ [✓✗◆] (?:All )?[\d,]+ .*$/;
+const countIn = (text, what) => Number(text.match(new RegExp(`([\\d,]+) ${what}`))?.[1].replaceAll(",", "") ?? 0);
+
 function record() {
   return new Promise((done, failed) => {
     const lines = [];
     const start = performance.now();
     let rest = "";
-    const run = spawn(join(root, "bin/napex"), ["test", "--all"], { cwd: project });
+    const run = spawn(join(root, "bin/napex"), ["test", "--all", "--verbose"], { cwd: project });
     run.stdout.setEncoding("utf8").on("data", (chunk) => {
       const parts = (rest + chunk).split("\n");
       rest = parts.pop();
-      for (const text of parts) lines.push({ at: performance.now() - start, text });
+      for (const text of parts.filter((part) => CLASS.test(part) || VERDICT.test(part))) lines.push({ at: performance.now() - start, text });
     });
-    run.on("error", failed).on("close", () => (lines.some((line) => line.text.startsWith(" methods:")) ? done(lines) : failed(new Error("napex test printed no summary"))));
+    run.on("error", failed).on("close", () => (lines.some((line) => VERDICT.test(line.text)) ? done(lines) : failed(new Error("napex test printed no summary"))));
   });
 }
 
 await record();
 const lines = await record();
-const found = lines.findIndex((line) => line.text.startsWith(" top gaps"));
-if (found > 0) lines.splice(found);
 
 const COMMAND = "napex test --all";
 const ROWS = 17, LINE = 23, SIZE = 14, WIDTH = 860, BAR = 44, PAD = 24;
@@ -46,8 +48,6 @@ function paint(text) {
     const kind = { "✓": "ok", "✗": "bad", "◆": "gap", "○": "mute" }[mark[2]];
     return ` <tspan class="${kind}">${mark[2]}</tspan>${mark[2] === "○" ? `<tspan class="mute">${escape(mark[3])}</tspan>` : escape(mark[3])}<tspan class="mute">${escape(mark[4])}</tspan>`;
   }
-  const summary = text.match(/^( methods: )(\d+ pass)(.*?)(  [\d.]+ m?s)$/);
-  if (summary) return `${summary[1]}<tspan class="ok">${summary[2]}</tspan><tspan class="mute">${summary[3]}</tspan><tspan class="strong">${summary[4]}</tspan>`;
   return `<tspan class="mute">${escape(text)}</tspan>`;
 }
 
@@ -69,7 +69,7 @@ const typed = [...COMMAND].map((c, i) => {
   return `<tspan class="l c${i}">${c}</tspan>`;
 });
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="A terminal runs napex test --all on ${basename(project)}:${escape(lines.findLast((l) => l.text.startsWith(" methods:")).text.replace(" methods:", ""))}">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="A terminal runs napex test --all on ${basename(project)}: ${escape(lines.findLast((l) => VERDICT.test(l.text)).text.replace(/^ \S/, "").trim().replace(/ {2,}/, "  "))}">
 <style>
 text{font:${SIZE}px ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;fill:#F6F6F2;white-space:pre}
 .title{font:500 13px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;fill:#A3A499}
@@ -97,8 +97,9 @@ writeFileSync(out, svg);
 console.log(`${out}  ${(svg.length / 1024).toFixed(1)} KB, ${(total / 1000).toFixed(1)} s a loop`);
 
 const classes = lines.flatMap(({ at, text }) => {
-  const line = text.match(/^ [✓✗◆] (\S+)  (\d+) pass · (\d+) fail · (\d+) not implemented  (.+)$/);
-  return line ? [[Math.round(at), line[1], +line[2], +line[3], +line[4], line[5]]] : [];
+  const [, name, counts, took] = text.match(CLASS) ?? [];
+  const row = name && [countIn(counts, "passed"), countIn(counts, "failed"), countIn(counts, "gap") + countIn(counts, "setup")];
+  return row?.some(Boolean) ? [[Math.round(at), name, ...row, took]] : [];
 });
 const data = join(root, "website/src/data/run.json");
 mkdirSync(dirname(data), { recursive: true });

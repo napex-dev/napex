@@ -18,6 +18,6 @@ export function typeOfId(schema: KeyPrefixes, id: string): string {
   const prefix = id.slice(0, 3);
   const named = Object.hasOwn(RECORDED, prefix) ? RECORDED[prefix] : schema.sobjectByKeyPrefix(prefix)?.name;
   if (named === null) throw new ApexException('System.SObjectException', `Cannot locate Apex Type for ID: ${id.length === 15 ? id + idSuffix(id) : id}`);
-  if (named === undefined) throw new NotImplementedError(`getSObjectType() of the Id ${id}, whose key prefix the schema does not list`, schema.loc, 'project-data');
+  if (named === undefined) throw new NotImplementedError(`getSObjectType() of the Id ${id}, whose key prefix the schema does not list`, schema.loc, /^\d/.test(prefix) ? 'platform' : 'project-data');
   return named;
 }

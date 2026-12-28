@@ -15,11 +15,11 @@ const napex = join(root, "bin/napex");
 
 function run(cwd) {
   const start = performance.now();
-  const { stdout } = spawnSync(napex, ["test", "--all"], { cwd, encoding: "utf8", maxBuffer: 1 << 28 });
+  const { stdout } = spawnSync(napex, ["test", "--all", "--json"], { cwd, encoding: "utf8", maxBuffer: 1 << 28 });
   const ms = Math.round(performance.now() - start);
-  const counts = stdout.match(/^ methods: (\d+) pass · (\d+) fail · (\d+) not implemented/m);
-  if (!counts) throw new Error(`${cwd}: napex test printed no summary\n${stdout.slice(-500)}`);
-  return { ms, pass: +counts[1], fail: +counts[2], gaps: +counts[3] };
+  const { summary, error } = JSON.parse(stdout);
+  if (!summary) throw new Error(`${cwd}: ${error}`);
+  return { ms, pass: summary.methods.pass, fail: summary.methods.fail, gaps: summary.methods.notImplemented };
 }
 
 const projects = readdirSync(folder).filter((name) => existsSync(join(folder, name, "sfdx-project.json"))).map((name) => {

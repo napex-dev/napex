@@ -6,6 +6,8 @@ export interface SourceLoc {
 
 export type GapKind = 'platform' | 'project-data';
 
+export const lackingIn = (name: string | undefined): GapKind => (name?.includes('__') ? 'project-data' : 'platform');
+
 export class NotImplementedError extends Error {
   readonly feature: string;
   readonly kind: GapKind;

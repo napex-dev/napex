@@ -63,6 +63,10 @@ _Avoid_: benchmark, sample test
 A language feature or library member the runtime cannot run yet. Running one stops with `not implemented: <feature>`.
 _Avoid_: missing feature, TODO
 
+**Setup problem**:
+Something a test needs that its project lacks, such as a package that is not loaded. The project's owner can fix it, so it counts apart from a Gap.
+_Avoid_: config error, missing data
+
 **Shortcut**:
 Code known to give a wrong or incomplete answer. A code fix settles it, not a recording.
 _Avoid_: excuse, hack, workaround

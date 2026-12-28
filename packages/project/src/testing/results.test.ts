@@ -5,8 +5,9 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import * as runtime from '@napex/apex-interpreter';
 import { isTestClass } from '../run/index.ts';
 import { runTargets } from './pool.ts';
-import { featureOf, summarize, type ClassResult } from './results.ts';
+import { summarize, type ClassResult } from './results.ts';
 import { openSession } from './session.ts';
+import { featureOf } from './stops.ts';
 
 vi.mock('@napex/apex-interpreter', async (original) => ({ ...(await original<typeof import('@napex/apex-interpreter')>()), runtimeFactory: vi.fn((await original<typeof import('@napex/apex-interpreter')>()).runtimeFactory) }));
 

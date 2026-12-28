@@ -47,7 +47,7 @@ function answerBlock({ status, body }: UiAnswer, indent = '   '): string {
   return `${indent}${status < 300 ? sym.pass : sym.fail} ${status}  ${pc.dim(text.length > 300 ? `${text.slice(0, 300)}…` : text)}`;
 }
 
-export function testBlock(methods: TestMethodResult[], indent = '   '): string {
+function testBlock(methods: TestMethodResult[], indent = '   '): string {
   return methods
     .map((m) => {
       const time = m.ms === undefined ? '' : `  ${ms(m.ms)}`;

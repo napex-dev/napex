@@ -6,7 +6,7 @@ Test classes run in this process or on worker threads, and results must match a 
 
 ## Decision
 
-Every class gets a runtime built from nothing; only read-only inputs such as the check cache and resolved flags are shared. The default worker count follows the time the classes took last time, bounded by half the cores and by memory. All runs on a machine share one worker slot for every two cores, and each run always gets one worker, workers start before the classes are known where that pays, and the slowest classes go first using times kept in the user cache.
+Every class gets a runtime built from nothing; only read-only inputs such as the check cache and resolved flags are shared. The default worker count follows the time the classes took last time, bounded by half the cores and by memory. All runs on a machine share one worker slot for every two cores, and each run always gets one worker, workers start before the classes are known where that pays, and the slowest classes go first using times kept in the user cache, except on one worker, which starts at the quick end.
 
 ## Consequences
 
@@ -21,6 +21,7 @@ State of one run must not be kept in anything shared. Timing files are a hint on
 - `packages/project/src/testing/pool.ts`, `defaultJobs`: A worker for every two cores: each brings garbage-collection and compiler threads of its own, and past that the workers only slow each other (measured: 6 and 8 workers finish together on 12 cores, 12 later). No more than fit in half the machine's memory with full heaps.
 - `packages/project/src/testing/pool.ts`, `SLOTS`: Agents run `napex test` in several worktrees at once, and each run alone took half the cores and up to 4 GB. A slot is a machine lock, so the system takes it back from a run that dies. A run that finds none free works on one worker without a slot, so no run waits, and takes a slot that comes free while classes are left.
 - `packages/project/src/testing/pool.ts`, `takeSlot`: A machine whose lock folder cannot be written has no shared count.
+- `packages/project/src/testing/pool.ts`, `fromTheQuickEnd`: With every worker on the slowest classes, a run shows nothing for its first seconds. One worker from the other end shows results early and costs nothing (measured on NPSP: first result after 1.2 s instead of 3.3 s, and 12.0 s in total either way).
 - `packages/project/src/testing/pool.ts`, `starting`: A worker still opening the project when the last class is given out has nothing to run, and the run would wait for it.
 - `packages/project/src/testing/times.ts`, `MS_FOR_A_WORKER`: A worker opens the project and compiles Napex again, so for a short run it costs more than it saves (measured: NebulaLogger takes 1.8 s on 4 workers and on 6, for 11 and 14 seconds of CPU, and 2.5 s on 2).
 - `packages/project/src/testing/pool.ts`, `crash.className`: The raw target: a namespaced `ns.Class` is not `Class.method`, and parseTarget cannot tell without the project.

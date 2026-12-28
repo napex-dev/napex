@@ -26,7 +26,7 @@ interface Suite {
 }
 
 function methodProblem(m: MethodSummary, allowGaps: boolean): Problem | undefined {
-  if (m.notImplemented) return { element: allowGaps ? 'skipped' : 'error', message: m.notImplemented, type: 'Gap' };
+  if (m.notImplemented) return { element: allowGaps ? 'skipped' : 'error', message: m.notImplemented, type: m.stoppedBy === 'setup' ? 'Setup' : 'Gap' };
   if (m.outcome === 'Pass') return undefined;
   const message = m.message ?? '';
   return { element: 'failure', message, type: /^([\w.]+): /.exec(message)?.[1], trace: m.stackTrace };

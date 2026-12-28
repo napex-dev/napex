@@ -21,6 +21,11 @@ export function workersWorthwhile(base: string, targets: string[] | 'all', most:
   return expected ? Math.max(1, Math.min(most, Math.ceil(expected / MS_FOR_A_WORKER))) : most;
 }
 
+export const expectedTimes = (base: string, targets: string[]): (number | undefined)[] => {
+  const times = readTimes(base);
+  return targets.map((t) => times[t]);
+};
+
 export function slowestFirst(base: string, targets: string[]): string[] {
   const times = readTimes(base);
   return targets.map((t, i) => ({ t, i, ms: times[t] ?? Infinity })).sort((a, b) => b.ms - a.ms || a.i - b.i).map((x) => x.t);

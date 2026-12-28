@@ -30,6 +30,14 @@ The selection is partial and says so. Selecting nothing exits `1`. The classes a
 
 There is no watch mode: an agent needs a command that ends with an answer.
 
+## A stop is the project's or Napex's
+
+A test that stops before it can pass or fail counts by who can fix it. The kind its Gap was raised with decides, never the wording: `project-data` is a setup problem, and `platform` is a Gap. What the shipped standard schema lacks is Napex's, so only a name with `__` makes a missing describe the project's.
+
+A package that is not loaded shows as compile errors in hundreds of test classes. They become one setup problem that names every package the code uses and the project does not load. Only names in code count, not those in comments or text.
+
+The report prints failures while the run goes on. The live area is drawn only in a terminal, and what it showed is gone when the run ends, so a log holds the report alone.
+
 ## The census is a report, not a verdict
 
 A run stops a method at its first Gap, so fixing one only moves the stop. `--census` carries on with neutral values and ranks every Gap it meets. A method that ran past a Gap went on with assumed values, so it is never a pass, and the exit code is that of the same run without the flag. Missing project data is listed apart from the platform's Gaps, because the fix is on the project's side.

@@ -5,7 +5,7 @@ import { describedDefault } from '@napex/org/formulas';
 import { noteReferenced, displayTypeName, soapTypeName, filterableType, sortableType, groupableType, isCustomField, isCalculatedField, fieldLength, relationshipOrder } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { identityMethods } from './describe-identity.ts';
-import { NotImplementedError, boolean, defineNativeClasses, findField, integer, ref, sobjectFieldValue, sobjectTypeValue, string, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { lackingIn, NotImplementedError, boolean, defineNativeClasses, findField, integer, ref, sobjectFieldValue, sobjectTypeValue, string, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
 import { accessView, takesFieldPermissions, undescribed, unseen } from '@napex/org/access';
 import { readAsProperties } from './describe-properties.ts';
@@ -26,7 +26,7 @@ const entryOf = (self: Value) => (self as { t: 'Ref'; v: { native: Entry } }).v.
 export function fieldDescribeValue(ctx: NativeContext, sobject: string, fieldName: string, full = false): Value {
   const d = ctx.sobject(sobject);
   const field = d && findField(d, fieldName);
-  if (!field) throw new NotImplementedError(`the describe of ${sobject}.${fieldName}, which the schema lacks`, ctx.loc, 'project-data');
+  if (!field) throw new NotImplementedError(`the describe of ${sobject}.${fieldName}, which the schema lacks`, ctx.loc, lackingIn(`${sobject}.${fieldName}`));
   return ref({ type: { name: FIELD_DESCRIBE, args: [] }, fields: new Map(), native: { sobject: d.name, field, full } satisfies FieldInfo });
 }
 

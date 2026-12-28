@@ -48,6 +48,12 @@ describe('the workers of a run and the slots of the machine', () => {
     expect(slots.most()).toBe(0);
   });
 
+  it('starts one worker at the quick end, so results come early', async () => {
+    const order: string[] = [];
+    await startPool({ folder: projectOf(NAMES) }, 1, slotsOf(1).take).run(NAMES, () => {}, (target) => order.push(target));
+    expect(order).toEqual([...NAMES].reverse());
+  });
+
   it('takes a slot that comes free while classes wait', async () => {
     const slots = slotsOf(0);
     const pool = startPool({ folder: projectOf(NAMES) }, 2, slots.take);

@@ -6,18 +6,19 @@
   "type": "module",
   "license": "Apache-2.0",
   "dependencies": {
-    "@napex/conformance": "*",
-    "@napex/schema": "*",
-    "@napex/apex-model": "*",
-    "@napex/lightning-preview": "*",
-    "@napex/project": "*",
-    "@napex/apex-interpreter": "*",
-    "@napex/real-org": "*",
-    "ora": "^10.0.0",
-    "picocolors": "^1.1.1",
     "@napex/apex-classes": "*",
+    "@napex/apex-interpreter": "*",
+    "@napex/apex-model": "*",
+    "@napex/apex-parser": "*",
+    "@napex/conformance": "*",
+    "@napex/lightning-preview": "*",
     "@napex/org": "*",
-    "@napex/apex-parser": "*"
+    "@napex/project": "*",
+    "@napex/real-org": "*",
+    "@napex/schema": "*",
+    "log-update": "^8.0.0",
+    "ora": "^10.0.0",
+    "picocolors": "^1.1.1"
   },
   "bin": {
     "napex": "./src/main.ts"

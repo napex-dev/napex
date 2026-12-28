@@ -1,6 +1,6 @@
 // Schema describes: SObjectType, SObjectField, DescribeSObjectResult and record type infos; field describes are in describe-fields.ts (cases describe/*).
 import { accessView, type ObjectOp } from '@napex/org/access';
-import { ApexException, NotImplementedError, boolean, defineNativeClasses, integer, javaHash, ref, sobjectFieldOf, sobjectTypeName, sobjectTypeValue, string, type SObjectFieldState, type NativeContext, type SObjectDescribe, type SObjectLookup, type Value, unsupportedInJson, sharingReason, enumConstant, nullArgumentAt, type ApexObject } from '@napex/apex-model';
+import { ApexException, lackingIn, NotImplementedError, boolean, defineNativeClasses, integer, javaHash, ref, sobjectFieldOf, sobjectTypeName, sobjectTypeValue, string, type SObjectFieldState, type NativeContext, type SObjectDescribe, type SObjectLookup, type Value, unsupportedInJson, sharingReason, enumConstant, nullArgumentAt, type ApexObject } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
 import { referencedOnly, apexRefuses, inDescribeOrder, isCustomObject, isFeedEnabled, isMergeable, isRecordTypeAvailable, isSearchable, isUndeletable } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
@@ -65,10 +65,10 @@ function describeNamed(ctx: NativeContext, name: string | undefined, staticForm:
     d = name ? ctx.sobject(name, lookup) : undefined;
   } catch (err) {
     if (!(err instanceof Error) || !/has no objects\//.test(err.message)) throw err;
-    throw new NotImplementedError(`the describe of ${name}, whose file the schema lacks`, ctx.loc, 'project-data');
+    throw new NotImplementedError(`the describe of ${name}, whose file the schema lacks`, ctx.loc, lackingIn(name));
   }
   d ??= referencedOnly(orgRun(ctx), name);
-  if (!d) throw new NotImplementedError(`the describe of ${name}, which the schema lacks`, ctx.loc, 'project-data');
+  if (!d) throw new NotImplementedError(`the describe of ${name}, which the schema lacks`, ctx.loc, lackingIn(name));
   return ref({ type: { name: DESCRIBE, args: [] }, fields: new Map([['fields', fieldsValue(d, staticForm)], ['fieldSets', fieldSetsValue(d, staticForm)]]), native: d });
 }
 

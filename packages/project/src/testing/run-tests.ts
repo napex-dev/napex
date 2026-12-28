@@ -36,6 +36,7 @@ export interface TestEvents {
 export interface TestReport {
   passed: boolean;
   allowGaps: boolean;
+  named: boolean;
   summary: RunSummary & { ms: number };
   covering?: Covering;
   census?: CensusReport;
@@ -82,9 +83,12 @@ export async function runTests(request: TestRequest, events: TestEvents = {}): P
   keepTimes(project.base, classes);
   classes.sort((a, b) => a.className.localeCompare(b.className));
   const coverage = request.coverage ? coverageOfRun(project, { asked: all ? 'all' : selection ? 'covering' : 'tests', named: selection?.selected, classes, includePackages, minimum }) : undefined;
+  const named = !all && !words;
+  const counting = named ? classes : classes.filter((r) => r.status !== 'empty');
   return {
-    passed: classes.length > 0 && classes.every((r) => leavesGreen(r, allowGaps)) && (coverage?.verdict?.passed ?? true),
+    passed: counting.length > 0 && counting.every((r) => leavesGreen(r, allowGaps)) && (coverage?.verdict?.passed ?? true),
     allowGaps,
+    named,
     summary: { ...summarize(classes, setupProblems(project, classes)), ms: Math.round(performance.now() - start) },
     ...(selection && { covering: { units: selection.units, uncovered: selection.uncovered } }),
     ...(request.census && { census: censusReport(classes) }),

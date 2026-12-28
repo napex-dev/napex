@@ -38,6 +38,10 @@ A package that is not loaded shows as compile errors in hundreds of test classes
 
 The report prints failures while the run goes on. The live area is drawn only in a terminal, and what it showed is gone when the run ends, so a log holds the report alone.
 
+What the reader must fix stands above the result, and Gaps and warnings below it. The result names passes before Gaps, and `✓` says that no test failed. A Gap still makes the exit code 1, which the Gaps heading says.
+
+A run that finds its own classes leaves out those without test methods, such as test data factories. A class the caller named must have tests, since the caller expected some to run.
+
 ## The census is a report, not a verdict
 
 A run stops a method at its first Gap, so fixing one only moves the stop. `--census` carries on with neutral values and ranks every Gap it meets. A method that ran past a Gap went on with assumed values, so it is never a pass, and the exit code is that of the same run without the flag. Missing project data is listed apart from the platform's Gaps, because the fix is on the project's side.

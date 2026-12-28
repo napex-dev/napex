@@ -32,7 +32,7 @@ function rcEnv(): Record<string, string> {
 const shared = projectOf(FILES);
 const test = (args: string[], dir = shared, env?: Record<string, string>) => napex(dir, ['test', ...args], env);
 
-const VERDICT = /^ [✓◆] (?=1 gap)/m;
+const VERDICT = /^ [✓◆] (?=1 passed)/m;
 const untimed = (text: string) => text.replace(VERDICT, ' ').replace(/ {2,}/g, '  ').replace(/<?\d+(\.\d+)? (ms|s)\b/g, '- ms').replace(/"ms": \d+(\.\d+)?/g, '"ms": -');
 
 describe('napex test --allow-gaps', () => {
@@ -90,7 +90,7 @@ describe('napex test --allow-gaps', () => {
     for (const args of [['GapTest'], ['GapTest', 'PassTest', '--jobs', '1']]) {
       for (const output of [[], ['--json']]) {
         const without = untimed((await test([...args, ...output])).stdout);
-        expect(without).toMatch(/1 gap · |"notImplemented": 1/);
+        expect(without).toMatch(/ · 1 gap|"notImplemented": 1/);
         expect(untimed((await test([...args, ...output, '--allow-gaps'])).stdout)).toBe(without);
       }
     }

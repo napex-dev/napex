@@ -9,7 +9,7 @@ import { junitRequest } from './junit.ts';
 import { lcovText } from './lcov.ts';
 import { reportFileOf, writeReportFile } from './reportfile.ts';
 import { liveInTerminal, noLive, type Live } from './live.ts';
-import { accessHint, classLine, crashBlock, failureBlock, failureLine, isCompileError, methodLines, oneClassText, severalClassesText, verdictLines, warningLines } from './testreport.ts';
+import { accessHint, classLine, crashBlock, failureBlock, failureLine, isCompileError, methodLines, oneClassText, severalClassesText, gapLines, verdictLines, warningLines } from './testreport.ts';
 
 interface CoverageFlags {
   coverage: boolean;
@@ -136,8 +136,9 @@ export async function testCommand(inv: Invocation): Promise<void> {
     if (!inv.json) {
       const hint = accessHint(report);
       if (hint) console.error(hint);
-      for (const line of warningLines(report.classes.flatMap((r) => r.warnings ?? []), inv.verbose)) console.error(line);
       console.log(verdictLines(report));
+      if (several && !report.census) for (const line of gapLines(report, inv.verbose)) console.log(line);
+      for (const line of warningLines(report.classes.flatMap((r) => r.warnings ?? []), inv.verbose)) console.error(line);
     }
     process.exitCode = report.passed && lcovWritten && junitWritten ? 0 : 1;
   } catch (err) {

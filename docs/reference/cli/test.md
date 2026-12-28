@@ -24,12 +24,12 @@ napex test --all                        # everything
 | `--jobs <n>` | Number of threads. Default: your CPU cores |
 | `--seed <dir>` | [Seed data](../configuration.md#seed-data) for `SeeAllData=true` tests |
 | `--include-packages` | With `--all`, also run the tests in namespaced `--source` folders |
-| `--verbose` | Show every class and method, and every Gap |
+| `--verbose` | Show every class and method, every Gap and every warning |
 | `--trace` | Print the [steps of every save](run.md#follow-a-save) under each method |
 
 ## What it prints
 
-In a terminal, a progress bar fills up while the tests run. Failures appear as they happen, and the last line is the verdict.
+In a terminal, a progress bar fills up while the tests run. Failures appear as they happen. The result comes after them, with Gaps and warnings as notes below it.
 
 ```console
 $ napex test --all
@@ -46,10 +46,12 @@ A test that stops before it can pass or fail is listed apart, by who can fix it:
 
 | Heading | What it means |
 | --- | --- |
-| **Setup** | Your project lacks something the test needs, such as a package that is not loaded. The line under it says how to fix it |
-| **Gaps** | Napex does not support something the test uses yet |
+| **Setup**, above the result | Your project lacks something the test needs, such as a package that is not loaded. The line under it says how to fix it |
+| **Gaps**, below the result | Napex does not support something the test uses yet |
 
-**Warnings** name what may make a result differ from your org, such as flows without a trigger order. Cases with the same explanation share it.
+**Warnings** name what may make a result differ from your org, such as flows without a trigger order. The report gives their number, and `--verbose` lists them.
+
+With `--all` and `--covering`, a test class without test methods does not count. One you name yourself fails the run.
 
 Without a terminal, in CI and in a pipe, the same report comes without the progress bar.
 

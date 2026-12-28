@@ -135,19 +135,20 @@ export function countsLine(t: Tally): string {
     t.crashed && pc.red(pc.bold(`${counted(t.crashed, 'class', 'classes')} did not run`)),
   ].filter((part) => part !== 0);
   const stops = [t.setup && pc.yellow(counted(t.setup, 'setup problem')), t.gaps && pc.yellow(counted(t.gaps, 'gap'))].filter((part) => part !== 0);
-  const passed = pc.green(`${number(t.passed)} passed`);
-  const empty = t.empty ? [pc.dim(`${counted(t.empty, 'class', 'classes')} without tests`)] : [];
-  return [...bad, ...(bad.length ? [passed, ...stops] : [...stops, passed]), ...empty].join(pc.dim(' · '));
+  const passed = pc.green(pc.bold(`${number(t.passed)} passed`));
+  return [...bad, passed, ...stops].join(pc.dim(' · '));
 }
 
-export function verdictLines({ classes, passed, summary }: Pick<TestReport, 'classes' | 'passed' | 'summary'>): string {
+export function verdictLines({ classes, passed, named, summary, coverage }: Pick<TestReport, 'classes' | 'passed' | 'named' | 'summary' | 'coverage'>): string {
   const t = tallyOf(classes);
-  const stops = t.gaps + t.setup;
-  const clean = passed && !stops;
-  const onlyStops = stops && !t.failed && !t.notCompiled && !t.crashed && !t.empty;
-  const words = clean ? pc.green(pc.bold(t.passed === 1 ? '1 test passed' : `All ${number(t.passed)} tests passed`)) : classes.length ? countsLine(t) : 'No tests ran';
+  const empty = named ? t.empty : 0;
+  const ran = t.passed + t.failed + t.gaps + t.setup + t.notCompiled + t.crashed + empty;
+  const broken = !ran || t.failed || t.notCompiled || t.crashed || empty || coverage?.verdict?.passed === false;
+  const symbol = broken ? sym.fail : passed || (t.passed && !t.setup) ? sym.pass : sym.todo;
+  const clean = ran === t.passed;
+  const words = !ran ? 'No tests ran' : clean ? pc.green(pc.bold(t.passed === 1 ? '1 test passed' : `All ${number(t.passed)} tests passed`)) : countsLine(t) + (empty ? pc.dim(` · ${counted(empty, 'class', 'classes')} without tests`) : '');
   const width = reportWidth();
-  return [` ${pc.dim('─'.repeat(width - 2))}`, ends(` ${passed ? sym.pass : onlyStops ? sym.todo : sym.fail} ${words}`, `${pc.bold(duration(summary.ms))} `, width)].join('\n');
+  return [` ${pc.dim('─'.repeat(width - 2))}`, ends(` ${symbol} ${words}`, `${pc.bold(duration(summary.ms))} `, width)].join('\n');
 }
 
 export function classLine(r: ClassResult): string {
@@ -217,36 +218,31 @@ function setupLines({ summary: { setup } }: TestReport, { verbose }: TextOptions
   ];
 }
 
-function gapLines({ summary }: TestReport, { verbose }: TextOptions): string[] {
+export function gapLines({ summary }: Pick<TestReport, 'summary'>, verbose: boolean): string[] {
   const gaps = summary.gaps.filter((g) => g.kind === 'gap').sort((a, b) => b.methods - a.methods);
   if (!gaps.length) return [];
   const shown = gaps.slice(0, verbose ? undefined : TOP);
   const width = String(shown[0]!.methods).length;
   return [
-    ` ${pc.bold('Gaps')}  ${pc.dim('Napex does not support these yet')}`,
-    ...shown.map((g) => `   ${pc.yellow(counted(g.methods, 'test').padStart(width + 6))}  ${g.feature}  ${pc.dim(g.classes === 1 ? g.example : `${g.example} and ${g.classes - 1} more`)}`),
-    ...(gaps.length > shown.length ? [pc.dim(`   ${gaps.length - shown.length} more with --verbose`)] : []),
     '',
+    ` ${pc.bold('Gaps')}  ${pc.dim('Napex does not support these yet. They fail the run unless --allow-gaps is on')}`,
+    ...shown.map((g) => `   ${counted(g.methods, 'test').padStart(width + 6)}  ${g.feature}  ${pc.dim(g.classes === 1 ? g.example : `${g.example} and ${g.classes - 1} more`)}`),
+    ...(gaps.length > shown.length ? [pc.dim(`   ${gaps.length - shown.length} more with --verbose`)] : []),
   ];
 }
 
-export function warningLines(warnings: Iterable<string>, verbose: boolean): string[] {
+export function warningLines(warnings: readonly string[], verbose: boolean): string[] {
   const casesOf = new Map<string, string[]>();
   for (const warning of new Set(warnings)) {
     const [, about, why] = /^(.*?): (.*)$/s.exec(warning) ?? [, warning, ''];
     casesOf.set(why!, [...(casesOf.get(why!) ?? []), about!]);
   }
   if (!casesOf.size) return [];
+  if (!verbose) return ['', pc.dim(` ${counted(new Set(warnings).size, 'warning')}, shown with --verbose`)];
   const blocks = [...casesOf].flatMap(([why, cases]) => {
-    const shown = cases.slice(0, verbose || !why ? undefined : TOP);
-    return [
-      ...shown.flatMap((about) => wrapped(about, '   ', pc.yellow)),
-      ...(cases.length > shown.length ? [pc.dim(`   ${cases.length - shown.length} more with --verbose`)] : []),
-      ...(why ? wrapped(why, '     ', pc.dim) : []),
-      '',
-    ];
+    return [...cases.flatMap((about) => wrapped(about, '   ', pc.yellow)), ...(why ? wrapped(why, '     ', pc.dim) : []), ''];
   });
-  return [` ${pc.bold('Warnings')}`, ...blocks];
+  return ['', ` ${pc.bold('Warnings')}`, ...blocks];
 }
 
 const placeOf = (at: string): string => at.replace(/^.*\//, '');
@@ -283,7 +279,7 @@ export function severalClassesText(report: TestReport, options: TextOptions): st
   return [
     ...compileErrorLines(classes, options, summary.setup.flatMap((s) => s.stops)),
     ...setupLines(report, options),
-    ...(census ? [censusText(census), ''] : gapLines(report, options)),
+    ...(census ? [censusText(census), ''] : []),
     ...(coverage ? [coverageBlock(coverage, options), ''] : []),
     ...(covering ? [coveringNote(covering), ''] : []),
   ];

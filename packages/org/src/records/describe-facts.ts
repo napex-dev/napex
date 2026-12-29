@@ -33,7 +33,7 @@ export const isDbRequired = (f: FieldDescribe): boolean => !!f.createable && !f.
 export const fieldLength = (f: FieldDescribe): number => f.length ?? (/^(id|reference)$/i.test(f.type) ? 18 : /^multipicklist$/i.test(f.type) ? 4099 : /^picklist$/i.test(f.type) ? 255 : 0);
 
 export function relationshipOrder(d: SObjectDescribe | undefined, f: FieldDescribe, loc: SourceLoc): number | null {
-  if (f.type !== 'reference' || !f.cascadeDelete) return null;
+  if (f.type !== 'reference' || !f.cascadeDelete || f.cascadeUndescribed) return null;
   if ((d?.fields ?? []).filter((x) => x.type === 'reference' && x.cascadeDelete).length > 1) throw new NotImplementedError(`the relationship order of ${d!.name}.${f.name}, an object with two master-detail fields`, loc);
   return 0;
 }
@@ -42,7 +42,7 @@ const MERGEABLE = new Set(['Account', 'Contact', 'Lead', 'Case']);
 const APEX_REFUSES = new Set(['RecordType.isCreateable', 'RecordType.isUpdateable']);
 
 export const apexRefuses = (d: SObjectDescribe, getter: string): boolean => APEX_REFUSES.has(`${d.name}.${getter}`);
-export const isCustomObject = (d: SObjectDescribe): boolean => !!d.custom || /__c$/i.test(d.name);
+export const isCustomObject = (d: SObjectDescribe): boolean => !/__share$/i.test(d.name) && (!!d.custom || /__c$/i.test(d.name));
 export const isMergeable = (d: SObjectDescribe): boolean => MERGEABLE.has(d.name);
 export const isUndeletable = (d: SObjectDescribe): boolean => !!d.deletable && !/Share$/.test(d.name);
 export const isFeedEnabled = (d: SObjectDescribe, has: (name: string) => boolean): boolean => d.feedEnabled ?? (!/__/.test(d.name) && has(`${d.name}Feed`));

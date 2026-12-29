@@ -7,6 +7,7 @@ import { diskFile, orgSettingsOf, SETTINGS_TYPES, type SettingsFiles, type SObje
 import { xmlElements, xmlText } from '@napex/real-org';
 import { apiVersionOf } from '@napex/project';
 import { classFiles, triggerFiles } from '../case.ts';
+import type { CompileProblem } from '../recordings.ts';
 import type { ScratchOrg } from './scratch-org.ts';
 import { switchFiles, type OrgIo } from './variants.ts';
 import { zipOf } from './zip.ts';
@@ -90,13 +91,14 @@ function packageOf(sources: ApexSource[]): Package {
   return pkg;
 }
 
-export async function compileProblemsIn(org: ScratchOrg, classes: { name: string; body: string; apiVersion: number | null; trigger?: true }[]): Promise<Map<string, { message: string; line: number }>> {
+export async function compileProblemsIn(org: ScratchOrg, classes: { name: string; body: string; apiVersion: number | null; trigger?: true }[]): Promise<Map<string, CompileProblem[]>> {
   const sources = classes.map(({ name, body, apiVersion, trigger }): ApexSource => ({ type: trigger ? 'ApexTrigger' : 'ApexClass', name, body, apiVersion: apiVersion ?? Number(org.apiVersion) }));
   const status = await deployStatus(org, packageOf(sources), true);
-  const out = new Map<string, { message: string; line: number }>();
+  const out = new Map<string, CompileProblem[]>();
   for (const f of xmlElements(status, 'componentFailures')) {
     const name = xmlText(f, 'fullName') ?? '';
-    if (!out.has(name)) out.set(name, { message: xmlText(f, 'problem') ?? '', line: Number(xmlText(f, 'lineNumber')) });
+    const line = xmlText(f, 'lineNumber');
+    out.set(name, [...(out.get(name) ?? []), { message: xmlText(f, 'problem') ?? '', line: line ? Number(line) : null }]);
   }
   if (!out.size && xmlText(status, 'status') !== 'Succeeded') throw failureOf(status);
   return out;

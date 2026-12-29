@@ -138,6 +138,15 @@ describe('a recording run', () => {
     expect(org.deploys).toHaveLength(2);
   });
 
+  it('asks for every compile case in one deploy', async () => {
+    write('compile/001-x.compile.cls', 'public class Sb_X {}\n');
+    write('compile/002-y.compile.cls', 'public class Sb_Y {}\n');
+    const org = fakeScratchOrg();
+    const { results } = await recordingRun({ cases: casesToRecord([], false, dir), compare: false, targetOrg: 'fake', open: org.open, lock: { dir: join(dir, 'locks') } }, () => {});
+    expect(statuses(results)).toEqual(['compile/001-x.compile.cls recorded', 'compile/002-y.compile.cls recorded']);
+    expect(org.deploys).toHaveLength(1);
+  });
+
   it('refuses a filter that matches no case, and takes every filter', () => {
     write('a/001-x.apex', 'System.debug(1);\n');
     write('a/002-y.apex', 'System.debug(2);\n');

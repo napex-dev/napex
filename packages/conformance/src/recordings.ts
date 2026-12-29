@@ -32,10 +32,10 @@ export interface TestRecording {
 
 export interface CompileProblem {
   message: string;
-  line: number;
+  line: number | null;
 }
 
 export interface CompileRecording {
   apiVersion: string;
-  classes: { name: string; problem: CompileProblem | null }[];
+  classes: { name: string; problem: CompileProblem | null; others?: CompileProblem[] }[];
 }

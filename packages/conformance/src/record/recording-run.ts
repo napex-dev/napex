@@ -108,11 +108,24 @@ async function recordInOrg(cases: Case[], org: ScratchOrg, compare: boolean, rep
     await suites.fit(c);
     await user.fit(c);
   };
+  const together = new Map<string, unknown>();
+  const recordTogether = async () => {
+    const plain = cases.filter((c) => c.variant === DEFAULT_VARIANT && !c.switched.length);
+    for (const kind of new Set(plain.map(kindOf))) {
+      const members = plain.filter((c) => kindOf(c) === kind);
+      if (!kind.recordTogether || members.length < 2) continue;
+      try {
+        for (const [id, recording] of await kind.recordTogether(members, org)) together.set(id, recording);
+      } catch (err) {
+        report({ event: 'note', line: `recorded one at a time, since the shared deploy failed: ${(err as Error).message}` });
+      }
+    }
+  };
   const resultOf = async (c: Case): Promise<CaseResult> => {
     const kind = kindOf(c);
     const { id } = c;
     const made = async () => {
-      const recording = await kind.record(c, org, sessionFor);
+      const recording = together.get(id) ?? (await kind.record(c, org, sessionFor));
       return c.variant === DEFAULT_VARIANT ? terms.inReference(recording) : recording;
     };
     if (compare) {
@@ -131,11 +144,12 @@ async function recordInOrg(cases: Case[], org: ScratchOrg, compare: boolean, rep
 
   const results: CaseResult[] = [];
   try {
+    await recordTogether();
     for (const [index, c] of cases.entries()) {
       report({ event: 'case', id: c.id, index, total: cases.length });
       let result: CaseResult;
       try {
-        await fit(c);
+        if (!together.has(c.id)) await fit(c);
         result = await resultOf(c);
       } catch (err) {
         result = { id: c.id, status: err instanceof OtherOrgError ? 'other-org' : 'failed', message: (err as Error).message };

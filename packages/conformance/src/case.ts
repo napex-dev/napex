@@ -48,6 +48,7 @@ export interface CaseKind<R = unknown, M = unknown> {
   stub(slug: string, at: { area: string; number: string }): { name: string; text: string };
   run(c: Case): LocalRun<M>;
   record(c: Case, org: ScratchOrg, sessionFor: SessionFor): Promise<R & M>;
+  recordTogether?(cases: Case[], org: ScratchOrg): Promise<Map<string, R & M>>;
   recorded(c: Case): R | undefined;
   write(c: Case, recording: R): void;
   differences(c: Case, recorded: R, made: M): string[];

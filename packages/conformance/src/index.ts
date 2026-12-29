@@ -1,6 +1,6 @@
 // Conformance harness: small anonymous Apex scripts and test classes, recorded once in a real scratch org, then run locally on every commit and compared.
 export { type Case, CASES_DIR, type Outcome, type Shown } from './case.ts';
-export { compileUnits, recordCompileCase } from './compile-case.ts';
+export { compileUnits, recordCompileCase, sharedDeploys } from './compile-case.ts';
 export { casesMatching, checkCase, listCases, newCase } from './kinds.ts';
 export { DANISH_USER } from './local/case-runtime.ts';
 export { isKnownGap, knownGaps } from './known-gaps.ts';

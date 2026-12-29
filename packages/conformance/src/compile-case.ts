@@ -31,31 +31,71 @@ export function compileUnits(source: string): CompileUnit[] {
 }
 
 export async function recordCompileCase(c: Case, org: ScratchOrg): Promise<CompileRecording> {
-  const units = compileUnits(readFileSync(c.path, 'utf8'));
-  const problems = await compileProblemsIn(org, units);
-  return { apiVersion: org.apiVersion, classes: units.map(({ name }) => ({ name, problem: problems.get(name) ?? null })) };
+  const units = unitsOf(c);
+  return recordingOf(units, await compileProblemsIn(org, units), org);
 }
 
-function problemOf(c: Case, unit: CompileUnit, unknown?: Knowledge): CompileProblem | null {
+const unitsOf = (c: Case): CompileUnit[] => compileUnits(readFileSync(c.path, 'utf8'));
+
+const verdictOf = (name: string, [problem, ...others]: CompileProblem[]): CompileRecording['classes'][number] => ({ name, problem: problem ?? null, ...(others.length && { others }) });
+
+const recordingOf = (units: CompileUnit[], problems: Map<string, CompileProblem[]>, org: ScratchOrg): CompileRecording => ({
+  apiVersion: org.apiVersion,
+  classes: units.map(({ name }) => verdictOf(name, problems.get(name) ?? [])),
+});
+
+const CLASSES_PER_DEPLOY = 4000;
+
+const hidesNoOtherName = (units: CompileUnit[]): boolean => units.every((u) => u.name.startsWith('Sb_'));
+
+export function sharedDeploys(cases: Case[], most = CLASSES_PER_DEPLOY): { c: Case; units: CompileUnit[] }[][] {
+  const deploys: { names: Set<string>; members: { c: Case; units: CompileUnit[] }[] }[] = [];
+  for (const c of cases) {
+    const units = unitsOf(c);
+    if (!hidesNoOtherName(units)) continue;
+    const names = units.map((u) => u.name.toLowerCase());
+    let deploy = deploys.find((d) => d.names.size + names.length <= most && !names.some((n) => d.names.has(n)));
+    if (!deploy) deploys.push((deploy = { names: new Set(), members: [] }));
+    for (const n of names) deploy.names.add(n);
+    deploy.members.push({ c, units });
+  }
+  return deploys.map((d) => d.members);
+}
+
+async function recordCompileCases(cases: Case[], org: ScratchOrg): Promise<Map<string, CompileRecording>> {
+  const made = new Map<string, CompileRecording>();
+  for (const members of sharedDeploys(cases)) {
+    const problems = await compileProblemsIn(org, members.flatMap((m) => m.units));
+    for (const { c, units } of members) made.set(c.id, recordingOf(units, problems, org));
+  }
+  return made;
+}
+
+function problemsOf(c: Case, unit: CompileUnit, unknown?: Knowledge): CompileProblem[] {
   const runtime = runtimeForCase(c, CASES_DIR, unknown);
   try {
     if (unit.trigger) runtime.loadTrigger(unit.body, c.id, unit.apiVersion);
     else runtime.loadClass(unit.body, c.id, undefined, unit.apiVersion);
   } catch (err) {
     if (!(err instanceof ApexSyntaxError)) throw err;
-    return { message: err.message, line: err.errors[0]!.line };
+    return [{ message: err.message, line: err.errors[0]!.line }];
   }
-  const problem = runtime.compileProblem();
-  return problem && { message: problem.message, line: problem.line };
+  return runtime.compileProblems().map(({ message, line }) => ({ message, line }));
 }
 
-export const compileProblems = (c: Case, unknown?: Knowledge): CompileRecording['classes'] => compileUnits(readFileSync(c.path, 'utf8')).map((unit) => ({ name: unit.name, problem: problemOf(c, unit, unknown) }));
+export const compileProblems = (c: Case, unknown?: Knowledge): CompileRecording['classes'] => unitsOf(c).map((unit) => verdictOf(unit.name, problemsOf(c, unit, unknown)));
 
 const shown = (p: CompileProblem | null | undefined): string => (p === undefined ? 'no such class' : p ? `${JSON.stringify(p.message)} (line ${p.line})` : 'compiles');
 
 function compareCompile(recorded: CompileRecording, classes: CompileRecording['classes']): string[] {
-  const got = new Map(classes.map((x) => [x.name, x.problem]));
-  return recorded.classes.flatMap(({ name, problem }) => (shown(problem) === shown(got.get(name)) ? [] : [`${name}: expected ${shown(problem)}, got ${shown(got.get(name))}`]));
+  const got = new Map(classes.map((x) => [x.name, x]));
+  return recorded.classes.flatMap(({ name, problem, others }) => {
+    const made = got.get(name);
+    if (!others) return shown(problem) === shown(made?.problem) ? [] : [`${name}: expected ${shown(problem)}, got ${shown(made?.problem)}`];
+    const expected = [problem!, ...others].map(shown);
+    const found = [...(made?.problem ? [made.problem] : []), ...(made?.others ?? [])].map(shown);
+    return [...expected.filter((p) => !found.includes(p)).map((p) => `${name}: expected ${p}, not found`), ...found.filter((p) => !expected.includes(p)).map((p) => `${name}: got ${p}, not expected`)];
+  });
 }
 
 export const compileKind: CaseKind<CompileRecording, Pick<CompileRecording, 'classes'>> = {
@@ -68,6 +108,7 @@ export const compileKind: CaseKind<CompileRecording, Pick<CompileRecording, 'cla
     return { shown: { classes }, made: { classes } };
   },
   record: recordCompileCase,
+  recordTogether: recordCompileCases,
   recorded: (c) => readJson<CompileRecording>(c.expectedPath),
   write: (c, recording) => writeFileSync(c.expectedPath, `${compactJson(recording)}\n`),
   differences: (_c, recorded, made) => compareCompile(recorded, made.classes),

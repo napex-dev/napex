@@ -55,6 +55,7 @@ export interface Runtime {
   runAnonymous(source: string, file?: string, committing?: CommittedRun): RunResult;
   runTests(className: string, methods?: string[]): TestRun;
   compileProblem(): LoadedProblem | null;
+  compileProblems(): LoadedProblem[];
   transaction(states?: CarriedStates, ids?: Map<string, number>, user?: UserSettings): Transaction;
 }
 
@@ -150,7 +151,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
   const settings: RunSettings = { existingIds, warn, trace: options.trace, heap: options.heap };
   const loadedFiles = new Set<string | undefined>();
   const askedFor = new Map<string, UnitProblem | null>();
-  let loadedCheck: { problem: string | null; at: LoadedProblem | null; types: StaticTypes; choices: Choices; parts: ProgramParts; program: Program } | undefined;
+  let loadedCheck: { problem: string | null; at: LoadedProblem | null; all: LoadedProblem[]; types: StaticTypes; choices: Choices; parts: ProgramParts; program: Program } | undefined;
   let programClasses: Map<string, UserClass>;
   let programTriggers: LoadedTrigger[];
 
@@ -214,7 +215,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       programClasses = new Map(classes);
       programTriggers = [...triggers];
       const parts: ProgramParts = { natives, classes: programClasses, world: worlds.over(classes), types, choices, triggers: programTriggers, schema, labels, translatedLabels: options.translatedLabels, namespace: options.namespace, featureParameters, pages, flowRunner, jobs: options.jobs, later };
-      loadedCheck = { problem: p ? compileError(p).text : null, at: p ? compileError(p).at : null, types, choices, parts, program: new Program(parts) };
+      loadedCheck = { problem: p ? compileError(p).text : null, at: p ? compileError(p).at : null, all: loaded.problems.map((x) => compileError(x).at), types, choices, parts, program: new Program(parts) };
     }
     return loadedCheck;
   };
@@ -238,6 +239,8 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
     },
 
     compileProblem: () => checkLoaded().at,
+
+    compileProblems: () => checkLoaded().all,
 
     transaction(states, ids = new Map(), as = user) {
       const loaded = checkLoaded();

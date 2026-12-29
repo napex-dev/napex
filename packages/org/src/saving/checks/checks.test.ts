@@ -80,6 +80,20 @@ describe('a check is a function of the row and the schema', () => {
     expect(givenTooLong(sobjectOf(rowOf(box, { Name: 'short' }))!)).toBeNull();
   });
 
+  it('owners: an inactive one is refused only when the save changes to it, and is a Gap where no recording shows it', () => {
+    const user = schemaOf('User', '005', [field('IsActive', 'boolean')]);
+    const owned = (name: string) => schemaOf(name, 'a09', [field('OwnerId', 'reference', { referenceTo: ['User'] })]);
+    const d = owned('Owned__c');
+    const org = orgOf([user, d]);
+    const off = createdIn(org, user, {});
+    org.records.get(off)!.fields.set('isactive', { name: 'IsActive', value: { t: 'Boolean', v: false } });
+    const row = sobjectOf(rowOf(d, { OwnerId: off }))!;
+    const held = { id: 'a09000000000001AAA', describe: d, deleted: false, fields: fieldsOf(d, { OwnerId: off }) };
+    expect(fieldErrors(org, row)?.code).toBe('INACTIVE_OWNER_OR_USER');
+    expect(fieldErrors(org, row, undefined, held)).toBeNull();
+    expect(() => fieldErrors(org, sobjectOf(rowOf(owned('Asset'), { OwnerId: off }))!)).toThrow('an inactive user as owner of Asset');
+  });
+
   it('lookup filters: a named record that does not meet the filter', () => {
     const filtered = field('Box__c', 'reference', { referenceTo: ['Box__c'], lookupFilter: { items: [{ field: 'Box__c.Name', operation: 'equals', value: 'open' }] } });
     const d = schemaOf('Item__c', 'a05', [filtered]);

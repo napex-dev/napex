@@ -1,10 +1,10 @@
-// The checks the org makes of the values a record sets (cases dml/019, 020, 135, triggers/049, tests/Tst_S88Lookups): a text too long for its field, a lookup to an object it may not point to, a lookup or owner to a record that is not there, deleted or inactive, a master that is deleted, a null checkbox.
+// The checks the org makes of the values a record sets (cases dml/019, 020, 135, triggers/049, tests/Tst_S88Lookups): a text too long for its field, a lookup to an object it may not point to, a lookup or owner to a record that is not there or deleted, an owner changed to an inactive user, a master that is deleted, a null checkbox.
 
 import type { CheckedOrg } from './checked.ts';
 import { Decimal, NotImplementedError, findField, isId18, type FieldDescribe, type SObjectDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';
 import type { RowError } from '../order-of-execution/types.ts';
-import { STANDARD_PRICEBOOK_ID } from '../../records/index.ts';
+import { STANDARD_PRICEBOOK_ID, entityId, type StoredRecord } from '../../records/index.ts';
 
 const TEXT = new Set(['string', 'textarea', 'email', 'phone', 'url', 'picklist', 'multipicklist', 'combobox', 'encryptedstring']);
 
@@ -37,7 +37,7 @@ function sameNumber(given: Value | undefined, held: Value): boolean {
   return a === b;
 }
 
-export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectState): RowError | null {
+export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectState, prior?: StoredRecord): RowError | null {
   for (const slot of s.fields.values()) {
     const f = findField(s.describe, slot.name)!;
     const v = slot.value;
@@ -48,7 +48,7 @@ export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectSta
     if (f.length !== undefined && TEXT.has(f.type) && v.v.length > f.length && !UNBOUNDED.has(`${s.describe.name}.${f.name}`)) return tooLong(f, v.v);
     if (f.type === 'reference' && /^[0-9A-Za-z]{18}$/.test(v.v) && !isId18(v.v)) return { code: 'MALFORMED_ID', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
     if (f.type === 'reference' && !pointsTo(org, f, v.v)) return { code: 'FIELD_INTEGRITY_EXCEPTION', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
-    const missing = missingTarget(org, s, f, v.v);
+    const missing = missingTarget(org, s, f, v.v, prior);
     if (missing) return missing;
     if (f.cascadeDelete && org.records.get(v.v)?.deleted) return { code: 'ENTITY_IS_DELETED', message: 'entity is deleted', fields: [] };
   }
@@ -73,7 +73,7 @@ const unpadded = (text: string, padded: boolean): string => (padded && text.incl
 const ACCESS_REFUSED = new Set(['Account', 'Contact', 'Opportunity', 'Campaign', 'Case']);
 const KEY_REFUSED = new Set(['User', 'Lead', 'Pricebook2', 'Group']);
 
-function missingTarget(org: CheckedOrg, s: SObjectState, f: FieldDescribe, id: string): RowError | null {
+function missingTarget(org: CheckedOrg, s: SObjectState, f: FieldDescribe, id: string, prior: StoredRecord | undefined): RowError | null {
   if (f.type !== 'reference') return null;
   const targets = f.referenceTo ?? [];
   const owner = f.name.toLowerCase() === 'ownerid';
@@ -83,10 +83,19 @@ function missingTarget(org: CheckedOrg, s: SObjectState, f: FieldDescribe, id: s
   if (!row && !targets.length) throw new NotImplementedError(`lookup ${f.name}, whose targets the schema does not list, set to a record that is not there`, org.loc);
   if (!row) return notThere(org, f, target, !owner && targets.length === 1, id);
   if (row.deleted) return { code: 'ENTITY_IS_DELETED', message: 'entity is deleted', fields: [] };
-  if (owner && row.fields.get('isactive')?.value?.v === false) {
-    return { code: 'INACTIVE_OWNER_OR_USER', message: `operation performed with inactive user [${id.slice(0, 15)}] as owner of ${(s.describe.label ?? s.describe.name).toLowerCase()}`, fields: [] };
-  }
-  return null;
+  return owner && row.fields.get('isactive')?.value?.v === false ? inactiveOwner(org, s.describe, id, prior) : null;
+}
+
+const NAMED_AS_OWNED = new Set(['Account', 'Campaign', 'Case', 'Contact', 'Contract', 'Event', 'Lead', 'Opportunity', 'Order', 'Task']);
+
+function inactiveOwner(org: CheckedOrg, d: SObjectDescribe, id: string, prior: StoredRecord | undefined): RowError | null {
+  const custom = d.name.endsWith('__c');
+  if (!custom && !NAMED_AS_OWNED.has(d.name)) throw new NotImplementedError(`an inactive user as owner of ${d.name}`, org.loc);
+  const held = prior?.fields.get('ownerid')?.value;
+  if (held?.v === id) return null;
+  const object = custom ? entityId(d.name) : (d.label ?? d.name).toLowerCase();
+  const asOwner = prior && d.name === 'Lead' ? '' : ` as owner of ${object}`;
+  return { code: 'INACTIVE_OWNER_OR_USER', message: `operation performed with inactive user [${id.slice(0, 15)}]${asOwner}`, fields: [] };
 }
 
 const madeByThePlatform = (org: CheckedOrg, holder: SObjectDescribe, id: string): boolean =>

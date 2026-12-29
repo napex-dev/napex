@@ -75,3 +75,13 @@ export function describeFactsOf(d: SObjectDescribe, loc: SourceLoc): DescribeFac
     urls: CUSTOM_URLS.map(([key, path]) => [key, `sobjects/${d.name}${path}`]),
   };
 }
+
+type SharingModels = Pick<SObjectDescribe, 'sharingModel' | 'externalSharingModel'>;
+
+export const restrictsAccess = (model: string | undefined): boolean => model === 'Private' || model === 'Read';
+
+export const externalModelOf = (d: SharingModels): string => d.externalSharingModel ?? (d.sharingModel === 'ControlledByParent' ? d.sharingModel : 'Private');
+
+export const hasShareTable = (d: SharingModels): boolean => restrictsAccess(d.sharingModel) || restrictsAccess(d.sharingModel ? externalModelOf(d) : d.externalSharingModel);
+
+export const isShareableCustom = (d: Pick<SObjectDescribe, 'name' | 'customSetting'>): boolean => /__c$/i.test(d.name) && !d.customSetting;

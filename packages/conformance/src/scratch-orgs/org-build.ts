@@ -30,6 +30,7 @@ const PERMISSION_SETS = [
   'Sb_NpspRules',
   'Sb_NpspSaves',
   'Sb_NpspValues',
+  'Sb_Open',
   'Sb_RecordTypeDefaults',
   'Sb_RecordTypes',
   'Sb_UiData',

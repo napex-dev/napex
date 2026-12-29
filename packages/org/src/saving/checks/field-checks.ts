@@ -4,7 +4,7 @@ import type { CheckedOrg } from './checked.ts';
 import { Decimal, NotImplementedError, findField, isId18, type FieldDescribe, type SObjectDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';
 import type { RowError } from '../order-of-execution/types.ts';
-import { STANDARD_PRICEBOOK_ID, entityId, type StoredRecord } from '../../records/index.ts';
+import { STANDARD_PRICEBOOK_ID, entityId, isCustomObject, type StoredRecord } from '../../records/index.ts';
 
 const TEXT = new Set(['string', 'textarea', 'email', 'phone', 'url', 'picklist', 'multipicklist', 'combobox', 'encryptedstring']);
 
@@ -86,11 +86,11 @@ function missingTarget(org: CheckedOrg, s: SObjectState, f: FieldDescribe, id: s
   return owner && row.fields.get('isactive')?.value?.v === false ? inactiveOwner(org, s.describe, id, prior) : null;
 }
 
-const NAMED_AS_OWNED = new Set(['Account', 'Campaign', 'Case', 'Contact', 'Contract', 'Event', 'Lead', 'Opportunity', 'Order', 'Task']);
+const INACTIVE_OWNER_RECORDED = new Set(['Account', 'Campaign', 'Case', 'Contact', 'Contract', 'Event', 'Lead', 'Opportunity', 'Order', 'Task']);
 
 function inactiveOwner(org: CheckedOrg, d: SObjectDescribe, id: string, prior: StoredRecord | undefined): RowError | null {
-  const custom = d.name.endsWith('__c');
-  if (!custom && !NAMED_AS_OWNED.has(d.name)) throw new NotImplementedError(`an inactive user as owner of ${d.name}`, org.loc);
+  const custom = isCustomObject(d);
+  if (!custom && !INACTIVE_OWNER_RECORDED.has(d.name)) throw new NotImplementedError(`an inactive user as owner of ${d.name}`, org.loc);
   const held = prior?.fields.get('ownerid')?.value;
   if (held?.v === id) return null;
   const object = custom ? entityId(d.name) : (d.label ?? d.name).toLowerCase();

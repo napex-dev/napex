@@ -3,7 +3,7 @@
 import { NotImplementedError, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 import { recordGrants, type ObjectOp } from '../permissions/object-and-field-access.ts';
 import { flag, type Held } from '../permissions/held-sets.ts';
-import { type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
+import { type OrgRun, hasShareTable, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
 import { SHARING_DEFAULTS } from './sharing-defaults.ts';
 import { Files, isFile, isFileLink } from './files.ts';
 import { ALL, EDIT, type Level, READ } from './levels.ts';
@@ -108,8 +108,9 @@ const SHARE_LEVEL: Record<string, Level> = { read: READ, edit: EDIT, all: ALL };
 function sharesOf(run: OrgRun, d: SObjectDescribe): Map<string, { principal: string; level: Level }[]> {
   const custom = /__c$/i.test(d.name);
   const stem = custom ? d.name.slice(0, -3) : d.name;
-  const share = run.host.sobject(custom ? `${stem}__Share` : `${stem}Share`);
   const out = new Map<string, { principal: string; level: Level }[]>();
+  if (custom && !d.sharingModel && !hasShareTable(d)) return out;
+  const share = run.host.sobject(custom ? `${stem}__Share` : `${stem}Share`);
   if (!share) return out;
   const parentField = custom ? 'ParentId' : `${stem}Id`;
   const levelField = custom ? 'AccessLevel' : `${stem}AccessLevel`;

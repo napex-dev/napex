@@ -370,5 +370,41 @@
     "PermissionsViewAllRecords": false,
     "PermissionsModifyAllRecords": false,
     "PermissionsViewAllFields": false
+  },
+  {
+    "Id": "1109O00004owXpjQAE",
+    "ParentId": "0PS9O00000G7cqXWAR",
+    "SobjectType": "Sb_Filt__c",
+    "PermissionsCreate": true,
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false,
+    "PermissionsViewAllFields": false
+  },
+  {
+    "Id": "1109O00004ov0pZQAQ",
+    "ParentId": "0PS9O00000G7cqXWAR",
+    "SobjectType": "Sb_Open__c",
+    "PermissionsCreate": true,
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": true,
+    "PermissionsModifyAllRecords": true,
+    "PermissionsViewAllFields": false
+  },
+  {
+    "Id": "1109O00004oxJ4fQAE",
+    "ParentId": "0PS9O00000G7cqXWAR",
+    "SobjectType": "Sb_OpenRead__c",
+    "PermissionsCreate": true,
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": true,
+    "PermissionsModifyAllRecords": true,
+    "PermissionsViewAllFields": false
   }
 ]

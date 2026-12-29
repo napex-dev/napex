@@ -2,10 +2,10 @@
 
 import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile-record-types.ts';
-import { implicitObjects, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
+import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
 import { readCachePartitions } from './source/cache-partitions.ts';
-import { spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
+import { NotImplementedError, spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
 
 const DEFAULT_ORG_DOMAIN = 'napex.my.salesforce.com';
 
@@ -57,6 +57,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     const bare = ns && o.name.slice(ns.length + 2).toLowerCase();
     if (bare && !source.has(bare)) installed.set(bare, o.name.toLowerCase());
   }
+  const unsettled = unsettledShares([...source.values()]);
   if (ownNamespace) {
     for (const o of source.values()) {
       for (const spelling of spellingsWithin(ownNamespace, o.name).map((name) => name.toLowerCase())) {
@@ -105,7 +106,11 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     const own = standard.sobject(name, { unlisted: true });
     return own && { ...own, fields: withOrgTargets(own.name, own.fields, targets) };
   };
-  const sobject = (name: string, opts?: SObjectLookup): SObjectSchema | undefined => listed(name) ?? (opts?.unlisted ? unlisted(name) : undefined);
+  const sobject = (name: string, opts?: SObjectLookup): SObjectSchema | undefined => {
+    const parent = unsettled.get(name.toLowerCase());
+    if (parent) throw new NotImplementedError(`the share object of ${parent}, whose object file states no sharingModel`, undefined, 'project-data');
+    return listed(name) ?? (opts?.unlisted ? unlisted(name) : undefined);
+  };
   const platform = 'standard' in standard.index.from ? platformApexTypes(standard.index.from.apiVersion) : undefined;
   const types = new TypeNames([...standard.sobjectNames(), ...sourceNames], platform && { platform, classes: classNames }, platform !== undefined);
   let names: readonly string[] | undefined;

@@ -1,7 +1,7 @@
 // What an org adds to the objects of its source that source does not say: key prefixes, the Master record type, the lookups whose targets are the org's own objects, and the History and Share objects it makes (docs/explanation/design/project.md).
 
 import { idSuffix, type ChildRelationship, type RecordType } from '@napex/apex-model';
-import { PERSON_NAME_PARTS } from '@napex/org/records';
+import { PERSON_NAME_PARTS, hasShareTable, isShareableCustom } from '@napex/org/records';
 import type { FieldSchema, OrgSettings, SObjectSchema } from '@napex/schema';
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -98,11 +98,6 @@ export function recordTypeRows(o: SObjectSchema): Record<string, string | boolea
   return (o.recordTypes ?? []).filter((r) => !r.master && r.id).map((r) => ({ Id: r.id!, DeveloperName: r.developerName, Name: r.name, SobjectType: o.name, IsActive: !!r.active, NamespacePrefix: null, Description: null }));
 }
 
-function hasShare(o: SObjectSchema): boolean {
-  const external = o.externalSharingModel ?? (o.sharingModel === 'ReadWrite' ? 'Private' : undefined);
-  return [o.sharingModel, external].some((model) => model === 'Private' || model === 'Read');
-}
-
 type PlatformChild = [child: string, field: string, relationship: string | undefined, cascade: boolean];
 
 const CUSTOM_CHILDREN: PlatformChild[] = [
@@ -178,7 +173,7 @@ export function withPlatformChildren(o: SObjectSchema, children: readonly ChildR
     ...CUSTOM_CHILDREN,
     ...(o.activities ? ACTIVITY_CHILDREN : []),
     ...(o.history ? [[`${stem}__History`, 'ParentId', 'Histories', true] as PlatformChild] : []),
-    ...(hasShare(o) ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
+    ...(hasShareTable(o) ? [[`${stem}__Share`, 'ParentId', 'Shares', true] as PlatformChild] : []),
   ];
   const have = new Set((children ?? []).filter((r) => r.relationshipName).map((r) => r.relationshipName!.toLowerCase()));
   return [
@@ -282,13 +277,19 @@ function shareOf(parent: SObjectSchema, name: string, cause: FieldSchema): SObje
   };
 }
 
+export function unsettledShares(source: SObjectSchema[]): Map<string, string> {
+  const names = new Set(source.map((o) => o.name.toLowerCase()));
+  const open = source.filter((o) => isShareableCustom(o) && !o.sharingModel && !hasShareTable(o));
+  return new Map(open.map((o) => [`${o.name.slice(0, -'__c'.length)}__share`.toLowerCase(), o.name] as const).filter(([share]) => !names.has(share)));
+}
+
 export function implicitObjects(source: SObjectSchema[], shareCause: () => FieldSchema): SObjectSchema[] {
   const names = new Set(source.map((o) => o.name.toLowerCase()));
   const out: SObjectSchema[] = [];
-  for (const o of source.filter((x) => /__c$/i.test(x.name) && !x.customSetting)) {
+  for (const o of source.filter(isShareableCustom)) {
     const stem = o.name.slice(0, -'__c'.length);
     if (o.history && !names.has(`${stem}__history`.toLowerCase())) out.push(historyOf(o, `${stem}__History`));
-    if (hasShare(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`, shareCause()));
+    if (hasShareTable(o) && !names.has(`${stem}__share`.toLowerCase())) out.push(shareOf(o, `${stem}__Share`, shareCause()));
   }
   return out;
 }

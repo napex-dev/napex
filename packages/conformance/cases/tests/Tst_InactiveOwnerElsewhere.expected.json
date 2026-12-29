@@ -1,0 +1,85 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "convertALeadThatKeepsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: no owner named INACTIVE_OWNER_OR_USER () Record owner cannot be an inactive user. | me named ok account me contact me lead sbea opportunity me",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertALeadThatKeepsOne: line 155, column 1"
+    },
+    {
+      "name": "convertALeadThatKeepsOneIntoAnAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: makes an opportunity INACTIVE_OWNER_OR_USER () Record owner cannot be an inactive user.",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertALeadThatKeepsOneIntoAnAccount: line 184, column 1"
+    },
+    {
+      "name": "convertALeadThatKeepsOneMakingNothing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: makes nothing ok account me contact me lead sbea",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertALeadThatKeepsOneMakingNothing: line 177, column 1"
+    },
+    {
+      "name": "convertIntoRecordsThatKeepOneAndTakeNone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: unfilled ok account sbea contact sbea lead me opportunity me | account null contact null",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertIntoRecordsThatKeepOneAndTakeNone: line 249, column 1"
+    },
+    {
+      "name": "convertIntoRecordsThatKeepOneAndTakeValues",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: filled ok account sbea contact sbea lead me opportunity me | account 12345678 contact sbe",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertIntoRecordsThatKeepOneAndTakeValues: line 242, column 1"
+    },
+    {
+      "name": "convertSeveralWithOneThatKeepsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: System.DmlException ConvertLead failed. First exception on row 0; first error: INACTIVE_OWNER_OR_USER, Record owner cannot be an inactive user.: [] | INACTIVE_OWNER_OR_USER () Record owner cannot be an inactive user. | ok",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertSeveralWithOneThatKeepsOne: line 209, column 1"
+    },
+    {
+      "name": "convertToAnInactiveOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: inactive named INACTIVE_OWNER_OR_USER () Record owner cannot be an inactive user.",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.convertToAnInactiveOwner: line 220, column 1"
+    },
+    {
+      "name": "mergeAccounts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account master keeps ok master sbea duplicate me | Account duplicate keeps ok master me duplicate sbea | child sbea moved true",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.mergeAccounts: line 286, column 1"
+    },
+    {
+      "name": "mergeContacts",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Contact master keeps ok master sbea duplicate me | Contact duplicate keeps ok master me duplicate sbea",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.mergeContacts: line 293, column 1"
+    },
+    {
+      "name": "mergeLeads",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Lead master keeps ok master sbea duplicate me | Lead duplicate keeps ok master me duplicate sbea",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.mergeLeads: line 300, column 1"
+    },
+    {
+      "name": "triggerOnARecordThatKeepsOne",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account touched ok sbea | Account set to the same ok sbea | Account set to me ok me | Lead touched ok sbea | Lead set to the same ok sbea | Lead set to me ok me | Sb_Parent__c touched ok sbea | Sb_Parent__c set to the same ok sbea | Sb_Parent__c set to me ok me",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.triggerOnARecordThatKeepsOne: line 101, column 1"
+    },
+    {
+      "name": "triggerReplacesAnInactiveOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account insert ok me | Account update ok me | Lead insert ok me | Lead update ok me | Sb_Parent__c insert ok me | Sb_Parent__c update ok me",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.triggerReplacesAnInactiveOwner: line 119, column 1"
+    },
+    {
+      "name": "triggerSetsAnInactiveOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Account insert INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbeb>] as owner of account | Account update INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbeb>] as owner of account | Account held me | Lead insert INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbeb>] as owner of lead | Lead update INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbeb>] | Lead held me | Sb_Parent__c insert INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbeb>] as owner of <entity Id> | Sb_Parent__c update INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbeb>] as owner of <entity Id> | Sb_Parent__c held me",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwnerElsewhere.done: line 55, column 1\nClass.Tst_InactiveOwnerElsewhere.triggerSetsAnInactiveOwner: line 80, column 1"
+    }
+  ]
+}

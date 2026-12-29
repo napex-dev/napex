@@ -7,7 +7,7 @@
 // | RowCause is Manual unless the row says otherwise                                              | before write             | none        | dml/146  | none          |
 // | AccessLevel All is refused: INVALID_ACCESS_LEVEL, with no text                                | after customValidation   | none        | dml/146  | none          |
 // | A Manual row for the record's own owner is refused: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY; one with an Apex sharing reason is kept | after customValidation | none | dml/146, dml/333 | none |
-// | A Manual row at a level the object's default already gives is refused, on insert and update, before the owner check: FIELD_INTEGRITY_EXCEPTION, trivial share level. A user inside has the internal default; a group is held against the external one too | after customValidation | none | tests/Tst_TrivialShares, dml/358 | none |
+// | A Manual row at a level the object's default already gives is refused, on insert and update, before the owner check: FIELD_INTEGRITY_EXCEPTION, trivial share level. A user inside has the internal default; a group is held against the external one too, and names it | after customValidation | none | tests/Tst_TrivialShares, dml/358, tests/Tst_ReadWriteShareRows | none |
 // | A second row for the same record, user or group and RowCause is no new row: the first takes its values, the later level even when lower, also within one statement | before write | none | dml/146, tests/Tst_ShareRepeat, tests/Tst_StdShareRepeat | none |
 //
 // | A record of a read only custom object gets the same owner row                                 | after write              | none        | tests/Tst_ShareRows | none |
@@ -19,7 +19,7 @@
 // standard object whose default access a project makes Private or Read are a Gap. Delete of a share row is the standard plan (tests/Tst_Sharing saves them).
 
 import { NotImplementedError, findField, sobjectOf, string, type SObjectDescribe, sameId } from '@napex/apex-model';
-import { putField, stringField as text, type StoredFields } from '../../records/index.ts';
+import { externalModelOf, isShareableCustom, putField, restrictsAccess, stringField as text, type StoredFields } from '../../records/index.ts';
 import { failRow } from '../order-of-execution/refusal.ts';
 import { STANDARD, type PlatformFamily } from '../order-of-execution/save-plan.ts';
 import { liveRows, type Attempt, type AttemptRow, type Phase } from '../order-of-execution/types.ts';
@@ -31,9 +31,9 @@ const SHARE_ID_PREFIX = '02c';
 const LEVELS = ['Read', 'Edit', 'All'];
 
 const isShareTable = (d: SObjectDescribe): boolean => !!d.custom && /__share$/i.test(d.name) && !!findField(d, 'ParentId') && !!findField(d, 'AccessLevel');
-const isSharedCustom = (d: SObjectDescribe): boolean => !!d.custom && /__c$/i.test(d.name) && !d.customSetting && (d.sharingModel === 'Private' || d.sharingModel === 'Read');
+const isSharedCustom = (d: SObjectDescribe): boolean => isShareableCustom(d) && restrictsAccess(d.sharingModel);
 
-const isSharedOutsideOnly = (d: SObjectDescribe): boolean => !!d.custom && /__c$/i.test(d.name) && !d.customSetting && d.sharingModel === 'ReadWrite' && d.externalSharingModel !== 'ReadWrite';
+const isSharedOutsideOnly = (d: SObjectDescribe): boolean => isShareableCustom(d) && d.sharingModel === 'ReadWrite' && restrictsAccess(externalModelOf(d));
 
 const SHARED_ELSEWHERE = new Set(['Account', 'Contact', 'Opportunity', 'Case', 'Lead']);
 const isOtherSharedStandard = (d: SObjectDescribe): boolean => !d.custom && !SHARED_ELSEWHERE.has(d.name) && (d.sharingModel === 'Private' || d.sharingModel === 'Read') && !!findField(d, 'OwnerId');
@@ -57,17 +57,15 @@ function trivialDefault(at: Attempt, fields: StoredFields): string | undefined {
   if (!shared || level === null || who === null) return undefined;
   const internal = shared.sharingModel ?? 'ReadWrite';
   if (!gives(internal, level)) return undefined;
-  const external = shared.externalSharingModel ?? 'Private';
-  if (who.startsWith('005')) {
+  const user = who.startsWith('005');
+  const external = externalModelOf(shared);
+  if (user) {
     const type = text(at.store.records.get(who)?.fields ?? new Map(), 'UserType') ?? 'Standard';
     if (type !== 'Standard') throw new NotImplementedError(`a share row of ${shared.name} for a user of the type ${type}, at a level the internal default gives`, at.host.loc);
-  } else {
-    if (!gives(external, level)) return undefined;
-    if (external !== internal) throw new NotImplementedError(`a share row of ${shared.name} for a group, at a level its different internal and external defaults both give`, at.host.loc);
-  }
+  } else if (!gives(external, level)) return undefined;
   const cause = text(fields, 'RowCause') ?? 'Manual';
   if (cause !== 'Manual') throw new NotImplementedError(`a share row of ${shared.name} with the cause ${cause}, at a level the default gives`, at.host.loc);
-  return DEFAULT_LEVELS[internal];
+  return DEFAULT_LEVELS[user ? internal : external];
 }
 
 function refuseTrivial(at: Attempt, row: AttemptRow): boolean {
@@ -190,7 +188,7 @@ export const share: PlatformFamily = {
       matches: isSharedOutsideOnly,
       plans: {
         insert: PLAIN,
-        update: STANDARD.after('write', moveOwnerShare, { touches: ['OwnerId'] }).pinnedBy('tests/Tst_ReadWriteShareRows'),
+        update: STANDARD.after('write', moveOwnerShare, { touches: ['OwnerId'] }).pinnedBy(PROBE),
         delete: PLAIN,
         undelete: PLAIN,
       },

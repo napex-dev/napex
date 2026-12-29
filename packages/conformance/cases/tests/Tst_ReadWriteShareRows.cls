@@ -85,6 +85,27 @@ private class Tst_ReadWriteShareRows {
         Assert.fail(String.join(out, ' | '));
     }
 
+    @IsTest static void readOnlyOutside() {
+        User a = mk('rwa'); User b = mk('rwb');
+        Id grp = [SELECT Id FROM Group WHERE Type = 'Organization' LIMIT 1].Id;
+        Map<Id, String> n = new Map<Id, String>{ a.Id => 'a', b.Id => 'b', grp => 'all' };
+        Sb_OpenRead__c r = new Sb_OpenRead__c(Name = 'rw');
+        insert r;
+        List<String> out = new List<String>{ 'insert ' + rows('Sb_OpenRead', r.Id, n) };
+        out.add('user Read ' + share('Sb_OpenRead', r.Id, a.Id, 'Read'));
+        out.add('group Read ' + share('Sb_OpenRead', r.Id, grp, 'Read'));
+        out.add('group Edit ' + share('Sb_OpenRead', r.Id, grp, 'Edit'));
+        insert new Sb_OpenRead__Share(ParentId = r.Id, UserOrGroupId = grp, AccessLevel = 'Edit', RowCause = 'Sb_OpenReadReason__c');
+        out.add('rows ' + rows('Sb_OpenRead', r.Id, n));
+        r.Name = 'renamed';
+        update r;
+        out.add('renamed ' + rows('Sb_OpenRead', r.Id, n));
+        r.OwnerId = b.Id;
+        update r;
+        out.add('owner changed ' + rows('Sb_OpenRead', r.Id, n));
+        Assert.fail(String.join(out, ' | '));
+    }
+
     @IsTest static void privateOutside() {
         run('Sb_Hist');
     }

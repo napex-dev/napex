@@ -45,7 +45,18 @@ function readied(host: SaveHost, c: LeadRequest): Ready | Converted {
     const named = [stringIn(contact?.fields.get('firstname')?.value), stringIn(contact?.fields.get('lastname')?.value)].filter(Boolean).join(' ');
     return refused('CANNOT_UPDATE_CONVERTED_LEAD', `This lead was already converted to the contact ${named} on ${messageDate(lead.fields.get('converteddate')?.value)}.`);
   }
+  if (ownerIsInactive(host, c, lead)) {
+    if (makesRecords(c)) return refused('INACTIVE_OWNER_OR_USER', 'Record owner cannot be an inactive user.');
+    if (c.ownerId) throw new NotImplementedError('a lead conversion that creates no record and names an inactive owner', host.loc);
+  }
   return { c, lead, status: stringIn(status.fields.get('masterlabel')?.value) ?? c.convertedStatus };
+}
+
+const makesRecords = (c: LeadRequest): boolean => !c.accountId || !c.contactId || !(c.opportunityId || c.doNotCreateOpportunity);
+
+function ownerIsInactive(host: SaveHost, c: LeadRequest, lead: StoredRecord): boolean {
+  const owner = c.ownerId ?? stringIn(lead.fields.get('ownerid')?.value);
+  return host.run.store.records.get(owner ?? '')?.fields.get('isactive')?.value?.v === false;
 }
 
 const isReady = (r: Ready | Converted): r is Ready => 'lead' in r;

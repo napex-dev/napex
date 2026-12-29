@@ -8,7 +8,7 @@ import { type NativeSig, type NativeTypeInfo, type Candidate, type Ctx, Checker,
 import { checkDatabaseCall, checkEventPublish, checkUpsertField, isDatabaseDmlCall } from '../database/dml.ts';
 import { declaredTypeRefused, mostSpecific, nearestNative, type Rank } from '../types/overload-rules.ts';
 import { checkSplitAfterType, missingName, targetOf } from './expressions.ts';
-import { isTrigger, lackedStaticOwner, objectLacksStatic, unknownBeforeSafeDot, unknownQualifier } from './unknown-names.ts';
+import { isTrigger, objectLacksStatic, unknownBeforeSafeDot, unknownQualifier } from './unknown-names.ts';
 import { refusesNativeArguments, shownNative } from '../references/native-arguments.ts';
 import { noteNativeCall } from '../references/missing-members.ts';
 import { checkDatabaseArguments, checkNullNumbers, refusesSystemComparison } from '../references/native-statics.ts';
@@ -88,8 +88,6 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     if (refusesInstanceThroughType(ck, target.native, e, args, ctx)) return UNKNOWN;
     if (refusesSystemComparison(ck, target.native, e, args)) return UNKNOWN;
     if (refusesStaticArguments(ck, target.native, args, e, ctx.owner?.apiVersion)) return UNKNOWN;
-    const lacking = lackedStaticOwner(ck, target.native, e);
-    if (lacking) return missing(lacking), UNKNOWN;
     const removed = target.native.removedStatics?.get(e.name.toLowerCase());
     if (removed !== undefined && (ctx.owner?.apiVersion ?? Infinity) > removed) ck.report(`Method was removed after version ${removed}.0: ${e.name}`, e.loc);
     if (target.native.name === 'Math') checkNullNumbers(ck, target.native.statics, e, args);

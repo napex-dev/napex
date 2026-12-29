@@ -9,7 +9,6 @@ import { noteMissingField } from '../references/missing-fields.ts';
 import { leftmostIsValue, missingName } from './expressions.ts';
 
 const WRITTEN_AS_TYPE = /^[A-Z]|__[a-z]+$/;
-const EVERY_OBJECT = /^(equals|hashcode|tostring)$/;
 const SITE_DEFINED = /^(page|label|system\.page|system\.label)(\.|$)/i;
 const DESCRIBE_STEPS = /^(fields|fieldsets|sobjecttype)$/i;
 const CLASS_LIKE_NAMESPACES = /^(system|schema|database|messaging)$/i;
@@ -153,15 +152,6 @@ export function unknownBeforeSafeDot(ck: Checker, e: A.Expr, ctx: Ctx): boolean 
   else if (!mayBeType(ck, written, ctx)) unknownRead(ck, e, ctx);
   else return false;
   return true;
-}
-
-export function lackedStaticOwner(ck: Checker, native: NativeTypeInfo, call: A.CallExpr): string | undefined {
-  const platform = ck.orgTypes?.platformMethod?.bind(ck.orgTypes);
-  if (!platform || native.enumConstants || native.documentedMethods || sobjectDescribe(ck, native.name)) return undefined;
-  const key = call.name.toLowerCase();
-  const type = `system.${native.name.toLowerCase()}`;
-  if (EVERY_OBJECT.test(key) || native.statics.has(key) || native.instance.has(key) || platform(type, call.name) || ![...native.statics.keys()].some((k) => platform(type, k))) return undefined;
-  return CLASS_LIKE_NAMESPACES.test(native.name) ? native.name : `System.${native.name}`;
 }
 
 export function objectLacksStatic(ck: Checker, call: A.CallExpr, ctx: Ctx): SObjectDescribe | undefined {

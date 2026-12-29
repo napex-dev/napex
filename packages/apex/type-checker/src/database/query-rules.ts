@@ -5,7 +5,7 @@ import { dateFunctionOf, findField, findRelationship, isCustomMetadata, type Agg
 import { isNamed } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { boundType, columnClass, conditionColumn, filterProblem, valueProblem, type ColumnClass, type Problem } from './filters.ts';
-import { columnKey, columnOf, columnProblem, custom, type Column } from './soql-columns.ts';
+import { columnKey, columnOf, columnProblem, custom, lookupObject, type Column } from './soql-columns.ts';
 import { isAggregateQuery, isCountQuery, sobjectDescribe } from './soql.ts';
 
 type Condition = Extract<A.SoqlCondition, { kind: 'compare' }>;
@@ -106,7 +106,7 @@ function typeofProblem({ ck, d }: Query, s: Selected<'typeof'>): Problem | undef
     if (targets.length && !targets.some((t) => t.toLowerCase() === object.name.toLowerCase())) return at(w.col, `WHEN operand '${w.type}' is not a valid entity type for polymorphic field '${written}'`);
     return fieldsOf(object, w.fields);
   });
-  return when ?? (s.else ? fieldsOf(sobjectDescribe(ck, 'Name'), s.else) : undefined);
+  return when ?? (s.else ? fieldsOf(lookupObject(ck, lookup), s.else) : undefined);
 }
 
 export const unsupportedObject = (name: string): string => `sObject type '${name}' is not supported. ${custom('object', '__c').replace('custom object name. Please', 'entity name. Please')}`;

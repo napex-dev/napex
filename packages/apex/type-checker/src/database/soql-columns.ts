@@ -1,6 +1,6 @@
 // Checker: SOQL columns — the fields and relationships a query names that its object lacks, and the compile error the org shows for one (cases soql/319-336).
 
-import { dateFunctionOf, findField, findRelationship, relationshipType, type FieldDescribe, type SObjectDescribe } from '@napex/apex-model';
+import { dateFunctionOf, findField, findRelationship, type FieldDescribe, type SObjectDescribe } from '@napex/apex-model';
 import type { Checker } from '../checker.ts';
 import { sobjectDescribe } from './soql.ts';
 
@@ -56,6 +56,13 @@ export interface Column {
   field: FieldDescribe;
 }
 
+const readsName = (lookup: FieldDescribe): boolean => !!lookup.namePointing && !(lookup.referenceTo?.length === 1 && lookup.referenceTo[0] === 'PermissionSet');
+
+export function lookupObject(ck: Checker, lookup: FieldDescribe): SObjectDescribe | undefined {
+  if (readsName(lookup)) return sobjectDescribe(ck, 'Name');
+  return lookup.referenceTo?.length === 1 ? sobjectDescribe(ck, lookup.referenceTo[0]!) : undefined;
+}
+
 type Walked = { column: Column } | { problem: string } | undefined;
 
 function walk(ck: Checker, d: SObjectDescribe, path: string[]): Walked {
@@ -70,8 +77,8 @@ function walk(ck: Checker, d: SObjectDescribe, path: string[]): Walked {
     }
     const lookup = findRelationship(at, head!);
     if (!lookup) return { problem: unknownRelationship(head!) };
-    if (lookup.referenceTo?.length !== 1 && tail.length > 1) return undefined;
-    at = sobjectDescribe(ck, lookup.referenceTo?.length === 1 ? relationshipType(lookup) : 'Name');
+    if (readsName(lookup) && tail.length > 1) return undefined;
+    at = lookupObject(ck, lookup);
     rest = tail;
   }
   return undefined;

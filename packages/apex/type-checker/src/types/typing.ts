@@ -3,9 +3,10 @@
 import type * as A from '@napex/apex-parser';
 import { SCALAR_TYPE_NAMES } from '@napex/apex-model';
 import type { UserClass } from '../classes/classes.ts';
-import { PRIMITIVES, UNKNOWN, VOID, bareName, isCollectionOrMap, isPrimitive, isNamed, named, refusedScalars, sameStatic, type Named, type StaticType } from './static-type.ts';
+import { PRIMITIVES, UNKNOWN, VOID, bareName, isCollectionOrMap, isPrimitive, isNamed, named, refusedScalars, sameStatic, sobjectType, type Named, type StaticType } from './static-type.ts';
 import { takesAnyArgument } from './overload-rules.ts';
 import { Checker, type NativeTypeInfo, hasUnknown, splitTop } from '../checker.ts';
+import { sobjectDescribe } from '../database/soql.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 
 export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undefined): boolean {
@@ -76,7 +77,9 @@ export function parseSig(ck: Checker, s: string, bind: (v: string) => StaticType
   if (PRIMITIVES[key]) return named(PRIMITIVES[key]);
   if (key === 'object') return named('Object');
   const native = ck.natives.findClass(m[1]!);
-  return native ? named(native.name, args) : UNKNOWN;
+  if (native) return named(native.name, args);
+  const sobject = sobjectDescribe(ck, m[1]!);
+  return sobject ? sobjectType(sobject) : UNKNOWN;
 }
 
 export function genericInterfaceMismatch(ck: Checker, from: StaticType, to: StaticType): boolean {

@@ -22,6 +22,7 @@ describe('connectOrg', () => {
     await org.soap('apex', '<run/>', '<Head/>');
     expect(sent[0]!.url).toBe('https://org.example/services/data/v68.0/query?q=x');
     expect(new Headers(sent[0]!.init.headers).get('authorization')).toBe('Bearer 00D1!t');
+    expect(new Headers(sent[0]!.init.headers).get('accept')).toBe('application/json');
     expect(sent[1]!.url).toBe('https://org.example/services/Soap/s/68.0/00D1');
     expect(sent[1]!.init.body).toContain('<sessionId>00D1!t</sessionId></SessionHeader><Head/></env:Header><env:Body><run/>');
   });

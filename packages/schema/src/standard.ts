@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import type { ChildRelationship, DescribeFacts } from '@napex/apex-model';
+import type { ChildRelationship, DescribeFacts, PlatformMethod } from '@napex/apex-model';
 import { compact, type ApexTypeNames, type FieldSchema, type ReadSchema, type SchemaIndex, type SObjectSchema } from './format.ts';
 import { SchemaStore } from './store.ts';
 import { readStandardLabels } from './standard-labels.ts';
@@ -96,6 +96,36 @@ const platformTypesFile = (apiVersion: string) => `platform-types-v${apiVersion}
 export function platformApexTypes(apiVersion: string, dir = STANDARD_DIR): ApexTypeNames['platform'] | undefined {
   const file = join(dir, platformTypesFile(apiVersion));
   return existsSync(file) ? (JSON.parse(gunzipSync(readFileSync(file)).toString('utf8')) as ApexTypeNames['platform']) : undefined;
+}
+
+const platformMethodsFile = (apiVersion: string) => `platform-methods-v${apiVersion}.json.gz`;
+
+export type PlatformMethods = Record<string, Record<string, PlatformMethod>>;
+
+interface DeclaredType {
+  methods?: { name: string; isStatic: boolean; argTypes: string[] }[];
+}
+
+export function platformMethodsOf(declared: Record<string, Record<string, DeclaredType>>): PlatformMethods {
+  const types: PlatformMethods = {};
+  for (const [namespace, members] of Object.entries(declared).sort(([a], [b]) => a.localeCompare(b))) {
+    if (namespace === 'ConnectApi') continue;
+    for (const [type, { methods = [] }] of Object.entries(members)) {
+      const named: Record<string, PlatformMethod> = {};
+      for (const m of methods) ((named[m.name.toLowerCase()] ??= {})[m.isStatic ? 'static' : 'instance'] ??= []).push(m.argTypes);
+      if (methods.length) types[`${namespace}.${type}`.toLowerCase()] = named;
+    }
+  }
+  return types;
+}
+
+export function writePlatformMethods(apiVersion: string, methods: PlatformMethods, dir = STANDARD_DIR): void {
+  writeFileSync(join(dir, platformMethodsFile(apiVersion)), gzipSync(JSON.stringify(methods), { level: 9 }));
+}
+
+export function platformMethods(apiVersion: string, dir = STANDARD_DIR): PlatformMethods {
+  const file = join(dir, platformMethodsFile(apiVersion));
+  return existsSync(file) ? (JSON.parse(gunzipSync(readFileSync(file)).toString('utf8')) as PlatformMethods) : {};
 }
 
 function versionsOf(variant: string, dir: string): string[] {

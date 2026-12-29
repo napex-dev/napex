@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ReadSchema, SObjectSchema } from './format.ts';
-import { STANDARD_DIR, buildStandardSchema, openStandardSchema, standardSchemaFiles } from './standard.ts';
+import { STANDARD_DIR, buildStandardSchema, openStandardSchema, platformMethodsOf, standardSchemaFiles } from './standard.ts';
 
 const field = (name: string, extra: object = {}) => ({ name, label: name, type: 'string', ...extra });
 const account: SObjectSchema = {
@@ -98,5 +98,16 @@ describe('the standard schema', () => {
 
   it('names the versions it has when asked for one it lacks', () => {
     expect(() => openStandardSchema('1.0')).toThrow(/no standard schema for API version 1\.0 .*68\.0/);
+  });
+});
+
+describe('platformMethodsOf', () => {
+  it('lists the arguments of each overload under lower-case names, static apart from instance, without ConnectApi', () => {
+    const method = (name: string, isStatic: boolean, ...argTypes: string[]) => ({ name, isStatic, argTypes });
+    const declared = {
+      System: { Id: { methods: [method('valueOf', true, 'String'), method('valueOf', true, 'String', 'Boolean'), method('to15', false)] }, Empty: {} },
+      ConnectApi: { Chatter: { methods: [method('get', true)] } },
+    };
+    expect(platformMethodsOf(declared)).toEqual({ 'system.id': { valueof: { static: [['String'], ['String', 'Boolean']] }, to15: { instance: [[]] } } });
   });
 });

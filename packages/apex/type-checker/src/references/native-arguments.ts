@@ -1,38 +1,39 @@
-// Checker: native instance calls — whether an overload of the registry takes the arguments, and whether literal nulls leave several (cases compile/117, 135-142, collections/116).
+// Checker: calls of native methods, static and instance: whether an overload takes the arguments, and whether literal nulls leave several (cases compile/117, 135-142, 272, 273, collections/116).
 
 import type * as A from '@napex/apex-parser';
-import { formatStatic, isNamed, refusedScalars, sameStatic, bareName, type Named, type StaticType } from '../types/static-type.ts';
+import { formatStatic, isNamed, isPrimitive, named, refusedScalars, sameStatic, bareName, type Named, type StaticType } from '../types/static-type.ts';
 import { mostSpecific } from '../types/overload-rules.ts';
 import { type NativeSig, type NativeTypeInfo, Checker, hasUnknown } from '../checker.ts';
-import { parseSig } from '../types/typing.ts';
+import { fullNativeName, parseSig } from '../types/typing.ts';
 
-const RECORDED_METHODS: Record<string, string> = {
-  list: 'add addall contains deepclone get indexof remove set sort',
-  set: 'add addall contains containsall remove removeall retainall',
-  map: 'containskey get put putall remove',
-  string:
-    'abbreviate center charat compareto contains containsany containsignorecase containsnone containsonly countmatches difference endswith endswithignorecase equalsignorecase getlevenshteindistance indexof indexofany indexofanybut indexofdifference indexofignorecase lastindexof lastindexofignorecase left leftpad mid remove removeend removeendignorecase removestart removestartignorecase repeat replace replaceall replacefirst right rightpad split startswith startswithignorecase substring substringafter substringafterlast substringbefore substringbeforelast substringbetween template tolowercase touppercase',
-  date: 'adddays addmonths addyears daysbetween issameday monthsbetween',
-  datetime: 'adddays addhours addminutes addmonths addseconds addyears format formatgmt issameday',
-  time: 'addhours addmilliseconds addminutes addseconds',
-  decimal: 'divide pow round setscale',
-  sobject: 'adderror clone get getsobject getsobjects isset put putsobject setoptions',
-  httprequest: 'getheader setbody setbodyasblob setcompressed setendpoint setheader setmethod settimeout',
-  formulabuilder: 'parseastemplate withformula withglobalvariables withreturntype withtype',
-  singleemailmessage: 'setfileattachments',
+const UNLISTED: Record<string, string[][]> = {
+  'database.convertlead': [['Database.LeadConvert', 'Object']],
+  'database.getcursor': [['String', 'Object']],
+  'database.getpaginationcursor': [['String', 'Object']],
+  'database.getquerylocator': [['List<Object>', 'System.AccessLevel']],
+  'database.update': [['SObject', 'Object'], ['List<SObject>', 'Object']],
+  'decimal.divide': [['Decimal', 'Integer', 'Object']],
+  'eventbus.publishwithaccesslevel': [['SObject', 'Object'], ['List<SObject>', 'Object'], ['SObject', 'Object', 'Object'], ['List<SObject>', 'Object', 'Object']],
+  'accesslevel.equals': [['Object']],
+  'schema.describesobjects': [['List<String>', 'Object']],
+  'system.attachfinalizer': [['Object']],
+  'system.enqueuejob': [['Object'], ['Object', 'Object']],
+  'test.setcurrentpage': [['Object']],
+  'test.setcurrentpagereference': [['Object']],
+  'webservicecallout.invoke': [['Object', 'Object', 'Map', 'List']],
 };
-const TAKES_ANYTHING: Record<string, number> = { 'decimal.divide': 2 };
 const HIDDEN: Record<string, string> = { 'datetime.adddays(long)': 'Method is not visible: Datetime Datetime.addDays(Double)' };
 const SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob']);
 const COLLECTIONS = new Set(['list', 'set', 'map']);
 const QUALIFIED: Record<string, string> = { type: 'System.Type', sobjecttype: 'Schema.SObjectType', sobjectfield: 'Schema.SObjectField' };
-const SHOWN: Record<string, string> = { ...QUALIFIED, iterable: 'System.Iterable', iterator: 'System.Iterator' };
+const SHOWN: Record<string, string> = { ...QUALIFIED, iterable: 'System.Iterable', iterator: 'System.Iterator', dmloptions: 'Database.DMLOptions' };
 
 interface Call {
   ck: Checker;
   at: A.CallExpr;
   receiver: Named;
   args: StaticType[];
+  isStatic?: true;
 }
 
 const platform = (t: Named): string => (t.user ? '' : bareName(t).toLowerCase());
@@ -51,8 +52,20 @@ function argumentFits(ck: Checker, from: StaticType, to: StaticType): boolean {
   if (from.user && to.user) return ck.table.isSubtype(from.user, to.user) || !!ck.table.foreignBase(from.user) || !ck.table.interfacesKnown(from.user);
   if (from.user || to.user) return !isRecord(from.user ? to : from);
   if (isRecord(from) || isRecord(to)) return b === 'sobject' && isRecord(from);
-  return !(QUALIFIED[a] && QUALIFIED[b]);
+  return !(QUALIFIED[a] && QUALIFIED[b]) && platformClassFits(ck, from, to);
 }
+
+function platformClassFits(ck: Checker, from: Named, to: Named): boolean {
+  const [given, wanted] = [ck.natives.findClass(from.name), ck.natives.findClass(to.name)];
+  return !given || !wanted || given === wanted || ck.natives.typeNames(given).has(wanted.name.toLowerCase());
+}
+
+const isText = (t: StaticType): boolean => t.kind === 'named' && ['id', 'string'].includes(platform(t));
+
+const isFraction = (t: StaticType): boolean => t.kind === 'named' && ['decimal', 'double'].includes(platform(t));
+const sameForNull = (a: StaticType, b: StaticType): boolean => (isText(a) && isText(b)) || (isFraction(a) && isFraction(b)) || (a.kind === 'named' && isRecord(a) && isNamed(b, 'SObject'));
+
+const narrowsDecimal = (from: StaticType, to: StaticType): boolean => from.kind === 'named' && to.kind === 'named' && platform(from) === 'decimal' && platform(to) === 'double';
 
 function takesCollection(ck: Checker, from: Named, to: Named): boolean {
   const [a, b] = [platform(from), platform(to)];
@@ -65,20 +78,35 @@ function takesCollection(ck: Checker, from: Named, to: Named): boolean {
   return argumentFits(ck, x[0]!, y[0]!) || downcast(x[0]!, y[0]!);
 }
 
-function shown(t: StaticType): string {
-  if (t.kind !== 'named') return formatStatic(t);
-  const name = (!t.user && !t.sobject && SHOWN[platform(t)]) || t.name;
-  return t.args.length ? `${name}<${t.args.map(shown).join(',')}>` : name;
+const LOWERED = new Set(['cache', 'compression', 'dom', 'eventbus', 'formulaeval']);
+const WITHOUT_SYSTEM = new Set(['apexpages', 'blob', 'database', 'date', 'datetime', 'eventbus', 'id', 'messaging', 'schema', 'search', 'time', 'webservicecallout']);
+
+export function shownNative(native: NativeTypeInfo): string {
+  const [namespace, ...nested] = native.name.split('.');
+  const inner = nested.join('.');
+  if (native.name === 'Exception' || COLLECTIONS.has(native.name.toLowerCase())) return native.name;
+  if (!inner && native.namespace && LOWERED.has(native.namespace.toLowerCase())) return `${native.namespace.toLowerCase()}.${native.name}`;
+  if (inner) return `${LOWERED.has(namespace!.toLowerCase()) ? namespace!.toLowerCase() : namespace}.${inner}`;
+  if (native.name === 'Limits') return 'Limit';
+  if (isPrimitive(named(native.name)) || native.name === 'SObject' || WITHOUT_SYSTEM.has(native.name.toLowerCase())) return native.name;
+  return fullNativeName(native);
 }
 
-const signatureText = (c: Call): string => `void ${c.at.name}(${c.args.map(shown).join(', ')})`;
+function shown(ck: Checker, t: StaticType): string {
+  if (t.kind !== 'named') return formatStatic(t);
+  const native = !t.user && !t.sobject && !COLLECTIONS.has(platform(t)) ? ck.natives.findClass(t.name) : undefined;
+  const name = (!t.user && !t.sobject && SHOWN[platform(t)]) || (native ? shownNative(native) : t.name);
+  return t.args.length ? `${name}<${t.args.map((a) => shown(ck, a)).join(',')}>` : name;
+}
+
+const signatureText = (c: Call): string => `void ${c.at.name}(${c.args.map((a) => shown(c.ck, a)).join(', ')})`;
 
 function refuse(c: Call, message: string): true {
   c.ck.report(message, c.at.loc);
   return true;
 }
 
-function refusesBulk(c: Call, sigs: readonly NativeSig[], missing: () => true): boolean | undefined {
+function refusesBulk(c: Call, sigs: readonly Pick<NativeSig, 'params'>[], missing: () => true): boolean | undefined {
   const [arg] = c.args;
   const kind = platform(c.receiver);
   const element = c.receiver.args[kind === 'map' ? 1 : 0];
@@ -87,31 +115,49 @@ function refusesBulk(c: Call, sigs: readonly NativeSig[], missing: () => true): 
   if (!given || !element || hasUnknown(given) || hasUnknown(element)) return undefined;
   if (kind === 'map') {
     if (given.kind !== 'named' || !isRecord(given)) return missing();
-    return !sameStatic(given, element) && !isNamed(element, 'SObject') && refuse(c, `Invalid putAll type ${shown(arg)} found for ${shown(c.receiver)}`);
+    return !sameStatic(given, element) && !isNamed(element, 'SObject') && refuse(c, `Invalid putAll type ${shown(c.ck, arg)} found for ${shown(c.ck, c.receiver)}`);
   }
   if (sameStatic(given, element)) return false;
   const taken = argumentFits(c.ck, given, element);
   const illegal = downcast(given, element) || (kind === 'set' && taken);
-  if (illegal) return refuse(c, `Illegal all method call for argument type, ${shown(arg)}, for collection: ${shown(c.receiver)}`);
+  if (illegal) return refuse(c, `Illegal all method call for argument type, ${shown(c.ck, arg)}, for collection: ${shown(c.ck, c.receiver)}`);
   return !taken && missing();
 }
 
-export function refusesNativeArguments(c: Call, native: NativeTypeInfo, sigs: readonly NativeSig[], typeName: string): boolean {
+const plainName = (type: string): string => type.toLowerCase().replace(/\bsystem\./g, '').replace(/\s/g, '');
+const sameParams = (a: readonly string[], b: readonly string[]): boolean => a.every((p, i) => plainName(p) === plainName(b[i]!));
+
+function overloads(c: Call, native: NativeTypeInfo, built: readonly NativeSig[]): Pick<NativeSig, 'params'>[] {
+  const type = native.name.includes('.') ? native.name : `${native.namespace ?? 'System'}.${native.name}`;
+  const listed = COLLECTIONS.has(native.name.toLowerCase()) ? undefined : c.ck.orgTypes?.platformMethod?.(type, c.at.name)?.[c.isStatic ? 'static' : 'instance'];
+  const taking = (params: readonly string[]) => params.length === c.args.length;
+  const own = built.filter((s) => taking(s.params));
+  const added = (listed ?? []).filter((params) => taking(params) && (!own.length || !params.includes('Object')));
+  return [...own, ...added.filter((params) => !own.some((s) => sameParams(s.params, params))).map((params) => ({ params }))];
+}
+
+function takesUnlisted({ ck, args }: Call, unlisted: readonly string[][]): boolean {
+  return unlisted.some((params) => params.length === args.length && params.every((p, i) => argumentFits(ck, args[i]!, parseSig(ck, p, () => undefined))));
+}
+
+export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: readonly NativeSig[], typeName: string): boolean {
   const { ck, args } = c;
   const cls = native.name.toLowerCase().replace(/^\w+\./, '');
   const method = c.at.name.toLowerCase();
-  if (!RECORDED_METHODS[cls]?.split(' ').includes(method) || !sigs.length || args.some(hasUnknown)) return false;
+  if (args.some(hasUnknown)) return false;
   const hidden = HIDDEN[`${cls}.${method}(${args.map(formatStatic).join(',').toLowerCase()})`];
   if (hidden) return refuse(c, hidden);
-  const type = c.receiver.args.length || c.receiver.sobject ? shown(c.receiver) : typeName;
+  const type = c.receiver.args.length || c.receiver.sobject ? shown(c.ck, c.receiver) : typeName;
   const missing = () => refuse(c, `Method does not exist or incorrect signature: ${signatureText(c)} from the type ${type}`);
+  const sigs = overloads(c, native, built);
   const bulk = refusesBulk(c, sigs, missing);
   if (bulk !== undefined) return bulk;
   const bind = (v: string) => c.receiver.args[native.typeParams.indexOf(v)];
   const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, p, bind))]));
-  const fits = sigs.filter((s) => params.get(s)!.every((p, i) => TAKES_ANYTHING[`${cls}.${method}`] === i || argumentFits(ck, args[i]!, p)));
-  if (!fits.length) return missing();
+  const fits = sigs.filter((s) => params.get(s)!.every((p, i) => argumentFits(ck, args[i]!, p) && !(c.isStatic && narrowsDecimal(args[i]!, p))));
+  if (!fits.length) return !takesUnlisted(c, UNLISTED[`${cls}.${method}`] ?? []) && missing();
   if (fits.length < 2 || !args.some((a) => a.kind === 'null')) return false;
-  const rank = (x: NativeSig, y: NativeSig) => params.get(x)!.map((p, i) => ck.assignable(p, params.get(y)![i]!));
-  return !mostSpecific(fits, rank, false).length && refuse(c, `Ambiguous method signature: ${signatureText(c)}`);
+  const exact = fits.filter((s) => args.every((a, i) => a.kind === 'null' || sameStatic(a, params.get(s)![i]!)));
+  const rank = (x: Pick<NativeSig, 'params'>, y: Pick<NativeSig, 'params'>) => params.get(x)!.map((p, i) => (sameForNull(p, params.get(y)![i]!) ? 'yes' : ck.assignable(p, params.get(y)![i]!)));
+  return !mostSpecific(exact.length ? exact : fits, rank, false).length && refuse(c, `Ambiguous method signature: ${signatureText(c)}`);
 }

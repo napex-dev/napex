@@ -52,7 +52,7 @@ export async function connectOrg(targetOrg: string, readCredentials: (targetOrg:
         url: `${c.instanceUrl}/services/data/v${c.apiVersion}${path}`,
         init: {
           method: body === undefined ? 'GET' : 'POST',
-          headers: { authorization: `Bearer ${c.accessToken}`, 'content-type': 'application/json' },
+          headers: { accept: 'application/json', authorization: `Bearer ${c.accessToken}`, 'content-type': 'application/json' },
           body: body === undefined ? undefined : JSON.stringify(body),
         },
       }));

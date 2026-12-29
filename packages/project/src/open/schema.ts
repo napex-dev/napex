@@ -1,6 +1,6 @@
 // The project schema: the standard schema's objects with the source's objects, fields, picklists, record types and custom metadata records on top (docs/explanation/design/project.md).
 
-import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
+import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, platformMethods, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile-record-types.ts';
 import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
@@ -113,9 +113,14 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
   };
   const platform = 'standard' in standard.index.from ? platformApexTypes(standard.index.from.apiVersion) : undefined;
   const types = new TypeNames([...standard.sobjectNames(), ...sourceNames], platform && { platform, classes: classNames }, platform !== undefined);
+  let methods: ReturnType<typeof platformMethods> | undefined;
   let names: readonly string[] | undefined;
   const schema: OrgSchema = {
     mayBeType: (name) => types.mayExist(name),
+    platformMethod: (type, name) => {
+      methods ??= 'standard' in standard.index.from ? platformMethods(standard.index.from.apiVersion) : {};
+      return methods[type.toLowerCase()]?.[name.toLowerCase()];
+    },
     sobject,
     sobjectNames: () => (names ??= [...new Set([...standard.sobjectNames(), ...[...source.values()].map((o) => o.name)])]),
     sobjectByKeyPrefix: (prefix) => {

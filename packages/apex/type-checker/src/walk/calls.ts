@@ -8,14 +8,14 @@ import { type NativeSig, type NativeTypeInfo, type Candidate, type Ctx, Checker,
 import { checkCustomMetadataDml, checkEventPublish, checkUpsertField, isDatabaseDmlCall } from '../database/dml.ts';
 import { declaredTypeRefused, mostSpecific, nearestNative, type Rank } from '../types/overload-rules.ts';
 import { checkSplitAfterType, checkUnreachableField, targetOf } from './expressions.ts';
-import { refusesNativeArguments } from '../references/native-arguments.ts';
+import { refusesNativeArguments, shownNative } from '../references/native-arguments.ts';
 import { noteNativeCall } from '../references/missing-members.ts';
-import { checkDatabaseArguments, checkNullNumbers, refusesNativeStatic, refusesSystemComparison } from '../references/native-statics.ts';
+import { checkDatabaseArguments, checkNullNumbers, refusesSystemComparison } from '../references/native-statics.ts';
 import { lacksMethod } from '../references/unknown-methods.ts';
 import { refusesInstanceThroughType, refusesStaticThroughValue } from '../references/wrong-receiver.ts';
 import { chooseAt } from '../types/user-overloads.ts';
 import { exceptionBase } from '../classes/declarations.ts';
-import { classType, enumName, fullNativeName, nativeNamed, parseSig, argumentAssignable } from '../types/typing.ts';
+import { classType, enumName, nativeNamed, parseSig, argumentAssignable } from '../types/typing.ts';
 
 export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   ck.choices.delete(e);
@@ -71,13 +71,13 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   if ('native' in target && target.native.name === 'Database') checkDatabaseArguments(ck, e, args);
   if ('native' in target && target.native.name === 'EventBus' && e.name.toLowerCase() === 'publish' && args[0]) checkEventPublish(ck, args[0], e.loc);
   if ('native' in target) {
-    const removed = target.native.removedStatics?.get(e.name.toLowerCase());
-    if (removed !== undefined && (ctx.owner?.apiVersion ?? Infinity) > removed) ck.report(`Method was removed after version ${removed}.0: ${e.name}`, e.loc);
     if (target.native.absentStatics?.has(e.name.toLowerCase())) return missing(target.native.name), UNKNOWN;
     if (lacksMethod(ck.natives, target.native, e)) return missing(shownNative(target.native)), UNKNOWN;
     if (refusesInstanceThroughType(ck, target.native, e, args, ctx)) return UNKNOWN;
-    if (refusesNativeStatic(ck, target.native.statics, e.name, args)) return missing(shownNative(target.native)), UNKNOWN;
     if (refusesSystemComparison(ck, target.native, e, args)) return UNKNOWN;
+    if (refusesStaticArguments(ck, target.native, args, e)) return UNKNOWN;
+    const removed = target.native.removedStatics?.get(e.name.toLowerCase());
+    if (removed !== undefined && (ctx.owner?.apiVersion ?? Infinity) > removed) ck.report(`Method was removed after version ${removed}.0: ${e.name}`, e.loc);
     if (target.native.name === 'Math') checkNullNumbers(ck, target.native.statics, e, args);
     return nativeCall(ck, target.native.statics, e.name, args, []) ?? UNKNOWN;
   }
@@ -107,19 +107,15 @@ function superCall(ck: Checker, e: A.CallExpr, args: StaticType[], ctx: Ctx): St
 
 function refusesArguments(ck: Checker, native: NativeTypeInfo, receiver: Named, args: StaticType[], at: A.CallExpr): boolean {
   const key = at.name.toLowerCase();
-  const sigs = ck.natives.lineage(native).flatMap((n) => n.instance.get(key) ?? []).filter((s) => s.params.length === args.length);
-  return refusesNativeArguments({ ck, at, receiver, args }, native, sigs, shownReceiver(native));
+  const built = ck.natives.lineage(native).flatMap((n) => n.instance.get(key) ?? []);
+  if (!built.length) return false;
+  return refusesNativeArguments({ ck, at, receiver, args }, native, built, shownNative(native));
 }
 
-const BARE_RECEIVERS = new Set(['Date', 'Datetime', 'Time']);
-
-function shownReceiver(native: NativeTypeInfo): string {
-  if (BARE_RECEIVERS.has(native.name)) return native.name;
-  const [namespace, inner] = native.name.split('.');
-  return inner ? `${namespace!.toLowerCase()}.${inner}` : shownNative(native);
+function refusesStaticArguments(ck: Checker, native: NativeTypeInfo, args: StaticType[], at: A.CallExpr): boolean {
+  const known = native.statics.get(at.name.toLowerCase());
+  return !!known && refusesNativeArguments({ ck, at, receiver: named(native.name) as Named, args, isStatic: true }, native, known, shownNative(native));
 }
-
-const shownNative = (native: NativeTypeInfo): string => (isPrimitive(named(native.name)) || native.name === 'SObject' ? native.name : fullNativeName(native));
 
 const SETTING_STATIC_ARITY: Record<string, number> = { getall: 0, getinstance: 0, getvalues: 1, getorgdefaults: 0 };
 

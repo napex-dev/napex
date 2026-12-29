@@ -187,6 +187,29 @@ describe('Database.Batchable<T> matching (batchable/002-006)', () => {
   });
 });
 
+describe('calls of a native method', () => {
+  const mailer = { name: 'Mailer', namespace: 'System', statics: new Map([['send', [{ params: ['SObject'], returns: 'Object' }]]]), instance: new Map(), typeParams: [] };
+  const sobject = { name: 'SObject', statics: new Map(), instance: new Map(), typeParams: [] };
+  const natives: NativeTypes = { namespaceRequired: () => false, findClass: (n) => ({ mailer, sobject })[n.toLowerCase()], lineage: (c) => (c ? [c] : []), typeNames: () => new Set() };
+  const account: SObjectDescribe = { name: 'Account', keyPrefix: '001', fields: [{ name: 'Id', type: 'id' }] };
+  const check = (call: string, listed: string[][]) => {
+    const orgTypes = syntheticSchema({ objects: [account], platformMethod: () => ({ static: listed }) });
+    return new Checker(new Map(), natives, { orgTypes }).checkAnonymous(parseAnonymous(`Account a = new Account();\n${call}`)).problems.map((p) => p.message);
+  };
+
+  it('compiles with arguments only the org lists, so that a run stops with a Gap', () => {
+    expect(check('Mailer.send(a, a);', [['SObject'], ['SObject', 'Object']])).toEqual([]);
+  });
+
+  it('refuses a number of arguments neither Napex nor the org has', () => {
+    expect(check('Mailer.send(a, a);', [['SObject']])).toEqual(['Method does not exist or incorrect signature: void send(Account, Account) from the type System.Mailer']);
+  });
+
+  it('does not let a listed Object widen an overload Napex builds', () => {
+    expect(check("Mailer.send('x');", [['Object']])).toEqual(['Method does not exist or incorrect signature: void send(String) from the type System.Mailer']);
+  });
+});
+
 describe('inline SOQL type', () => {
   const sobj = (name: string): SObjectDescribe => ({ name, keyPrefix: '001', fields: [{ name: 'Id', type: 'id' }] });
   const org = syntheticSchema({ objects: [sobj('Account'), sobj('Contact')] });

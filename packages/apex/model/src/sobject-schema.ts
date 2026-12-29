@@ -332,8 +332,14 @@ export interface SObjectLookup {
   unlisted?: true;
 }
 
+export interface PlatformMethod {
+  static?: string[][];
+  instance?: string[][];
+}
+
 export interface OrgSchema {
   mayBeType(name: string): boolean;
+  platformMethod?(type: string, name: string): PlatformMethod | undefined;
   sobject(name: string, opts?: SObjectLookup): SObjectDescribe | undefined;
   sobjectNames(): readonly string[];
   sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;

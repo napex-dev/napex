@@ -1,22 +1,9 @@
-// Checker: native static calls — whether any overload of the registry takes the arguments, whether several take a null, and the argument a query locator takes (cases numbers/110, 111, dml/554, 555; issue #333).
+// Checker: native static calls — whether several overloads take a null, and the argument a query locator takes (cases numbers/110, 111, dml/554, 555; issue #333).
 
 import type * as A from '@napex/apex-parser';
 import { formatStatic, type StaticType } from '../types/static-type.ts';
-import { declaredTypeRefused, isNumberParam } from '../types/overload-rules.ts';
-import { type NativeSig, type NativeTypeInfo, Checker, hasUnknown } from '../checker.ts';
-import { parseSig } from '../types/typing.ts';
-
-function refuses(ck: Checker, arg: StaticType, param: StaticType): boolean {
-  if (param.kind === 'unknown' || arg.kind !== 'named') return false;
-  if (param.kind === 'named' && declaredTypeRefused(arg, param.name)) return true;
-  return ck.assignable(arg, param) === 'no';
-}
-
-export function refusesNativeStatic(ck: Checker, methods: ReadonlyMap<string, NativeSig[]>, name: string, args: StaticType[]): boolean {
-  const sigs = (methods.get(name.toLowerCase()) ?? []).filter((s) => s.params.length === args.length);
-  if (!sigs.length || args.some(hasUnknown)) return false;
-  return sigs.every((s) => s.params.some((p, i) => refuses(ck, args[i]!, parseSig(ck, p, () => undefined))));
-}
+import { isNumberParam } from '../types/overload-rules.ts';
+import { type NativeSig, type NativeTypeInfo, Checker } from '../checker.ts';
 
 const INSTANCE_FORMS: Record<string, { ownArity: number; shown: string }> = {
   equals: { ownArity: 1, shown: 'boolean System.equals(Object)' },
@@ -39,7 +26,7 @@ export function checkDatabaseArguments(ck: Checker, e: A.CallExpr, args: StaticT
 
 function checkInlineLocator(ck: Checker, e: A.CallExpr, args: StaticType[]): void {
   const [rows] = args;
-  if (e.name.toLowerCase() !== 'getquerylocator' || rows?.kind !== 'named' || rows.name.toLowerCase() !== 'list' || e.args[0]?.kind === 'Soql') return;
+  if (args.length > 1 || e.name.toLowerCase() !== 'getquerylocator' || rows?.kind !== 'named' || rows.name.toLowerCase() !== 'list' || e.args[0]?.kind === 'Soql') return;
   ck.report('Argument must be an inline query', e.loc);
 }
 

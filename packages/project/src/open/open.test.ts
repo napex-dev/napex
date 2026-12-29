@@ -125,6 +125,14 @@ describe('openProject', () => {
     expect(list()).toEqual(before);
   });
 
+  describe('platform methods', () => {
+    it('knows the arguments the org lists for a method, in any letter case, and nothing of a method it lacks', () => {
+      const { schema } = openProject(sfdx());
+      expect(schema.platformMethod!('system.eventbus', 'PUBLISH')!.static).toContainEqual(['SObject', 'Object']);
+      expect(schema.platformMethod!('System.EventBus', 'noSuchMethod')).toBeUndefined();
+    });
+  });
+
   describe('type names', () => {
     it('resolves a platform type with no org', () => {
       const { schema } = openProject(sfdx());

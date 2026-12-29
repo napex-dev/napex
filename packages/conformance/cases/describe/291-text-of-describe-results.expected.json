@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "Schema.DescribeSObjectResult[getAssociateEntityType=null;getAssociateParentEntity=null;getDataTranslationEnabled=null;getDefaultImplementation=null;getHasSubtypes=false;getImplementedBy=null;getImplementsInterfaces=null;getIsInterface=false;getIsSubtype=false;getKeyPrefix=001;getLabel=Account;getLabelPlural=Accounts;getName=Account;getRecordTypeInfosByDeveloperName={Master=Schema.RecordTypeInfo[getDeveloperName=Master;getName=Master;getRecordTypeId=012000000000000AAA;isActive=true;isAvailable=true;isDefaultRecordTypeMapping=true;isMaster=true;]};getSObjectDescribeOption=DEFERRED;isAccessible=true;isCreateable=true;isCustom=false;isCustomSetting=false;isDeletable=true;isDeprecatedAndHidden=false;isFeedEnabled=true;isMergeable=true;isMruEnabled=true;isQueryable=true;isSearchable=true;isUndeletable=true;isUpdateable=true;]"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "Schema.DescribeSObjectResult[getAssociateEntityType=null;getAssociateParentEntity=null;getDataTranslationEnabled=null;getDefaultImplementation=null;getHasSubtypes=false;getImplementedBy=null;getImplementsInterfaces=null;getIsInterface=false;getIsSubtype=false;getKeyPrefix=a02;getLabel=Sb Child;getLabelPlural=Sb Childs;getName=Sb_Child__c;getRecordTypeInfosByDeveloperName={Master=Schema.RecordTypeInfo[getDeveloperName=Master;getName=Master;getRecordTypeId=012000000000000AAA;isActive=true;isAvailable=true;isDefaultRecordTypeMapping=true;isMaster=true;]};getSObjectDescribeOption=DEFERRED;isAccessible=true;isCreateable=true;isCustom=true;isCustomSetting=false;isDeletable=true;isDeprecatedAndHidden=false;isFeedEnabled=false;isMergeable=false;isMruEnabled=false;isQueryable=true;isSearchable=false;isUndeletable=true;isUpdateable=true;]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "Schema.DescribeFieldResult[getByteLength=765;getCalculatedFormula=null;getCompoundFieldName=Name;getController=null;getDataTranslationEnabled=null;getDefaultValue=null;getDefaultValueFormula=null;getDigits=0;getFilteredLookupInfo=null;getInlineHelpText=null;getLabel=Account Name;getLength=255;getLocalName=Name;getMask=null;getMaskType=null;getName=Name;getPrecision=0;getReferenceTargetField=null;getRelationshipName=null;getRelationshipOrder=null;getScale=0;getSoapType=STRING;getSobjectField=Name;getSObjectType=Account;getType=STRING;isAccessible=true;isAggregatable=true;isAiPredictionField=false;isAutoNumber=false;isCalculated=false;isCascadeDelete=false;isCaseSensitive=false;isCreateable=true;isCustom=false;isDefaultedOnCreate=false;isDependentPicklist=false;isDeprecatedAndHidden=false;isDisplayLocationInDecimal=false;isEncrypted=false;isExternalId=false;isFilterable=true;isFormulaTreatNullNumberAsZero=false;isGroupable=true;isHighScaleNumber=false;isHtmlFormatted=false;isIdLookup=false;isNameField=true;isNamePointing=false;isNillable=false;isPermissionable=false;isQueryByDistance=false;isRestrictedDelete=false;isSearchPrefilterable=false;isSortable=true;isUnique=false;isUpdateable=true;isWriteRequiresMasterRead=false;]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "Schema.DescribeFieldResult[getByteLength=18;getCalculatedFormula=null;getCompoundFieldName=null;getController=null;getDataTranslationEnabled=null;getDefaultValue=null;getDefaultValueFormula=null;getDigits=0;getFilteredLookupInfo=null;getInlineHelpText=null;getLabel=Parent;getLength=18;getLocalName=Parent__c;getMask=null;getMaskType=null;getName=Parent__c;getPrecision=0;getReferenceTargetField=null;getRelationshipName=Parent__r;getRelationshipOrder=0;getScale=0;getSoapType=ID;getSobjectField=Parent__c;getSObjectType=Sb_Child__c;getType=REFERENCE;isAccessible=true;isAggregatable=true;isAiPredictionField=false;isAutoNumber=false;isCalculated=false;isCascadeDelete=true;isCaseSensitive=false;isCreateable=true;isCustom=true;isDefaultedOnCreate=false;isDependentPicklist=false;isDeprecatedAndHidden=false;isDisplayLocationInDecimal=false;isEncrypted=false;isExternalId=false;isFilterable=true;isFormulaTreatNullNumberAsZero=false;isGroupable=true;isHighScaleNumber=false;isHtmlFormatted=false;isIdLookup=false;isNameField=false;isNamePointing=false;isNillable=false;isPermissionable=false;isQueryByDistance=false;isRestrictedDelete=false;isSearchPrefilterable=false;isSortable=true;isUnique=false;isUpdateable=false;isWriteRequiresMasterRead=false;]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Schema.DescribeFieldResult[getByteLength=0;getCalculatedFormula=Amount__c * 0.1 + 0.2;getCompoundFieldName=null;getController=null;getDataTranslationEnabled=null;getDefaultValue=null;getDefaultValueFormula=null;getDigits=0;getFilteredLookupInfo=null;getInlineHelpText=null;getLabel=Price;getLength=0;getLocalName=Price__c;getMask=null;getMaskType=null;getName=Price__c;getPrecision=18;getReferenceTargetField=null;getRelationshipName=null;getRelationshipOrder=null;getScale=2;getSoapType=DOUBLE;getSobjectField=Price__c;getSObjectType=Sb_Formula__c;getType=CURRENCY;isAccessible=true;isAggregatable=true;isAiPredictionField=false;isAutoNumber=false;isCalculated=true;isCascadeDelete=false;isCaseSensitive=false;isCreateable=false;isCustom=true;isDefaultedOnCreate=false;isDependentPicklist=false;isDeprecatedAndHidden=false;isDisplayLocationInDecimal=false;isEncrypted=false;isExternalId=false;isFilterable=true;isFormulaTreatNullNumberAsZero=true;isGroupable=false;isHighScaleNumber=false;isHtmlFormatted=false;isIdLookup=false;isNameField=false;isNamePointing=false;isNillable=true;isPermissionable=true;isQueryByDistance=false;isRestrictedDelete=false;isSearchPrefilterable=false;isSortable=true;isUnique=false;isUpdateable=false;isWriteRequiresMasterRead=false;]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Schema.PicklistEntry[getLabel=Agriculture;getValue=Agriculture;isActive=true;isDefaultValue=false;]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "(Schema.RecordTypeInfo[getDeveloperName=Master;getName=Master;getRecordTypeId=012000000000000AAA;isActive=true;isAvailable=true;isDefaultRecordTypeMapping=true;isMaster=true;])"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Schema.RecordTypeInfo[getDeveloperName=Master;getName=Master;getRecordTypeId=012000000000000AAA;isActive=true;isAvailable=true;isDefaultRecordTypeMapping=true;isMaster=true;]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Schema.ChildRelationship[getChildSObject=Sb_Child__c;getField=Parent__c;getJunctionIdListNames=();getRelationshipName=Children__r;isCascadeDelete=true;isDeprecatedAndHidden=false;isRestrictedDelete=false;]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Fields[Account]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "FieldSets[Account]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "(Account, Name)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Schema.FilteredLookupInfo[getControllingFields=(Other__c);isDependent=true;isOptionalFilter=false;]"
+    }
+  ],
+  "exception": null
+}

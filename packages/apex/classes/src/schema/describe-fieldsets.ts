@@ -82,6 +82,7 @@ export const describeFieldSetsClasses = defineNativeClasses({
     r.defineClass('SObjectTypeFieldSets', {
       namespace: 'Schema',
       instance: {
+        toString: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => string(`FieldSets[${native<FieldSetsState>(self).describe.name}]`) },
         getMap: { params: [], returns: `Map<String,${FIELD_SET}>`, impl: (ctx, self) => {
             const { describe } = native<FieldSetsState>(self);
             const entries: [Value, Value][] = setsByName(ctx, describe).map(([name, s]) => [string(name.toLowerCase()), setValue(describe, s)]);
@@ -98,7 +99,7 @@ export const describeFieldSetsClasses = defineNativeClasses({
 
     r.defineClass('FieldSet', {
       namespace: 'Schema',
-      ...readAsProperties('FieldSet', {
+      ...readAsProperties({
         getName: { params: [], returns: 'String', impl: (_, self) => string(native<FieldSetState>(self).set.name) },
         getLabel: { params: [], returns: 'String', impl: (_, self) => string(native<FieldSetState>(self).set.label) },
         getDescription: { params: [], returns: 'String', impl: (_, self) => {
@@ -135,7 +136,7 @@ export const describeFieldSetsClasses = defineNativeClasses({
     r.defineClass('FieldSetMember', {
       json: memberJson,
       namespace: 'Schema',
-      ...readAsProperties('FieldSetMember', {
+      ...readAsProperties({
         equals: { params: ['Object'], returns: 'Boolean', impl: (_, self, [other]) => boolean(other?.t === 'Ref' && other.v.type.name === FIELD_SET_MEMBER && memberKey(native<MemberState>(self)) === memberKey(other.v.native as MemberState)) },
         hashCode: { params: [], returns: 'Integer', impl: (_, self) => integer(javaHash(memberKey(native<MemberState>(self)))) },
         getFieldPath: { params: [], returns: 'String', impl: (_, self) => string(native<MemberState>(self).path) },

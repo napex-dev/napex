@@ -2,7 +2,7 @@
 
 import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, platformMethods, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile-record-types.ts';
-import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
+import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, userAndGroupChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
 import { readCachePartitions } from './source/cache-partitions.ts';
 import { NotImplementedError, spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
@@ -87,6 +87,12 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
   const named = new Map(Object.entries(given).map(([n, p]) => [n.toLowerCase(), p]));
   const prefixes = new Map([...keyPrefixes([...source.values()].filter((o) => o.name.includes('__') && !/__share$/i.test(o.name) && !inStandard(o.name) && !named.has(o.name.toLowerCase())), [...standardPrefixes, ...named.values()]), ...named]);
   const merged = new Map<string, SObjectSchema | undefined>();
+  const audited = [...source.values()].filter((o) => /__[ce]$/i.test(o.name) && !inStandard(o.name));
+  const withCustomChildren = (o: SObjectSchema): SObjectSchema => {
+    const have = new Set((o.childRelationships ?? []).map((c) => `${c.childSObject}.${c.field}`.toLowerCase()));
+    const added = userAndGroupChildren(o.name, audited).filter((c) => !have.has(`${c.childSObject}.${c.field}`.toLowerCase()));
+    return added.length ? { ...o, childRelationships: [...(o.childRelationships ?? []), ...added] } : o;
+  };
   const visibility = readRecordTypeVisibility(sourceFolders);
   const listed = (name: string): SObjectSchema | undefined => {
     const key = source.has(name.toLowerCase()) ? name.toLowerCase() : (installed.get(name.toLowerCase()) ?? name.toLowerCase());
@@ -97,7 +103,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
       const src = source.get(key);
       const layered = base && src ? layerOnStandard(base, src) : (base ?? src);
       const orgShaped = layered && withOrgShape({ ...layered, ...(ownNamespace && { ownNamespace }) }, prefixes.get(key), targets, !!own);
-      const shaped = orgShaped && withRecordTypeAccess(orgShaped, src?.recordTypes, visibility, opts.permissionSets ?? []);
+      const shaped = orgShaped && withCustomChildren(withRecordTypeAccess(orgShaped, src?.recordTypes, visibility, opts.permissionSets ?? []));
       merged.set(key, shaped && !base && missingStandardNames.has(key) ? { ...shaped, missingFromStandard: true } : shaped);
     }
     return merged.get(key);

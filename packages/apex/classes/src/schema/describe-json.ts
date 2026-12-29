@@ -12,6 +12,36 @@ const items = (values: readonly JsonValue[]): JsonValue => ({ items: values });
 const text = (v: string | undefined): JsonValue => (v === undefined ? null : string(v));
 const strings = (values: readonly string[]): JsonValue => items(values.map(string));
 
+const url = (path: string) => string(`${SERVICES}${path}`);
+
+export function childJson(ctx: NativeContext, c: ChildRelationship): JsonValue {
+  if (!c.field) throw new NotImplementedError(`JSON.serialize of the child relationship ${c.childSObject}, which lacks its field`, ctx.loc, 'project-data');
+  return members({
+    cascadeDelete: boolean(!!c.cascadeDelete),
+    childSObject: string(c.childSObject),
+    deprecatedAndHidden: boolean(false),
+    field: string(c.field),
+    junctionIdListNames: strings(c.junctionIdListNames ?? []),
+    junctionReferenceTo: strings(c.junctionReferenceTo ?? []),
+    relationshipName: text(c.relationshipName),
+    restrictedDelete: boolean(!!c.restrictedDelete),
+  });
+}
+
+export function recordTypeJson(ctx: NativeContext, d: SObjectDescribe, rt: RecordType): JsonValue {
+  if (!rt.id) throw new NotImplementedError(`JSON.serialize of the record type ${rt.developerName} of ${d.name}, which lacks its Id`, ctx.loc, 'project-data');
+  return members({
+    active: boolean(!!rt.active),
+    available: boolean(isRecordTypeAvailable(rt)),
+    defaultRecordTypeMapping: boolean(!!rt.default),
+    developerName: string(rt.developerName),
+    master: boolean(!!rt.master),
+    name: string(rt.name),
+    recordTypeId: string(rt.id),
+    urls: members({ layout: url(`sobjects/${d.name}/describe/layouts/${rt.id}`) }),
+  });
+}
+
 export function describeJson(ctx: NativeContext, d: SObjectDescribe, option: string): JsonValue {
   const gap = (what: string) => new NotImplementedError(`JSON.serialize of the describe of ${d.name}, ${what}`, ctx.loc, 'project-data');
   const facts = describeFactsOf(d, ctx.loc);
@@ -27,43 +57,12 @@ export function describeJson(ctx: NativeContext, d: SObjectDescribe, option: str
 
   const is = (flag: string) => boolean(facts.flags.includes(flag));
   const writes = (op: DescribeWrite) => boolean(facts.writes.includes(op));
-  const url = (path: string) => string(`${SERVICES}${path}`);
-
-  const child = (c: ChildRelationship): JsonValue => {
-    if (!c.field) throw gap(`whose child relationship ${c.childSObject} lacks its field`);
-    const junction = facts.junctions?.find((j) => j.childSObject === c.childSObject && j.field === c.field) ?? c;
-    return members({
-      cascadeDelete: boolean(!!c.cascadeDelete),
-      childSObject: string(c.childSObject),
-      deprecatedAndHidden: boolean(false),
-      field: string(c.field),
-      junctionIdListNames: strings(junction.junctionIdListNames ?? []),
-      junctionReferenceTo: strings(junction.junctionReferenceTo ?? []),
-      relationshipName: text(c.relationshipName),
-      restrictedDelete: boolean(!!c.restrictedDelete),
-    });
-  };
-
-  const recordType = (rt: RecordType): JsonValue => {
-    if (!rt.id) throw gap(`whose record type ${rt.developerName} lacks its Id`);
-    return members({
-      active: boolean(!!rt.active),
-      available: boolean(isRecordTypeAvailable(rt)),
-      defaultRecordTypeMapping: boolean(!!rt.default),
-      developerName: string(rt.developerName),
-      master: boolean(!!rt.master),
-      name: string(rt.name),
-      recordTypeId: string(rt.id),
-      urls: members({ layout: url(`sobjects/${d.name}/describe/layouts/${rt.id}`) }),
-    });
-  };
-
   return members({
     actionOverrides: null,
     activateable: is('activateable'),
     associateEntityType: text(facts.associateEntityType),
     associateParentEntity: text(facts.associateParentEntity),
-    childRelationships: items(inChildOrder(children).map(child)),
+    childRelationships: items(inChildOrder(children).map((c) => childJson(ctx, { ...c, ...facts.junctions?.find((j) => j.childSObject === c.childSObject && j.field === c.field) }))),
     compactLayoutable: is('compactLayoutable'),
     createable: writes('create'),
     custom: boolean(isCustomObject(d)),
@@ -93,7 +92,7 @@ export function describeJson(ctx: NativeContext, d: SObjectDescribe, option: str
     namedLayoutInfos: null,
     networkScopeFieldName: null,
     queryable: is('queryable'),
-    recordTypeInfos: items(inDescribeOrder(recordTypes).map(recordType)),
+    recordTypeInfos: items(inDescribeOrder(recordTypes).map((rt) => recordTypeJson(ctx, d, rt))),
     replicateable: is('replicateable'),
     retrieveable: is('retrieveable'),
     searchLayoutable: is('searchLayoutable'),

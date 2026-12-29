@@ -1,6 +1,6 @@
 // What a describe says of an object and of a field, which the schema does not state outright (cases describe/*).
 
-import { NotImplementedError, type ChildRelationship, type DescribeFacts, type FieldDescribe, type RecordType, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
+import { NotImplementedError, defaultByteLength, type ChildRelationship, type DescribeFacts, type FieldDescribe, type RecordType, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 
 const DISPLAY_BY_TYPE: Record<string, string> = { int: 'INTEGER', double: 'DOUBLE', long: 'LONG', string: 'STRING', boolean: 'BOOLEAN', id: 'ID', reference: 'REFERENCE', picklist: 'PICKLIST', multipicklist: 'MULTIPICKLIST', currency: 'CURRENCY', percent: 'PERCENT', date: 'DATE', datetime: 'DATETIME', time: 'TIME', textarea: 'TEXTAREA', phone: 'PHONE', email: 'EMAIL', url: 'URL', base64: 'BASE64', combobox: 'COMBOBOX', address: 'ADDRESS', anytype: 'ANYTYPE', location: 'LOCATION', encryptedstring: 'ENCRYPTEDSTRING', json: 'JSON' };
 
@@ -30,7 +30,25 @@ export const isCustomField = (f: FieldDescribe): boolean => !!f.custom || /__[a-
 export const isCalculatedField = (f: FieldDescribe): boolean => !!f.calculated || f.formula !== undefined;
 export const isDbRequired = (f: FieldDescribe): boolean => !!f.createable && !f.nillable && !f.defaultedOnCreate && !f.nameField;
 
-export const fieldLength = (f: FieldDescribe): number => f.length ?? (/^(id|reference)$/i.test(f.type) ? 18 : /^multipicklist$/i.test(f.type) ? 4099 : /^picklist$/i.test(f.type) ? 255 : 0);
+
+export const byteLength = (f: FieldDescribe): number => f.byteLength ?? defaultByteLength(f);
+
+const FLAG_LETTERS = { filterable: 'f', sortable: 's', groupable: 'g', aggregatable: 'a', searchPrefilterable: 'p', queryByDistance: 'q' } as const;
+const NOT_AGGREGATABLE = new Set(['textarea', 'base64', 'encryptedstring', 'address', 'location', 'boolean', 'multipicklist', 'time', 'complexvalue', 'anytype']);
+
+const BY_TYPE: Record<keyof typeof FLAG_LETTERS, (object: string, f: FieldDescribe) => boolean> = {
+  filterable: (_, f) => filterableType(f) && f.type.toLowerCase() !== 'location',
+  sortable: (_, f) => sortableType(f),
+  groupable: (_, f) => groupableType(f) && f.type.toLowerCase() !== 'time' && !(isCalculatedField(f) && f.type.toLowerCase() === 'string'),
+  aggregatable: (object, f) => !/__mdt$/i.test(object) && allowedType(f, NOT_AGGREGATABLE),
+  searchPrefilterable: () => false,
+  queryByDistance: () => false,
+};
+
+export function describesAs(object: string, f: FieldDescribe, what: keyof typeof FLAG_LETTERS): boolean {
+  if (f.describeFlags !== undefined) return f.describeFlags.includes(FLAG_LETTERS[what]);
+  return !/__e$/i.test(object) && BY_TYPE[what](object, f);
+}
 
 export function relationshipOrder(d: SObjectDescribe | undefined, f: FieldDescribe, loc: SourceLoc): number | null {
   if (f.type !== 'reference' || !f.cascadeDelete || f.cascadeUndescribed) return null;
@@ -41,13 +59,32 @@ export function relationshipOrder(d: SObjectDescribe | undefined, f: FieldDescri
 const MERGEABLE = new Set(['Account', 'Contact', 'Lead', 'Case']);
 const APEX_REFUSES = new Set(['RecordType.isCreateable', 'RecordType.isUpdateable']);
 
-export const apexRefuses = (d: SObjectDescribe, getter: string): boolean => APEX_REFUSES.has(`${d.name}.${getter}`);
+const APEX_WRITE = { isCreateable: ['create', 'createable'], isUpdateable: ['edit', 'updateable'], isDeletable: ['delete', 'deletable'] } as const;
+export function isWritableObject(d: SObjectDescribe, getter: keyof typeof APEX_WRITE): boolean {
+  const [op, stated] = APEX_WRITE[getter];
+  if (d.describeFacts) return d.describeFacts.writes.includes(op);
+  return !APEX_REFUSES.has(`${d.name}.${getter}`) && !!d[stated];
+}
+const stated = (d: SObjectDescribe, flag: string, otherwise: () => boolean): boolean => (d.describeFacts ? d.describeFacts.flags.includes(flag) : otherwise());
+export const isInterfaceObject = (d: SObjectDescribe): boolean => stated(d, 'isInterface', () => false);
+export const isQueryableObject = (d: SObjectDescribe): boolean => stated(d, 'queryable', () => !!d.queryable);
 export const isCustomObject = (d: SObjectDescribe): boolean => !/__share$/i.test(d.name) && (!!d.custom || /__c$/i.test(d.name));
-export const isMergeable = (d: SObjectDescribe): boolean => MERGEABLE.has(d.name);
-export const isUndeletable = (d: SObjectDescribe): boolean => !!d.deletable && !/Share$/.test(d.name);
-export const isFeedEnabled = (d: SObjectDescribe, has: (name: string) => boolean): boolean => d.feedEnabled ?? (!/__/.test(d.name) && has(`${d.name}Feed`));
+export const isMergeable = (d: SObjectDescribe): boolean => stated(d, 'mergeable', () => MERGEABLE.has(d.name));
+export const isUndeletable = (d: SObjectDescribe): boolean => (d.describeFacts ? d.describeFacts.writes.includes('delete') && d.describeFacts.flags.includes('undeletable') : !!d.deletable && !/Share$/.test(d.name));
+
+const ENTITY_LOOKUP = /^(EntityDefinition|FieldDefinition)$/;
+
+export function describedAs(object: SObjectDescribe, f: FieldDescribe): FieldDescribe {
+  if (!/__mdt$/i.test(object.name) || !/__c$/i.test(f.name) || !f.referenceTo?.some((target) => ENTITY_LOOKUP.test(target))) return f;
+  const { referenceTo: _, relationshipName: __, namePointingUnrecorded: ___, ...field } = f;
+  return { ...field, type: 'string', length: 255 };
+}
+
+export const hasNoRecordTypes = (name: string): boolean => /__(e|mdt)$/i.test(name);
+export const isFeedEnabled = (d: SObjectDescribe, has: (name: string) => boolean): boolean => d.feedEnabled ?? stated(d, 'feedEnabled', () => !/__/.test(d.name) && has(`${d.name}Feed`));
 
 export function isSearchable(d: SObjectDescribe, loc: SourceLoc): boolean {
+  if (d.describeFacts) return d.describeFacts.flags.includes('searchable');
   if (d.partial && !d.searchable && !d.describedOnly) throw new NotImplementedError(`isSearchable() of ${d.name}, which the schema lacks`, loc, 'project-data');
   return !!d.searchable;
 }
@@ -64,6 +101,16 @@ const CUSTOM_FLAGS = ['compactLayoutable', 'layoutable', 'queryable', 'replicate
 const CUSTOM_URLS = [['compactLayouts', '/describe/compactLayouts'], ['rowTemplate', '/{ID}'], ['approvalLayouts', '/describe/approvalLayouts'], ['describe', '/describe'], ['quickActions', '/quickActions'], ['layouts', '/describe/layouts'], ['sobject', '']] as const;
 
 const isPlainCustomObject = (d: SObjectDescribe): boolean => /^(?:(?!__).)+__c$/i.test(d.name) && !d.customSetting && !d.partial && !d.partialChildren && !d.feedEnabled;
+
+export const isMruEnabled = (d: SObjectDescribe, loc: SourceLoc): boolean => describeFactsOf(d, loc).flags.includes('mruEnabled');
+
+const HAS_A_PARENT_ENTITY = /(Share|History|Feed|ChangeEvent|Tag)$/i;
+
+export function associatedText(d: SObjectDescribe, text: 'associateEntityType' | 'associateParentEntity' | 'implementedBy' | 'implementsInterfaces', loc: SourceLoc): string | undefined {
+  if (d.describeFacts) return d.describeFacts[text];
+  if (HAS_A_PARENT_ENTITY.test(d.name)) throw new NotImplementedError(`the ${text} of ${d.name}`, loc);
+  return undefined;
+}
 
 export function describeFactsOf(d: SObjectDescribe, loc: SourceLoc): DescribeFacts {
   if (d.describeFacts) return d.describeFacts;

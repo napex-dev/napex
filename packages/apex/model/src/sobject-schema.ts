@@ -308,6 +308,14 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   restrictedPicklist?: true;
   dependentPicklist?: true;
   hidden?: true;
+  describeFlags?: string;
+  byteLength?: number;
+  htmlFormatted?: true;
+  restrictedDelete?: true;
+  controllerName?: string;
+  displayLocationInDecimal?: true;
+  writeRequiresMasterRead?: true;
+  filteredLookupInfo?: { controllingFields: readonly string[]; optionalFilter: boolean };
 }
 
 export interface PicklistValue {
@@ -315,6 +323,7 @@ export interface PicklistValue {
   label: string;
   active?: true;
   default?: true;
+  unlabeled?: true;
 }
 
 export type CustomMetadataRecord = Record<string, string | number | boolean | null>;
@@ -355,6 +364,15 @@ export interface EmailAlert {
   name: string;
   template?: string;
   templateInSource: boolean;
+}
+
+export const fieldLength = (f: Pick<FieldDescribe, 'type' | 'length'>): number => f.length ?? (/^(id|reference)$/i.test(f.type) ? 18 : /^multipicklist$/i.test(f.type) ? 4099 : /^picklist$/i.test(f.type) ? 255 : 0);
+
+const THREE_BYTES_A_CHARACTER = new Set(['string', 'textarea', 'phone', 'email', 'url', 'picklist', 'combobox', 'encryptedstring', 'anytype']);
+export function defaultByteLength(f: Pick<FieldDescribe, 'type' | 'length'>): number {
+  const type = f.type.toLowerCase();
+  if (type === 'id' || type === 'reference' || type === 'multipicklist') return fieldLength(f);
+  return THREE_BYTES_A_CHARACTER.has(type) ? fieldLength(f) * 3 : 0;
 }
 
 export const DECIMAL_FIELD_TYPES: ReadonlySet<string> = new Set(['double', 'currency', 'percent']);

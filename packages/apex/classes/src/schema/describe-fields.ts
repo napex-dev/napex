@@ -2,13 +2,14 @@
 
 import { programOf } from '@napex/apex-model/host';
 import { describedDefault } from '@napex/org/formulas';
-import { noteReferenced, displayTypeName, soapTypeName, filterableType, sortableType, groupableType, isCustomField, isCalculatedField, fieldLength, relationshipOrder } from '@napex/org/records';
+import { noteReferenced, displayTypeName, soapTypeName, describesAs, byteLength, describedAs, isCustomField, isCalculatedField, relationshipOrder } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { identityMethods } from './describe-identity.ts';
-import { lackingIn, NotImplementedError, boolean, defineNativeClasses, findField, integer, ref, sobjectFieldValue, sobjectTypeValue, string, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { fieldLength, lackingIn, NotImplementedError, boolean, defineNativeClasses, findField, integer, ref, sobjectFieldValue, sobjectTypeValue, string, type ApexObject, type FieldDescribe, type NativeContext, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
 import { accessView, takesFieldPermissions, undescribed, unseen } from '@napex/org/access';
-import { readAsProperties } from './describe-properties.ts';
+import { printedAs, readAsProperties } from './describe-properties.ts';
+import { SOAP_TYPES } from './soap-types.ts';
 import { fieldLabel } from './describe-translations.ts';
 
 export const FIELD_DESCRIBE = 'Schema.DescribeFieldResult';
@@ -26,7 +27,8 @@ const entryOf = (self: Value) => (self as { t: 'Ref'; v: { native: Entry } }).v.
 
 export function fieldDescribeValue(ctx: NativeContext, sobject: string, fieldName: string, full = false): Value {
   const d = objectOf(ctx, sobject);
-  const field = d && findField(d, fieldName);
+  const found = d && findField(d, fieldName);
+  const field = found && describedAs(d, found);
   if (!field) throw new NotImplementedError(`the describe of ${sobject}.${fieldName}, which the schema lacks`, ctx.loc, lackingIn(`${sobject}.${fieldName}`));
   return ref({ type: { name: FIELD_DESCRIBE, args: [] }, fields: new Map(), native: { sobject: d.name, field, full } satisfies FieldInfo });
 }
@@ -36,7 +38,6 @@ export function fieldsValue(d: SObjectDescribe, staticForm: boolean | 'token'): 
 }
 
 const DISPLAY_TYPES = ['STRING', 'BOOLEAN', 'DOUBLE', 'INTEGER', 'PERCENT', 'CURRENCY', 'DATE', 'DATETIME', 'TIME', 'PICKLIST', 'MULTIPICKLIST', 'DATACATEGORYGROUPREFERENCE', 'BASE64', 'ID', 'REFERENCE', 'TEXTAREA', 'PHONE', 'COMBOBOX', 'URL', 'EMAIL', 'ANYTYPE', 'LOCATION', 'ENCRYPTEDSTRING', 'COMPLEXVALUE', 'ADDRESS', 'SOBJECT', 'LONG', 'JSON', 'FLOATARRAY', 'TEXTARRAY'];
-const SOAP_TYPES = ['ADDRESS', 'ANYTYPE', 'BASE64BINARY', 'BOOLEAN', 'CHANGE_EVENT_HEADER', 'DATE', 'DATETIME', 'DOUBLE', 'ID', 'INTEGER', 'JSON', 'JUNCTION_ID_LIST_NAMES', 'LOCATION', 'LONG', 'RECORD_TYPES_SUPPORTED', 'RELATIONSHIP_REFERENCE_TO', 'SEARCH_LAYOUT_BUTTONS_DISPLAYED', 'SEARCH_LAYOUT_FIELDS_DISPLAYED', 'STRING', 'STRING_LIST', 'TIME'];
 
 export function displayTypeOf(ctx: NativeContext, sobject: string, field: FieldDescribe): Value {
   const name = displayTypeName(field);
@@ -49,34 +50,33 @@ export function localNameOf(ctx: NativeContext, name: string): Value {
   return string(own !== '__' && name.toLowerCase().startsWith(own.toLowerCase()) ? name.slice(own.length) : name);
 }
 
-const UNANSWERED = {
-  aggregatable: 'Boolean',
-  aiPredictionField: 'Boolean',
-  byteLength: 'Integer',
-  calculatedFormula: 'String',
-  controller: SOBJECT_FIELD,
-  dataTranslationEnabled: 'Boolean',
-  dependentPicklist: 'Boolean',
-  displayLocationInDecimal: 'Boolean',
-  filteredLookupInfo: 'Schema.FilteredLookupInfo',
-  formulaTreatNullNumberAsZero: 'Boolean',
-  highScaleNumber: 'Boolean',
-  htmlFormatted: 'Boolean',
-  mask: 'String',
-  maskType: 'String',
-  queryByDistance: 'Boolean',
-  referenceTargetField: 'String',
-  restrictedDelete: 'Boolean',
-  searchPrefilterable: 'Boolean',
-  writeRequiresMasterRead: 'Boolean',
-};
+const FIELD_PRINTED =
+  'getByteLength getCalculatedFormula getCompoundFieldName getController getDataTranslationEnabled getDefaultValue getDefaultValueFormula getDigits getFilteredLookupInfo getInlineHelpText getLabel getLength getLocalName getMask getMaskType getName getPrecision getReferenceTargetField getRelationshipName getRelationshipOrder getScale getSoapType getSobjectField getSObjectType getType isAccessible isAggregatable isAiPredictionField isAutoNumber isCalculated isCascadeDelete isCaseSensitive isCreateable isCustom isDefaultedOnCreate isDependentPicklist isDeprecatedAndHidden isDisplayLocationInDecimal isEncrypted isExternalId isFilterable isFormulaTreatNullNumberAsZero isGroupable isHighScaleNumber isHtmlFormatted isIdLookup isNameField isNamePointing isNillable isPermissionable isQueryByDistance isRestrictedDelete isSearchPrefilterable isSortable isUnique isUpdateable isWriteRequiresMasterRead';
+const FILTERED_LOOKUP = 'Schema.FilteredLookupInfo';
+
+type Filtered = NonNullable<FieldDescribe['filteredLookupInfo']>;
+const filteredOf = (self: Value) => (self as { t: 'Ref'; v: { native: Filtered } }).v.native;
 
 function flag(name: string, get: (f: FieldDescribe, ctx: NativeContext, d: SObjectDescribe | undefined) => boolean) {
   return { params: [], returns: 'Boolean', impl: (ctx: NativeContext, self: Value) => { const { sobject, field } = fieldOf(self); return boolean(get(field, ctx, objectOf(ctx, sobject))); } };
 }
 
-function typeFlag(name: string, allows: (f: FieldDescribe) => boolean) {
-  return flag(name, (f, ctx) => !unseen(programOf(ctx), f) && allows(f));
+function typeFlag(name: string, what: Parameters<typeof describesAs>[2]) {
+  return { params: [], returns: 'Boolean', impl: (ctx: NativeContext, self: Value) => { const { sobject, field } = fieldOf(self); return boolean(!unseen(programOf(ctx), field) && describesAs(sobject, field, what)); } };
+}
+
+function recordedFlag(what: Parameters<typeof describesAs>[2]) {
+  return { params: [], returns: 'Boolean', impl: (_: NativeContext, self: Value) => boolean(describesAs(fieldOf(self).sobject, fieldOf(self).field, what)) };
+}
+
+const nothing = (returns: string) => ({ params: [], returns, impl: () => null });
+
+function masked(returns: string, method: string) {
+  return { params: [], returns, impl: (ctx: NativeContext, self: Value) => {
+    const { sobject, field } = fieldOf(self);
+    if (field.type.toLowerCase() === 'encryptedstring') throw new NotImplementedError(`${method}() of ${sobject}.${field.name}, an encrypted text field`, ctx.loc);
+    return null;
+  } };
 }
 
 function typeList(ctx: NativeContext, element: string, items: Value[]): Value {
@@ -99,8 +99,36 @@ export const describeFieldsClasses = defineNativeClasses({
 
     r.defineClass('DescribeFieldResult', {
       namespace: 'Schema',
-      ...readAsProperties('DescribeFieldResult', {
-        isPermissionable: flag('isPermissionable', (f, ctx, d) => !d!.describedOnly && takesFieldPermissions(ctx.loc, d!, f)),
+      ...readAsProperties(printedAs('DescribeFieldResult', FIELD_PRINTED, {
+        getByteLength: { params: [], returns: 'Integer', impl: (_, self) => integer(byteLength(fieldOf(self).field)) },
+        getCalculatedFormula: { params: [], returns: 'String', impl: (_, self) => (fieldOf(self).field.formula !== undefined ? string(fieldOf(self).field.formula!) : null) },
+        getController: { params: [], returns: SOBJECT_FIELD, impl: (ctx, self) => {
+            const { sobject, field } = fieldOf(self);
+            if (!field.controllerName) return null;
+            const controller = findField(objectOf(ctx, sobject)!, field.controllerName);
+            if (!controller) throw new NotImplementedError(`the controlling field of ${sobject}.${field.name}, which the schema lacks`, ctx.loc, 'project-data');
+            return sobjectFieldValue(sobject, controller.name);
+          } },
+        getDataTranslationEnabled: nothing('Boolean'),
+        getFilteredLookupInfo: { params: [], returns: FILTERED_LOOKUP, impl: (_, self) => {
+            const info = fieldOf(self).field.filteredLookupInfo;
+            return info ? ref({ type: { name: FILTERED_LOOKUP, args: [] }, fields: new Map(), native: info }) : null;
+          } },
+        getMask: masked('String', 'getMask'),
+        getMaskType: masked('String', 'getMaskType'),
+        getReferenceTargetField: nothing('String'),
+        isAggregatable: recordedFlag('aggregatable'),
+        isAiPredictionField: flag('isAiPredictionField', () => false),
+        isDependentPicklist: flag('isDependentPicklist', (f) => !!f.controllerName),
+        isDisplayLocationInDecimal: flag('isDisplayLocationInDecimal', (f) => !!f.displayLocationInDecimal),
+        isFormulaTreatNullNumberAsZero: flag('isFormulaTreatNullNumberAsZero', (f) => f.formulaTreatBlanksAs === 'BlankAsZero'),
+        isHighScaleNumber: flag('isHighScaleNumber', () => false),
+        isHtmlFormatted: flag('isHtmlFormatted', (f) => !!f.htmlFormatted),
+        isQueryByDistance: recordedFlag('queryByDistance'),
+        isRestrictedDelete: flag('isRestrictedDelete', (f) => !!f.restrictedDelete),
+        isSearchPrefilterable: recordedFlag('searchPrefilterable'),
+        isWriteRequiresMasterRead: flag('isWriteRequiresMasterRead', (f) => !!f.writeRequiresMasterRead),
+        isPermissionable: flag('isPermissionable', (f, ctx, d) => !d!.describedOnly && (f.describeFlags !== undefined ? f.describeFlags.includes('m') : !/__(e|mdt)$/i.test(d!.name) && takesFieldPermissions(ctx.loc, d!, f))),
         ...identityMethods((self) => `${fieldOf(self).sobject}.${fieldOf(self).field.name}`.toLowerCase(), (self) => !!fieldOf(self).full),
         getName: { params: [], returns: 'String', impl: (_, self) => string(fieldOf(self).field.name) },
         getLocalName: { params: [], returns: 'String', impl: (ctx, self) => localNameOf(ctx, fieldOf(self).field.name) },
@@ -158,8 +186,9 @@ export const describeFieldsClasses = defineNativeClasses({
         getPicklistValues: { params: [], returns: `List<${PICKLIST_ENTRY}>`, impl: (ctx, self) => {
             const { sobject, field } = fieldOf(self);
             const picklist = /^(multi)?picklist$/i.test(field.type);
+            const listed = picklist || /^combobox$/i.test(field.type);
             if (picklist && !field.picklist) throw new NotImplementedError(`the picklist values of ${sobject}.${field.name}, which the schema lacks`, ctx.loc, 'project-data');
-            return typeList(ctx, PICKLIST_ENTRY, (picklist ? field.picklist! : []).map((e) => ref({ type: { name: PICKLIST_ENTRY, args: [] }, fields: new Map(), native: e })));
+            return typeList(ctx, PICKLIST_ENTRY, (listed ? (field.picklist ?? []) : []).map((e) => ref({ type: { name: PICKLIST_ENTRY, args: [] }, fields: new Map(), native: e })));
           } },
         getDefaultValue: { params: [], returns: 'Object', impl: (ctx, self) => describedDefault(fieldOf(self).sobject, fieldOf(self).field, ctx.loc) },
         getDefaultValueFormula: { params: [], returns: 'String', impl: (_ctx, self) => {
@@ -171,9 +200,9 @@ export const describeFieldsClasses = defineNativeClasses({
         isCreateable: flag('isCreateable', (f, ctx, d) => (d ? accessView(orgRun(ctx), ctx).writable(d, f, 'create') : !!f.createable)),
         isUpdateable: flag('isUpdateable', (f, ctx, d) => (d ? accessView(orgRun(ctx), ctx).writable(d, f, 'update') : !!f.updateable)),
         isAccessible: flag('isAccessible', (f, ctx, d) => !d?.describedOnly && !unseen(programOf(ctx), f) && (!d || accessView(orgRun(ctx), ctx).canField(d, f, 'read', true))),
-        isFilterable: typeFlag('isFilterable', filterableType),
-        isSortable: typeFlag('isSortable', sortableType),
-        isGroupable: typeFlag('isGroupable', groupableType),
+        isFilterable: typeFlag('isFilterable', 'filterable'),
+        isSortable: typeFlag('isSortable', 'sortable'),
+        isGroupable: typeFlag('isGroupable', 'groupable'),
         isCustom: flag('isCustom', isCustomField),
         isExternalId: flag('isExternalId', (f) => !!f.externalId),
         isUnique: flag('isUnique', (f) => !!f.unique),
@@ -188,23 +217,38 @@ export const describeFieldsClasses = defineNativeClasses({
             return boolean(false);
           } },
         isDeprecatedAndHidden: flag('isDeprecatedAndHidden', () => false),
-      }, UNANSWERED),
+      })),
+    });
+
+    r.defineClass('FilteredLookupInfo', {
+      namespace: 'Schema',
+      ...readAsProperties(printedAs('FilteredLookupInfo', 'getControllingFields isDependent isOptionalFilter', {
+        getControllingFields: { params: [], returns: 'List<String>', impl: (ctx, self) => ctx.listOf('String', filteredOf(self).controllingFields.map(string)) },
+        isDependent: { params: [], returns: 'Boolean', impl: (_, self) => boolean(filteredOf(self).controllingFields.length > 0) },
+        isOptionalFilter: { params: [], returns: 'Boolean', impl: (_, self) => boolean(filteredOf(self).optionalFilter) },
+      })),
     });
 
     r.defineClass('PicklistEntry', {
       namespace: 'Schema',
-      ...readAsProperties('PicklistEntry', {
+      json: (ctx, self) => {
+        const entry = self.native as Entry & { validFor?: string; controlledBy?: readonly string[] };
+        if (entry.controlledBy) throw new NotImplementedError(`JSON.serialize of the dependent picklist entry ${entry.value}`, ctx.loc);
+        return { members: [['active', boolean(!!entry.active)], ['defaultValue', boolean(!!entry.default)], ['label', entry.unlabeled ? null : string(entry.label)], ['validFor', entry.validFor === undefined ? null : string(entry.validFor)], ['value', string(entry.value)]] };
+      },
+      ...readAsProperties(printedAs('PicklistEntry', 'getLabel getValue isActive isDefaultValue', {
         ...identityMethods((self) => `${entryOf(self).value}|${entryOf(self).label}|${entryOf(self).active}|${entryOf(self).default}`),
         getValue: { params: [], returns: 'String', impl: (_, self) => string(entryOf(self).value) },
-        getLabel: { params: [], returns: 'String', impl: (_, self) => string(entryOf(self).label) },
+        getLabel: { params: [], returns: 'String', impl: (_, self) => (entryOf(self).unlabeled ? null : string(entryOf(self).label)) },
         isActive: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!entryOf(self).active) },
         isDefaultValue: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!entryOf(self).default) },
-      }),
+      })),
     });
 
     r.defineClass('SObjectTypeFields', {
       namespace: 'Schema',
       instance: {
+        toString: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => string(`Fields[${((self as { t: 'Ref'; v: ApexObject }).v.native as FieldsState).describe.name}]`) },
         getMap: { params: [], returns: `Map<String,${SOBJECT_FIELD}>`, impl: (ctx, self) => {
             const d = ((self as { t: 'Ref'; v: ApexObject }).v.native as FieldsState).describe;
             const entries: [Value, Value][] = shownFields(ctx, d).map((f) => [string(f.name.toLowerCase()), sobjectFieldValue(d.name, f.name)]);

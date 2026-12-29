@@ -166,6 +166,25 @@ const ACTIVITY_CHILDREN: PlatformChild[] = [
   ['OutgoingEmail', 'RelatedToId', undefined, false],
 ];
 
+const AUDITED = ['CreatedById', 'LastModifiedById', 'OwnerId'];
+
+export function userAndGroupChildren(name: string, custom: readonly SObjectSchema[]): ChildRelationship[] {
+  if (name !== 'User' && name !== 'Group') return [];
+  return custom.filter((o) => !o.customSetting).flatMap((o): ChildRelationship[] => {
+    const stem = o.name.slice(0, -'__c'.length);
+    const shared = /__c$/i.test(o.name) && hasShareTable(o);
+    const share: ChildRelationship[] = shared ? [{ childSObject: `${stem}__Share`, field: 'UserOrGroupId', cascadeDelete: true }] : [];
+    if (name === 'Group') return share;
+    const audited = o.fields.filter((f) => AUDITED.includes(f.name) && f.referenceTo?.includes('User')).map((f) => ({ childSObject: o.name, field: f.name }));
+    return [
+      ...audited,
+      ...share,
+      ...(shared ? [{ childSObject: `${stem}__Share`, field: 'LastModifiedById' }] : []),
+      ...(o.history ? [{ childSObject: `${stem}__History`, field: 'CreatedById' }] : []),
+    ];
+  });
+}
+
 export function withPlatformChildren(o: SObjectSchema, children: readonly ChildRelationship[] | undefined): readonly ChildRelationship[] | undefined {
   if (!/__c$/i.test(o.name) || o.customSetting) return children;
   const stem = o.name.slice(0, -'__c'.length);
@@ -223,7 +242,7 @@ const STANDARD_SHARES = new Set(['AccountShare', 'OpportunityShare', 'CaseShare'
 export function withShareCascade(name: string, fields: readonly FieldSchema[]): readonly FieldSchema[] {
   if (!STANDARD_SHARES.has(name)) return fields;
   const parent = `${name.slice(0, -'Share'.length)}Id`;
-  return fields.map((f) => (f.name === parent ? { ...f, cascadeDelete: true } : f));
+  return fields.map((f) => (f.name === parent ? { ...f, cascadeDelete: true, cascadeUndescribed: true } : f));
 }
 
 export function withFeatureWritable(name: string, fields: readonly FieldSchema[]): readonly FieldSchema[] {

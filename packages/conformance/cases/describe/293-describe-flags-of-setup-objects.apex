@@ -1,0 +1,5 @@
+// The flags and the other texts of an object describe, setup objects among them.
+for (String name : new List<String>{ 'Account', 'Case', 'ActionLinkGroupTemplate', 'AdditionalNumber', 'ApexClass', 'ApexLog', 'ApexTrigger', 'AppMenuItem', 'AuthProvider', 'MailmergeTemplate', 'MlFeatureValueMetric', 'RecordType', 'User', 'UserRole', 'AccountShare', 'AccountHistory', 'AccountFeed', 'PaymentMethod', 'CardPaymentMethod', 'Sb_Child__c' }) {
+    Schema.DescribeSObjectResult d = Schema.getGlobalDescribe().get(name).getDescribe();
+    System.debug(name + ' ' + d.isCreateable() + d.isUpdateable() + d.isDeletable() + ' ' + d.isUndeletable() + d.isMergeable() + d.isMruEnabled() + d.isFeedEnabled() + d.isSearchable() + d.isQueryable() + ' ' + d.getAssociateEntityType() + ' ' + d.getAssociateParentEntity() + ' ' + d.getImplementedBy() + ' ' + d.getImplementsInterfaces() + ' ' + d.getIsInterface() + d.getIsSubtype() + d.getHasSubtypes() + d.getDefaultImplementation() + d.getDataTranslationEnabled());
+}

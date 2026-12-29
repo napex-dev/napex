@@ -29,11 +29,7 @@ export interface SObjectSchema extends Labelled<SObjectDescribe<FieldSchema>> {
   sharingReasons?: PicklistEntry[];
 }
 
-export interface FieldSchema extends Labelled<FieldDescribe<PicklistEntry>> {
-  htmlFormatted?: true;
-  restrictedDelete?: true;
-  controllerName?: string;
-}
+export type FieldSchema = Labelled<FieldDescribe<PicklistEntry>>;
 
 export interface PicklistEntry extends PicklistValue {
   validFor?: string;

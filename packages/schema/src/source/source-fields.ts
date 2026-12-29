@@ -43,12 +43,12 @@ export function locationParts(field: FieldSchema): FieldSchema[] {
   if (field.type !== 'location' || !field.name.endsWith('__c')) return [];
   const base = field.name.slice(0, -3);
   const scale = field.scale ?? 0;
-  const part = (axis: string): FieldSchema => compact({ name: `${base}__${axis}__s`, label: `${field.label} (${axis})`, type: 'double', precision: scale + 3, scale, nillable: true, createable: true, updateable: true, custom: true, fromSource: true, compoundFieldName: field.name });
+  const part = (axis: string): FieldSchema => compact({ name: `${base}__${axis}__s`, label: `${field.label} (${axis})`, type: 'double', precision: scale + 3, scale, nillable: true, createable: true, updateable: true, custom: true, fromSource: true, compoundFieldName: field.name, displayLocationInDecimal: field.displayLocationInDecimal });
   return [part('Latitude'), part('Longitude')];
 }
 
 export const SETUP_OWNER_ID: FieldSchema = {
-  name: 'SetupOwnerId', label: 'Location', type: 'reference', nillable: true, createable: true, updateable: true, referenceTo: ['Organization', 'Profile', 'User'], relationshipName: 'SetupOwner', namePointing: true,
+  name: 'SetupOwnerId', label: 'Location', type: 'reference', nillable: true, createable: true, updateable: true, referenceTo: ['Organization', 'Profile', 'User'], relationshipName: 'SetupOwner', namePointing: true, describeFlags: 'fsgap',
 };
 
 export const VIEWED_DATES: readonly FieldSchema[] = [

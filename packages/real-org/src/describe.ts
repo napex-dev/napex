@@ -1,6 +1,6 @@
 // Trims the REST API's sObject describe to the schema format of @napex/schema.
 
-import { DECIMAL_FIELD_TYPES } from '@napex/apex-model';
+import { DECIMAL_FIELD_TYPES, defaultByteLength } from '@napex/apex-model';
 import { compact, type FieldSchema, type SObjectSchema } from '@napex/schema';
 
 export interface Describe {
@@ -47,6 +47,7 @@ export interface DescribeField {
   defaultedOnCreate?: boolean;
   calculated?: boolean;
   calculatedFormula?: string | null;
+  formulaTreatNullNumberAsZero?: boolean;
   custom?: boolean;
   externalId?: boolean;
   unique?: boolean;
@@ -67,10 +68,29 @@ export interface DescribeField {
   restrictedPicklist?: boolean;
   dependentPicklist?: boolean;
   controllerName?: string | null;
+  byteLength?: number;
+  filterable?: boolean;
+  sortable?: boolean;
+  groupable?: boolean;
+  aggregatable?: boolean;
+  searchPrefilterable?: boolean;
+  queryByDistance?: boolean;
+  permissionable?: boolean;
+  displayLocationInDecimal?: boolean;
+  writeRequiresMasterRead?: boolean;
+  filteredLookupInfo?: { controllingFields: string[]; optionalFilter: boolean } | null;
+}
+
+const DESCRIBE_FLAGS = [['f', 'filterable'], ['s', 'sortable'], ['g', 'groupable'], ['a', 'aggregatable'], ['p', 'searchPrefilterable'], ['q', 'queryByDistance'], ['m', 'permissionable']] as const;
+
+function describedProperties(f: DescribeField): Pick<FieldSchema, 'describeFlags' | 'byteLength'> {
+  const flags = f.filterable === undefined ? undefined : DESCRIBE_FLAGS.filter(([, key]) => f[key]).map(([letter]) => letter).join('');
+  const bytes = f.byteLength !== undefined && f.byteLength !== defaultByteLength({ type: f.type, length: f.length || undefined }) ? f.byteLength : undefined;
+  return compact({ describeFlags: flags, byteLength: bytes });
 }
 
 const PICKLISTS = new Set(['picklist', 'multipicklist', 'combobox']);
-const TEXT = new Set(['string', 'textarea', 'email', 'phone', 'url', 'encryptedstring', 'picklist', 'multipicklist', 'combobox']);
+const TEXT = new Set(['anytype', 'json', 'string', 'textarea', 'email', 'phone', 'url', 'encryptedstring', 'picklist', 'multipicklist', 'combobox']);
 export function fromDescribe(d: Describe): SObjectSchema {
   return compact({
     name: d.name,
@@ -114,7 +134,7 @@ export function fromDescribeField(f: DescribeField): FieldSchema {
     name: f.name,
     label: f.label,
     type: f.type,
-    length: TEXT.has(f.type) ? f.length : undefined,
+    length: TEXT.has(f.type.toLowerCase()) ? f.length : undefined,
     precision: DECIMAL_FIELD_TYPES.has(f.type) ? f.precision : undefined,
     scale: DECIMAL_FIELD_TYPES.has(f.type) ? f.scale : undefined,
     digits: f.type === 'int' || f.type === 'long' ? f.digits : undefined,
@@ -124,6 +144,7 @@ export function fromDescribeField(f: DescribeField): FieldSchema {
     defaultedOnCreate: f.defaultedOnCreate || undefined,
     calculated: f.calculated || undefined,
     formula: f.calculatedFormula ?? undefined,
+    formulaTreatBlanksAs: f.formulaTreatNullNumberAsZero ? 'BlankAsZero' : undefined,
     custom: f.custom || undefined,
     externalId: f.externalId || undefined,
     unique: f.unique || undefined,
@@ -145,6 +166,7 @@ export function fromDescribeField(f: DescribeField): FieldSchema {
           compact({
             value: p.value,
             label: p.label ?? p.value,
+          unlabeled: p.label === null || undefined,
             active: p.active || undefined,
             default: p.defaultValue || undefined,
             validFor: p.validFor ?? undefined,
@@ -153,6 +175,10 @@ export function fromDescribeField(f: DescribeField): FieldSchema {
       : undefined,
     restrictedPicklist: f.restrictedPicklist || undefined,
     dependentPicklist: f.dependentPicklist || undefined,
+    ...describedProperties(f),
+    displayLocationInDecimal: f.displayLocationInDecimal || undefined,
+    writeRequiresMasterRead: f.writeRequiresMasterRead || undefined,
+    filteredLookupInfo: f.filteredLookupInfo ?? undefined,
     controllerName: f.controllerName ?? undefined,
   } as FieldSchema);
 }

@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "User"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Child__c.CreatedById:null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Child__c.LastModifiedById:null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Event__e.CreatedById:null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Parent__Share.LastModifiedById:null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Parent__Share.UserOrGroupId:null true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.CreatedById:null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.LastModifiedById:null false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.OwnerId:null false"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Group"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Sb_Parent__Share.UserOrGroupId:null true"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "DEFERRED"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "FULL"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "DEFERRED"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "System.InvalidParameterValueException: Invalid sobject provided. The Schema.describeSObject() methods does not support the  Account  sobject as a parameter. The sobject provided does not exist."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Regular null truetrue"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Profile null truefalse"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Group null truefalse"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Session null truefalse"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Integration null truefalse"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Standard null truefalse"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "{\"active\":true,\"defaultValue\":true,\"label\":null,\"validFor\":null,\"value\":\"Regular\"}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"active\":true,\"defaultValue\":false,\"label\":\"Agriculture\",\"validFor\":null,\"value\":\"Agriculture\"}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "{\"active\":true,\"available\":true,\"defaultRecordTypeMapping\":true,\"developerName\":\"Master\",\"master\":true,\"name\":\"Master\",\"recordTypeId\":\"012000000000000AAA\",\"urls\":{\"layout\":\"/services/data/v68.0/sobjects/Sb_Child__c/describe/layouts/012000000000000AAA\"}}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "{\"cascadeDelete\":true,\"childSObject\":\"Sb_Child__c\",\"deprecatedAndHidden\":false,\"field\":\"Parent__c\",\"junctionIdListNames\":[],\"junctionReferenceTo\":[],\"relationshipName\":\"Children__r\",\"restrictedDelete\":false}()()"
+    }
+  ],
+  "exception": null
+}

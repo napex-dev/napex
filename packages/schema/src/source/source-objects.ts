@@ -200,8 +200,20 @@ export function fieldFromXml(f: XmlNode, objectName: string, valueSets: Map<stri
     restrictedPicklist: valueSet && flag(valueSet, 'restricted') ? true : undefined,
     dependentPicklist: controllerName ? true : undefined,
     controllerName,
+    displayLocationInDecimal: flag(f, 'displayLocationInDecimal') || undefined,
+    writeRequiresMasterRead: flag(f, 'writeRequiresMasterRead') || undefined,
+    filteredLookupInfo: filteredLookupInfoOf(f, namespace),
     lookupFilter: lookupFilterOf(f, namespace),
   } as FieldSchema);
+}
+
+function filteredLookupInfoOf(f: XmlNode, namespace: string | undefined): FieldSchema['filteredLookupInfo'] {
+  const filter = f.children.find((c) => c.name === 'lookupFilter');
+  if (!filter || !flag(filter, 'active')) return undefined;
+  const sources = childrenNamed(filter, 'filterItems')
+    .flatMap((i) => [childText(i, 'field'), childText(i, 'valueField')])
+    .flatMap((path) => (path?.startsWith('$Source.') ? [qualify(namespace, path.split('.')[1]!)] : []));
+  return { controllingFields: [...new Set(sources)].sort(), optionalFilter: flag(filter, 'isOptional') };
 }
 
 function lookupFilterOf(f: XmlNode, namespace: string | undefined): FieldSchema['lookupFilter'] {

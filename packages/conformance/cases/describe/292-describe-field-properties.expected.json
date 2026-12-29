@@ -1,0 +1,663 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.Id 1111000000000000 18 18 ID ID null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.Name 1111000000000000 765 255 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.OwnerId 1111000000000000 18 18 ID REFERENCE null nullnullnullnull Owner (User)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.Description 0000001000000000 96000 32000 STRING TEXTAREA null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.BillingAddress 1000011000000000 0 0 ADDRESS ADDRESS null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.BillingStreet 1111001000000000 765 255 STRING TEXTAREA null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.NumberOfEmployees 1111001000000000 0 0 INTEGER INTEGER null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.AnnualRevenue 1101001000000000 0 0 DOUBLE CURRENCY null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.LastActivityDate 1111000000000000 0 0 DATE DATE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Case.Comments 0101000000000000 4000 4000 STRING TEXTAREA null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Case.CaseNumber 1101000000000000 90 30 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "User.EmailPreferencesAutoBcc 1000000000000000 0 0 BOOLEAN BOOLEAN null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Opportunity.HasOpenActivity 0010000000000000 0 0 BOOLEAN BOOLEAN null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Account.ParentId 1111101000000000 18 18 ID REFERENCE null nullnullnullnull Parent (Account)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AccountHistory.NewValue 0100000000000000 765 255 ANYTYPE ANYTYPE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "AccountShare.AccountId 1111000000000000 18 18 ID REFERENCE null nullnullnullnull Account (Account)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Name 1111000000000000 240 80 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Ext__c 1111001000000000 120 40 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.Children__c 1101001000000000 0 0 DOUBLE DOUBLE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.LastAt__c 1101001000000000 0 0 DATETIME DATETIME null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Parent__c.CreatedDate 1101000000000000 0 0 DATETIME DATETIME null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Child__c.Parent__c 1111000000000001 18 18 ID REFERENCE null nullnullnullnull Parent__r (Sb_Parent__c)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Child__c.At__c 1101001000000000 0 0 DATETIME DATETIME null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c.Label__c 1101001000000000 3900 1300 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "\"N-\" & Note__c & \"-\" & TEXT(Amount__c)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c.Price__c 1101001001000000 0 0 DOUBLE CURRENCY null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Amount__c * 0.1 + 0.2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c.Total__c 1101001000000000 0 0 DOUBLE DOUBLE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Amount__c * Rate__c"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c.Due__c 1111001000000000 0 0 DATE DATE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Day__c + 7"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c.IsMine__c 1110001000000000 0 0 BOOLEAN BOOLEAN null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "OwnerId = $User.Id"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__c 0000001010000000 0 0 LOCATION LOCATION null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Place__c.Geo__Latitude__s 1101001010000000 0 0 DOUBLE DOUBLE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_UiData__c.Flagged__c 1111001100000000 765 255 STRING PICKLIST Yes__c nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_UiData__c.At__c 1100001000000000 0 0 TIME TIME null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Hist__c.Multi__c 1000001000000000 4099 4099 STRING MULTIPICKLIST null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Hist__c.Long__c 0000001000000000 3000 1000 STRING TEXTAREA null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Hist__c.Area__c 1111001000000000 765 255 STRING TEXTAREA null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Hist__c.Money__c 1101001000000000 0 0 DOUBLE CURRENCY null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Auto__c.Plain__c 1101001000000000 90 30 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c.SetupOwnerId 1111100000000000 18 18 ID REFERENCE null nullnullnullnull SetupOwner (Organization, Profile, User)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Pick__c.Picked__c 1111001000000000 18 18 ID REFERENCE null nullnullnullnull Picked__r (Sb_Nest__c)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Schema.FilteredLookupInfo[getControllingFields=(Other__c);isDependent=true;isOptionalFilter=false;]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Pick__c.Shaded__c 1111001000000000 18 18 ID REFERENCE null nullnullnullnull Shaded__r (Sb_Nest__c)"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Schema.FilteredLookupInfo[getControllingFields=();isDependent=false;isOptionalFilter=false;]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Event__e.Note__c 0000000000000000 240 80 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Event__e.Count__c 0000000000000000 0 0 DOUBLE DOUBLE null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Sb_Entity__mdt.Entity__c 1110000000000000 765 255 STRING STRING null nullnullnullnull null ()"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "true 765 null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "true"
+    }
+  ],
+  "exception": null
+}

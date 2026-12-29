@@ -2,11 +2,11 @@
 import { accessView, type ObjectOp } from '@napex/org/access';
 import { ApexException, lackingIn, NotImplementedError, boolean, defineNativeClasses, integer, javaHash, ref, sobjectFieldOf, sobjectTypeName, sobjectTypeValue, string, type SObjectFieldState, type NativeContext, type SObjectDescribe, type SObjectLookup, type Value, unsupportedInJson, sharingReason, enumConstant, nullArgumentAt, type ApexObject } from '@napex/apex-model';
 import { foldedMap } from '@napex/apex-values';
-import { referencedOnly, apexRefuses, inDescribeOrder, isCustomObject, isFeedEnabled, isMergeable, isRecordTypeAvailable, isSearchable, isUndeletable } from '@napex/org/records';
+import { referencedOnly, associatedText, hasNoRecordTypes, inDescribeOrder, isCustomObject, isFeedEnabled, isInterfaceObject, isMergeable, isMruEnabled, isQueryableObject, isRecordTypeAvailable, isSearchable, isUndeletable, isWritableObject } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
-import { readAsProperties } from './describe-properties.ts';
+import { printedAs, readAsProperties } from './describe-properties.ts';
 import { identityMethods } from './describe-identity.ts';
-import { describeJson } from './describe-json.ts';
+import { describeJson, recordTypeJson } from './describe-json.ts';
 import { newOfType } from './new-sobject.ts';
 import { objectLabel } from './describe-translations.ts';
 import { childRelationshipsValue } from './describe-children.ts';
@@ -18,19 +18,9 @@ type RecordType = NonNullable<SObjectDescribe['recordTypes']>[number];
 const DESCRIBE = 'Schema.DescribeSObjectResult';
 const RECORD_TYPE_INFO = 'Schema.RecordTypeInfo';
 
-const UNANSWERED = {
-  associateEntityType: 'String',
-  associateParentEntity: 'String',
-  dataTranslationEnabled: 'Boolean',
-  defaultImplementation: 'String',
-  hasSubtypes: 'Boolean',
-  implementedBy: 'String',
-  implementsInterfaces: 'String',
-  isInterface: 'Boolean',
-  isSubtype: 'Boolean',
-  mruEnabled: 'Boolean',
-  sobjectDescribeOption: 'Schema.SObjectDescribeOptions',
-};
+const OBJECT_PRINTED =
+  'getAssociateEntityType getAssociateParentEntity getDataTranslationEnabled getDefaultImplementation getHasSubtypes getImplementedBy getImplementsInterfaces getIsInterface getIsSubtype getKeyPrefix getLabel getLabelPlural getName getRecordTypeInfosByDeveloperName getSObjectDescribeOption isAccessible isCreateable isCustom isCustomSetting isDeletable isDeprecatedAndHidden isFeedEnabled isMergeable isMruEnabled isQueryable isSearchable isUndeletable isUpdateable';
+const RECORD_TYPE_PRINTED = 'getDeveloperName getName getRecordTypeId isActive isAvailable isDefaultRecordTypeMapping isMaster';
 
 function describeOf(self: Value): SObjectDescribe {
   return (self as { t: 'Ref'; v: { native: SObjectDescribe } }).v.native;
@@ -41,9 +31,14 @@ function listed(ctx: NativeContext, d: SObjectDescribe, method: string): SObject
   return d;
 }
 
-function recordTypeOf(self: Value): RecordType {
-  return (self as { t: 'Ref'; v: { native: RecordType } }).v.native;
+interface RecordTypeState {
+  object: SObjectDescribe;
+  type: RecordType;
 }
+
+const recordTypeState = (self: Value) => (self as { t: 'Ref'; v: { native: RecordTypeState } }).v.native;
+const recordTypeOf = (self: Value): RecordType => recordTypeState(self).type;
+const recordTypeValue = (object: SObjectDescribe, type: RecordType): Value => ref({ type: { name: RECORD_TYPE_INFO, args: [] }, fields: new Map(), native: { object, type } satisfies RecordTypeState });
 
 const DESCRIBE_OPTIONS = new WeakMap<ApexObject, string | null>();
 
@@ -101,7 +96,7 @@ function describeSObjects(ctx: NativeContext, names: Value, option?: Value): Val
   for (const item of ctx.items(names) ?? []) {
     const name = item?.t === 'String' ? item.v : undefined;
     const known = name ? globalOf(ctx).byKey.get(name.toLowerCase()) : undefined;
-    if (!known && (!name || /__\w+$/.test(name))) {
+    if (!known && (!name || /__\w+$|\W/.test(name))) {
       throw new ApexException('System.InvalidParameterValueException', `Invalid sobject provided. The Schema.describeSObject() methods does not support the ${name ?? 'null'} sobject as a parameter. The sobject provided does not exist.`);
     }
     described.push(withOption(describeNamed(ctx, known ?? name, false), option));
@@ -111,6 +106,7 @@ function describeSObjects(ctx: NativeContext, names: Value, option?: Value): Val
 
 function recordTypes(ctx: NativeContext, described: SObjectDescribe): RecordType[] {
   const d = accessView(orgRun(ctx), ctx).recordTypes(described);
+  if (!d.recordTypes && hasNoRecordTypes(d.name)) return [];
   if (!d.recordTypes) throw new NotImplementedError(`the record types of ${d.name}, which the schema lacks`, ctx.loc, 'project-data');
   return inDescribeOrder(d.recordTypes);
 }
@@ -119,16 +115,31 @@ function recordTypeMap(ctx: NativeContext, d: SObjectDescribe, key: (rt: RecordT
   return ctx.mapOf('String', RECORD_TYPE_INFO, recordTypes(ctx, d).map((rt) => {
     const k = key(rt);
     if (k === undefined) throw new NotImplementedError(`the Id of record type ${rt.developerName}, which the schema lacks`, ctx.loc, 'project-data');
-    return [string(k), ref({ type: { name: RECORD_TYPE_INFO, args: [] }, fields: new Map(), native: rt })];
+    return [string(k), recordTypeValue(d, rt)];
   }));
 }
 
-function objectFlag(name: string, get: (d: SObjectDescribe) => true | undefined, op?: ObjectOp) {
+function writeFlag(getter: 'isCreateable' | 'isUpdateable' | 'isDeletable', op: ObjectOp) {
   return {
     params: [],
     returns: 'Boolean',
-    impl: (ctx: NativeContext, self: Value) => boolean(!apexRefuses(describeOf(self), name) && !!get(describeOf(self)) && (!op || accessView(orgRun(ctx), ctx).canObject(describeOf(self), op))),
+    impl: (ctx: NativeContext, self: Value) => boolean(isWritableObject(describeOf(self), getter) && accessView(orgRun(ctx), ctx).canObject(describeOf(self), op)),
   };
+}
+
+function associated(text: Parameters<typeof associatedText>[1]) {
+  return { params: [], returns: 'String', impl: (ctx: NativeContext, self: Value) => {
+    const value = associatedText(describeOf(self), text, ctx.loc);
+    return value === undefined ? null : string(value);
+  } };
+}
+
+const constantly = (returns: string, value: () => Value) => ({ params: [], returns, impl: value });
+
+function describeOption(ctx: NativeContext, self: Value): Value {
+  const option = DESCRIBE_OPTIONS.get((self as { v: ApexObject }).v);
+  if (option === null) throw new NotImplementedError('getSObjectDescribeOption() of a describe asked with a null option', ctx.loc);
+  return ctx.enumValue('SObjectDescribeOptions', option ?? 'DEFERRED');
 }
 
 function tokenOf(self: Value): SObjectFieldState {
@@ -176,7 +187,10 @@ export const describeClasses = defineNativeClasses({
         ],
         getDescribe: [
           { params: [], returns: DESCRIBE, impl: (ctx, self) => describeValue(ctx, self) },
-          { params: ['Schema.SObjectDescribeOptions'], returns: DESCRIBE, impl: (ctx, self, [option]) => withOption(describeValue(ctx, self), option ?? null) },
+          { params: ['Schema.SObjectDescribeOptions'], returns: DESCRIBE, impl: (ctx, self, [option]) => {
+              if (!option) throw nullArgumentAt(1);
+              return withOption(describeValue(ctx, self), option);
+            } },
         ],
       },
     });
@@ -217,7 +231,7 @@ export const describeClasses = defineNativeClasses({
         return describeJson(ctx, self.native as SObjectDescribe, option ?? 'DEFERRED');
       },
       fields: { fields: FIELDS, fieldSets: FIELD_SETS },
-      ...readAsProperties('DescribeSObjectResult', {
+      ...readAsProperties(printedAs('DescribeSObjectResult', OBJECT_PRINTED, {
         ...identityMethods((self) => describeOf(self).name.toLowerCase()),
         getKeyPrefix: { params: [], returns: 'String', impl: (_: NativeContext, self: Value) => (describeOf(self).keyPrefix ? string(describeOf(self).keyPrefix!) : null) },
         getName: { params: [], returns: 'String', impl: (_, self) => string(describeOf(self).name) },
@@ -237,10 +251,21 @@ export const describeClasses = defineNativeClasses({
         isFeedEnabled: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(isFeedEnabled(describeOf(self), (name) => ctx.sobject(name) !== undefined)) },
         isDeprecatedAndHidden: { params: [], returns: 'Boolean', impl: () => boolean(false) },
         isAccessible: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(!describeOf(self).describedOnly && accessView(orgRun(ctx), ctx).canObject(describeOf(self), 'read')) },
-        isQueryable: objectFlag('isQueryable', (d) => d.queryable),
-        isCreateable: objectFlag('isCreateable', (d) => d.createable, 'create'),
-        isUpdateable: objectFlag('isUpdateable', (d) => d.updateable, 'edit'),
-        isDeletable: objectFlag('isDeletable', (d) => d.deletable, 'delete'),
+        isQueryable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isQueryableObject(describeOf(self))) },
+        isCreateable: writeFlag('isCreateable', 'create'),
+        isUpdateable: writeFlag('isUpdateable', 'edit'),
+        isDeletable: writeFlag('isDeletable', 'delete'),
+        isMruEnabled: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(isMruEnabled(describeOf(self), ctx.loc)) },
+        getAssociateEntityType: associated('associateEntityType'),
+        getAssociateParentEntity: associated('associateParentEntity'),
+        getImplementedBy: associated('implementedBy'),
+        getImplementsInterfaces: associated('implementsInterfaces'),
+        getIsInterface: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isInterfaceObject(describeOf(self))) },
+        getDataTranslationEnabled: constantly('Boolean', () => null),
+        getDefaultImplementation: constantly('String', () => null),
+        getHasSubtypes: constantly('Boolean', () => boolean(false)),
+        getIsSubtype: constantly('Boolean', () => boolean(false)),
+        getSObjectDescribeOption: { params: [], returns: 'Schema.SObjectDescribeOptions', impl: describeOption },
         isSearchable: { params: [], returns: 'Boolean', impl: (ctx, self) => boolean(isSearchable(describeOf(self), ctx.loc)) },
         isMergeable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isMergeable(describeOf(self))) },
         isUndeletable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isUndeletable(describeOf(self))) },
@@ -252,16 +277,21 @@ export const describeClasses = defineNativeClasses({
           params: [],
           returns: `List<${RECORD_TYPE_INFO}>`,
           impl: (ctx, self) => {
-            return ctx.listOf(RECORD_TYPE_INFO, recordTypes(ctx, describeOf(self)).map((rt) => ref({ type: { name: RECORD_TYPE_INFO, args: [] }, fields: new Map(), native: rt })));
+            return ctx.listOf(RECORD_TYPE_INFO, recordTypes(ctx, describeOf(self)).map((rt) => recordTypeValue(describeOf(self), rt)));
           },
         },
         getRecordTypeInfosById: { params: [], returns: `Map<Id,${RECORD_TYPE_INFO}>`, impl: (ctx, self) => recordTypeMap(ctx, describeOf(self), (rt) => rt.id) },
-      }, UNANSWERED),
+      })),
     });
 
     r.defineClass('RecordTypeInfo', {
       namespace: 'Schema',
-      ...readAsProperties('RecordTypeInfo', {
+      json: (ctx, self) => {
+        const { object, type } = self.native as RecordTypeState;
+        return recordTypeJson(ctx, object, type);
+      },
+      ...readAsProperties(printedAs('RecordTypeInfo', RECORD_TYPE_PRINTED, {
+        ...identityMethods((self) => `${recordTypeState(self).object.name}|${recordTypeOf(self).developerName}|${recordTypeOf(self).name}`),
         getDeveloperName: { params: [], returns: 'String', impl: (_, self) => string(recordTypeOf(self).developerName) },
         getName: { params: [], returns: 'String', impl: (_, self) => string(recordTypeOf(self).name) },
         getRecordTypeId: { params: [], returns: 'Id', impl: (ctx, self) => {
@@ -273,7 +303,7 @@ export const describeClasses = defineNativeClasses({
         isActive: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!recordTypeOf(self).active) },
         isAvailable: { params: [], returns: 'Boolean', impl: (_, self) => boolean(isRecordTypeAvailable(recordTypeOf(self))) },
         isDefaultRecordTypeMapping: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!recordTypeOf(self).default) },
-      }),
+      })),
     });
   },
 });

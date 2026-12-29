@@ -2,6 +2,8 @@
 
 import type { OrgSettings } from './org-settings.ts';
 
+export type DmlOperation = 'insert' | 'update' | 'upsert' | 'delete' | 'undelete';
+
 export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   name: string;
   ownNamespace?: string;
@@ -28,6 +30,7 @@ export interface SObjectDescribe<F extends FieldDescribe = FieldDescribe> {
   partial?: true;
   tabbed?: true;
   describeFacts?: DescribeFacts;
+  refusedDml?: readonly DmlOperation[];
   missingFromStandard?: true;
   describedOnly?: true;
   fields: readonly F[];

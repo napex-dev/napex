@@ -1,11 +1,13 @@
 // Mapper: SOSL, inline or from a string — the FIND term, the search scope, RETURNING and the WITH and LIMIT clauses.
 
-import { BoundExpressionContext, type FieldSpecContext, type FieldSpecListContext, type LimitClauseContext, type SoslLiteralContext, type SoslWithClauseContext } from '@apexdevtools/apex-parser';
+import { BoundExpressionContext, type FieldSpecContext, type FieldSpecListContext, type FieldListContext, type SoslIdContext, type LimitClauseContext, type SoslLiteralContext, type SoslWithClauseContext } from '@apexdevtools/apex-parser';
 import type { ParserRuleContext } from 'antlr4';
 import type * as A from '../ast.ts';
 import type { Mapper } from './mapper.ts';
 import { mapExpr } from './expressions.ts';
+import { mapSoqlHaving, mapSoqlPath } from './soql.ts';
 
+const LEAD_LOOKBACK = 200;
 const PLAIN_FIELD = /^(\w+(\.\w+)*|toLabel\(\w+(\.\w+)*\))$/i;
 
 function specsOf(list: FieldSpecListContext): FieldSpecContext[] {
@@ -13,6 +15,10 @@ function specsOf(list: FieldSpecListContext): FieldSpecContext[] {
 }
 
 const written = (c: ParserRuleContext) => c.start.getInputStream()!.getText(c.start.start, c.stop!.stop);
+
+function idsOf(list: FieldListContext): SoslIdContext[] {
+  return [...list.soslId_list(), ...list.fieldList_list().flatMap(idsOf)];
+}
 
 
 function mapLimit(c: LimitClauseContext): A.SoslClause {
@@ -52,6 +58,9 @@ export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslEx
   const returning: A.SoslReturning[] = [];
   const boundNames: A.SoslExpr['boundNames'] = [];
   const list = clauses.fieldSpecList();
+  const whole = written(s);
+  const text = whole.replace(/^\[\s*|\s*\]$/g, '');
+  const start = s.start.start + whole.length - whole.replace(/^\[\s*/, '').length;
   for (const spec of list ? specsOf(list) : []) {
     const fields = spec.fieldList() ? spec.fieldList().getText().split(',') : ['Id'];
     if (!fields.every((f) => PLAIN_FIELD.test(f))) return mp.unsupported('SOSL RETURNING with a field that is not a plain name', s);
@@ -59,8 +68,21 @@ export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslEx
     const order = spec.fieldOrderList();
     const limit = spec.limitClause();
     const offset = spec.offsetClause();
+    const from = spec.soslId_list()[0]!;
+    const col = (ctx: ParserRuleContext) => ctx.start.start - start + 1;
+    const bind = (c: { boundExpression(): BoundExpressionContext | null } | null): A.SoqlValue | undefined => (c?.boundExpression() ? { kind: 'bind', expr: mapExpr(mp, c.boundExpression()!.expression()) } : undefined);
+    const query: A.SoqlQuery = {
+      from: from.getText(),
+      fromCol: col(from),
+      select: (spec.fieldList() ? idsOf(spec.fieldList()) : []).map((f) => ({ kind: 'field', path: f.getText().split('.'), col: col(f) })),
+      orderBy: (order?.fieldOrder_list() ?? []).flatMap((o) => (o.fieldName() ? [{ path: mapSoqlPath(mp, o.fieldName()), col: col(o.fieldName()), desc: !!o.DESC(), nullsLast: !!o.LAST() }] : [])),
+      ...(filter && { where: mapSoqlHaving(mp, filter, col, () => {}) }),
+      ...(bind(limit) && { limit: bind(limit) }),
+      ...(bind(offset) && { offset: bind(offset) }),
+    };
     for (const clause of [filter, limit, offset]) if (clause) boundNames.push(...bindsIn(mp, clause));
     returning.push({
+      query,
       object: spec.soslId_list()[0]!.getText(),
       fields,
       ...(filter && { where: written(filter) }),
@@ -69,5 +91,8 @@ export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslEx
       ...(offset && { offset: written(offset).replace(/^offset\s+/i, '') }),
     });
   }
-  return { kind: 'Sosl', find: bound ? mapExpr(mp, bound.expression()) : null, returning, scope, clauses: withs, boundNames, loc };
+  const stream = s.start.getInputStream()!;
+  const lead = /\[(\s*)$/.exec(stream.getText(Math.max(0, s.start.start - LEAD_LOOKBACK), s.start.start - 1))?.[1];
+  const limit = clauses.limitClause()?.boundExpression();
+  return { kind: 'Sosl', text, ...(lead && { lead }), ...(limit && { limit: { kind: 'bind' as const, expr: mapExpr(mp, limit.expression()) } }), find: bound ? mapExpr(mp, bound.expression()) : null, returning, scope, clauses: withs, boundNames, loc };
 }

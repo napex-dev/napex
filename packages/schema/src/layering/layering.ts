@@ -141,6 +141,7 @@ export const LAYER_RULES: LayerRules<SObjectSchema> = {
   partial: shape(bothTrue, bothTrue),
   tabbed: shape(eitherTrue, eitherTrue),
   describeFacts: shape(below),
+  refusedDml: shape(below),
   partialChildren: shape(bothTrue),
   missingFromStandard: shape(bothTrue),
   describedOnly: shape(bothTrue),

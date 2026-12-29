@@ -2,7 +2,7 @@
 
 import type * as A from '@napex/apex-parser';
 import type { ClassTable, UserClass } from '../classes/classes.ts';
-import { formatStatic, isCollectionOrMap, isNamed, isScalar, named, refusedScalars, type Named, type StaticType } from './static-type.ts';
+import { isCollectionOrMap, isNamed, isScalar, named, refusedScalars, type Named, type StaticType } from './static-type.ts';
 
 interface Assignments {
   readonly types: WeakMap<A.Expr, StaticType>;
@@ -84,13 +84,6 @@ export function refusedType(ck: Assignments, value: A.Expr, type: StaticType, to
   const [held, from] = besideNull(ck, value, type);
   if (from.kind === 'void' && addsToList(ck, held)) return to.kind === 'named' && !isNamed(to, 'Object') ? named('Object') : undefined;
   return ck.assignable(from, to) === 'no' || refusesDeclaredValue(ck, held, from, to) ? from : undefined;
-}
-
-export function refuseLoopVariable(ck: Assignments, iterable: A.Expr, from: StaticType, variable: StaticType, loc: A.Loc): void {
-  if (collectionOf(from) !== 'list' || !declaredByUser(ck, iterable)) return;
-  if (anySObject((from as Named).args[0]!) && variable.kind === 'named' && variable.sobject) {
-    ck.report(`Invalid loop variable type expected SObject was ${formatStatic(variable)}`, loc);
-  }
 }
 
 export function refuseUntypedCollection(ck: Assignments, t: A.TypeRef, from: UserClass | undefined): void {

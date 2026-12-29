@@ -28,7 +28,7 @@ function walkPath(ck: Checker, d: SObjectDescribe, path: string[], loc: A.Loc): 
   }
 }
 
-export function noteQueryFields(ck: Checker, e: A.SoqlExpr, q: A.SoqlQuery, d: SObjectDescribe | undefined): void {
+export function noteQueryFields(ck: Checker, e: Pick<A.SoqlExpr, 'loc'>, q: A.SoqlQuery, d: SObjectDescribe | undefined): void {
   if (!d || d.partial) return;
   const note = (path: string[] | undefined) => {
     if (path?.length && !dateFunctionOf(path)) walkPath(ck, d, path, e.loc);

@@ -5,7 +5,7 @@ import { isStatic, type UserClass } from '../classes/classes.ts';
 import { UNKNOWN, VOID, formatStatic, isNamed, isPrimitive, isTextAndId, isTextOrId, refusesTextAndId, named, sameStatic, sobjectType, type Named, type StaticType } from '../types/static-type.ts';
 import { sobjectDescribe } from '../database/soql.ts';
 import { type NativeSig, type NativeTypeInfo, type Candidate, type Ctx, Checker, signature } from '../checker.ts';
-import { checkCustomMetadataDml, checkEventPublish, checkUpsertField, isDatabaseDmlCall } from '../database/dml.ts';
+import { checkDatabaseCall, checkEventPublish, checkUpsertField, isDatabaseDmlCall } from '../database/dml.ts';
 import { declaredTypeRefused, mostSpecific, nearestNative, type Rank } from '../types/overload-rules.ts';
 import { checkSplitAfterType, checkUnreachableField, targetOf } from './expressions.ts';
 import { refusesNativeArguments, shownNative } from '../references/native-arguments.ts';
@@ -66,7 +66,7 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     if (!ck.table.foreignBase(cls)) missing(cls.name);
     return UNKNOWN;
   }
-  if ('native' in target && target.native.name === 'Database' && isDatabaseDmlCall(e.name) && args[0]) checkCustomMetadataDml(ck, e.name, args[0], e.loc);
+  if ('native' in target && target.native.name === 'Database' && isDatabaseDmlCall(e.name) && args[0]) checkDatabaseCall(ck, e.name, args[0], e.loc);
   if ('native' in target && target.native.name === 'Database' && e.name.toLowerCase() === 'upsert' && e.args[1]) checkUpsertField(ck, e.args[1], e.loc);
   if ('native' in target && target.native.name === 'Database') checkDatabaseArguments(ck, e, args);
   if ('native' in target && target.native.name === 'EventBus' && e.name.toLowerCase() === 'publish' && args[0]) checkEventPublish(ck, args[0], e.loc);

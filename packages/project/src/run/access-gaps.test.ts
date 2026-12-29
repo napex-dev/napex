@@ -40,8 +40,8 @@ write(
   @IsTest static void quotedList() { Crate__c c = new Crate__c(); insert c; insert new Thing__c(Crate__c = c.Id, Kind__c = 'a'); System.debug([SELECT Quoted__c FROM Crate__c]); }
   @IsTest static void plainRollup() { Box__c b = new Box__c(); insert b; insert new Item__c(Box__c = b.Id, Kind__c = 'a'); System.assertEquals(1, [SELECT Plain__c FROM Box__c].Plain__c); }
   @IsTest static void listedNotAssigned() { System.assertEquals(0, [SELECT COUNT() FROM PermissionSetAssignment WHERE PermissionSet.Name = 'Listed']); }
-  @IsTest static void hoursUnread() { insert new BusinessHours(Name = 'x', IsDefault = true, TimeZoneSidKey = 'GMT'); Case c = new Case(); insert c; c.Subject = 'x'; update c; }
-  @IsTest static void hoursFilled() { insert new BusinessHours(Name = 'x', IsDefault = true, TimeZoneSidKey = 'GMT'); Case c = new Case(); insert c; System.debug([SELECT BusinessHoursId FROM Case]); }
+  @IsTest static void hoursUnread() { Database.insert(new BusinessHours(Name = 'x', IsDefault = true, TimeZoneSidKey = 'GMT')); Case c = new Case(); insert c; c.Subject = 'x'; update c; }
+  @IsTest static void hoursFilled() { Database.insert(new BusinessHours(Name = 'x', IsDefault = true, TimeZoneSidKey = 'GMT')); Case c = new Case(); insert c; System.debug([SELECT BusinessHoursId FROM Case]); }
   @IsTest static void campaignOwnerRow() { insert new Campaign(Name = 'c'); }
 }
 `,

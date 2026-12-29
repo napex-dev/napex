@@ -3,9 +3,9 @@
 import * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, isPrimitive, type StaticType } from '../types/static-type.ts';
 import { platformEnum } from '../types/typing.ts';
-import { refuseLoopVariable, refusedType } from '../types/narrowing.ts';
-import { checkCustomMetadataDml } from '../database/dml.ts';
-import { soqlAssignment } from '../database/soql.ts';
+import { refusedType } from '../types/narrowing.ts';
+import { checkDml } from '../database/dml.ts';
+import { refuseLoop, soqlAssignment } from '../database/results.ts';
 import { labelStore } from '../references/labels.ts';
 import { bitwiseType, writeable } from './expressions.ts';
 import { compoundAssign } from './operands.ts';
@@ -52,7 +52,7 @@ function stmt(ck: Checker, s: A.Stmt, ctx: Ctx): void {
       const loop = { ...ctx, scope: new Scope(ctx.scope) };
       refuseReservedName(ck, s.name, { ...s.loc, line: s.nameLine });
       const variable = ck.resolveRef(s.type, ctx.owner);
-      refuseLoopVariable(ck, s.iterable, iterated, variable, s.loc);
+      refuseLoop(ck, s.iterable, iterated, variable, s.loc);
       loop.scope.declare(s.name, variable);
       return nested(ck, s.body, loop);
     }
@@ -87,8 +87,7 @@ function stmt(ck: Checker, s: A.Stmt, ctx: Ctx): void {
       if (s.else) block(ck, s.else, ctx);
       return;
     case 'Dml':
-      checkCustomMetadataDml(ck, s.op, ck.expr(s.value, ctx), s.loc);
-      if (s.others) ck.expr(s.others, ctx);
+      checkDml(ck, s, ctx);
       return;
     case 'RunAs':
       return runAs(ck, s, ctx);

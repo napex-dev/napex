@@ -94,6 +94,7 @@ const TABLE: { [K in keyof SObjectSchema]-?: Row<K> } = {
   partialChildren: [true, undefined, undefined, true, true],
   tabbed: fact,
   describeFacts: [{ flags: [], writes: ['create'], urls: [] }, { flags: [], writes: [], urls: [] }, { flags: [], writes: ['create'], urls: [] }, { flags: [], writes: ['create'], urls: [] }, { flags: [], writes: ['create'], urls: [] }],
+  refusedDml: [['insert'], [], ['insert'], ['insert'], ['insert']],
   missingFromStandard: [true, undefined, undefined, true, true],
   describedOnly: [true, undefined, undefined, true, true],
   validationRules: components(rule('pkg__Kept', '1'), rule('pkg__B', 'old'), rule('b', 'new'), rule('A', '1'), [rule('A', '1'), rule('b', 'new'), rule('pkg__Kept', '1')]),

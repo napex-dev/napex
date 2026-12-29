@@ -29,6 +29,7 @@ import { unaryExpr, updateExpr } from './walk/operands.ts';
 import { constructorChain } from './types/user-overloads.ts';
 import type { NativeUse } from './references/missing-members.ts';
 import { soql, sobjectDescribe } from './database/soql.ts';
+import { sosl } from './database/sosl.ts';
 import { refuseReservedName } from './classes/reserved-names.ts';
 import { refuseUntypedCollection } from './types/narrowing.ts';
 import { UNRANKED } from './classes/problem-order.ts';
@@ -254,7 +255,7 @@ export class Checker {
         soql(this, e, e.query, ctx);
         return UNKNOWN;
       case 'Sosl':
-        if (e.find) this.expr(e.find, ctx);
+        sosl(this, e, ctx);
         return UNKNOWN;
       case 'Name':
       case 'Dot': {

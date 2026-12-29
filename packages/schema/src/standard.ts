@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import type { ChildRelationship, DescribeFacts, PlatformMethod } from '@napex/apex-model';
+import type { ChildRelationship, DescribeFacts, DmlOperation, PlatformMethod } from '@napex/apex-model';
 import { compact, type ApexTypeNames, type FieldSchema, type ReadSchema, type SchemaIndex, type SObjectSchema } from './format.ts';
 import { SchemaStore } from './store.ts';
 import { readStandardLabels } from './standard-labels.ts';
@@ -76,6 +76,14 @@ function withDescribeFacts(objects: SObjectSchema[], file: string): SObjectSchem
   if (!existsSync(file)) return objects;
   const facts = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8')) as Record<string, DescribeFacts>;
   return objects.map((o) => (facts[o.name] ? { ...o, describeFacts: facts[o.name]! } : o));
+}
+
+export const dmlRefusalsFile = (apiVersion: string, variant: string) => join(variant, `dml-refusals-v${apiVersion}.json`);
+
+function withDmlRefusals(objects: SObjectSchema[], file: string): SObjectSchema[] {
+  if (!existsSync(file)) return objects;
+  const refused = JSON.parse(readFileSync(file, 'utf8')) as Record<string, DmlOperation[]>;
+  return objects.map((o) => (refused[o.name] ? { ...o, refusedDml: refused[o.name]! } : o));
 }
 
 export const apexChildrenFile = (apiVersion: string, variant: string) => join(variant, `apex-children-v${apiVersion}.json.gz`);
@@ -180,12 +188,12 @@ function withOverlay(objects: SObjectSchema[], dir: string, apiVersion: string):
 
 const opened = new Map<string, Opened>();
 
-function artifactOf(artifact: string, facts: string, children: string, dir: string, apiVersion: string): Opened {
+function artifactOf(artifact: string, facts: string, children: string, refusals: string, dir: string, apiVersion: string): Opened {
   const known = dir === STANDARD_DIR ? opened.get(artifact) : undefined;
   if (known) return known;
   const { objects } = JSON.parse(gunzipSync(readFileSync(join(dir, artifact))).toString('utf8')) as Artifact;
   const apex = apexOnly(join(dir, children));
-  const read = { objects: withDescribeFacts(withPlatformRollups(withApexChildren(withOverlay(objects, dir, apiVersion), apex)), join(dir, facts)), unlisted: new Map(apex.objects.map((o) => [o.name.toLowerCase(), o])) };
+  const read = { objects: withDmlRefusals(withDescribeFacts(withPlatformRollups(withApexChildren(withOverlay(objects, dir, apiVersion), apex)), join(dir, facts)), join(dir, refusals)), unlisted: new Map(apex.objects.map((o) => [o.name.toLowerCase(), o])) };
   if (dir === STANDARD_DIR) opened.set(artifact, read);
   return read;
 }
@@ -196,7 +204,7 @@ export function openStandardSchema(apiVersion: string, variant = 'default', dir 
     const have = versionsOf(schemaVariantOf(variant), dir);
     throw new Error(`no standard schema for API version ${apiVersion} of the ${variant} variant (it has ${have.length ? have.join(', ') : 'none'})`);
   }
-  const artifact = artifactOf(files.artifact, describeFactsFile(apiVersion, schemaVariantOf(variant)), apexChildrenFile(apiVersion, schemaVariantOf(variant)), dir, apiVersion);
+  const artifact = artifactOf(files.artifact, describeFactsFile(apiVersion, schemaVariantOf(variant)), apexChildrenFile(apiVersion, schemaVariantOf(variant)), dmlRefusalsFile(apiVersion, schemaVariantOf(variant)), dir, apiVersion);
   const manifest = JSON.parse(readFileSync(join(dir, files.manifest), 'utf8')) as StandardManifest;
   const index: SchemaIndex = {
     from: { standard: variant, apiVersion },

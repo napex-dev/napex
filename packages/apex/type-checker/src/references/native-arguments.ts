@@ -1,4 +1,4 @@
-// Checker: calls of native methods, static and instance: whether an overload takes the arguments, and whether literal nulls leave several (cases compile/117, 135-142, 272, 273, collections/116).
+// Checker: calls of native methods, static and instance: whether an overload takes the arguments, and whether literal nulls leave several (cases compile/117, 135-142, 272, 273, 276-279, collections/116).
 
 import type * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, isPrimitive, named, refusedScalars, sameStatic, bareName, type Named, type StaticType } from '../types/static-type.ts';
@@ -22,7 +22,29 @@ const UNLISTED: Record<string, string[][]> = {
   'test.setcurrentpagereference': [['Object']],
   'webservicecallout.invoke': [['Object', 'Object', 'Map', 'List']],
 };
-const HIDDEN: Record<string, string> = { 'datetime.adddays(long)': 'Method is not visible: Datetime Datetime.addDays(Double)' };
+const HIDDEN: Record<string, { params: string[]; shown: string }> = {
+  'database.getquerylocator': { params: ['String', 'Map'], shown: 'Database.QueryLocator Database.getQueryLocator(String, Map)' },
+  'date.today': { params: ['String'], shown: 'Date Date.today(String)' },
+  'datetime.adddays': { params: ['Double'], shown: 'Datetime Datetime.addDays(Double)' },
+  'datetime.newinstance': { params: ['Date'], shown: 'Datetime Datetime.newInstance(Date)' },
+  'decimal.divide': { params: ['Decimal'], shown: 'Decimal Decimal.divide(Decimal)' },
+  'double.format': { params: ['Double'], shown: 'String Double.format(Double)' },
+  'double.intvalue': { params: ['Double'], shown: 'Integer Double.intValue(Double)' },
+  'double.longvalue': { params: ['Double'], shown: 'Long Double.longValue(Double)' },
+  'integer.format': { params: ['Integer'], shown: 'String Integer.format(Integer)' },
+  'long.format': { params: ['Long'], shown: 'String Long.format(Long)' },
+  'long.intvalue': { params: ['Long'], shown: 'Integer Long.intValue(Long)' },
+};
+const NULL_AMBIGUOUS: Record<string, number> = {
+  'date.valueof/1': 0,
+  'datetime.adddays/1': 0,
+  'datetime.newinstance/1': 0,
+  'double.valueof/1': 0,
+  'integer.valueof/1': 0,
+  'jsongenerator.writenumber/1': 0,
+  'jsongenerator.writenumberfield/2': 1,
+  'math.roundtolong/1': 0,
+};
 const SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob']);
 const COLLECTIONS = new Set(['list', 'set', 'map']);
 const QUALIFIED: Record<string, string> = { type: 'System.Type', sobjecttype: 'Schema.SObjectType', sobjectfield: 'Schema.SObjectField' };
@@ -139,8 +161,8 @@ function overloads(c: Call, native: NativeTypeInfo, built: readonly NativeSig[])
   return [...own, ...added.filter((params) => !own.some((s) => sameParams(s.params, params))).map((params) => ({ params }))];
 }
 
-function takesUnlisted({ ck, args }: Call, unlisted: readonly string[][]): boolean {
-  return unlisted.some((params) => params.length === args.length && params.every((p, i) => argumentFits(ck, args[i]!, parseSig(ck, p, () => undefined))));
+function takes({ ck, args }: Call, ...overloads: readonly string[][]): boolean {
+  return overloads.some((params) => params.length === args.length && params.every((p, i) => argumentFits(ck, args[i]!, parseSig(ck, p, () => undefined))));
 }
 
 function refusesDeepClone(c: Call): boolean {
@@ -156,8 +178,8 @@ export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: r
   const cls = native.name.toLowerCase().replace(/^\w+\./, '');
   const method = c.at.name.toLowerCase();
   if (args.some(hasUnknown)) return false;
-  const hidden = HIDDEN[`${cls}.${method}(${args.map(formatStatic).join(',').toLowerCase()})`];
-  if (hidden) return refuse(c, hidden);
+  const ambiguous = () => refuse(c, `Ambiguous method signature: ${signatureText(c)}`);
+  if (args[NULL_AMBIGUOUS[`${cls}.${method}/${args.length}`] ?? -1]?.kind === 'null') return ambiguous();
   const type = c.receiver.args.length || c.receiver.sobject ? shown(c.ck, c.receiver) : typeName;
   const missing = () => refuse(c, `Method does not exist or incorrect signature: ${signatureText(c)} from the type ${type}`);
   const sigs = overloads(c, native, built);
@@ -166,12 +188,19 @@ export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: r
   const bind = (v: string) => c.receiver.args[native.typeParams.indexOf(v)];
   const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, p, bind))]));
   const fits = sigs.filter((s) => params.get(s)!.every((p, i) => argumentFits(ck, args[i]!, p) && !(c.isStatic && narrowsDecimal(args[i]!, p))));
-  if (!fits.length) return !takesUnlisted(c, UNLISTED[`${cls}.${method}`] ?? []) && missing();
+  const hidden = HIDDEN[`${cls}.${method}`];
+  const unseen = hidden && takes(c, hidden.params) && !args.some((a, i) => narrowsDecimal(a, parseSig(ck, hidden.params[i]!, bind))) ? { params: hidden.params } : undefined;
+  if (!fits.length) {
+    if (unseen) return refuse(c, `Method is not visible: ${hidden!.shown}`);
+    return !takes(c, ...(UNLISTED[`${cls}.${method}`] ?? [])) && missing();
+  }
   if (refusesDeepClone(c)) return true;
   const removed = fits.map((s) => s.removed ?? Infinity);
   if (removed.every((version) => (c.apiVersion ?? Infinity) > version)) return refuse(c, `Method was removed after version ${removed[0]}.0: ${c.at.name}`);
-  if (fits.length < 2 || !args.some((a) => a.kind === 'null')) return false;
-  const exact = fits.filter((s) => args.every((a, i) => a.kind === 'null' || sameStatic(a, params.get(s)![i]!)));
+  const candidates = unseen ? [...fits, unseen] : fits;
+  if (candidates.length < 2 || !args.some((a) => a.kind === 'null')) return false;
+  if (unseen) params.set(unseen, unseen.params.map((p) => parseSig(ck, p, bind)));
+  const exact = candidates.filter((s) => args.every((a, i) => a.kind === 'null' || sameStatic(a, params.get(s)![i]!)));
   const rank = (x: Overload, y: Overload) => params.get(x)!.map((p, i) => (sameForNull(p, params.get(y)![i]!) ? 'yes' : ck.assignable(p, params.get(y)![i]!)));
-  return !mostSpecific(exact.length ? exact : fits, rank, false).length && refuse(c, `Ambiguous method signature: ${signatureText(c)}`);
+  return !mostSpecific(exact.length ? exact : candidates, rank, false).length && ambiguous();
 }

@@ -1,0 +1,30 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Cmp_HiddenOverloads",
+      "problem": {"message":"Method is not visible: Datetime Datetime.newInstance(Date)","line":2},
+      "others": [
+        {"message":"Method is not visible: Date Date.today(String)","line":3},
+        {"message":"Ambiguous method signature: void valueOf(NULL)","line":4},
+        {"message":"Ambiguous method signature: void newInstance(NULL)","line":5},
+        {"message":"Ambiguous method signature: void addDays(NULL)","line":6},
+        {"message":"Method is not visible: Datetime Datetime.addDays(Double)","line":7},
+        {"message":"Ambiguous method signature: void valueOf(NULL)","line":8},
+        {"message":"Ambiguous method signature: void valueOf(NULL)","line":9},
+        {"message":"Ambiguous method signature: void roundToLong(NULL)","line":10},
+        {"message":"Ambiguous method signature: void writeNumber(NULL)","line":11},
+        {"message":"Ambiguous method signature: void writeNumberField(String, NULL)","line":12},
+        {"message":"Method is not visible: String Integer.format(Integer)","line":13},
+        {"message":"Method is not visible: String Long.format(Long)","line":14},
+        {"message":"Method is not visible: String Double.format(Double)","line":15},
+        {"message":"Method is not visible: Integer Long.intValue(Long)","line":16},
+        {"message":"Method is not visible: Integer Double.intValue(Double)","line":17},
+        {"message":"Method is not visible: Long Double.longValue(Double)","line":18},
+        {"message":"Method is not visible: Decimal Decimal.divide(Decimal)","line":19},
+        {"message":"Method is not visible: Database.QueryLocator Database.getQueryLocator(String, Map)","line":20},
+        {"message":"Ambiguous method signature: void getQueryLocator(String, NULL)","line":21}
+      ]
+    }
+  ]
+}

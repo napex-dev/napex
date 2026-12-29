@@ -63,7 +63,7 @@ export interface NativeTypeInfo {
   unreadableFields?: ReadonlySet<string>;
   enumConstants?: readonly { native?: unknown }[];
   getters?: ReadonlyMap<string, { type: string }>;
-  fields?: ReadonlyMap<string, unknown>;
+  fields?: ReadonlyMap<string, { type: string }>;
   properties?: ReadonlyMap<string, { type: string; final?: true }>;
   staticLookup?: unknown;
   memberLookup?: unknown;

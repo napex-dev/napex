@@ -247,7 +247,8 @@ function reportFinal(ck: Checker, e: A.DotExpr): void {
 function nativeProperty(ck: Checker, type: string, name: string, loc: A.Loc): StaticType {
   if (/^(schema\.)?sobjectfield$/i.test(type)) ck.report(`Variable does not exist: ${name}`, loc);
   const lineage = ck.natives.lineage(ck.natives.findClass(type));
-  if (lineage.some((c) => c.fields?.has(name.toLowerCase()))) return UNKNOWN;
+  const field = lineage.flatMap((c) => c.fields ?? []).find((f) => f.has(name.toLowerCase()));
+  if (field) return parseSig(ck, field.get(name.toLowerCase())!.type, () => undefined);
   const listing = lineage.flatMap((c) => c.getters ?? []);
   const found = listing.find((g) => g.has(name.toLowerCase()))?.get(name.toLowerCase());
   if (found) return parseSig(ck, found.type, () => undefined);

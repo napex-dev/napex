@@ -12,6 +12,7 @@ export interface Declaration {
   owner?: { modifiers: readonly string[]; annotations: readonly A.Annotation[] };
   top?: { modifiers: readonly string[] };
   apiVersion?: number;
+  constants?: number;
 }
 
 const WRITTEN: Record<string, string> = { withsharing: 'withSharing', withoutsharing: 'withoutSharing', inheritedsharing: 'inheritedSharing', testmethod: 'testMethod', webservice: 'webService', testvisible: 'TestVisible', istest: 'IsTest' };
@@ -57,7 +58,9 @@ const has = (of: { modifiers: readonly string[] }, ...names: string[]) => names.
 const isTest = (annotations: readonly A.Annotation[]) => annotations.some((a) => a.name.toLowerCase() === 'istest');
 
 export function modifierProblems(d: Declaration): { message: string; ofTop?: true }[] {
-  return d.kind === 'enums' ? [...problemsOf({ ...d, kind: 'constants' }), ...problemsOf(d)] : problemsOf(d);
+  if (d.kind !== 'enums') return problemsOf(d);
+  const ofOneConstant = problemsOf({ ...d, kind: 'constants' });
+  return [...Array.from({ length: d.constants ?? 1 }, () => ofOneConstant).flat(), ...problemsOf(d)];
 }
 
 function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {

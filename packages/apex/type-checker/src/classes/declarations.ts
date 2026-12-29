@@ -105,7 +105,7 @@ function checkModifiers(ck: Checker, cls: UserClass) {
   const refuse = (declared: Omit<Declaration, 'top'>, loc: A.Loc) => {
     for (const p of modifierProblems({ ...declared, apiVersion: cls.apiVersion, ...(cls.outer && { top: top.decl }) })) ck.report(p.message, p.ofTop ? top.decl.loc : loc);
   };
-  refuse({ kind: PLURAL[d.typeKind], modifiers: d.modifiers, annotations: d.annotations, nested: !!cls.outer }, d.loc);
+  refuse({ kind: PLURAL[d.typeKind], modifiers: d.modifiers, annotations: d.annotations, nested: !!cls.outer, constants: d.enumConstants.length }, d.loc);
   if (!cls.outer && !d.modifiers.some((m) => ['public', 'global', 'webservice'].includes(m)) && !d.annotations.some((a) => a.name.toLowerCase() === 'istest')) ck.report('Top-level type must have public or global visibility', d.loc);
   if (d.typeKind !== 'class') return;
   const params = (list: A.Param[]) => {

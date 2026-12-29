@@ -40,7 +40,7 @@ const platform = (t: Named): string => (t.user ? '' : bareName(t).toLowerCase())
 const isRecord = (t: Named): boolean => !t.user && (!!t.sobject || platform(t) === 'sobject' || platform(t) === 'aggregateresult');
 const downcast = (from: StaticType, to: StaticType): boolean => from.kind === 'named' && to.kind === 'named' && !!to.sobject && isNamed(from, 'SObject');
 
-function argumentFits(ck: Checker, from: StaticType, to: StaticType): boolean {
+export function argumentFits(ck: Checker, from: StaticType, to: StaticType): boolean {
   if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return true;
   if (isNamed(to, 'Object')) return true;
   if (isNamed(from, 'Object')) return false;

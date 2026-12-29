@@ -14,6 +14,8 @@ import { noteMissingField } from '../references/missing-fields.ts';
 import { noteNativeMember, noteNativeNew } from '../references/missing-members.ts';
 import { castNeverHolds, classType, enumName, fullNativeName, instanceOfVerdict, mismatchedEnums, parseSig, platformEnum } from '../types/typing.ts';
 import { labelType } from '../references/labels.ts';
+import { argumentFits } from '../references/native-arguments.ts';
+import { shownClass } from '../references/wrong-receiver.ts';
 import { chooseConstructor } from '../types/user-overloads.ts';
 import { inheritsExceptionConstructors } from '../classes/declarations.ts';
 
@@ -261,6 +263,7 @@ function compoundPath(ck: Checker, owner: StaticType | undefined, name: string, 
 }
 
 function nativeConstruction(ck: Checker, e: A.NewExpr, native: NativeTypeInfo, args: StaticType[]) {
+  if (native.enumConstants) return ck.report(`Type cannot be constructed: ${shownClass(native)}`, e.loc);
   if (native.notConstructible) return ck.report(`Type cannot be constructed: ${native.name}`, e.loc);
   if (native.abstractClass) return ck.report(`Abstract classes cannot be constructed: ${native.name}`, e.loc);
   const own = native.constructors ?? [];
@@ -271,9 +274,11 @@ function nativeConstruction(ck: Checker, e: A.NewExpr, native: NativeTypeInfo, a
     return ck.report(`Ambiguous method signature: void <init>(${formatStatic(args[0]!)})`, e.loc);
   }
   if (!native.exactConstructors) return;
-  const takes = (params: readonly string[]) => params.length === args.length && params.every((p, i) => ck.assignable(args[i]!, parseSig(ck, p, () => undefined)) !== 'no');
+  const takes = (params: readonly string[]) => params.length === args.length && params.every((p, i) => argumentFits(ck, args[i]!, parseSig(ck, p, () => undefined)));
   const name = exception ? enumName(native) : fullNativeName(native);
-  const invisible = hidden.find(takes);
+  const unseen = hidden.filter(takes);
+  if (unseen.length > 1 && exception && !native.takesNullLiteral && args.some((a) => a.kind === 'null')) return ck.report(`Ambiguous method signature: void <init>(${args.map(formatStatic).join(', ')})`, e.loc);
+  const [invisible] = unseen;
   if (invisible) return ck.report(`Method is not visible: void ${name}.<init>(${invisible.join(', ')})`, e.loc);
   const fields = e.args.some((a) => a.kind === 'Assign');
   if (!(exception && fields) && own.some((c) => takes(c.params))) return;

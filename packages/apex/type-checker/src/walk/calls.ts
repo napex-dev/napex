@@ -12,7 +12,7 @@ import { refusesNativeArguments, shownNative } from '../references/native-argume
 import { noteNativeCall } from '../references/missing-members.ts';
 import { checkDatabaseArguments, checkNullNumbers, refusesSystemComparison } from '../references/native-statics.ts';
 import { lacksMethod } from '../references/unknown-methods.ts';
-import { refusesInstanceThroughType, refusesStaticThroughValue } from '../references/wrong-receiver.ts';
+import { refusesEnumThroughType, refusesInstanceThroughType, refusesStaticThroughValue } from '../references/wrong-receiver.ts';
 import { chooseAt } from '../types/user-overloads.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 import { classType, enumName, nativeNamed, parseSig, argumentAssignable } from '../types/typing.ts';
@@ -71,6 +71,7 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   if ('native' in target && target.native.name === 'Database') checkDatabaseArguments(ck, e, args);
   if ('native' in target && target.native.name === 'EventBus' && e.name.toLowerCase() === 'publish' && args[0]) checkEventPublish(ck, args[0], e.loc);
   if ('native' in target) {
+    if (refusesEnumThroughType(ck, target.native, e, args)) return UNKNOWN;
     if (target.native.absentStatics?.has(e.name.toLowerCase())) return missing(target.native.name), UNKNOWN;
     if (lacksMethod(ck.natives, target.native, e)) return missing(shownNative(target.native)), UNKNOWN;
     if (refusesInstanceThroughType(ck, target.native, e, args, ctx)) return UNKNOWN;

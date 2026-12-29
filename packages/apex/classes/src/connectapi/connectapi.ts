@@ -6,13 +6,20 @@ import { ENUMS } from './connectapi-enums.ts';
 import { builtNow, emptyOutputJson, gapJson, shapes, valueMethods, type ValueShape } from './value-behaviour.ts';
 import { INPUTS, OUTPUTS } from './value-types.ts';
 
-const EXCEPTIONS = ['ConnectApiException', 'NotFoundException', 'RateLimitException'];
+const INHERITED = ['clone', 'getInaccessibleFields'];
+const EXCEPTIONS = {
+  ConnectApiException: { listed: ['getErrorCode'], hidden: [['String', 'String']] },
+  NotFoundException: { listed: [], hidden: [] },
+  RateLimitException: { listed: ['getErrorCode'], hidden: [['String', 'String']] },
+};
 
 function valueClass(shape: ValueShape): NativeClassDef {
   const declared = Object.entries(shape.properties).flatMap(([name, { type }]) => (type ? [[name, type] as const] : []));
   return {
     fields: Object.fromEntries(declared),
     instance: valueMethods(shape),
+    exactConstructors: true,
+    documentedMethods: [],
     constructors: [{
       params: [],
       impl: (ctx, self) => {
@@ -38,9 +45,10 @@ export const connectApiClasses = defineNativeClasses({
       }
     }
     for (const [name, values] of Object.entries(ENUMS)) r.defineClass(`ConnectApi.${name}`, { enumValues: values, nullNamesNoConstant: true, json: gapJson });
-    for (const name of EXCEPTIONS) {
+    for (const [name, { listed, hidden }] of Object.entries(EXCEPTIONS)) {
       const constructors = gapConstructors(`ConnectApi.${name}`);
-      r.defineClass(`ConnectApi.${name}`, { superclass: 'Exception', exactConstructors: true, constructors, hiddenConstructors: constructors.map((c) => c.params) });
+      const hiddenConstructors = [...constructors.map((c) => c.params), ...hidden];
+      r.defineClass(`ConnectApi.${name}`, { superclass: 'Exception', exactConstructors: true, constructors, hiddenConstructors, documentedMethods: [...INHERITED, ...listed] });
     }
   },
 });

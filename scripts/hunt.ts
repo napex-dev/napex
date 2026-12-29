@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { ApexSyntaxError } from '../packages/apex/interpreter/src/index.ts';
 import { CASES_DIR, type Case } from '../packages/conformance/src/case.ts';
@@ -19,6 +19,7 @@ import { rootOf, suitesFolder } from './repo-root.mjs';
 const USAGE = `npm run hunt -- <command>
   ask <topic>                 asks a scratch org every question of scripts/hunts/<topic>.json it has not answered yet
   score <topic> [--second]    where Napex differs, in groups; --second opens the held-out set
+  score <topic> --text        only the refusals in another text, by the values of the slots they share
   rule <topic> [template]     what the org answers, as a rule for each template (first set until the second is open)
   show <topic> <group>        the questions of one group of the score
   keep <topic>                writes a thin compile case of the questions that agree
@@ -28,6 +29,7 @@ const USAGE = `npm run hunt -- <command>
 const CLASSES_A_DEPLOY = 4000;
 const AT_ONCE = 3;
 const SHOWN = 10;
+const CRASH = 'An unexpected error occurred';
 
 const root = rootOf([]);
 const cache = process.env.NAPEX_CACHE_DIR ?? join(homedir(), '.cache', 'napex');
@@ -49,7 +51,7 @@ function open(topic: string | undefined) {
   const needs = (text: string): Unit[] => {
     const found = new Set<Unit>();
     const texts = [text];
-    for (const t of texts) for (const h of helpers) if (!found.has(h) && new RegExp(`\\b${h.name}\\b`).test(t)) (found.add(h), texts.push(h.body));
+    for (const t of texts) for (const h of helpers) if (!found.has(h) && new RegExp(`\\b${h.name}\\b`, 'i').test(t)) (found.add(h), texts.push(h.body));
     return [...found];
   };
   const folder = join(store, topic);
@@ -67,15 +69,23 @@ async function ask(hunt: Hunt) {
   const unasked = probes.filter((p) => !(keyOf(p.text) in answers));
   if (unasked.length) {
     const pool = await openPool(undefined, undefined, () => {});
+    const problemsOf = async (part: Unit[]): Promise<Map<string, CompileProblem[]>> => {
+      const problems = await inPoolTurn(pool, (org) => compileProblemsIn(org, [...helpers, ...part].map((u) => ({ ...u, apiVersion: null }))));
+      if (![...problems.values()].flat().some((p) => p.message.startsWith(CRASH))) {
+        for (const h of helpers) if (problems.has(h.name)) refuse(`the org refuses the helper ${h.name}: ${problems.get(h.name)![0]!.message}`);
+        return problems;
+      }
+      if (part.length === 1) {
+        console.log(`the org crashes on ${part[0]!.body.slice(0, 200)}`);
+        return new Map([[part[0]!.name, [{ message: CRASH, line: null }]]]);
+      }
+      const half = Math.ceil(part.length / 2);
+      return new Map([...(await problemsOf(part.slice(0, half))), ...(await problemsOf(part.slice(half)))]);
+    };
     const judge = async (units: Unit[]) => {
       const found = new Map<string, CompileProblem[]>();
       const room = CLASSES_A_DEPLOY - helpers.length;
-      for (let from = 0; from < units.length; from += room) {
-        const part = units.slice(from, from + room);
-        const problems = await inPoolTurn(pool, (org) => compileProblemsIn(org, [...helpers, ...part].map((u) => ({ ...u, apiVersion: null }))));
-        for (const h of helpers) if (problems.has(h.name)) refuse(`the org refuses the helper ${h.name}: ${problems.get(h.name)![0]!.message}`);
-        for (const [name, p] of problems) found.set(name, p);
-      }
+      for (let from = 0; from < units.length; from += room) for (const [name, p] of await problemsOf(units.slice(from, from + room))) found.set(name, p);
       console.log(`asked ${units.length} classes`);
       return found;
     };
@@ -98,8 +108,9 @@ const missing = ({ probes, answers, keyOf, topic }: Hunt) => {
   if (n) refuse(`the org has not answered ${n} questions of ${topic}: npm run hunt -- ask ${topic}`);
 };
 
-function napexJudge({ folder, needs }: Hunt) {
-  const dir = join(folder, 'here');
+function napexJudge({ needs }: Hunt) {
+  const dir = mkdtempSync(join(tmpdir(), 'napex-hunt-'));
+  process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'compile'), { recursive: true });
   const path = join(dir, 'compile', '001-hunt.compile.cls');
   writeFileSync(path, '');
@@ -137,6 +148,15 @@ const counts = (all: readonly Compared[]): string => {
   const n = (kind: Kind) => all.filter((p) => p.kind === kind).length;
   return `${n('agree')} of ${all.length} agree, ${n('napexRefusesWrongly')} only Napex refuses, ${n('napexMisses')} only the org refuses, ${n('otherText')} another text, ${n('gap')} Gaps`;
 };
+
+function textLines(all: (Compared & Probe)[]): string[] {
+  const other = all.filter((p) => p.kind === 'otherText');
+  const shared = [...groupedBy(other.flatMap((p) => Object.entries(p.slots).map(([slot, value]) => ({ p, at: `${slot} = ${value}` }))), (s) => s.at)];
+  return shared
+    .sort(([, a], [, b]) => b.length - a.length)
+    .slice(0, 3 * SHOWN)
+    .map(([at, own]) => `${own.length} × ${at}\n     ${own[0]!.p.text}\n     org:   ${own[0]!.p.org}\n     napex: ${own[0]!.p.napex}`);
+}
 
 const openedFile = ({ folder }: Hunt) => join(folder, 'second-when-opened.txt');
 
@@ -317,7 +337,8 @@ else if (command === 'rule') {
   const hunt = open(topic);
   const all = await score(hunt, argv.includes('--second'));
   console.log(scoreLines(hunt, all).join('\n'));
-  if (!argv.includes('--brief')) console.log(`\n${shownGroups(differenceGroups(all)).join('\n')}`);
+  if (argv.includes('--text')) console.log(`\n${textLines(all).join('\n')}`);
+  else if (!argv.includes('--brief')) console.log(`\n${shownGroups(differenceGroups(all)).join('\n')}`);
   if (all.some((p) => p.kind === 'napexRefusesWrongly')) process.exitCode = 1;
 } else if (command === 'show') {
   const group = differenceGroups(await score(open(topic), false))[Number(third) - 1];

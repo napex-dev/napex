@@ -20,6 +20,7 @@ import { blankFromAs } from './map/from-as.ts';
 import { parsedAroundReserved, reservedAt, type Token } from './map/reserved-names.ts';
 import { nameCollectionReceivers } from './map/collection-receiver.ts';
 import { readArrayCreators } from './map/array-creator.ts';
+import { readAnnotationLists } from './map/annotations.ts';
 
 export class ApexSyntaxError extends Error {
   readonly errors: { line: number; col: number; message: string; org?: true }[];
@@ -72,6 +73,7 @@ function makeParser(source: string, file: string, { asWritten = false, unworded 
   const listener = new CollectingListener(source, asWritten);
   const { parser } = ApexParserFactory.createLexerAndParser(blankFromAs(source), listener);
   nameCollectionReceivers(parser);
+  readAnnotationLists(parser);
   listener.errors.push(...readArrayCreators(parser, unworded));
   return {
     parser,
@@ -98,7 +100,7 @@ function namedUnit<U, R>(source: string, file: string, read: (parser: ApexParser
     const made = makeParser(text, file, { unworded });
     return { ...made, unit: read(made.parser) };
   });
-  const m = new Mapper(file, words);
+  const m = new Mapper(file, words, unworded);
   const mapped = map(m, parsed.unit);
   confirm(m.restored);
   if (m.refusals.length) throw new ApexSyntaxError(m.refusals.sort((a, b) => a.line - b.line || a.col - b.col), file);

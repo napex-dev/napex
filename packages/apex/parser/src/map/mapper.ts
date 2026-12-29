@@ -21,7 +21,10 @@ export class Mapper {
 
   private readonly reservedWords: ReadonlyMap<string, string> | undefined;
 
-  constructor(file: string, reservedWords?: ReadonlyMap<string, string>) {
+  readonly unworded: string | undefined;
+
+  constructor(file: string, reservedWords?: ReadonlyMap<string, string>, unworded?: string) {
+    this.unworded = unworded;
     this.file = file;
     this.reservedWords = reservedWords;
   }

@@ -13,6 +13,7 @@ import { refuseStore } from './final-stores.ts';
 import { Scope, type Ctx, Checker } from '../checker.ts';
 import { refuseReservedName } from '../classes/reserved-names.ts';
 import { modifierProblems } from '../classes/modifiers.ts';
+import { checkAnnotations } from '../classes/annotations.ts';
 
 export function block(ck: Checker, b: A.Block, ctx: Ctx, sameScope = false) {
   const inner = sameScope ? ctx : { ...ctx, scope: new Scope(ctx.scope) };
@@ -158,6 +159,7 @@ function returned(ck: Checker, s: Extract<A.Stmt, { kind: 'Return' }>, ctx: Ctx)
 
 function locals(ck: Checker, s: A.LocalVarDecl, ctx: Ctx) {
   const type = ck.resolveRef(s.type, ctx.owner);
+  if (ctx.owner && s.annotations) checkAnnotations(ck, ctx.owner, { kind: 'locals', annotations: s.annotations }, s.loc);
   if (ctx.owner && s.modifiers) for (const p of modifierProblems({ kind: 'locals', modifiers: s.modifiers, annotations: s.annotations })) ck.report(p.message, s.loc);
   for (const d of s.decls) {
     if (d.init) initialValue(ck, d.init, type, d.loc, ctx);

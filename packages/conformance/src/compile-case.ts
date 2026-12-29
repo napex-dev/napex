@@ -76,7 +76,7 @@ const HELPER = /^\/\/ helper$/m;
 function namedBy(unit: CompileUnit, units: CompileUnit[]): CompileUnit[] {
   const helpers = units.filter((u) => u !== unit && HELPER.test(u.body));
   const found = new Set([unit]);
-  for (const from of found) for (const u of helpers) if (new RegExp(`\\b${u.name}\\b`).test(from.body)) found.add(u);
+  for (const from of found) for (const u of helpers) if (new RegExp(`\\b${u.name}\\b`, 'i').test(from.body)) found.add(u);
   return [...found].slice(1);
 }
 

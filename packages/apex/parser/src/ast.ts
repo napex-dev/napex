@@ -13,9 +13,18 @@ export interface TypeRef {
   loc: Loc;
 }
 
+export type ListFlaw =
+  | { at: 'start'; token: string }
+  | { at: 'name'; name: string; next: string }
+  | { at: 'value'; token: string; next?: string }
+  | { at: 'separator'; found: string; unnamed?: true };
+
 export interface Annotation {
   name: string;
   params: Record<string, string>;
+  values: { name: string; text: string }[];
+  flaw?: ListFlaw;
+  followedBy: string;
   loc: Loc;
 }
 

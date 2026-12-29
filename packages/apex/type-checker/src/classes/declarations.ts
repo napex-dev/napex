@@ -9,6 +9,7 @@ import { erasedArguments, isWrittenWithRefusedSystem, refuseSystemName } from '.
 import { refuseReservedMembers } from './reserved-names.ts';
 import { DECLARATION, rankOf } from './problem-order.ts';
 import { modifierProblems, type Declaration } from './modifiers.ts';
+import { checkAnnotations, gapOnUncheckedList } from './annotations.ts';
 import { checkHierarchy } from './hierarchy.ts';
 import { covers, mayBeObject } from './return-types.ts';
 import { platformInterface, platformMethods, takesTypeArgument } from './platform-interfaces.ts';
@@ -55,6 +56,7 @@ function checkOneClass(ck: Checker, cls: UserClass, topLevel: boolean, inScript:
   }
   if (d.typeKind === 'enum' && !cls.stub) ck.ranked(DECLARATION, () => checkRepeatedConstants(ck, cls));
   if (!inScript && !cls.stub) ck.ranked(DECLARATION, () => checkModifiers(ck, cls));
+  if (cls.stub) gapOnUncheckedList(cls.decl);
   for (const f of [...d.fields, ...d.properties]) refuseSystemName(ck, f.type);
   for (const m of d.methods) if (m.returnType) refuseSystemName(ck, m.returnType);
   ck.ranked(rankOf('accessor', cls), () => checkAccessors(ck, cls));
@@ -103,7 +105,8 @@ function checkModifiers(ck: Checker, cls: UserClass) {
   const d = cls.decl;
   let top = cls;
   while (top.outer) top = top.outer;
-  const refuse = (declared: Omit<Declaration, 'top'>, loc: A.Loc) => {
+  const refuse = (declared: Omit<Declaration, 'top'>, loc: A.Loc, field?: A.FieldDecl) => {
+    checkAnnotations(ck, cls, { ...declared, ...(field && { field }) }, loc);
     for (const p of modifierProblems({ ...declared, apiVersion: cls.apiVersion, ...(cls.outer && { top: top.decl }) })) ck.report(p.message, p.ofTop ? top.decl.loc : loc);
   };
   refuse({ kind: PLURAL[d.typeKind], modifiers: d.modifiers, annotations: d.annotations, nested: !!cls.outer, constants: d.enumConstants.length }, d.loc);
@@ -112,7 +115,7 @@ function checkModifiers(ck: Checker, cls: UserClass) {
   const params = (list: A.Param[]) => {
     for (const p of list) if (p.modifiers) refuse({ kind: 'parameters', modifiers: p.modifiers, annotations: p.annotations }, p.loc);
   };
-  for (const f of d.fields) refuse({ kind: 'fields', modifiers: f.modifiers, annotations: f.annotations, nested: !!cls.outer, owner: d }, f.loc);
+  for (const f of d.fields) refuse({ kind: 'fields', modifiers: f.modifiers, annotations: f.annotations, nested: !!cls.outer, owner: d }, f.loc, f);
   for (const f of d.properties) {
     refuse({ kind: 'properties', modifiers: f.modifiers, annotations: f.annotations, nested: !!cls.outer, owner: d }, f.loc);
     if (f.modifiers.includes('abstract')) for (const accessor of [f.getter, f.setter]) if (accessor) ck.report('Abstract methods cannot have a body', f.loc);

@@ -19,6 +19,7 @@ import { type MemberLike, type BlockMember, Mapper } from './mapper.ts';
 import { mapBlock, mapFieldAsLocal, mapStmt } from './statements.ts';
 import { mapExpr } from './expressions.ts';
 import { mapTypeRef } from './type-ref.ts';
+import { mapAnnotation } from './annotations.ts';
 
 export function mapUnit(mp: Mapper, members: BlockMember[], ctx: ParserRuleContext): A.AnonymousUnit {
   const methods: A.MethodDecl[] = [];
@@ -160,7 +161,8 @@ function mapProperty(mp: Mapper, ctx: PropertyDeclarationContext, mods: Modifier
   let getter: A.Accessor | null = null;
   let setter: A.Accessor | null = null;
   for (const pb of ctx.propertyBlock_list()) {
-    const { modifiers } = mapModifiers(mp, pb.modifier_list());
+    const { modifiers, annotations } = mapModifiers(mp, pb.modifier_list());
+    if (annotations.some((a) => a.flaw)) throw new NotImplementedError('an annotation list refused on an accessor', mp.loc(pb));
     const acc = pb.getter() ?? pb.setter();
     if (!acc) continue;
     const block = acc.block();
@@ -228,13 +230,7 @@ function mapModifiers(mp: Mapper, mods: ModifierContext[]) {
   const annotations: A.Annotation[] = [];
   for (const m of mods) {
     const ann = m.annotation();
-    if (ann) {
-      const params: Record<string, string> = {};
-      for (const pair of ann.elementValuePairs()?.elementValuePair_list() ?? []) {
-        params[pair.id().getText().toLowerCase()] = pair.elementValue().getText().replace(/^'(.*)'$/s, '$1');
-      }
-      annotations.push({ name: ann.id().getText(), params, loc: mp.loc(ann) });
-    }
+    if (ann) annotations.push(mapAnnotation(mp, ann));
     else modifiers.push(m.getText().toLowerCase());
   }
   return { modifiers, annotations };

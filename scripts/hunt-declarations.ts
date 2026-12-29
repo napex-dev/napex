@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { classAnswersTo, report, sourceOf, thinned, type Probe } from './compile-hunt.ts';
 
-type Family = 'modifiers' | 'overrides' | 'platform' | 'interfaces' | 'duplicates' | 'constructors' | 'finals' | 'forward' | 'flow' | 'versions' | 'stores' | 'returns';
+type Family = 'modifiers' | 'overrides' | 'platform' | 'interfaces' | 'duplicates' | 'constructors' | 'finals' | 'forward' | 'flow' | 'versions' | 'stores' | 'returns' | 'third';
 
 interface Unit {
   family: Family;
@@ -728,9 +728,98 @@ function returns() {
   }
 }
 
+const LAZY_TYPES: [string, string][] = [
+  ['String', "'a'"], ['Decimal', '1.5'], ['Date', 'Date.today()'], ['List<Case>', 'new List<Case>()'], ['Map<Id, Lead>', 'new Map<Id, Lead>()'], ['Set<Id>', 'new Set<Id>()'],
+  ['Opportunity', 'new Opportunity()'], ['Schema.SObjectField', 'Account.Name'], ['Map<Schema.SObjectField, Object>', 'new Map<Schema.SObjectField, Object>()'], ['Type', 'String.class'], ['Schema.DescribeSObjectResult', 'Account.SObjectType.getDescribe()'], ['Long', '1'],
+];
+
+const WRAPPERS: [string, (store: string) => string][] = [
+  ['if', (x) => `if (flag) {\n      ${x}\n    }`],
+  ['for', (x) => `for (Integer i = 0; i < 1; i++) {\n      ${x}\n    }`],
+  ['while', (x) => `while (flag) {\n      ${x}\n      break;\n    }`],
+  ['try', (x) => `try {\n      ${x}\n    } catch (Exception e) {\n    }`],
+  ['catch', (x) => `try {\n    } catch (Exception e) {\n      ${x}\n    }`],
+  ['switch', (x) => `switch on 1 {\n      when 1 {\n        ${x}\n      }\n    }`],
+  ['bare', (x) => x],
+];
+
+const OPERATIONS = ['n -= 1;', 'n *= 2;', 'n /= 2;', '++n;', '--n;', 'n--;', 'n = n + 1;', 'this.n += 1;'];
+
+const ASKED_BY_BUILDERS: [string, string][] = [
+  ['Object', 'Case'], ['SObject', 'Case'], ['SObject', 'Lead'], ['SObject', 'Opportunity'], ['Case', 'SObject'], ['Case', 'Lead'], ['List<SObject>', 'List<Case>'], ['List<SObject>', 'List<Opportunity>'], ['List<Case>', 'List<SObject>'], ['List<Case>', 'List<Lead>'],
+  ['Map<Id, SObject>', 'Map<Id, Case>'], ['Map<Id, Case>', 'Map<Id, SObject>'], ['Iterable<SObject>', 'List<Lead>'], ['Iterable<Case>', 'List<Case>'], ['Iterable<Case>', 'List<SObject>'], ['Set<SObject>', 'Set<Case>'], ['List<Object>', 'List<Schema.SObjectField>'], ['List<Object>', 'List<Type>'],
+  ['Object', 'Schema.SObjectField'], ['Object', 'Type'], ['Schema.SObjectField', 'String'], ['String', 'Schema.SObjectField'], ['Object', 'Schema.DescribeSObjectResult'], ['Exception', 'QueryException'], ['Exception', 'CalloutException'], ['QueryException', 'Exception'], ['Decimal', 'Date'], ['Datetime', 'Time'], ['Date', 'Datetime'], ['String', 'Object'], ['Integer', 'Long'], ['List<Id>', 'List<String>'], ['List<Schema.SObjectField>', 'List<String>'],
+];
+
+function third() {
+  const t = (what: string, source: string) => add('third', what, source);
+  for (const [type, value] of LAZY_TYPES) {
+    for (const mod of ['', 'static ']) {
+      for (const setter of ['\n    private set;', '\n    set;', '', '\n    protected set;']) {
+        for (const final of ['', 'final ']) t('lazy', cls(`  @TestVisible\n  private ${mod}${final}${type} value {\n    get {\n      if (value == null) {\n        value = ${value};\n      }\n      return value;\n    }${setter}\n  }`));
+      }
+      t('lazy read', cls(`  public ${mod}${type} value {\n    get {\n      return ${value};\n    }\n  }`));
+    }
+  }
+  const counter = (member: string, body: string) => cls(`  private Boolean flag = true;\n  ${member}\n${body}`);
+  for (const [wrapper, around] of WRAPPERS) {
+    for (const [member, what] of [['private final Integer n;', 'final field'], ['private final Integer n { get; set; }', 'final property'], ['private Integer n { get; private set; }', 'property'], ['private Integer n { get; }', 'read only']] as const) {
+      const store = around('n = 2;');
+      t(`${what} ${wrapper} method`, counter(member, `  public void f() {\n    ${store}\n  }`));
+      t(`${what} ${wrapper} constructor`, counter(member, `  public $() {\n    ${store}\n  }`));
+      t(`${what} ${wrapper} getter`, counter(member, `  public Integer other {\n    get {\n      ${store}\n      return 1;\n    }\n  }`));
+    }
+  }
+  for (const operation of OPERATIONS) {
+    for (const member of ['private final Integer n = 1;', 'private final Integer n { get; set; }', 'private Integer n { get; }', 'private Integer n { set; }']) {
+      t('operation method', cls(`  ${member}\n  public void f() {\n    ${operation}\n  }`));
+      t('operation constructor', cls(`  ${member}\n  public $() {\n    ${operation}\n  }`));
+    }
+  }
+  for (const [asked, given] of ASKED_BY_BUILDERS) {
+    const body = `{ return null; }`;
+    t('builder', cls(`  public interface Builder {\n    ${asked} build(Integer count);\n  }\n  public class S implements Builder {\n    public ${given} build(Integer count) ${body}\n  }`));
+    t('through abstract', cls(`  public interface Builder {\n    ${asked} build();\n  }\n  public abstract class Base implements Builder {\n  }\n  public class S extends Base {\n    public ${given} build() ${body}\n  }`));
+    t('abstract parent gives', cls(`  public interface Builder {\n    ${asked} build();\n  }\n  public abstract class Base {\n    public ${given} build() ${body}\n  }\n  public class S extends Base implements Builder {\n  }`));
+    t('virtual chain', cls(`  public virtual class Base {\n    public virtual ${asked} build() ${body}\n  }\n  public class S extends Base {\n    public override ${given} build() ${body}\n  }`));
+    t('top interface', `public interface $ {\n  ${asked} build();\n  ${given} other();\n}`);
+    t('two overloads', cls(`  public interface Builder {\n    ${asked} build(String a);\n    ${asked} build(Integer a);\n  }\n  public class S implements Builder {\n    public ${given} build(String a) ${body}\n    public ${asked} build(Integer a) ${body}\n  }`));
+  }
+  const fluent = (returned: string) => cls(`  public interface Step {\n    Step next(String a);\n    Object done();\n  }\n  public virtual class Other {}\n  public virtual class Chain implements Step {\n    public ${returned} next(String a) { return null; }\n    public String done() { return null; }\n  }`);
+  for (const returned of ['Step', 'Chain', 'Other', 'Object', 'String', 'void']) t('fluent', fluent(returned));
+  const job = (heads: string, body: string) => `public class $ implements ${heads} {\n${body}\n}`;
+  const batch = '  public Database.QueryLocator start(Database.BatchableContext c) { return null; }\n  public void execute(Database.BatchableContext c, List<Contact> scope) {}\n  public void finish(Database.BatchableContext c) {}';
+  for (const head of ['Database.Batchable<SObject>, Database.Stateful', 'Database.Batchable<SObject>, Database.AllowsCallouts, Database.RaisesPlatformEvents', 'Database.Batchable<Contact>', 'Database.Stateful, Database.Batchable<SObject>']) t('batch', job(head, batch));
+  t('batch and schedule', job('Database.Batchable<SObject>, Schedulable', `${batch}\n  public void execute(SchedulableContext c) {}`));
+  t('batch and queue', job('Queueable, Database.AllowsCallouts, Schedulable', '  public void execute(QueueableContext c) {}\n  public void execute(SchedulableContext c) {}'));
+  t('iterator', job('Iterator<Case>, Iterable<Case>', '  public Boolean hasNext() { return false; }\n  public Case next() { return null; }\n  public Iterator<Case> iterator() { return this; }'));
+  t('comparable', job('Comparable, Callable', '  public Integer compareTo(Object other) { return 0; }\n  public Object call(String action, Map<String, Object> args) { return null; }'));
+  t('mock', job('HttpCalloutMock', '  public HTTPResponse respond(HTTPRequest req) { return null; }'));
+  t('stub', job('System.StubProvider', '  public Object handleMethodCall(Object o, String n, System.Type r, List<System.Type> t, List<String> p, List<Object> a) { return null; }'));
+  const inMember = (annotation: string) => {
+    t('annotated field', cls(`  ${annotation}\n  public String value;`));
+    t('annotated property', cls(`  ${annotation}\n  public String value { get; private set; }`));
+    t('annotated final', cls(`  ${annotation}\n  public final String value;`));
+    t('annotated static', cls(`  ${annotation}\n  public static String run(String a) { return a; }`));
+    t('annotated instance', cls(`  ${annotation}\n  public void run() {}`));
+    t('annotated class', `${annotation}\npublic class $ {}`);
+  };
+  for (const annotation of ['@AuraEnabled', '@TestVisible', '@SuppressWarnings(\'PMD\')', '@NamespaceAccessible', '@Deprecated', '@InvocableVariable', '@JsonAccess(serializable=\'always\')', '@IsTest', '@TestSetup']) inMember(annotation);
+  for (const modifiers of ['public virtual override', 'protected override', 'global override', 'public override', 'private virtual', '@TestVisible private virtual', 'public static', 'protected virtual', 'public abstract override', 'public override virtual']) {
+    t('override form', cls(`  public virtual class B {\n    public virtual void f() {}\n  }\n  public virtual class S extends B {\n    ${modifiers} void f() {}\n  }`));
+  }
+  for (const [type, value] of LAZY_TYPES) {
+    t('switch', cls(`  public enum Mode { BUSY, IDLE }\n  public ${type} f(Mode m) {\n    switch on m {\n      when BUSY {\n        return ${value};\n      }\n      when else {\n        return null;\n      }\n    }\n  }`));
+    t('switch open', cls(`  public enum Mode { BUSY, IDLE }\n  public ${type} f(Mode m) {\n    switch on m {\n      when BUSY {\n        return ${value};\n      }\n      when IDLE {\n        return null;\n      }\n    }\n  }`));
+    t('try', cls(`  public ${type} f() {\n    try {\n      return ${value};\n    } catch (QueryException e) {\n      throw e;\n    } finally {\n    }\n  }`));
+    t('loop', cls(`  public ${type} f() {\n    while (true) {\n      return ${value};\n    }\n  }`));
+    t('guard', cls(`  public ${type} f(Boolean b) {\n    if (b) {\n      return ${value};\n    }\n    throw new IllegalArgumentException();\n  }`));
+  }
+}
+
 const CLASSES_A_DEPLOY = 3500;
 
-const GENERATORS = [modifierGrid, overrides, platform, interfaces, duplicates, constructors, finals, forward, flow, versions, stores, returns] as const;
+const GENERATORS = [modifierGrid, overrides, platform, interfaces, duplicates, constructors, finals, forward, flow, versions, stores, returns, third] as const;
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { set: { type: 'string', default: 'first' }, stored: { type: 'boolean' }, keep: { type: 'string' }, only: { type: 'string' } } });
 const [folder] = positionals;
@@ -777,13 +866,14 @@ const KEPT: [number, string, Family[]][] = [
   [295, 'api-versions', ['versions']],
   [296, 'final-stores', ['stores']],
   [297, 'return-types', ['returns']],
+  [298, 'suite-forms', ['third']],
 ];
 
 if (values.keep) {
   const agreed = compared.filter((p) => p.kind === 'agree').map((p) => ({ ...p, org: p.org?.replace(/^\d+: /, '').replaceAll(/Sb_D[ab]\d+/g, 'C') }));
   for (const [number, slug, among] of KEPT) {
     const own = agreed.filter((p) => among.includes(unitOf(p).family));
-    const form = (p: Probe) => (among.includes('stores') ? unitOf(p).what : among.includes('returns') ? unitOf(p).what.replace(/ (given|gives|takes) .*/, '') : unitOf(p).family);
+    const form = (p: Probe) => (among.includes('stores') || among.includes('third') ? unitOf(p).what : among.includes('returns') ? unitOf(p).what.replace(/ (given|gives|takes) .*/, '') : unitOf(p).family);
     const kept = thinned(own, form, (answer) => (answer !== 'compiles' ? 1 : among.includes('returns') ? 8 : 4));
     if (kept.length) writeFileSync(`${values.keep}/${number}-declaration-${slug}.compile.cls`, `${sourceOf(kept)}\n`);
   }

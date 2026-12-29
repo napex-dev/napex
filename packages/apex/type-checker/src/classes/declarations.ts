@@ -5,13 +5,12 @@ import { isStatic, type UserClass } from './classes.ts';
 import { VOID, formatStatic, isNamed, named, sameStatic, type StaticType } from '../types/static-type.ts';
 import { Scope, type Ctx, Checker, signature, typeRefText, hasUnknown } from '../checker.ts';
 import { block, exits, initialValue } from '../walk/statements.ts';
-import { sobjectDescribe } from '../database/soql.ts';
 import { erasedArguments, isWrittenWithRefusedSystem, refuseSystemName } from '../types/typing.ts';
 import { refuseReservedMembers } from './reserved-names.ts';
 import { DECLARATION, rankOf } from './problem-order.ts';
 import { modifierProblems, type Declaration } from './modifiers.ts';
 import { checkHierarchy } from './hierarchy.ts';
-import { covers } from './return-types.ts';
+import { covers, mayBeObject } from './return-types.ts';
 import { platformInterface, platformMethods, takesTypeArgument } from './platform-interfaces.ts';
 
 export function checkClass(ck: Checker, cls: UserClass, topLevel: boolean, inScript: boolean) {
@@ -443,7 +442,7 @@ function implementsParams(ck: Checker, impl: A.MethodDecl, implOwner: UserClass,
     const have = ck.resolveRef(p.type, implOwner);
     const want = ck.resolveRef(q, wanted.from);
     const bare = (t: A.TypeRef) => typeRefText(t).toLowerCase().replace(/^system\./, '');
-    if (hasUnknown(have) || hasUnknown(want)) return bare(p.type) === bare(q);
+    if (hasUnknown(have) || hasUnknown(want)) return !ck.orgTypes || bare(p.type) === bare(q);
     return accepts(ck, have, want, false) || (isNamed(want, 'String') && isNamed(have, 'Id'));
   });
 }
@@ -451,7 +450,7 @@ function implementsParams(ck: Checker, impl: A.MethodDecl, implOwner: UserClass,
 function accepts(ck: Checker, have: StaticType, want: StaticType, narrowerOk: boolean): boolean {
   if (sameStatic(have, want) || isNamed(have, 'Object')) return true;
   if (have.kind !== 'named' || want.kind !== 'named' || have.user || want.user) return false;
-  const objectType = (t: StaticType) => t.kind === 'named' && !t.user && !!sobjectDescribe(ck, t.name);
+  const objectType = (t: StaticType) => t.kind === 'named' && !t.user && mayBeObject(ck, t.name);
   if (isNamed(have, 'SObject') && objectType(want)) return true;
   if (narrowerOk && isNamed(want, 'SObject') && objectType(have)) return true;
   const isList = have.name.toLowerCase() === 'list';

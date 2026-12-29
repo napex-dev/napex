@@ -124,6 +124,7 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
     if (e.target.kind === 'Dot' && compoundPath(ck, ck.types.get(e.target.target), e.target.name, e.loc)) return note(ck, e, { type: UNKNOWN });
     noteNativeMember(ck, e, left);
     if ('cls' in left) return note(ck, e, { type: staticMember(ck, left.cls, e.name, e.loc) });
+    if ('native' in left && left.native.getters?.size === 0) ck.report(`Variable does not exist: ${e.name}`, e.loc);
     if ('native' in left && left.native.name === 'SObjectType' && e.target.kind === 'Name' && ck.orgTypes?.mayBeType(e.name) === false) {
       ck.report(`Variable does not exist: ${qualified}`, e.loc);
     }

@@ -88,7 +88,7 @@ function problemsOf(c: Case, unit: CompileUnit, units: CompileUnit[], unknown?: 
     else runtime.loadClass(unit.body, c.id, undefined, unit.apiVersion);
   } catch (err) {
     if (!(err instanceof ApexSyntaxError)) throw err;
-    return [{ message: err.message, line: err.errors[0]!.line }];
+    return [{ message: err.message, line: err.errors[0]!.line }, ...err.errors.slice(1).filter((e) => e.org).map(({ message, line }) => ({ message, line }))];
   }
   return runtime.compileProblems().flatMap(({ file, message, line }) => (file.startsWith(`${c.id}#`) ? [] : [{ message, line }]));
 }

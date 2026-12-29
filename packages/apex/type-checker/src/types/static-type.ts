@@ -106,6 +106,8 @@ export const isCollectionOrMap = (t: Named): boolean => !t.user && !!t.args.leng
 export function areNamesakes(a: StaticType, b: StaticType): boolean {
   if (a.kind !== 'named' || b.kind !== 'named' || a.user || b.user || bareName(a).toLowerCase() !== bareName(b).toLowerCase()) return false;
   if (a.args.length) return a.args.length === b.args.length && a.args.some((x, i) => areNamesakes(x, b.args[i]!));
+  const spaces = [a, b].map((t) => (t.name.includes('.') ? t.name.slice(0, t.name.indexOf('.')).toLowerCase() : undefined));
+  if (spaces.includes('system') && spaces.every(Boolean) && spaces[0] !== spaces[1]) return true;
   return !!a.sobject !== !!b.sobject && (a.sobject ? b : a).name.includes('.');
 }
 

@@ -55,6 +55,12 @@ export function atMark<T>(store: HeldStore, mark: Mark, read: () => T): T {
   }
 }
 
+export function atContextStart<T>(run: OrgRun, read: () => T): T {
+  const context = run.user.contexts.at(-1)!;
+  context.read ??= atMark(run.store, context.mark ?? run.store.started, read);
+  return context.read as T;
+}
+
 const storeOptions = (run: OrgRun): StoreOptions => ({
   runningUser: () => runningUserId(run),
   orgOffset: (now) => offsetAt(orgZone(run), now),

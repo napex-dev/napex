@@ -7,7 +7,7 @@
       "name": "apexReads",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: a mine held=false populated=false active=false name=null type=null | b new held=true populated=true active=true name=set type=User | d queue held=false populated=false active=false name=null type=null | e made held=true populated=true active=true name=set type=Queue | no Owner key",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.apexReads: line 167, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.apexReads: line 170, column 1"
     },
     {
       "name": "conditions",
@@ -18,14 +18,14 @@
     {
       "name": "elsewhere",
       "outcome": "Fail",
-      "message": "System.QueryException: List has no rows for assignment to SObject",
-      "stackTrace": "Class.Tst_HiddenOwnerFilters.elsewhere: line 148, column 1"
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Parent__r.Owner.IsActive = true -> b new,e made | Parent__r.Owner.IsActive = false ->  | Parent__r.Owner.LastName = 'x' OR Name = 'a mine' ->  | child b new | child e made | Parent__r.Owner.Name = null ->  | Parent__r.Owner.Name != null -> b new,e made",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.elsewhere: line 154, column 1"
     },
     {
       "name": "missingParents",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: Parent__r.Name = null -> a mine,d queue | Parent__r.Name = 'x' OR Name = 'a mine' -> a mine | NOT Parent__r.Owner.Name = 'x' -> a mine,b new,d queue,e made | (Parent__r.Owner.Name = 'x' OR Name != null) AND Parent__c = null ->  | lone what 1 who 1 or 1",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.missingParents: line 247, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.missingParents: line 250, column 1"
     },
     {
       "name": "negations",
@@ -37,37 +37,37 @@
       "name": "ordersAndGroups",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: b new held | d queue hidden | e made held | a mine hidden | c=1,n=Nina Sbo | c=1,n=Sbo Made Queue | c=2,n=null | c=1,n=Sbo | c=1,n=User | c=2,m=User,p=2",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.ordersAndGroups: line 176, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.ordersAndGroups: line 179, column 1"
     },
     {
       "name": "otherQueries",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: (NOT Owner.Name = 'x') AND Owner.IsActive = true -> b new,e made | (NOT Owner.Name = 'x') AND Name != 'b new' -> a mine,d queue,e made,f mine child | child b new: Id=set,Name=set | child e made: Id=set,Name=set | child f mine child: no parent | filtered child b new | filtered child e made | semi join 0 | anti join 1 | locator no parent | search no parent",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.otherQueries: line 226, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.otherQueries: line 229, column 1"
     },
     {
       "name": "shares",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: a mine: no parent | b new: Id=set,IsActive=true,Name=set | active 1",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.shares: line 255, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.shares: line 258, column 1"
     },
     {
       "name": "subqueryAndOtherOwners",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: child b new: Id=set,Name=set | child e made: Id=set,Name=set | contact 1 account 1 created by 4 | direct set Queue true",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.subqueryAndOtherOwners: line 191, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.subqueryAndOtherOwners: line 194, column 1"
     },
     {
       "name": "updatedInTest",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: updated a mine: Id=set,Name=set",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.updatedInTest: line 200, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.updatedInTest: line 203, column 1"
     },
     {
       "name": "updatedQueue",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: updated queue d queue: Id=set,Name=set",
-      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.updatedQueue: line 236, column 1"
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerFilters.done: line 58, column 1\nClass.Tst_HiddenOwnerFilters.updatedQueue: line 239, column 1"
     }
   ]
 }

@@ -104,4 +104,37 @@ describe('the field permissions a package install grants', () => {
     });
     expect((await outcomes(dir, 'GiftTest', { flags: flagsOf(dir, '--source', 'acme=pkg') }))[0]).toContain('packaged auto number');
   });
+
+  it('leaves the fields of a namespaced project its own, outside the package', async () => {
+    const dir = projectFolder({
+      ...files,
+      'sfdx-project.json': JSON.stringify({ packageDirectories: [{ path: 'force-app', default: true }], sourceApiVersion: '68.0', namespace: 'mine' }),
+      'force-app/main/default/classes/GiftTest.cls': `@IsTest class GiftTest { @IsTest static void t() {
+        System.assertEquals(0, [SELECT Own__c FROM Contact WITH USER_MODE].size());
+      } }`,
+    });
+    expect(await outcomes(dir, 'GiftTest', { flags: flagsOf(dir, '--source', 'acme=pkg') })).toEqual(['Pass']);
+  });
+
+  it('stops with a Gap at a packaged field for a profile of a license no recording covers', async () => {
+    const dir = projectFolder({
+      ...files,
+      'force-app/main/default/profiles/Odd.profile-meta.xml': `<Profile ${XML}><userLicense>Made Up License</userLicense><objectPermissions><object>Contact</object><allowRead>true</allowRead></objectPermissions></Profile>`,
+      'force-app/main/default/classes/GiftTest.cls': `@IsTest class GiftTest { @IsTest static void t() { ${standardUser.replace("'Standard User'", "'Odd'")} System.runAs(u) { Schema.sObjectType.Contact.fields.acme__Tier__c.isAccessible(); } } }`,
+    });
+    expect((await outcomes(dir, 'GiftTest', { flags: flagsOf(dir, '--source', 'acme=pkg') }))[0]).toContain('license');
+  });
+
+  it('asks for the hidden owner only of the rows the rest of the filter keeps', async () => {
+    const dir = projectFolder({
+      ...files,
+      'force-app/main/default/objects/Gift__c/Gift__c.object-meta.xml': object,
+      'force-app/main/default/objects/Gift__c/fields/Parent__c.field-meta.xml': field('Parent__c', '<type>Lookup</type><referenceTo>Gift__c</referenceTo><relationshipName>Children</relationshipName>'),
+      'force-app/main/default/classes/GiftTest.cls': `@IsTest class GiftTest { @IsTest static void t() {
+        insert new Gift__c(Name = 'orphan');
+        System.assertEquals(0, [SELECT COUNT() FROM Gift__c WHERE Parent__r.Parent__r.Owner.Name != null AND Name = 'other']);
+      } }`,
+    });
+    expect(await outcomes(dir, 'GiftTest', { flags: flagsOf(dir) })).toEqual(['Pass']);
+  });
 });

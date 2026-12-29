@@ -1,7 +1,6 @@
 // Order of execution, phase write: the two write adapters. Each row that passed the checks is stored in the org store, one row after the next, or for an `__e` object queued on the event bus.
 
 import { isPlatformEvent } from '@napex/apex-model';
-import { noteFieldGrantChange } from '../checks/field-grant-changes.ts';
 import { enqueueEvent } from '../platform-events/event-bus.ts';
 import { withoutRollups } from '../parents/parent-rollups.ts';
 import { holdHistory } from '../order-of-execution/field-history.ts';
@@ -18,8 +17,6 @@ export const write: Phase = (at) => {
   for (const row of liveRows(at)) {
     const insert = row.kind === 'insert';
     const id = insert ? (row.reserved ?? nextId(host, store, d)) : row.id!;
-    const changedGrant = d.name === 'FieldPermissions' && !insert ? store.records.get(id) : undefined;
-    if (changedGrant) noteFieldGrantChange(host.run, changedGrant, row.kind === 'delete' ? undefined : sobject(row.incoming!));
     if (row.kind === 'delete') remove(host, store, id);
     else if (row.kind === 'undelete') store.records.undelete(id);
     else {

@@ -111,8 +111,8 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
   for (const { name, value } of profiles) {
     if (name === 'Admin' || taken('Profile', 'Name', name)) continue;
     const license = value('userLicense');
-    const licenseRow = license === undefined ? undefined : (sets.get('UserLicense') ?? []).find((r) => String(r.Name).toLowerCase() === license.toLowerCase());
-    add('Profile', { Id: idOf('00e'), Name: name, UserType: (license !== undefined && LICENSE_USER_TYPES[license.toLowerCase()]) || 'Standard', ...(licenseRow && { UserLicenseId: licenseRow.Id! }) });
+    const licenseRow = (sets.get('UserLicense') ?? []).find((r) => String(r.Name).toLowerCase() === (license ?? 'Salesforce').toLowerCase());
+    add('Profile', { Id: idOf('00e'), Name: name, UserType: (license !== undefined && LICENSE_USER_TYPES[license.toLowerCase()]) || 'Standard', UserLicenseId: licenseRow?.Id ?? idOf('100') });
   }
 
   const found = layerFiles(folders, SETUP_KINDS);

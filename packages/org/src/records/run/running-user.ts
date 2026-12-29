@@ -17,22 +17,17 @@ export function runningUserId(run: OrgRun): string {
   return (users.length ? users[users.length - 1] : undefined) ?? ownUserId(run);
 }
 
-export function runAs<T>({ user }: OrgRun, id: string | null, body: () => T): T {
+export function runAs<T>(run: OrgRun, id: string | null, body: () => T): T {
+  const { user } = run;
   user.runAs.push(id);
-  user.changedGrants.push(new Set());
+  user.contexts.push({ mark: run.store.records.mark() });
   try {
     return body();
   } finally {
     user.runAs.pop();
-    user.changedGrants.pop();
+    user.contexts.pop();
   }
 }
-
-export function noteGrantChange({ user }: OrgRun, grant: string): void {
-  for (const context of user.changedGrants) context.add(grant.toLowerCase());
-}
-
-export const grantChanged = ({ user }: OrgRun, grant: string): boolean => !!user.changedGrants.at(-1)?.has(grant.toLowerCase());
 
 export const runAsUser = <T>(run: OrgRun, id: string, body: () => T): T => (id === runningUserId(run) ? body() : runAs(run, id, body));
 

@@ -5,9 +5,9 @@ import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SchemaStore, diskTree, openStandardSchema, rulesOnDescribe, type SchemaIndex, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import type { CustomMetadataRecord, OrgSchema, SObjectDescribe, SObjectLookup, SeedRecord } from '@napex/apex-model';
-import { builtInObjectPermissions, installGrantsOf, projectSchema, setupRecords, variantRecordTypes, withRunningUser, type InstallGrants } from '@napex/project';
+import { addPackageGrants, builtInObjectPermissions, installGrantsOf, projectSchema, setupRecords, variantRecordTypes, withRunningUser, type InstallGrants, type SetupBuilder } from '@napex/project';
 import { RUNNING_USER_ID, readSetupRecords } from '@napex/org/records';
-import { SOURCE_PROFILE, takesPackageGrants } from '@napex/org/access';
+import { SOURCE_PROFILE } from '@napex/org/access';
 import { variantInstall, variantNamespace } from '../scratch-orgs/variants.ts';
 
 export const CONFORMANCE_API_VERSION = '68.0';
@@ -46,17 +46,20 @@ export const RUNNING_USER_SETS = [
 ];
 
 const NO_NAMESPACE = 'unpackaged';
+const OWN_PREFIX = 'Sb_';
 
-function packageFolders(): SourceFolder[] {
+function packageFolders(variant: string): SourceFolder[] {
   const dir = join(VARIANT_SOURCE_DIR, 'packaged');
-  return readdirSync(dir).map((name) => ({ tree: diskTree(join(dir, name)), ...(name !== NO_NAMESPACE && { namespace: name }) }));
+  const namespaced = readdirSync(dir).filter((name) => name !== NO_NAMESPACE).map((name) => ({ tree: diskTree(join(dir, name)), namespace: name }));
+  const own = join(VARIANT_SOURCE_DIR, variant, NO_NAMESPACE);
+  return [...namespaced, ...(existsSync(own) ? [{ tree: diskTree(own) }] : [])];
 }
 
 function sourceFolders(variant: string): SourceFolder[] {
   const own = join(VARIANT_SOURCE_DIR, variant);
   const namespace = variantNamespace(variant);
   const main = { tree: diskTree(ORG_SOURCE_DIR) };
-  if (variantInstall(variant)) return [main, ...packageFolders()];
+  if (variantInstall(variant)) return [main, ...packageFolders(variant)];
   return [main, ...(existsSync(own) ? [{ tree: diskTree(own), ...(namespace && { namespace }) }] : [])];
 }
 
@@ -128,7 +131,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
     },
     orgDomain: () => data.orgDomain(),
   };
-  const exported = data.setupRecords(RUNNING_USER_ID);
+  const exported = variantInstall(variant) ? withoutOwnProfiles(data.setupRecords(RUNNING_USER_ID)) : data.setupRecords(RUNNING_USER_ID);
   const fromSource = withRunningUser(setupRecords(sourceFolders(variant)), RUNNING_USER_ID);
   return { org, setup: readSetupRecords([...exported, ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), profileGrants(exported), ...packageRows(exported, variant, installGrantsOf(packaged))], (n) => org.sobject(n)).records };
 }
@@ -152,7 +155,7 @@ type Rows = { sobject: string; rows: CustomMetadataRecord[] };
 function packageRows(exported: Rows[], variant: string, grants: InstallGrants): Rows[] {
   const install = variantInstall(variant);
   if (!install) return [];
-  const own = withRunningUser(setupRecords(sourceFolders(variant), {}, undefined, grants), RUNNING_USER_ID);
+  const own = withRunningUser(setupRecords(packageFolders(variant), {}, undefined, grants), RUNNING_USER_ID);
   const ownRows = (sobject: string) => (own.find((s) => s.sobject === sobject)?.rows ?? []) as Record<string, unknown>[];
   const held = new Set((exported.find((s) => s.sobject === 'Profile')?.rows ?? []).map((p) => (p as unknown as Record<string, unknown>).Name));
   const added = new Set(ownRows('Profile').filter((p) => !held.has(p.Name)).map((p) => p.Id));
@@ -160,23 +163,38 @@ function packageRows(exported: Rows[], variant: string, grants: InstallGrants): 
   const sourceSetIds = new Set(sourceSets.map((s) => s.Id));
   const sourceProfiles = ownRows('Profile').filter((p) => added.has(p.Id));
   const of = (sobject: string) => (exported.find((s) => s.sobject === sobject)?.rows ?? []) as unknown as Record<string, unknown>[];
-  const licenses = new Map(of('UserLicense').map((l) => [l.Id, String(l.Name)]));
-  const profiles = new Map(of('Profile').map((p) => [p.Id, p]));
-  const fields: Record<string, unknown>[] = ownRows('FieldPermissions').filter((r) => sourceSetIds.has(r.ParentId));
-  const objects: Record<string, unknown>[] = [];
-  for (const set of of('PermissionSet').filter((s) => s.IsOwnedByProfile === true)) {
-    const profile = profiles.get(set.ProfileId);
-    const name = profile?.Name;
-    objects.push(...grants.objects.filter((g) => g.profile === name).map(({ profile: _, ...g }) => ({ ParentId: set.Id, ...g })));
-    if (install === 'admins' ? name === 'System Administrator' : takesPackageGrants(licenses.get(profile?.UserLicenseId))) fields.push(...grants.fields.map((g) => ({ ParentId: set.Id, ...g })));
-  }
-  const numbered = (sobject: string, prefix: string, rows: Record<string, unknown>[]): Rows => ({ sobject, rows: rows.map((r, i) => ({ ...r, Id: `${prefix}SB3${String(i + 1).padStart(9, '0')}` })) as unknown as CustomMetadataRecord[] });
+  const rows = new Map<string, Record<string, unknown>[]>([
+    ['UserLicense', [...of('UserLicense'), ...ownRows('UserLicense')]],
+    ['Profile', [...of('Profile'), ...sourceProfiles]],
+    ['PermissionSet', [...of('PermissionSet'), ...sourceSets]],
+    ['FieldPermissions', ownRows('FieldPermissions').filter((r) => sourceSetIds.has(r.ParentId))],
+    ['ObjectPermissions', []],
+  ]);
+  let minted = 0;
+  const builder: SetupBuilder = {
+    runningUser: RUNNING_USER_ID,
+    rows: (sobject) => (rows.get(sobject) ?? []) as ReturnType<SetupBuilder['rows']>,
+    add: (sobject, row) => void rows.get(sobject)!.push(row),
+    idOf: (prefix) => `${prefix}SB3${String(++minted).padStart(9, '0')}`,
+    find: () => undefined,
+  };
+  addPackageGrants(builder, grants, install);
+  const numbered = (sobject: string, prefix: string): Rows => ({ sobject, rows: rows.get(sobject)!.map((r, i) => ({ ...r, Id: `${prefix}SB3${String(i + 1).padStart(9, '0')}` })) as unknown as CustomMetadataRecord[] });
   return [
     { sobject: 'Profile', rows: sourceProfiles as unknown as CustomMetadataRecord[] },
     { sobject: 'PermissionSet', rows: sourceSets as unknown as CustomMetadataRecord[] },
-    numbered('FieldPermissions', '01k', fields),
-    numbered('ObjectPermissions', '111', objects),
+    numbered('FieldPermissions', '01k'),
+    numbered('ObjectPermissions', '111'),
   ];
+}
+
+function withoutOwnProfiles(exported: Rows[]): Rows[] {
+  const profiles = exported.find((s) => s.sobject === 'Profile')?.rows ?? [];
+  const own = new Set(profiles.filter((p) => String(p.Name).startsWith(OWN_PREFIX)).map((p) => p.Id));
+  return exported.map((s) => {
+    if (s.sobject === 'Profile') return { sobject: s.sobject, rows: s.rows.filter((r) => !own.has(r.Id)) };
+    return s.sobject === 'PermissionSet' ? { sobject: s.sobject, rows: s.rows.filter((r) => !own.has(r.ProfileId)) } : s;
+  });
 }
 
 function rowsOnlyInSource(fromSource: ReturnType<typeof setupRecords>): { sobject: string; rows: CustomMetadataRecord[] }[] {

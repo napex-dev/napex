@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "rolledBackRevoke",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldRollback.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldRollback.rolledBackRevoke: line 69, column 1"
+    }
+  ]
+}

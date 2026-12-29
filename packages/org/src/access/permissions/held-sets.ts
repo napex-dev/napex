@@ -24,7 +24,7 @@ function componentsOf(run: OrgRun, group: string): { members: string[]; muting: 
   return { members: ids.filter((id) => !id.startsWith(MUTING_PREFIX)), muting: ids.filter((id) => id.startsWith(MUTING_PREFIX)) };
 }
 
-export function heldBy(run: OrgRun, userId: string): Held {
+export function heldBy(run: OrgRun, userId: string, assignments: readonly StoredRecord[] = rowsNamed(run, 'PermissionSetAssignment')): Held {
   const store = run.store;
   const user = store.records.get(userId);
   const profileRow = user && store.records.get(text(user, 'ProfileId') ?? '');
@@ -32,7 +32,7 @@ export function heldBy(run: OrgRun, userId: string): Held {
   const sets = rowsNamed(run, 'PermissionSet');
   const direct = new Set<string>(profile ? sets.filter((s) => text(s, 'ProfileId') === profile.id).map((s) => s.id) : []);
   const groups = new Set<string>();
-  for (const a of rowsNamed(run, 'PermissionSetAssignment')) {
+  for (const a of assignments) {
     if (text(a, 'AssigneeId') !== userId) continue;
     const set = text(a, 'PermissionSetId');
     const group = text(a, 'PermissionSetGroupId');

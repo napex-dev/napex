@@ -112,7 +112,7 @@ function ownerShows(at: Asking, r: StoredRecord, { hops, owner }: OwnerPath, all
 
 export function filtered<R extends StoredRecord>(at: Asking, d: SObjectDescribe, rows: readonly R[], where: QueryCondition, allRows: boolean | undefined): R[] {
   const owners = at.run.host.isolatedTest() ? ownerPaths(at, d, where) : [];
-  return rows.filter((r) => owners.every((o) => ownerShows(at, r, o, allRows)) && matches(at, d, r, where, allRows));
+  return rows.filter((r) => matches(at, d, r, where, allRows) && owners.every((o) => ownerShows(at, r, o, allRows)));
 }
 
 function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: QueryCondition, allRows: boolean | undefined): boolean {

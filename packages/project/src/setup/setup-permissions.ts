@@ -2,7 +2,7 @@
 
 import { childEntries, childText, childrenNamed, type LayeredFile, type LayeredProfile, type SourceFile, type XmlNode } from '@napex/schema';
 import type { SetupBuilder } from './setup-users.ts';
-import { BUILT_IN_PROFILE_SET, type FieldGrant, type ObjectGrant, SOURCE_PROFILE, takesPackageGrants } from '@napex/org/access';
+import { BUILT_IN_PROFILE_SET, type FieldGrant, type InstallKind, type ObjectGrant, SOURCE_PROFILE, takesPackageGrants } from '@napex/org/access';
 import { builtInObjectPermissions } from './builtin-object-permissions.ts';
 
 type Row = Record<string, string | number | boolean | null>;
@@ -35,7 +35,7 @@ export interface InstallGrants {
   objects: readonly ObjectGrant[];
 }
 
-export function addPackageGrants(b: SetupBuilder, { fields, objects }: InstallGrants): void {
+export function addPackageGrants(b: SetupBuilder, { fields, objects }: InstallGrants, install: InstallKind = 'all'): void {
   if (!fields.length && !objects.length) return;
   const listed = new Set(b.rows('FieldPermissions').map((r) => `${r.ParentId} ${r.Field}`.toLowerCase()));
   const licenses = new Map(b.rows('UserLicense').map((l) => [l.Id, String(l.Name)]));
@@ -43,7 +43,7 @@ export function addPackageGrants(b: SetupBuilder, { fields, objects }: InstallGr
   for (const set of b.rows('PermissionSet').filter((s) => s.IsOwnedByProfile)) {
     const profile = profiles.get(set.ProfileId!);
     for (const { profile: name, ...row } of objects) if (name === profile?.Name) b.add('ObjectPermissions', { Id: b.idOf('110'), ParentId: set.Id!, ...row });
-    if (!takesPackageGrants(licenses.get(profile?.UserLicenseId!))) continue;
+    if (!(install === 'admins' ? profile?.Name === 'System Administrator' : takesPackageGrants(licenses.get(profile?.UserLicenseId!)))) continue;
     for (const grant of fields) if (!listed.has(`${set.Id} ${grant.Field}`.toLowerCase())) b.add('FieldPermissions', { Id: b.idOf('01k'), ParentId: set.Id!, ...grant });
   }
 }

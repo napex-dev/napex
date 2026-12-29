@@ -41,7 +41,8 @@ describe('built-in setup records', () => {
     const license = rowsOf(dir, 'UserLicense').find((l) => l.Name === 'Salesforce Integration');
     expect(license).toBeDefined();
     expect(rowsOf(dir, 'Profile').find((p) => p.Name === 'Integration')).toMatchObject({ UserLicenseId: license!.Id });
-    expect(rowsOf(dir, 'Profile').find((p) => p.Name === 'Plain')?.UserLicenseId).toBeUndefined();
+    const unknown = rowsOf(dir, 'Profile').find((p) => p.Name === 'Plain')?.UserLicenseId;
+    expect(rowsOf(dir, 'UserLicense').map((l) => l.Id)).not.toContain(unknown);
   });
 
   it('count the seats of every user license, with seats free for a community user', () => {

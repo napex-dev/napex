@@ -1,0 +1,91 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "deletedRow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.revoked: line 93, column 1\nClass.Tst_OwnFieldGrant.deletedRow: line 102, column 1"
+    },
+    {
+      "name": "insertedRow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before false false System.QueryException; after false false System.QueryException; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.inserted: line 64, column 1\nClass.Tst_OwnFieldGrant.insertedRow: line 96, column 1"
+    },
+    {
+      "name": "insertedRowUnread",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: after true true query ok; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.inserted: line 64, column 1\nClass.Tst_OwnFieldGrant.insertedRowUnread: line 97, column 1"
+    },
+    {
+      "name": "lostAssignment",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.revoked: line 93, column 1\nClass.Tst_OwnFieldGrant.lostAssignment: line 103, column 1"
+    },
+    {
+      "name": "lostAssignmentUnread",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: after true true query ok; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.revoked: line 93, column 1\nClass.Tst_OwnFieldGrant.lostAssignmentUnread: line 104, column 1"
+    },
+    {
+      "name": "nestedRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; nested false false System.QueryException; after nested true true query ok; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.nestedRunAs: line 167, column 1"
+    },
+    {
+      "name": "newAssignment",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before false false System.QueryException; after false false System.QueryException; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.assigned: line 76, column 1\nClass.Tst_OwnFieldGrant.newAssignment: line 98, column 1"
+    },
+    {
+      "name": "newAssignmentUnread",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: after false false System.QueryException; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.assigned: line 76, column 1\nClass.Tst_OwnFieldGrant.newAssignmentUnread: line 99, column 1"
+    },
+    {
+      "name": "raisedRow",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.raisedRow: line 118, column 1"
+    },
+    {
+      "name": "raisedRowOfStandardUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true false query ok; after true false query ok; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.raisedRowOfStandardUser: line 183, column 1"
+    },
+    {
+      "name": "rolledBackGrant",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before false false System.QueryException; granted false false System.QueryException; after false false System.QueryException; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.rolledBackGrant: line 134, column 1"
+    },
+    {
+      "name": "rolledBackInNewRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: revoked false false System.QueryException; after false false System.QueryException; next run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.rolledBackInNewRunAs: line 151, column 1"
+    },
+    {
+      "name": "updatedRevoke",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.revoked: line 93, column 1\nClass.Tst_OwnFieldGrant.updatedRevoke: line 100, column 1"
+    },
+    {
+      "name": "updatedRevokeUnread",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: after false false System.QueryException; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldGrant.nextRunAs: line 52, column 1\nClass.Tst_OwnFieldGrant.revoked: line 93, column 1\nClass.Tst_OwnFieldGrant.updatedRevokeUnread: line 101, column 1"
+    }
+  ]
+}

@@ -19,9 +19,16 @@ for (String field : fields) {
     Integer rows = [SELECT COUNT() FROM FieldPermissions WHERE Field = :field AND Parent.IsOwnedByProfile = true];
     System.debug(field + ' every profile ' + (rows == profileSets) + ' no profile ' + (rows == 0));
 }
-for (String profile : new List<String>{'Contract Manager', 'Marketing User', 'Solution Manager', 'Standard Platform User', 'Identity User', 'Minimum Access - API Only Integrations', 'Chatter Free User', 'Chatter External User', 'Customer Community User', 'Customer Community Plus User', 'Partner Community User', 'Authenticated Website', 'Work.com Only User', 'Force.com - Free User'}) {
-    System.debug(profile + ' ' + [SELECT COUNT() FROM FieldPermissions WHERE Field = 'Contact.npe01__Private__c' AND Parent.Profile.Name = :profile AND Parent.IsOwnedByProfile = true]);
+Map<Id, Integer> counts = new Map<Id, Integer>();
+for (AggregateResult row : [SELECT ParentId held, COUNT(Id) c FROM FieldPermissions WHERE Field IN :fields AND Parent.IsOwnedByProfile = true GROUP BY ParentId]) {
+    counts.put((Id) row.get('held'), (Integer) row.get('c'));
 }
+List<String> lines = new List<String>();
+for (PermissionSet held : [SELECT Profile.Name, Profile.UserLicense.Name FROM PermissionSet WHERE IsOwnedByProfile = true]) {
+    lines.add(held.Profile.UserLicense.Name + ' | ' + held.Profile.Name + ' | ' + (counts.containsKey(held.Id) ? counts.get(held.Id) : 0));
+}
+lines.sort();
+for (String line : lines) System.debug(line);
 for (String profile : new List<String>{'System Administrator', 'Analytics Cloud Integration User', 'Standard User', 'Minimum Access - Salesforce'}) {
     Map<String, String> objects = new Map<String, String>();
     for (ObjectPermissions o : [SELECT SobjectType, PermissionsRead, PermissionsCreate, PermissionsEdit, PermissionsDelete, PermissionsViewAllRecords, PermissionsModifyAllRecords FROM ObjectPermissions WHERE SobjectType IN ('npe03__Recurring_Donation__c', 'npe01__OppPayment__c', 'npe01__Contacts_And_Orgs_Settings__c') AND Parent.Profile.Name = :profile AND Parent.IsOwnedByProfile = true]) {

@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { InstallKind } from '@napex/org/access';
 import { ORG_SETTINGS, type OrgSetting, type OrgSettings } from '@napex/schema';
 
 export const VARIANTS_DIR = fileURLToPath(new URL('../../org/variants', import.meta.url));
@@ -59,9 +60,9 @@ export function variantNamespace(name: string, dir = VARIANTS_DIR): string | und
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { napexNamespace?: string }).napexNamespace : undefined;
 }
 
-export function variantInstall(name: string, dir = VARIANTS_DIR): 'all' | 'admins' | undefined {
+export function variantInstall(name: string, dir = VARIANTS_DIR): InstallKind | undefined {
   const file = join(dir, `${name}.scratch-def.json`);
-  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { napexInstall?: 'all' | 'admins' }).napexInstall : undefined;
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { napexInstall?: InstallKind }).napexInstall : undefined;
 }
 
 function expectedSettings(header: CaseHeader, dir = VARIANTS_DIR): Partial<Record<OrgSetting, boolean>> {

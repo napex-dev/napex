@@ -48,12 +48,17 @@ export interface HeldStore {
   copy(next: OrgRun): HeldStore;
 }
 
+interface ContextStart {
+  mark?: Mark;
+  read?: unknown;
+}
+
 export interface OrgState {
   jobs: JobState;
   store: HeldStore;
   savepoints: object[];
   heldHistory: HeldHistoryRow[];
-  user: { readonly runAs: (string | null)[]; readonly changedGrants: Set<string>[] };
+  user: { readonly runAs: (string | null)[]; readonly contexts: ContextStart[] };
   mode: ModeState;
   formerOwners: Set<string>;
   atStart: { permissionSets?: readonly string[] };

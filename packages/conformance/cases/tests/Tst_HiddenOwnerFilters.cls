@@ -137,6 +137,8 @@ private class Tst_HiddenOwnerFilters {
 
     @IsTest static void elsewhere() {
         seedOwners();
+        Sb_Wf__c other = new Sb_Wf__c(Name = 'c other');
+        insert other;
         matched('Parent__r.Owner.IsActive = true');
         matched('Parent__r.Owner.IsActive = false');
         matched('Parent__r.Owner.LastName = \'x\' OR Name = \'a mine\'');
@@ -145,9 +147,10 @@ private class Tst_HiddenOwnerFilters {
         }
         Sb_Wf__c mine = [SELECT Id FROM Sb_Wf__c WHERE Name = 'a mine'];
         update new Sb_Wf__c(Id = mine.Id, Parent__c = null);
-        update new Sb_Wf__c(Id = [SELECT Id FROM Sb_Wf__c WHERE Name = 'b new'].Id, Parent__c = [SELECT Id FROM Sb_Wf__c WHERE Name = 'c other'].Id);
-        matched('Parent__r.Owner.Name != null');
+        update new Sb_Wf__c(Id = [SELECT Id FROM Sb_Wf__c WHERE Name = 'b new'].Id, Parent__c = other.Id);
+        update new Sb_Wf__c(Id = [SELECT Id FROM Sb_Wf__c WHERE Name = 'e made'].Id, Parent__c = [SELECT Id FROM Sb_Wf__c WHERE Name = 'b new'].Id);
         matched('Parent__r.Owner.Name = null');
+        matched('Parent__r.Owner.Name != null');
         done();
     }
 

@@ -10,6 +10,8 @@ export interface FieldGrant {
   PermissionsEdit: boolean;
 }
 
+export type InstallKind = 'all' | 'admins';
+
 const GRANTED_LICENSES = new Set([
   'Analytics Cloud Integration User',
   'Company Communities',
@@ -23,7 +25,30 @@ const GRANTED_LICENSES = new Set([
   'XOrg Proxy User',
 ]);
 
-export const takesPackageGrants = (license: string | undefined): boolean => license === undefined || GRANTED_LICENSES.has(license);
+const UNGRANTED_LICENSES = new Set([
+  'Authenticated Website',
+  'Chatter External',
+  'Chatter Free',
+  'Customer Community Login',
+  'Customer Community Plus Login',
+  'Customer Community Plus',
+  'Customer Community',
+  'Customer Portal Manager Custom',
+  'Customer Portal Manager Standard',
+  'External Apps Login',
+  'External Identity',
+  'Force.com - Free',
+  'Gold Partner',
+  'High Volume Customer Portal',
+  'Partner Community Login',
+  'Partner Community',
+  'Silver Partner',
+  'Work.com Only',
+]);
+
+export const takesPackageGrants = (license: string | undefined): boolean => license !== undefined && GRANTED_LICENSES.has(license);
+
+export const licenseIsRecorded = (license: string | undefined): boolean => license !== undefined && (GRANTED_LICENSES.has(license) || UNGRANTED_LICENSES.has(license));
 
 export interface ObjectGrant {
   profile: string;
@@ -53,4 +78,7 @@ export function packageFieldGrants(object: SObjectDescribe, fields: readonly Fie
     .map((f) => ({ SobjectType: object.name, Field: `${object.name}.${f.name}`, PermissionsRead: true, PermissionsEdit: !f.calculated }));
 }
 
-export const isPackageField = (field: string): boolean => /\.[a-z][a-z0-9]*__\w+__c$/i.test(field);
+export function isInstalledPackageField(object: Pick<SObjectDescribe, 'ownNamespace'> | undefined, field: string): boolean {
+  const namespace = /^([a-z][a-z0-9]*)__\w+__c$/i.exec(field)?.[1];
+  return !!namespace && namespace.toLowerCase() !== object?.ownNamespace?.toLowerCase();
+}

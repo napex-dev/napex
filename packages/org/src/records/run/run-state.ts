@@ -17,6 +17,7 @@ export interface OrgHost {
   user(): UserSettings;
   idCounters(): Map<string, number> | undefined;
   runningLive(): boolean;
+  isolatedTest(): boolean;
   copy(value: Value, cached?: boolean): Value;
   textOf(value: Value): string;
   sizeOf(list: Value): number;

@@ -239,6 +239,7 @@ export interface ProjectFacts {
   user(): UserSettings;
   runningTest(): boolean;
   runningLive(): boolean;
+  isolatedTest(): boolean;
 }
 
 export interface OrgQuestions {

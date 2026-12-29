@@ -21,6 +21,7 @@ export function fakeOrgHost({ objects = [], ...stated }: Partial<OrgHost> & { ob
     user: () => ({ timeZone: 'GMT', locale: 'en_US' }),
     idCounters: () => undefined,
     runningLive: () => false,
+    isolatedTest: () => false,
     lastEventTriggerRun: () => ({}),
     copy: (v: Value) => v,
     textOf: (v) => String((v as { v: unknown }).v),

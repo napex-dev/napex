@@ -212,6 +212,9 @@ export class CallContext implements NativeContext, ProgramPort {
   runningTest(): boolean {
     return this.rt.test;
   }
+  isolatedTest(): boolean {
+    return this.rt.isolated;
+  }
   callerApiVersion(): number | undefined {
     return this.rt.callerApiVersion();
   }

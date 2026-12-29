@@ -3,7 +3,7 @@
 import { coerce, isNumber } from '../operators/ops.ts';
 import type { Run, Code, Probe } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, findField, findRelationship, asId, asString, idFromText, isIdText, toId, readFieldAsSource, readParent, sobjectOf, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { NotImplementedError, boolean, findField, findRelationship, asId, asString, idFromText, isIdText, toId, readFieldAsSource, readParent, sobjectOf, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { compileExpr } from './compile.ts';
 import { instanceCall } from './call-sites.ts';
 import { pastGaps } from '../run/past-gap.ts';
@@ -95,11 +95,14 @@ function valueDot(b: Build, e: A.DotExpr, keep: boolean, hit: Probe | undefined)
   const read = before(memberReader(e.name, e.loc, !!b.marks), hit);
   const cut = keep ? CUT : null;
   const noParent = keep ? NO_PARENT : null;
+  const typed = linked(b, (program, owner, script) => staticType(program, e, owner, b, script));
+  const nameCheckbox = e.name.toLowerCase() === 'isactive';
+  const unchecked = (type: string | undefined): boolean => type === 'Boolean' || (type === undefined && nameCheckbox);
   return (rt, f) => {
     const v = left(rt, f);
     if (v === null) return e.safe ? cut : nullAt(rt, e.loc);
     if (v === CUT) return cut;
-    if (v === NO_PARENT) return e.safe ? cut : noParent;
+    if (v === NO_PARENT) return e.safe ? cut : !keep && unchecked(typed(rt, f)) ? boolean(false) : noParent;
     rt.at(e.loc);
     const out = read(rt, v);
     return out === NO_PARENT ? noParent : out;

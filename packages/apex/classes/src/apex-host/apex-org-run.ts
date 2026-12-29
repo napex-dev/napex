@@ -36,6 +36,9 @@ class ApexOrgHost implements OrgHost {
   runningLive(): boolean {
     return this.ctx.runningLive();
   }
+  isolatedTest(): boolean {
+    return this.ctx.isolatedTest();
+  }
   copy(value: Value, cached?: boolean): Value {
     return programOf(this.ctx).copy(value, cached);
   }

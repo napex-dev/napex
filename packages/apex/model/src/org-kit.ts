@@ -41,6 +41,7 @@ export function nativeContext({ objects = [], program = {}, ...stated }: Partial
     ...lookup(objects),
     orgSettings: unreadSettings,
     runningLive: () => false,
+    isolatedTest: () => false,
     equals: unstated, equalsMethod: unstated, systemEquals: unstated, hashCode: unstated, systemHashCode: unstated, toString: unstated, instanceOf: unstated, call: unstated,
     newObject: unstated, construct: unstated, newInstance: unstated, blankObject: unstated, userClass: unstated, createStub: unstated,
     items: unstated, entries: unstated, listOf: unstated, mapOf: unstated, jsonOf: unstated, qualifiedTypeName: unstated,

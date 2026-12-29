@@ -1,6 +1,18 @@
 {
   "about": "When a List, Set, Map, Iterable or Iterator of one type is taken where one of another type is wanted (issue 151). Left out: casts, instanceof and comparisons, which operators-assign and operators-types ask; the first values between braces; for loops; the choice between overloads; Database.Batchable and Comparator",
+  "helpers": [
+    "public class Sb_CallA implements Callable { public Object call(String a, Map<String, Object> b) { return null; } }",
+    "public virtual class Sb_QueueA implements Queueable, Database.AllowsCallouts { public void execute(QueueableContext c) {} }",
+    "public class Sb_QueueB extends Sb_QueueA implements Sb_I {}",
+    "public class Sb_BatchA implements Database.Batchable<SObject> { public Database.QueryLocator start(Database.BatchableContext c) { return null; } public void execute(Database.BatchableContext c, List<SObject> l) {} public void finish(Database.BatchableContext c) {} }",
+    "public interface Sb_SortedA extends Comparable {}",
+    "public class Sb_IterA implements Iterable<Sb_P> { public Iterator<Sb_P> iterator() { return null; } }",
+    "public interface Sb_FaceA extends Iterable<Sb_P> {}",
+    "public class Sb_HasFaceA implements Sb_FaceA { public Iterator<Sb_P> iterator() { return null; } }"
+  ],
   "first": {
+    "M": ["Sb_CallA", "Sb_QueueA", "Sb_QueueB", "Sb_BatchA", "Sb_SortedA", "Sb_IterA", "Sb_FaceA", "Sb_HasFaceA", "Date"],
+    "N": ["Callable", "Queueable", "Database.AllowsCallouts", "Schedulable", "Comparable", "Database.Batchable<SObject>", "Sb_P", "Sb_I", "Sb_QueueA", "Sb_FaceA", "Iterable<Sb_P>", "Iterable<Object>", "Iterable<Sb_C>", "Iterator<Sb_P>", "List<Sb_P>", "HttpRequest", "Exception", "Datetime", "String", "Object"],
     "A": "@elements",
     "B": "@elements",
     "F": ["List", "Set", "Iterable", "Iterator"],
@@ -13,6 +25,8 @@
     "T": ["List<Sb_P>", "List<Sb_C>", "List<Sb_I>", "List<Sb_Q>", "List<Object>", "List<String>", "Set<Sb_P>", "Set<Sb_C>", "Map<String, Sb_P>", "Map<String, Sb_C>", "Map<String, Sb_Q>", "Iterable<Sb_P>", "Sb_P", "Object"]
   },
   "second": {
+    "M": ["Sb_CallA"],
+    "N": ["Callable"],
     "A": "@elements",
     "B": "@elements",
     "F": ["List", "Set", "Iterable", "Iterator"],
@@ -25,6 +39,10 @@
     "T": ["List<Sb_Q>", "List<Sb_R>", "List<Sb_J>", "List<Sb_F>", "List<Account>", "List<SObject>", "List<List<Sb_Q>>", "Set<Sb_J>", "Set<Sb_R>", "Map<Id, Sb_Q>", "Map<Id, Sb_R>", "Map<Id, Sb_J>", "Iterable<Sb_J>", "Sb_R"]
   },
   "methods": {
+    "native parent": "void m({M} a) { {N} b = a; }",
+    "native parent in a list": "void m(List<{M}> a) { List<{N}> b = a; }",
+    "native parent in a map": "void m(Map<String, {M}> a) { Map<String, {N}> b = a; }",
+    "native parent as argument": "void m({M} a, List<{N}> b) { b.add(a); }",
     "one argument": "void m({F}<{A}> a) { {G}<{B}> b = a; }",
     "map values": "void m(Map<String, {A}> a) { Map<String, {B}> b = a; }",
     "map keys": "void m(Map<{A}, String> a) { Map<{B}, String> b = a; }",

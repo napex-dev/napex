@@ -4,6 +4,7 @@ import type * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, isPrimitive, named, refusedScalars, sameStatic, bareName, type Named, type StaticType } from '../types/static-type.ts';
 import { mostSpecific } from '../types/overload-rules.ts';
 import { type NativeSig, type NativeTypeInfo, Checker, hasUnknown } from '../checker.ts';
+import { refusedKind } from '../types/conversions.ts';
 import { fullNativeName, genericFits, parseSig } from '../types/typing.ts';
 
 const UNLISTED: Record<string, string[][]> = {
@@ -72,8 +73,8 @@ export function argumentFits(ck: Checker, from: StaticType, to: StaticType): boo
   const [a, b] = [platform(from), platform(to)];
   if (COLLECTIONS.has(a) || COLLECTIONS.has(b) || (ITERATES.has(b) && (from.user || ITERATES.has(a))) || (ITERATES.has(a) && !!to.user)) return takesCollection(ck, from, to);
   if (SCALARS.has(a) || SCALARS.has(b)) return SCALARS.has(a) && SCALARS.has(b) && !refusedScalars(from, to);
-  if (from.user && to.user) return ck.table.isSubtype(from.user, to.user) || !!ck.table.foreignBase(from.user) || !ck.table.interfacesKnown(from.user);
-  if (from.user || to.user) return !isRecord(from.user ? to : from);
+  if (from.user) return !isRecord(to) && !refusedKind(ck, from, to);
+  if (to.user) return !isRecord(from);
   if (isRecord(from) || isRecord(to)) return b === 'sobject' && isRecord(from);
   return !(QUALIFIED[a] && QUALIFIED[b]) && platformClassFits(ck, from, to);
 }

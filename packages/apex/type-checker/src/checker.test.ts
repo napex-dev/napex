@@ -377,6 +377,18 @@ describe('a collection where another is wanted (hunt collection-types)', () => {
     expect(check(`List<List<Parent>> a; List<List<Child>> b = a;`)).toEqual(['Illegal assignment from List<List<Parent>> to List<List<Child>>']);
   });
 
+  it('takes a class that names a native interface only as what it names', () => {
+    const named = ['public class Call implements Callable { public Object call(String a, Map<String, Object> b) { return null; } }', 'public class Other {}'];
+    const callable = { ...list, name: 'Callable', typeParams: [] };
+    const natives: NativeTypes = { ...noNatives, findClass: (n) => (n.toLowerCase() === 'callable' ? callable : noNatives.findClass(n)) };
+    const checker = (script: string) => {
+      const classes = new Map(named.flatMap((src) => allClasses(buildClass(parseClass(src)))));
+      return new Checker(classes, natives).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
+    };
+    expect(checker(`Call a; Callable b = a; List<Call> c; List<Callable> d = c;`)).toEqual([]);
+    expect(checker(`List<Call> a; List<Other> b = a;`)).toEqual(['Illegal assignment from List<Call> to List<Other>']);
+  });
+
   it('takes only the same key type from Map to Map', () => {
     expect(check(`Map<Child, String> a; Map<Parent, String> b = a;`)).toEqual(['Illegal assignment from Map<Child,String> to Map<Parent,String>']);
   });

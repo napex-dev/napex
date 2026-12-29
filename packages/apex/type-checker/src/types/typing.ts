@@ -128,7 +128,7 @@ export const narrowsElements = (from: Named, to: Named): boolean => {
 const both = (a: boolean | undefined, b: boolean | undefined): boolean | undefined => (a === false || b === false ? false : a && b);
 
 function implemented(ck: Checker, cls: UserClass, to: Named): StaticType[] | undefined {
-  for (const c of ck.table.lineage(cls)) {
+  for (const c of [...ck.table.lineage(cls), ...ck.table.interfaces(cls)]) {
     for (const i of c.decl.implements) {
       const native = ck.natives.findClass(i.name);
       if (native && i.args.length === to.args.length && qualifiedNative(native, i.name) === to.name) return i.args.map((a) => ck.resolveRef(a, c));
@@ -154,6 +154,7 @@ function elementFits(ck: Checker, from: StaticType, to: StaticType, inList: bool
     if ((PRIMITIVES[a] && PRIMITIVES[b]) || refusedScalars(from, to)) return false;
   }
   if (from.user && to.user && ck.table.isSubtype(from.user, to.user)) return true;
+  if (from.user && kindOfValue(ck, to) === 'native' && knowsEveryParent(ck, from.user) && mayImplement(ck, from.user, to) && !to.args.length) return true;
   if (refusedKind(ck, from, to)) return false;
   return kindOfValue(ck, to) === 'exception' ? true : undefined;
 }

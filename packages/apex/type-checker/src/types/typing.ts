@@ -3,11 +3,12 @@
 import type * as A from '@napex/apex-parser';
 import { SCALAR_TYPE_NAMES } from '@napex/apex-model';
 import type { UserClass } from '../classes/classes.ts';
-import { PRIMITIVES, UNKNOWN, VOID, bareName, isCollectionOrMap, isPrimitive, isNamed, isScalar, named, refusedScalars, sameStatic, sobjectType, type Named, type StaticType } from './static-type.ts';
+import { PRIMITIVES, UNKNOWN, VOID, bareName, isCollectionOrMap, isPrimitive, isNamed, named, refusedScalars, sameStatic, sobjectType, type Named, type StaticType } from './static-type.ts';
 import { takesAnyArgument } from './overload-rules.ts';
 import { Checker, type NativeTypeInfo, hasUnknown, splitTop } from '../checker.ts';
 import { sobjectDescribe } from '../database/soql.ts';
 import { exceptionBase } from '../classes/declarations.ts';
+import { kindOfValue, knowsEveryParent, mayImplement, refusedKind } from './conversions.ts';
 
 export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undefined): boolean {
   if (!ck.orgTypes || ck.invalid.has(t)) return false;
@@ -139,18 +140,22 @@ function implemented(ck: Checker, cls: UserClass, to: Named): StaticType[] | und
 function elementFits(ck: Checker, from: StaticType, to: StaticType, inList: boolean): boolean | undefined {
   if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
   if (isObject(to) || sameStatic(from, to)) return true;
-  if (kindOf(from) || kindOf(to)) return isObject(from) || isScalarElement(from) || isScalarElement(to) ? false : genericFits(ck, from, to);
-  if (from.user || to.user) return from.user && to.user && ck.table.isSubtype(from.user, to.user) ? true : undefined;
-  if (isObject(from)) return false;
-  const a = bareName(from).toLowerCase();
-  const b = bareName(to).toLowerCase();
-  if (NUMBER_WIDENS[a] && NUMBER_WIDENS[b]) return NUMBER_WIDENS[a].includes(b);
-  if ([a, b].sort().join() === 'id,string') return true;
-  if (from.sobject && b === 'sobject') return true;
-  if (a === 'sobject' && to.sobject) return inList;
-  if (from.sobject && to.sobject) return false;
-  if (from.sobject || a === 'sobject' ? isScalar(to) : (to.sobject || b === 'sobject') && isScalar(from)) return false;
-  return (PRIMITIVES[a] && PRIMITIVES[b]) || refusedScalars(from, to) ? false : undefined;
+  if (kindOf(from) || kindOf(to)) {
+    if (isObject(from) || isScalarElement(from) || isScalarElement(to)) return false;
+    return genericFits(ck, from, to) ?? (refusedKind(ck, from, to) ? false : undefined);
+  }
+  if (!from.user && !to.user) {
+    const a = bareName(from).toLowerCase();
+    const b = bareName(to).toLowerCase();
+    if (NUMBER_WIDENS[a] && NUMBER_WIDENS[b]) return NUMBER_WIDENS[a].includes(b);
+    if ([a, b].sort().join() === 'id,string') return true;
+    if (from.sobject && b === 'sobject') return true;
+    if (a === 'sobject' && to.sobject) return inList;
+    if ((PRIMITIVES[a] && PRIMITIVES[b]) || refusedScalars(from, to)) return false;
+  }
+  if (from.user && to.user && ck.table.isSubtype(from.user, to.user)) return true;
+  if (refusedKind(ck, from, to)) return false;
+  return kindOfValue(ck, to) === 'exception' ? true : undefined;
 }
 
 export function genericFits(ck: Checker, from: StaticType, to: StaticType): boolean | undefined {
@@ -162,7 +167,7 @@ export function genericFits(ck: Checker, from: StaticType, to: StaticType): bool
   if (from.user) {
     if (isCollection(target)) return false;
     const args = implemented(ck, from.user, to);
-    if (!args) return undefined;
+    if (!args) return knowsEveryParent(ck, from.user) && !mayImplement(ck, from.user, to) ? false : undefined;
     if (target === 'iterable') return elementFits(ck, args[0]!, to.args[0]!, false);
     return args.every((a, i) => sameStatic(a, to.args[i]!));
   }
@@ -170,8 +175,8 @@ export function genericFits(ck: Checker, from: StaticType, to: StaticType): bool
   if (!source) return undefined;
   if (sameStatic(from, to)) return true;
   if (source !== target) {
-    if (target === 'iterable') return source === 'map' ? false : source === 'list' || source === 'set' ? elementFits(ck, from.args[0]!, to.args[0]!, false) : undefined;
-    return isCollection(target) || source === 'list' ? false : undefined;
+    if (source === 'comparator' || target === 'comparator') return source === 'list' ? false : undefined;
+    return target === 'iterable' && (source === 'list' || source === 'set') ? elementFits(ck, from.args[0]!, to.args[0]!, false) : false;
   }
   if (source === 'list') return elementFits(ck, from.args[0]!, to.args[0]!, true);
   if (source === 'iterable') return elementFits(ck, from.args[0]!, to.args[0]!, false);

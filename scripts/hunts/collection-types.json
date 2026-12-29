@@ -1,0 +1,56 @@
+{
+  "about": "When a List, Set, Map, Iterable or Iterator of one type is taken where one of another type is wanted (issue 151). Left out: casts, instanceof and comparisons, which operators-assign and operators-types ask; the first values between braces; for loops; the choice between overloads; Database.Batchable and Comparator",
+  "first": {
+    "A": "@elements",
+    "B": "@elements",
+    "F": ["List", "Set", "Iterable", "Iterator"],
+    "G": ["List", "Set", "Iterable", "Iterator"],
+    "K": ["String", "Id", "Sb_P", "Sb_C"],
+    "L": ["String", "Id", "Sb_P", "Sb_C"],
+    "V": ["Sb_P", "Sb_C", "Sb_Q", "Object"],
+    "W": ["Sb_P", "Sb_C", "Sb_Q", "Object"],
+    "S": ["List<Sb_P>", "List<Sb_C>", "List<Sb_I>", "List<Sb_Q>", "List<Object>", "List<String>", "Set<Sb_P>", "Set<Sb_C>", "Map<String, Sb_P>", "Map<String, Sb_C>", "Map<String, Sb_Q>", "Iterable<Sb_P>", "Sb_P", "Object"],
+    "T": ["List<Sb_P>", "List<Sb_C>", "List<Sb_I>", "List<Sb_Q>", "List<Object>", "List<String>", "Set<Sb_P>", "Set<Sb_C>", "Map<String, Sb_P>", "Map<String, Sb_C>", "Map<String, Sb_Q>", "Iterable<Sb_P>", "Sb_P", "Object"]
+  },
+  "second": {
+    "A": "@elements",
+    "B": "@elements",
+    "F": ["List", "Set", "Iterable", "Iterator"],
+    "G": ["List", "Set", "Iterable", "Iterator"],
+    "K": ["Integer", "Long", "Sb_Q", "Sb_J"],
+    "L": ["Integer", "Long", "Sb_Q", "Sb_J"],
+    "V": ["Sb_Q", "Sb_R", "Sb_J", "SObject", "Account"],
+    "W": ["Sb_Q", "Sb_R", "Sb_J", "SObject", "Account"],
+    "S": ["List<Sb_Q>", "List<Sb_R>", "List<Sb_J>", "List<Sb_F>", "List<Account>", "List<SObject>", "List<List<Sb_R>>", "Set<Sb_J>", "Set<Sb_R>", "Map<Id, Sb_Q>", "Map<Id, Sb_R>", "Map<Id, Sb_J>", "Iterable<Sb_J>", "Sb_R"],
+    "T": ["List<Sb_Q>", "List<Sb_R>", "List<Sb_J>", "List<Sb_F>", "List<Account>", "List<SObject>", "List<List<Sb_Q>>", "Set<Sb_J>", "Set<Sb_R>", "Map<Id, Sb_Q>", "Map<Id, Sb_R>", "Map<Id, Sb_J>", "Iterable<Sb_J>", "Sb_R"]
+  },
+  "methods": {
+    "one argument": "void m({F}<{A}> a) { {G}<{B}> b = a; }",
+    "map values": "void m(Map<String, {A}> a) { Map<String, {B}> b = a; }",
+    "map keys": "void m(Map<{A}, String> a) { Map<{B}, String> b = a; }",
+    "map keys and values": "void m(Map<{K}, {V}> a) { Map<{L}, {W}> b = a; }",
+    "lists inside": "void m({F}<List<{A}>> a) { {F}<List<{B}>> b = a; }",
+    "sets inside": "void m(List<Set<{A}>> a) { List<Set<{B}>> b = a; }",
+    "maps inside": "void m(List<Map<String, {A}>> a) { List<Map<String, {B}>> b = a; }",
+    "lists inside a map": "void m(Map<String, List<{A}>> a) { Map<String, List<{B}>> b = a; }",
+    "array": "void m({K}[] a) { {V}[] b = a; }",
+    "new list": "void m() { List<{B}> b = new List<{A}>(); }",
+    "list addAll": "void m(List<{A}> a, List<{B}> b) { b.addAll(a); }",
+    "assign": "void m({S} a, {T} b) { b = a; }",
+    "return": "{T} m({S} a) { return a; }",
+    "ternary": "void m({S} a, Boolean c) { {T} b = c ? a : null; }",
+    "list element": "void m({S} a, List<{T}> b) { b[0] = a; }",
+    "list add": "void m({S} a, List<{T}> b) { b.add(a); }",
+    "map put": "void m({S} a, Map<String, {T}> b) { b.put('a', a); }"
+  },
+  "classes": {
+    "argument": "public class {C} { void take({T} t) {} void go({S} a) { take(a); } }",
+    "constructor argument": "public class {C} { public {C}({T} t) {} static void go({S} a) { Object o = new {C}(a); } }",
+    "field": "public class {C} { {T} f; void go({S} a) { this.f = a; } }",
+    "field initializer": "public class {C} { static {S} a; static {T} b = a; }",
+    "property": "public class {C} { {S} a; {T} b { get { return a; } set; } }",
+    "inner subclass": "public class {C} { virtual class R {} class S extends R {} void go({F}<S> a) { {F}<R> b = a; } }",
+    "inner unrelated": "public class {C} { class R {} class U {} void go({F}<U> a) { {F}<R> b = a; } }",
+    "implementer": "public class {C} implements Iterable<{A}> { public Iterator<{A}> iterator() { return null; } void go({C} a) { Iterable<{B}> b = a; } }"
+  }
+}

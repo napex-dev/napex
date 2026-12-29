@@ -364,6 +364,24 @@ describe('assignments and operators (cases compile/280 to 287)', () => {
   });
 });
 
+describe('a collection where another is wanted (hunt collection-types)', () => {
+  const classes = ['public virtual class Parent {}', 'public class Child extends Parent {}'];
+  const check = (script: string) => problems(script, ...classes);
+
+  it('takes elements that fit', () => {
+    expect(check(`List<Child> a; List<Parent> b = a; Map<String, Child> c; Map<String, Parent> d = c;`)).toEqual([]);
+  });
+
+  it('refuses elements that do not fit, at any depth', () => {
+    expect(check(`List<Parent> a; List<Child> b = a;`)).toEqual(['Illegal assignment from List<Parent> to List<Child>']);
+    expect(check(`List<List<Parent>> a; List<List<Child>> b = a;`)).toEqual(['Illegal assignment from List<List<Parent>> to List<List<Child>>']);
+  });
+
+  it('takes only the same key type from Map to Map', () => {
+    expect(check(`Map<Child, String> a; Map<Parent, String> b = a;`)).toEqual(['Illegal assignment from Map<Child,String> to Map<Parent,String>']);
+  });
+});
+
 describe('declarations', () => {
   const declared = (body: string) => problems('', `public class C { ${body} }`);
 

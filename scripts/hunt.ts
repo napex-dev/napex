@@ -20,6 +20,7 @@ const USAGE = `npm run hunt -- <command>
   ask <topic>                 asks a scratch org every question of scripts/hunts/<topic>.json it has not answered yet
   score <topic> [--second]    where Napex differs, in groups; --second opens the held-out set
   rule <topic> [template]     what the org answers, as a rule for each template (first set until the second is open)
+  accepts <topic> [template]  only what the org accepts, as one table for each template
   show <topic> <group>        the questions of one group of the score
   keep <topic>                writes a thin compile case of the questions that agree
   projects                    what napex check newly refuses in the public suites, against the base on origin/main
@@ -164,6 +165,22 @@ function rule({ topic, probes, answers, keyOf, folder }: Hunt, only: string | un
       return { slots: p.slots, answer: refused ? `refused: ${patternOf(refused, p.text, p.slots)}` : 'accepted' };
     });
     console.log(ruleOf(cells).join('\n'));
+  }
+}
+
+function accepts({ topic, probes, answers, keyOf, folder }: Hunt, only: string | undefined) {
+  const shown = probes.filter((p) => (p.set === 'first' || existsSync(join(folder, 'second-when-opened.txt'))) && (!only || p.template === only));
+  if (!shown.length) refuse(`no template ${only} in ${topic}`);
+  for (const [template, own] of groupedBy(shown, (p) => p.template)) {
+    const values = (slot: string) => new Set(own.map((p) => p.slots[slot])).size;
+    const [row, column] = Object.keys(own[0]!.slots).sort((a, b) => values(b) - values(a));
+    const accepted = own.filter((p) => !answers[keyOf(p.text)]!.refused);
+    const tables = [...groupedBy(accepted, (p) => Object.entries(p.slots).filter(([slot]) => slot !== row && slot !== column).map(([, value]) => value).join(' to '))].map(([rest, cells]) => ({
+      rest,
+      table: [...groupedBy(cells, (p) => p.slots[row!] ?? '')].map(([value, line]) => `  ${value} -> ${line.map((p) => p.slots[column!] ?? '').join(' | ')}`).join('\n'),
+    }));
+    console.log(`${template}:  ${own[0]!.text.length > 200 ? '' : own[0]!.text}`);
+    for (const [table, same] of groupedBy(tables, (t) => t.table)) console.log(`${same.map((t) => t.rest).filter(Boolean).join(', ')}\n${table}`);
   }
 }
 
@@ -313,6 +330,10 @@ else if (command === 'rule') {
   const hunt = open(topic);
   missing(hunt);
   rule(hunt, third);
+} else if (command === 'accepts') {
+  const hunt = open(topic);
+  missing(hunt);
+  accepts(hunt, third);
 } else if (command === 'score') {
   const hunt = open(topic);
   const all = await score(hunt, argv.includes('--second'));

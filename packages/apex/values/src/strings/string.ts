@@ -143,7 +143,7 @@ export const stringClasses = defineNativeClasses({
             while (it && (ctx.call(it, 'hasNext', []) as { v: boolean }).v) items.push(ctx.call(it, 'next', []));
             return string(fillFormatPattern(pattern, items.map((v) => (v === null ? 'null' : ctx.toString(v))), ctx.loc));
           } },
-        join: { params: ['Object', 'String'], returns: 'String', impl: (ctx: NativeContext, [items, sep]: Value[]) => {
+        join: { params: ['System.Iterable', 'String'], returns: 'String', impl: (ctx: NativeContext, [items, sep]: Value[]) => {
             if (items?.t !== 'Ref') throw new NotImplementedError('String.join of a null list', ctx.loc);
             const separator = nonNull(sep);
             const parts: string[] = [];

@@ -17,6 +17,7 @@ export const triggerClasses = defineNativeClasses({
   name: 'apex-classes/trigger',
   register(r) {
     r.defineClass('TriggerOperation', { namespace: 'System', enumValues: OPERATIONS });
+    r.defineClass('System.TriggerContext', { aliases: ['TriggerContext'], notConstructible: true, documentedMethods: [], getters: {} });
     r.defineClass('Trigger', {
       namespace: 'System',
       properties: {

@@ -1,0 +1,10 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "LookupFields303",
+      "problem": {"message":"SELECT CreatedBy.CompanyName FROM AccountHistory\n       ^\nERROR at Row:1:Column:8\nNo such column 'CompanyName' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.","line":9},
+      "others": [{"message":"SELECT Owner.CompanyName FROM Lead\n       ^\nERROR at Row:1:Column:8\nNo such column 'CompanyName' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.","line":10},{"message":"SELECT Who.DeveloperName FROM Task\n       ^\nERROR at Row:1:Column:8\nNo such column 'DeveloperName' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.","line":11},{"message":"No such column 'DeveloperName' on entity 'Name'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.","line":12},{"message":"SELECT Parent.Nope__x FROM FieldPermissions\n       ^\nERROR at Row:1:Column:8\nNo such column 'Nope__x' on entity 'PermissionSet'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.","line":14}]
+    }
+  ]
+}

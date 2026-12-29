@@ -1,14 +1,13 @@
 // Checker: SOQL columns — the fields and relationships a query names that its object lacks, and the compile error the org shows for one (cases soql/319-336).
 
-import type * as A from '@napex/apex-parser';
-import { dateFunctionOf, findField, findRelationship, relationshipType, type SObjectDescribe } from '@napex/apex-model';
+import { dateFunctionOf, findField, findRelationship, type FieldDescribe, type SObjectDescribe } from '@napex/apex-model';
 import type { Checker } from '../checker.ts';
 import { sobjectDescribe } from './soql.ts';
 
 const SHOWN_AROUND = 31;
 const SEPARATOR = /[\s,]/;
 
-const custom = (kind: 'field' | 'relationship', suffix: string) =>
+export const custom = (kind: 'field' | 'relationship' | 'object', suffix: string) =>
   `If you are attempting to use a custom ${kind}, be sure to append the '${suffix}' after the custom ${kind} name. Please reference your WSDL or the describe call for the appropriate names.`;
 
 const unknownColumn = (name: string, entity: string) => `No such column '${name}' on entity '${entity}'. ${custom('field', '__c')}`;
@@ -34,7 +33,7 @@ function overLines(text: string, lead: string, at: number, message: string): str
   return located(lead + first, before.length, before.length + 1, message);
 }
 
-export function queryProblem({ text, lead = '' }: A.SoqlExpr, col: number, message: string): string {
+export function queryProblem({ text, lead = '' }: { text: string; lead?: string }, col: number, message: string): string {
   const at = col - 1;
   if (lead.includes('\n')) return message;
   if (text.includes('\n')) return overLines(text, lead, at, message);
@@ -45,19 +44,53 @@ export function queryProblem({ text, lead = '' }: A.SoqlExpr, col: number, messa
   return located((start ? '' : lead) + text.slice(start, end), at - start, col, message);
 }
 
-export function columnProblem(ck: Checker, d: SObjectDescribe, path: string[]): string | undefined {
-  if (dateFunctionOf(path)) return undefined;
-  const prefixed = path.length > 1 && path[0]!.toLowerCase() === d.name.toLowerCase() && !findRelationship(d, path[0]!);
-  let rest = prefixed ? path.slice(1) : path;
+const RELATIONSHIP_LEVELS = 5;
+const TOO_DEEP = 'cannot query foreign key relationships more than 5 levels away from the root SObject';
+
+const unprefixed = (d: SObjectDescribe, path: string[]): string[] => (path.length > 1 && path[0]!.toLowerCase() === d.name.toLowerCase() && !findRelationship(d, path[0]!) ? path.slice(1) : path);
+
+export const columnKey = (d: SObjectDescribe, path: string[]): string => unprefixed(d, path).join('.').toLowerCase();
+
+export interface Column {
+  object: SObjectDescribe;
+  field: FieldDescribe;
+}
+
+const readsName = (lookup: FieldDescribe): boolean => !!lookup.namePointing && !(lookup.referenceTo?.length === 1 && lookup.referenceTo[0] === 'PermissionSet');
+
+export function lookupObject(ck: Checker, lookup: FieldDescribe): SObjectDescribe | undefined {
+  if (readsName(lookup)) return sobjectDescribe(ck, 'Name');
+  return lookup.referenceTo?.length === 1 ? sobjectDescribe(ck, lookup.referenceTo[0]!) : undefined;
+}
+
+type Walked = { column: Column } | { problem: string } | undefined;
+
+function walk(ck: Checker, d: SObjectDescribe, path: string[]): Walked {
+  let rest = unprefixed(d, path);
+  if (rest.length > RELATIONSHIP_LEVELS + 1) return { problem: TOO_DEEP };
   let at: SObjectDescribe | undefined = d;
   while (at && !at.partial) {
     const [head, ...tail] = rest;
-    if (!tail.length) return findField(at, head!) ? undefined : unknownColumn(head!, at.name);
+    if (!tail.length) {
+      const field = findField(at, head!);
+      return field ? { column: { object: at, field } } : { problem: unknownColumn(head!, at.name) };
+    }
     const lookup = findRelationship(at, head!);
-    if (!lookup) return unknownRelationship(head!);
-    if (lookup.referenceTo?.length !== 1) return undefined;
-    at = sobjectDescribe(ck, relationshipType(lookup));
+    if (!lookup) return { problem: unknownRelationship(head!) };
+    if (readsName(lookup) && tail.length > 1) return undefined;
+    at = lookupObject(ck, lookup);
     rest = tail;
   }
   return undefined;
+}
+
+export function columnProblem(ck: Checker, d: SObjectDescribe, path: string[]): string | undefined {
+  if (dateFunctionOf(path)) return undefined;
+  const walked = walk(ck, d, path);
+  return walked && 'problem' in walked ? walked.problem : undefined;
+}
+
+export function columnOf(ck: Checker, d: SObjectDescribe, path: string[]): Column | undefined {
+  const walked = walk(ck, d, path);
+  return walked && 'column' in walked ? walked.column : undefined;
 }

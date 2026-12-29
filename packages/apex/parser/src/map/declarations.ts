@@ -1,5 +1,6 @@
 // Mapper: declarations — units, classes, interfaces, enums, members, parameters, modifiers, type refs.
 
+import { NotImplementedError } from '@napex/apex-model';
 import {
   ClassDeclarationContext,
   EnumDeclarationContext,
@@ -61,7 +62,11 @@ export function mapTypeDecl(mp: Mapper,
 function mapInterfaceDecl(mp: Mapper, ctx: InterfaceDeclarationContext, mods: ModifierContext[]): A.ClassDecl {
   const decl = mapEmptyClass(mp, 'interface', mp.declared(ctx.id()), mods, ctx);
   decl.implements = mapTypeList(mp, ctx.typeList());
+  const second = ctx.typeList()?.typeRef_list()[1];
+  if (second) for (const message of ["Expecting '{' but was: ','", "Unexpected token '{'.", "Unexpected token '{'."]) mp.refuse(message, second);
   for (const m of ctx.interfaceBody().interfaceMethodDeclaration_list()) {
+    const [modifier] = m.modifier_list();
+    if (modifier) mp.refuse(`Expecting '}' but was: '${modifier.annotation() ? '@' : modifier.getText()}'`, modifier);
     decl.methods.push({
       kind: 'Method',
       name: mp.declared(m.id(), undefined, m.typeRef() ?? undefined),
@@ -159,6 +164,7 @@ function mapProperty(mp: Mapper, ctx: PropertyDeclarationContext, mods: Modifier
     const acc = pb.getter() ?? pb.setter();
     if (!acc) continue;
     const block = acc.block();
+    if (pb.getter() ? getter : setter) refuseRepeatedAccessor(mp, pb, pb.getter() ? 'get' : 'set', !!block);
     const accessor: A.Accessor = { modifiers, body: block ? mapBlock(mp, block) : null, loc: mp.loc(pb) };
     if (pb.getter()) getter = accessor;
     else setter = accessor;
@@ -175,9 +181,18 @@ function mapProperty(mp: Mapper, ctx: PropertyDeclarationContext, mods: Modifier
   };
 }
 
+function refuseRepeatedAccessor(mp: Mapper, ctx: ParserRuleContext, word: string, hasBody: boolean) {
+  if (hasBody) throw new NotImplementedError(`a second ${word} accessor with a body`);
+  for (const message of [`Missing '}' at '${word}'`, "Unexpected token ';'.", "Unexpected token ';'."]) mp.refuse(message, ctx);
+  let top = ctx;
+  while (top.parentCtx) top = top.parentCtx as ParserRuleContext;
+  mp.refuseAt("Extra '<EOF>', at '}'.", { line: (top.stop ?? ctx.start).line, col: 1 });
+}
+
 function mapConstructorDecl(mp: Mapper, ctx: ConstructorDeclarationContext, mods: ModifierContext[]): A.ConstructorDecl {
   return {
     kind: 'Constructor',
+    name: ctx.qualifiedName().getText(),
     ...mapModifiers(mp, mods),
     params: mapParams(mp, ctx.formalParameters()),
     body: mapBlock(mp, ctx.block()),
@@ -187,7 +202,7 @@ function mapConstructorDecl(mp: Mapper, ctx: ConstructorDeclarationContext, mods
 
 function mapParams(mp: Mapper, ctx: FormalParametersContext): A.Param[] {
   const params = ctx.formalParameterList()?.formalParameter_list() ?? [];
-  return params.map((p) => ({ name: mp.declared(p.id(), undefined, p.typeRef()), type: mapTypeRef(mp, p.typeRef()), loc: mp.loc(p) }));
+  return params.map((p) => ({ name: mp.declared(p.id(), undefined, p.typeRef()), type: mapTypeRef(mp, p.typeRef()), ...writtenModifiers(mp, p.modifier_list()), loc: mp.loc(p) }));
 }
 
 function mapMethod(mp: Mapper, ctx: MethodDeclarationContext, mods: ModifierContext[]): A.MethodDecl {
@@ -202,6 +217,10 @@ function mapMethod(mp: Mapper, ctx: MethodDeclarationContext, mods: ModifierCont
     nameLine: mp.pos(ctx.id()).line,
     loc: mp.loc(ctx),
   };
+}
+
+export function writtenModifiers(mp: Mapper, mods: ModifierContext[]) {
+  return mods.length ? mapModifiers(mp, mods) : {};
 }
 
 function mapModifiers(mp: Mapper, mods: ModifierContext[]) {

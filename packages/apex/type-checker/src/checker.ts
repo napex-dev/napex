@@ -11,7 +11,7 @@ import {
   isPrimitive,
   refusedScalars,
   isTextOrId,
-  objectSide,
+  takesChildRecords,
   refusesTextAndId,
   named,
   areNamesakes,
@@ -22,20 +22,22 @@ import {
 } from './types/static-type.ts';
 import { checkClass, checkMethod } from './classes/declarations.ts';
 import { checkLoadedClass, type CheckCache } from './walk/cache.ts';
-import { assignExpr, block, condition } from './walk/statements.ts';
-import { missingName, targetOf, binary, castExpr, instanceOf, newExpr } from './walk/expressions.ts';
+import { assignExpr, block } from './walk/statements.ts';
+import { missingName, targetOf, binary, castExpr, conditional, instanceOf, newExpr } from './walk/expressions.ts';
 import { call } from './walk/calls.ts';
 import { unaryExpr, updateExpr } from './walk/operands.ts';
 import { constructorChain } from './types/user-overloads.ts';
 import type { NativeUse } from './references/missing-members.ts';
 import { soql, sobjectDescribe } from './database/soql.ts';
+import { sosl } from './database/sosl.ts';
 import { refuseReservedName } from './classes/reserved-names.ts';
 import { refuseUntypedCollection } from './types/narrowing.ts';
-import { UNRANKED } from './classes/problem-order.ts';
+import { DECLARATION, UNRANKED } from './classes/problem-order.ts';
 import { genericFits, isInvalidType, isPrimitiveBesideException, refuseSystemName, classType, nativeNamed, genericInterfaceMismatch, qualifiedNative, enumName, platformEnum } from './types/typing.ts';
 export interface NativeSig {
   readonly params: readonly string[];
   returns: string;
+  readonly removed?: number;
 }
 
 export interface NativeTypeInfo {
@@ -61,7 +63,7 @@ export interface NativeTypeInfo {
   unreadableFields?: ReadonlySet<string>;
   enumConstants?: readonly { native?: unknown }[];
   getters?: ReadonlyMap<string, { type: string }>;
-  fields?: ReadonlyMap<string, unknown>;
+  fields?: ReadonlyMap<string, { type: string }>;
   properties?: ReadonlyMap<string, { type: string; final?: true }>;
   staticLookup?: unknown;
   memberLookup?: unknown;
@@ -125,6 +127,10 @@ export class Scope {
     return this.vars.has(name.toLowerCase());
   }
 
+  shadows(name: string): boolean {
+    return this.has(name) || (!!this.parent && !this.parent.topLevel && this.parent.shadows(name));
+  }
+
   declare(name: string, t: StaticType) {
     this.vars.set(name.toLowerCase(), t);
   }
@@ -141,6 +147,9 @@ export interface Ctx {
   scriptBody: boolean;
   initializing?: A.Loc;
   returns?: Returns;
+  chain?: A.Expr;
+  loop?: true;
+  accessor?: true;
 }
 
 export type Returns = StaticType | 'constructor' | 'initializer' | 'trigger';
@@ -228,6 +237,21 @@ export class Checker {
     this.problems.push({ message, loc, rank });
   }
 
+  private structuralProblems = 0;
+
+  structural(check: () => void) {
+    const before = this.problems.length;
+    check();
+    this.structuralProblems += this.problems.length - before;
+  }
+
+  bodiesAfterDeclarations(check: () => void) {
+    const before = this.problems.length;
+    this.structuralProblems = 0;
+    check();
+    if (this.structuralProblems) this.problems.push(...this.problems.splice(before).filter((p) => p.rank === DECLARATION));
+  }
+
   rankFrom(rank: number) {
     this.rank = rank;
   }
@@ -253,7 +277,7 @@ export class Checker {
         soql(this, e, e.query, ctx);
         return UNKNOWN;
       case 'Sosl':
-        if (e.find) this.expr(e.find, ctx);
+        sosl(this, e, ctx);
         return UNKNOWN;
       case 'Name':
       case 'Dot': {
@@ -263,12 +287,14 @@ export class Checker {
         return UNKNOWN;
       }
       case 'This':
+        if (ctx.initializing && !ctx.instance) this.report('This cannot be referenced in a static context', e.loc);
         return ctx.owner && ctx.instance ? classType(this, ctx.owner) : UNKNOWN;
       case 'Super':
         return UNKNOWN;
       case 'New':
         return newExpr(this, e, ctx);
       case 'CtorCall':
+        if (ctx.chain !== e) this.report(`Call to '${e.which}()' must be the first statement in a constructor method`, e.loc);
         constructorChain(this, e, e.args.map((a) => this.expr(a, ctx)), ctx);
         return VOID;
       case 'Call':
@@ -281,12 +307,8 @@ export class Checker {
         return updateExpr(this, e, ctx);
       case 'Assign':
         return assignExpr(this, e, ctx);
-      case 'Conditional': {
-        condition(this, e.cond, ctx);
-        const a = this.expr(e.then, ctx);
-        const b = this.expr(e.else, ctx);
-        return sameStatic(a, b) || (isTextOrId(a) && isTextOrId(b)) ? a : (objectSide(a, b) ?? UNKNOWN);
-      }
+      case 'Conditional':
+        return conditional(this, e, ctx);
       case 'Cast':
         return castExpr(this, e, ctx);
       case 'InstanceOf':
@@ -326,7 +348,7 @@ export class Checker {
     if (from.kind === 'unknown' || to.kind === 'unknown') return 'maybe';
     if (from.kind === 'null') return to.kind === 'void' ? 'no' : 'yes';
     if (from.kind === 'void' || to.kind !== 'named') return 'maybe';
-    if (isNamed(to, 'Object')) return 'yes';
+    if (isNamed(to, 'Object') || takesChildRecords(from, to)) return 'yes';
     const constantOf = platformEnum(this, from);
     if (constantOf) {
       const target = platformEnum(this, to);

@@ -138,15 +138,22 @@ function shortcuts(kind: CacheKind): Record<string, NativeMethod | NativeMethod[
     contains: [
       ...keyed('contains', [['String']], 'Boolean'),
       { params: ['Set<String>'], returns: 'Map<String,Boolean>', impl: (ctx, [keys]) => NO_SET(ctx, kind, 'contains', keys) },
+      ...removedList(kind, 'contains', 'List<Boolean>'),
     ],
     get: [
       ...keyed('get', [['String']], 'Object'),
       { params: ['Set<String>'], returns: 'Map<String,Object>', impl: (ctx, [keys]) => NO_SET(ctx, kind, 'get', keys) },
+      ...removedList(kind, 'get', 'List<Object>'),
       { params: ['Type', 'String'], returns: 'Object', impl: (ctx) => NO_BUILDER(ctx) },
     ],
-    remove: [...keyed('remove', [['String']], 'Boolean'), { params: ['Type', 'String'], returns: 'Boolean', impl: (ctx) => NO_BUILDER(ctx) }],
+    remove: [...keyed('remove', [['String']], 'Boolean'), ...removedList(kind, 'remove', 'List<Boolean>'), { params: ['Type', 'String'], returns: 'Boolean', impl: (ctx) => NO_BUILDER(ctx) }],
   };
 }
+
+const removedList = (kind: CacheKind, op: string, returns: string): NativeMethod[] =>
+  kind === 'org'
+    ? [{ params: ['List<String>'], returns, removed: 54, impl: (ctx) => { throw new NotImplementedError(`${CACHE_KINDS[kind].label}.${op} of a List of keys`, ctx.loc); } }]
+    : [];
 
 function NO_SET(ctx: NativeContext, kind: CacheKind, op: string, keys: Value | undefined): Value {
   if (!keys) bulk(ctx, kind, op, keys);

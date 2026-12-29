@@ -7,7 +7,7 @@ export type StaticType =
   | { kind: 'unknown' }
   | { kind: 'null' }
   | { kind: 'void' }
-  | { kind: 'named'; name: string; args: StaticType[]; user?: UserClass; sobject?: SObjectDescribe };
+  | { kind: 'named'; name: string; args: StaticType[]; user?: UserClass; sobject?: SObjectDescribe; childRecords?: true };
 
 export type Named = Extract<StaticType, { kind: 'named' }>;
 
@@ -19,6 +19,12 @@ export const named = (name: string, args: StaticType[] = [], user?: UserClass): 
   user ? { kind: 'named', name, args, user } : { kind: 'named', name, args };
 
 export const sobjectType = (d: SObjectDescribe): StaticType => ({ kind: 'named', name: d.name, args: [], sobject: d });
+
+export function takesChildRecords(from: StaticType, to: StaticType): boolean {
+  if (from.kind !== 'named' || to.kind !== 'named' || !from.childRecords) return false;
+  const [record] = from.args;
+  return isNamed(to, 'SObject') || (!!to.sobject && record?.kind === 'named' && to.name === record.name);
+}
 
 export const PRIMITIVES: Record<string, string> = {
   integer: 'Integer',
@@ -97,14 +103,11 @@ export const bareName = (t: Named): string => (t.user ? t.name : t.name.replace(
 
 export const isCollectionOrMap = (t: Named): boolean => !t.user && !!t.args.length && ['list', 'set', 'map'].includes(bareName(t).toLowerCase());
 
-export function objectSide(a: StaticType, b: StaticType): StaticType | undefined {
-  if (a.kind !== 'named' || b.kind !== 'named') return undefined;
-  return isNamed(a, 'Object') ? a : isNamed(b, 'Object') ? b : undefined;
-}
-
 export function areNamesakes(a: StaticType, b: StaticType): boolean {
   if (a.kind !== 'named' || b.kind !== 'named' || a.user || b.user || bareName(a).toLowerCase() !== bareName(b).toLowerCase()) return false;
   if (a.args.length) return a.args.length === b.args.length && a.args.some((x, i) => areNamesakes(x, b.args[i]!));
+  const spaces = [a, b].map((t) => (t.name.includes('.') ? t.name.slice(0, t.name.indexOf('.')).toLowerCase() : undefined));
+  if (spaces.includes('system') && spaces.every(Boolean) && spaces[0] !== spaces[1]) return true;
   return !!a.sobject !== !!b.sobject && (a.sobject ? b : a).name.includes('.');
 }
 

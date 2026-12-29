@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Da6935","problem":null},
+    {"name":"Sb_Da6936","problem":null},
+    {"name":"Sb_Da6937","problem":null},
+    {"name":"Sb_Da6938","problem":null},
+    {"name":"Sb_Da6954","problem":{"message":"abstract methods require at least one of the following global, public, protected","line":3}},
+    {"name":"Sb_Da6957","problem":{"message":"Cannot reduce the visibility of method: void Sb_Da6957.S.f()","line":7}},
+    {"name":"Sb_Da7023","problem":{"message":"@Override specified for non-overriding method: void Sb_Da7023.f()","line":3}},
+    {"name":"Sb_Da7045","problem":{"message":"Method must use the override keyword: void Sb_Da7045.S.f()","line":7}},
+    {"name":"Sb_Da7067","problem":{"message":"Non-virtual, non-abstract methods cannot be overridden: void Sb_Da7067.S.f()","line":7}},
+    {"name":"Sb_Da7089","problem":{"message":"New protected methods cannot be defined in non-virtual classes","line":3}},
+    {"name":"Sb_Da7111","problem":{"message":"Defining type for global methods must be declared as global","line":3}},
+    {"name":"Sb_Da7133","problem":{"message":"Top-level type must have public or global visibility","line":2}},
+    {"name":"Sb_Da7155","problem":{"message":"testMethod methods must be declared as static","line":3}},
+    {"name":"Sb_Da7158","problem":{"message":"testMethod methods must be declared as static","line":3},"others":[{"message":"Defining type for testMethod methods must be declared as IsTest","line":3}]},
+    {"name":"Sb_Da7177","problem":{"message":"IsTest classes cannot be virtual","line":3}},
+    {"name":"Sb_Da7199","problem":{"message":"Method must have a body","line":3}},
+    {"name":"Sb_Da7221","problem":{"message":"Duplicate modifier: public","line":3}},
+    {"name":"Sb_Da7243","problem":{"message":"static can only be used on methods of a top level type","line":4}},
+    {"name":"Sb_Da7265","problem":{"message":"Sb_Da7265: Overriding implementations of global or public interface methods must be global or public: void System.Schedulable.execute(System.SchedulableContext)","line":2}},
+    {"name":"Sb_Da7309","problem":{"message":"Class Sb_Da7309 must implement the method: void System.Schedulable.execute(System.SchedulableContext)","line":2}},
+    {"name":"Sb_Da7331","problem":{"message":"Final members can only be assigned in their declaration, init blocks, or constructors: x","line":5}},
+    {"name":"Sb_Da7360","problem":{"message":"Unreachable statement","line":5}},
+    {"name":"Sb_Da7375","problem":{"message":"Missing return statement required return type: Integer","line":3}},
+    {"name":"Sb_Da7419","problem":{"message":"Duplicate field: x","line":4}},
+    {"name":"Sb_Da7441","problem":{"message":"Duplicate variable: x","line":6}},
+    {"name":"Sb_Da7485","problem":{"message":"Call to 'super()' must be the first statement in a constructor method","line":7}}
+  ]
+}

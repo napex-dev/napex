@@ -1,0 +1,24 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Cmp_DeepCloneOfNoRecords",
+      "problem": {"message":"Operation only applies to SObject list types: List<String>","line":2},
+      "others": [
+        {"message":"Operation only applies to SObject value map types: Map<String,String>","line":3},
+        {"message":"Operation only applies to SObject list types: List<String>","line":4},
+        {"message":"Operation only applies to SObject list types: List<String>","line":5},
+        {"message":"Operation only applies to SObject list types: List<Integer>","line":6},
+        {"message":"Operation only applies to SObject list types: List<Object>","line":7},
+        {"message":"Operation only applies to SObject list types: List<List<Account>>","line":8},
+        {"message":"Operation only applies to SObject value map types: Map<Id,String>","line":9},
+        {"message":"Operation only applies to SObject value map types: Map<String,Object>","line":10},
+        {"message":"Method does not exist or incorrect signature: void deepClone(Boolean) from the type Map<String,SObject>","line":16},
+        {"message":"Method does not exist or incorrect signature: void deepClone(String) from the type List<String>","line":18},
+        {"message":"Method does not exist or incorrect signature: void deepClone(Integer) from the type List<String>","line":19},
+        {"message":"Method does not exist or incorrect signature: void deepClone(Boolean, Boolean, Boolean, Boolean) from the type List<String>","line":20},
+        {"message":"Method does not exist or incorrect signature: void deepClone(Boolean) from the type Map<String,String>","line":21}
+      ]
+    }
+  ]
+}

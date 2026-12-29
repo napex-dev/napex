@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_Da5134","problem":{"message":"Class Sb_Da5134 must implement the method: void System.Schedulable.execute(System.SchedulableContext)","line":1}},
+    {"name":"Sb_Da5135","problem":null},
+    {"name":"Sb_Da5136","problem":null},
+    {"name":"Sb_Da5140","problem":{"message":"Class Sb_Da5140.N must implement the method: void System.Schedulable.execute(System.SchedulableContext)","line":2}},
+    {"name":"Sb_Da5141","problem":null},
+    {"name":"Sb_Da5142","problem":null},
+    {"name":"Sb_Da5145","problem":{"message":"Sb_Da5145: Overriding implementations of global or public interface methods must be global or public: void System.Schedulable.execute(System.SchedulableContext)","line":1}},
+    {"name":"Sb_Da5148","problem":{"message":"Defining type for global methods must be declared as global","line":2}},
+    {"name":"Sb_Da5315","problem":{"message":"Only top-level classes can implement Database.Batchable<SObject>","line":2}},
+    {"name":"Sb_Da5504","problem":{"message":"Invalid type: Batchable","line":1}},
+    {"name":"Sb_Da5509","problem":{"message":"No type arguments provided for a parameterized type: System.Iterator","line":1}},
+    {"name":"Sb_Da5513","problem":{"message":"Invalid interface: List<String>","line":1}},
+    {"name":"Sb_Da5524","problem":{"message":"Interface already implemented: Schedulable","line":1}},
+    {"name":"Sb_Da5527","problem":{"message":"Sb_Da5527.S: Overriding implementations of global or public interface methods must be global or public: Integer Sb_Da5527.I.f(String)","line":5}},
+    {"name":"Sb_Da5529","problem":{"message":"@Override specified for non-overriding method: Integer Sb_Da5529.S.f(String)","line":6},"others":[{"message":"Class Sb_Da5529.S must implement the method: Integer Sb_Da5529.I.f(String)","line":5},{"message":"override methods require at least one of the following global, public, protected","line":6}]},
+    {"name":"Sb_Da5532","problem":null},
+    {"name":"Sb_Da5533","problem":null},
+    {"name":"Sb_Da5535","problem":{"message":"static can only be used on methods of a top level type","line":6}},
+    {"name":"Sb_Da5536","problem":{"message":"Defining type for abstract methods must be declared as abstract","line":6}},
+    {"name":"Sb_Da5547","problem":{"message":"Defining type for global methods must be declared as global","line":6},"others":[{"message":"Enclosing type for global methods in apex classes must be declared as global","line":1}]},
+    {"name":"Sb_Da5549","problem":{"message":"@Override specified for non-overriding method: Integer Sb_Da5549.S.f(String)","line":6},"others":[{"message":"Class Sb_Da5549.S must implement the method: Integer Sb_Da5549.I.f(String)","line":5},{"message":"Defining type for global methods must be declared as global","line":6},{"message":"Enclosing type for global methods in apex classes must be declared as global","line":1}]},
+    {"name":"Sb_Da5557","problem":null},
+    {"name":"Sb_Da5562","problem":null},
+    {"name":"Sb_Da5570","problem":{"message":"Method already defined: f Integer Sb_Da5570.I.f(String) from the type Sb_Da5570.I","line":4}},
+    {"name":"Sb_Da5581","problem":{"message":"Method must use the override keyword: String Sb_Da5581.S.toString()","line":8}},
+    {"name":"Sb_Da5620","problem":{"message":"Interface already implemented: I","line":5}},
+    {"name":"Sb_Da5621","problem":{"message":"Circular definition: Sb_Da5621.I","line":2}}
+  ]
+}

@@ -1,11 +1,12 @@
-// Checker: wrong receivers — a platform instance method called through its class's name, and a static one through a value (cases compile/142-146, 155-157; issue #311).
+// Checker: wrong receivers — a platform instance method or an enum's value method called through its class's name, and a static one through a value (cases compile/142-146, 155-157, 274, 275; issue #311).
 
 import { NotImplementedError } from '@napex/apex-model';
 import type * as A from '@napex/apex-parser';
-import { formatStatic, isPrimitive, type StaticType } from '../types/static-type.ts';
+import { formatStatic, isPrimitive, named, type StaticType } from '../types/static-type.ts';
 import { declaredTypeRefused, nearestNative } from '../types/overload-rules.ts';
 import { type Ctx, type NativeSig, type NativeTypeInfo, Checker, hasUnknown, splitTop } from '../checker.ts';
 import { fullNativeName, parseSig } from '../types/typing.ts';
+import { argumentFits } from './native-arguments.ts';
 
 const SHOWN_BARE = new Set(['string', 'integer', 'long', 'decimal', 'double', 'boolean', 'date', 'datetime', 'time', 'blob', 'id', 'object', 'sobject', 'exception', 'list', 'set', 'map']);
 
@@ -32,6 +33,19 @@ const FROM_BASE_CLASS: Record<string, readonly string[]> = {
 
 const OBJECT_METHOD_SPELLING: Record<string, string> = { 'System.Type.hashcode': 'hashcode' };
 
+const BASE_DECLARED_IN = /^(ConnectApi|eventbus)\.\w+Exception$/;
+const DECLARED_BY_BASE: Record<string, string> = {
+  ...Object.fromEntries(['getmessage', 'getcause', 'setmessage', 'initcause', 'getlinenumber', 'getstacktracestring', 'hashcode'].map((m) => [m, 'System.ApexBaseException'])),
+  tostring: 'Exception',
+};
+
+const ENUM_OF_EVERY = new Set(['name/0', 'tostring/0']);
+const ENUM_OF_ITS_OWN: Record<string, readonly [returns: string, name: string, params: string]> = {
+  'ordinal/0': ['Integer', 'ordinal', ''],
+  'hashcode/0': ['Integer', 'hashCode', ''],
+  'equals/1': ['Boolean', 'equals', 'Object'],
+};
+
 const ORG_NAMESPACES: Record<string, string> = { 'System.ApexPages.': 'ApexPages.', 'System.Invocable.': 'Invocable.', 'Dom.': 'dom.' };
 
 const UNREGISTERED = new Map<string, { name: string; sig: NativeSig }>(Object.entries({
@@ -42,6 +56,17 @@ const UNREGISTERED = new Map<string, { name: string; sig: NativeSig }>(Object.en
   'Id.to15': { name: 'to15', sig: { params: [], returns: 'String' } },
   'Id.getsobjecttype': { name: 'getSobjectType', sig: { params: [], returns: 'Schema.SObjectType' } },
 }));
+
+export function refusesEnumThroughType(ck: Checker, native: NativeTypeInfo, e: A.CallExpr, args: StaticType[]): boolean {
+  const name = e.name.toLowerCase();
+  if (!native.enumConstants || native.statics.has(name) || native.instance.has(name) || args.some(hasUnknown)) return false;
+  const key = `${name}/${args.length}`;
+  if (key === 'values/0' || (key === 'valueof/1' && argumentFits(ck, args[0]!, named('String')))) return false;
+  const own = ENUM_OF_ITS_OWN[key];
+  const signature = ENUM_OF_EVERY.has(key) ? `String Enum.${name === 'name' ? 'name' : 'toString'}()` : own && `${own[0]} ${shownClass(native)}.${own[1]}(${own[2]})`;
+  ck.report(signature ? `Non static method cannot be referenced from a static context: ${signature}` : `Method does not exist or incorrect signature: void ${e.name}(${args.map(formatStatic).join(', ')}) from the type ${shownClass(native)}`, e.loc);
+  return true;
+}
 
 export function refusesInstanceThroughType(ck: Checker, native: NativeTypeInfo, e: A.CallExpr, args: StaticType[], ctx: Ctx): boolean {
   const key = e.name.toLowerCase();
@@ -131,9 +156,11 @@ function signatureText(ck: Checker, native: NativeTypeInfo, name: string, sig: N
   const params = sig.params.map((p) => (native.typeParams.includes(p) ? 'Object' : typeText(ck, native, p)));
   if (!returns || !params.every(Boolean)) return undefined;
   const method = name.toLowerCase();
+  const base = BASE_DECLARED_IN.test(native.name) ? DECLARED_BY_BASE[method] : undefined;
+  if (base) return `${returns} ${base}.${name}(${params.join(', ')})`;
   const shown = shownClass(native);
   if (!OBJECT_METHODS.has(method)) return `${returns} ${shown}.${name}(${params.join(', ')})`;
-  if (!OBJECT_METHODS_RECORDED.has(shown)) return undefined;
+  if (!OBJECT_METHODS_RECORDED.has(shown) && !shown.startsWith('ConnectApi.')) return undefined;
   const declaring = FROM_BASE_CLASS[shown]?.includes(method) ? 'System.ApexBaseClass' : shown;
   return `${returns} ${declaring}.${OBJECT_METHOD_SPELLING[`${shown}.${method}`] ?? name}(${params.join(', ')})`;
 }
@@ -154,7 +181,7 @@ function typeText(ck: Checker, native: NativeTypeInfo, written: string): string 
 
 const mentionsTypeParam = (owner: NativeTypeInfo, text: string): boolean => text.split(/[<>,\s]+/).some((part) => owner.typeParams.includes(part));
 
-function shownClass(native: { name: string; namespace?: string }): string {
+export function shownClass(native: { name: string; namespace?: string }): string {
   if (SHOWN_BARE.has(native.name.toLowerCase())) return native.name;
   const full = fullNativeName(native);
   const written = Object.keys(ORG_NAMESPACES).find((prefix) => full.startsWith(prefix));

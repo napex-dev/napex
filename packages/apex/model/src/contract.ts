@@ -153,6 +153,7 @@ export interface NativeSignature {
   params: string[];
   returns: string;
   answersString?: true;
+  removed?: number;
 }
 
 export interface NativeMethod extends NativeSignature {

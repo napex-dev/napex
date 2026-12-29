@@ -67,6 +67,7 @@ export interface Accessor {
 
 export interface ConstructorDecl {
   kind: 'Constructor';
+  name: string;
   modifiers: string[];
   annotations: Annotation[];
   params: Param[];
@@ -93,6 +94,8 @@ export interface MethodDecl {
 export interface Param {
   name: string;
   type: TypeRef;
+  modifiers?: string[];
+  annotations?: Annotation[];
   loc: Loc;
 }
 
@@ -142,6 +145,8 @@ export interface LocalVarDecl {
   kind: 'LocalVar';
   type: TypeRef;
   decls: { name: string; init: Expr | null; loc: Loc }[];
+  modifiers?: string[];
+  annotations?: Annotation[];
   loc: Loc;
 }
 
@@ -297,6 +302,9 @@ export interface SoslExpr {
   scope: SoslScope | null;
   returning: SoslReturning[];
   clauses: SoslClause[];
+  text?: string;
+  lead?: string;
+  limit?: SoqlValue;
   boundNames: { name: string; line: number }[];
   loc: Loc;
 }
@@ -308,6 +316,7 @@ export interface SoslReturning {
   orderBy?: string;
   limit?: string;
   offset?: string;
+  query?: SoqlQuery;
 }
 
 export interface SoqlExpr {
@@ -327,6 +336,10 @@ export interface SoqlQuery {
   limit?: SoqlValue;
   offset?: SoqlValue;
   groupBy?: string[][];
+  groupByCols?: number[];
+  dateCalls?: SoqlDateCall[];
+  allFields?: true;
+  forUpdate?: true;
   grouping?: 'rollup' | 'cube';
   having?: SoqlCondition;
   aggregateInWhere?: true;
@@ -340,12 +353,20 @@ export interface SoqlQuery {
   refused?: string;
 }
 
+export interface SoqlDateCall {
+  fn: string;
+  path: string[];
+  col: number;
+  clause: 'select' | 'group' | 'where';
+  value?: SoqlValue;
+}
+
 export type SoqlSelect =
   | { kind: 'field'; path: string[]; col: number; alias?: string; toLabel?: true; format?: true }
   | { kind: 'count' }
   | { kind: 'aggregate'; fn: AggregateFn; path: string[]; col: number; alias?: string }
   | { kind: 'children'; query: SoqlQuery }
-  | { kind: 'typeof'; path: string[]; whens: { type: string; fields: string[][] }[]; else?: string[][]; col: number };
+  | { kind: 'typeof'; path: string[]; whens: { type: string; fields: string[][]; col: number }[]; else?: string[][]; col: number };
 
 export type SoqlCondition =
   | { kind: 'and' | 'or'; items: SoqlCondition[] }

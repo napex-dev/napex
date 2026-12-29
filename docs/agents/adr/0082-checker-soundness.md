@@ -25,8 +25,8 @@ Some compile errors the org would give are missed. A false compile error, which 
 - `packages/apex/type-checker/src/walk/expressions.ts`, `member`: A name the describe lacks may be a child relationship that source does not list.
 - `packages/apex/type-checker/src/walk/expressions.ts`, `checkUnreachableField.mayBeNamespace`: A three-part name asks the schema whether the first part is a namespace, which it answers with true for any member it cannot list (case compile/119).
 - `packages/apex/type-checker/src/walk/calls.ts`, `refuseNonStatic`: Silent when several overloads fit or a superclass declares the method, which no case records (case compile/119).
-- `packages/apex/type-checker/src/database/soql.ts`, `soql`: Anonymous Apex is refused these at compile time (soql/065, 066). A class is refused WITH SECURITY_ENFORCED from API 67 and takes WITH SYSTEM_MODE (case compile/002).
-- `packages/apex/type-checker/src/database/soql.ts`, `soql.date`: soql/134: a date function of a field that holds no date. The org shows the query as far as its WHERE.
+- `packages/apex/type-checker/src/database/soql.ts`, `queryRefusal`: Anonymous Apex is refused these at compile time (soql/065, 066). A class is refused WITH SECURITY_ENFORCED from API 67 and takes WITH SYSTEM_MODE (case compile/002).
+- `packages/apex/type-checker/src/database/query-rules.ts`, `dateCallProblem`: soql/134: a date function of a field that holds no date. The org shows the query as far as its WHERE.
 - `packages/apex/type-checker/src/database/soql-columns.ts`, `queryProblem`: Over several lines the column counts the text with each run of white space as one space, the line shown is the first, and a query that opens on its own line gets the message alone, as does a first line too long for the window (cases soql/338 to 341).
 - `packages/apex/type-checker/src/types/typing.ts`, `isInvalidType`: A bare name may be an inner type inherited from a superclass that is not user code.
 - `packages/apex/type-checker/src/types/typing.ts`, `isInvalidType`: `Outer.Missing`, `ns.Native.Inner`: the checker does not know every inner type of the left side.

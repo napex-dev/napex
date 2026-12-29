@@ -16,6 +16,7 @@ import type * as A from '../ast.ts';
 import { Mapper, unescapeString } from './mapper.ts';
 import { mapTypeRef } from './type-ref.ts';
 import { mapExpr } from './expressions.ts';
+import { writtenModifiers } from './declarations.ts';
 
 export function mapBlock(mp: Mapper, ctx: BlockContext): A.Block {
   return { kind: 'Block', stmts: ctx.statement_list().map((s) => mapStmt(mp, s)), loc: mp.loc(ctx) };
@@ -26,7 +27,7 @@ export function mapFieldAsLocal(mp: Mapper, ctx: FieldDeclarationContext): A.Loc
 }
 
 function mapLocalVarDecl(mp: Mapper, ctx: LocalVariableDeclarationContext, inFor = false): A.LocalVarDecl {
-  return mapLocalVar(mp, ctx.typeRef(), ctx.variableDeclarators(), ctx, inFor);
+  return { ...mapLocalVar(mp, ctx.typeRef(), ctx.variableDeclarators(), ctx, inFor), ...writtenModifiers(mp, ctx.modifier_list()) };
 }
 
 function mapLocalVar(mp: Mapper, type: TypeRefContext, decls: VariableDeclaratorsContext, ctx: ParserRuleContext, inFor = false): A.LocalVarDecl {

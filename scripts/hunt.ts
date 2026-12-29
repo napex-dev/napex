@@ -21,6 +21,7 @@ const USAGE = `npm run hunt -- <command>
   score <topic> [--second]    where Napex differs, in groups; --second opens the held-out set
   rule <topic> [template]     what the org answers, as a rule for each template (first set until the second is open)
   show <topic> <group>        the questions of one group of the score
+  left <topic>                every difference, one on a line: the question, the org, Napex
   keep <topic>                writes a thin compile case of the questions that agree
   projects                    what napex check newly refuses in the public suites, against the base on origin/main
   check                       typecheck, checker tests, compile cases, every stored hunt and the projects, in one short report`;
@@ -324,6 +325,8 @@ else if (command === 'rule') {
   if (!group) refuse(`no group ${third}`);
   for (const p of group.probes.slice(0, SHOWN)) console.log(`${p.text}\n   org:   ${p.org ?? 'compiles'}\n   napex: ${p.napex ?? 'compiles'}`);
   if (group.probes.length > SHOWN) console.log(`… and ${group.probes.length - SHOWN} more`);
+} else if (command === 'left') {
+  for (const p of await score(open(topic), false)) if (p.kind !== 'agree') console.log([p.set, p.text, p.org ?? 'compiles', p.napex ?? 'compiles'].join('\t'));
 } else if (command === 'keep') await keep(open(topic));
 else if (command === 'projects') {
   const { ok, lines } = await projects();

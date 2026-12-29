@@ -34,7 +34,7 @@ export const customValidation: Phase = (at) => {
     const incoming = sobject(row.incoming);
     canonicalMultiPicklists(at.describe, row.incoming);
     if (at.options?.allowFieldTruncation || sobject(row.record).allowFieldTruncation) truncateText(incoming);
-    const failed = customValidationErrors(check, () => fieldErrors(check.org, incoming, at.entry === 'testData' ? sobject(row.record) : undefined));
+    const failed = customValidationErrors(check, () => fieldErrors(check.org, incoming, at.entry === 'testData' ? sobject(row.record) : undefined, row.prior));
     const errors = failed.length ? failed : lookupFilterRefusals(check.org, incoming);
     if (errors.length) failRow(at, row, errors);
   }

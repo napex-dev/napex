@@ -1,0 +1,109 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "account",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of account | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of account | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.account: line 114, column 1"
+    },
+    {
+      "name": "campaign",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of campaign | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of campaign | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.campaign: line 163, column 1"
+    },
+    {
+      "name": "childrenOfAccount",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: contact ok | opportunity ok | case ok | task ok | child account ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.childrenOfAccount: line 229, column 1"
+    },
+    {
+      "name": "childrenOfCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: comment ok | task ok | child case ok",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.childrenOfCase: line 261, column 1"
+    },
+    {
+      "name": "childrenOfContact",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: case ok | task ok | report ok",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.childrenOfContact: line 239, column 1"
+    },
+    {
+      "name": "childrenOfOpportunity",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: role ok | detail ok | task ok",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.childrenOfOpportunity: line 251, column 1"
+    },
+    {
+      "name": "contact",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of contact | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of contact | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.contact: line 121, column 1"
+    },
+    {
+      "name": "contract",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of contract | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of contract | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.contract: line 172, column 1"
+    },
+    {
+      "name": "customObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of <entity Id> | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of <entity Id> | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.customObject: line 107, column 1"
+    },
+    {
+      "name": "detailsOfCustomObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: detail insert ok | rollups 1 5.00 | detail update ok | rollups 1 7.00 | detail delete ok | rollups 0 0.00 | detail undelete ok | rollups 1 7.00 | task ok",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.detailsOfCustomObject: line 216, column 1"
+    },
+    {
+      "name": "event",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of event | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of event | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.event: line 149, column 1"
+    },
+    {
+      "name": "lead",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.lead: line 156, column 1"
+    },
+    {
+      "name": "newRecords",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Sb_Parent__c INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of <entity Id> | Account INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of account | Contact INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of contact | Opportunity INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of opportunity | Case INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of case | Task INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of task | Event INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of event | Lead INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of lead | Campaign INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of campaign | Contract INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of contract | Order INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of order",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.newRecords: line 194, column 1"
+    },
+    {
+      "name": "opportunity",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of opportunity | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of opportunity | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.opportunity: line 128, column 1"
+    },
+    {
+      "name": "order",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of order | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of order | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.order: line 181, column 1"
+    },
+    {
+      "name": "supportCase",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of case | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of case | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.supportCase: line 135, column 1"
+    },
+    {
+      "name": "task",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain ok | bare ok | upsert ok | same ok | queried ok | other INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbib>] as owner of task | me ok | back INACTIVE_OWNER_OR_USER () operation performed with inactive user [<sbia>] as owner of task | owners <sbia> <sbia> me | delete ok | undelete ok | owner <sbia>",
+      "stackTrace": "External entry point\nClass.Tst_InactiveOwner.done: line 93, column 1\nClass.Tst_InactiveOwner.task: line 142, column 1"
+    }
+  ]
+}

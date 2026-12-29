@@ -51,6 +51,10 @@ _Avoid_: fixture, golden test
 The outcome a scratch org produced for a conformance case: whether it compiled, the debug lines, and the uncaught exception.
 _Avoid_: snapshot, expected output
 
+**Hunt**:
+A search for every difference between Napex and an org in one rule: questions generated from a map of its inputs, answered by the org in one go and compared. What it finds is fixed by rule and proven on questions held out until then.
+_Avoid_: fuzzing, sweep
+
 **Docs index**:
 Salesforce's guides converted to Markdown, with an index of every class, member and topic, built into the user cache by `napex docs build` and read by `napex docs` (docs/explanation/design/principles.md).
 _Avoid_: knowledge base, semantic layer

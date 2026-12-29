@@ -5,7 +5,7 @@ The steps and files for the changes made most often. Each recipe names every fil
 ## Every change
 
 1. **Worktree ready.** In a new worktree run `npm ci --ignore-scripts --prefer-offline && npx husky`. It takes about a second, links `@napex/*` to this worktree's own packages and sets up its git hooks, which no other command does: without them a commit and a push run no checks and say nothing. A symlink to the main checkout's `node_modules` points them at the main checkout's copy instead. Done when `npm run typecheck` passes.
-2. **Find what to record.** New behaviour has a recording, or it stops with a [Gap](#gaps) (docs/explanation/design/principles.md). `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, which tells what to probe and is not evidence. If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of the values, errors, nulls and orders the change depends on.
+2. **Find what to record.** New behaviour has a recording, or it stops with a [Gap](#gaps) (docs/explanation/design/principles.md). `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, which tells what to probe and is not evidence. When the inputs of a compile rule can be listed, find the rule with the skill `hunt`. If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of the values, errors, nulls and orders the change depends on.
 3. **Record** every one of them. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet. A run takes a free org of the pool, and waits when every one is taken. Every pool org has a managed package, Async Lib (`btcdev`), so what code sees of a package's names from outside its namespace can be recorded in any of them. A variant's case names its org with `--target-org`:
    `npm run -s napex -- conformance record <filter> <filter>...`
    A filter is a substring of the case path. Done when every case has its `*.expected.json`, and what cannot be recorded raises a Gap. The recording is the spec, error text included, and wins over the docs. When the org's behaviour looks wrong, it is still the behaviour to match.
@@ -29,7 +29,7 @@ Each kind is an adapter listed in `packages/conformance/src/kinds.ts`: how its c
 | UI API | `NNN-name.uiapi.json` in `cases/uiapi/` | A request to the org's UI API; the status and body go to `NNN-name.expected.json` ([UI API cases](#ui-api-cases)) |
 | Coverage | `cases/coverage/Tst_Name.cls` with a `// coverage` line at the top, the code under test in `classes/` | A test run; the lines the org counted and covered go to `Tst_Name.coverage.json` |
 
-A case shows each value it depends on with `System.debug`, one value per line, and covers the edges: null, empty, the error message. A case for an org variant or a switched setting starts with a `// variant:` or `// switch:` line (`packages/conformance/org/README.md`).
+A case shows each value it depends on with `System.debug`, one value per line, and covers the edges: null, empty, the error message. Many runtime questions go in one script case, one debug line each, with each question's exception caught so the next one runs. A case for an org variant or a switched setting starts with a `// variant:` or `// switch:` line (`packages/conformance/org/README.md`).
 
 ## UI API cases
 

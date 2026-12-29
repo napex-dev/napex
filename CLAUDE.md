@@ -8,6 +8,17 @@ It is pre-alpha: make a breaking change when it gives a better design.
 
 A pass that rests on a guess is worse than a stop. So each platform behaviour (a value, an error text, a null, an order) either matches a recording from a real scratch org or stops with a **Gap**, `NotImplementedError`. Salesforce's docs and your memory tell you what to record; only the recording is evidence. Change the code to match a recording, never the reverse.
 
+## Hunt for the rule
+
+One wrong example shows that a rule is wrong, not what the rule is. So when a rule's inputs can be listed (types, arguments, operators, clauses, states), **hunt**: ask the org every combination at once and compare its answers with Napex's. The skill `hunt` has the steps for compile rules; runtime questions go in script cases ("Cases" in `docs/agents/recipes.md`).
+
+- **Fix the rule, not the case.** The fix explains every answer of its kind, not only the reported one.
+- **Prove it on held-out questions**: a second set, first opened when the rule is written.
+- **Valid code always compiles.** Refusing code the org accepts is the worst difference, because an agent then "fixes" code that was right. A hunt merges with none.
+- **Say what is left**: how many questions were asked, how many still differ, and why.
+
+The compiler aims to be right about all code that can be written; the runtime about what projects use, with a Gap for the rest.
+
 ## Where code goes
 
 Folders are named for what an org does, so find the behaviour and you have found the folder. From the top layer down:

@@ -51,6 +51,7 @@ export function describesAs(object: string, f: FieldDescribe, what: keyof typeof
 }
 
 export function relationshipOrder(d: SObjectDescribe | undefined, f: FieldDescribe, loc: SourceLoc): number | null {
+  if (f.describeFlags !== undefined) return f.relationshipOrder ?? null;
   if (f.type !== 'reference' || !f.cascadeDelete || f.cascadeUndescribed) return null;
   if ((d?.fields ?? []).filter((x) => x.type === 'reference' && x.cascadeDelete).length > 1) throw new NotImplementedError(`the relationship order of ${d!.name}.${f.name}, an object with two master-detail fields`, loc);
   return 0;

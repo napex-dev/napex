@@ -46,6 +46,8 @@ export interface DescribeField {
   updateable?: boolean;
   defaultedOnCreate?: boolean;
   calculated?: boolean;
+  inlineHelpText?: string | null;
+  relationshipOrder?: number | null;
   calculatedFormula?: string | null;
   formulaTreatNullNumberAsZero?: boolean;
   custom?: boolean;
@@ -176,6 +178,8 @@ export function fromDescribeField(f: DescribeField): FieldSchema {
     restrictedPicklist: f.restrictedPicklist || undefined,
     dependentPicklist: f.dependentPicklist || undefined,
     ...describedProperties(f),
+    inlineHelpText: f.inlineHelpText ?? undefined,
+    relationshipOrder: f.relationshipOrder ?? undefined,
     displayLocationInDecimal: f.displayLocationInDecimal || undefined,
     writeRequiresMasterRead: f.writeRequiresMasterRead || undefined,
     filteredLookupInfo: f.filteredLookupInfo ?? undefined,

@@ -309,6 +309,7 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   dependentPicklist?: true;
   hidden?: true;
   describeFlags?: string;
+  relationshipOrder?: number;
   byteLength?: number;
   htmlFormatted?: true;
   restrictedDelete?: true;

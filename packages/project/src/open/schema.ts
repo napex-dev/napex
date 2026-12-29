@@ -2,7 +2,7 @@
 
 import { acrossFolders, layerFolders, layerOnStandard, schemaFromSource, platformApexTypes, platformMethods, sourceObjectNames, TypeNames, type FolderContents, type SchemaStore, type OrgSettings, type SObjectSchema, type SourceFolder } from '@napex/schema';
 import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile-record-types.ts';
-import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, userAndGroupChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
+import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, platformParentChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
 import { readCachePartitions } from './source/cache-partitions.ts';
 import { NotImplementedError, spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
@@ -90,7 +90,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
   const audited = [...source.values()].filter((o) => /__[ce]$/i.test(o.name) && !inStandard(o.name));
   const withCustomChildren = (o: SObjectSchema): SObjectSchema => {
     const have = new Set((o.childRelationships ?? []).map((c) => `${c.childSObject}.${c.field}`.toLowerCase()));
-    const added = userAndGroupChildren(o.name, audited).filter((c) => !have.has(`${c.childSObject}.${c.field}`.toLowerCase()));
+    const added = platformParentChildren(o.name, audited).filter((c) => !have.has(`${c.childSObject}.${c.field}`.toLowerCase()));
     return added.length ? { ...o, childRelationships: [...(o.childRelationships ?? []), ...added] } : o;
   };
   const visibility = readRecordTypeVisibility(sourceFolders);

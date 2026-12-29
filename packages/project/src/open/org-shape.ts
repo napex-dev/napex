@@ -168,7 +168,8 @@ const ACTIVITY_CHILDREN: PlatformChild[] = [
 
 const AUDITED = ['CreatedById', 'LastModifiedById', 'OwnerId'];
 
-export function userAndGroupChildren(name: string, custom: readonly SObjectSchema[]): ChildRelationship[] {
+export function platformParentChildren(name: string, custom: readonly SObjectSchema[]): ChildRelationship[] {
+  if (name === 'UserRecordAccess') return custom.filter((o) => !o.customSetting && /__c$/i.test(o.name)).map((o) => ({ childSObject: o.name, field: 'UserRecordAccessId' }));
   if (name !== 'User' && name !== 'Group') return [];
   return custom.filter((o) => !o.customSetting).flatMap((o): ChildRelationship[] => {
     const stem = o.name.slice(0, -'__c'.length);

@@ -6,11 +6,11 @@ import { storedFieldValue } from '../../formulas/index.ts';
 import type { Answer, Asking } from '../querier.ts';
 import { page, sortedBy } from '../ordering/order.ts';
 import { childRows, parentRow } from '../views/computed-views.ts';
-import { matches } from './filter.ts';
+import { filtered } from './filter.ts';
 import { setFormatColumn, withFormatColumns } from './format.ts';
 import { labelOf } from './label.ts';
 import { describeOf, orderKeyAt, paths, valueAt } from './paths.ts';
-import { isPolymorphic, nameRecord, selectedPaths, setTypeOfParents, typeOfSlot, type TypeOfSlot } from './polymorphic.ts';
+import { isPolymorphic, shownAsName, selectedPaths, setTypeOfParents, typeOfSlot, type TypeOfSlot } from './polymorphic.ts';
 import { joinedLookups, noRelationship } from './relationships.ts';
 
 export function arranged(at: Asking, d: SObjectDescribe, rows: StoredRecord[], q: Query): StoredRecord[] {
@@ -77,7 +77,8 @@ function build(at: Asking, d: SObjectDescribe, r: StoredRecord, q: Query, first:
     s.queried.add(key);
     const parent = parentRow(at, r, lookup, q.allRows);
     if (isPolymorphic(lookup)) {
-      setParent(s, lookup, parent ? ref(nameRecord(at, lookup, parent, selectedPaths(query))) : null);
+      const named = shownAsName(at, lookup, parent, selectedPaths(query));
+      if (named !== 'hidden') setParent(s, lookup, named ? ref(named) : null);
       continue;
     }
     const parentId = parent && findField(parent.describe, 'Id');
@@ -107,7 +108,7 @@ function children(at: Asking, d: SObjectDescribe, r: StoredRecord, s: SObjectSta
   const key = (rel.relationshipName ?? name).toLowerCase();
   if (s.children.has(key)) throw new NotImplementedError(`the child relationship ${name} twice in one query`, at.loc);
   const own = childRows(at, cd, fk, r.id, q);
-  const matched = q.where ? own.filter((c) => matches(at, cd, c, q.where!, q.allRows)) : own;
+  const matched = q.where ? filtered(at, cd, own, q.where, q.allRows) : own;
   const list = at.run.host.listOf(cd.name, arranged(at, cd, matched, q).map((c) => build(at, cd, c, q, [fk, id])));
   s.children.set(key, { name: rel.relationshipName ?? name, value: list });
   s.queried!.add(key);

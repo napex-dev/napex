@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "owners",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: a mine: Id=set,IsActive=true,LastName=set,Name=set,ProfileId=set,Type=User,Username=set | b new: Id=set,IsActive=true,LastName=set,Name=set,ProfileId=set,Type=User,Username=set | d queue: Id=set,IsActive=true,Name=set,Type=Queue,Username=set | active 3 | Owner.IsActive, Name -> a mine,b new,d queue | a=true,c=3",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerSeeAll.done: line 59, column 1\nClass.Tst_HiddenOwnerSeeAll.owners: line 85, column 1"
+    }
+  ]
+}

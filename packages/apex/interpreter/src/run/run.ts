@@ -66,6 +66,7 @@ export interface RunSettings {
   readonly existingIds?: ReadonlySet<string>;
   readonly user?: UserSettings;
   readonly test?: boolean;
+  readonly isolated?: boolean;
   readonly liveIds?: Map<string, number>;
   readonly census?: Census;
   readonly hits?: Hits;
@@ -129,6 +130,7 @@ export class Run {
   readonly existingIds: ReadonlySet<string>;
   readonly user: UserSettings;
   readonly test: boolean;
+  readonly isolated: boolean;
   readonly liveIds: Map<string, number> | undefined;
   readonly census: Census | undefined;
   readonly hits: Hits | undefined;
@@ -144,6 +146,7 @@ export class Run {
     this.existingIds = settings.existingIds ?? new Set();
     this.user = settings.user ?? DEFAULT_USER;
     this.test = settings.test ?? false;
+    this.isolated = settings.isolated ?? false;
     this.classStates = settings.classStates ?? new Map();
     this.liveIds = settings.liveIds;
     this.census = settings.census;

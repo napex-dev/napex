@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Kin__r.Owner.Name = null -> Sbt orphan,Sbt parent"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Kin__r.Owner.Name != null -> Sbt child"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Kin__r.Owner.Name != 'x' -> Sbt child,Sbt orphan,Sbt parent"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Kin__r.Owner.Name = 'x' OR Name = 'Sbt orphan' -> Sbt orphan"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "NOT Kin__r.Owner.Name = 'x' -> Sbt child,Sbt orphan,Sbt parent"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Kin__r.Name = null -> Sbt orphan,Sbt parent"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Kin__r.Name = 'x' OR Name = 'Sbt orphan' -> Sbt orphan"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "1"
+    }
+  ],
+  "exception": null
+}

@@ -1,4 +1,4 @@
-// SOQL through a relationship that can point to several object types (What, Who, Owner; case soql/090): the candidate checks, the Type pseudo-field, and the parent as a `Name` record.
+// SOQL through a relationship that can point to several object types (What, Who, Owner; case soql/090): the candidate checks, the Type pseudo-field, the parent as a `Name` record, and the users and queues a test cannot see that way (cases tests/Tst_HiddenOwner*).
 
 import {
   findField,
@@ -44,6 +44,15 @@ const isQueue = (parent: StoredRecord) => {
   const type = parent.fields.get('type')?.value;
   return parent.describe.name === 'Group' && type?.t === 'String' && type.v === 'Queue';
 };
+
+export const pointsToUsers = (lookup: FieldDescribe): boolean => isPolymorphic(lookup) && !!lookup.referenceTo?.includes('User');
+
+export function isHiddenAsName(at: Asking, parent: StoredRecord): boolean {
+  if (!at.run.host.isolatedTest() || !at.run.store.records.untouched(parent.id)) return false;
+  if (parent.describe.name === 'User' || isQueue(parent)) return true;
+  if (parent.describe.name !== 'Group') return false;
+  throw new NotImplementedError('a group that is not a queue, from before the test, through a relationship to several object types', at.loc);
+}
 
 const NAMED_BY: Record<string, string> = { Case: 'CaseNumber' };
 
@@ -115,7 +124,12 @@ export function polymorphicValue(at: Asking, parent: StoredRecord | undefined, n
   return storedValueOf(at, parent, name);
 }
 
-export function nameRecord(at: Asking, lookup: FieldDescribe, parent: StoredRecord, selected: readonly (readonly string[])[]): ReturnType<typeof newSObject> {
+export function shownAsName(at: Asking, lookup: FieldDescribe, parent: StoredRecord | undefined, selected: readonly (readonly string[])[]): ReturnType<typeof newSObject> | 'hidden' | null {
+  if (!parent) return null;
+  return pointsToUsers(lookup) && isHiddenAsName(at, parent) ? 'hidden' : nameRecord(at, lookup, parent, selected);
+}
+
+function nameRecord(at: Asking, lookup: FieldDescribe, parent: StoredRecord, selected: readonly (readonly string[])[]): ReturnType<typeof newSObject> {
   const columns = at.sobject('Name');
   const describe = columns ? withFolderFields(at, lookup, columns, selected) : namedFields(at, lookup, parent, selected);
   const obj = newSObject(describe);
@@ -166,10 +180,10 @@ function typeOfParent(
   parent: StoredRecord,
   { lookup, sel }: TypeOfSlot,
   buildTyped: (d: SObjectDescribe, r: StoredRecord, paths: readonly (readonly string[])[]) => ReturnType<typeof newSObject>,
-): ReturnType<typeof newSObject> | null {
+): ReturnType<typeof newSObject> | 'hidden' | null {
   const when = sel.whens.find((w) => w.type.toLowerCase() === parent.describe.name.toLowerCase());
   if (when) return buildTyped(parent.describe, parent, when.fields);
-  return sel.else ? nameRecord(at, lookup, parent, sel.else) : null;
+  return sel.else ? shownAsName(at, lookup, parent, sel.else) : null;
 }
 
 function checkTypeOf(at: Asking, sel: TypeOfSelect, noColumn: (name: string, entity: string) => Error): void {
@@ -228,6 +242,6 @@ export function setTypeOfParents(
     const typed = (pd: SObjectDescribe, pr: StoredRecord, fields: readonly (readonly string[])[]) =>
       build(pd, pr, { from: pd.name, select: fields.map((path) => ({ kind: 'field' as const, path: [...path] })), orderBy: [] });
     const found = parent ? typeOfParent(at, parent, { lookup, sel }, typed) : null;
-    if (found || !parent) setParent(s, lookup, found ? ref(found) : null);
+    if (found !== 'hidden' && (found || !parent)) setParent(s, lookup, found ? ref(found) : null);
   }
 }

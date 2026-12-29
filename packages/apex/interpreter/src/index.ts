@@ -301,7 +301,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       const seeAllData = (anns: Annotation[]) => anns.find((a) => a.name.toLowerCase() === 'istest')?.params.seealldata?.toLowerCase() === 'true';
       const hits = options.coverage && !census ? new Hits() : undefined;
       const classStates = new Map<object, unknown>();
-      const newRun = (data: readonly SeedRecord[] = []) => new Run(runHost, loaded.program, { ...settings, orgData: visible(data), test: true, user, census, hits, classStates });
+      const newRun = (seeAll?: boolean) => new Run(runHost, loaded.program, { ...settings, orgData: visible(seeAll ? (options.orgData ?? []) : []), test: true, isolated: !seeAll, user, census, hits, classStates });
 
       let setup: { states: CarriedStates } | { failure: Omit<TestMethodResult, 'name' | 'ms'> } | undefined;
       let setupHits: CensusHit[] = [];
@@ -330,7 +330,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         } else if (setup && 'failure' in setup) {
           result = { ...setup.failure, debug: [...(setup.failure.debug ?? [])] };
         } else {
-          const interp = newRun(seesData ? (options.orgData ?? []) : []);
+          const interp = newRun(seesData);
           if (setup) seedStates(interp, setup.states);
           result = runEntry(interp, () => {
             runMethodEntry(interp, cls, m);

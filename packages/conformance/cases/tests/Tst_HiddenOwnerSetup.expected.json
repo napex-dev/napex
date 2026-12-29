@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "owners",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed:  a mine: no parent |  b new: Id=set,IsActive=true,Name=set |  d queue: no parent |  e made: Id=set,IsActive=true,Name=set | active 2",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwnerSetup.done: line 58, column 1\nClass.Tst_HiddenOwnerSetup.owners: line 94, column 1"
+    }
+  ]
+}

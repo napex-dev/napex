@@ -269,6 +269,6 @@ describe('minting and insert', () => {
 
 describe('interface', () => {
   it('offers the operations of the contract and nothing that reads or writes the records around them', () => {
-    expect(Object.keys(createRecordStore()).sort()).toEqual(['copy', 'delete', 'describeDefault', 'empty', 'fillDefaults', 'filledOnCreate', 'get', 'holdersOf', 'holdsRows', 'insert', 'mark', 'mint', 'purge', 'rollback', 'rowsOf', 'runSize', 'snapshot', 'undelete', 'unlink', 'update']);
+    expect(Object.keys(createRecordStore()).sort()).toEqual(['copy', 'delete', 'describeDefault', 'empty', 'fillDefaults', 'filledOnCreate', 'get', 'holdersOf', 'holdsRows', 'insert', 'mark', 'mint', 'purge', 'rollback', 'rowsOf', 'runSize', 'snapshot', 'undelete', 'unlink', 'untouched', 'update']);
   });
 });

@@ -28,6 +28,7 @@ export interface StoreOptions {
 
 export interface RecordStore {
   get(id: string): Readonly<StoredRecord> | undefined;
+  untouched(id: string): boolean;
   rowsOf(describe: SObjectDescribe, opts?: { deleted?: boolean }): readonly Readonly<StoredRecord>[];
   holdersOf(entry: string): readonly Readonly<StoredRecord>[];
   insert(describe: SObjectDescribe, fields: StoredFields, opts?: WriteOptions & { id?: string }): string;
@@ -118,6 +119,7 @@ function build(seed: SeedLayer, start: (changed: (object: string) => void) => Ru
   };
 
   const api: RecordStore = {
+    untouched: (id) => seed.byId.has(id) && run.get(id) === undefined,
     get,
     rowsOf(describe, opts) {
       const key = objectKey(describe);

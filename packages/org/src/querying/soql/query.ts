@@ -5,7 +5,7 @@ import { inMode } from '../../access/index.ts';
 import { asking, type Answer, type Asking, type Querier } from '../querier.ts';
 import { semiJoined } from './semi-join.ts';
 import { refuseViewAggregate, sourceRows } from '../views/computed-views.ts';
-import { matches } from './filter.ts';
+import { filtered } from './filter.ts';
 import { aggregateColumns, grouped, isAggregate } from './group.ts';
 import { inaccessibleFields } from './inaccessible-fields.ts';
 import { describeOf } from './paths.ts';
@@ -52,7 +52,7 @@ function answer(at: Asking, written: Query, read: Read): Answer {
   if (aggregate) refuseViewAggregate(at, d, q);
   const columns = aggregate ? aggregateColumns(at, d, q) : undefined;
   const found = at.access.readable(d, sourceRows(at, d, q));
-  const matched = q.where ? found.filter((r) => matches(at, d, r, q.where!, q.allRows)) : found;
+  const matched = q.where ? filtered(at, d, found, q.where, q.allRows) : found;
   if (columns) return grouped(at, d, matched, q, columns);
   const rows = arranged(at, d, matched, q);
   const rowsOnly = isCustomMetadata(d) && !selectsLongText(d, q);

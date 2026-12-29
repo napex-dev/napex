@@ -1,13 +1,15 @@
 // WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215).
 
-import { NotImplementedError, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import type { StoredRecord } from '../../records/index.ts';
 import { compare, idBound, idOrderKey } from '../ordering/order.ts';
 import { lastNDays, periodLiteral } from './date-literals.ts';
 import { idMatch, isIdCompare, isIdField } from './ids.ts';
 import { labelOf } from './label.ts';
-import { fieldAt, isIdPath, valueAt } from './paths.ts';
+import { describeOf, fieldAt, isIdPath, valueAt } from './paths.ts';
+import { isHiddenAsName, isPolymorphic, pointsToUsers } from './polymorphic.ts';
+import { parentRow } from '../views/computed-views.ts';
 
 const ORDERINGS = new Set(['<', '>', '<=', '>=']);
 
@@ -70,7 +72,50 @@ function like(text: string, pattern: string): boolean {
   return new RegExp(`^${re}$`, 'is').test(text);
 }
 
-export function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: QueryCondition, allRows: boolean | undefined): boolean {
+interface OwnerPath {
+  hops: FieldDescribe[];
+  owner: FieldDescribe;
+}
+
+function ownerPathOf(at: Asking, d: SObjectDescribe, path: readonly string[]): OwnerPath | undefined {
+  const hops: FieldDescribe[] = [];
+  let on = d;
+  for (const [i, head] of path.slice(0, -1).entries()) {
+    const lookup = findRelationship(on, head);
+    if (!lookup) return undefined;
+    if (isPolymorphic(lookup)) return pointsToUsers(lookup) && i === path.length - 2 ? { hops, owner: lookup } : undefined;
+    hops.push(lookup);
+    on = describeOf(at, relationshipType(lookup));
+  }
+  return undefined;
+}
+
+function ownerPaths(at: Asking, d: SObjectDescribe, c: QueryCondition): OwnerPath[] {
+  if (c.kind === 'not') return [];
+  if (c.kind !== 'compare') return c.items.flatMap((x) => ownerPaths(at, d, x));
+  const found = ownerPathOf(at, d, dateFunctionOf(c.path)?.path ?? c.path);
+  return found ? [found] : [];
+}
+
+function ownerShows(at: Asking, r: StoredRecord, { hops, owner }: OwnerPath, allRows: boolean | undefined): boolean {
+  let row = r;
+  for (const hop of hops) {
+    const parent = parentRow(at, row, hop, allRows);
+    if (!parent && hops.length > 1) throw new NotImplementedError('a test\'s filter on the owner of a parent\'s parent that is not there', at.loc);
+    if (!parent) return false;
+    row = parent;
+  }
+  if (hops.length) return true;
+  const named = parentRow(at, row, owner, allRows);
+  return !!named && !isHiddenAsName(at, named);
+}
+
+export function filtered<R extends StoredRecord>(at: Asking, d: SObjectDescribe, rows: readonly R[], where: QueryCondition, allRows: boolean | undefined): R[] {
+  const owners = at.run.host.isolatedTest() ? ownerPaths(at, d, where) : [];
+  return rows.filter((r) => owners.every((o) => ownerShows(at, r, o, allRows)) && matches(at, d, r, where, allRows));
+}
+
+function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: QueryCondition, allRows: boolean | undefined): boolean {
   if (c.kind === 'not') {
     const negation = negationOf(c.item);
     return negation ? matches(at, d, r, negation, allRows) : !matches(at, d, r, c.item, allRows);

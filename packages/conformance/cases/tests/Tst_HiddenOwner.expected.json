@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "activities",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: a account what: Id=set,Name=set,Type=Account who: Id=set,Name=set,Type=Contact owner: no parent by: Id=set,Name=set | b custom what: Id=set,Name=set,Type=Sb_Wf__c who: no parent owner: no parent by: Id=set,Name=set | event what: Id=set,Name=set owner: no parent",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.activities: line 190, column 1"
+    },
+    {
+      "name": "asTheNewUser",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: run as a mine: no parent | run as b own: Id=set,IsActive=true,Name=set | after a mine: no parent | after b own: Id=set,IsActive=true,Name=set",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.asTheNewUser: line 201, column 1"
+    },
+    {
+      "name": "everyField",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Id a mine: no parent | Id b new: Id=set | Id d queue: no parent | Id e made: Id=set | Name a mine: no parent | Name b new: Id=set,Name=set | Name d queue: no parent | Name e made: Id=set,Name=set | Type a mine: no parent | Type b new: Id=set,Type=User | Type d queue: no parent | Type e made: Id=set,Type=Queue | FirstName a mine: no parent | FirstName b new: FirstName=set,Id=set | FirstName d queue: no parent | FirstName e made: Id=set | LastName a mine: no parent | LastName b new: Id=set,LastName=set | LastName d queue: no parent | LastName e made: Id=set | Title a mine: no parent | Title b new: Id=set,Title=set | Title d queue: no parent | Title e made: Id=set | Phone a mine: no parent | Phone b new: Id=set,Phone=set | Phone d queue: no parent | Phone e made: Id=set | Email a mine: no parent | Email b new: Email=set,Id=set | Email d queue: no parent | Email e made: Id=set | Alias a mine: no parent | Alias b new: Alias=set,Id=set | Alias d queue: no parent | Alias e made: Id=set | Username a mine: no parent | Username b new: Id=set,Username=set | Username d queue: no parent | Username e made: Id=set,Username=set | NameOrAlias a mine: no parent | NameOrAlias b new: Id=set,NameOrAlias=set | NameOrAlias d queue: no parent | NameOrAlias e made: Id=set,NameOrAlias=set | IsActive a mine: no parent | IsActive b new: Id=set,IsActive=true | IsActive d queue: no parent | IsActive e made: Id=set,IsActive=true | ProfileId a mine: no parent | ProfileId b new: Id=set,ProfileId=set | ProfileId d queue: no parent | ProfileId e made: Id=set | UserRoleId a mine: no parent | UserRoleId b new: Id=set | UserRoleId d queue: no parent | UserRoleId e made: Id=set | RecordTypeId a mine: no parent | RecordTypeId b new: Id=set | RecordTypeId d queue: no parent | RecordTypeId e made: Id=set",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.everyField: line 90, column 1"
+    },
+    {
+      "name": "filtered",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Owner.IsActive = true -> 2 | Owner.IsActive = false -> 0 | Owner.Name = null -> 0 | Owner.Name != null -> 2 | Owner.Username = null -> 0 | Owner.LastName = 'Sbo' -> 1 | Owner.LastName != 'Sbo' -> 1 | Owner.ProfileId = null -> 1 | Owner.Type = 'User' -> 1 | Owner.Type = 'Queue' -> 1 | Owner.Id = null -> 0 | OwnerId = null -> 0 | mine by name 0",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.filtered: line 127, column 1"
+    },
+    {
+      "name": "groups",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: c=1,n=Nina Sbo | c=1,n=Sb Wf Queue | c=1,n=Sbo Made Queue | c=1,n=me | a=true,c=4 | c=2,t=Queue | c=2,t=User | c=4,d=4,l=Sbo",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.groups: line 146, column 1"
+    },
+    {
+      "name": "sorted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Owner.Name, Name -> b new,d queue,e made,a mine | Owner.Name DESC, Name -> a mine,e made,d queue,b new | Owner.IsActive, Name -> a mine,b new,d queue,e made | Owner.Type, Name -> d queue,e made,a mine,b new | Owner.LastName NULLS LAST, Name -> b new,a mine,d queue,e made",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.sorted: line 137, column 1"
+    },
+    {
+      "name": "standardQueueable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: case a mine: no parent | case b new: Id=set,IsActive=true,Name=set,Type=User,Username=set | case d queue: no parent | lead a mine: no parent | lead b new: Id=set,IsActive=true,Name=set,Type=User,Username=set | case active 1 lead active 1",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.standardQueueable: line 157, column 1"
+    },
+    {
+      "name": "together",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: all a mine: no parent | all b new: Id=set,IsActive=true,Name=set,Type=User | all d queue: no parent | all e made: Id=set,IsActive=true,Name=set,Type=Queue | id and username a mine: no parent | id and username b new: Id=set,Username=set | id and username d queue: no parent | id and username e made: Id=set,Username=set | a mine OwnerId=set Owner=null | b new OwnerId=set Owner=held | d queue OwnerId=set Owner=null | e made OwnerId=set Owner=held | through parent b new: no parent | through parent e made: no parent",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.together: line 101, column 1"
+    },
+    {
+      "name": "typeofOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: typeof user a mine: Id=set,IsActive=true,Name=set,Username=set | typeof user b new: Id=set,IsActive=true,Name=set,Username=set | typeof user d queue: no parent | typeof user e made: Id=set,Name=set | typeof group a mine: no parent | typeof group b new: Id=set,Name=set,Type=User | typeof group d queue: Id=set,Name=set,Type=Queue | typeof group e made: Id=set,Name=set,Type=Queue | else fields a mine: no parent | else fields b new: Id=set,IsActive=true | else fields d queue: Id=set,Name=set | else fields e made: Id=set,Name=set",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.typeofOwner: line 109, column 1"
+    },
+    {
+      "name": "userOnlyOwners",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: account: Id=set,IsActive=true,Name=set | contact: Id=set,IsActive=true,Name=set | opportunity: Id=set,IsActive=true,Name=set | contact account: Id=set,IsActive=true,Name=set | created by: Id=set,IsActive=true,Name=set modified by: Id=set,Name=set | own row: set true",
+      "stackTrace": "External entry point\nClass.Tst_HiddenOwner.done: line 58, column 1\nClass.Tst_HiddenOwner.userOnlyOwners: line 174, column 1"
+    }
+  ]
+}

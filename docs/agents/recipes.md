@@ -5,7 +5,7 @@ The steps and files for the changes made most often. Each recipe names every fil
 ## Every change
 
 1. **Worktree ready.** In a new worktree run `npm ci --ignore-scripts --prefer-offline && npx husky`. It takes about a second, links `@napex/*` to this worktree's own packages and sets up its git hooks, which no other command does: without them a commit and a push run no checks and say nothing. A symlink to the main checkout's `node_modules` points them at the main checkout's copy instead. Done when `npm run typecheck` passes.
-2. **Find what to record.** New behaviour has a recording, or it stops with a [Gap](#gaps) (docs/explanation/design/principles.md). `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, which tells what to probe and is not evidence. If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of the values, errors, nulls and orders the change depends on.
+2. **Find what to record.** New behaviour has a recording, or it stops with a [Gap](#gaps) (docs/explanation/design/principles.md). `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say, which tells what to probe and is not evidence. When the inputs can be listed, find the rule with [a hunt](#a-hunt). If it says the index is not built, run `npm run -s napex -- docs build` once per machine. Done when you have a list of the values, errors, nulls and orders the change depends on.
 3. **Record** every one of them. Write the change's cases (see [Cases](#cases)) and record them all in one run, since every run first connects through `sf` and deploys the classes the org does not hold yet. A run takes a free org of the pool, and waits when every one is taken. Every pool org has a managed package, Async Lib (`btcdev`), so what code sees of a package's names from outside its namespace can be recorded in any of them. A variant's case names its org with `--target-org`:
    `npm run -s napex -- conformance record <filter> <filter>...`
    A filter is a substring of the case path. Done when every case has its `*.expected.json`, and what cannot be recorded raises a Gap. The recording is the spec, error text included, and wins over the docs. When the org's behaviour looks wrong, it is still the behaviour to match.
@@ -127,6 +127,18 @@ Syntax, types and statements go through the parser, the checker and the runtime.
 2. its type rules in `packages/apex/type-checker/src/`. A compile error's text matches the recording's `compileProblem` exactly;
 3. running it in `packages/apex/interpreter/src/`, compiling in `compile/`;
 4. its coverage (docs/explanation/design/coverage.md): which of its lines count, as a `case` in `coverage/coverage-lines.ts` (the switches there are exhaustive), and a probe (`coverage/probes.ts`) where the compiled form runs each of them. `packages/apex/interpreter/src/coverage/coverage-probes.test.ts` fails on a line that counts and has no probe; add the syntax to a class of `cases/coverage/`, which also records what the org counts.
+
+## A hunt
+
+A hunt finds every difference of one area at once. The model to copy is the newest `scripts/hunt-*.ts`.
+
+1. **Map the area.** List what can be asked: every value of each input, and which inputs meet. Take the list from the org where it has one (its completions list every platform method, its describe every object and field). Docs, Java and the libraries the org is built on suggest questions; the org alone answers them. Done when the map is a list a script can walk, and what it leaves out is written down.
+2. **Generate two sets of questions**, with other types, objects or values in the second. Mix right, nearly right and wrong ones. Keep the second set closed until step 5.
+3. **Ask the org about the first set.** Compile questions go in one check-only deploy, one a method, 200 a class; [Cases](#cases) says which mistakes hide others and need a class of their own. Runtime questions go in script cases, one debug line each, with each question's exception caught so the next one runs.
+4. **Fix the rules.** Sort the differences: Napex refuses what the org accepts, Napex accepts what the org refuses, another text. Start with the first kind. Write the rule behind the largest group, measure again against the stored answers, and repeat. Done when each remaining difference has a named cause.
+5. **Open the second set** and report its score from before any fix it leads to. New kinds of difference mean the rule was too narrow: back to step 4.
+6. **Keep a thin case** of accepted and refused questions, and run [The suites](#the-suites): real code finds the valid calls a generator misses.
+7. **Report** both sets before and after in the pull request, with what is left. Each cause left over becomes an issue. Done when no valid code is refused in either set and no suite lost a test.
 
 ## The suites
 

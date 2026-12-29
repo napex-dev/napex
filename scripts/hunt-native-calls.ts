@@ -1,33 +1,15 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { builtInClasses } from '../packages/apex/classes/src/index.ts';
 import type { NativeClassDef, Registry } from '../packages/apex/model/src/index.ts';
-import { compileProblems, compileUnits, recordCompileCase } from '../packages/conformance/src/compile-case.ts';
-import { listCases } from '../packages/conformance/src/kinds.ts';
-import type { CompileRecording } from '../packages/conformance/src/recordings.ts';
-import { inPoolTurn, openPool } from '../packages/conformance/src/scratch-orgs/pool.ts';
 import { platformMethods } from '../packages/schema/src/index.ts';
+import { answersTo, classesOf, report, thinned, type Probe } from './compile-hunt.ts';
 
 const GIVEN = {
   first: ['String', 'Integer', 'Decimal', 'Boolean', 'Date', 'Datetime', 'Id', 'Blob', 'Account', 'Object', 'List<String>', 'Map<String, String>'],
   second: ['null', 'Long', 'Double', 'Time', 'SObject', 'Set<String>', 'Set<Id>', 'List<Id>', 'List<Account>', 'List<SObject>', 'Map<Id, Account>', 'Exception'],
 };
 const WRITTEN_BARE = new Set('blob boolean date datetime decimal double id integer long object string time list set map sobject'.split(' '));
-const PROBES_A_CLASS = 200;
-const ALSO = ' and ';
-const BETWEEN = '\n// next class\n';
-
-type Kind = 'agree' | 'napexMisses' | 'napexRefusesWrongly' | 'otherText';
-
-interface Probe {
-  call: string;
-  line: string;
-  org?: string;
-  napex?: string;
-  kind: Kind;
-}
-
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { types: { type: 'string', default: 'first' }, stored: { type: 'boolean' }, keep: { type: 'string' } } });
 const [folder] = positionals;
 if (!folder || !(values.types in GIVEN)) {
@@ -78,63 +60,17 @@ function probesOf(name: string, def: NativeClassDef): string[] {
   return [...probes];
 }
 
-function classesOf(prefix: string, groups: { stem: string; probes: string[] }[]): string {
-  let n = 0;
-  const units: string[] = [];
-  for (const { stem, probes } of groups)
-    for (let from = 0; from < probes.length; from += PROBES_A_CLASS) {
-      const name = `${`${prefix}_${stem.replace(/\W+/g, '_')}`.slice(0, 30).replace(/__+/g, '_').replace(/_$/, '')}_${n++}C`;
-      units.push(`public class ${name} {\n${probes.slice(from, from + PROBES_A_CLASS).map((p, i) => `  void m${i}${p}`).join('\n')}\n}`);
-    }
-  return units.join(BETWEEN);
+function callOf({ line }: Probe): string {
+  const receiver = /\{ v\./.test(line) ? /^\(([^ ]+(?:, [^ ]+>)?) v/.exec(line)![1]! : '';
+  return `${receiver} ${/\{ (.*?)\(/.exec(line)![1]!} ${line.slice(line.indexOf('{')).split(',').length}`;
 }
 
-mkdirSync(join(folder, 'compile'), { recursive: true });
-const stub = join(folder, 'compile', '001-native-calls.compile.cls');
-if (!values.stored) writeFileSync(stub, classesOf('Sb_Nc', nativeClasses().map(([name, def]) => ({ stem: writtenName(name, def), probes: probesOf(name, def) }))));
-const [hunt] = listCases(undefined, folder);
-if (!values.stored) writeFileSync(hunt!.expectedPath, JSON.stringify(await inPoolTurn(await openPool(), (org) => recordCompileCase(hunt!, org))));
-
-function messages(classes: CompileRecording['classes']): Map<string, Map<number | null, string>> {
-  return new Map(
-    classes.map((c) => {
-      const lines = new Map<number | null, string>();
-      for (const p of [...(c.problem ? [c.problem] : []), ...(c.others ?? [])]) lines.set(p.line, [...(lines.get(p.line)?.split(ALSO) ?? []), p.message].sort().join(ALSO));
-      return [c.name, lines];
-    }),
-  );
-}
-
-const org = messages((JSON.parse(readFileSync(hunt!.expectedPath, 'utf8')) as CompileRecording).classes);
-const napex = messages(compileProblems(hunt!));
-const kindOf = (o?: string, n?: string): Kind => (o === n ? 'agree' : !n ? 'napexMisses' : !o ? 'napexRefusesWrongly' : 'otherText');
-const compared = compileUnits(readFileSync(stub, 'utf8')).flatMap((unit) =>
-  unit.body.split('\n').flatMap((text, i): Probe[] => {
-    const line = /^ {2}void m\d+(\(.*)$/.exec(text)?.[1];
-    if (!line) return [];
-    const [o, n] = [org.get(unit.name)?.get(i + 1), napex.get(unit.name)?.get(i + 1)];
-    const receiver = /\{ v\./.test(line) ? /^\(([^ ]+(?:, [^ ]+>)?) v/.exec(line)![1]! : '';
-    const call = /\{ (.*?)\(/.exec(line)![1]!;
-    return [{ call: `${receiver} ${call} ${line.slice(line.indexOf('{')).split(',').length}`, line, org: o, napex: n, kind: kindOf(o, n) }];
-  }),
-);
+const groups = () => nativeClasses().map(([name, def]) => ({ stem: writtenName(name, def), probes: probesOf(name, def) }));
+const compared = await answersTo(folder, 'native-calls', () => classesOf('Sb_Nc', groups()), values.stored);
 const usable = compared.filter((p) => !/Invalid type|Type is not visible|Variable does not exist|No type arguments provided/.test(p.org ?? ''));
-const count = (kind: Kind) => usable.filter((p) => p.kind === kind).length;
-console.log(`${usable.length} calls: ${count('agree')} agree, ${count('napexMisses')} only the org refuses, ${count('napexRefusesWrongly')} only Napex refuses, ${count('otherText')} with another text`);
-writeFileSync(join(folder, 'differences.json'), JSON.stringify(usable.filter((p) => p.kind !== 'agree'), null, 1));
-
-function thinned(probes: readonly Probe[]): string[] {
-  const seen = new Map<string, number>();
-  return probes.flatMap((p) => {
-    const answer = p.org?.split(':')[0] ?? 'compiles';
-    const key = `${p.call} ${answer}`;
-    const n = (seen.get(key) ?? 0) + 1;
-    seen.set(key, n);
-    return n <= (answer.startsWith('Method does not exist') ? 2 : 1) ? [p.line] : [];
-  });
-}
+report(folder, usable);
 
 if (values.keep) {
   const prefix = values.types === 'first' ? 'Sb_Na' : 'Sb_Nb';
-  writeFileSync(values.keep, `${classesOf(prefix, [{ stem: 'Call', probes: thinned(usable.filter((p) => p.kind === 'agree')) }])}\n`);
+  writeFileSync(values.keep, `${classesOf(prefix, [{ stem: 'Call', probes: thinned(usable.filter((p) => p.kind === 'agree'), callOf, (answer) => (answer.startsWith('Method does not exist') ? 2 : 1)) }])}\n`);
 }

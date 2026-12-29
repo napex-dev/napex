@@ -336,3 +336,30 @@ describe('members out of reach (case compile/119)', () => {
     expect(problems('', `public class Paint { Integer one() { return 1; } Integer a() { return Paint.one(); } static Integer b() { return one(); } }`)).toEqual([expected, expected]);
   });
 });
+
+describe('assignments and operators (cases compile/280 to 287)', () => {
+  const classes = ['public virtual class Parent {}', 'public class Child extends Parent {}', 'public class Other {}', 'public class Sink { public static void take(Child c) {} }'];
+  const check = (script: string) => problems(script, ...classes);
+
+  it('refuses two sides with no type in common', () => {
+    expect(check(`Integer i; String s; Object o = i == s;`)).toEqual(['Comparison arguments must be compatible types: Integer, String']);
+    expect(check(`Boolean x; Integer i; String s; Object o = x ? i : s;`)).toEqual(['Incompatible types in ternary operator: String, Integer']);
+    expect(check(`Integer i; String s; Object o = i ?? s;`)).toEqual(['Incompatible types in null coalescing operator: Integer, String']);
+    expect(check(`Other a; Child c; Object o = (Child) a;`)).toEqual(['Incompatible types since an instance of Other is never an instance of Child']);
+  });
+
+  it('types a ternary and ?? as the wider side', () => {
+    expect(check(`Boolean x; Parent p; Child c; Child r = x ? c : p;`)).toEqual(['Illegal assignment from Parent to Child']);
+    expect(check(`Integer i; Long l; Integer r = i ?? l;`)).toEqual(['Illegal assignment from Long to Integer']);
+  });
+
+  it('refuses a parent where a user method takes the child', () => {
+    expect(check(`Parent p; Sink.take(p);`)).toEqual(['Method does not exist or incorrect signature: void take(Parent) from the type Sink']);
+  });
+
+  it('refuses ordering what has no order, and a condition that is no Boolean', () => {
+    expect(check(`Child c; Object o = c < c;`)).toEqual(['Inequality operator not allowed for this type: Child']);
+    expect(check(`Object o; if (o) {}`)).toEqual(['Condition expression must be of type Boolean: Object']);
+    expect(check(`Object o = 'a'++;`)).toEqual(['Expression cannot be assigned']);
+  });
+});

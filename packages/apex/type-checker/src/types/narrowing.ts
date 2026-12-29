@@ -1,8 +1,11 @@
-// Checker: assignments and returns — whether the org refuses a value for a type, with what `assignable` leaves open for overloads and native results refused for a declared value (cases compile/141, 153, 154, 157, 158, 159, 162, 200-208, 242).
+// Checker: assignments and returns — whether the org refuses a value for a type, with what `assignable` leaves open for overloads refused for a value of a known type (cases compile/141, 153, 154, 157, 158, 159, 162, 200-208, 242, 243).
 
 import type * as A from '@napex/apex-parser';
+import type { Checker } from '../checker.ts';
 import type { ClassTable, UserClass } from '../classes/classes.ts';
-import { isCollectionOrMap, isNamed, isScalar, named, refusedScalars, type Named, type StaticType } from './static-type.ts';
+import { qualifiedName } from '../classes/qualified-name.ts';
+import { kindOfValue, refusedKind } from './conversions.ts';
+import { isNamed, isScalar, named, refusedScalars, type Named, type StaticType } from './static-type.ts';
 
 interface Assignments {
   readonly types: WeakMap<A.Expr, StaticType>;
@@ -43,23 +46,20 @@ const anySObject = (t: StaticType): boolean => isNamed(t, 'SObject') && t.kind =
 const collectionOf = (t: StaticType): 'list' | 'set' | undefined =>
   t.kind === 'named' && !t.user && t.args.length === 1 ? (['list', 'set'] as const).find((c) => c === t.name.toLowerCase()) : undefined;
 
-function refusedElement(ck: Assignments, collection: 'list' | 'set', from: Named, to: Named): boolean {
+function refusedElement(ck: Checker, collection: 'list' | 'set', from: Named, to: Named): boolean {
   if (isScalar(from) && isScalar(to)) return collection === 'set' ? from.name !== to.name : refusedScalars(from, to);
   if (collection === 'set') return false;
+  if (kindOfValue(ck, from) === 'exception') return refusedKind(ck, from, to);
   if (isNamed(from, 'Object')) return isScalar(to) || !!to.sobject || anySObject(to);
   return !!from.user && !!to.user && from.user !== to.user && ck.table.isSubtype(to.user, from.user);
 }
 
-export const knowsEveryParent = (ck: Assignments, cls: UserClass): boolean => !ck.table.foreignBase(cls) && ck.table.interfacesKnown(cls);
-
-function neverNarrows(ck: Assignments, from: Named, to: Named): boolean {
+function neverNarrows(ck: Checker, from: Named, to: Named): boolean {
   if (isNamed(from, 'Object')) return !isNamed(to, 'Object');
-  if (from.user) return to.user ? !ck.table.isSubtype(from.user, to.user) && knowsEveryParent(ck, from.user) : !!to.sobject;
-  if (from.sobject) return to.sobject ? from.sobject.name !== to.sobject.name : isScalar(to) || isCollectionOrMap(to);
-  return isCollectionOrMap(from) && !!to.sobject;
+  return !(from.args.length && to.args.length) && refusedKind(ck, from, to);
 }
 
-function narrows(ck: Assignments, from: StaticType, to: StaticType): boolean {
+function narrows(ck: Checker, from: StaticType, to: StaticType): boolean {
   if (from.kind === 'named' && to.kind === 'named' && neverNarrows(ck, from, to)) return true;
   if (anySObject(from)) return to.kind === 'named' && !!to.sobject;
   const collection = collectionOf(from);
@@ -74,13 +74,17 @@ function addsToList(ck: Assignments, value: A.Expr): boolean {
   return !!target && collectionOf(target) === 'list';
 }
 
-function refusesDeclaredValue(ck: Assignments, value: A.Expr, from: StaticType, to: StaticType): boolean {
+export const trusted = (value: A.Expr): boolean =>
+  value.kind !== 'Call' || !/^query(withbinds)?$/i.test(value.name) || !value.target || !/(^|\.)database$/i.test(qualifiedName(value.target) ?? '');
+
+export const narrowsTrusted = (ck: Checker, value: A.Expr, from: StaticType, to: StaticType): boolean => to.kind === 'named' && trusted(value) && narrows(ck, from, to);
+
+function refusesDeclaredValue(ck: Checker, value: A.Expr, from: StaticType, to: StaticType): boolean {
   if (to.kind !== 'named') return false;
-  if (from.kind === 'void') return true;
-  return declaredByUser(ck, value) && narrows(ck, from, to);
+  return from.kind === 'void' || narrowsTrusted(ck, value, from, to);
 }
 
-export function refusedType(ck: Assignments, value: A.Expr, type: StaticType, to: StaticType): StaticType | undefined {
+export function refusedType(ck: Checker, value: A.Expr, type: StaticType, to: StaticType): StaticType | undefined {
   const [held, from] = besideNull(ck, value, type);
   if (from.kind === 'void' && addsToList(ck, held)) return to.kind === 'named' && !isNamed(to, 'Object') ? named('Object') : undefined;
   return ck.assignable(from, to) === 'no' || refusesDeclaredValue(ck, held, from, to) ? from : undefined;

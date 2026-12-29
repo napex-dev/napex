@@ -11,7 +11,7 @@ import {
   isPrimitive,
   refusedScalars,
   isTextOrId,
-  objectSide,
+  takesChildRecords,
   refusesTextAndId,
   named,
   areNamesakes,
@@ -22,8 +22,8 @@ import {
 } from './types/static-type.ts';
 import { checkClass, checkMethod } from './classes/declarations.ts';
 import { checkLoadedClass, type CheckCache } from './walk/cache.ts';
-import { assignExpr, block, condition } from './walk/statements.ts';
-import { missingName, targetOf, binary, castExpr, instanceOf, newExpr } from './walk/expressions.ts';
+import { assignExpr, block } from './walk/statements.ts';
+import { missingName, targetOf, binary, castExpr, conditional, instanceOf, newExpr } from './walk/expressions.ts';
 import { call } from './walk/calls.ts';
 import { unaryExpr, updateExpr } from './walk/operands.ts';
 import { constructorChain } from './types/user-overloads.ts';
@@ -283,12 +283,8 @@ export class Checker {
         return updateExpr(this, e, ctx);
       case 'Assign':
         return assignExpr(this, e, ctx);
-      case 'Conditional': {
-        condition(this, e.cond, ctx);
-        const a = this.expr(e.then, ctx);
-        const b = this.expr(e.else, ctx);
-        return sameStatic(a, b) || (isTextOrId(a) && isTextOrId(b)) ? a : (objectSide(a, b) ?? UNKNOWN);
-      }
+      case 'Conditional':
+        return conditional(this, e, ctx);
       case 'Cast':
         return castExpr(this, e, ctx);
       case 'InstanceOf':
@@ -328,7 +324,7 @@ export class Checker {
     if (from.kind === 'unknown' || to.kind === 'unknown') return 'maybe';
     if (from.kind === 'null') return to.kind === 'void' ? 'no' : 'yes';
     if (from.kind === 'void' || to.kind !== 'named') return 'maybe';
-    if (isNamed(to, 'Object')) return 'yes';
+    if (isNamed(to, 'Object') || takesChildRecords(from, to)) return 'yes';
     const constantOf = platformEnum(this, from);
     if (constantOf) {
       const target = platformEnum(this, to);

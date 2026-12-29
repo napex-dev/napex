@@ -2,10 +2,11 @@
 
 import type * as A from '@napex/apex-parser';
 import type { UserClass } from '../classes/classes.ts';
-import { UNKNOWN, bareName, formatStatic, type StaticType } from './static-type.ts';
+import { UNKNOWN, bareName, formatStatic, isNamed, type StaticType } from './static-type.ts';
 import { hasUnknown, type Candidate, type Ctx, type Checker } from '../checker.ts';
 import { argumentAssignable } from './typing.ts';
-import { chooseOverload, takenAsWritten, type Rank, type Subtype } from './overload-rules.ts';
+import { narrowsTrusted } from './narrowing.ts';
+import { chooseOverload, takenAsWritten, takesAnyArgument, type Rank, type Subtype } from './overload-rules.ts';
 import { EXCEPTION_CONSTRUCTORS, inheritsExceptionConstructors, sameParams } from '../classes/declarations.ts';
 
 const known = (t: StaticType): StaticType => (t.kind === 'void' || hasUnknown(t) ? UNKNOWN : t);
@@ -39,6 +40,12 @@ function chosenOf<C extends Overload>(ck: Checker, fits: C[], args: StaticType[]
   );
 }
 
+export function takesArgument(ck: Checker, written: A.Expr | undefined, arg: StaticType, param: StaticType): boolean {
+  if (argumentAssignable(ck, arg, param) === 'no' || (isNamed(arg, 'Decimal') && isNamed(param, 'Double'))) return false;
+  const unbound = arg.kind === 'named' && param.kind === 'named' && takesAnyArgument(arg, param);
+  return !written || unbound || !narrowsTrusted(ck, written, arg, param);
+}
+
 export function chooseAt<C extends Overload>(ck: Checker, at: A.Expr, fits: C[], args: StaticType[]): C | undefined {
   const chosen = fits.length ? chosenOf(ck, fits, args) : undefined;
   if (chosen) ck.choices.set(at, chosen.m);
@@ -46,9 +53,9 @@ export function chooseAt<C extends Overload>(ck: Checker, at: A.Expr, fits: C[],
   return chosen;
 }
 
-export function chooseConstructor(ck: Checker, cls: UserClass | undefined, args: StaticType[], at: A.Expr): boolean {
+export function chooseConstructor(ck: Checker, cls: UserClass | undefined, args: StaticType[], at: A.NewExpr | A.CtorCallExpr): boolean {
   const ctors = (cls?.decl.constructors ?? []).filter((c) => c.params.length === args.length);
-  const assignable = ctors.filter((c) => c.params.every((p, i) => argumentAssignable(ck, args[i]!, ck.resolveRef(p.type, cls)) !== 'no'));
+  const assignable = ctors.filter((c) => c.params.every((p, i) => takesArgument(ck, at.args[i], args[i]!, ck.resolveRef(p.type, cls))));
   if (!cls || !inheritsExceptionConstructors(ck, cls)) {
     chooseAt(ck, at, assignable.map((m) => ({ m, owner: cls })), args);
     return assignable.length > 0;

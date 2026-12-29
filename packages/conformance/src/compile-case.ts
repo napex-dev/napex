@@ -1,4 +1,4 @@
-// The compile kind of conformance case (`cases/compile/NNN-name.compile.cls`): classes and triggers between `// next class` lines, and for each the compile problem a check-only deploy reports, or none.
+// The compile kind of conformance case (`cases/compile/NNN-name.compile.cls`): classes and triggers between `// next class` lines, and for each the compile problem a check-only deploy reports, or none. A unit with a line `// helper` is loaded beside each unit that names it.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { ApexSyntaxError } from '@napex/apex-interpreter';
@@ -71,19 +71,32 @@ async function recordCompileCases(cases: Case[], org: ScratchOrg): Promise<Map<s
   return made;
 }
 
-function problemsOf(c: Case, unit: CompileUnit, unknown?: Knowledge): CompileProblem[] {
+const HELPER = /^\/\/ helper$/m;
+
+function namedBy(unit: CompileUnit, units: CompileUnit[]): CompileUnit[] {
+  const helpers = units.filter((u) => u !== unit && HELPER.test(u.body));
+  const found = new Set([unit]);
+  for (const from of found) for (const u of helpers) if (new RegExp(`\\b${u.name}\\b`).test(from.body)) found.add(u);
+  return [...found].slice(1);
+}
+
+function problemsOf(c: Case, unit: CompileUnit, units: CompileUnit[], unknown?: Knowledge): CompileProblem[] {
   const runtime = runtimeForCase(c, CASES_DIR, unknown);
   try {
+    for (const u of namedBy(unit, units)) runtime.loadClass(u.body, `${c.id}#${u.name}`, undefined, u.apiVersion);
     if (unit.trigger) runtime.loadTrigger(unit.body, c.id, unit.apiVersion);
     else runtime.loadClass(unit.body, c.id, undefined, unit.apiVersion);
   } catch (err) {
     if (!(err instanceof ApexSyntaxError)) throw err;
     return [{ message: err.message, line: err.errors[0]!.line }];
   }
-  return runtime.compileProblems().map(({ message, line }) => ({ message, line }));
+  return runtime.compileProblems().flatMap(({ file, message, line }) => (file.startsWith(`${c.id}#`) ? [] : [{ message, line }]));
 }
 
-export const compileProblems = (c: Case, unknown?: Knowledge): CompileRecording['classes'] => unitsOf(c).map((unit) => verdictOf(unit.name, problemsOf(c, unit, unknown)));
+export function compileProblems(c: Case, unknown?: Knowledge): CompileRecording['classes'] {
+  const units = unitsOf(c);
+  return units.map((unit) => verdictOf(unit.name, problemsOf(c, unit, units, unknown)));
+}
 
 const shown = (p: CompileProblem | null | undefined): string => (p === undefined ? 'no such class' : p ? `${JSON.stringify(p.message)} (line ${p.line})` : 'compiles');
 

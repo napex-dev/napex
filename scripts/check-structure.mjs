@@ -10,7 +10,7 @@ const VAGUE = ["utils", "helpers", "common", "shared", "core", "platform"];
 const CODE = /^packages\/(?:[^/]+\/){1,2}?(src|test|e2e|ui)\//;
 const TEST = /^packages\/(?:[^/]+\/){1,2}?(test|e2e)\/|\.test\.[cm]?[jt]sx?$/;
 const EXTENSIONS = ["", ".ts", ".tsx", ".js", ".mjs", "/index.ts", "/index.tsx", "/index.js"];
-const CHECKER_WALK = ["checker.ts", "walk/", "database/", "references/", "types/typing.ts", "types/user-overloads.ts", "classes/declarations.ts"];
+const CHECKER_WALK = ["checker.ts", "walk/", "database/", "references/", "types/typing.ts", "types/conversions.ts", "types/narrowing.ts", "types/user-overloads.ts", "classes/declarations.ts"];
 const RECURSIVE = [CHECKER_WALK.map((path) => `packages/apex/type-checker/src/${path}`), ["packages/apex/parser/src/map/"], ["packages/apex/interpreter/src/compile/"]];
 
 const root = rootOf(process.argv);

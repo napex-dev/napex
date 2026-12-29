@@ -5,7 +5,8 @@ import { formatStatic, isNamed, named, type Named, type StaticType } from '../ty
 import { findField, isPlatformEvent, type DmlOperation, type SObjectDescribe } from '@napex/apex-model';
 import type { Checker, Ctx } from '../checker.ts';
 import { declaredByUser } from '../types/narrowing.ts';
-import { queryResult, shownType } from './results.ts';
+import { queryResult } from './results.ts';
+import { shownType } from '../types/conversions.ts';
 import { sobjectDescribe } from './soql.ts';
 
 const DATABASE_OPS = new Set(['insert', 'update', 'upsert', 'delete', 'undelete']);

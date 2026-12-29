@@ -5,7 +5,7 @@ import { dateFunctionOf, type FieldDescribe } from '@napex/apex-model';
 import { isNamed, type Named, type StaticType } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { declaredByUser } from '../types/narrowing.ts';
-import { shownType } from './results.ts';
+import { shownType } from '../types/conversions.ts';
 import { columnOf, type Column } from './soql-columns.ts';
 import { field as visibleField } from './soql.ts';
 

@@ -1,10 +1,10 @@
 // Checker: what a query or search gives — the targets it is assigned to and the loop variables that iterate over it (case compile/300).
 
 import type * as A from '@napex/apex-parser';
-import { NUMERIC_RANK, UNKNOWN, bareName, formatStatic, isNamed, isScalar, named, sobjectType, type Named, type StaticType } from '../types/static-type.ts';
+import { NUMERIC_RANK, UNKNOWN, bareName, isNamed, isScalar, named, sobjectType, type Named, type StaticType } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { declaredByUser } from '../types/narrowing.ts';
-import { firstValueName } from '../walk/first-values.ts';
+import { shownType } from '../types/conversions.ts';
 import { isAggregateQuery, isCountQuery, sobjectDescribe } from './soql.ts';
 
 export function queryResult(ck: Checker, value: A.Expr): StaticType | undefined {
@@ -15,11 +15,6 @@ export function queryResult(ck: Checker, value: A.Expr): StaticType | undefined 
   const d = sobjectDescribe(ck, value.query.from);
   return d ? named('List', [sobjectType(d)]) : UNKNOWN;
 }
-
-export const shownType = (ck: Checker, t: StaticType): string => {
-  if (t.kind !== 'named') return formatStatic(t);
-  return t.args.length ? formatStatic(t).replace(/<.*>$/, `<${t.args.map((a) => shownType(ck, a)).join(',')}>`) : firstValueName(ck, t);
-};
 
 const itemOf = (t: Named, ...holders: string[]): StaticType | undefined => (t.args.length === 1 && holders.some((holder) => isNamed(t, holder)) ? t.args[0] : undefined);
 

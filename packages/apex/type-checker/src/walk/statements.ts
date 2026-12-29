@@ -1,14 +1,14 @@
 // Checker: statements — blocks, local declarations, conditions, assignments.
 
 import * as A from '@napex/apex-parser';
-import { formatStatic, isNamed, isPrimitive, type StaticType } from '../types/static-type.ts';
-import { platformEnum } from '../types/typing.ts';
+import { formatStatic, isNamed, type StaticType } from '../types/static-type.ts';
+import { shownType } from '../types/conversions.ts';
 import { refusedType } from '../types/narrowing.ts';
 import { checkDml } from '../database/dml.ts';
 import { refuseLoop, soqlAssignment } from '../database/results.ts';
 import { labelStore } from '../references/labels.ts';
-import { bitwiseType, writeable } from './expressions.ts';
-import { compoundAssign } from './operands.ts';
+import { writeable } from './expressions.ts';
+import { bitwiseExpr, compoundAssign, walked } from './operands.ts';
 import { Scope, type Ctx, Checker } from '../checker.ts';
 import { refuseReservedName } from '../classes/reserved-names.ts';
 
@@ -114,7 +114,7 @@ function returned(ck: Checker, s: Extract<A.Stmt, { kind: 'Return' }>, ctx: Ctx)
   else if (to.kind === 'void') ck.report('Void method must not return a value', s.loc);
   else {
     const from = refusedType(ck, s.value, type!, to);
-    if (from) ck.report(`Illegal conversion from ${formatStatic(from)} to ${formatStatic(to)}`, s.loc);
+    if (from) ck.report(`Illegal conversion from ${shownType(ck, from)} to ${shownType(ck, to)}`, s.loc);
     soqlAssignment(ck, s.value, to, s.loc, 'conversion');
   }
 }
@@ -130,22 +130,18 @@ function locals(ck: Checker, s: A.LocalVarDecl, ctx: Ctx) {
 }
 
 export function initialValue(ck: Checker, value: A.Expr, to: StaticType, loc: A.Loc, ctx: Ctx) {
-  valueAssignment(ck, value, ck.expr(value, ctx), to, loc);
+  storedValue(ck, value, ck.expr(value, ctx), to, loc);
   soqlAssignment(ck, value, to, loc);
 }
 
 export function condition(ck: Checker, e: A.Expr, ctx: Ctx) {
-  const t = ck.expr(e, ctx);
-  if (t.kind === 'named' && ((isPrimitive(t) && t.name !== 'Boolean') || platformEnum(ck, t))) ck.report(`Condition expression must be of type Boolean: ${t.name}`, e.loc);
+  const [t, sound] = walked(ck, () => ck.expr(e, ctx));
+  if (sound && (t.kind === 'null' || (t.kind === 'named' && !isNamed(t, 'Boolean')))) ck.report(`Condition expression must be of type Boolean: ${shownType(ck, t)}`, e.loc);
 }
 
-export function assignment(ck: Checker, from: StaticType, to: StaticType, loc: A.Loc) {
-  if (ck.assignable(from, to) === 'no') ck.report(`Illegal assignment from ${formatStatic(from)} to ${formatStatic(to)}`, loc);
-}
-
-function valueAssignment(ck: Checker, value: A.Expr, type: StaticType, to: StaticType, loc: A.Loc) {
+export function storedValue(ck: Checker, value: A.Expr, type: StaticType, to: StaticType, loc: A.Loc) {
   const from = refusedType(ck, value, type, to);
-  if (from) ck.report(`Illegal assignment from ${formatStatic(from)} to ${formatStatic(to)}`, loc);
+  if (from) ck.report(`Illegal assignment from ${shownType(ck, from)} to ${shownType(ck, to)}`, loc);
 }
 
 function runAs(ck: Checker, s: A.RunAsStmt, ctx: Ctx) {
@@ -162,14 +158,15 @@ export function assignExpr(ck: Checker, e: Extract<A.Expr, { kind: 'Assign' }>, 
   labelStore(ck, e.target, ctx);
   const arithmetic = A.arithmeticOfAssign(e.op);
   if (arithmetic) return compoundAssign(ck, e, arithmetic, to, ctx);
-  if (e.target.kind === 'Dot') writeable(ck, ck.types.get(e.target.target), e.target.name, e.target.loc, ctx);
+  const stored = e.target.kind !== 'Dot' || writeable(ck, ck.types.get(e.target.target), e.target.name, e.target.loc, ctx);
   const from = ck.expr(e.value, ctx);
+  if (!stored) return to;
   if (e.op === '=') {
-    valueAssignment(ck, e.value, from, to, e.value.loc);
+    storedValue(ck, e.value, from, to, e.value.loc);
     soqlAssignment(ck, e.value, to, e.value.loc);
   } else {
     const bit = A.bitwiseOfAssign(e.op);
-    if (bit) assignment(ck, bitwiseType(bit, to, from), to, e.value.loc);
+    if (bit) storedValue(ck, e, bitwiseExpr(ck, e.loc, true, bit, to, from), to, e.value.loc);
   }
   return to;
 }

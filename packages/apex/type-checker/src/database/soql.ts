@@ -104,6 +104,13 @@ export function sobjectDescribe(ck: Checker, name: string): SObjectDescribe | un
 
 const SCALARS = new Set(['Id', 'Date', 'Datetime', 'Time', 'Blob', 'System.Address']);
 
+function childRecords(ck: Checker, d: SObjectDescribe, name: string): StaticType | undefined {
+  const relationship = findChildRelationship(d, name);
+  if (!relationship) return undefined;
+  const child = sobjectDescribe(ck, relationship.childSObject);
+  return child ? { kind: 'named', name: 'List', args: [sobjectType(child)], childRecords: true } : UNKNOWN;
+}
+
 export function fieldType(ck: Checker, d: SObjectDescribe, name: string): StaticType | undefined {
   const f = field(ck, d, name);
   if (f) {
@@ -112,7 +119,7 @@ export function fieldType(ck: Checker, d: SObjectDescribe, name: string): Static
   }
   const found = findRelationship(d, name);
   const lookup = found?.hidden && ck.hidesFields ? undefined : found;
-  if (!lookup) return findChildRelationship(d, name) ? UNKNOWN : undefined;
+  if (!lookup) return childRecords(ck, d, name);
   const parent = sobjectDescribe(ck, relationshipType(lookup));
   return parent ? sobjectType(parent) : UNKNOWN;
 }

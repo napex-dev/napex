@@ -23,13 +23,18 @@ export interface Group {
   probes: string[];
 }
 
+const methodOf = (probe: string, i: number): string => {
+  const at = probe.indexOf('(');
+  return `${probe.slice(0, at) || 'void'} m${i}${probe.slice(at)}`;
+};
+
 export function classesOf(prefix: string, groups: Group[]): string {
   let n = 0;
   const units: string[] = [];
   for (const { stem, probes } of groups)
     for (let from = 0; from < probes.length; from += PROBES_A_CLASS) {
       const name = `${`${prefix}_${stem.replace(/\W+/g, '_')}`.slice(0, 30).replace(/__+/g, '_').replace(/_$/, '')}_${n++}C`;
-      units.push(`public class ${name} {\n${probes.slice(from, from + PROBES_A_CLASS).map((p, i) => `  void m${i}${p}`).join('\n')}\n}`);
+      units.push(`public class ${name} {\n${probes.slice(from, from + PROBES_A_CLASS).map((p, i) => `  ${methodOf(p, i)}`).join('\n')}\n}`);
     }
   return units.join(BETWEEN);
 }
@@ -56,8 +61,9 @@ export async function answersTo(folder: string, slug: string, source: () => stri
   const napex = messages(compileProblems(hunt!));
   return compileUnits(readFileSync(stub, 'utf8')).flatMap((unit) =>
     unit.body.split('\n').flatMap((text, i): Probe[] => {
-      const line = /^ {2}void m\d+(\(.*)$/.exec(text)?.[1];
-      if (!line) return [];
+      const [, returns, rest] = /^ {2}(\S+) m\d+(\(.*)$/.exec(text) ?? [];
+      if (!rest) return [];
+      const line = `${returns === 'void' ? '' : returns}${rest}`;
       const [o, n] = [org.get(unit.name)?.get(i + 1), napex.get(unit.name)?.get(i + 1)];
       return [{ line, org: o, napex: n, kind: kindOf(o, n) }];
     }),

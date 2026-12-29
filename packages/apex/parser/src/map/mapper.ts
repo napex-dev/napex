@@ -37,6 +37,10 @@ export class Mapper {
     return name;
   }
 
+  refuse(message: string, ctx: ParserRuleContext) {
+    this.refusals.push({ ...this.pos(ctx), message, org: true });
+  }
+
   pos(ctx: ParserRuleContext) {
     return { line: ctx.start.line, col: ctx.start.column + 1 };
   }

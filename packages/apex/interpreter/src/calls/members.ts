@@ -13,6 +13,7 @@ import { localsFor, nested, runFrame } from './frames.ts';
 import { pastInitializer } from '../run/past-gap.ts';
 import { staticNamesOf } from '../program/dispatch.ts';
 import { fieldKey } from '../program/declarations.ts';
+import { literal } from '../operators/literals.ts';
 
 export interface Access {
   readonly type: A.TypeRef;
@@ -114,9 +115,17 @@ function statics(rt: Run, cls: UserClass): Map<string, Value> {
   const held = new Map<string, Value>();
   rt.holdStatics(cls, held);
   for (const name of staticNamesOf(rt.program, cls)) held.set(name, null);
+  for (const [name, value] of constantTexts(cls)) held.set(name, value);
   if (cls.decl.initializers.some((i) => i.static)) nested(rt, () => (runInitializers(rt, cls, undefined), null), `Class.${cls.name}`, cls);
   return held;
 }
+
+const constantTexts = (cls: UserClass): [string, Value][] =>
+  cls.decl.fields.flatMap((f) => {
+    if (!f.modifiers.includes('static') || !f.modifiers.includes('final')) return [];
+    const init = cls.decl.initializers.find((i) => i.kind !== 'InitBlock' && i.name === f.name);
+    return init?.kind === 'FieldInit' && init.value.kind === 'Literal' && init.value.type === 'String' ? [[f.name, literal(init.value)]] : [];
+  });
 
 export function runInitializers(rt: Run, cls: UserClass, self: ApexObject | undefined): void {
   const { names, list } = rt.host.initializers(rt, cls.decl, self === undefined);

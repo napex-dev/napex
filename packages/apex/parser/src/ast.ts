@@ -67,6 +67,7 @@ export interface Accessor {
 
 export interface ConstructorDecl {
   kind: 'Constructor';
+  name: string;
   modifiers: string[];
   annotations: Annotation[];
   params: Param[];
@@ -93,6 +94,8 @@ export interface MethodDecl {
 export interface Param {
   name: string;
   type: TypeRef;
+  modifiers?: string[];
+  annotations?: Annotation[];
   loc: Loc;
 }
 
@@ -142,6 +145,8 @@ export interface LocalVarDecl {
   kind: 'LocalVar';
   type: TypeRef;
   decls: { name: string; init: Expr | null; loc: Loc }[];
+  modifiers?: string[];
+  annotations?: Annotation[];
   loc: Loc;
 }
 

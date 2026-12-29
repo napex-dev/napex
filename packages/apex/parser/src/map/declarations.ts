@@ -62,6 +62,8 @@ function mapInterfaceDecl(mp: Mapper, ctx: InterfaceDeclarationContext, mods: Mo
   const decl = mapEmptyClass(mp, 'interface', mp.declared(ctx.id()), mods, ctx);
   decl.implements = mapTypeList(mp, ctx.typeList());
   for (const m of ctx.interfaceBody().interfaceMethodDeclaration_list()) {
+    const [modifier] = m.modifier_list();
+    if (modifier) mp.refuse(`Expecting '}' but was: '${modifier.annotation() ? '@' : modifier.getText()}'`, modifier);
     decl.methods.push({
       kind: 'Method',
       name: mp.declared(m.id(), undefined, m.typeRef() ?? undefined),
@@ -178,6 +180,7 @@ function mapProperty(mp: Mapper, ctx: PropertyDeclarationContext, mods: Modifier
 function mapConstructorDecl(mp: Mapper, ctx: ConstructorDeclarationContext, mods: ModifierContext[]): A.ConstructorDecl {
   return {
     kind: 'Constructor',
+    name: ctx.qualifiedName().getText(),
     ...mapModifiers(mp, mods),
     params: mapParams(mp, ctx.formalParameters()),
     body: mapBlock(mp, ctx.block()),
@@ -187,7 +190,7 @@ function mapConstructorDecl(mp: Mapper, ctx: ConstructorDeclarationContext, mods
 
 function mapParams(mp: Mapper, ctx: FormalParametersContext): A.Param[] {
   const params = ctx.formalParameterList()?.formalParameter_list() ?? [];
-  return params.map((p) => ({ name: mp.declared(p.id(), undefined, p.typeRef()), type: mapTypeRef(mp, p.typeRef()), loc: mp.loc(p) }));
+  return params.map((p) => ({ name: mp.declared(p.id(), undefined, p.typeRef()), type: mapTypeRef(mp, p.typeRef()), ...writtenModifiers(mp, p.modifier_list()), loc: mp.loc(p) }));
 }
 
 function mapMethod(mp: Mapper, ctx: MethodDeclarationContext, mods: ModifierContext[]): A.MethodDecl {
@@ -202,6 +205,10 @@ function mapMethod(mp: Mapper, ctx: MethodDeclarationContext, mods: ModifierCont
     nameLine: mp.pos(ctx.id()).line,
     loc: mp.loc(ctx),
   };
+}
+
+export function writtenModifiers(mp: Mapper, mods: ModifierContext[]) {
+  return mods.length ? mapModifiers(mp, mods) : {};
 }
 
 function mapModifiers(mp: Mapper, mods: ModifierContext[]) {

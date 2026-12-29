@@ -1,0 +1,85 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "instanceFields",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Tst_ForwardReferenceThroughAMethod.Instances.<init>: line 65, column 1\nClass.Tst_ForwardReferenceThroughAMethod.instanceFields: line 71, column 1"
+    },
+    {
+      "name": "readscall",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardCall: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readscall: line 41, column 1"
+    },
+    {
+      "name": "readscallOld",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardCallOld: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readscallOld: line 36, column 1"
+    },
+    {
+      "name": "readsconcat",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardConcat: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsconcat: line 31, column 1"
+    },
+    {
+      "name": "readsconcatOld",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardConcatOld: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsconcatOld: line 26, column 1"
+    },
+    {
+      "name": "readsDecimal",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardDecimal: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsDecimal: line 61, column 1"
+    },
+    {
+      "name": "readsfinal",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 16",
+      "stackTrace": "Class.Tst_ForwardReferenceThroughAMethod.readsfinal: line 11, column 1"
+    },
+    {
+      "name": "readsfinalOld",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: 16",
+      "stackTrace": "Class.Tst_ForwardReferenceThroughAMethod.readsfinalOld: line 6, column 1"
+    },
+    {
+      "name": "readsLong",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardLong: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsLong: line 56, column 1"
+    },
+    {
+      "name": "readsnumber",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument cannot be null.",
+      "stackTrace": "Class.Sb_ForwardNumber: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsnumber: line 51, column 1"
+    },
+    {
+      "name": "readsnumberOld",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument cannot be null.",
+      "stackTrace": "Class.Sb_ForwardNumberOld: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsnumberOld: line 46, column 1"
+    },
+    {
+      "name": "readsplain",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardPlain: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsplain: line 21, column 1"
+    },
+    {
+      "name": "readsplainOld",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Attempt to de-reference a null object",
+      "stackTrace": "Class.Sb_ForwardPlainOld: line 2, column 1\nClass.Tst_ForwardReferenceThroughAMethod.readsplainOld: line 16, column 1"
+    }
+  ]
+}

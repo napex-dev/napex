@@ -51,15 +51,19 @@ function messages(classes: CompileRecording['classes']): Map<string, Map<number 
 
 const kindOf = (org?: string, napex?: string): Kind => (org === napex ? 'agree' : !napex ? 'napexMisses' : !org ? 'napexRefusesWrongly' : 'otherText');
 
-export async function answersTo(folder: string, slug: string, source: () => string, stored = false): Promise<Probe[]> {
+async function asked(folder: string, slug: string, source: () => string, stored: boolean) {
   mkdirSync(join(folder, 'compile'), { recursive: true });
   const stub = join(folder, 'compile', `001-${slug}.compile.cls`);
   if (!stored) writeFileSync(stub, source());
   const [hunt] = listCases(undefined, folder);
   if (!stored) writeFileSync(hunt!.expectedPath, JSON.stringify(await inPoolTurn(await openPool(), (org) => recordCompileCase(hunt!, org))));
   const org = messages((JSON.parse(readFileSync(hunt!.expectedPath, 'utf8')) as CompileRecording).classes);
-  const napex = messages(compileProblems(hunt!));
-  return compileUnits(readFileSync(stub, 'utf8')).flatMap((unit) =>
+  return { org, napex: messages(compileProblems(hunt!)), units: compileUnits(readFileSync(stub, 'utf8')) };
+}
+
+export async function answersTo(folder: string, slug: string, source: () => string, stored = false): Promise<Probe[]> {
+  const { org, napex, units } = await asked(folder, slug, source, stored);
+  return units.flatMap((unit) =>
     unit.body.split('\n').flatMap((text, i): Probe[] => {
       const [, returns, rest] = /^ {2}(\S+) m\d+(\(.*)$/.exec(text) ?? [];
       if (!rest) return [];
@@ -68,6 +72,17 @@ export async function answersTo(folder: string, slug: string, source: () => stri
       return [{ line, org: o, napex: n, kind: kindOf(o, n) }];
     }),
   );
+}
+
+export const sourceOf = (classes: readonly string[]): string => classes.join(BETWEEN);
+
+export async function classAnswersTo(folder: string, slug: string, source: () => string, stored = false): Promise<Probe[]> {
+  const { org, napex, units } = await asked(folder, slug, source, stored);
+  const all = (lines?: Map<number | null, string>) => [...(lines ?? [])].sort(([a], [b]) => (a ?? 0) - (b ?? 0)).map(([line, message]) => `${line}: ${message}`).join(ALSO) || undefined;
+  return units.map(({ name, body }) => {
+    const [o, n] = [all(org.get(name)), all(napex.get(name))];
+    return { line: body.trimEnd(), org: o, napex: n, kind: kindOf(o, n) };
+  });
 }
 
 export function report(folder: string, probes: readonly Probe[]): void {

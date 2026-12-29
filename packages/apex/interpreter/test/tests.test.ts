@@ -73,7 +73,7 @@ describe('runTests', () => {
   });
 
   it('reports a test class that extends another as a gap', () => {
-    const rt = runtimeWith(`@IsTest public virtual class Base { @IsTest static void shared() {} }`, `@IsTest class Child extends Base { @IsTest static void own() {} }`);
+    const rt = runtimeWith(`public virtual class Base {}`, `@IsTest class Child extends Base { @IsTest static void own() {} }`);
     expect(rt.runTests('Child').methods[0]!.notImplemented).toMatch(/extends another/);
   });
 

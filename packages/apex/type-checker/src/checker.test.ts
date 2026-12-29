@@ -363,3 +363,36 @@ describe('assignments and operators (cases compile/280 to 287)', () => {
     expect(check(`Object o = 'a'++;`)).toEqual(['Expression cannot be assigned']);
   });
 });
+
+describe('declarations', () => {
+  const declared = (body: string) => problems('', `public class C { ${body} }`);
+
+  it('takes a modifier once', () => {
+    expect(declared('public public void f() {}')).toContain('Duplicate modifier: public');
+  });
+
+  it('asks an override for its keyword', () => {
+    expect(declared('public virtual class B { public virtual void f() {} } public class S extends B { public void f() {} }')).toContain('Method must use the override keyword: void C.S.f()');
+  });
+
+  it('asks for every method of a platform interface', () => {
+    expect(problems('', 'public class C implements Schedulable {}')).toContain('Class C must implement the method: void System.Schedulable.execute(System.SchedulableContext)');
+  });
+
+  it('refuses a name declared twice', () => {
+    expect(declared('Integer x; Integer x;')).toContain('Duplicate field: x');
+    expect(declared('void f(Integer a) { { Integer a; } }')).toContain('Duplicate variable: a');
+    expect(declared('Integer x; static Integer x;')).toEqual([]);
+  });
+
+  it('stores into a final field only where the object is built', () => {
+    expect(declared('final Integer x; C() { x = 1; }')).toEqual([]);
+    expect(declared('final Integer x; void f() { x = 1; }')).toContain('Final members can only be assigned in their declaration, init blocks, or constructors: x');
+  });
+
+  it('follows every path to a return or a throw', () => {
+    expect(declared('Integer f() { while (true) { return 1; } }')).toContain('Missing return statement required return type: Integer');
+    expect(declared('Integer f(Boolean b) { if (b) { return 1; } else { return 2; } }')).toEqual([]);
+    expect(declared('void f() { return; f(); }')).toContain('Unreachable statement');
+  });
+});

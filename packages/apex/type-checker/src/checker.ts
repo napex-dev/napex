@@ -32,7 +32,7 @@ import { soql, sobjectDescribe } from './database/soql.ts';
 import { sosl } from './database/sosl.ts';
 import { refuseReservedName } from './classes/reserved-names.ts';
 import { refuseUntypedCollection } from './types/narrowing.ts';
-import { UNRANKED } from './classes/problem-order.ts';
+import { DECLARATION, UNRANKED } from './classes/problem-order.ts';
 import { genericFits, isInvalidType, isPrimitiveBesideException, refuseSystemName, classType, nativeNamed, genericInterfaceMismatch, qualifiedNative, enumName, platformEnum } from './types/typing.ts';
 export interface NativeSig {
   readonly params: readonly string[];
@@ -127,6 +127,10 @@ export class Scope {
     return this.vars.has(name.toLowerCase());
   }
 
+  shadows(name: string): boolean {
+    return this.has(name) || (!!this.parent && !this.parent.topLevel && this.parent.shadows(name));
+  }
+
   declare(name: string, t: StaticType) {
     this.vars.set(name.toLowerCase(), t);
   }
@@ -143,6 +147,8 @@ export interface Ctx {
   scriptBody: boolean;
   initializing?: A.Loc;
   returns?: Returns;
+  chain?: A.Expr;
+  loop?: true;
 }
 
 export type Returns = StaticType | 'constructor' | 'initializer' | 'trigger';
@@ -230,6 +236,21 @@ export class Checker {
     this.problems.push({ message, loc, rank });
   }
 
+  private structuralProblems = 0;
+
+  structural(check: () => void) {
+    const before = this.problems.length;
+    check();
+    this.structuralProblems += this.problems.length - before;
+  }
+
+  bodiesAfterDeclarations(check: () => void) {
+    const before = this.problems.length;
+    this.structuralProblems = 0;
+    check();
+    if (this.structuralProblems) this.problems.push(...this.problems.splice(before).filter((p) => p.rank === DECLARATION));
+  }
+
   rankFrom(rank: number) {
     this.rank = rank;
   }
@@ -265,12 +286,14 @@ export class Checker {
         return UNKNOWN;
       }
       case 'This':
+        if (ctx.initializing && !ctx.instance) this.report('This cannot be referenced in a static context', e.loc);
         return ctx.owner && ctx.instance ? classType(this, ctx.owner) : UNKNOWN;
       case 'Super':
         return UNKNOWN;
       case 'New':
         return newExpr(this, e, ctx);
       case 'CtorCall':
+        if (ctx.chain !== e) this.report(`Call to '${e.which}()' must be the first statement in a constructor method`, e.loc);
         constructorChain(this, e, e.args.map((a) => this.expr(a, ctx)), ctx);
         return VOID;
       case 'Call':

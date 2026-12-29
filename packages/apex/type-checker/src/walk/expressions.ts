@@ -53,8 +53,9 @@ export function checkUnreachableField(ck: Checker, e: A.Expr, left: Target, ctx:
   if (!mayBeNamespace && !ck.orgTypes.mayBeType(e.name)) missingName(ck, e.name, e.loc, ctx);
 }
 
-function forwardReference(name: string, ctx: Ctx): A.FieldDecl | undefined {
-  const field = ctx.initializing && ctx.owner?.fields.get(name.toLowerCase());
+function forwardReference(name: string, ctx: Ctx): A.FieldDecl | A.PropertyDecl | undefined {
+  const key = name.toLowerCase();
+  const field = ctx.initializing && (ctx.owner?.fields.get(key) ?? ctx.owner?.properties.get(key));
   if (!field || ctx.scope.lookup(name)) return undefined;
   const [from, to] = [ctx.initializing!, field.loc];
   return to.line > from.line || (to.line === from.line && to.col >= from.col) ? field : undefined;

@@ -24,7 +24,7 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     const args = e.args.map((a) => ck.expr(a, ctx));
     return superCall(ck, e, args, ctx);
   }
-  const target = e.target ? targetOf(ck, e.target, ctx) : undefined;
+  const target = e.target ? targetOf(ck, e.target, e.target.kind === 'Name' ? { ...ctx, initializing: undefined } : ctx) : undefined;
   const args = e.args.map((a) => ck.expr(a, ctx));
   if (target) checkSplitAfterType(ck, e, target, ctx);
   if (target) checkUnreachableField(ck, e.target!, target, ctx);

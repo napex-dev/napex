@@ -91,7 +91,8 @@ export function constructorChain(ck: Checker, e: A.CtorCallExpr, args: StaticTyp
   const owner = ctx.owner;
   if (e.which === 'super' && owner && extendsException(ck, owner)) return refuseHiddenConstructor(ck, args, e.loc);
   const target = e.which === 'this' ? owner : owner && ck.table.superOf(owner);
-  if (!chooseConstructor(ck, target, args, e) && target && inheritsExceptionConstructors(ck, target)) {
+  if (e.which === 'super' && owner && !target && !ck.table.foreignBase(owner)) return ck.report(`No super type defined: ${owner.name}`, e.loc);
+  if (!chooseConstructor(ck, target, args, e) && target && (inheritsExceptionConstructors(ck, target) || args.length || target.decl.constructors.length)) {
     ck.report(`No constructor defined: void <init>(${args.map(formatStatic).join(', ')})`, e.loc);
   }
 }

@@ -14,6 +14,7 @@ Reordering evaluation for performance changes results.
 
 ## In the code
 
+- `packages/apex/interpreter/src/calls/members.ts`, `constantTexts`: case tests/Tst_ForwardReferenceThroughAMethod. The org holds a `static final` String literal before any static initializer of the class runs, so a field above it reads it. A field that is not final, a concatenation, a call, a number and an instance field are still null there.
 - `packages/apex/interpreter/src/compile/compile-assign.ts`, `NamedTarget.through`: The class whose name qualifies the member: it is readied before the value is evaluated.
 - `packages/apex/interpreter/src/compile/compile-assign.ts`, `assignMember`: `value.name = x`, remembering the last class or object written to. The value left of the dot is evaluated, and refused when null, before `x`.
 - `packages/apex/interpreter/src/compile/compile-new.ts`, `onSObject`: `new Account(Name = 'x', ...)`: fields are set in the order written (case sobjects/001).

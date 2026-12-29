@@ -93,7 +93,8 @@ describe('runtime', () => {
     rt.loadClass(`public virtual class CycA extends CycB {}`, 'CycA.cls');
     rt.loadClass(`public virtual class CycB extends CycA {}`, 'CycB.cls');
     const r = rt.runAnonymous(`System.debug(new CycA());`);
-    expect(r.notImplemented).toMatch(/cyclic inheritance/);
+    expect(r.compiled).toBe(false);
+    expect(r.compileProblem).toMatch(/Circular definition/);
   });
 
   it('finds an overload declared in a superclass when the subclass has another', () => {

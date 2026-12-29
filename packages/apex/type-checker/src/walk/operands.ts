@@ -1,7 +1,7 @@
 // Checker: operands — what an operator refuses of the types beside it (cases compile/210-215, 220-226, 240, 246, 247, 248).
 
 import * as A from '@napex/apex-parser';
-import { bareName, isNamed, isTextAndId, named, numericRank, NUMERIC_RANK, sameStatic, UNKNOWN, type Named, type StaticType } from '../types/static-type.ts';
+import { bareName, isNamed, isTextAndId, named, numericRank, NUMERIC_RANK, sameStatic, takesChildRecords, UNKNOWN, type Named, type StaticType } from '../types/static-type.ts';
 import { hasUnknown, type Ctx, type Checker } from '../checker.ts';
 import { genericFits, isPrimitiveBesideException, isPrimitiveOrScalar, isSObjectList, isScriptOfSource, narrowsElements, unrelatedCollections } from '../types/typing.ts';
 import { kindOfValue, mayBeInterface, shownType } from '../types/conversions.ts';
@@ -89,6 +89,7 @@ export function instanceOfVerdict(ck: Checker, value: A.Expr, from: StaticType, 
   if (from.kind === 'null') return isSObjectList(to) ? 'never' : 'always';
   if (from.kind !== 'named' || hasUnknown(from)) return undefined;
   if (isScriptOfSource(ck, from, to)) return 'always';
+  if (takesChildRecords(from, to)) return 'never';
   if (isSObjectList(from)) {
     if (!to.user && (isObject(to) || (to.args[0] && isNamed(to, 'List') && isObject(to.args[0])))) return 'never';
     if (isNamed(to, 'Iterable') || sameStatic(from, to) || narrowsElements(from, to)) return undefined;

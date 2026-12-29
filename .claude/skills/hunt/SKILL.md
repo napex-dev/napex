@@ -39,7 +39,7 @@ A template with **always the same answer** is usually broken Apex: read the mess
 
 ## 3. Read the rule
 
-`npm run hunt -- rule <topic>` prints what the org answers for every combination, joined where the answers are equal. State the rule in one to five sentences that explain **every line**. A line it does not explain is a slot you have not mapped: go back to step 1 with it.
+`npm run hunt -- rule <topic>` prints what the org answers for every combination, joined where the answers are equal. When that is long, `npm run hunt -- accepts <topic>` prints only what the org takes, as one table for each template. State the rule in one to five sentences that explain **every line**. A line it does not explain is a slot you have not mapped: go back to step 1 with it.
 
 Then `npm run hunt -- score <topic>` shows where Napex differs. No differences means there is nothing to build: go to step 5.
 

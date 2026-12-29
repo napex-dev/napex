@@ -835,7 +835,7 @@ for (const generate of GENERATORS) {
 }
 
 const seen = new Set<string>();
-const probes = units.filter((u) => !values.only || values.only.split(',').includes(u.family)).filter((u) => {
+const probes = units.filter((u) => (values.only ? values.only.split(',').includes(u.family) : !['stores', 'returns', 'third'].includes(u.family))).filter((u) => {
   const key = `${u.apiVersion ?? ''}\n${u.source}`;
   return !seen.has(key) && seen.add(key);
 });

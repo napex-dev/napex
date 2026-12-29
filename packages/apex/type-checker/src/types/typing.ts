@@ -137,7 +137,13 @@ function implemented(ck: Checker, cls: UserClass, to: Named): StaticType[] | und
   return undefined;
 }
 
-function elementFits(ck: Checker, from: StaticType, to: StaticType, inList: boolean): boolean | undefined {
+export function comparedType(ck: Checker, comparator: Named): StaticType | undefined {
+  if (!comparator.user) return kindOf(comparator) === 'comparator' ? comparator.args[0] : undefined;
+  const written = (name: string) => implemented(ck, comparator.user!, named(name, [UNKNOWN]) as Named);
+  return (written('Comparator') ?? written('System.Comparator'))?.[0];
+}
+
+export function elementFits(ck: Checker, from: StaticType, to: StaticType, inList: boolean): boolean | undefined {
   if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
   if (isObject(to) || sameStatic(from, to)) return true;
   if (kindOf(from) || kindOf(to)) {
@@ -176,7 +182,6 @@ export function genericFits(ck: Checker, from: StaticType, to: StaticType): bool
   if (!source) return undefined;
   if (sameStatic(from, to)) return true;
   if (source !== target) {
-    if (source === 'comparator' || target === 'comparator') return source === 'list' ? false : undefined;
     return target === 'iterable' && (source === 'list' || source === 'set') ? elementFits(ck, from.args[0]!, to.args[0]!, false) : false;
   }
   if (source === 'list') return elementFits(ck, from.args[0]!, to.args[0]!, true);

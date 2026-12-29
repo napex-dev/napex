@@ -4,8 +4,8 @@ import type * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, isPrimitive, named, refusedScalars, sameStatic, bareName, type Named, type StaticType } from '../types/static-type.ts';
 import { mostSpecific } from '../types/overload-rules.ts';
 import { type NativeSig, type NativeTypeInfo, Checker, hasUnknown } from '../checker.ts';
-import { isInterfaceValue, refusedKind } from '../types/conversions.ts';
-import { fullNativeName, genericFits, parseSig } from '../types/typing.ts';
+import { isInterfaceValue, refusedKind, shownType } from '../types/conversions.ts';
+import { comparedType, elementFits, fullNativeName, genericFits, parseSig } from '../types/typing.ts';
 
 const UNLISTED: Record<string, string[][]> = {
   'database.convertlead': [['Database.LeadConvert', 'Object']],
@@ -49,7 +49,6 @@ const NULL_AMBIGUOUS: Record<string, number> = {
 const SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob']);
 const COLLECTIONS = new Set(['list', 'set', 'map']);
 const ITERATES = new Set(['iterable', 'iterator']);
-const ANY_COMPARATOR = /^comparator<t>$/i;
 const QUALIFIED: Record<string, string> = { type: 'System.Type', sobjecttype: 'Schema.SObjectType', sobjectfield: 'Schema.SObjectField' };
 const SHOWN: Record<string, string> = { ...QUALIFIED, iterable: 'System.Iterable', iterator: 'System.Iterator', dmloptions: 'Database.DMLOptions' };
 
@@ -96,7 +95,7 @@ function takesCollection(ck: Checker, from: Named, to: Named): boolean {
   const [a, b] = [platform(from), platform(to)];
   if (from.user && !to.args.length) return !refusedKind(ck, from, to);
   const generic = !!to.args.length && (COLLECTIONS.has(b) || ITERATES.has(b)) && (!!from.user || (!!from.args.length && (COLLECTIONS.has(a) || ITERATES.has(a))));
-  return generic ? genericFits(ck, from, to) !== false : a === b || (b === 'iterable' && a !== 'map');
+  return generic ? genericFits(ck, from, to) !== false : a === b || (b === 'iterable' && (a === 'list' || a === 'set'));
 }
 
 const LOWERED = new Set(['cache', 'compression', 'dom', 'eventbus', 'formulaeval']);
@@ -145,6 +144,15 @@ function refusesBulk(c: Call, sigs: readonly Pick<NativeSig, 'params'>[], missin
   return !taken && missing();
 }
 
+function refusesSort(c: Call): boolean | undefined {
+  const [element] = c.receiver.args;
+  const [arg] = c.args;
+  if (platform(c.receiver) !== 'list' || c.at.name.toLowerCase() !== 'sort' || c.args.length !== 1 || arg?.kind !== 'named') return undefined;
+  const compared = comparedType(c.ck, arg);
+  if (!compared || !element) return undefined;
+  return elementFits(c.ck, element, compared, false) === false && refuse(c, `Incompatible Comparator argument type: ${shownType(c.ck, compared)}, for collection: ${shownType(c.ck, c.receiver)}`);
+}
+
 const plainName = (type: string): string => type.toLowerCase().replace(/\bsystem\./g, '').replace(/\s/g, '');
 const sameParams = (a: readonly string[], b: readonly string[]): boolean => a.every((p, i) => plainName(p) === plainName(b[i]!));
 
@@ -183,8 +191,10 @@ export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: r
   const sigs = overloads(c, native, built);
   const bulk = refusesBulk(c, sigs, missing);
   if (bulk !== undefined) return bulk;
+  const sorted = refusesSort(c);
+  if (sorted !== undefined) return sorted;
   const bind = (v: string) => c.receiver.args[native.typeParams.indexOf(v)];
-  const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, ANY_COMPARATOR.test(p) ? 'Comparator' : p, bind))]));
+  const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, p, bind))]));
   const fits = sigs.filter((s) => params.get(s)!.every((p, i) => argumentFits(ck, args[i]!, p) && !(c.isStatic && narrowsDecimal(args[i]!, p))));
   const hidden = HIDDEN[`${cls}.${method}`];
   const unseen = hidden && takes(c, hidden.params) && !args.some((a, i) => narrowsDecimal(a, parseSig(ck, hidden.params[i]!, bind))) ? { params: hidden.params } : undefined;

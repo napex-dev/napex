@@ -398,6 +398,16 @@ describe('a collection where another is wanted (hunt collection-types)', () => {
     expect(checker(`Comparable a; Queueable b = a;`)).toEqual(['Illegal assignment from System.Comparable to System.Queueable']);
   });
 
+  it('sorts a list by a Comparator of a type its elements fit', () => {
+    const comparator = { ...list, name: 'Comparator', namespace: 'System' };
+    const sort = { params: ['Comparator<T>'], returns: 'void', isStatic: false };
+    const known = [{ ...list, instance: new Map([['sort', [sort]]]), typeParams: ['T'] }, comparator];
+    const natives: NativeTypes = { ...noNatives, findClass: (n) => known.find((k) => k.name.toLowerCase() === n.toLowerCase()) ?? noNatives.findClass(n), lineage: (c) => (c ? [c] : []), typeNames: (c) => new Set([c!.name.toLowerCase()]) };
+    const checker = (script: string) => new Checker(new Map(), natives).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
+    expect(checker(`List<String> a; Comparator<Id> c; a.sort(c);`)).toEqual([]);
+    expect(checker(`List<Object> a; Comparator<String> c; a.sort(c);`)).toEqual(['Incompatible Comparator argument type: String, for collection: List<Object>']);
+  });
+
   it('takes only the same key type from Map to Map', () => {
     expect(check(`Map<Child, String> a; Map<Parent, String> b = a;`)).toEqual(['Illegal assignment from Map<Child,String> to Map<Parent,String>']);
   });

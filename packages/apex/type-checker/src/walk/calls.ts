@@ -84,7 +84,6 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     return nativeCall(ck, target.native.statics, e.name, args, []) ?? UNKNOWN;
   }
   if ('foreign' in target) return settingInstance(ck, e) ?? UNKNOWN;
-  comparatorMismatch(ck, target.type, e, args);
   return instanceCall(ck, target.type, e.name, args, missing, e);
 }
 
@@ -130,24 +129,6 @@ function settingInstance(ck: Checker, e: A.CallExpr): StaticType | undefined {
   const d = sobjectDescribe(ck, e.target.name);
   return d?.customSetting ? sobjectType(d) : undefined;
 }
-
-function comparatorMismatch(ck: Checker, receiver: StaticType, e: A.CallExpr, args: StaticType[]): void {
-  const list = receiver.kind === 'named' && !receiver.user && receiver.name.toLowerCase() === 'list' ? receiver.args[0] : undefined;
-  const arg = args[0];
-  if (e.name.toLowerCase() !== 'sort' || args.length !== 1 || list?.kind !== 'named' || arg?.kind !== 'named') return;
-  let compares: string | undefined;
-  if (arg.user) {
-    const implemented = arg.user.decl.implements.find((t) => /^(system\.)?comparator$/i.test(t.name));
-    compares = implemented?.args[0]?.name;
-  } else if (/^(system\.)?comparator$/i.test(arg.name) && arg.args[0]?.kind === 'named') compares = arg.args[0].name;
-  if (!compares) return;
-  const [elem, cmp] = [list.name.toLowerCase(), compares.toLowerCase()];
-  if (cmp === elem || cmp === 'object') return;
-  if (!(PRIMITIVE_NAMES.has(elem) || PRIMITIVE_NAMES.has(cmp))) return;
-  ck.report(`Incompatible Comparator argument type: ${compares}, for collection: List<${list.name}>`, e.loc);
-}
-
-const PRIMITIVE_NAMES = new Set(['integer', 'long', 'decimal', 'double', 'string', 'boolean']);
 
 function instanceCall(ck: Checker, t: StaticType, name: string, args: StaticType[], missing: (type: string) => void, at?: A.CallExpr): StaticType {
   if (t.kind !== 'named') return UNKNOWN;

@@ -8,6 +8,9 @@ interface PlatformInterface {
 }
 
 const INTERFACES: [string, ...string[]][] = [
+  ['Database.Stateful'],
+  ['Database.AllowsCallouts'],
+  ['Database.RaisesPlatformEvents'],
   ['System.Schedulable', 'void execute(System.SchedulableContext)'],
   ['System.Queueable', 'void execute(System.QueueableContext)'],
   ['System.QueueableContext', 'Id getJobId()'],

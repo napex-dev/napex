@@ -1,6 +1,7 @@
 // Object and field permissions: who may read, create, edit and delete an object and read or edit a field, from what the held sets grant (docs/explanation/design/access.md, cases tests/Tst_FieldAccess, Tst_UserModeAccess).
 
 import { customFieldTakesPermissions } from './permissionable-fields.ts';
+import { isPackageField } from './package-grants.ts';
 import { NotImplementedError, relationshipType, type FieldDescribe, type SObjectDescribe, type SourceLoc } from '@napex/apex-model';
 import { strictMode, systemMode } from '../access-mode.ts';
 import { BUILT_IN_OBJECTS, OPENED_BY, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
@@ -19,6 +20,7 @@ interface SetGrants {
 interface Index {
   sets: Map<string, SetGrants>;
   permissioned: Set<string>;
+  listing: Set<string>;
 }
 function indexOf(run: OrgRun): Index {
   const rows = [rowsNamed(run, 'FieldPermissions'), rowsNamed(run, 'ObjectPermissions'), rowsNamed(run, 'PermissionSet')] as const;
@@ -28,11 +30,13 @@ function indexOf(run: OrgRun): Index {
   const sets = new Map<string, SetGrants>();
   const grantsOf = (id: string): SetGrants => sets.get(id) ?? (sets.set(id, { objects: new Map(), fields: new Map() }), sets.get(id)!);
   const permissioned = new Set<string>();
+  const listing = new Set<string>();
   const listedOnly = new Set(permissionSets.filter((s) => flag(s, 'IsOwnedByProfile') && !flag(s, 'IsCustom') && text(s, 'Description') !== SOURCE_PROFILE).map((s) => s.id));
   for (const r of objects) {
     const parent = text(r, 'ParentId');
     const object = text(r, 'SobjectType');
     if (!parent || !object || listedOnly.has(parent)) continue;
+    listing.add(parent);
     grantsOf(parent).objects.set(object.toLowerCase(), {
       read: flag(r, 'PermissionsRead'),
       create: flag(r, 'PermissionsCreate'),
@@ -47,9 +51,11 @@ function indexOf(run: OrgRun): Index {
     const field = text(r, 'Field');
     if (!parent || !field) continue;
     grantsOf(parent).fields.set(field.toLowerCase(), { read: flag(r, 'PermissionsRead'), edit: flag(r, 'PermissionsEdit') });
+    if (isPackageField(field)) continue;
+    listing.add(parent);
     permissioned.add(field.toLowerCase());
   }
-  const index = { sets, permissioned };
+  const index = { sets, permissioned, listing };
   MADE.set(fieldRows, { objects, permissionSets, index });
   return index;
 }
@@ -93,17 +99,24 @@ export interface Restriction {
   modifyAll: boolean;
   admin: boolean;
   builtIn: BuiltInProfile | null;
+  packageFieldsOnly?: true;
 }
 
 export function restrictionOf(run: OrgRun, held: Held): Restriction | null {
   const { profile } = held;
   if (!profile) return null;
   const admin = profile.name === 'System Administrator';
-  const own = rowsNamed(run, 'PermissionSet').find((s) => text(s, 'ProfileId') === profile.id && ((admin && text(s, 'Description') !== BUILT_IN_PROFILE_SET) || text(s, 'Description') === SOURCE_PROFILE || indexOf(run).sets.has(s.id)));
+  const own = rowsNamed(run, 'PermissionSet').find((s) => text(s, 'ProfileId') === profile.id && ((admin && text(s, 'Description') !== BUILT_IN_PROFILE_SET) || text(s, 'Description') === SOURCE_PROFILE || indexOf(run).listing.has(s.id)));
   const builtIn = own || admin ? null : builtInProfile(profile.name);
   if (!own && !admin && !builtIn) return null;
-  if (admin && !own) return null;
+  if (admin && !own) return ofPackageFields(run, held);
   return { held, modifyAll: held.rows.some((s) => flag(s, 'PermissionsModifyAllData')), admin, builtIn };
+}
+
+function ofPackageFields(run: OrgRun, held: Held): Restriction | null {
+  const { sets } = indexOf(run);
+  const installed = held.rows.some((s) => flag(s, 'IsOwnedByProfile') && [...(sets.get(s.id)?.fields.keys() ?? [])].some(isPackageField));
+  return installed ? { held, modifyAll: held.rows.some((s) => flag(s, 'PermissionsModifyAllData')), admin: true, builtIn: null, packageFieldsOnly: true } : null;
 }
 
 export function recordGrants(run: OrgRun, d: SObjectDescribe, held: Held): { viewAll: boolean; modifyAll: boolean } {
@@ -202,6 +215,9 @@ export function canField(run: OrgRun, loc: SourceLoc, restriction: () => Restric
   if (systemMode(run)) return true;
   const mine = restriction();
   if (mine?.admin && (!/__c$/i.test(f.name) || !(explicit || strictMode(run)))) return true;
+  const packaged = isPackageField(`${d.name}.${f.name}`);
+  if (mine?.packageFieldsOnly && !packaged) return true;
+  if (mine && packaged && !canObject(run, loc, restriction, d, 'read')) return false;
   const lookup = mine && NO_ACCESS_PROFILES.test(mine.held.profile?.name ?? '') ? standardLookup(run, loc, restriction, d, f, op) : undefined;
   if (lookup === 'closed') return false;
   if (lookup === 'granted') return granted(run, mine!, d, f, op);
@@ -211,7 +227,14 @@ export function canField(run: OrgRun, loc: SourceLoc, restriction: () => Restric
   }
   if (!permissionable(run, d, f, mine)) return !checked(d, builtIn) || (op === 'read' ? canObject(run, loc, restriction, d, 'read') : canObject(run, loc, restriction, d, 'create') || canObject(run, loc, restriction, d, 'edit'));
 
+  if (mine && f.autoNumber && unrecordedInstallGrant(run, mine, d, f)) throw new NotImplementedError(`the field permissions an install grants on the packaged auto number ${d.name}.${f.name}`, loc);
   return !mine || granted(run, mine, d, f, op);
+}
+
+function unrecordedInstallGrant(run: OrgRun, mine: Restriction, d: SObjectDescribe, f: FieldDescribe): boolean {
+  const field = `${d.name}.${f.name}`;
+  if (!isPackageField(field) || (d.ownNamespace && f.name.toLowerCase().startsWith(`${d.ownNamespace}__`.toLowerCase()))) return false;
+  return !mine.held.routes.some((route) => indexOf(run).sets.get(route.id)?.fields.has(field.toLowerCase()));
 }
 
 function standardLookup(run: OrgRun, loc: SourceLoc, restriction: () => Restriction | null, d: SObjectDescribe, f: FieldDescribe, op: FieldOp): 'closed' | 'granted' | undefined {

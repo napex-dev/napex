@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Installment_Period__c | System Administrator | npe03__Recurring_Donation__c true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Installment_Period__c | Standard User | npe03__Recurring_Donation__c true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Installment_Period__c | Minimum Access - Salesforce | npe03__Recurring_Donation__c true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Installment_Period__c every profile false no profile false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Total__c | System Administrator | npe03__Recurring_Donation__c true false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Total__c | Standard User | npe03__Recurring_Donation__c true false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Total__c | Minimum Access - Salesforce | npe03__Recurring_Donation__c true false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "npe03__Recurring_Donation__c.npe03__Total__c every profile false no profile false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe01__OppPayment__c.npe01__Opportunity__c | System Administrator | null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe01__OppPayment__c.npe01__Opportunity__c | Standard User | null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe01__OppPayment__c.npe01__Opportunity__c | Minimum Access - Salesforce | null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "npe01__OppPayment__c.npe01__Opportunity__c every profile false no profile true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Contact.npe01__Private__c | System Administrator | Contact true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Contact.npe01__Private__c | Standard User | Contact true true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Contact.npe01__Private__c | Minimum Access - Salesforce | Contact true true"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Contact.npe01__Private__c every profile false no profile false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Opportunity.npe01__Payments_Made__c | System Administrator | Opportunity true false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Opportunity.npe01__Payments_Made__c | Standard User | Opportunity true false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Opportunity.npe01__Payments_Made__c | Minimum Access - Salesforce | Opportunity true false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Opportunity.npe01__Payments_Made__c every profile false no profile false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe01__Contacts_And_Orgs_Settings__c.npe01__DISABLE_IndividualAccounts_trigger__c | System Administrator | null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe01__Contacts_And_Orgs_Settings__c.npe01__DISABLE_IndividualAccounts_trigger__c | Standard User | null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "npe01__Contacts_And_Orgs_Settings__c.npe01__DISABLE_IndividualAccounts_trigger__c | Minimum Access - Salesforce | null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "npe01__Contacts_And_Orgs_Settings__c.npe01__DISABLE_IndividualAccounts_trigger__c every profile false no profile true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Contract Manager 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Marketing User 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Solution Manager 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Standard Platform User 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Identity User 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Minimum Access - API Only Integrations 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Chatter Free User 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Chatter External User 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Customer Community User 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Customer Community Plus User 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Partner Community User 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Authenticated Website 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Work.com Only User 0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Force.com - Free User 0"
+    }
+  ],
+  "exception": null
+}

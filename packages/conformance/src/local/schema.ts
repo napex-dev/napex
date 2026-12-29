@@ -7,7 +7,8 @@ import { SchemaStore, diskTree, openStandardSchema, rulesOnDescribe, type Schema
 import type { CustomMetadataRecord, OrgSchema, SObjectDescribe, SObjectLookup, SeedRecord } from '@napex/apex-model';
 import { builtInObjectPermissions, projectSchema, setupRecords, variantRecordTypes, withRunningUser } from '@napex/project';
 import { RUNNING_USER_ID, readSetupRecords } from '@napex/org/records';
-import { variantNamespace } from '../scratch-orgs/variants.ts';
+import { packageFieldGrants, takesPackageGrants, type FieldGrant } from '@napex/org/access';
+import { variantInstall, variantNamespace } from '../scratch-orgs/variants.ts';
 
 export const CONFORMANCE_API_VERSION = '68.0';
 
@@ -44,10 +45,16 @@ export const RUNNING_USER_SETS = [
   'Sb_UiData',
 ];
 
+function packageFolders(variant: string): SourceFolder[] {
+  if (!variantInstall(variant)) return [];
+  const dir = join(VARIANT_SOURCE_DIR, 'packaged');
+  return readdirSync(dir).map((namespace) => ({ tree: diskTree(join(dir, namespace)), namespace }));
+}
+
 function sourceFolders(variant: string): SourceFolder[] {
   const own = join(VARIANT_SOURCE_DIR, variant);
   const namespace = variantNamespace(variant);
-  return [{ tree: diskTree(ORG_SOURCE_DIR) }, ...(existsSync(own) ? [{ tree: diskTree(own), ...(namespace && { namespace }) }] : [])];
+  return [{ tree: diskTree(ORG_SOURCE_DIR) }, ...(existsSync(own) ? [{ tree: diskTree(own), ...(namespace && { namespace }) }] : []), ...packageFolders(variant)];
 }
 
 function caseClassNames(dir: string, out: string[] = []): string[] {
@@ -85,7 +92,7 @@ function orgData(variant: string): SchemaStore {
 
 export function scratchSchema(variant: string, classesDir: string, settings: Partial<OrgSettings> = {}): { org: OrgSchema; setup: SeedRecord[] } {
   const standard = openStandardSchema(CONFORMANCE_API_VERSION, variant);
-  const { schema } = projectSchema(standard, { sourceFolders: sourceFolders(variant), classNames: caseClassNames(classesDir), settings: { ...standard.orgSettings(), ...settings }, variantRecordTypes: variantRecordTypes(variant), permissionSets: RUNNING_USER_SETS });
+  const { schema, packagedFields } = projectSchema(standard, { sourceFolders: sourceFolders(variant), classNames: caseClassNames(classesDir), settings: { ...standard.orgSettings(), ...settings }, variantRecordTypes: variantRecordTypes(variant), permissionSets: RUNNING_USER_SETS });
   const data = orgData(variant);
   const recordTypes = data.setupRecords(RUNNING_USER_ID).filter((s) => s.sobject === 'RecordType').flatMap((s) => s.rows);
   const built = new Map<string, SObjectDescribe | undefined>();
@@ -120,7 +127,8 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
   };
   const exported = data.setupRecords(RUNNING_USER_ID);
   const fromSource = withRunningUser(setupRecords(sourceFolders(variant)), RUNNING_USER_ID);
-  return { org, setup: readSetupRecords([...exported, ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), profileGrants(exported)], (n) => org.sobject(n)).records };
+  const packaged = variantInstall(variant) ? packagedFields.flatMap((p) => packageFieldGrants(p.object, p.fields)) : [];
+  return { org, setup: readSetupRecords([...exported, ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), profileGrants(exported), installGrants(exported, packaged, variantInstall(variant))], (n) => org.sobject(n)).records };
 }
 
 function withOrgRecordTypeIds(o: SObjectDescribe, rows: readonly CustomMetadataRecord[]): SObjectDescribe {
@@ -135,6 +143,16 @@ function profileGrants(exported: { sobject: string; rows: CustomMetadataRecord[]
   const sets = of('PermissionSet').filter((s) => s.IsOwnedByProfile === true && s.IsCustom === false);
   const rows = sets.flatMap((s) => builtInObjectPermissions(profiles.get(s.ProfileId) ?? '', String(s.Id))).map((r, i) => ({ Id: `110SB3${String(i + 1).padStart(9, '0')}`, ...r }));
   return { sobject: 'ObjectPermissions', rows: rows as unknown as CustomMetadataRecord[] };
+}
+
+function installGrants(exported: { sobject: string; rows: CustomMetadataRecord[] }[], grants: readonly FieldGrant[], install: 'all' | 'admins' | undefined): { sobject: string; rows: CustomMetadataRecord[] } {
+  const of = (sobject: string) => (exported.find((s) => s.sobject === sobject)?.rows ?? []) as unknown as Record<string, unknown>[];
+  const admin = of('Profile').find((p) => p.Name === 'System Administrator')?.Id;
+  const licenses = new Map(of('UserLicense').map((l) => [l.Id, String(l.Name)]));
+  const licenseOf = new Map(of('Profile').map((p) => [p.Id, licenses.get(p.UserLicenseId)]));
+  const sets = of('PermissionSet').filter((s) => s.IsOwnedByProfile === true && (install === 'admins' ? s.ProfileId === admin : takesPackageGrants(licenseOf.get(s.ProfileId))));
+  const rows = sets.flatMap((s) => grants.map((g) => ({ ParentId: s.Id, ...g }))).map((r, i) => ({ Id: `01kSB3${String(i + 1).padStart(9, '0')}`, ...r }));
+  return { sobject: 'FieldPermissions', rows: rows as unknown as CustomMetadataRecord[] };
 }
 
 function rowsOnlyInSource(fromSource: ReturnType<typeof setupRecords>): { sobject: string; rows: CustomMetadataRecord[] }[] {

@@ -3,6 +3,7 @@
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { packageFieldGrants } from '@napex/org/access';
 import { closestStandardVersion, diskTree, openStandardSchema, type SourceFolder } from '@napex/schema';
 import type { OrgSchema } from '@napex/apex-model';
 import { setParseCache } from '@napex/apex-parser';
@@ -52,7 +53,7 @@ export function openProject(folder: string, flags: ProjectFlags = {}): OpenedPro
   setParseCache(process.env.NAPEX_NO_CACHE ? undefined : folderParseCache(parseCacheDir(root)));
   const project = loadSources(config, root);
   const sourceFolders: SourceFolder[] = [...(flags.defaultDuplicateRules ? [{ tree: diskTree(DEFAULT_RULES) }] : []), ...project.sources];
-  const { schema, missingStandard, recordTypeRows, unbuiltAutomations } = projectSchema(store, {
+  const { schema, missingStandard, recordTypeRows, unbuiltAutomations, packagedFields } = projectSchema(store, {
     sourceFolders,
     ownNamespace: sfdx.namespace || undefined,
     classNames: [...project.classes.keys()],
@@ -64,7 +65,7 @@ export function openProject(folder: string, flags: ProjectFlags = {}): OpenedPro
   const classRows = apexClassRows([...new Set(project.classes.values())]);
   const classIds = new Map(classRows.map((c) => [String(c.Name).toLowerCase(), String(c.Id)]));
   const views = flowViewRows([...project.flows.values()]);
-  const setup = [...setupRecords(sourceFolders, flags, classIds), { sobject: 'RecordType', rows: recordTypeRows }, { sobject: 'ApexClass', rows: classRows }, { sobject: 'ApexTrigger', rows: apexTriggerRows(project.triggers) }, { sobject: 'FlowDefinitionView', rows: views.definitions }, { sobject: 'FlowVersionView', rows: views.versions }];
+  const setup = [...setupRecords(sourceFolders, flags, classIds, packagedFields.flatMap((p) => packageFieldGrants(p.object, p.fields))), { sobject: 'RecordType', rows: recordTypeRows }, { sobject: 'ApexClass', rows: classRows }, { sobject: 'ApexTrigger', rows: apexTriggerRows(project.triggers) }, { sobject: 'FlowDefinitionView', rows: views.definitions }, { sobject: 'FlowVersionView', rows: views.versions }];
   const user = userDefaults(flags);
   return { ...project, apiVersion: standard.apiVersion, namespace: sfdx.namespace || undefined, notes: standard.note ? [standard.note] : [], missingStandard, unbuiltAutomations, schema, setupRecords: (runningUser, organization) => withRunningUser(setup, runningUser, organization), ...(user && { user }) };
 }

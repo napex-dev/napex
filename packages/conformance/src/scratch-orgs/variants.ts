@@ -59,6 +59,11 @@ export function variantNamespace(name: string, dir = VARIANTS_DIR): string | und
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { napexNamespace?: string }).napexNamespace : undefined;
 }
 
+export function variantInstall(name: string, dir = VARIANTS_DIR): 'all' | 'admins' | undefined {
+  const file = join(dir, `${name}.scratch-def.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { napexInstall?: 'all' | 'admins' }).napexInstall : undefined;
+}
+
 function expectedSettings(header: CaseHeader, dir = VARIANTS_DIR): Partial<Record<OrgSetting, boolean>> {
   const out = { ...variantSettings(header.variant, dir) };
   for (const s of header.switched) out[s.setting] = s.value;

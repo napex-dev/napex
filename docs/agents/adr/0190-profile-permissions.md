@@ -10,10 +10,15 @@ A user is restricted only where the run knows the profile's grants: from source,
 
 ## Consequences
 
-An administrator is held to field permissions only where the org's list gives the profile a set. Changes to the grant tables need a recording, or raise a Gap.
+An administrator is held to field permissions only where the org's list gives the profile a set. A library under a namespace (`--source <namespace>=<folder>`) is taken as a package installed for all users, not for admins only: every profile whose licence such an install grants gets its field permissions (docs/explanation/design/access.md, cases packaged/001 and 002). Changes to the grant tables need a recording, or raise a Gap.
 
 ## In the code
 
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.listing`: A row on a packaged field is one an install left, so it neither makes a built-in profile one that its sets decide nor makes the object's standard fields permissionable.
+- `packages/org/src/access/permissions/package-grants.ts`, `GRANTED_LICENSES`: The licences whose profiles held a row after an install for all users (cases packaged/001). A licence not listed gets none.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `ofPackageFields`: A project's administrator has no field permissions from source, but has the rows an install left: only packaged fields go by them.
+- `packages/org/src/access/permissions/object-and-field-access.ts`, `unrecordedInstallGrant`: No recorded package has an auto number, so what an install grants on one is a Gap.
+- `packages/org/src/saving/checks/field-checks.ts`, `UNBOUNDED`: The org describes `FieldPermissions.Field` as 40 long and stores longer names (case packaged/Tst_PackageFieldAccess).
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `Index`: The grants of every permission set by Id, and the fields some set grants (the permissionable standard ones), made once per run from the rows.
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.rows`: Runs that left the seed's rows alone read the same lists (record-store.ts), and so share what is made of them.
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.listedOnly`: The rows of the org's own profiles are for queries (case soql/277): what such a profile may do is the run's built-in grants (builtin-profiles.ts).

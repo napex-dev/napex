@@ -1,7 +1,8 @@
 // Setup records of a run: the default org's built-in ones, the running user shaped by flags, and the profiles, permission sets, groups, queues, roles and email templates of source, by name (docs/explanation/design/project.md).
 
 import { childText, childrenNamed, layerFiles, layerProfiles, NAMESPACED, standardSetupRecords, type SourceFolder, type SourceKind } from '@napex/schema';
-import { addCustomPermissions, addGrants, addObjectAccess, addProfilePermissionSets, rowNamed } from './setup-permissions.ts';
+import { addCustomPermissions, addGrants, addObjectAccess, addPackageGrants, addProfilePermissionSets, rowNamed } from './setup-permissions.ts';
+import type { FieldGrant } from '@napex/org/access';
 import { addRoleHierarchy, type SourceXml } from './setup-hierarchy.ts';
 import { siteSource, type SiteSource } from './setup-sites.ts';
 import { addBuiltInUsers, addSites, ORG_ID_LOWER, type SetupBuilder } from './setup-users.ts';
@@ -71,7 +72,7 @@ const LICENSE_USER_TYPES: Record<string, string> = {
   'silver partner': 'PowerPartner',
 };
 
-export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, classIds: ReadonlyMap<string, string> = new Map()): SetupSet[] {
+export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, classIds: ReadonlyMap<string, string> = new Map(), packageGrants: readonly FieldGrant[] = []): SetupSet[] {
   const sets = new Map<string, Row[]>();
   const add = (sobject: string, row: Row) => {
     const rows = sets.get(sobject);
@@ -193,6 +194,7 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
   });
   addBuiltInUsers(builder);
   addProfilePermissionSets(builder, String(profile.Id));
+  addPackageGrants(builder, packageGrants);
   addSites(builder, sites);
   const assign = (flag: string, names: string[] | undefined, sobject: string, key: string, column: string, label: string) => {
     for (const name of names ?? []) {

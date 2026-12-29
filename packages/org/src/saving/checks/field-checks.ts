@@ -18,11 +18,13 @@ export function truncateText(s: SObjectState): void {
 
 const tooLong = (f: FieldDescribe, value: string): RowError => ({ code: 'STRING_TOO_LONG', message: `${f.label ?? f.name}: data value too large: ${value} (max length=${f.length})`, fields: [f.name] });
 
+const UNBOUNDED = new Set(['FieldPermissions.Field']);
+
 export function givenTooLong(s: SObjectState): RowError | null {
   for (const slot of s.fields.values()) {
     const f = findField(s.describe, slot.name)!;
     const v = slot.value;
-    if (v?.t !== 'String' || f.length === undefined || !TEXT.has(f.type)) continue;
+    if (v?.t !== 'String' || f.length === undefined || !TEXT.has(f.type) || UNBOUNDED.has(`${s.describe.name}.${f.name}`)) continue;
     const trimmed = v.v.trim();
     if (trimmed.length > f.length) return tooLong(f, trimmed);
   }
@@ -43,7 +45,7 @@ export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectSta
     const outside = sameNumber(given?.fields.get(slot.name.toLowerCase())?.value, v) ? null : outOfRange(org, f, v);
     if (outside) return outside;
     if (v?.t !== 'String') continue;
-    if (f.length !== undefined && TEXT.has(f.type) && v.v.length > f.length) return tooLong(f, v.v);
+    if (f.length !== undefined && TEXT.has(f.type) && v.v.length > f.length && !UNBOUNDED.has(`${s.describe.name}.${f.name}`)) return tooLong(f, v.v);
     if (f.type === 'reference' && /^[0-9A-Za-z]{18}$/.test(v.v) && !isId18(v.v)) return { code: 'MALFORMED_ID', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
     if (f.type === 'reference' && !pointsTo(org, f, v.v)) return { code: 'FIELD_INTEGRITY_EXCEPTION', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
     const missing = missingTarget(org, s, f, v.v);

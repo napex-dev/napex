@@ -207,6 +207,19 @@ A case's rules run from `main/` itself (validation rules, duplicate rules, match
 
 A UI API case (`cases/uiapi/`) with a `user` leaves an active user in the org, `sb-uiapi-<hash>-<n>@<org id>.sb`, made with `sf org create user` so that `sf` holds its sign-in on this machine. A machine without the sign-in deactivates that user and makes another, which frees its licence.
 
+## Orgs with the base packages of NPSP
+
+`packaged` (the base packages of NPSP installed for all users; cases/packaged/001, packaged/Tst_PackageFieldAccess) and `packaged-admins` (for admins only; cases/packaged/002) are variants of their own: an org holds a package once. Each is a plain Developer scratch org with nothing of `main/` deployed. `<type>` is `AllUsers` or `AdminsOnly`:
+
+```
+sf org create scratch -v <hub> -f def.json -a <alias> -y 7
+for p in 04tKW000000EntbYAC 04t4w000000gfNKAAY 04t4w000000gfNFAAY 04t4w000001A00cAAC 04t4w000000tQ1HAAU; do
+  sf package install -o <alias> -p $p -w 30 -r --no-prompt --security-type <type>
+done
+```
+
+`def.json` is `{"orgName":"Company","edition":"Developer","country":"US","language":"en_US"}`. The packages are Contacts & Organizations 3.24, Households 3.19, Recurring Donations 3.26, Relationships 3.16, Affiliations 3.14. Nonprofit Success Pack itself does not install into such an org: its field sets need an Account record type. `variant-source/packaged/<namespace>/` holds the fields the cases read, cut from the packages' public source; the local check gives the profiles their rows from them.
+
 ## Managed package
 
 Async Lib 3.2.0 (namespace `btcdev`), for the managed custom metadata cases (cases/metadata/014, 015):

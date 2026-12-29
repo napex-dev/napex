@@ -24,6 +24,7 @@ export interface ProjectSchema {
   missingStandard: string[];
   recordTypeRows: SetupSet['rows'];
   unbuiltAutomations: string[];
+  packagedFields: { object: SObjectSchema; fields: SObjectSchema['fields'] }[];
 }
 
 export function projectSchema(standard: SchemaStore, opts: SchemaOptions): ProjectSchema {
@@ -65,6 +66,20 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
       }
     }
   }
+  const packaged = new Map<string, Set<string>>();
+  for (const folder of folders) {
+    const prefix = folder.namespace && folder.namespace !== ownNamespace ? `${folder.namespace}__`.toLowerCase() : undefined;
+    if (!prefix) continue;
+    for (const o of folder.objects.values()) {
+      const names = packaged.get(o.name.toLowerCase()) ?? new Set<string>();
+      for (const f of o.fields) if (f.name.toLowerCase().startsWith(prefix)) names.add(f.name.toLowerCase());
+      if (names.size) packaged.set(o.name.toLowerCase(), names);
+    }
+  }
+  const packagedFields = [...packaged].flatMap(([key, names]) => {
+    const object = source.get(key);
+    return object ? [{ object, fields: object.fields.filter((f) => names.has(f.name.toLowerCase())) }] : [];
+  });
   const targets = orgTargets([...source.values()]);
   const standardPrefixes = standard.index.objects.flatMap((o) => (o.keyPrefix ? [o.keyPrefix] : []));
   const named = new Map(Object.entries(given).map(([n, p]) => [n.toLowerCase(), p]));
@@ -109,7 +124,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     orgSettings: () => settings,
   };
   const typed = [...new Set([...source.values()].map((o) => o.name).concat(Object.keys(variantRecordTypes)))].map((n) => sobject(n)).filter((o): o is SObjectSchema => !!o?.recordTypes);
-  return { schema, missingStandard, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
+  return { schema, missingStandard, packagedFields, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
 }
 
 function withOrgShape(o: SObjectSchema, keyPrefix: string | undefined, targets: OrgTargets, standard: boolean): SObjectSchema {

@@ -2,7 +2,7 @@
 
 import { childEntries, childText, childrenNamed, type LayeredFile, type LayeredProfile, type SourceFile, type XmlNode } from '@napex/schema';
 import type { SetupBuilder } from './setup-users.ts';
-import { BUILT_IN_PROFILE_SET, SOURCE_PROFILE } from '@napex/org/access';
+import { BUILT_IN_PROFILE_SET, type FieldGrant, SOURCE_PROFILE, takesPackageGrants } from '@napex/org/access';
 import { builtInObjectPermissions } from './builtin-object-permissions.ts';
 
 type Row = Record<string, string | number | boolean | null>;
@@ -27,6 +27,16 @@ export function addProfilePermissionSets(b: SetupBuilder, runningProfileId: stri
     });
     if (!existing) for (const row of builtInObjectPermissions(String(profile.Name), String(id))) b.add('ObjectPermissions', { Id: b.idOf('110'), ...row });
     if (profile.Id === runningProfileId) b.add('PermissionSetAssignment', { Id: b.idOf('0Pa'), PermissionSetId: id, AssigneeId: b.runningUser, IsActive: true });
+  }
+}
+
+export function addPackageGrants(b: SetupBuilder, grants: readonly FieldGrant[]): void {
+  if (!grants.length) return;
+  const listed = new Set(b.rows('FieldPermissions').map((r) => `${r.ParentId} ${r.Field}`.toLowerCase()));
+  const licenses = new Map(b.rows('UserLicense').map((l) => [l.Id, String(l.Name)]));
+  const licenseOf = new Map(b.rows('Profile').map((p) => [p.Id, licenses.get(p.UserLicenseId!)]));
+  for (const set of b.rows('PermissionSet').filter((s) => s.IsOwnedByProfile && takesPackageGrants(licenseOf.get(s.ProfileId!)))) {
+    for (const grant of grants) if (!listed.has(`${set.Id} ${grant.Field}`.toLowerCase())) b.add('FieldPermissions', { Id: b.idOf('01k'), ParentId: set.Id!, ...grant });
   }
 }
 

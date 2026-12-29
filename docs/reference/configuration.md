@@ -61,7 +61,7 @@ Roles and permission sets come from your source. `apexTestAccess` in `sfdx-proje
 
 | Flag | What it loads |
 | --- | --- |
-| `--source <namespace>=<folder>` | A library under a namespace. Repeatable |
+| `--source <namespace>=<folder>` | A library under a namespace, as a package installed for all users: every profile may read its custom fields, and edit those that are not formulas or roll-ups. Repeatable |
 | `--source =<folder>` | More of your own metadata, from outside `packageDirectories` |
 | `--package <file>` | A managed package's [signatures](../how-to/fake-a-managed-package.md). Repeatable |
 | `--fakes <dir>` | Your fakes of package classes |

@@ -12,6 +12,12 @@ A class below API version 67 runs statements with no mode in system mode, inside
 
 Modify All Data does not grant field-level security: in user mode the org refuses an administrator a custom field that no set grants. A run knows an administrator's field permissions only from an org's own list, which the conformance runs have and a project does not. A project's run therefore leaves the administrator's custom fields open. Holding every administrator to source failed 210 Nebula Logger methods that pass in an org.
 
+## A library under a namespace is a package installed for all users
+
+An install for all users leaves each profile of an internal licence (and Company Communities; not Chatter, portal, partner, guest or Work.com licences) a `FieldPermissions` row for each custom field of the package that takes field permissions: read, and edit unless the field is a formula or a roll-up. Master-detail and required fields, and the fields of custom settings and platform events, get none. Object permissions stay as they were: only the System Administrator has any. An install for admins only leaves the same rows for the System Administrator and none for the other profiles (cases `packaged/001` and `002`). Such a row does not open the object: a user who may not read the object has no access to the field, and updating a row changes what its profile's users may do, the administrator's in `runAs` (`packaged/Tst_PackageFieldAccess`).
+
+Napex takes a `--source <namespace>=<folder>` package as installed for all users: a test of a package's own fields runs as users of other profiles, which have the rows only after such an install. A profile of source that lists a field keeps what it lists. A packaged auto number is a Gap: no recorded package has one.
+
 ## One view of the running user's access
 
 Callers ask `accessView(run, caller)`: the run holds the rows and the user, the caller says which class and API version asks. `held-sets.ts` alone turns assignments into the sets a user holds. This was worked out in three places before, and they disagreed. A view lives for one operation, so an assignment made in a test counts at the next question, and a save of many records reads the rows once.

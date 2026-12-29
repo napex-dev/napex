@@ -55,7 +55,7 @@ A restricted user sees and changes a record when the first of these gives access
 5. **Implicit sharing** on a Private Account: the owner of an Opportunity, Case or Contact of it reads the Account (an `ImplicitParent` row), and the rows of the Account give their users access to its Opportunities, Cases and Contacts at the level of their Opportunity, Case and Contact columns (the owner gets its Contacts at Edit and its Opportunities and Cases at None).
 6. **Owner-based sharing rules** of source (`sharingRules/`). A criteria-based rule is read and gives nothing: in a test the org applies none.
 
-Share rows are made as the org makes them: a new record of a Private (or Read) object gets an owner row (`All`, cause `Owner`); a change of owner moves it and drops the manual rows (Apex-reason rows stay); deleting a record removes its rows and undelete brings them back. A manual share at the level of the default is refused (`FIELD_INTEGRITY_EXCEPTION`), and `All` is `INVALID_ACCESS_LEVEL`.
+Share rows are made as the org makes them: a new record of a Private (or Read) object gets an owner row (`All`, cause `Owner`); a change of owner moves it and drops the manual rows (Apex-reason rows stay), also on a custom object that is Public Read/Write inside only, which has no owner row; deleting a record removes its rows and undelete brings them back. A manual share at the level of the default is refused (`FIELD_INTEGRITY_EXCEPTION`), and `All` is `INVALID_ACCESS_LEVEL`.
 
 ### Files
 

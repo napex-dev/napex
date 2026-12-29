@@ -7,13 +7,19 @@
       "name": "openOutside",
       "outcome": "Fail",
       "message": "System.QueryException: sObject type 'Sb_Open__Share' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.",
-      "stackTrace": "Class.Tst_ReadWriteShareRows.rows: line 19, column 1\nClass.Tst_ReadWriteShareRows.run: line 42, column 1\nClass.Tst_ReadWriteShareRows.openOutside: line 65, column 1"
+      "stackTrace": "Class.Tst_ReadWriteShareRows.rows: line 19, column 1\nClass.Tst_ReadWriteShareRows.run: line 42, column 1\nClass.Tst_ReadWriteShareRows.openOutside: line 93, column 1"
     },
     {
       "name": "privateOutside",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: insert () | user Read FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Edit) (AccessLevel) | user Edit FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Edit, for organization with default level Edit) (AccessLevel) | group Read true | group All INVALID_ACCESS_LEVEL  () | owner FIELD_INTEGRITY_EXCEPTION field integrity exception: AccessLevel (trivial share level Read, for organization with default level Edit) (AccessLevel) | rows (Read/Manual/all) | owner changed () | deleted () | undeleted ()",
-      "stackTrace": "External entry point\nClass.Tst_ReadWriteShareRows.run: line 57, column 1\nClass.Tst_ReadWriteShareRows.privateOutside: line 61, column 1"
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteShareRows.run: line 57, column 1\nClass.Tst_ReadWriteShareRows.privateOutside: line 89, column 1"
+    },
+    {
+      "name": "reasonRowsAndUpdatesThatKeepTheOwner",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: insert () | rows (Edit/Sb_FiltReason__c/all, Read/Manual/all) | renamed (Edit/Sb_FiltReason__c/all, Read/Manual/all) | same owner (Edit/Sb_FiltReason__c/all, Read/Manual/all) | deleted () | undeleted (Edit/Sb_FiltReason__c/all, Read/Manual/all) | owner changed (Edit/Sb_FiltReason__c/all)",
+      "stackTrace": "External entry point\nClass.Tst_ReadWriteShareRows.reasonRowsAndUpdatesThatKeepTheOwner: line 85, column 1"
     }
   ]
 }

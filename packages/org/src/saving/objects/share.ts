@@ -1,4 +1,4 @@
-// Platform layer, family Share: the `__Share` object of a private or read only custom object, and the owner row the platform adds for each record of one (docs/explanation/design/saves.md, docs/explanation/design/access.md).
+// Platform layer, family Share: the `__Share` object of a custom object that is not Public Read/Write both inside and outside, and the owner row the platform adds for each record of one (docs/explanation/design/saves.md, docs/explanation/design/access.md).
 //
 // | Behaviour                                                                                     | Phase                    | Org setting | Case     | Documentation |
 // | --------------------------------------------------------------------------------------------- | ------------------------ | ----------- | -------- | ------------- |
@@ -12,6 +12,7 @@
 //
 // | A record of a read only custom object gets the same owner row                                 | after write              | none        | tests/Tst_ShareRows | none |
 // | A record that changes owner moves its owner row to the new owner, drops its Manual rows and keeps those of an Apex sharing reason | after write | none | tests/Tst_Sharing, tests/Tst_ShareRows | none |
+// | A record of an object that is Public Read/Write inside only gets no owner row; a change of its owner still drops its Manual rows and keeps those of an Apex sharing reason | after write | none | tests/Tst_ReadWriteShareRows | none |
 // | Deleting the record deletes its share rows, undeleting it brings them back (the Parent field cascades, as a master-detail does) | standard plan | none | tests/Tst_ShareRows | none |
 //
 // The standard objects of the conformance org have public default access and never get an owner row (tests/Tst_ShareRows: Account, Opportunity, Case, Lead). The share rows of another
@@ -31,6 +32,8 @@ const LEVELS = ['Read', 'Edit', 'All'];
 
 const isShareTable = (d: SObjectDescribe): boolean => !!d.custom && /__share$/i.test(d.name) && !!findField(d, 'ParentId') && !!findField(d, 'AccessLevel');
 const isSharedCustom = (d: SObjectDescribe): boolean => !!d.custom && /__c$/i.test(d.name) && !d.customSetting && (d.sharingModel === 'Private' || d.sharingModel === 'Read');
+
+const isSharedOutsideOnly = (d: SObjectDescribe): boolean => !!d.custom && /__c$/i.test(d.name) && !d.customSetting && d.sharingModel === 'ReadWrite' && d.externalSharingModel !== 'ReadWrite';
 
 const SHARED_ELSEWHERE = new Set(['Account', 'Contact', 'Opportunity', 'Case', 'Lead']);
 const isOtherSharedStandard = (d: SObjectDescribe): boolean => !d.custom && !SHARED_ELSEWHERE.has(d.name) && (d.sharingModel === 'Private' || d.sharingModel === 'Read') && !!findField(d, 'OwnerId');
@@ -178,6 +181,16 @@ export const share: PlatformFamily = {
       plans: {
         insert: STANDARD.after('write', addOwnerShare, { touches: ['OwnerId'] }).pinnedBy(PROBE),
         update: STANDARD.after('write', moveOwnerShare, { touches: ['OwnerId'] }).pinnedBy(PROBE),
+        delete: PLAIN,
+        undelete: PLAIN,
+      },
+    },
+    {
+      object: 'custom objects that are public read/write inside only',
+      matches: isSharedOutsideOnly,
+      plans: {
+        insert: PLAIN,
+        update: STANDARD.after('write', moveOwnerShare, { touches: ['OwnerId'] }).pinnedBy('tests/Tst_ReadWriteShareRows'),
         delete: PLAIN,
         undelete: PLAIN,
       },

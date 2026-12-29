@@ -177,7 +177,6 @@
   "tests/Tst_NamedCalloutTxn.cls": "not-implemented: not implemented: type ConnectApi.NamedCredentials (tests/Tst_NamedCalloutTxn.cls:46:9)",
   "tests/Tst_OwnFieldGrant.cls": "not-implemented: not implemented: the running user's field permissions on Sb_Parent__c.Tier__c after they changed in the same transaction or runAs block (tests/Tst_OwnFieldGrant.cls:9:37)",
   "tests/Tst_OwnFieldRevoke.cls": "not-implemented: not implemented: the running user's field permissions on Sb_Parent__c.Tier__c after they changed in the same transaction or runAs block (tests/Tst_OwnFieldRevoke.cls:7:22)",
-  "tests/Tst_ReadWriteShareRows.cls": "fail",
   "types/241-name-and-hash-of-platform-types.apex": "not-implemented: not implemented: System.hashCode of the Type SObjectType (types/241-name-and-hash-of-platform-types.apex:2:69)",
   "types/280-a-failed-cast-to-a-class-of-static-methods.apex": "not-implemented: not implemented: the message of a failed cast that names System.ApexPages (types/280-a-failed-cast-to-a-class-of-static-methods.apex:4:12)",
   "uiapi/003-refused-object.uiapi.json": "not-implemented: not implemented: the permissions of the Standard Platform User profile, which the source does not hold (<anonymous>:0:0)",

@@ -57,6 +57,34 @@ private class Tst_ReadWriteShareRows {
         Assert.fail(String.join(out, ' | '));
     }
 
+    @IsTest static void reasonRowsAndUpdatesThatKeepTheOwner() {
+        User b = mk('rwb');
+        Id grp = [SELECT Id FROM Group WHERE Type = 'Organization' LIMIT 1].Id;
+        Map<Id, String> n = new Map<Id, String>{ b.Id => 'b', grp => 'all' };
+        Sb_Filt__c r = new Sb_Filt__c(Name = 'rw');
+        insert r;
+        List<String> out = new List<String>{ 'insert ' + rows('Sb_Filt', r.Id, n) };
+        insert new List<Sb_Filt__Share>{
+            new Sb_Filt__Share(ParentId = r.Id, UserOrGroupId = grp, AccessLevel = 'Read'),
+            new Sb_Filt__Share(ParentId = r.Id, UserOrGroupId = grp, AccessLevel = 'Edit', RowCause = 'Sb_FiltReason__c')
+        };
+        out.add('rows ' + rows('Sb_Filt', r.Id, n));
+        r.Name = 'renamed';
+        update r;
+        out.add('renamed ' + rows('Sb_Filt', r.Id, n));
+        r.OwnerId = UserInfo.getUserId();
+        update r;
+        out.add('same owner ' + rows('Sb_Filt', r.Id, n));
+        delete r;
+        out.add('deleted ' + rows('Sb_Filt', r.Id, n));
+        undelete r;
+        out.add('undeleted ' + rows('Sb_Filt', r.Id, n));
+        r.OwnerId = b.Id;
+        update r;
+        out.add('owner changed ' + rows('Sb_Filt', r.Id, n));
+        Assert.fail(String.join(out, ' | '));
+    }
+
     @IsTest static void privateOutside() {
         run('Sb_Hist');
     }

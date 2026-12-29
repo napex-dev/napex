@@ -39,7 +39,7 @@ export const databaseClasses = defineNativeClasses({
         { params: ['SObject', 'Boolean'], returns: `Database.${kind}`, impl: (ctx, [v, all]) => one(ctx, v ?? null, allOrNone(all, op)) },
         { params: ['List<SObject>'], returns: `List<Database.${kind}>`, impl: (ctx, [v]) => many(ctx, v ?? null, true) },
         { params: ['List<SObject>', 'Boolean'], returns: `List<Database.${kind}>`, impl: (ctx, [v, all]) => many(ctx, v ?? null, allOrNone(all, op)) },
-        ...(op === 'delete'
+        ...(op === 'delete' || op === 'upsert'
           ? []
           : [
               { params: ['SObject', 'Database.DmlOptions'], returns: `Database.${kind}`, impl: (ctx: NativeContext, [v, o]: Value[]) => { const given = dmlOptions(o); return one(ctx, v ?? null, given.allOrNone, given.options); } },

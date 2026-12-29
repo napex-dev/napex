@@ -2,8 +2,6 @@
   "async/005-held-finalizer-context.apex": "not-implemented: not implemented: a finalizer in a component preview (async/classes/Sb_HeldParent.cls:9:9)",
   "cache/013-capacity-used.apex": "not-implemented: not implemented: getCapacity() of a Platform Cache partition holding values (cache/013-capacity-used.apex:8:41)",
   "cache/016-item-over-the-limit.apex": "not-implemented: not implemented: a Platform Cache value of about 100 KB compressed or more, which the org may refuse (cache/016-item-over-the-limit.apex:13:11)",
-  "compile/105-connectapi-output-property-types.compile.cls": "fail",
-  "compile/106-connectapi-input-property-types.compile.cls": "fail",
   "compile/107-connectapi-constructors-and-members.compile.cls": "fail",
   "compile/108-connectapi-exceptions.compile.cls": "fail",
   "compile/109-connectapi-extending-and-returning.compile.cls": "fail",

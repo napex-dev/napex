@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhatId WhatId WhatId WhatId Related To ID REFERENCE ID What order null of ActivityRecurrence2 ActivityRecurrence2 same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhatId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhatId access falsefalsefalsefalse query truetruetrue nillable true pointing true cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhatId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhatId referenceTo 94 Account,ApprovalSubmission,ApprovalSubmissionDetail,ApprovalWorkItem,ApptBundleAggrDurDnscale,ApptBundleAggrPolicy,ApptBundleConfig,ApptBundlePolicy,ApptBundlePolicySvcTerr,ApptBundlePropagatePolicy,ApptBundleRestrictPolicy,ApptBundleSortPolicy,Asset,AssetAccountParticipant,AssetContactParticipant,AssetDowntimePeriod,AssetRelationship,AssetWarranty,AssignedResource,AttributeDefinition,AttributePicklist,AttributePicklistValue,Campaign,Case,CommSubscriptionConsent,ContactRequest,Contract,ContractLineItem,CreditMemo,DevopsActivityLog,DevopsEnvDeployment,DevopsEnvDeploymentMbr,DevopsEnvironment,DevopsRequestInfo,Entitlement,Expense,ExpenseReport,ExpenseReportEntry,GeolocationBasedAction,Image,Invoice,LegalEntity,ListEmail,LiveAgentSession,LiveChatTranscript,Location,MaintenanceAsset,MaintenancePlan,OperatingHoursHoliday,Opportunity,Order,PartyConsent,PayGroup,PayPeriod,PrivacyRTBFRequest,ProcessException,Product2,ProductConsumed,ProductItem,ProductRequest,ProductRequestLineItem,ProductServiceCampaign,ProductServiceCampaignItem,ProductTransfer,ResourceAbsence,ReturnOrder,ReturnOrderLineItem,SchedulingWorkspace,SchedulingWorkspaceTerritory,ServiceAppointment,ServiceContract,ServiceCrew,ServiceCrewMember,ServiceResource,SfdcPartnerSbscrOffer,Shift,ShiftAllocationRequest,ShiftPattern,ShiftPatternEntry,Shipment,ShipmentItem,Solution,TimeSheet,TimeSheetEntry,TravelMode,WarrantyTerm,WorkOrder,WorkOrderLineItem,WorkPlan,WorkPlanSelectionRule,WorkPlanTemplate,WorkPlanTemplateEntry,WorkStep,WorkStepTemplate"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhoId WhoId WhoId WhoId Name ID REFERENCE ID Who order null of ActivityRecurrence2 ActivityRecurrence2 same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhoId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhoId access falsefalsefalsefalse query truetruetrue nillable true pointing true cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhoId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2.WhoId referenceTo 2 Contact,Lead"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhatId WhatId WhatId WhatId Related To ID REFERENCE ID What order null of ActivityRecurrence2Exception ActivityRecurrence2Exception same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhatId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhatId access falsefalsefalsefalse query truetruetrue nillable true pointing true cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhatId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhatId referenceTo 94 Account,ApprovalSubmission,ApprovalSubmissionDetail,ApprovalWorkItem,ApptBundleAggrDurDnscale,ApptBundleAggrPolicy,ApptBundleConfig,ApptBundlePolicy,ApptBundlePolicySvcTerr,ApptBundlePropagatePolicy,ApptBundleRestrictPolicy,ApptBundleSortPolicy,Asset,AssetAccountParticipant,AssetContactParticipant,AssetDowntimePeriod,AssetRelationship,AssetWarranty,AssignedResource,AttributeDefinition,AttributePicklist,AttributePicklistValue,Campaign,Case,CommSubscriptionConsent,ContactRequest,Contract,ContractLineItem,CreditMemo,DevopsActivityLog,DevopsEnvDeployment,DevopsEnvDeploymentMbr,DevopsEnvironment,DevopsRequestInfo,Entitlement,Expense,ExpenseReport,ExpenseReportEntry,GeolocationBasedAction,Image,Invoice,LegalEntity,ListEmail,LiveAgentSession,LiveChatTranscript,Location,MaintenanceAsset,MaintenancePlan,OperatingHoursHoliday,Opportunity,Order,PartyConsent,PayGroup,PayPeriod,PrivacyRTBFRequest,ProcessException,Product2,ProductConsumed,ProductItem,ProductRequest,ProductRequestLineItem,ProductServiceCampaign,ProductServiceCampaignItem,ProductTransfer,ResourceAbsence,ReturnOrder,ReturnOrderLineItem,SchedulingWorkspace,SchedulingWorkspaceTerritory,ServiceAppointment,ServiceContract,ServiceCrew,ServiceCrewMember,ServiceResource,SfdcPartnerSbscrOffer,Shift,ShiftAllocationRequest,ShiftPattern,ShiftPatternEntry,Shipment,ShipmentItem,Solution,TimeSheet,TimeSheetEntry,TravelMode,WarrantyTerm,WorkOrder,WorkOrderLineItem,WorkPlan,WorkPlanSelectionRule,WorkPlanTemplate,WorkPlanTemplateEntry,WorkStep,WorkStepTemplate"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhoId WhoId WhoId WhoId Name ID REFERENCE ID Who order null of ActivityRecurrence2Exception ActivityRecurrence2Exception same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhoId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhoId access falsefalsefalsefalse query truetruetrue nillable true pointing true cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhoId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception.WhoId referenceTo 2 Contact,Lead"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord.ParentRecordId ParentRecordId ParentRecordId ParentRecordId Parent Record ID REFERENCE ID ParentRecord order null of CollabDocumentMetricRecord CollabDocumentMetricRecord same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord.ParentRecordId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord.ParentRecordId access falsefalsefalsefalse query truetruetrue nillable true pointing false cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord.ParentRecordId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "CollabDocumentMetricRecord.ParentRecordId referenceTo 475 AIError,AIInsightReasonMLModelFactor,AIMetric,AIState,Account,AccountCleanInfo,AccountContactRole,ActivityRecurrence2,ActivityRecurrence2Exception,Address,AiJobRun,AiJobRunItem,AlternativePaymentMethod,AnalyticsUserAttrFuncTkn,Announcement,ApexTestQueueItem,ApiAnomalyEventStore,AppAnalyticsQueryRequest,AppUsageAssignment,AppointmentTopicTimeSlot,ApprovalSubmission,ApprovalSubmissionDetail,ApprovalWorkItem,ApptBundleAggrDurDnscale,ApptBundleAggrPolicy,ApptBundleConfig,ApptBundlePolicy,ApptBundlePolicySvcTerr,ApptBundlePropagatePolicy,ApptBundleRestrictPolicy,ApptBundleSortPolicy,Asset,AssetAccountParticipant,AssetAction,AssetActionSource,AssetContactParticipant,AssetDowntimePeriod,AssetRelationship,AssetStatePeriod,AssetWarranty,AssignedResource,AssociatedLocation,AsyncApexJob,AsyncOperationLog,Attachment,AttributeDefinition,AttributePicklist,AttributePicklistValue,AuthorizationForm,AuthorizationFormConsent,AuthorizationFormDataUse,AuthorizationFormText,BackgroundOperation,BriefcaseAssignment,BusinessBrand,CalendarView,Campaign,CampaignMember,CardPaymentMethod,Case,CaseContactRole,CaseMilestone,CaseSolution,ChatterConversation,ChatterConversationMember,ChatterMessage,CollaborationGroup,CollaborationGroupMember,CollaborationGroupMemberRequest,CollaborationGroupRecord,CollaborationInvitation,CollaborationRoom,CommSubscription,CommSubscriptionChannelType,CommSubscriptionConsent,CommSubscriptionTiming,ConferenceNumber,ConsumptionRate,ConsumptionSchedule,Contact,ContactCleanInfo,ContactPointAddress,ContactPointConsent,ContactPointEmail,ContactPointOttSvc,ContactPointPhone,ContactPointTypeConsent,ContactRequest,ContentBody,ContentDocumentListViewMapping,ContentDocumentSubscription,ContentFolder,ContentFolderLink,ContentFolderMember,ContentNotification,ContentTaxonomy,ContentTaxonomyRelatedTerm,ContentTaxonomyTerm,ContentTaxonomyTermRelatedTerm,ContentTaxonomyTermRelationshipType,ContentVersionComment,ContentVersionRating,ContentVersionRenditionContent,ContentWorkspaceDoc,ContextParamMap,Contract,ContractContactRole,ContractLineItem,ContractLineOutcome,ContractLineOutcomeData,ConvEntryRelatedRecordCopy,ConvMessageSendRequest,Conversation,ConversationApiLog,ConversationApiLogObjSum,ConversationEntry,ConversationEntryCopy,ConversationParticipant,CredentialStuffingEventStore,CreditMemo,CreditMemoInvApplication,CreditMemoLine,Customer,DandBCompany,Dashboard,DashboardComponent,DataAssessmentFieldMetric,DataAssessmentMetric,DataAssessmentValueMetric,DataAssetUsageTrackingInfo,DataMaskCustomValueLibrary,DataUseLegalBasis,DataUsePurpose,DatacloudOwnedEntity,DatacloudPurchaseUsage,DeleteEvent,DevopsActivityLog,DevopsEnvDeployment,DevopsEnvDeploymentMbr,DevopsEnvironment,DevopsRequestInfo,DigitalSignature,DigitalWallet,DirectMessage,Document,DuplicateRecordItem,DuplicateRecordSet,DynamicDataCapture,EmailContent,EmailMessage,EmailMessageRelation,EmailStatus,EngagementChannelType,EnhancedLetterhead,Entitlement,EntitlementContact,EntityMilestone,EntitySubscription,Event,EventRelation,EventRelayFeedback,Expense,ExpenseReport,ExpenseReportEntry,ExpressionFilter,ExpressionFilterCriteria,ExternalEvent,ExternalEventMapping,ExtlRecShrStagedRecord,FeedAttachment,FeedComment,FeedItem,FeedLike,FeedPollChoice,FeedPollVote,FeedRevision,FeedSignal,FeedTrackedChange,FileBasedDataImport,FileSearchActivity,FinanceBalanceSnapshot,FinanceTransaction,FldSvcObjChg,FldSvcObjChgDtl,FlowInterview,FlowInterviewLog,FlowInterviewLogEntry,FlowOrchestration,FlowOrchestrationInstance,FlowOrchestrationInstanceLink,FlowOrchestrationLog,FlowOrchestrationStageInstance,FlowOrchestrationStepInstance,FlowOrchestrationVersion,FlowOrchestrationWorkItem,FlowRecord,FlowRecordElement,FlowRecordElementOccurrence,FlowRecordRelation,FlowRecordVersion,FlowRecordVersionOccurrence,FlowStageRelation,FlowTestResult,GeolocationBasedAction,GisPrvdCnctrJobObjRun,GuestUserAnomalyEventStore,Idea,Image,Individual,InstalledMobileApp,Invoice,InvoiceLine,JobProfile,Lead,LeadCleanInfo,LegalEntity,ListEmail,ListEmailIndividualRecipient,ListEmailRecipientSource,ListEmailSentResult,LiveAgentSession,LiveChatTranscript,LiveChatTranscriptEvent,LiveChatVisitor,Location,LocationGroup,LocationGroupAssignment,LoginAnomalyEventStore,MLMigration,MLModel,MLModelFactor,MLModelFactorComponent,MLModelMetric,Macro,MacroInstruction,MacroUsage,MaintenanceAsset,MaintenancePlan,MaintenanceWorkRule,ManagedContent,ManagedContentChannel,ManagedContentSpace,ManagedContentVariant,MatchingInformation,MessagingEndUser,MessagingSession,MessagingSessionClient,MessagingSessionMetrics,MlFeatureValueMetric,Note,ObjectMilestonePauseTime,OperatingHours,OperatingHoursHoliday,Opportunity,OpportunityContactRole,OpportunityLineItem,OpportunityRelatedDeleteLog,Order,OrderItem,OrgDeleteRequest,OrgMetric,OrgMetricScanSummary,OutboundEngagementTemplate,OutboundEngmtContentRsrc,Participant,Partner,PartyConsent,PayGroup,PayPeriod,Payment,PaymentAuthAdjustment,PaymentAuthorization,PaymentGateway,PaymentGatewayLog,PaymentGroup,PaymentLineInvoice,Pricebook2,PricebookEntry,PrivacyJobSession,PrivacyObjectSession,PrivacyPolicy,PrivacyRTBFRequest,PrivacySessionRecordFailure,ProcessException,ProcessInstance,ProcessInstanceNode,Product2,ProductConsumed,ProductConsumedState,ProductConsumptionSchedule,ProductEntitlementTemplate,ProductItem,ProductItemTransaction,ProductRequest,ProductRequestLineItem,ProductRequired,ProductServiceCampaign,ProductServiceCampaignItem,ProductTransfer,ProductTransferState,ProductWarrantyTerm,PromptAction,PromptError,PushTopic,QuickText,QuickTextUsage,Recommendation,RecommendationResponse,RecordAction,RecordsetFilterCriteria,RecordsetFilterCriteriaRule,RecordsetFltrCritMonitor,Refund,RefundLinePayment,Report,ReportAnomalyEventStore,ReportHierarchyObjectField,ResourceAbsence,ResourcePreference,RetentionStoreUsage,ReturnOrder,ReturnOrderLineItem,S2XEventMap,SchedulingConstraint,SchedulingWorkspace,SchedulingWorkspaceTerritory,Scorecard,ScorecardAssociation,ScorecardMetric,SearchActivity,SearchPromotionRule,SecurityDefenseActionEventStore,SecurityHealthCheckAlertRecipient,SecurityHealthCheckResult,Seller,SerializedProduct,SerializedProductTransaction,ServiceAppointment,ServiceAppointmentCapacityUsage,ServiceContract,ServiceCrew,ServiceCrewMember,ServiceReport,ServiceResource,ServiceResourceCapacity,ServiceResourcePreference,ServiceResourceSkill,ServiceSetupProvisioning,ServiceTerritory,ServiceTerritoryLocation,ServiceTerritoryMember,SessionHijackingEventStore,SetupAssistantStep,SfdcPartnerSbscrOffer,SfdcPartnerSbscrOfferItem,Shift,ShiftAllocationRequest,ShiftPattern,ShiftPatternEntry,ShiftTemplate,Shipment,ShipmentItem,SkillRequirement,SlackChannelRelatedRecord,Solution,StreamingChannel,Swarm,SwarmMember,TableauHostMapping,Task,TenantScrAIPrmptInjection,TenantScrIstgnContainment,TenantScrIstgnRmdnPlan,TenantScrIstgnRmdnPlanItem,TenantSecurityAIGtwyUsage,TenantSecurityAlertRuleSelectedTenant,TenantSecurityAnomaly,TenantSecurityApiAnomaly,TenantSecurityCertificate,TenantSecurityClientApp,TenantSecurityConfigAgent,TenantSecurityConnectedApp,TenantSecurityCredentialStuffing,TenantSecurityCustomMetricDetail,TenantSecurityCustomMetricSetup,TenantSecurityCustomMetricStat,TenantSecurityEncryptedField,TenantSecurityEncryptionPolicy,TenantSecurityFeature,TenantSecurityFieldClsfn,TenantSecurityFinding,TenantSecurityGuestUserAnomaly,TenantSecurityHealthCheckBaselineTrend,TenantSecurityHealthCheckDetail,TenantSecurityHealthCheckTrend,TenantSecurityImpactedInst,TenantSecurityInvestigation,TenantSecurityIstgnFinding,TenantSecurityIstgnTmlnEntry,TenantSecurityLicense,TenantSecurityLogin,TenantSecurityLoginIpRangeTrend,TenantSecurityMcpServer,TenantSecurityMetricDetail,TenantSecurityMetricDetailLink,TenantSecurityMobilePolicyTrend,TenantSecurityMonitorMetric,TenantSecurityNotification,TenantSecurityNotificationRule,TenantSecurityPackage,TenantSecurityPolicy,TenantSecurityPolicyChange,TenantSecurityPolicyChangeLog,TenantSecurityPolicyDeployment,TenantSecurityPolicySelectedTenant,TenantSecurityReportAnomaly,TenantSecurityRiskSpec,TenantSecuritySessionHijacking,TenantSecurityTenantChangeLog,TenantSecurityTenantInfo,TenantSecurityTmlnEntry,TenantSecurityTransactionPolicyTrend,TenantSecurityTrigTransactionSecurityPol,TenantSecurityTrustedIpRangeTrend,TenantSecurityUserActivity,TenantSecurityUserPerm,TenantUsageTypeMultiplierDef,ThreatDetectionFeedback,TimeSheet,TimeSheetEntry,TimeSlot,TodayGoal,Topic,TopicAssignment,TravelMode,UnitOfMeasure,UniversalAnomalyEventStore,UnstructuredStorageSpace,UserAppInfo,UserAppMenuCustomization,UserDefinedLabel,UserDefinedLabelAssignment,UserEmailPreferredPerson,UserLocalWebServerIdentity,UserProvAccount,UserProvAccountStaging,UserProvMockTarget,UserProvisioningLog,UserProvisioningRequest,WarrantyTerm,WorkAccess,WorkBadge,WorkBadgeDefinition,WorkCapacityAvailability,WorkCapacityLimit,WorkCapacityUsage,WorkDemographic,WorkForecastDemogRun,WorkForecastRun,WorkOrder,WorkOrderLineItem,WorkPlan,WorkPlanSelectionRule,WorkPlanTemplate,WorkPlanTemplateEntry,WorkStep,WorkStepTemplate,WorkThanks,WorkType,WorkTypeGroup,WorkTypeGroupMember,WorkforceCapacity,WorkforceCapacityUnit,Workload,WorkloadUnit"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord.ParentRecordId ParentRecordId ParentRecordId ParentRecordId Parent Record ID REFERENCE ID ParentRecord order null of CollabTemplateMetricRecord CollabTemplateMetricRecord same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord.ParentRecordId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord.ParentRecordId access falsefalsefalsefalse query truetruetrue nillable true pointing false cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord.ParentRecordId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricRecord.ParentRecordId referenceTo 475 AIError,AIInsightReasonMLModelFactor,AIMetric,AIState,Account,AccountCleanInfo,AccountContactRole,ActivityRecurrence2,ActivityRecurrence2Exception,Address,AiJobRun,AiJobRunItem,AlternativePaymentMethod,AnalyticsUserAttrFuncTkn,Announcement,ApexTestQueueItem,ApiAnomalyEventStore,AppAnalyticsQueryRequest,AppUsageAssignment,AppointmentTopicTimeSlot,ApprovalSubmission,ApprovalSubmissionDetail,ApprovalWorkItem,ApptBundleAggrDurDnscale,ApptBundleAggrPolicy,ApptBundleConfig,ApptBundlePolicy,ApptBundlePolicySvcTerr,ApptBundlePropagatePolicy,ApptBundleRestrictPolicy,ApptBundleSortPolicy,Asset,AssetAccountParticipant,AssetAction,AssetActionSource,AssetContactParticipant,AssetDowntimePeriod,AssetRelationship,AssetStatePeriod,AssetWarranty,AssignedResource,AssociatedLocation,AsyncApexJob,AsyncOperationLog,Attachment,AttributeDefinition,AttributePicklist,AttributePicklistValue,AuthorizationForm,AuthorizationFormConsent,AuthorizationFormDataUse,AuthorizationFormText,BackgroundOperation,BriefcaseAssignment,BusinessBrand,CalendarView,Campaign,CampaignMember,CardPaymentMethod,Case,CaseContactRole,CaseMilestone,CaseSolution,ChatterConversation,ChatterConversationMember,ChatterMessage,CollaborationGroup,CollaborationGroupMember,CollaborationGroupMemberRequest,CollaborationGroupRecord,CollaborationInvitation,CollaborationRoom,CommSubscription,CommSubscriptionChannelType,CommSubscriptionConsent,CommSubscriptionTiming,ConferenceNumber,ConsumptionRate,ConsumptionSchedule,Contact,ContactCleanInfo,ContactPointAddress,ContactPointConsent,ContactPointEmail,ContactPointOttSvc,ContactPointPhone,ContactPointTypeConsent,ContactRequest,ContentBody,ContentDocumentListViewMapping,ContentDocumentSubscription,ContentFolder,ContentFolderLink,ContentFolderMember,ContentNotification,ContentTaxonomy,ContentTaxonomyRelatedTerm,ContentTaxonomyTerm,ContentTaxonomyTermRelatedTerm,ContentTaxonomyTermRelationshipType,ContentVersionComment,ContentVersionRating,ContentVersionRenditionContent,ContentWorkspaceDoc,ContextParamMap,Contract,ContractContactRole,ContractLineItem,ContractLineOutcome,ContractLineOutcomeData,ConvEntryRelatedRecordCopy,ConvMessageSendRequest,Conversation,ConversationApiLog,ConversationApiLogObjSum,ConversationEntry,ConversationEntryCopy,ConversationParticipant,CredentialStuffingEventStore,CreditMemo,CreditMemoInvApplication,CreditMemoLine,Customer,DandBCompany,Dashboard,DashboardComponent,DataAssessmentFieldMetric,DataAssessmentMetric,DataAssessmentValueMetric,DataAssetUsageTrackingInfo,DataMaskCustomValueLibrary,DataUseLegalBasis,DataUsePurpose,DatacloudOwnedEntity,DatacloudPurchaseUsage,DeleteEvent,DevopsActivityLog,DevopsEnvDeployment,DevopsEnvDeploymentMbr,DevopsEnvironment,DevopsRequestInfo,DigitalSignature,DigitalWallet,DirectMessage,Document,DuplicateRecordItem,DuplicateRecordSet,DynamicDataCapture,EmailContent,EmailMessage,EmailMessageRelation,EmailStatus,EngagementChannelType,EnhancedLetterhead,Entitlement,EntitlementContact,EntityMilestone,EntitySubscription,Event,EventRelation,EventRelayFeedback,Expense,ExpenseReport,ExpenseReportEntry,ExpressionFilter,ExpressionFilterCriteria,ExternalEvent,ExternalEventMapping,ExtlRecShrStagedRecord,FeedAttachment,FeedComment,FeedItem,FeedLike,FeedPollChoice,FeedPollVote,FeedRevision,FeedSignal,FeedTrackedChange,FileBasedDataImport,FileSearchActivity,FinanceBalanceSnapshot,FinanceTransaction,FldSvcObjChg,FldSvcObjChgDtl,FlowInterview,FlowInterviewLog,FlowInterviewLogEntry,FlowOrchestration,FlowOrchestrationInstance,FlowOrchestrationInstanceLink,FlowOrchestrationLog,FlowOrchestrationStageInstance,FlowOrchestrationStepInstance,FlowOrchestrationVersion,FlowOrchestrationWorkItem,FlowRecord,FlowRecordElement,FlowRecordElementOccurrence,FlowRecordRelation,FlowRecordVersion,FlowRecordVersionOccurrence,FlowStageRelation,FlowTestResult,GeolocationBasedAction,GisPrvdCnctrJobObjRun,GuestUserAnomalyEventStore,Idea,Image,Individual,InstalledMobileApp,Invoice,InvoiceLine,JobProfile,Lead,LeadCleanInfo,LegalEntity,ListEmail,ListEmailIndividualRecipient,ListEmailRecipientSource,ListEmailSentResult,LiveAgentSession,LiveChatTranscript,LiveChatTranscriptEvent,LiveChatVisitor,Location,LocationGroup,LocationGroupAssignment,LoginAnomalyEventStore,MLMigration,MLModel,MLModelFactor,MLModelFactorComponent,MLModelMetric,Macro,MacroInstruction,MacroUsage,MaintenanceAsset,MaintenancePlan,MaintenanceWorkRule,ManagedContent,ManagedContentChannel,ManagedContentSpace,ManagedContentVariant,MatchingInformation,MessagingEndUser,MessagingSession,MessagingSessionClient,MessagingSessionMetrics,MlFeatureValueMetric,Note,ObjectMilestonePauseTime,OperatingHours,OperatingHoursHoliday,Opportunity,OpportunityContactRole,OpportunityLineItem,OpportunityRelatedDeleteLog,Order,OrderItem,OrgDeleteRequest,OrgMetric,OrgMetricScanSummary,OutboundEngagementTemplate,OutboundEngmtContentRsrc,Participant,Partner,PartyConsent,PayGroup,PayPeriod,Payment,PaymentAuthAdjustment,PaymentAuthorization,PaymentGateway,PaymentGatewayLog,PaymentGroup,PaymentLineInvoice,Pricebook2,PricebookEntry,PrivacyJobSession,PrivacyObjectSession,PrivacyPolicy,PrivacyRTBFRequest,PrivacySessionRecordFailure,ProcessException,ProcessInstance,ProcessInstanceNode,Product2,ProductConsumed,ProductConsumedState,ProductConsumptionSchedule,ProductEntitlementTemplate,ProductItem,ProductItemTransaction,ProductRequest,ProductRequestLineItem,ProductRequired,ProductServiceCampaign,ProductServiceCampaignItem,ProductTransfer,ProductTransferState,ProductWarrantyTerm,PromptAction,PromptError,PushTopic,QuickText,QuickTextUsage,Recommendation,RecommendationResponse,RecordAction,RecordsetFilterCriteria,RecordsetFilterCriteriaRule,RecordsetFltrCritMonitor,Refund,RefundLinePayment,Report,ReportAnomalyEventStore,ReportHierarchyObjectField,ResourceAbsence,ResourcePreference,RetentionStoreUsage,ReturnOrder,ReturnOrderLineItem,S2XEventMap,SchedulingConstraint,SchedulingWorkspace,SchedulingWorkspaceTerritory,Scorecard,ScorecardAssociation,ScorecardMetric,SearchActivity,SearchPromotionRule,SecurityDefenseActionEventStore,SecurityHealthCheckAlertRecipient,SecurityHealthCheckResult,Seller,SerializedProduct,SerializedProductTransaction,ServiceAppointment,ServiceAppointmentCapacityUsage,ServiceContract,ServiceCrew,ServiceCrewMember,ServiceReport,ServiceResource,ServiceResourceCapacity,ServiceResourcePreference,ServiceResourceSkill,ServiceSetupProvisioning,ServiceTerritory,ServiceTerritoryLocation,ServiceTerritoryMember,SessionHijackingEventStore,SetupAssistantStep,SfdcPartnerSbscrOffer,SfdcPartnerSbscrOfferItem,Shift,ShiftAllocationRequest,ShiftPattern,ShiftPatternEntry,ShiftTemplate,Shipment,ShipmentItem,SkillRequirement,SlackChannelRelatedRecord,Solution,StreamingChannel,Swarm,SwarmMember,TableauHostMapping,Task,TenantScrAIPrmptInjection,TenantScrIstgnContainment,TenantScrIstgnRmdnPlan,TenantScrIstgnRmdnPlanItem,TenantSecurityAIGtwyUsage,TenantSecurityAlertRuleSelectedTenant,TenantSecurityAnomaly,TenantSecurityApiAnomaly,TenantSecurityCertificate,TenantSecurityClientApp,TenantSecurityConfigAgent,TenantSecurityConnectedApp,TenantSecurityCredentialStuffing,TenantSecurityCustomMetricDetail,TenantSecurityCustomMetricSetup,TenantSecurityCustomMetricStat,TenantSecurityEncryptedField,TenantSecurityEncryptionPolicy,TenantSecurityFeature,TenantSecurityFieldClsfn,TenantSecurityFinding,TenantSecurityGuestUserAnomaly,TenantSecurityHealthCheckBaselineTrend,TenantSecurityHealthCheckDetail,TenantSecurityHealthCheckTrend,TenantSecurityImpactedInst,TenantSecurityInvestigation,TenantSecurityIstgnFinding,TenantSecurityIstgnTmlnEntry,TenantSecurityLicense,TenantSecurityLogin,TenantSecurityLoginIpRangeTrend,TenantSecurityMcpServer,TenantSecurityMetricDetail,TenantSecurityMetricDetailLink,TenantSecurityMobilePolicyTrend,TenantSecurityMonitorMetric,TenantSecurityNotification,TenantSecurityNotificationRule,TenantSecurityPackage,TenantSecurityPolicy,TenantSecurityPolicyChange,TenantSecurityPolicyChangeLog,TenantSecurityPolicyDeployment,TenantSecurityPolicySelectedTenant,TenantSecurityReportAnomaly,TenantSecurityRiskSpec,TenantSecuritySessionHijacking,TenantSecurityTenantChangeLog,TenantSecurityTenantInfo,TenantSecurityTmlnEntry,TenantSecurityTransactionPolicyTrend,TenantSecurityTrigTransactionSecurityPol,TenantSecurityTrustedIpRangeTrend,TenantSecurityUserActivity,TenantSecurityUserPerm,TenantUsageTypeMultiplierDef,ThreatDetectionFeedback,TimeSheet,TimeSheetEntry,TimeSlot,TodayGoal,Topic,TopicAssignment,TravelMode,UnitOfMeasure,UniversalAnomalyEventStore,UnstructuredStorageSpace,UserAppInfo,UserAppMenuCustomization,UserDefinedLabel,UserDefinedLabelAssignment,UserEmailPreferredPerson,UserLocalWebServerIdentity,UserProvAccount,UserProvAccountStaging,UserProvMockTarget,UserProvisioningLog,UserProvisioningRequest,WarrantyTerm,WorkAccess,WorkBadge,WorkBadgeDefinition,WorkCapacityAvailability,WorkCapacityLimit,WorkCapacityUsage,WorkDemographic,WorkForecastDemogRun,WorkForecastRun,WorkOrder,WorkOrderLineItem,WorkPlan,WorkPlanSelectionRule,WorkPlanTemplate,WorkPlanTemplateEntry,WorkStep,WorkStepTemplate,WorkThanks,WorkType,WorkTypeGroup,WorkTypeGroupMember,WorkforceCapacity,WorkforceCapacityUnit,Workload,WorkloadUnit"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink.ParentRecordId ParentRecordId ParentRecordId ParentRecordId Parent Record ID REFERENCE ID ParentRecord order null of CollabUserEngmtRecordLink CollabUserEngmtRecordLink same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink.ParentRecordId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink.ParentRecordId access falsefalsefalsefalse query truetruetrue nillable true pointing false cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink.ParentRecordId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "CollabUserEngmtRecordLink.ParentRecordId referenceTo 475 AIError,AIInsightReasonMLModelFactor,AIMetric,AIState,Account,AccountCleanInfo,AccountContactRole,ActivityRecurrence2,ActivityRecurrence2Exception,Address,AiJobRun,AiJobRunItem,AlternativePaymentMethod,AnalyticsUserAttrFuncTkn,Announcement,ApexTestQueueItem,ApiAnomalyEventStore,AppAnalyticsQueryRequest,AppUsageAssignment,AppointmentTopicTimeSlot,ApprovalSubmission,ApprovalSubmissionDetail,ApprovalWorkItem,ApptBundleAggrDurDnscale,ApptBundleAggrPolicy,ApptBundleConfig,ApptBundlePolicy,ApptBundlePolicySvcTerr,ApptBundlePropagatePolicy,ApptBundleRestrictPolicy,ApptBundleSortPolicy,Asset,AssetAccountParticipant,AssetAction,AssetActionSource,AssetContactParticipant,AssetDowntimePeriod,AssetRelationship,AssetStatePeriod,AssetWarranty,AssignedResource,AssociatedLocation,AsyncApexJob,AsyncOperationLog,Attachment,AttributeDefinition,AttributePicklist,AttributePicklistValue,AuthorizationForm,AuthorizationFormConsent,AuthorizationFormDataUse,AuthorizationFormText,BackgroundOperation,BriefcaseAssignment,BusinessBrand,CalendarView,Campaign,CampaignMember,CardPaymentMethod,Case,CaseContactRole,CaseMilestone,CaseSolution,ChatterConversation,ChatterConversationMember,ChatterMessage,CollaborationGroup,CollaborationGroupMember,CollaborationGroupMemberRequest,CollaborationGroupRecord,CollaborationInvitation,CollaborationRoom,CommSubscription,CommSubscriptionChannelType,CommSubscriptionConsent,CommSubscriptionTiming,ConferenceNumber,ConsumptionRate,ConsumptionSchedule,Contact,ContactCleanInfo,ContactPointAddress,ContactPointConsent,ContactPointEmail,ContactPointOttSvc,ContactPointPhone,ContactPointTypeConsent,ContactRequest,ContentBody,ContentDocumentListViewMapping,ContentDocumentSubscription,ContentFolder,ContentFolderLink,ContentFolderMember,ContentNotification,ContentTaxonomy,ContentTaxonomyRelatedTerm,ContentTaxonomyTerm,ContentTaxonomyTermRelatedTerm,ContentTaxonomyTermRelationshipType,ContentVersionComment,ContentVersionRating,ContentVersionRenditionContent,ContentWorkspaceDoc,ContextParamMap,Contract,ContractContactRole,ContractLineItem,ContractLineOutcome,ContractLineOutcomeData,ConvEntryRelatedRecordCopy,ConvMessageSendRequest,Conversation,ConversationApiLog,ConversationApiLogObjSum,ConversationEntry,ConversationEntryCopy,ConversationParticipant,CredentialStuffingEventStore,CreditMemo,CreditMemoInvApplication,CreditMemoLine,Customer,DandBCompany,Dashboard,DashboardComponent,DataAssessmentFieldMetric,DataAssessmentMetric,DataAssessmentValueMetric,DataAssetUsageTrackingInfo,DataMaskCustomValueLibrary,DataUseLegalBasis,DataUsePurpose,DatacloudOwnedEntity,DatacloudPurchaseUsage,DeleteEvent,DevopsActivityLog,DevopsEnvDeployment,DevopsEnvDeploymentMbr,DevopsEnvironment,DevopsRequestInfo,DigitalSignature,DigitalWallet,DirectMessage,Document,DuplicateRecordItem,DuplicateRecordSet,DynamicDataCapture,EmailContent,EmailMessage,EmailMessageRelation,EmailStatus,EngagementChannelType,EnhancedLetterhead,Entitlement,EntitlementContact,EntityMilestone,EntitySubscription,Event,EventRelation,EventRelayFeedback,Expense,ExpenseReport,ExpenseReportEntry,ExpressionFilter,ExpressionFilterCriteria,ExternalEvent,ExternalEventMapping,ExtlRecShrStagedRecord,FeedAttachment,FeedComment,FeedItem,FeedLike,FeedPollChoice,FeedPollVote,FeedRevision,FeedSignal,FeedTrackedChange,FileBasedDataImport,FileSearchActivity,FinanceBalanceSnapshot,FinanceTransaction,FldSvcObjChg,FldSvcObjChgDtl,FlowInterview,FlowInterviewLog,FlowInterviewLogEntry,FlowOrchestration,FlowOrchestrationInstance,FlowOrchestrationInstanceLink,FlowOrchestrationLog,FlowOrchestrationStageInstance,FlowOrchestrationStepInstance,FlowOrchestrationVersion,FlowOrchestrationWorkItem,FlowRecord,FlowRecordElement,FlowRecordElementOccurrence,FlowRecordRelation,FlowRecordVersion,FlowRecordVersionOccurrence,FlowStageRelation,FlowTestResult,GeolocationBasedAction,GisPrvdCnctrJobObjRun,GuestUserAnomalyEventStore,Idea,Image,Individual,InstalledMobileApp,Invoice,InvoiceLine,JobProfile,Lead,LeadCleanInfo,LegalEntity,ListEmail,ListEmailIndividualRecipient,ListEmailRecipientSource,ListEmailSentResult,LiveAgentSession,LiveChatTranscript,LiveChatTranscriptEvent,LiveChatVisitor,Location,LocationGroup,LocationGroupAssignment,LoginAnomalyEventStore,MLMigration,MLModel,MLModelFactor,MLModelFactorComponent,MLModelMetric,Macro,MacroInstruction,MacroUsage,MaintenanceAsset,MaintenancePlan,MaintenanceWorkRule,ManagedContent,ManagedContentChannel,ManagedContentSpace,ManagedContentVariant,MatchingInformation,MessagingEndUser,MessagingSession,MessagingSessionClient,MessagingSessionMetrics,MlFeatureValueMetric,Note,ObjectMilestonePauseTime,OperatingHours,OperatingHoursHoliday,Opportunity,OpportunityContactRole,OpportunityLineItem,OpportunityRelatedDeleteLog,Order,OrderItem,OrgDeleteRequest,OrgMetric,OrgMetricScanSummary,OutboundEngagementTemplate,OutboundEngmtContentRsrc,Participant,Partner,PartyConsent,PayGroup,PayPeriod,Payment,PaymentAuthAdjustment,PaymentAuthorization,PaymentGateway,PaymentGatewayLog,PaymentGroup,PaymentLineInvoice,Pricebook2,PricebookEntry,PrivacyJobSession,PrivacyObjectSession,PrivacyPolicy,PrivacyRTBFRequest,PrivacySessionRecordFailure,ProcessException,ProcessInstance,ProcessInstanceNode,Product2,ProductConsumed,ProductConsumedState,ProductConsumptionSchedule,ProductEntitlementTemplate,ProductItem,ProductItemTransaction,ProductRequest,ProductRequestLineItem,ProductRequired,ProductServiceCampaign,ProductServiceCampaignItem,ProductTransfer,ProductTransferState,ProductWarrantyTerm,PromptAction,PromptError,PushTopic,QuickText,QuickTextUsage,Recommendation,RecommendationResponse,RecordAction,RecordsetFilterCriteria,RecordsetFilterCriteriaRule,RecordsetFltrCritMonitor,Refund,RefundLinePayment,Report,ReportAnomalyEventStore,ReportHierarchyObjectField,ResourceAbsence,ResourcePreference,RetentionStoreUsage,ReturnOrder,ReturnOrderLineItem,S2XEventMap,SchedulingConstraint,SchedulingWorkspace,SchedulingWorkspaceTerritory,Scorecard,ScorecardAssociation,ScorecardMetric,SearchActivity,SearchPromotionRule,SecurityDefenseActionEventStore,SecurityHealthCheckAlertRecipient,SecurityHealthCheckResult,Seller,SerializedProduct,SerializedProductTransaction,ServiceAppointment,ServiceAppointmentCapacityUsage,ServiceContract,ServiceCrew,ServiceCrewMember,ServiceReport,ServiceResource,ServiceResourceCapacity,ServiceResourcePreference,ServiceResourceSkill,ServiceSetupProvisioning,ServiceTerritory,ServiceTerritoryLocation,ServiceTerritoryMember,SessionHijackingEventStore,SetupAssistantStep,SfdcPartnerSbscrOffer,SfdcPartnerSbscrOfferItem,Shift,ShiftAllocationRequest,ShiftPattern,ShiftPatternEntry,ShiftTemplate,Shipment,ShipmentItem,SkillRequirement,SlackChannelRelatedRecord,Solution,StreamingChannel,Swarm,SwarmMember,TableauHostMapping,Task,TenantScrAIPrmptInjection,TenantScrIstgnContainment,TenantScrIstgnRmdnPlan,TenantScrIstgnRmdnPlanItem,TenantSecurityAIGtwyUsage,TenantSecurityAlertRuleSelectedTenant,TenantSecurityAnomaly,TenantSecurityApiAnomaly,TenantSecurityCertificate,TenantSecurityClientApp,TenantSecurityConfigAgent,TenantSecurityConnectedApp,TenantSecurityCredentialStuffing,TenantSecurityCustomMetricDetail,TenantSecurityCustomMetricSetup,TenantSecurityCustomMetricStat,TenantSecurityEncryptedField,TenantSecurityEncryptionPolicy,TenantSecurityFeature,TenantSecurityFieldClsfn,TenantSecurityFinding,TenantSecurityGuestUserAnomaly,TenantSecurityHealthCheckBaselineTrend,TenantSecurityHealthCheckDetail,TenantSecurityHealthCheckTrend,TenantSecurityImpactedInst,TenantSecurityInvestigation,TenantSecurityIstgnFinding,TenantSecurityIstgnTmlnEntry,TenantSecurityLicense,TenantSecurityLogin,TenantSecurityLoginIpRangeTrend,TenantSecurityMcpServer,TenantSecurityMetricDetail,TenantSecurityMetricDetailLink,TenantSecurityMobilePolicyTrend,TenantSecurityMonitorMetric,TenantSecurityNotification,TenantSecurityNotificationRule,TenantSecurityPackage,TenantSecurityPolicy,TenantSecurityPolicyChange,TenantSecurityPolicyChangeLog,TenantSecurityPolicyDeployment,TenantSecurityPolicySelectedTenant,TenantSecurityReportAnomaly,TenantSecurityRiskSpec,TenantSecuritySessionHijacking,TenantSecurityTenantChangeLog,TenantSecurityTenantInfo,TenantSecurityTmlnEntry,TenantSecurityTransactionPolicyTrend,TenantSecurityTrigTransactionSecurityPol,TenantSecurityTrustedIpRangeTrend,TenantSecurityUserActivity,TenantSecurityUserPerm,TenantUsageTypeMultiplierDef,ThreatDetectionFeedback,TimeSheet,TimeSheetEntry,TimeSlot,TodayGoal,Topic,TopicAssignment,TravelMode,UnitOfMeasure,UniversalAnomalyEventStore,UnstructuredStorageSpace,UserAppInfo,UserAppMenuCustomization,UserDefinedLabel,UserDefinedLabelAssignment,UserEmailPreferredPerson,UserLocalWebServerIdentity,UserProvAccount,UserProvAccountStaging,UserProvMockTarget,UserProvisioningLog,UserProvisioningRequest,WarrantyTerm,WorkAccess,WorkBadge,WorkBadgeDefinition,WorkCapacityAvailability,WorkCapacityLimit,WorkCapacityUsage,WorkDemographic,WorkForecastDemogRun,WorkForecastRun,WorkOrder,WorkOrderLineItem,WorkPlan,WorkPlanSelectionRule,WorkPlanTemplate,WorkPlanTemplateEntry,WorkStep,WorkStepTemplate,WorkThanks,WorkType,WorkTypeGroup,WorkTypeGroupMember,WorkforceCapacity,WorkforceCapacityUnit,Workload,WorkloadUnit"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "FileBasedDataImport.ParentTargetContextRefRecId ParentTargetContextRefRecId ParentTargetContextRefRecId ParentTargetContextRefRecId Parent Target Context Reference Record ID REFERENCE ID ParentTargetContextRefRec order null of FileBasedDataImport FileBasedDataImport same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "FileBasedDataImport.ParentTargetContextRefRecId sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "FileBasedDataImport.ParentTargetContextRefRecId access falsefalsefalsefalse query truetruetrue nillable true pointing false cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "FileBasedDataImport.ParentTargetContextRefRecId flags falsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "FileBasedDataImport.ParentTargetContextRefRecId referenceTo 1 Opportunity"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2 custom WhatId WhatId Related To ID truetruetruefalsefalse"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2Exception custom WhatId WhatId Related To ID truetruetruefalsefalse"
+    }
+  ],
+  "exception": null
+}

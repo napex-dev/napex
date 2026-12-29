@@ -100,7 +100,11 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     }
     return merged.get(key);
   };
-  const sobject = (name: string, opts?: SObjectLookup): SObjectSchema | undefined => listed(name) ?? (opts?.unlisted ? standard.sobject(name, { unlisted: true }) : undefined);
+  const unlisted = (name: string): SObjectSchema | undefined => {
+    const own = standard.sobject(name, { unlisted: true });
+    return own && { ...own, fields: withOrgTargets(own.name, own.fields, targets) };
+  };
+  const sobject = (name: string, opts?: SObjectLookup): SObjectSchema | undefined => listed(name) ?? (opts?.unlisted ? unlisted(name) : undefined);
   const platform = 'standard' in standard.index.from ? platformApexTypes(standard.index.from.apiVersion) : undefined;
   const types = new TypeNames([...standard.sobjectNames(), ...sourceNames], platform && { platform, classes: classNames }, platform !== undefined);
   let names: readonly string[] | undefined;

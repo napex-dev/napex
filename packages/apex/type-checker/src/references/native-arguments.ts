@@ -140,6 +140,14 @@ function takesUnlisted({ ck, args }: Call, unlisted: readonly string[][]): boole
   return unlisted.some((params) => params.length === args.length && params.every((p, i) => argumentFits(ck, args[i]!, parseSig(ck, p, () => undefined))));
 }
 
+function refusesDeepClone(c: Call): boolean {
+  const kind = platform(c.receiver);
+  if (c.at.name.toLowerCase() !== 'deepclone' || (kind !== 'list' && kind !== 'map')) return false;
+  const held = c.receiver.args[kind === 'map' ? 1 : 0];
+  if (!held || held.kind !== 'named' || hasUnknown(held) || isRecord(held)) return false;
+  return refuse(c, `Operation only applies to SObject ${kind === 'map' ? 'value map' : 'list'} types: ${shown(c.ck, c.receiver)}`);
+}
+
 export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: readonly NativeSig[], typeName: string): boolean {
   const { ck, args } = c;
   const cls = native.name.toLowerCase().replace(/^\w+\./, '');
@@ -156,6 +164,7 @@ export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: r
   const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, p, bind))]));
   const fits = sigs.filter((s) => params.get(s)!.every((p, i) => argumentFits(ck, args[i]!, p) && !(c.isStatic && narrowsDecimal(args[i]!, p))));
   if (!fits.length) return !takesUnlisted(c, UNLISTED[`${cls}.${method}`] ?? []) && missing();
+  if (refusesDeepClone(c)) return true;
   if (fits.length < 2 || !args.some((a) => a.kind === 'null')) return false;
   const exact = fits.filter((s) => args.every((a, i) => a.kind === 'null' || sameStatic(a, params.get(s)![i]!)));
   const rank = (x: Pick<NativeSig, 'params'>, y: Pick<NativeSig, 'params'>) => params.get(x)!.map((p, i) => (sameForNull(p, params.get(y)![i]!) ? 'yes' : ck.assignable(p, params.get(y)![i]!)));

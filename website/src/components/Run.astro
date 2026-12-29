@@ -7,7 +7,7 @@ const { run, pass, tests } = demo;
   <div class="bar"><i /><i /><i /><b>{run.project}</b><button type="button" hidden>Replay</button></div>
   <div class="screen">
     <div class="log">
-      <p class="cmd"><span>$ </span><em>napex test --all</em></p>
+      <p class="cmd"><span>$ </span><em>napex test --all --verbose</em></p>
       <ol>{run.classes.slice(-24).map(([, name, passed, fail, gap]) => <li class={fail ? 'bad' : gap ? 'gap' : undefined}><span>{name}</span><span>{passed}</span></li>)}</ol>
     </div>
     <canvas role="img" aria-label={`${n(pass)} of ${n(tests)} tests pass, one cell for each`}></canvas>

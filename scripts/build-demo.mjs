@@ -1,4 +1,4 @@
-// Records a real `napex test --all` and draws it as the animated terminal of the README: `npm run demo -- <project>`. With `--website` it records when each class was done, for the website.
+// Records a real `napex test --all --verbose` and draws it as the animated terminal of the README: `npm run demo -- <project>`. With `--website` it records when each class was done, for the website.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -38,8 +38,8 @@ function recordClasses() {
   });
 }
 
-const COMMAND = "napex test --all";
-const ROWS = 9, COLUMNS = 95;
+const COMMAND = "napex test --all --verbose";
+const ROWS = 18, COLUMNS = 95;
 
 const STARTED = "<napex starts>";
 
@@ -48,7 +48,7 @@ function recordTerminal() {
     const chunks = [];
     let before = "", start;
     const { CI: _, NO_COLOR: __, ...env } = process.env;
-    const session = `stty cols ${COLUMNS} rows ${ROWS} -echo; printf '${STARTED}'; exec "$0" test --all`;
+    const session = `stty cols ${COLUMNS} rows ${ROWS} -echo; printf '${STARTED}'; exec "$0" test --all --verbose`;
     const run = spawn("/usr/bin/script", ["-q", "/dev/null", "sh", "-c", session, napex], { cwd: project, env: { ...env, TERM: "xterm-256color" }, stdio: ["ignore", "pipe", "inherit"] });
     run.stdout.setEncoding("utf8").on("data", (text) => {
       if (start !== undefined) return chunks.push({ at: performance.now() - start, text });
@@ -126,7 +126,7 @@ const body = shown.map((states, row) => {
 const verdict = shell.screen().map((line) => line.map((cell) => cell.character).join("")).findLast((text) => VERDICT.test(text));
 if (!verdict) throw new Error("napex test showed no result");
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="A terminal runs napex test --all on ${basename(project)}: ${escape(verdict.replace(/^ \S/, "").trim().replace(/ {2,}/, ", "))}">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="A terminal runs ${COMMAND} on ${basename(project)}: ${escape(verdict.replace(/^ \S/, "").trim().replace(/ {2,}/, ", "))}">
 <style>
 text{font:${SIZE}px ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;fill:#F6F6F2;white-space:pre}
 .title{font:500 13px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;fill:#A3A499}

@@ -20,7 +20,7 @@
   <a href="https://napex.dev/benchmarks"><b>Benchmarks</b></a>
 </p>
 
-<img src=".github/assets/demo.svg" alt="napex test --all: all 3,999 tests of NPSP pass in 12 seconds" width="860">
+<img src=".github/assets/demo.svg" alt="napex test --all --verbose: all 3,999 tests of NPSP pass in 12 seconds" width="860">
 
 <sub>The test suite of <a href="https://github.com/SalesforceFoundation/NPSP">NPSP</a> on a MacBook Pro, at real speed.</sub>
 

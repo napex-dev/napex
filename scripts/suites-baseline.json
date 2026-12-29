@@ -86,14 +86,11 @@
  },
  "NPSP": {
   "total": 3999,
-  "pass": 3996,
+  "pass": 3997,
   "open": {
    "BDE_BatchDataEntry_TEST": "none pass",
    "CONV_Account_Conversion_BATCH_TEST": [
     "testAccountConversion1to1"
-   ],
-   "RD2_EntryFormController_TEST": [
-    "shouldReturnFalseWhenUserIsMissingPermissions"
    ]
   }
  },
@@ -281,7 +278,7 @@
  },
  "kerndx": {
   "total": 6882,
-  "pass": 6518,
+  "pass": 6522,
   "open": {
    "API_Base_TEST": [
     "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
@@ -473,12 +470,6 @@
    ],
    "SEL_ApexTypeImplementor_TEST": [
     "shouldReturnTheConcreteSchedulableClassesOfThisPackage"
-   ],
-   "SEL_ApiIssue_TEST": [
-    "shouldHideARowFromAUserWithoutSharing",
-    "shouldLetAUserWithoutAccessToTheReusableDataProtectionUpdateAnIssueLoadedByFindById",
-    "shouldReturnARowToAUserItIsSharedWith",
-    "shouldThrowForAUserWithoutFieldRead"
    ],
    "SEL_CustomPermission_TEST": [
     "realGroupAssignmentGrantsPermissionHeldByItsPermissionSet"

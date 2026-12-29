@@ -18,6 +18,7 @@ import {
   type StackFrame,
   type Value,
   stringIn,
+  HEAP_BYTES,
 } from '@napex/apex-model';
 import { runningJobKind } from '@napex/org/records';
 import { orgRun, type QueuedCopy } from '../apex-host/index.ts';
@@ -204,6 +205,11 @@ export const exceptionsClasses = defineNativeClasses({
       notConstructible: true,
       constructors: EXCEPTION_CONSTRUCTORS,
       copy: copyState,
+      heapSize(self, held) {
+        const { message, cause } = self.native as ExceptionState;
+        held(cause);
+        return HEAP_BYTES.object + (message?.length ?? 0);
+      },
       raised(ctx, self, error) {
         const s: ExceptionState = { message: error.nullMessage ? null : error.message, cause: null, line: error.noApexFrame ? -1 : (error.loc?.line ?? null), stack: ctx.callStack(), raised: true, data: error.data, noApexFrame: error.noApexFrame, untraced: error.type === 'System.VisualforceException' };
         self.native = s;

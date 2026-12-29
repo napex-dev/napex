@@ -23,7 +23,7 @@ const maintainerCommands: Command[] = !existsSync(new URL(`./commands/conformanc
 ];
 
 export const COMMANDS: Command[] = [
-  { name: 'run', words: 1, flags: ['--seed', '--trace', '--json'], opensProject: true, run: async (inv) => (await import('./commands/run.ts')).runCommand(inv), usage: ['napex run <script.apex> [--seed <dir>] [--trace] [--json]   in a folder with sfdx-project.json'] },
+  { name: 'run', words: 1, flags: ['--seed', '--trace', '--heap', '--json'], opensProject: true, run: async (inv) => (await import('./commands/run.ts')).runCommand(inv), usage: ['napex run <script.apex> [--seed <dir>] [--trace] [--heap strict|warn|off] [--json]   in a folder with sfdx-project.json'] },
   {
     name: 'test',
     flags: [
@@ -32,6 +32,7 @@ export const COMMANDS: Command[] = [
       '--all',
       '--include-packages',
       '--jobs',
+      '--heap',
       '--json',
       '--trace',
       '--census',
@@ -46,9 +47,9 @@ export const COMMANDS: Command[] = [
     run: async (inv) => (await import('./commands/test-run/test.ts')).testCommand(inv),
     refused: async (argv, reason, cwd) => (await import('./commands/test-run/junit.ts')).junitOfRefused(argv, reason, cwd),
     usage: [
-      'napex test <TestClass[.method,method]> [--coverage] [--lcov <file>] [--junit <file>] [--allow-gaps] [--seed <dir>] [--verbose] [--trace] [--census] [--json]',
-      'napex test --covering <Class | file>... [--coverage] [--min-coverage <percent>] [--lcov <file>] [--junit <file>] [--allow-gaps] [--jobs <n>] [--seed <dir>] [--verbose] [--trace] [--census] [--json]   the test classes that name the class, or the object of the trigger',
-      'napex test <TestClass> <TestClass>... | --all [--include-packages] [--coverage] [--min-coverage <percent>] [--lcov <file>] [--junit <file>] [--allow-gaps] [--jobs <n>] [--seed <dir>] [--verbose] [--trace] [--census] [--json]',
+      'napex test <TestClass[.method,method]> [--coverage] [--lcov <file>] [--junit <file>] [--allow-gaps] [--heap strict|warn|off] [--seed <dir>] [--verbose] [--trace] [--census] [--json]',
+      'napex test --covering <Class | file>... [--coverage] [--min-coverage <percent>] [--lcov <file>] [--junit <file>] [--allow-gaps] [--jobs <n>] [--heap strict|warn|off] [--seed <dir>] [--verbose] [--trace] [--census] [--json]   the test classes that name the class, or the object of the trigger',
+      'napex test <TestClass> <TestClass>... | --all [--include-packages] [--coverage] [--min-coverage <percent>] [--lcov <file>] [--junit <file>] [--allow-gaps] [--jobs <n>] [--heap strict|warn|off] [--seed <dir>] [--verbose] [--trace] [--census] [--json]',
     ],
   },
   ...maintainerCommands,

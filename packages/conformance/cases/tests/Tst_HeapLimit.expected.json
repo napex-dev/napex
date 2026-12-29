@@ -1,0 +1,85 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "aJobAfterAllocationsOfTheTest",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "aJobPastTheSynchronousLimit",
+      "outcome": "Fail",
+      "message": "System.LimitException: Apex heap size too large: 52504362",
+      "stackTrace": "External entry point\nClass.Tst_HeapLimit.Job.execute: line 23, column 1"
+    },
+    {
+      "name": "allocatedPastTheCheck",
+      "outcome": "Fail",
+      "message": "System.LimitException: Apex heap size too large: 52503974",
+      "stackTrace": "External entry point\nClass.Tst_HeapLimit.allocatedPastTheCheck: line 38, column 1"
+    },
+    {
+      "name": "allocationsAfterThoseOfAJob",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "byCallsOfThePlatform",
+      "outcome": "Fail",
+      "message": "System.LimitException: Apex heap size too large: 52502507",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "heldPastTheLimit",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "inTheTestItself",
+      "outcome": "Fail",
+      "message": "System.LimitException: Apex heap size too large: 52503955",
+      "stackTrace": "External entry point"
+    },
+    {
+      "name": "letGo",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "setToNull",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "startTestCountsOn",
+      "outcome": "Fail",
+      "message": "System.LimitException: Apex heap size too large: 52403969",
+      "stackTrace": "External entry point\nClass.Tst_HeapLimit.startTestCountsOn: line 71, column 1"
+    },
+    {
+      "name": "startTestKeepsWhatIsHeld",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "twoCallsDeep",
+      "outcome": "Fail",
+      "message": "System.LimitException: Apex heap size too large: 52503981",
+      "stackTrace": "External entry point\nClass.Tst_HeapLimit.holdThrough: line 95, column 1\nClass.Tst_HeapLimit.twoCallsDeep: line 100, column 1"
+    }
+  ]
+}

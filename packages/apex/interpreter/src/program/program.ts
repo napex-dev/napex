@@ -9,7 +9,7 @@ import type { Later } from './later.ts';
 
 export type LoadedTrigger = A.TriggerDecl & { readonly apiVersion?: number | null };
 
-export type Natives = Readonly<Pick<NativeRegistry, 'findClass' | 'lineage' | 'typeNames' | 'hidesObject' | 'isNamespace' | 'namespaceRequired' | 'queryEngine' | 'searchEngine' | 'statementHooks' | 'emailRenderer'>>;
+export type Natives = Readonly<Pick<NativeRegistry, 'findClass' | 'lineage' | 'typeNames' | 'hidesObject' | 'isNamespace' | 'namespaceRequired' | 'queryEngine' | 'searchEngine' | 'statementHooks' | 'emailRenderer' | 'heapLimit'>>;
 
 export interface ProgramParts {
   readonly natives: Natives;

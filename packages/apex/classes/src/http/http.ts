@@ -115,6 +115,7 @@ export const httpClasses = defineNativeClasses({
     });
 
     r.defineClass('HttpResponse', {
+      heapSize: (self) => (self.native as ResponseState).body?.length ?? 0,
       json: unsupportedInJson('Apex Type unsupported in JSON: System.HttpResponse'),
       namespace: 'System',
       constructors: [

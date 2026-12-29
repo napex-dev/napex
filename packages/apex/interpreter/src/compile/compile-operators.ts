@@ -11,7 +11,7 @@ import type { Build } from '../program/scope.ts';
 import { convert } from '../types/convert.ts';
 import { after, chainProbe, probeOf } from '../coverage/probes.ts';
 import { placeCode } from './compile-assign.ts';
-import { arith, equals, numberObjectEquals, truthy } from '../operators/value-semantics.ts';
+import { arith, equals, joined, numberObjectEquals, truthy } from '../operators/value-semantics.ts';
 import { declaredCollectionOf, declaredTypeOf, staticType } from '../types/static-types.ts';
 
 type RefValue = Extract<Value, { t: 'Ref' }>;
@@ -56,7 +56,7 @@ export function binaryCode(b: Build, e: A.BinaryExpr): Code {
       const x = left(rt, f);
       const y = right(rt, f);
       if (x !== null && y !== null) {
-        if (x.t === 'String' && y.t === 'String') return string(x.v + y.v);
+        if (x.t === 'String' && y.t === 'String') return joined(rt, x.v + y.v);
         if (x.t === 'Integer' && y.t === 'Integer') return integer(x.v + y.v);
       }
       rt.at(e.loc);

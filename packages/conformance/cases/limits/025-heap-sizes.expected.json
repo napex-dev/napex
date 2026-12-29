@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a String of 10,000: about 10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a String of 1,000 accented letters: about 1000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a List of 1,000 Strings: about 106902"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "the same Strings in another List: about 4004"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a List of 1,000 Integers: about 12012"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a List of 1,000 Decimals: about 32012"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a List of 1,000 Datetimes: about 60012"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a Set of 1,000 Strings: about 9902"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a Map of 1,000 pairs of Strings: about 114792"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1,000 objects of a class: about 130902"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1,000 Accounts: about 76902"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1,000 records of untyped JSON: about 87940"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "a Blob of 10,000 bytes takes less than 100: true"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "let go: 11"
+    }
+  ],
+  "exception": null
+}

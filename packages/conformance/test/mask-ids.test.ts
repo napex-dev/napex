@@ -31,4 +31,9 @@ describe('record Ids', () => {
     };
     expect(maskIds(run).debug[0]!.message).toBe('System.UnexpectedException: Salesforce System Error: <number>');
   });
+
+  it('masks the size of a heap over the limit, which Napex approximates', () => {
+    const run = { debug: [{ line: 0, level: 'EXCEPTION', message: 'System.LimitException: Apex heap size too large: 52503769' }], exception: null };
+    expect(maskIds(run).debug[0]!.message).toBe('System.LimitException: Apex heap size too large: <bytes>');
+  });
 });

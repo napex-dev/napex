@@ -36,6 +36,8 @@ export function defineLimits(r: Registry): void {
   for (const [name, counter] of Object.entries(COUNTED)) statics[`get${name}`] = answer((ctx) => integer(countOf(orgRun(ctx), counter)));
   for (const [name, limit] of Object.entries(LIMITED)) statics[`getLimit${name}`] = answer((ctx) => integer(maximumOf(orgRun(ctx), limit)));
   for (const name of ['AggregateQueries', 'MobilePushApexCalls', 'DatabaseTime', 'LimitDatabaseTime']) statics[`get${name}`] = answer(() => integer(0));
-  for (const name of ['getCpuTime', 'getHeapSize']) statics[name] = answer((ctx) => integer(machineValue(orgRun(ctx), name)));
+  statics.getCpuTime = answer((ctx) => integer(machineValue(orgRun(ctx), 'getCpuTime')));
+  statics.getHeapSize = answer((ctx) => integer(ctx.heapSize() ?? machineValue(orgRun(ctx), 'getHeapSize')));
+  r.defineHeapLimit((ctx) => maximumOf(orgRun(ctx), 'heapSize'));
   r.defineClass('Limits', { namespace: 'System', statics });
 }

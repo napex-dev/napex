@@ -13,12 +13,14 @@ import { NativeRegistry } from './program/registry.ts';
 import { Checker, allClasses, buildClass, type UserClass, type CheckCache, type Choices, type StaticTypes } from '@napex/apex-type-checker';
 import { runHost } from './host/run-host.ts';
 import { NativeBug } from './program/native-bug.ts';
+import type { LimitMode, OverLimit } from './run/heap-meter.ts';
 
 export type { DebugLine } from './run/run.ts';
 export type { TestMethodResult } from './run/census-verdict.ts';
 export type { CarriedStates, CommittedRun, QueuedJob, Transaction } from './run/transaction.ts';
 export { NativeRegistry } from './program/registry.ts';
 export { UnitProblem, type LaterUnits } from './program/later.ts';
+export type { LimitMode } from './run/heap-meter.ts';
 export { ApexStopped, stoppable } from './run/stop.ts';
 export { linesThatCount, unnamedLines } from './coverage/coverage-lines.ts';
 export { ApexSyntaxError } from '@napex/apex-parser';
@@ -28,6 +30,7 @@ export interface RunResult {
   compileProblem: string | null;
   debug: DebugLine[];
   exception: { type: string; message: string; line: number | null; stackTrace?: string } | null;
+  peakHeap?: number;
   /** Set when the run hit an unsupported feature. The other fields are then incomplete. */
   notImplemented: string | null;
 }
@@ -85,6 +88,7 @@ export interface RuntimeOptions {
   census?: boolean;
   trace?: boolean;
   coverage?: boolean;
+  heap?: LimitMode;
 }
 
 export const createRuntime = (options: RuntimeOptions): Runtime => runtimeFactory(options)(options.warn);
@@ -143,7 +147,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
   const census = options.census ? new Census() : undefined;
   const classes = new Map<string, UserClass>();
   const triggers: LoadedTrigger[] = [];
-  const settings: RunSettings = { existingIds, warn, trace: options.trace };
+  const settings: RunSettings = { existingIds, warn, trace: options.trace, heap: options.heap };
   const loadedFiles = new Set<string | undefined>();
   const askedFor = new Map<string, UnitProblem | null>();
   let loadedCheck: { problem: string | null; at: LoadedProblem | null; types: StaticTypes; choices: Choices; parts: ProgramParts; program: Program } | undefined;
@@ -271,7 +275,8 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         } else throw err;
       }
       result.debug = [...interp.debugLog];
-      return result;
+      warnOverLimit(interp, file, warn);
+      return { ...result, ...peakOf(interp) };
     },
 
     runTests(className, only) {
@@ -307,6 +312,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
           setups.forEach((m) => runMethodEntry(interp, cls, m));
           ended(interp, 'test');
         });
+        warnOverLimit(interp, `${cls.name} @TestSetup`, warn);
         setup = outcome.outcome === 'Pass' ? { states: interp.carriedStates() } : { failure: outcome };
         setupHits = (census?.take() ?? []).map((h) => ({ ...h, at: `@TestSetup ${h.at}` }));
       }
@@ -330,6 +336,8 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
             runMethodEntry(interp, cls, m);
             ended(interp, 'test');
           });
+          warnOverLimit(interp, `${cls.name}.${m.name}`, warn);
+          result = { ...result, ...peakOf(interp) };
         }
         if (census) result = withCensus(result, [...setupHits, ...census.take()]);
         run.methods.push({ name: m.name, ...result, ...(seesData ? { seeAllData: true as const } : {}), ms: performance.now() - start });
@@ -344,6 +352,16 @@ function compileError({ message, loc }: { message: string; loc: { file: string; 
   const shown = message.trimStart();
   return { text: `${shown} (${loc.file}:${loc.line})`, at: { message: shown, file: loc.file, line: loc.line } };
 }
+
+const megabytes = (bytes: number): number => Number((bytes / 1_000_000).toFixed(1));
+
+const overLimit = ({ bytes, limit }: OverLimit): string => `about ${megabytes(bytes)} MB heap, limit ${megabytes(limit)} MB (approximate)`;
+
+function warnOverLimit({ heap }: Run, what: string, warn: RuntimeOptions['warn']): void {
+  if (heap?.over) warn?.(`${what}: ${overLimit(heap.over)}`);
+}
+
+const peakOf = ({ heap }: Run): { peakHeap?: number } => (heap ? { peakHeap: heap.peak } : {});
 
 function hasAnnotation(annotations: Annotation[], name: string): boolean {
   return annotations.some((a) => a.name.toLowerCase() === name);

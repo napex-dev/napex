@@ -55,7 +55,7 @@ function fileOf(project: OpenedProject, unit: string, kind: 'class' | 'trigger')
 export async function runTests(request: TestRequest, events: TestEvents = {}): Promise<TestReport> {
   const start = performance.now();
   const { targets = [], all = false, covering: words, includePackages, minimum, allowGaps = false } = request;
-  const options: SessionOptions = { folder: request.folder, seedDir: request.seedDir, flags: request.flags, census: request.census, trace: request.trace, debug: request.debug, coverage: request.coverage };
+  const options: SessionOptions = { folder: request.folder, seedDir: request.seedDir, flags: request.flags, census: request.census, trace: request.trace, debug: request.debug, coverage: request.coverage, heap: request.heap };
   const jobsFor = (base: string | undefined, wanted: string[] | 'all') => request.jobs ?? (base ? workersWorthwhile(base, wanted, defaultJobs()) : 1);
   let jobs = words ? 1 : jobsFor(findProjectRoot(request.folder), all ? 'all' : targets);
   const pool = jobs > 1 && !words && (all || targets.length > 1) ? startPool(options, jobs) : undefined;

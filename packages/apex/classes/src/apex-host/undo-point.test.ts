@@ -15,7 +15,7 @@ const role = { name: 'UserRole', keyPrefix: '00E', fields: [] } as unknown as SO
 
 type Limit = (ctx: NativeContext, args: Value[]) => { v: number };
 const limits = new Map<string, Limit>();
-const registry = { defineClass: (_: string, def: { statics?: Record<string, { impl: Limit }> }) => Object.entries(def.statics ?? {}).forEach(([k, v]) => limits.set(k, v.impl)) } as unknown as Registry;
+const registry = { defineClass: (_: string, def: { statics?: Record<string, { impl: Limit }> }) => Object.entries(def.statics ?? {}).forEach(([k, v]) => limits.set(k, v.impl)), defineHeapLimit() {} } as unknown as Registry;
 defineLimits(registry);
 const limit = (ctx: NativeContext, name: string) => limits.get(name)!(ctx, []).v;
 

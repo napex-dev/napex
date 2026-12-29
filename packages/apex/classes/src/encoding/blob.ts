@@ -33,6 +33,7 @@ export const blobClasses = defineNativeClasses({
   name: 'apex-classes/blob',
   register(r) {
     r.defineClass('Blob', {
+      heapSize: () => 4,
       namespace: 'System',
       copy: immutableCopy,
       statics: {

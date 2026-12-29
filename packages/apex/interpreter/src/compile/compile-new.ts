@@ -2,7 +2,7 @@
 
 import type { Run, Code } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, checkedId, fieldApexType, findField, findRelationship, formatType, isReadOnlyYetSettable, isWriteable, newSObject, ref, setField, setParent, sobjectOf, toApexString, type SObjectDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { HEAP_BYTES, NotImplementedError, checkedId, fieldApexType, findField, findRelationship, formatType, isReadOnlyYetSettable, isWriteable, newSObject, ref, setField, setParent, sobjectOf, toApexString, type SObjectDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { compileExpr } from './compile.ts';
 import { instanceCall } from './call-sites.ts';
@@ -72,7 +72,9 @@ function onSObject(describe: SObjectDescribe, e: A.NewExpr, named: Named): Code 
       setField(s, field, field.type === 'id' ? checkedId(describe, held) : held);
     };
   });
+  const bytes = HEAP_BYTES.object + setters.length * HEAP_BYTES.fieldInRecord;
   return (rt, f) => {
+    rt.allocate(bytes);
     const obj = newSObject(describe);
     const s = sobjectOf(obj)!;
     for (const set of setters) set(rt, s, f);

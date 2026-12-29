@@ -1,5 +1,6 @@
 // Running test classes on an opened project: each class gets a fresh runtime (docs/explanation/design/project.md).
 import { CheckCache } from '@napex/apex-type-checker';
+import type { LimitMode } from '@napex/apex-interpreter';
 import { openProject, type OpenedProject, type ProjectFlags } from '../open/index.ts';
 import { assembleRun, isTestClass } from '../run/index.ts';
 import { readOrgData } from '../setup/index.ts';
@@ -15,6 +16,7 @@ export interface SessionOptions {
   trace?: boolean;
   debug?: boolean;
   coverage?: boolean;
+  heap?: LimitMode;
 }
 
 function parseTarget(project: OpenedProject, target: string): { className: string; methods?: string[] } {
@@ -44,7 +46,7 @@ export function openSession(opts: SessionOptions): Session {
   const project = projectOrRefuse(opts);
   const data = readOrgData(project, opts.seedDir);
   const checkCache = !process.env.NAPEX_NO_CACHE ? new CheckCache() : undefined;
-  const assembled = assembleRun(project, { seed: data.records, checkCache, census: opts.census, coverage: opts.coverage, trace: opts.trace });
+  const assembled = assembleRun(project, { seed: data.records, checkCache, census: opts.census, coverage: opts.coverage, trace: opts.trace, heap: opts.heap });
 
   return {
     project,

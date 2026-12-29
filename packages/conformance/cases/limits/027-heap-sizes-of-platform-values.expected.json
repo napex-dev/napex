@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1,000 enum constants: about 4004"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1,000 SObjectTypes: about 4004"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "1,000 SObjectFields: about 4004"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "10 exceptions with a message of 1,000: about 13494"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a response with a body of 10,000: about 10000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "an email with a body of 10,000: about 10028"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a List<Object> of 1,000 Decimals: about 72004"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "a variable of a block that has ended: about 20000"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "100 queried records: about 14290"
+    }
+  ],
+  "exception": null
+}

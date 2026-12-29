@@ -22,7 +22,8 @@ export function maskIds<T extends { debug: DebugLine[]; exception: Recording['ex
     text
       .replace(/(Assignee|targetObjectId): ([0-9A-Za-z]{15})([;.])/g, (_, label: string, id: string, end: string) => `${label}: ${number(id)}${end}`)
       .replace(ID18, (id) => (isId18(id) ? number(id) : id))
-      .replace(/(Salesforce System Error: )\d+-\d+(?: \(-?\d+\))+/g, '$1<number>');
+      .replace(/(Salesforce System Error: )\d+-\d+(?: \(-?\d+\))+/g, '$1<number>')
+      .replace(/^((?:System\.LimitException: )?Apex heap size too large: )\d+/, '$1<bytes>');
   return {
     ...run,
     debug: run.debug.map((d) => ({ ...d, message: mask(d.message) })),

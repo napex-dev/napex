@@ -13,6 +13,7 @@ export interface MethodSummary {
   stoppedBy?: StoppedBy;
   seeAllData?: true;
   census?: CensusHit[];
+  peakHeap?: number;
   debug?: DebugLine[];
 }
 
@@ -50,6 +51,7 @@ export function resultOfRun(target: string, run: TestRun, allDebug = false): Cla
       ...(m.notImplemented ? { notImplemented: m.notImplemented, stoppedBy: stoppedBy(m.gapKind) } : {}),
       ...(m.seeAllData ? { seeAllData: true as const } : {}),
       ...(m.census ? { census: m.census } : {}),
+      ...(m.peakHeap === undefined ? {} : { peakHeap: m.peakHeap }),
       ...linesOf(m.debug, allDebug),
     })),
     ...(run.compiled ? {} : { status: 'compile-error' as const }),

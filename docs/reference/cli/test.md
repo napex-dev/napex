@@ -22,6 +22,7 @@ napex test --all                        # everything
 | `--allow-gaps` | Do not fail on a Gap |
 | `--census` | Go on past each Gap and list them all |
 | `--jobs <n>` | Number of threads. Default: your CPU cores |
+| `--heap <mode>` | What to do about a test [over the heap limit](#heap): `warn` (default), `strict` or `off` |
 | `--seed <dir>` | [Seed data](../configuration.md#seed-data) for `SeeAllData=true` tests |
 | `--include-packages` | With `--all`, also run the tests in namespaced `--source` folders |
 | `--verbose` | Show every class and method, every Gap and every warning |
@@ -95,6 +96,16 @@ $ napex test --all --census
 
 It cannot be combined with coverage or `--junit`.
 
+## Heap
+
+`Limits.getHeapSize()` is approximate: near the org's number, not equal to it. `--heap` says what happens to a test that holds more than the limit, 10 MB or 25 MB in an async job:
+
+| Mode | What happens |
+| --- | --- |
+| `warn` | The test keeps its result, and a warning gives its highest number: `about 24 MB heap, limit 10 MB (approximate)`. The default |
+| `strict` | `System.LimitException` where an org throws it. An org looks only after every 50 MiB of allocations, so a test can hold more than the limit and pass, with the warning |
+| `off` | Nothing is counted, and `getHeapSize()` returns `0` |
+
 ## `--json`
 
 One document, the same for one class and for many. The keys in brackets are there only with their flag.
@@ -103,7 +114,7 @@ One document, the same for one class and for many. The keys in brackets are ther
 | --- | --- |
 | `summary` | Classes: `classes`, `passing`, `failing`, `notImplemented`, `empty`, `compileErrors`, `crashed`. `methods`: `total`, `pass`, `fail`, `notImplemented`, and `setup`, those of `notImplemented` that stopped at a setup problem. `gaps`: each `feature`, its `kind` (`gap`, `setup`, `compile-error`), the `classes` and `methods` it blocks and an `example`. `setup`: each `problem`, its `fix`, the `classes` and `methods` it blocks, and the class names in `stops`. `ms` |
 | `classes` | By name: `target`, `className`, `status`, `compileProblem`, `error` (`message`, `frames`), `ms` and `methods` |
-| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
+| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, `peakHeap` (approximate bytes, not with `--heap off`), and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
 | `warnings` | What the run had to say beside the results |
 | [`covering`] | `units` asked for, and the `uncovered` ones no test class names |
 | [`census`] | `methods`, `blocked`, `gaps`, `projectData` and `compileErrors` |

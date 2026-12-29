@@ -125,6 +125,12 @@ export class CallContext implements NativeContext, ProgramPort {
   newObject(type: ApexType, native: unknown): Value {
     return ref({ type, fields: new Map(), native });
   }
+  heapSize(): number | undefined {
+    return this.rt.heap?.read();
+  }
+  allocate(bytes: number): void {
+    this.rt.allocate(bytes);
+  }
   callStack(): StackFrame[] {
     return this.stack ?? this.rt.callStack();
   }

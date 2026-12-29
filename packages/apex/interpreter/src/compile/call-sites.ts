@@ -10,7 +10,7 @@ import { implementation } from '../program/dispatch.ts';
 import type { NativeClass } from '../program/registry.ts';
 import { methodBody, type Mode, modeOf } from './bodies.ts';
 import { callMethod } from '../calls/calls.ts';
-import { asTypeArgs, invoke, runMethod, typeArgSlots } from '../calls/frames.ts';
+import { asTypeArgs, chargeAnswer, invoke, runMethod, typeArgSlots } from '../calls/frames.ts';
 import { pickNativeOverload } from '../types/overload-types.ts';
 import { stubProviderOf } from '../calls/stubs.ts';
 import { takes } from '../program/accepts.ts';
@@ -94,7 +94,7 @@ export function instanceCall(name: string, arity: number, loc: A.Loc, site?: Cal
     if (typed !== undefined && self.t === 'Ref') args = asTypeArgs(rt, self.v.type.args, typed, args, method.takesTextAsWritten);
     rt.descend();
     try {
-      return method.impl(rt.context(loc), self, args) ?? null;
+      return chargeAnswer(rt, method.impl(rt.context(loc), self, args) ?? null);
     } finally {
       rt.ascend();
     }
@@ -111,7 +111,7 @@ export function nativeStaticCall(overloads: readonly NativeMethod[], arity: numb
     rt.calledFrom({ f, b: site.b });
     rt.descend();
     try {
-      return m.impl(rt.context(loc), args) ?? null;
+      return chargeAnswer(rt, m.impl(rt.context(loc), args) ?? null);
     } finally {
       rt.ascend();
     }

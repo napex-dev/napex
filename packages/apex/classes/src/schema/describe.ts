@@ -159,6 +159,7 @@ export const describeClasses = defineNativeClasses({
     });
 
     r.defineClass('SObjectType', {
+      heapSize: () => 0,
       json: unsupportedInJson('Apex Type unsupported in JSON: Schema.SObjectType'),
       namespace: 'Schema',
       staticLookup: (ctx, name) => {
@@ -181,6 +182,7 @@ export const describeClasses = defineNativeClasses({
     });
 
     r.defineClass('SObjectField', {
+      heapSize: () => 0,
       json: unsupportedInJson('Apex Type unsupported in JSON: Schema.SObjectField'),
       namespace: 'Schema',
       memberLookup: (ctx, self, name) => {

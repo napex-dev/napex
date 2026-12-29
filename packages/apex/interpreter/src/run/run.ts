@@ -8,6 +8,9 @@ import type { Hits } from '../coverage/hits.ts';
 import { checkStop } from './stop.ts';
 import type { Converter } from '../types/convert.ts';
 import { Program } from '../program/program.ts';
+import { heapSize, HeapWalk, type SizeHook } from './heap-size.ts';
+import { HeapMeter, type LimitMode } from './heap-meter.ts';
+import { nativeClassOfObject } from '../program/classes.ts';
 
 const MAX_STACK_DEPTH = 1000;
 const ANONYMOUS_BASE_DEPTH = 2;
@@ -67,6 +70,7 @@ export interface RunSettings {
   readonly census?: Census;
   readonly hits?: Hits;
   readonly trace?: boolean;
+  readonly heap?: LimitMode;
   readonly warn?: (message: string) => void;
   readonly classStates?: Map<object, unknown>;
 }
@@ -104,6 +108,8 @@ export class Run {
   private nesting = ANONYMOUS_BASE_DEPTH;
   private baseDepth = ANONYMOUS_BASE_DEPTH;
   private frames: CallFrame[] = [];
+  private readonly holding: Frame[] = [];
+  private outermost = 1;
   private script: CodeFrame | undefined;
   private caller: CodeFrame | undefined;
   private unit: Unit;
@@ -127,6 +133,7 @@ export class Run {
   readonly census: Census | undefined;
   readonly hits: Hits | undefined;
   readonly tracing: boolean;
+  readonly heap: HeapMeter | undefined;
   readonly warn: ((message: string) => void) | undefined;
 
   constructor(host: RunHost, program: Program, settings: RunSettings = {}) {
@@ -143,6 +150,46 @@ export class Run {
     this.hits = settings.hits;
     this.tracing = !!settings.trace;
     this.warn = settings.warn;
+    const mode = settings.heap ?? 'warn';
+    this.heap = mode === 'off' ? undefined : new HeapMeter(mode, () => this.reachable(), () => this.program.natives.heapLimit?.(this.context(this.location)) ?? Infinity);
+  }
+
+  sizeOf(v: Value): number {
+    if (this.heap === undefined) return 0;
+    const walk = new HeapWalk(this.sizeHooks());
+    walk.hold(v);
+    return walk.size();
+  }
+
+  private sizeHooks(): (obj: ApexObject) => SizeHook | undefined {
+    const { natives } = this.program;
+    const hooks = new Map<string, SizeHook | undefined>();
+    return (obj) => {
+      const { name } = obj.type;
+      if (!hooks.has(name)) hooks.set(name, natives.lineage(nativeClassOfObject(this.program, obj)).find((c) => c.heapSize)?.heapSize);
+      return hooks.get(name);
+    };
+  }
+
+  private reachable() {
+    return heapSize(this.sizeHooks(), { frames: this.holding, statics: this.staticStore.values() });
+  }
+
+  allocate(bytes: number): void {
+    const tooLarge = this.heap?.allocate(bytes);
+    if (tooLarge === undefined) return;
+    this.raised.set(tooLarge, this.callStack().slice(1));
+    throw tooLarge;
+  }
+
+  enter(f: Frame): void {
+    this.holding.push(f);
+  }
+
+  leave(): void {
+    if (this.holding.length === 1) this.heap?.settle();
+    else if (this.holding.length === this.outermost) this.heap?.settleJob();
+    this.holding.pop();
   }
 
   context(loc: SourceLoc, stack?: StackFrame[]): NativeContext {
@@ -279,17 +326,18 @@ export class Run {
   }
 
   onOwnStack<T>(loc: SourceLoc, run: () => T): T {
-    const [frames, depth, here] = [this.frames.splice(0), this.nesting, this.location];
+    const [frames, depth, here, outermost] = [this.frames.splice(0), this.nesting, this.location, this.outermost];
+    this.outermost = this.holding.length + 1;
     this.location = loc;
     this.nesting = ANONYMOUS_BASE_DEPTH;
     try {
-      return run();
+      return this.heap ? this.heap.inJob(run) : run();
     } catch (err) {
       if (err instanceof ApexException && !err.object && !this.raised.has(err)) this.raised.set(err, this.callStack());
       throw err;
     } finally {
       this.frames.push(...frames);
-      [this.nesting, this.location] = [depth, here];
+      [this.nesting, this.location, this.outermost] = [depth, here, outermost];
     }
   }
 
@@ -390,6 +438,9 @@ export class Run {
     this.states.clear();
     this.log.length = 0;
     this.frames.length = 0;
+    this.holding.length = 0;
+    this.outermost = 1;
+    this.heap?.restart();
     this.nesting = this.baseDepth;
     this.location = loc;
   }

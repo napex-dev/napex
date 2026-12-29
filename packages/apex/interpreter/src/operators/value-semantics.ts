@@ -9,8 +9,13 @@ import { stubString } from '../calls/stubs.ts';
 import { nativeMethod, callNative, invoke } from '../calls/frames.ts';
 import { findByArity, findEqualsObject } from '../program/dispatch.ts';
 
+export function joined(rt: Run, text: string): Value {
+  rt.allocate(text.length);
+  return string(text);
+}
+
 export function arith(rt: Run, op: '+' | '-' | '*' | '/', a: Value, b: Value): Value {
-  if (op === '+' && (a?.t === 'String' || b?.t === 'String')) return string(stringify(rt, a) + stringify(rt, b));
+  if (op === '+' && (a?.t === 'String' || b?.t === 'String')) return joined(rt, stringify(rt, a) + stringify(rt, b));
   return binary(op, a, b);
 }
 

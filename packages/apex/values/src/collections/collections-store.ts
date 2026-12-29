@@ -30,6 +30,10 @@ export class HashStore {
     return [...this.order];
   }
 
+  visit(each: (e: Entry) => void): void {
+    for (const e of this.order) each(e);
+  }
+
   find(ctx: NativeContext, key: Value): Entry | undefined {
     return this.lookup(ctx, key, this.hashOf(ctx, key));
   }

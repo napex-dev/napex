@@ -75,8 +75,12 @@ _Avoid_: excuse, hack, workaround
 The text over numbered conditions that says how they combine, `1 AND (2 OR 3)`, as flows, duplicate and matching rules and workflow rules write it. One parser reads it; what a condition means belongs to the feature.
 _Avoid_: boolean filter, custom logic
 
+**Approximated limit**:
+A limit whose use Napex works out from sizes measured in an org, near the org's number but not equal to it: the heap. The named exception to "Recording or Gap"; its flag says whether going over it throws, warns or is not counted.
+_Avoid_: estimated limit, machine value, soft limit
+
 **Machine value**:
-A value that only the org's own hardware counts, such as CPU time or heap size. A local run reports `0` and does not approximate it; a recording pins only what the org promises about it (never negative, never above its limit, never decreasing).
+A value that only the org's own hardware counts: CPU time. A local run reports `0` and does not approximate it; a recording pins only what the org promises about it (never negative, never above its limit, never decreasing).
 _Avoid_: estimate, approximation, measured value
 
 **Native class**:

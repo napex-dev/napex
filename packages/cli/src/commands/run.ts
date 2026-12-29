@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { assembleRun, runScript } from '@napex/project';
 import { runReport } from '../format.ts';
 import { CliError, need, type Invocation } from '../invocation.ts';
+import { limitMode } from './limitmode.ts';
 import { loadSeed, openOrFail, warningsOf } from './support.ts';
 
 function scriptOf(path: string, named: string): string {
@@ -23,7 +24,7 @@ export function runCommand(inv: Invocation): void {
   const seed = loadSeed(inv, project);
   if (!seed) return;
   const warnings = warningsOf(inv);
-  const assembled = assembleRun(project, { seed, trace: inv.has('--trace') });
+  const assembled = assembleRun(project, { seed, trace: inv.has('--trace'), heap: limitMode(inv, '--heap') });
   const result = runScript(assembled, source, file, warnings.warn);
   if (inv.json) console.log(JSON.stringify(result, null, 2));
   else console.log(runReport(file, result, performance.now() - start));

@@ -49,6 +49,7 @@ export function nativeContext({ objects = [], program = {}, ...stated }: Partial
     callStack: unstated, callerNamespace: unstated, callerApiVersion: unstated, everyCallerBefore: unstated, classSharing: unstated, debug: unstated, warn: unstated,
     orgDomain: unstated, hasPage: unstated, user: unstated, runningTest: unstated,
     query: unstated, parseQuery: unstated, sosl: unstated,
+    heapSize: () => undefined, allocate: () => {},
     program: {
       census: undefined,
       tracing: false,

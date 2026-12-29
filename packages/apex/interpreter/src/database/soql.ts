@@ -27,7 +27,10 @@ export function runQuery(rt: Run, e: A.SoqlExpr, binds: Binds): Value {
   const query = buildQuery(rt, e.query, binds, e.loc);
   binds.built?.(rt);
   const v = nested(rt, () => engine(rt.context(e.loc), query));
-  if (v?.t === 'Ref') v.v.queryResult = true;
+  if (v?.t === 'Ref') {
+    v.v.queryResult = true;
+    rt.allocate(rt.sizeOf(v));
+  }
   return v;
 }
 

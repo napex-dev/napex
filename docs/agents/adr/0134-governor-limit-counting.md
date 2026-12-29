@@ -6,7 +6,7 @@ What counts as a statement, row or query is not obvious and was established by r
 
 ## Decision
 
-Counts are kept for the method, for Test.startTest and for each async job, with queries counted after they run. Going further past a limit than recorded is a Gap, and CPU time and heap size report 0.
+Counts are kept for the method, for Test.startTest and for each async job, with queries counted after they run. Going further past a limit than recorded is a Gap, and CPU time reports 0. The heap is approximated ([0252](0252-approximated-heap.md)).
 
 ## Consequences
 
@@ -44,7 +44,7 @@ Moving a count before the operation, or counting inside an engine used by anothe
    - The limits (cases limits/015, tests/Tst_LimitsAsync): SOSL 20, future calls 50, mobile push 10, cursors 50 with 50,000,000
      rows and 100 fetch calls, pagination cursors 50 with 100,000 rows; async calls 200, and 51 in an async job; CPU 10,000 ms
      and heap 10,000,000 bytes, 60,000 ms and 25,000,000 in an async job.
-   - CPU time and heap size are machine values (docs/explanation/design/principles.md): Limits.getCpuTime and getHeapSize report 0.
+   - CPU time is a machine value (docs/explanation/design/principles.md): Limits.getCpuTime reports 0. So does getHeapSize under `--heap off`.
    - Limits.getDatabaseTime and getLimitDatabaseTime are 0 in the org too, before and after DML and a query (cases limits/019,
      limits/020, tests/Tst_LimitsDatabaseTime).
   ```
@@ -58,6 +58,6 @@ Moving a count before the operation, or counting inside an engine used by anothe
 - `packages/org/src/records/run/limits.ts`, `countPublishImmediate`: A publish of events that publish immediately: one publish DML, and no DML statement or row. An empty list is not a publish.
 - `packages/org/src/querying/soql/query.ts`, `selectsLongText`: A query of a custom metadata type adds its rows but is no SOQL query, unless its own SELECT names a long text area field: one read through a relationship or in a child subquery does not count. A flow's Get Records counts either way, so only the query engine leaves a query out (cases limits/021-023).
 - `packages/org/src/records/run/limits.ts`, `moveToLocator`: Rows a query locator holds: counted as locator rows, in place of the query rows the query just added.
-- `packages/apex/classes/src/system/limits-class.ts`, `defineLimits`, `getCpuTime`: Machine values (docs/explanation/design/principles.md): only the org's hardware counts them.
-- `packages/org/src/records/run/limits.ts`, `machineValue`: A loop that fills the heap until Limits.getHeapSize grows never ends here, and took its whole test class down with it (KernDX's UTIL_Cache_TEST). The reads are counted, and too many are a Gap.
+- `packages/apex/classes/src/system/limits-class.ts`, `defineLimits`, `getCpuTime`: A machine value (docs/explanation/design/principles.md): only the org's hardware counts it.
+- `packages/org/src/records/run/limits.ts`, `machineValue`: A loop that waits for the value to grow never ends here, and would take its whole test class down with it. The reads are counted, and too many are a Gap.
 - `packages/org/src/saving/platform-events/event-bus.ts`, `deliverBeforeFlows`: The flows of an event open no limit context: unlike a trigger's delivery, they go on counting what the publisher counted, and their writes stay pending for its callouts (case events/Tst_EventFlowLimits).

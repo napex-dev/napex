@@ -86,15 +86,11 @@
  },
  "NPSP": {
   "total": 3999,
-  "pass": 3994,
+  "pass": 3996,
   "open": {
    "BDE_BatchDataEntry_TEST": "none pass",
    "CONV_Account_Conversion_BATCH_TEST": [
     "testAccountConversion1to1"
-   ],
-   "ERR_Notifier_TEST": [
-    "shouldNotEmailErrorsWithHeapLimit",
-    "shouldNotPostErrorsToChatterWithHeapLimit"
    ],
    "RD2_EntryFormController_TEST": [
     "shouldReturnFalseWhenUserIsMissingPermissions"
@@ -103,7 +99,7 @@
  },
  "EDA": {
   "total": 2357,
-  "pass": 2342,
+  "pass": 2343,
   "open": {
    "ACCT_AdministrativeNameRefresh_TEST": [
     "newContactNewAdminAccSpanish",
@@ -133,9 +129,6 @@
     "updateContactPrimaryAfflWAccRecTypeUnenforced_Spanish",
     "updateMultipleContactPrimaryAfflWAccRecTypeUnenforced_Spanish"
    ],
-   "ERR_Notifier_TEST": [
-    "shouldNotEmailErrorsWithHeapLimit"
-   ],
    "RenameLeadConvertedAccounts_TEST": [
     "convertLeadAdminRecordType"
    ],
@@ -151,7 +144,7 @@
  },
  "Portwood": {
   "total": 2719,
-  "pass": 2665,
+  "pass": 2666,
   "open": {
    "DocGenBrowserPdfTest": [
     "keepIndividualFilesAttachesEachPdfToItsRecordAndTheJob",
@@ -209,7 +202,6 @@
     "richTextForeignFileUrlIsDiscarded"
    ],
    "DocGenMiscTests": [
-    "testAsyncExcelRenumberAllowsPeakAboveBudgetUnderLimit",
     "testGetRecordDataV3MultiLevel"
    ],
    "DocGenPdfMergerTest": [
@@ -243,7 +235,7 @@
  },
  "rflib": {
   "total": 1041,
-  "pass": 1016,
+  "pass": 1017,
   "open": {
    "rflib_ApplicationEventArchiverTest": [
     "testExecuteWithNumberOfRetainedDays",
@@ -273,7 +265,6 @@
     "testGetFieldLevelSecurityForAllProfiles_RestApiDisabled_ResultOfMoreThanMaxRecordLimitUsesApexCursor",
     "testGetFieldLevelSecurityForAllProfiles_RestApiEnabled_ResultOfLessThanMaxRecordLimitUsesApex",
     "testGetFieldLevelSecurityUser_RestApiDisabled",
-    "testGetNonPermissionableFields_StopsBeforeHeapLimit",
     "testGetObjectLevelSecurityUser_RestApiDisabled"
    ],
    "rflib_PublicGroupMemberManagerCtrlTest": [
@@ -290,7 +281,7 @@
  },
  "kerndx": {
   "total": 6882,
-  "pass": 6514,
+  "pass": 6518,
   "open": {
    "API_Base_TEST": [
     "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
@@ -469,7 +460,6 @@
     "shouldKeepTheQueryTextForReleasedFieldNameShapes"
    ],
    "QRY_Engine_TEST": [
-    "memoryCacheReportsHeapGuardDecline",
     "shouldKeepABypassedCachedReadThatDependsOnTheUserPerUser",
     "shouldNotCacheWhenLockForReferenceEnabled",
     "shouldNotCacheWhenLockForViewEnabled",
@@ -616,10 +606,7 @@
     "shouldHandleSimulatedGetException",
     "shouldHandleSimulatedPutException",
     "shouldReturnFalseWhenScopeProbeThrowsException",
-    "shouldSaveNothingFromPutAllWhenOneEntryIsTooLarge",
-    "transactionMemoryCacheEvictionMakesRoomForANewEntry",
-    "transactionMemoryCacheEvictionSkipsPastClearedEntries",
-    "transactionMemoryCachesEvictOldestAcrossOwnersUnderHeapPressure"
+    "shouldSaveNothingFromPutAllWhenOneEntryIsTooLarge"
    ],
    "UTIL_CircuitBreaker_TEST": [
     "shouldHandleCacheLoadFailure",

@@ -108,5 +108,10 @@ export function runScript(rt: Run, unit: A.AnonymousUnit): void {
   const { b, stmts } = scriptBody(modeOf(rt), unit);
   const f: Frame = { owner: undefined, self: undefined, locals: new Array<Value>(b.names.body.count), ret: null };
   rt.declareScript({ b, f });
-  for (const run of stmts) if (run(rt, f) !== NORMAL) return;
+  rt.enter(f);
+  try {
+    for (const run of stmts) if (run(rt, f) !== NORMAL) return;
+  } finally {
+    rt.leave();
+  }
 }

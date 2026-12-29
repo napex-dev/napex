@@ -15,7 +15,7 @@ Put the flags you always use in a `.napexrc` next to `sfdx-project.json`, one pe
 --seed org-data
 ```
 
-- It takes every flag on this page, and `--seed`, `--jobs`, `--target-org` and `--allow-gaps`.
+- It takes every flag on this page, and `--seed`, `--jobs`, `--heap`, `--target-org` and `--allow-gaps`.
 - A flag on the command line wins over the file.
 - Your own defaults can go in `~/.napexrc`. The project's file wins over it.
 - Paths are relative to the file. `NAPEX_NO_RC=1` ignores every file.

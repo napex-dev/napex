@@ -51,7 +51,7 @@ describe('isolation', () => {
   it('starts every class from a fresh state, however many ran before it, in any order', () => {
     const s = openSession(opts);
     for (const order of [['FirstTest', 'SecondTest', 'FirstTest'], ['SecondTest', 'FirstTest']]) {
-      for (const t of order) expect(s.run(t).methods).toEqual([{ name: 'startsFresh', outcome: 'Pass', message: null, stackTrace: null, ms: expect.any(Number) }]);
+      for (const t of order) expect(s.run(t).methods).toEqual([{ name: 'startsFresh', outcome: 'Pass', message: null, stackTrace: null, ms: expect.any(Number), peakHeap: expect.any(Number) }]);
     }
   });
 

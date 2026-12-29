@@ -28,6 +28,7 @@ export interface NativeClass {
   readonly writeOnlyFields?: ReadonlySet<string>;
   readonly unreadableFields?: ReadonlySet<string>;
   readonly copy?: NativeClassDef['copy'];
+  readonly heapSize?: NativeClassDef['heapSize'];
   readonly notSerializable?: NativeClassDef['notSerializable'];
   readonly fields: ReadonlyMap<string, { name: string; type: string }>;
   readonly removedStatics?: ReadonlyMap<string, number>;
@@ -87,6 +88,13 @@ export class NativeRegistry implements Registry {
     this.statementHooks = hooks;
   }
 
+  heapLimit: ((ctx: NativeContext) => number) | undefined;
+
+  defineHeapLimit(limit: (ctx: NativeContext) => number): void {
+    if (this.heapLimit) throw new Error('a heap limit is already registered');
+    this.heapLimit = limit;
+  }
+
   emailRenderer: ((ctx: NativeContext, templateId: string | null, whoId: string | null, whatId: string | null) => RenderedEmail) | undefined;
 
   defineEmailRenderer(renderer: (ctx: NativeContext, templateId: string | null, whoId: string | null, whatId: string | null) => RenderedEmail): void {
@@ -132,6 +140,7 @@ export class NativeRegistry implements Registry {
     if (def.extensible) cls.extensible = true;
     if (def.raised) cls.raised = def.raised;
     if (def.copy) cls.copy = def.copy;
+    if (def.heapSize) cls.heapSize = def.heapSize;
     if (def.notSerializable) cls.notSerializable = def.notSerializable;
     if (def.namespaceRequired) this.writtenWithNamespace.add((def.namespace ? name : name.slice(name.indexOf('.') + 1)).toLowerCase());
     const declared = [...Object.keys(def.statics ?? {}), ...Object.keys(def.instance ?? {})];

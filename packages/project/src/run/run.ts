@@ -1,7 +1,7 @@
 // The run of an opened project: every input a runtime takes from it and its seed, assembled once, and a fresh runtime per root with what the root reaches loaded (docs/explanation/design/project.md).
 
 import { DEFAULT_USER, type NativeClasses, type SeedRecord, type UserSettings } from '@napex/apex-model';
-import { ApexSyntaxError, runtimeFactory, type RunResult, type Runtime } from '@napex/apex-interpreter';
+import { ApexSyntaxError, runtimeFactory, type LimitMode, type RunResult, type Runtime } from '@napex/apex-interpreter';
 import { connectedPorts } from './ports.ts';
 import { builtInClasses, dataWeaveScriptClasses, visualforceComponentsOf } from '@napex/apex-classes';
 import { isSetupObject } from '@napex/org/saving';
@@ -17,6 +17,7 @@ export interface RunOptions {
   census?: boolean;
   trace?: boolean;
   coverage?: boolean;
+  heap?: LimitMode;
 }
 
 export interface ProjectRun {
@@ -37,7 +38,7 @@ function runtimeUser(project: OpenedProject): UserSettings | undefined {
   return given && { timeZone: given.timeZone ?? DEFAULT_USER.timeZone, locale: given.locale ?? DEFAULT_USER.locale, ...(given.currency && { currency: given.currency }) };
 }
 
-export function assembleRun(opened: OpenedProject, { seed: given = [], checkCache, census, coverage, trace }: RunOptions = {}): ProjectRun {
+export function assembleRun(opened: OpenedProject, { seed: given = [], checkCache, census, coverage, trace, heap }: RunOptions = {}): ProjectRun {
   const { project, seed } = withSeededRecordTypes(opened, given);
   const orgData = seed.filter((r) => !isSetupObject(r.sobject));
   const setup = readSetupData(project);
@@ -57,6 +58,7 @@ export function assembleRun(opened: OpenedProject, { seed: given = [], checkCach
     census,
     coverage,
     trace,
+    heap,
   };
   const fakes = fakeClasses(project);
   const newRuntime = runtimeFactory(inputs);

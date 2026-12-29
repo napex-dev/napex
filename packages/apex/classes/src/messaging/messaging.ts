@@ -38,6 +38,8 @@ interface ResultState {
   errors: EmailError[];
 }
 
+const textLength = ({ subject, plainTextBody, htmlBody }: MessageState): number => [subject, plainTextBody, htmlBody].reduce((sum, text) => sum + (text?.length ?? 0), 0);
+
 const msg = (self: Value) => stateOf<MessageState>(self);
 function filesOf(ctx: NativeContext, m: MessageState): Value {
   if (m.rendered && m.files === null) throw new NotImplementedError('the file attachments of a rendered email template', ctx.loc);
@@ -98,6 +100,7 @@ export const messagingClasses = defineNativeClasses({
 
     r.defineClass('Email', { namespace: 'Messaging', notConstructible: true });
     r.defineClass('SingleEmailMessage', {
+      heapSize: (self) => textLength(self.native as MessageState),
       namespace: 'Messaging',
       constructors: [
         {

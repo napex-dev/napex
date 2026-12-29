@@ -72,7 +72,7 @@ function factoryFor(c: Case, casesDir: string, unknown?: Knowledge): () => Runti
     const { labels, ports, featureParameters, components, pages, scripts } = (orgSource ??= readOrgSource());
     const namespace = variantNamespace(c.variant);
     const dataWeave = dataWeaveScriptClasses(namespace ? scriptsIn(join(VARIANT_SOURCE_DIR, c.variant)) : scripts, namespace);
-    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
+    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, heap: 'strict', checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
     factories.set(key, (factory = () => made()));
   }
   return factory;

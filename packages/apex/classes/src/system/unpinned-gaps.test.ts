@@ -29,7 +29,8 @@ describe('what no recording pins down stops with a Gap (#90)', () => {
   it('a loop that waits for a machine value to grow', () => {
     stops(`while (Limits.getHeapSize() < 1000) {}`, 'code that waits for Limits.getHeapSize() to grow');
     stops(`while (Limits.getCpuTime() < 1000) {}`, 'code that waits for Limits.getCpuTime() to grow');
-    passes(`for (Integer i = 0; i < 10000; i++) System.assertEquals(0, Limits.getHeapSize());`);
+    passes(`for (Integer i = 0; i < 10000; i++) System.assert(Limits.getHeapSize() < 1000);`);
+    passes(`List<String> held = new List<String>(); while (Limits.getHeapSize() < 1000000) held.add('x'.repeat(1000));`);
   });
 
   it('a Decimal too wide to write out', () => {

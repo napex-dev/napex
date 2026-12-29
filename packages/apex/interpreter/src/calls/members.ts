@@ -123,20 +123,25 @@ export function runInitializers(rt: Run, cls: UserClass, self: ApexObject | unde
   if (!list.length) return;
   const targets = initializerTargets(rt, cls, self === undefined);
   const f: Frame = { owner: cls, self, locals: new Array<Value>(names.body.count), ret: null };
-  for (let i = 0; i < list.length; i++) {
-    const code = list[i]!;
-    if ('run' in code) {
-      code.run(rt, f);
-      continue;
+  rt.enter(f);
+  try {
+    for (let i = 0; i < list.length; i++) {
+      const code = list[i]!;
+      if ('run' in code) {
+        code.run(rt, f);
+        continue;
+      }
+      try {
+        const v = code.value(rt, f);
+        const to = targets[i]!;
+        rt.at(code.init.value.loc);
+        to.write(rt, f, convert(rt.program, v, to.type.name));
+      } catch (err) {
+        if (!pastInitializer(rt, err, code.init.value)) throw err;
+      }
     }
-    try {
-      const v = code.value(rt, f);
-      const to = targets[i]!;
-      rt.at(code.init.value.loc);
-      to.write(rt, f, convert(rt.program, v, to.type.name));
-    } catch (err) {
-      if (!pastInitializer(rt, err, code.init.value)) throw err;
-    }
+  } finally {
+    rt.leave();
   }
 }
 

@@ -21,6 +21,7 @@ import {
   type NativeContext,
   type NativeInstanceMethod,
   type Value,
+  HEAP_BYTES,
 } from '@napex/apex-model';
 import { sortByComparator } from './sort.ts';
 import { printOrder, sortKeys } from './collection-order.ts';
@@ -75,8 +76,32 @@ function writableMap(v: Value): MapState {
   return s;
 }
 
+const boxing = (self: ApexObject, v: Value): number => (v?.t === 'Decimal' && self.type.args.at(-1)?.name === 'Object' ? HEAP_BYTES.boxedDecimal : 0);
+
+function listSize(self: ApexObject, held: (v: Value) => void): number {
+  const { items } = self.native as ListState;
+  let boxed = 0;
+  for (const item of items) {
+    held(item);
+    boxed += boxing(self, item);
+  }
+  return HEAP_BYTES.object + items.length * HEAP_BYTES.reference + boxed;
+}
+
+const storeSize = (entry: number) => (self: ApexObject, held: (v: Value) => void): number => {
+  const { store } = self.native as SetState | MapState;
+  let boxed = 0;
+  store.visit((e) => {
+    held(e.key);
+    held(e.value);
+    boxed += boxing(self, e.value);
+  });
+  return HEAP_BYTES.object + store.size * entry + boxed;
+};
+
 function cloneCollection(ctx: NativeContext, self: Value): Value {
   const obj = (self as { t: 'Ref'; v: ApexObject }).v;
+  ctx.allocate(isA(self, 'List') ? listState(self).items.length * HEAP_BYTES.reference : setState(self).store.size * 2 * HEAP_BYTES.reference);
   if (isA(self, 'List')) return ctx.newObject(obj.type, { items: [...listState(self).items], mod: 0 } satisfies ListState);
   const store = new HashStore();
   if (isA(self, 'Set')) {
@@ -212,6 +237,7 @@ function addAllToList(ctx: NativeContext, self: Value, src: Value): void {
   const items = elements(src);
   checkStore(ctx, self, items, () => `adding all ${formatTight(src)}`);
   s.items.push(...items);
+  ctx.allocate(items.length * HEAP_BYTES.reference);
   s.mod++;
 }
 
@@ -511,6 +537,7 @@ const mapMethods: Methods = {
       impl: (ctx, self, [src]) => {
         if (src === null || src === undefined) throw new ApexException('System.NullPointerException', 'Argument 1 cannot be null');
         const target = writableMap(self).store;
+        ctx.allocate(mapState(src).store.size * 2 * HEAP_BYTES.reference);
         for (const e of mapState(src).store.entries()) target.put(ctx, e.key, e.value);
       },
     },
@@ -583,13 +610,14 @@ export const collectionsClasses = defineNativeClasses({
       return store;
     };
     r.defineClass('Iterable', { namespace: 'System', typeParams: ['T'] });
-    r.defineClass('List', { namespace: 'System', typeParams: ['T'], constructors: listConstructors, instance: listMethods, copy: copyList });
+    r.defineClass('List', { namespace: 'System', typeParams: ['T'], constructors: listConstructors, instance: listMethods, copy: copyList, heapSize: listSize });
     r.defineClass('Set', {
       namespace: 'System',
       typeParams: ['T'],
       constructors: setConstructors,
       instance: setMethods,
       copy: (ctx, self, copy): SetState => ({ store: copyStore(ctx, self, copy) }),
+      heapSize: storeSize(HEAP_BYTES.reference),
     });
     r.defineClass('Map', {
       namespace: 'System',
@@ -597,6 +625,7 @@ export const collectionsClasses = defineNativeClasses({
       constructors: mapConstructors,
       instance: mapMethods,
       copy: (ctx, self, copy): MapState => ({ store: copyStore(ctx, self, copy) }),
+      heapSize: storeSize(2 * HEAP_BYTES.reference),
     });
     r.defineClass('Iterator', {
       namespace: 'System',

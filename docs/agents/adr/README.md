@@ -197,3 +197,4 @@ An issue number in a record written before development moved to this repository,
 | [0249](0249-ui-api-cases.md) | A UI API case is asked of the REST resource, and its user is made by sf |
 | [0250](0250-formula-numbers-blanks-types.md) | Formulas round, compare and refuse as the org does, and stop where a double cannot |
 | [0251](0251-test-load-data.md) | Test.loadData saves through the order of execution as an entry of its own |
+| [0252](0252-approximated-heap.md) | The heap is approximated from sizes measured in an org |

@@ -1,7 +1,7 @@
 // Running a user or native method whose arguments are values, as a frame of the Apex call stack.
 
 import type * as A from '@napex/apex-parser';
-import { type ApexObject, type ApexType, type NativeInstanceMethod, NotImplementedError, type SourceLoc, type Value } from '@napex/apex-model';
+import { HEAP_BYTES, type ApexObject, type ApexType, type NativeInstanceMethod, NotImplementedError, type SourceLoc, type Value } from '@napex/apex-model';
 import type { Calling, Frame } from '../program/scope.ts';
 import { type Exec, type Method, Run, type Body } from '../run/run.ts';
 import { typeRefText, type UserClass } from '@napex/apex-type-checker';
@@ -62,11 +62,16 @@ export function nativeMethod(rt: Run, self: Exclude<Value, null>, name: string, 
   return undefined;
 }
 
+export function chargeAnswer(rt: Run, v: Value): Value {
+  if (rt.heap !== undefined) rt.allocate(v !== null && v.t === 'String' && !v.id ? HEAP_BYTES.nativeCall + v.v.length : HEAP_BYTES.nativeCall);
+  return v;
+}
+
 export function callNative(rt: Run, m: NativeInstanceMethod, self: Exclude<Value, null>, args: Value[], loc: SourceLoc): Value {
   const converted = self.t === 'Ref' ? toTypeArgs(rt, self.v, m, args) : args;
   rt.descend();
   try {
-    return m.impl(rt.context(loc), self, converted) ?? null;
+    return chargeAnswer(rt, m.impl(rt.context(loc), self, converted) ?? null);
   } finally {
     rt.ascend();
   }
@@ -98,12 +103,14 @@ export function runFrame(rt: Run, run: Exec, locals: Value[], owner: UserClass |
   const f: Frame = { owner, self, locals, ret: null };
   const { here } = rt;
   rt.push(name, owner);
+  rt.enter(f);
   try {
     run(rt, f);
     return f.ret;
   } catch (err) {
     throw rt.located(err, rt.here);
   } finally {
+    rt.leave();
     rt.ascend();
     rt.pop();
     rt.at(here);

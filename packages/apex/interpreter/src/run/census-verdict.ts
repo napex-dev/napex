@@ -16,6 +16,7 @@ export interface TestMethodResult {
   debug?: DebugLine[];
   gapKind?: GapKind;
   census?: CensusHit[];
+  peakHeap?: number;
 }
 
 export function withCensus(result: Result, hits: CensusHit[]): Result {

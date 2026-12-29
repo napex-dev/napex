@@ -3,6 +3,7 @@
 import pc from 'picocolors';
 import { runTests, TestRefused, type Opened, type TestEvents, type TestReport, type TestRequest } from '@napex/project/testing';
 import { sym } from '../../format.ts';
+import { limitMode } from '../limitmode.ts';
 import { CliError, need, UsageError, type Invocation } from '../../invocation.ts';
 import { verdictLine } from './coveragetext.ts';
 import { junitRequest } from './junit.ts';
@@ -53,6 +54,7 @@ function testRequest(inv: Invocation, { coverage, minimum }: CoverageFlags): Tes
     coverage,
     minimum,
     trace: inv.has('--trace'),
+    heap: limitMode(inv, '--heap'),
     debug: inv.verbose,
     allowGaps: inv.has('--allow-gaps'),
   };

@@ -57,7 +57,13 @@ const bare = (name: string) => name.toLowerCase().replace(/^system\./, '');
 const OBJECT: ApexType = { name: 'Object', args: [] };
 const STRING: ApexType = { name: 'String', args: [] };
 
-export function untyped(ctx: NativeContext, n: Node): Value {
+function keyOf(keys: Map<string, Value>, name: string): Value {
+  let key = keys.get(name);
+  if (key === undefined) keys.set(name, (key = string(name)));
+  return key;
+}
+
+export function untyped(ctx: NativeContext, n: Node, keys = new Map<string, Value>()): Value {
   switch (n.k) {
     case 'null':
       return null;
@@ -68,10 +74,10 @@ export function untyped(ctx: NativeContext, n: Node): Value {
     case 'str':
       return string(n.v);
     case 'arr': {
-      return ctx.listOf(OBJECT, n.items.map((x) => untyped(ctx, x)));
+      return ctx.listOf(OBJECT, n.items.map((x) => untyped(ctx, x, keys)));
     }
     case 'obj': {
-      return ctx.mapOf(STRING, OBJECT, n.entries.map(([k, v]) => [string(k), untyped(ctx, v)]));
+      return ctx.mapOf(STRING, OBJECT, n.entries.map(([k, v]) => [keyOf(keys, k), untyped(ctx, v, keys)]));
     }
   }
 }

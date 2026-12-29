@@ -23,6 +23,7 @@ export * from './java-hash.ts';
 export * from './enum-constant.ts';
 export * from './same-boxed.ts';
 export * from './contract.ts';
+export * from './heap-bytes.ts';
 
 export const SCALAR_TYPE_NAMES: ReadonlySet<string> = new Set(['blob', 'boolean', 'date', 'datetime', 'decimal', 'double', 'id', 'integer', 'long', 'sobject', 'string', 'time']);
 

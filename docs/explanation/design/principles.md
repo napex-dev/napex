@@ -20,7 +20,7 @@ The cost is accepted: a test or a whole suite may stop on a Gap where it passed 
 
 The preview follows the rule for data and outcomes: values, errors, statuses, access refusals and saves. An error message the org returns to a component is data. Its appearance is exempt: the wording of the interface, icons, layout and timing.
 
-The exceptions that stand are behaviour that says it is not the org's, or is no behaviour of the org: [machine values](#machine-values-report-0), managed packages as stubs, and the [marked PDF](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
+The exceptions that stand are behaviour that says it is not the org's, or is no behaviour of the org: [CPU time](#cpu-time-reports-0), the [approximated heap](#the-heap-is-approximated), managed packages as stubs, and the [marked PDF](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
 
 Open questions of design, which no org behaviour answers, are decided by whoever meets them and written on the issue. `ready-for-human` is for work that needs a login, a purchase or a private org.
 
@@ -30,9 +30,13 @@ The yardsticks are whole suites: Nebula Logger, SOQL Lib and DML Lib should pass
 
 `napex docs build` downloads six of Salesforce's guides, converts them to Markdown and indexes every class, member and heading. Lookup is by name and then by words. It is a way to find what to record: what a page states, and what it leaves out, both go into cases. The index lives in the user cache, shared by every worktree, and is never committed, because the guides are Salesforce's copyright.
 
-## Machine values report 0
+## CPU time reports 0
 
-`Limits.getCpuTime()` and `Limits.getHeapSize()` return `0`. Only the org's hardware counts them, and a measured or estimated number would look like the org's without being it. `0` keeps the promises the org makes: never negative, never above the limit, never decreasing. A test that expects a CPU or heap budget to be exceeded therefore fails, and one that loops until a value grows would never end: after 100,000 reads in a run it stops with a Gap. The wall clock is not a machine value.
+`Limits.getCpuTime()` returns `0`. Only the org's hardware counts it, and a measured or estimated number would look like the org's without being it. `0` keeps the promises the org makes: never negative, never above the limit, never decreasing. A test that expects a CPU budget to be exceeded therefore fails, and one that loops until the value grows would never end: after 100,000 reads in a run it stops with a Gap. The wall clock is not a machine value.
+
+## The heap is approximated
+
+The heap is an **Approximated limit**, a named exception to "Recording or Gap". Its sizes were measured in an org and are close, not equal, so every message that shows one says `approximate`. It is there to catch a test that holds far too much, and to let code that guards its memory run that path. A type nobody measured counts a rough size and is no Gap. By default a test over the limit keeps its result and gets a warning; `--heap strict` throws where the org was recorded to throw, and `--heap off` reports `0`. [ADR 0252](../../agents/adr/0252-approximated-heap.md) holds the sizes against the org's.
 
 ## The recorder calls the org directly
 

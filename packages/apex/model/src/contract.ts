@@ -17,6 +17,7 @@ export interface Registry {
   defineQueryEngine(engine: (ctx: NativeContext, query: Query) => Value): void;
   defineSearchEngine(engine: (ctx: NativeContext, search: SoslSearch) => Value): void;
   defineStatementHooks(hooks: StatementHooks): void;
+  defineHeapLimit(limit: (ctx: NativeContext) => number): void;
   defineEmailRenderer(renderer: (ctx: NativeContext, templateId: string | null, whoId: string | null, whatId: string | null) => RenderedEmail): void;
 }
 
@@ -97,6 +98,7 @@ export interface NativeClassDef {
   extensible?: boolean;
   raised?(ctx: NativeContext, self: ApexObject, error: ApexException): void;
   copy?(ctx: NativeContext, self: ApexObject, copy: (v: Value) => Value): unknown;
+  heapSize?(self: ApexObject, held: (v: Value) => void): number;
   notSerializable?: 'unrecorded' | { inSetsAndMaps?: true };
   namespaceRequired?: true;
   fields?: Record<string, string>;
@@ -167,7 +169,12 @@ export interface NativeConstructor {
   impl(ctx: NativeContext, self: ApexObject, args: Value[]): void;
 }
 
-export interface NativeContext extends ApexValues, ApexObjects, ApexTypes, CallSite, ProjectFacts, OrgQuestions {}
+export interface NativeContext extends ApexValues, ApexObjects, ApexTypes, CallSite, ProjectFacts, OrgQuestions, Heap {}
+
+export interface Heap {
+  heapSize(): number | undefined;
+  allocate(bytes: number): void;
+}
 
 export interface ApexValues {
   equals(a: Value, b: Value): boolean;

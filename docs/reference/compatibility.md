@@ -3,7 +3,7 @@
 What Napex does as the org does, and what it cannot do yet.
 
 <!-- coverage:summary -->
-**2,610 of 2,797** recorded behaviours match the org (93.3%).
+**2,636 of 2,826** recorded behaviours match the org (93.3%).
 <!-- /coverage:summary -->
 
 Each one is a script that ran in a real org. [How that works](../explanation/how-napex-works.md#checked-against-a-real-org).
@@ -188,6 +188,7 @@ Recorded in an org, and not matched yet. You can [build one](../how-to/contribut
 | `order/006-plan-probe-enhanced-email-off.apex` | Not built | `org setting enhancedEmail = false (no recording covers it)` |
 | `order/054-assignment-rule-by-dml-options.apex` | Not built | `assignment rule Sb_Case_Assign on Case` |
 | `order/055-escalation-rule-match.apex` | Not built | `escalation rule Sb_Case_Escalate on Case` |
+| `packaged/Tst_PackageFieldAccessAdmin.cls` | Not built | `the running user's field permissions on npe03__Recurring_Donation__c.npe03__Installment_Period__c after they changed in the same transaction or runAs block` |
 | `regex/161-case-insensitive-astral-splits.apex` | Not built | `the Java regular expression /(?i)(.)\1/ (case-insensitive matching of emoji and other characters above U+FFFF)` |
 | `strings/218-equality-of-sharp-s.apex` | Not built | `System.equals of texts equal in capitals only` |
 | `tests/Tst_ApexClassRows.cls` | Differs |  |
@@ -214,6 +215,8 @@ Recorded in an org, and not matched yet. You can [build one](../how-to/contribut
 | `tests/Tst_FileLinkUnseen.cls` | Not built | `a ContentDocumentLink to a record the user may not read, in user mode` |
 | `tests/Tst_LoadDataLeadCase.cls` | Not built | `Test.loadData of Case` |
 | `tests/Tst_NamedCalloutTxn.cls` | Not built | `type ConnectApi.NamedCredentials` |
+| `tests/Tst_OwnFieldGrant.cls` | Not built | `the running user's field permissions on Sb_Parent__c.Tier__c after they changed in the same transaction or runAs block` |
+| `tests/Tst_OwnFieldRevoke.cls` | Not built | `the running user's field permissions on Sb_Parent__c.Tier__c after they changed in the same transaction or runAs block` |
 | `types/241-name-and-hash-of-platform-types.apex` | Not built | `System.hashCode of the Type SObjectType` |
 | `types/280-a-failed-cast-to-a-class-of-static-methods.apex` | Not built | `the message of a failed cast that names System.ApexPages` |
 | `uiapi/003-refused-object.uiapi.json` | Not built | `the permissions of the Standard Platform User profile, which the source does not hold` |

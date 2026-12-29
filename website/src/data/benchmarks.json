@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "machine": {
     "cpu": "Apple M4 Pro",
     "cores": 12,
@@ -12,8 +12,8 @@
       "name": "NPSP",
       "url": "https://github.com/SalesforceFoundation/NPSP",
       "commit": "f5072b4",
-      "first": 20702,
-      "ms": 12225,
+      "first": 20555,
+      "ms": 12104,
       "pass": 3999,
       "fail": 0,
       "gaps": 0
@@ -22,8 +22,8 @@
       "name": "EDA",
       "url": "https://github.com/SalesforceFoundation/EDA",
       "commit": "b311845",
-      "first": 8280,
-      "ms": 6126,
+      "first": 8442,
+      "ms": 6034,
       "pass": 2343,
       "fail": 4,
       "gaps": 10
@@ -32,8 +32,8 @@
       "name": "NebulaLogger",
       "url": "https://github.com/jongpie/NebulaLogger",
       "commit": "b792ac8",
-      "first": 3931,
-      "ms": 2220,
+      "first": 3952,
+      "ms": 2112,
       "pass": 1448,
       "fail": 1,
       "gaps": 0
@@ -42,8 +42,8 @@
       "name": "declarative-lookup-rollup-summaries",
       "url": "https://github.com/SFDO-Community/declarative-lookup-rollup-summaries",
       "commit": "823eb0a",
-      "first": 3051,
-      "ms": 1344,
+      "first": 2864,
+      "ms": 1398,
       "pass": 863,
       "fail": 0,
       "gaps": 0
@@ -52,8 +52,8 @@
       "name": "fflib-apex-mocks",
       "url": "https://github.com/apex-enterprise-patterns/fflib-apex-mocks",
       "commit": "58fb017",
-      "first": 1366,
-      "ms": 604,
+      "first": 1376,
+      "ms": 624,
       "pass": 484,
       "fail": 0,
       "gaps": 0
@@ -63,7 +63,7 @@
       "url": "https://github.com/mitchspano/trigger-actions-framework",
       "commit": "22e2ea7",
       "first": 1151,
-      "ms": 467,
+      "ms": 447,
       "pass": 172,
       "fail": 0,
       "gaps": 0
@@ -72,8 +72,8 @@
       "name": "SObjectFabricator",
       "url": "https://github.com/mattaddy/SObjectFabricator",
       "commit": "bdf66b2",
-      "first": 964,
-      "ms": 423,
+      "first": 943,
+      "ms": 417,
       "pass": 124,
       "fail": 0,
       "gaps": 0
@@ -82,8 +82,8 @@
       "name": "ApexTestKit",
       "url": "https://github.com/apexfarm/ApexTestKit",
       "commit": "607e657",
-      "first": 1704,
-      "ms": 581,
+      "first": 1736,
+      "ms": 554,
       "pass": 87,
       "fail": 0,
       "gaps": 0

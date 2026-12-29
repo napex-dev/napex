@@ -26,6 +26,7 @@ const registry: Registry = {
   defineQueryEngine() {},
   defineSearchEngine() {},
   defineStatementHooks() {},
+  defineHeapLimit() {},
   defineEmailRenderer() {},
 };
 for (const classes of builtInClasses) classes.register(registry);

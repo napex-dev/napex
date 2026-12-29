@@ -1,0 +1,30 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Cmp_CacheListsRemoved",
+      "problem": {"message":"Method was removed after version 54.0: get","line":2},
+      "others": [
+        {"message":"Method was removed after version 54.0: contains","line":3},
+        {"message":"Method was removed after version 54.0: remove","line":4},
+        {"message":"Method does not exist or incorrect signature: void remove(Set<String>) from the type cache.Org","line":10},
+        {"message":"Method does not exist or incorrect signature: void get(List<String>) from the type cache.Session","line":11},
+        {"message":"Method does not exist or incorrect signature: void contains(List<String>) from the type cache.Session","line":12},
+        {"message":"Method does not exist or incorrect signature: void remove(List<String>) from the type cache.Session","line":13},
+        {"message":"Method does not exist or incorrect signature: void get(List<String>) from the type cache.OrgPartition","line":14},
+        {"message":"Method does not exist or incorrect signature: void contains(List<String>) from the type cache.OrgPartition","line":14},
+        {"message":"Method does not exist or incorrect signature: void remove(List<String>) from the type cache.OrgPartition","line":14},
+        {"message":"Method does not exist or incorrect signature: void get(List<String>) from the type cache.SessionPartition","line":15},
+        {"message":"Method does not exist or incorrect signature: void contains(List<String>) from the type cache.SessionPartition","line":15},
+        {"message":"Method does not exist or incorrect signature: void remove(List<String>) from the type cache.SessionPartition","line":15},
+        {"message":"Method does not exist or incorrect signature: void get(List<String>) from the type cache.Partition","line":16},
+        {"message":"Method does not exist or incorrect signature: void contains(List<String>) from the type cache.Partition","line":16},
+        {"message":"Method does not exist or incorrect signature: void remove(List<String>) from the type cache.Partition","line":16},
+        {"message":"Method does not exist or incorrect signature: void get(Set<Id>) from the type cache.Org","line":17},
+        {"message":"Ambiguous method signature: void get(NULL)","line":18}
+      ]
+    },
+    {"name":"Cmp_CacheListsAt54","problem":{"message":"Illegal assignment from List<Object> to Map<String,Object>","line":6},"others":[{"message":"Illegal assignment from List<Boolean> to Map<String,Boolean>","line":7},{"message":"Illegal assignment from List<Boolean> to Map<String,Boolean>","line":8},{"message":"Method does not exist or incorrect signature: void remove(Set<String>) from the type cache.Org","line":9},{"message":"Method does not exist or incorrect signature: void get(List<String>) from the type cache.Session","line":10}]},
+    {"name":"Cmp_CacheListsAt55","problem":{"message":"Method was removed after version 54.0: get","line":3}}
+  ]
+}

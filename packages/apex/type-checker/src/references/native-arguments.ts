@@ -34,6 +34,7 @@ interface Call {
   receiver: Named;
   args: StaticType[];
   isStatic?: true;
+  apiVersion?: number;
 }
 
 const platform = (t: Named): string => (t.user ? '' : bareName(t).toLowerCase());
@@ -127,7 +128,9 @@ function refusesBulk(c: Call, sigs: readonly Pick<NativeSig, 'params'>[], missin
 const plainName = (type: string): string => type.toLowerCase().replace(/\bsystem\./g, '').replace(/\s/g, '');
 const sameParams = (a: readonly string[], b: readonly string[]): boolean => a.every((p, i) => plainName(p) === plainName(b[i]!));
 
-function overloads(c: Call, native: NativeTypeInfo, built: readonly NativeSig[]): Pick<NativeSig, 'params'>[] {
+type Overload = Pick<NativeSig, 'params' | 'removed'>;
+
+function overloads(c: Call, native: NativeTypeInfo, built: readonly NativeSig[]): Overload[] {
   const type = native.name.includes('.') ? native.name : `${native.namespace ?? 'System'}.${native.name}`;
   const listed = COLLECTIONS.has(native.name.toLowerCase()) ? undefined : c.ck.orgTypes?.platformMethod?.(type, c.at.name)?.[c.isStatic ? 'static' : 'instance'];
   const taking = (params: readonly string[]) => params.length === c.args.length;
@@ -165,8 +168,10 @@ export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: r
   const fits = sigs.filter((s) => params.get(s)!.every((p, i) => argumentFits(ck, args[i]!, p) && !(c.isStatic && narrowsDecimal(args[i]!, p))));
   if (!fits.length) return !takesUnlisted(c, UNLISTED[`${cls}.${method}`] ?? []) && missing();
   if (refusesDeepClone(c)) return true;
+  const removed = fits.map((s) => s.removed ?? Infinity);
+  if (removed.every((version) => (c.apiVersion ?? Infinity) > version)) return refuse(c, `Method was removed after version ${removed[0]}.0: ${c.at.name}`);
   if (fits.length < 2 || !args.some((a) => a.kind === 'null')) return false;
   const exact = fits.filter((s) => args.every((a, i) => a.kind === 'null' || sameStatic(a, params.get(s)![i]!)));
-  const rank = (x: Pick<NativeSig, 'params'>, y: Pick<NativeSig, 'params'>) => params.get(x)!.map((p, i) => (sameForNull(p, params.get(y)![i]!) ? 'yes' : ck.assignable(p, params.get(y)![i]!)));
+  const rank = (x: Overload, y: Overload) => params.get(x)!.map((p, i) => (sameForNull(p, params.get(y)![i]!) ? 'yes' : ck.assignable(p, params.get(y)![i]!)));
   return !mostSpecific(exact.length ? exact : fits, rank, false).length && refuse(c, `Ambiguous method signature: ${signatureText(c)}`);
 }

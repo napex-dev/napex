@@ -76,7 +76,7 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     if (lacksMethod(ck.natives, target.native, e)) return missing(shownNative(target.native)), UNKNOWN;
     if (refusesInstanceThroughType(ck, target.native, e, args, ctx)) return UNKNOWN;
     if (refusesSystemComparison(ck, target.native, e, args)) return UNKNOWN;
-    if (refusesStaticArguments(ck, target.native, args, e)) return UNKNOWN;
+    if (refusesStaticArguments(ck, target.native, args, e, ctx.owner?.apiVersion)) return UNKNOWN;
     const removed = target.native.removedStatics?.get(e.name.toLowerCase());
     if (removed !== undefined && (ctx.owner?.apiVersion ?? Infinity) > removed) ck.report(`Method was removed after version ${removed}.0: ${e.name}`, e.loc);
     if (target.native.name === 'Math') checkNullNumbers(ck, target.native.statics, e, args);
@@ -113,9 +113,9 @@ function refusesArguments(ck: Checker, native: NativeTypeInfo, receiver: Named, 
   return refusesNativeArguments({ ck, at, receiver, args }, native, built, shownNative(native));
 }
 
-function refusesStaticArguments(ck: Checker, native: NativeTypeInfo, args: StaticType[], at: A.CallExpr): boolean {
+function refusesStaticArguments(ck: Checker, native: NativeTypeInfo, args: StaticType[], at: A.CallExpr, apiVersion: number | undefined): boolean {
   const known = native.statics.get(at.name.toLowerCase());
-  return !!known && refusesNativeArguments({ ck, at, receiver: named(native.name) as Named, args, isStatic: true }, native, known, shownNative(native));
+  return !!known && refusesNativeArguments({ ck, at, receiver: named(native.name) as Named, args, isStatic: true, apiVersion }, native, known, shownNative(native));
 }
 
 const SETTING_STATIC_ARITY: Record<string, number> = { getall: 0, getinstance: 0, getvalues: 1, getorgdefaults: 0 };

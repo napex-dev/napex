@@ -36,6 +36,7 @@ import { genericFits, isInvalidType, isPrimitiveBesideException, refuseSystemNam
 export interface NativeSig {
   readonly params: readonly string[];
   returns: string;
+  readonly removed?: number;
 }
 
 export interface NativeTypeInfo {

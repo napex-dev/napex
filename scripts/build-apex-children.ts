@@ -6,9 +6,12 @@ import { gzipSync } from 'node:zlib';
 import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
 import { DEFAULT_VARIANT } from '../packages/conformance/src/scratch-orgs/variants.ts';
 import { STANDARD_DIR, apexChildrenFile, openStandardSchema } from '../packages/schema/src/index.ts';
+import type { FieldSchema } from '../packages/apex/model/src/index.ts';
 import { connectOrg } from '../packages/real-org/src/index.ts';
 
 const BATCH = 100;
+const PARENTS_OF_DESCRIBED_FIELDS = ['Account', 'Contact', 'Opportunity'];
+const DESCRIBED_FIELDS = ['ActivityRecurrence2', 'ActivityRecurrence2Exception', 'CollabDocumentMetricRecord', 'CollabTemplateMetricRecord', 'CollabUserEngmtRecordLink', 'FileBasedDataImport'];
 
 const [org, variant = DEFAULT_VARIANT] = process.argv.slice(2);
 if (!org) {
@@ -82,9 +85,35 @@ const objects = [...described.result.logs.matchAll(/\|DEBUG\|object;(.*)$/gm)].m
   const [name, listed, keyPrefix, label, labelPlural, queryable, createable, updateable, deletable, searchable, feeds, other] = line!.split(';') as [string, string, string, string, string, string, string, string, string, string, string, string];
   if (listed !== 'false' || other !== 'false') throw new Error(`${name} is listed, accessible or has a flag no object outside the schema had before`);
   const flags = Object.entries({ queryable, createable, updateable, deletable, searchable }).filter(([, v]) => v === 'true');
-  return { name, label, labelPlural, ...(keyPrefix && { keyPrefix }), ...Object.fromEntries(flags.map(([f]) => [f, true])), feedEnabled: feeds === 'true', partial: true, partialChildren: true, describedOnly: true, fields: [] };
+  return { name, label, labelPlural, ...(keyPrefix && { keyPrefix }), ...Object.fromEntries(flags.map(([f]) => [f, true])), feedEnabled: feeds === 'true', partial: true, partialChildren: true, describedOnly: true, fields: [] as FieldSchema[] };
 });
 if (objects.length !== parents.size) throw new Error(`the log describes ${objects.length} of ${parents.size} objects outside the schema`);
+
+writeFileSync(join(scripts, 'fields.apex'), `Set<String> wanted = new Set<String>{ ${DESCRIBED_FIELDS.map((n) => `'${n}'`).join(',')} };
+Set<String> seen = new Set<String>();
+for (Schema.SObjectType parent : new List<Schema.SObjectType>{ ${PARENTS_OF_DESCRIBED_FIELDS.map((n) => `${n}.SObjectType`).join(', ')} }) {
+  for (Schema.ChildRelationship c : parent.getDescribe().getChildRelationships()) {
+    String child = String.valueOf(c.getChildSObject());
+    if (!wanted.contains(child) || !seen.add(child + '.' + c.getField())) continue;
+    Schema.DescribeFieldResult d = c.getField().getDescribe();
+    List<String> referenceTo = new List<String>();
+    for (Schema.SObjectType t : d.getReferenceTo()) {
+      if (!String.valueOf(t).contains('__')) referenceTo.add(String.valueOf(t));
+    }
+    Boolean other = d.isAccessible() || d.isCreateable() || d.isUpdateable() || d.isPermissionable() || d.isCascadeDelete() || d.isCustom() || d.isNameField() || d.isRestrictedPicklist() || d.isExternalId() || d.isUnique() || d.isCaseSensitive() || d.isAutoNumber() || d.isCalculated() || d.isDefaultedOnCreate() || d.isIdLookup() || d.isEncrypted() || d.isDeprecatedAndHidden() || !d.isFilterable() || !d.isSortable() || !d.isGroupable() || !d.isNillable() || d.getType() != Schema.DisplayType.REFERENCE || d.getLength() != 18 || d.getInlineHelpText() != null || d.getCompoundFieldName() != null || d.getDefaultValue() != null || d.getDefaultValueFormula() != null;
+    System.debug('field;' + String.join(new List<String>{ child, d.getName(), d.getLabel(), d.getRelationshipName(), String.valueOf(d.isNamePointing()), String.valueOf(other), String.join(referenceTo, ',') }, ';'));
+  }
+}`);
+const fieldRun = JSON.parse(execFileSync('sf', ['apex', 'run', '-o', org, '-f', join(scripts, 'fields.apex'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 29 })) as { result: { logs: string } };
+for (const [, line] of fieldRun.result.logs.matchAll(/\|DEBUG\|field;(.*)$/gm)) {
+  const [child, name, label, relationshipName, namePointing, other, referenceTo] = line!.split(';') as [string, string, string, string, string, string, string];
+  if (other !== 'false') throw new Error(`${child}.${name} answers a flag no field of an object outside the global describe had before`);
+  const object = objects.find((o) => o.name === child)!;
+  object.fields.push({ name, label, type: 'reference', nillable: true, ...(namePointing === 'true' && { namePointing: true }), relationshipName, referenceTo: referenceTo.split(',') });
+}
+const undescribed = DESCRIBED_FIELDS.filter((n) => !objects.find((o) => o.name === n)?.fields.length);
+if (undescribed.length) throw new Error(`the log describes no field of ${undescribed.join(', ')}`);
+for (const o of objects) o.fields.sort((a, b) => a.name.localeCompare(b.name));
 rmSync(scripts, { recursive: true });
 writeFileSync(join(STANDARD_DIR, apexChildrenFile(apiVersion, variant)), gzipSync(JSON.stringify({ children: hidden, objects: objects.sort((a, b) => a.name.localeCompare(b.name)) }), { level: 9 }));
 console.log(`${variant} v${apiVersion}: ${Object.values(hidden).flat().length} child relationships that only Apex lists, and the standard objects it lists none for, ${Object.keys(hidden).length} objects in all; ${objects.length} objects it only describes`);

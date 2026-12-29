@@ -207,12 +207,16 @@ export function orgTargets(source: SObjectSchema[]): OrgTargets {
 
 const ATTACHABLE_LOOKUPS = ['contentdocumentlink.linkedentityid', 'contentversion.firstpublishlocationid', 'note.parentid', 'attachment.parentid'];
 const ACTIVITY_LOOKUPS = ['task.whatid', 'event.whatid', 'emailmessage.relatedtoid'];
+const SERIES_LOOKUPS = ['activityrecurrence2.whatid', 'activityrecurrence2exception.whatid'];
 
 export function withOrgTargets(name: string, fields: readonly FieldSchema[], targets: OrgTargets): readonly FieldSchema[] {
   return fields.map((f) => {
     const key = `${name}.${f.name}`.toLowerCase();
-    const extra = ATTACHABLE_LOOKUPS.includes(key) ? targets.attachable : ACTIVITY_LOOKUPS.includes(key) ? targets.activities : [];
-    return extra.length && f.referenceTo ? { ...f, referenceTo: [...f.referenceTo, ...extra.filter((t) => !f.referenceTo!.includes(t))] } : f;
+    const series = SERIES_LOOKUPS.includes(key);
+    const extra = series || ATTACHABLE_LOOKUPS.includes(key) ? targets.attachable : ACTIVITY_LOOKUPS.includes(key) ? targets.activities : [];
+    if (!extra.length || !f.referenceTo) return f;
+    const referenceTo = [...f.referenceTo, ...extra.filter((t) => !f.referenceTo!.includes(t))];
+    return { ...f, referenceTo: series ? referenceTo.sort() : referenceTo };
   });
 }
 

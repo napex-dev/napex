@@ -139,6 +139,19 @@ describe('polymorphic lookups that depend on the org', () => {
     }
   });
 
+  it('lets the series of an activity point to any custom object, in the order of the names, without listing it', () => {
+    const { schema } = openProject(sfdx({ ...objectFile('Thing__c'), ...objectFile('Hier__c', '<customSettingsType>Hierarchy</customSettingsType>'), ...objectFile('Fired__e') }));
+    for (const name of ['ActivityRecurrence2', 'ActivityRecurrence2Exception']) {
+      expect(schema.sobject!(name)).toBeUndefined();
+      const fields = schema.sobject!(name, { unlisted: true })!.fields;
+      const what = fields.find((f) => f.name === 'WhatId')!.referenceTo!;
+      expect(what).toEqual(expect.arrayContaining(['Account', 'Hier__c', 'Thing__c']));
+      expect(what).not.toContain('Fired__e');
+      expect(what).toEqual([...what].sort());
+      expect(fields.find((f) => f.name === 'WhoId')!.referenceTo).toEqual(['Contact', 'Lead']);
+    }
+  });
+
   it('leaves the standard targets alone when the project has no custom object', () => {
     const { schema } = openProject(sfdx({ 'force-app/README.md': 'no metadata' }));
     expect(targets(schema, 'Task', 'WhatId')).not.toContain('Thing__c');

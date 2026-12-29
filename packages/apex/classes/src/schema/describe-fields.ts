@@ -20,11 +20,12 @@ type FieldInfo = { sobject: string; field: FieldDescribe; full?: boolean };
 type Entry = NonNullable<FieldDescribe['picklist']>[number];
 type FieldsState = { describe: SObjectDescribe; staticForm: boolean | 'token' };
 
+const objectOf = (ctx: NativeContext, name: string) => ctx.sobject(name) ?? ctx.sobject(name, { describing: true, unlisted: true });
 const fieldOf = (self: Value) => (self as { t: 'Ref'; v: { native: FieldInfo } }).v.native;
 const entryOf = (self: Value) => (self as { t: 'Ref'; v: { native: Entry } }).v.native;
 
 export function fieldDescribeValue(ctx: NativeContext, sobject: string, fieldName: string, full = false): Value {
-  const d = ctx.sobject(sobject);
+  const d = objectOf(ctx, sobject);
   const field = d && findField(d, fieldName);
   if (!field) throw new NotImplementedError(`the describe of ${sobject}.${fieldName}, which the schema lacks`, ctx.loc, lackingIn(`${sobject}.${fieldName}`));
   return ref({ type: { name: FIELD_DESCRIBE, args: [] }, fields: new Map(), native: { sobject: d.name, field, full } satisfies FieldInfo });
@@ -71,7 +72,7 @@ const UNANSWERED = {
 };
 
 function flag(name: string, get: (f: FieldDescribe, ctx: NativeContext, d: SObjectDescribe | undefined) => boolean) {
-  return { params: [], returns: 'Boolean', impl: (ctx: NativeContext, self: Value) => { const { sobject, field } = fieldOf(self); return boolean(get(field, ctx, ctx.sobject(sobject))); } };
+  return { params: [], returns: 'Boolean', impl: (ctx: NativeContext, self: Value) => { const { sobject, field } = fieldOf(self); return boolean(get(field, ctx, objectOf(ctx, sobject))); } };
 }
 
 function typeFlag(name: string, allows: (f: FieldDescribe) => boolean) {
@@ -99,7 +100,7 @@ export const describeFieldsClasses = defineNativeClasses({
     r.defineClass('DescribeFieldResult', {
       namespace: 'Schema',
       ...readAsProperties('DescribeFieldResult', {
-        isPermissionable: flag('isPermissionable', (f, ctx, d) => takesFieldPermissions(ctx.loc, d!, f)),
+        isPermissionable: flag('isPermissionable', (f, ctx, d) => !d!.describedOnly && takesFieldPermissions(ctx.loc, d!, f)),
         ...identityMethods((self) => `${fieldOf(self).sobject}.${fieldOf(self).field.name}`.toLowerCase(), (self) => !!fieldOf(self).full),
         getName: { params: [], returns: 'String', impl: (_, self) => string(fieldOf(self).field.name) },
         getLocalName: { params: [], returns: 'String', impl: (ctx, self) => localNameOf(ctx, fieldOf(self).field.name) },
@@ -127,7 +128,7 @@ export const describeFieldsClasses = defineNativeClasses({
         getPrecision: { params: [], returns: 'Integer', impl: (_, self) => integer(fieldOf(self).field.precision ?? 0) },
         getLabel: { params: [], returns: 'String', impl: (ctx, self) => {
             const { sobject, field } = fieldOf(self);
-            const label = fieldLabel(ctx, ctx.sobject(sobject)!, field.name, field.label);
+            const label = fieldLabel(ctx, objectOf(ctx, sobject)!, field.name, field.label);
             if (label === undefined) throw new NotImplementedError(`the label of ${sobject}.${field.name}, which the schema lacks`, ctx.loc, 'project-data');
             return string(label);
           } },
@@ -138,7 +139,7 @@ export const describeFieldsClasses = defineNativeClasses({
         getType: { params: [], returns: 'Schema.DisplayType', impl: (ctx, self) => displayTypeOf(ctx, fieldOf(self).sobject, fieldOf(self).field) },
         getRelationshipOrder: { params: [], returns: 'Integer', impl: (ctx, self) => {
             const { sobject, field } = fieldOf(self);
-            const order = relationshipOrder(ctx.sobject(sobject), field, ctx.loc);
+            const order = relationshipOrder(objectOf(ctx, sobject), field, ctx.loc);
             return order === null ? null : integer(order);
           } },
         isCascadeDelete: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!fieldOf(self).field.cascadeDelete) },
@@ -169,7 +170,7 @@ export const describeFieldsClasses = defineNativeClasses({
         isRestrictedPicklist: flag('isRestrictedPicklist', (f) => !!f.restrictedPicklist),
         isCreateable: flag('isCreateable', (f, ctx, d) => (d ? accessView(orgRun(ctx), ctx).writable(d, f, 'create') : !!f.createable)),
         isUpdateable: flag('isUpdateable', (f, ctx, d) => (d ? accessView(orgRun(ctx), ctx).writable(d, f, 'update') : !!f.updateable)),
-        isAccessible: flag('isAccessible', (f, ctx, d) => !unseen(programOf(ctx), f) && (!d || accessView(orgRun(ctx), ctx).canField(d, f, 'read', true))),
+        isAccessible: flag('isAccessible', (f, ctx, d) => !d?.describedOnly && !unseen(programOf(ctx), f) && (!d || accessView(orgRun(ctx), ctx).canField(d, f, 'read', true))),
         isFilterable: typeFlag('isFilterable', filterableType),
         isSortable: typeFlag('isSortable', sortableType),
         isGroupable: typeFlag('isGroupable', groupableType),

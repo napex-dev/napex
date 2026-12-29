@@ -389,6 +389,15 @@ describe('a collection where another is wanted (hunt collection-types)', () => {
     expect(checker(`List<Call> a; List<Other> b = a;`)).toEqual(['Illegal assignment from List<Call> to List<Other>']);
   });
 
+  it('takes a value of a native interface only as that interface and Object', () => {
+    const info = (name: string) => ({ ...list, name, namespace: 'System', typeParams: [] });
+    const known = [info('Comparable'), info('Queueable')];
+    const natives: NativeTypes = { ...noNatives, findClass: (n) => known.find((k) => k.name.toLowerCase() === n.toLowerCase()) ?? noNatives.findClass(n), typeNames: (c) => new Set([c!.name.toLowerCase()]) };
+    const checker = (script: string) => new Checker(new Map(), natives).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
+    expect(checker(`Comparable a; Comparable b = a; Object c = a;`)).toEqual([]);
+    expect(checker(`Comparable a; Queueable b = a;`)).toEqual(['Illegal assignment from System.Comparable to System.Queueable']);
+  });
+
   it('takes only the same key type from Map to Map', () => {
     expect(check(`Map<Child, String> a; Map<Parent, String> b = a;`)).toEqual(['Illegal assignment from Map<Child,String> to Map<Parent,String>']);
   });

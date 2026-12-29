@@ -34,7 +34,7 @@ const PLATFORM_INTERFACES: Record<string, PlatformInterface> = Object.fromEntrie
 
 export const takesTypeArgument = (of: PlatformInterface): boolean => of.methods.some((m) => /\bT\b/.test(m));
 
-export function platformInterface(ref: A.TypeRef): PlatformInterface | undefined {
+export function platformInterface(ref: Pick<A.TypeRef, 'name'>): PlatformInterface | undefined {
   const written = ref.name.toLowerCase();
   return PLATFORM_INTERFACES[written] ?? PLATFORM_INTERFACES[`system.${written}`];
 }

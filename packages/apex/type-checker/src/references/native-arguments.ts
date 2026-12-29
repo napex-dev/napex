@@ -4,7 +4,7 @@ import type * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, isPrimitive, named, refusedScalars, sameStatic, bareName, type Named, type StaticType } from '../types/static-type.ts';
 import { mostSpecific } from '../types/overload-rules.ts';
 import { type NativeSig, type NativeTypeInfo, Checker, hasUnknown } from '../checker.ts';
-import { refusedKind } from '../types/conversions.ts';
+import { isInterfaceValue, refusedKind } from '../types/conversions.ts';
 import { fullNativeName, genericFits, parseSig } from '../types/typing.ts';
 
 const UNLISTED: Record<string, string[][]> = {
@@ -49,6 +49,7 @@ const NULL_AMBIGUOUS: Record<string, number> = {
 const SCALARS = new Set(['string', 'id', 'boolean', 'integer', 'long', 'decimal', 'double', 'date', 'datetime', 'time', 'blob']);
 const COLLECTIONS = new Set(['list', 'set', 'map']);
 const ITERATES = new Set(['iterable', 'iterator']);
+const ANY_COMPARATOR = /^comparator<t>$/i;
 const QUALIFIED: Record<string, string> = { type: 'System.Type', sobjecttype: 'Schema.SObjectType', sobjectfield: 'Schema.SObjectField' };
 const SHOWN: Record<string, string> = { ...QUALIFIED, iterable: 'System.Iterable', iterator: 'System.Iterator', dmloptions: 'Database.DMLOptions' };
 
@@ -73,7 +74,7 @@ export function argumentFits(ck: Checker, from: StaticType, to: StaticType): boo
   const [a, b] = [platform(from), platform(to)];
   if (COLLECTIONS.has(a) || COLLECTIONS.has(b) || (ITERATES.has(b) && (from.user || ITERATES.has(a))) || (ITERATES.has(a) && !!to.user)) return takesCollection(ck, from, to);
   if (SCALARS.has(a) || SCALARS.has(b)) return SCALARS.has(a) && SCALARS.has(b) && !refusedScalars(from, to);
-  if (from.user) return !isRecord(to) && !refusedKind(ck, from, to);
+  if (from.user || isInterfaceValue(ck, from)) return !isRecord(to) && !refusedKind(ck, from, to);
   if (to.user) return !isRecord(from);
   if (isRecord(from) || isRecord(to)) return b === 'sobject' && isRecord(from);
   return !(QUALIFIED[a] && QUALIFIED[b]) && platformClassFits(ck, from, to);
@@ -93,6 +94,7 @@ const narrowsDecimal = (from: StaticType, to: StaticType): boolean => from.kind 
 
 function takesCollection(ck: Checker, from: Named, to: Named): boolean {
   const [a, b] = [platform(from), platform(to)];
+  if (from.user && !to.args.length) return !refusedKind(ck, from, to);
   const generic = !!to.args.length && (COLLECTIONS.has(b) || ITERATES.has(b)) && (!!from.user || (!!from.args.length && (COLLECTIONS.has(a) || ITERATES.has(a))));
   return generic ? genericFits(ck, from, to) !== false : a === b || (b === 'iterable' && a !== 'map');
 }
@@ -182,7 +184,7 @@ export function refusesNativeArguments(c: Call, native: NativeTypeInfo, built: r
   const bulk = refusesBulk(c, sigs, missing);
   if (bulk !== undefined) return bulk;
   const bind = (v: string) => c.receiver.args[native.typeParams.indexOf(v)];
-  const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, p, bind))]));
+  const params = new Map(sigs.map((s) => [s, s.params.map((p) => parseSig(ck, ANY_COMPARATOR.test(p) ? 'Comparator' : p, bind))]));
   const fits = sigs.filter((s) => params.get(s)!.every((p, i) => argumentFits(ck, args[i]!, p) && !(c.isStatic && narrowsDecimal(args[i]!, p))));
   const hidden = HIDDEN[`${cls}.${method}`];
   const unseen = hidden && takes(c, hidden.params) && !args.some((a, i) => narrowsDecimal(a, parseSig(ck, hidden.params[i]!, bind))) ? { params: hidden.params } : undefined;

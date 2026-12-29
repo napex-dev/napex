@@ -97,9 +97,9 @@ export function qualifiedNative(native: NativeTypeInfo, written: string): string
   return native.namespace && written.toLowerCase() === `${native.namespace}.${native.name}`.toLowerCase() ? `${native.namespace}.${native.name}` : native.name;
 }
 
-type Kind = 'list' | 'set' | 'map' | 'iterable' | 'iterator' | 'comparator';
+type Kind = 'list' | 'set' | 'map' | 'iterable' | 'iterator' | 'comparator' | 'batchable';
 
-const KINDS = new Set<string>(['list', 'set', 'map', 'iterable', 'iterator', 'comparator']);
+const KINDS = new Set<string>(['list', 'set', 'map', 'iterable', 'iterator', 'comparator', 'batchable']);
 
 export const NUMBER_WIDENS: Record<string, string[]> = { integer: ['long', 'decimal', 'double'], long: ['decimal', 'double'], decimal: ['double'], double: ['decimal'] };
 

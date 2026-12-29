@@ -3,6 +3,7 @@
 import type { Checker, NativeTypeInfo } from '../checker.ts';
 import type { UserClass } from '../classes/classes.ts';
 import { exceptionBase } from '../classes/declarations.ts';
+import { platformInterface } from '../classes/platform-interfaces.ts';
 import { fullNativeName, genericFits, platformEnum } from './typing.ts';
 import { bareName, formatStatic, isCollectionOrMap, isNamed, isPrimitive, isScalar, sameStatic, takesChildRecords, type Named, type StaticType } from './static-type.ts';
 
@@ -11,7 +12,7 @@ const namedNatives = (ck: Checker, cls: UserClass): (NativeTypeInfo | undefined)
 
 const knowsEveryInterface = (ck: Checker, cls: UserClass): boolean => namedNatives(ck, cls).every(Boolean);
 
-export const knowsEveryParent = (ck: Checker, cls: UserClass): boolean => !ck.table.foreignBase(cls) && knowsEveryInterface(ck, cls);
+export const knowsEveryParent = (ck: Checker, cls: UserClass): boolean => (!ck.table.foreignBase(cls) || !!exceptionBase(ck, cls)) && knowsEveryInterface(ck, cls);
 
 type Kind = 'object' | 'scalar' | 'enum' | 'sobject' | 'collection' | 'exception' | 'user' | 'platform' | 'native';
 
@@ -35,10 +36,15 @@ export function mayImplement(ck: Checker, cls: UserClass, to: Named): boolean {
   return namedNatives(ck, cls).some((native) => !native || (!!wanted && ck.natives.typeNames(native).has(wanted)));
 }
 
+export function isInterfaceValue(ck: Checker, t: Named): boolean {
+  if (kindOfValue(ck, t) !== 'native') return false;
+  return !!platformInterface({ name: fullNativeName(ck.natives.findClass(t.name)!) });
+}
+
 function refusedNative(ck: Checker, from: Named, to: Named): boolean {
   const wanted = ck.natives.findClass(to.name);
   if (from.args.length && to.args.length && bareName(from) === bareName(to)) return genericFits(ck, from, to) === false;
-  if (bareName(from) === 'Iterator' && bareName(to) === 'Iterable') return true;
+  if (isInterfaceValue(ck, from)) return !ck.natives.typeNames(ck.natives.findClass(from.name)).has(wanted!.name.toLowerCase());
   return !!wanted?.constructors?.length && !ck.natives.lineage(ck.natives.findClass(from.name)).includes(wanted);
 }
 
@@ -48,9 +54,9 @@ export function refusedKind(ck: Checker, from: Named, to: Named): boolean {
   if (source === 'collection' && (target === 'collection' || isNamed(to, 'Iterable'))) return genericFits(ck, from, to) === false;
   if (!source || !target) return false;
   if (source === 'user') {
-    if (target === 'native') return !mayImplement(ck, from.user!, to);
+    if (target === 'native') return !mayImplement(ck, from.user!, to) || genericFits(ck, from, to) === false;
     if (target === 'exception') return !exceptionBase(ck, from.user!) || bareName(to).toLowerCase() !== 'exception';
-    if (target === 'user') return !ck.table.isSubtype(from.user!, to.user!) && (knowsEveryParent(ck, from.user!) || (!!exceptionBase(ck, from.user!) && knowsEveryInterface(ck, from.user!)));
+    if (target === 'user') return !ck.table.isSubtype(from.user!, to.user!) && knowsEveryParent(ck, from.user!);
     return true;
   }
   if (source !== target) return true;

@@ -50,6 +50,7 @@
     "benchmark": "node scripts/benchmark.mjs",
     "yardstick": "node scripts/yardstick.mjs",
     "suites": "node scripts/suites.mjs",
+    "hunt": "node --experimental-transform-types --disable-warning=ExperimentalWarning --stack-size=4000 scripts/hunt.ts",
     "rank-gaps": "node scripts/rank-gaps.mjs",
     "docs": "npm run dev --prefix website",
     "docs:build": "npm run build --prefix website",

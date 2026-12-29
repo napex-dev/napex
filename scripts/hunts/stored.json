@@ -1,0 +1,19 @@
+{
+  "native-calls/first": {"run": ["hunt-native-calls.ts", "--types", "first"], "agree": 15085},
+  "native-calls/second": {"run": ["hunt-native-calls.ts", "--types", "second"], "agree": 19047},
+  "connectapi-calls/first": {"run": ["hunt-native-calls.ts", "--types", "first", "--connectapi"], "agree": 3256},
+  "connectapi-calls/second": {"run": ["hunt-native-calls.ts", "--types", "second", "--connectapi"], "agree": 3390},
+  "soql-dml/first": {"run": ["hunt-soql-dml.ts", "--types", "first"], "agree": 5266},
+  "soql-dml/second": {"run": ["hunt-soql-dml.ts", "--types", "second"], "agree": 5725},
+  "operators-assign/first": {"run": ["hunt-operators.ts", "--types", "first", "--group", "assign"], "agree": 6976},
+  "operators-assign/second": {"run": ["hunt-operators.ts", "--types", "second", "--group", "assign"], "agree": 7377},
+  "operators-operators/first": {"run": ["hunt-operators.ts", "--types", "first", "--group", "operators"], "agree": 36484},
+  "operators-operators/second": {"run": ["hunt-operators.ts", "--types", "second", "--group", "operators"], "agree": 36014},
+  "operators-types/first": {"run": ["hunt-operators.ts", "--types", "first", "--group", "types"], "agree": 9117},
+  "operators-types/second": {"run": ["hunt-operators.ts", "--types", "second", "--group", "types"], "agree": 9546},
+  "operators-results/first": {"run": ["hunt-operators.ts", "--types", "first", "--group", "results"], "agree": 277},
+  "declarations/first": {"run": ["hunt-declarations.ts", "--set", "first"], "agree": 7361},
+  "declarations/second": {"run": ["hunt-declarations.ts", "--set", "second"], "agree": 3822},
+  "declarations/third": {"run": ["hunt-declarations.ts", "--only", "third"], "agree": 617},
+  "declarations/versions": {"run": ["hunt-declarations.ts", "--only", "versions"], "agree": 702}
+}

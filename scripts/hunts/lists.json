@@ -1,0 +1,31 @@
+{
+  "types": {
+    "helpers": [
+      "public virtual class Sb_P {}",
+      "public virtual class Sb_C extends Sb_P implements Sb_I {}",
+      "public interface Sb_I {}",
+      "public abstract class Sb_V {}",
+      "public enum Sb_E { A, B }",
+      "public virtual class Sb_XException extends Exception {}",
+      "public virtual class Sb_Q {}",
+      "public virtual class Sb_R extends Sb_Q implements Sb_J {}",
+      "public interface Sb_J {}",
+      "public enum Sb_F { C, D }",
+      "public class Sb_YException extends Sb_XException {}"
+    ],
+    "first": ["Integer", "Long", "Decimal", "String", "Boolean", "Date", "Datetime", "Id", "Blob", "Object", "SObject", "Account", "List<String>", "List<Account>", "Map<String, String>", "Set<Integer>", "Sb_P", "Sb_C", "Sb_I", "Sb_E", "Sb_XException", "Exception", "DmlException", "LoggingLevel", "HttpRequest"],
+    "second": ["Double", "Time", "Contact", "AggregateResult", "List<SObject>", "List<Object>", "List<Integer>", "List<List<String>>", "Set<Id>", "Map<Id, Account>", "Map<String, Object>", "Iterable<String>", "Schema.SObjectType", "Type", "Sb_Q", "Sb_R", "Sb_J", "Sb_V", "Sb_F", "Sb_YException", "QueryException", "Database.QueryLocator", "Messaging.SingleEmailMessage"]
+  },
+  "literals": {
+    "first": ["null", "1", "'a'", "true", "1.5"],
+    "second": ["1L", "1.5d", "''", "false", "-1"]
+  },
+  "operators": {
+    "first": ["+", "-", "*", "/", "==", "!=", "<", ">=", "&&", "||", "??"],
+    "second": ["===", "!==", "<=", ">", "&", "|", "^", "<<", ">>", ">>>"]
+  },
+  "modifiers": {
+    "first": ["", "public", "private", "global", "static", "final", "virtual", "abstract", "override"],
+    "second": ["protected", "transient", "webservice", "testMethod", "public static", "public virtual", "public override", "private static final"]
+  }
+}

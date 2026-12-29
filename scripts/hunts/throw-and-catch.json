@@ -1,0 +1,13 @@
+{
+  "about": "Which types a throw and a catch take, and how several catches of one try go together (issue 148)",
+  "first": { "T": "@types", "V": "@literals", "A": ["Exception", "DmlException", "Sb_XException", "Account"], "B": ["Exception", "DmlException", "Sb_XException", "String"] },
+  "second": { "T": "@types", "V": "@literals", "A": ["QueryException", "Sb_YException", "Sb_Q"], "B": ["Exception", "QueryException", "Sb_XException", "Sb_YException", "Object"] },
+  "methods": {
+    "throw variable": "void m({T} a) { throw a; }",
+    "throw literal": "void m() { throw {V}; }",
+    "throw new": "void m() { throw new {T}(); }",
+    "catch": "void m() { try { Integer i = 1; } catch ({T} e) { } }",
+    "two catches": "void m() { try { Integer i = 1; } catch ({A} e) { } catch ({B} f) { } }",
+    "rethrow": "void m() { try { Integer i = 1; } catch ({A} e) { throw e; } }"
+  }
+}

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { compileProblems, compileUnits, recordCompileCase } from '../packages/conformance/src/compile-case.ts';
 import { listCases } from '../packages/conformance/src/kinds.ts';
 import type { CompileRecording } from '../packages/conformance/src/recordings.ts';
+import { differenceGroups, shownGroups } from '../packages/conformance/src/hunt/groups.ts';
 import { inPoolTurn, openPool } from '../packages/conformance/src/scratch-orgs/pool.ts';
 
 const PROBES_A_CLASS = 200;
@@ -89,6 +90,7 @@ export function report(folder: string, probes: readonly Probe[]): void {
   const count = (kind: Kind) => probes.filter((p) => p.kind === kind).length;
   console.log(`${probes.length} probes: ${count('agree')} agree, ${count('napexMisses')} only the org refuses, ${count('napexRefusesWrongly')} only Napex refuses, ${count('otherText')} with another text`);
   writeFileSync(join(folder, 'differences.json'), JSON.stringify(probes.filter((p) => p.kind !== 'agree'), null, 1));
+  console.log(shownGroups(differenceGroups(probes.map((p) => ({ ...p, text: p.line })))).join('\n'));
 }
 
 export function thinned<P extends Probe>(probes: readonly P[], what: (probe: P) => string, most = (answer: string) => (answer === 'compiles' ? 1 : 2)): string[] {

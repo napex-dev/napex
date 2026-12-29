@@ -35,7 +35,7 @@ export { fiscalYearStartsInJanuary, todayOf, weekStart } from './org-calendar.ts
 export { adoptRecords, createOrgRun, type Kind, type Kinds, splitRun, undoPoint, type UndoPoint } from './run/org-run.ts';
 export { atMark, type Mark, orgZone, rowsNamed, type Snapshot, type StoredRecord } from './store/held-store.ts';
 export { noteReferenced, referencedOnly } from './run/referenced-objects.ts';
-export { ORGANIZATION_ID, ownUserId, runAs, runAsUser, RUNNING_USER_ID, runningLanguage, runningLocale, runningTimeZone, runningUserId, userField } from './run/running-user.ts';
+export { grantChanged, noteGrantChange, ORGANIZATION_ID, ownUserId, runAs, runAsUser, RUNNING_USER_ID, runningLanguage, runningLocale, runningTimeZone, runningUserId, userField } from './run/running-user.ts';
 export { parseCsv, readSeed, readSetupRecords, SeedError, MISSING_CONTENT, ZIPPED_FOLDER } from './store/seed.ts';
 export { chain, checkSetupOwner, hierarchySettingValue, mergedSettings, ownedBy, settingSlots } from './setting-values.ts';
 export type { HeldStore, JobScope, MetadataRow, ModeState, OrgHost, OrgRun, Refusal, Saving } from './run/run-state.ts';

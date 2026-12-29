@@ -42,15 +42,6 @@ private class Tst_PackageFieldAccess {
     }
 
     @IsTest
-    static void administrator() {
-        List<String> out = new List<String>();
-        out.add('before ' + access());
-        revoke('System Administrator');
-        System.runAs(new User(Id = UserInfo.getUserId())) { out.add('run as ' + access()); }
-        Assert.fail(String.join(out, '; '));
-    }
-
-    @IsTest
     static void insertedRow() {
         PermissionSet ps = new PermissionSet(Name = 'Sb_PkgField', Label = 'Sb PkgField');
         insert ps;

@@ -4,16 +4,10 @@
   "compileProblem": null,
   "methods": [
     {
-      "name": "administrator",
-      "outcome": "Fail",
-      "message": "System.AssertException: Assertion Failed: Assertion failed: before npe03__Installment_Period__c accessible true updateable true user mode ok, npe01__Private__c accessible true updateable true user mode ok; run as npe03__Installment_Period__c accessible false updateable false user mode System.QueryException, npe01__Private__c accessible false updateable false user mode System.QueryException",
-      "stackTrace": "External entry point\nClass.Tst_PackageFieldAccess.administrator: line 50, column 1"
-    },
-    {
       "name": "insertedRow",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: npe03__Recurring_Donation__c.npe03__Installment_Period__c true false",
-      "stackTrace": "External entry point\nClass.Tst_PackageFieldAccess.insertedRow: line 59, column 1"
+      "stackTrace": "External entry point\nClass.Tst_PackageFieldAccess.insertedRow: line 50, column 1"
     },
     {
       "name": "standardUser",

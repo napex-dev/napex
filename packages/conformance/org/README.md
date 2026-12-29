@@ -209,7 +209,7 @@ A UI API case (`cases/uiapi/`) with a `user` leaves an active user in the org, `
 
 ## Orgs with the base packages of NPSP
 
-`packaged` (the base packages of NPSP installed for all users; cases/packaged/001, packaged/Tst_PackageFieldAccess) and `packaged-admins` (for admins only; cases/packaged/002) are variants of their own: an org holds a package once. Each is a plain Developer scratch org with nothing of `main/` deployed. `<type>` is `AllUsers` or `AdminsOnly`:
+`packaged` (the base packages of NPSP installed for all users; cases/packaged/001 and 003, packaged/Tst_PackageFieldAccess and Tst_PackageFieldAccessAdmin) and `packaged-admins` (for admins only; cases/packaged/002) are variants of their own: an org holds a package once. Each is a plain Developer scratch org with nothing of `main/` deployed. `<type>` is `AllUsers` or `AdminsOnly`:
 
 ```
 sf org create scratch -v <hub> -f def.json -a <alias> -y 7
@@ -218,7 +218,7 @@ for p in 04tKW000000EntbYAC 04t4w000000gfNKAAY 04t4w000000gfNFAAY 04t4w000001A00
 done
 ```
 
-`def.json` is `{"orgName":"Company","edition":"Developer","country":"US","language":"en_US"}`. The packages are Contacts & Organizations 3.24, Households 3.19, Recurring Donations 3.26, Relationships 3.16, Affiliations 3.14. Nonprofit Success Pack itself does not install into such an org: its field sets need an Account record type. `variant-source/packaged/<namespace>/` holds the fields the cases read, cut from the packages' public source; the local check gives the profiles their rows from them.
+`def.json` is `{"orgName":"Company","edition":"Developer","country":"US","language":"en_US"}`. The packages are Contacts & Organizations 3.24, Households 3.19, Recurring Donations 3.26, Relationships 3.16, Affiliations 3.14. Nonprofit Success Pack itself does not install into such an org: its field sets need an Account record type. `variant-source/packaged/unpackaged/` holds the three custom profiles of case 003: deploy it to the `packaged` org after the packages (`sf project deploy start -o <alias> -d <path of unpackaged>/profiles`). `variant-source/packaged/<namespace>/` holds the fields the cases read, cut from the packages' public source; the local check gives the profiles their rows from them.
 
 ## Managed package
 

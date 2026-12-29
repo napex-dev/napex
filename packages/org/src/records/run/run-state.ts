@@ -52,7 +52,7 @@ export interface OrgState {
   store: HeldStore;
   savepoints: object[];
   heldHistory: HeldHistoryRow[];
-  user: { readonly runAs: (string | null)[] };
+  user: { readonly runAs: (string | null)[]; readonly changedGrants: Set<string>[] };
   mode: ModeState;
   formerOwners: Set<string>;
   atStart: { permissionSets?: readonly string[] };

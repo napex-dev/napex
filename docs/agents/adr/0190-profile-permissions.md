@@ -15,7 +15,9 @@ An administrator is held to field permissions only where the org's list gives th
 ## In the code
 
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `indexOf.listing`: A row on a packaged field is one an install left, so it neither makes a built-in profile one that its sets decide nor makes the object's standard fields permissionable.
-- `packages/org/src/access/permissions/package-grants.ts`, `GRANTED_LICENSES`: The licences whose profiles held a row after an install for all users (cases packaged/001). A licence not listed gets none.
+- `packages/org/src/access/permissions/package-grants.ts`, `GRANTED_LICENSES`: The licences whose profiles held a row after an install for all users (cases packaged/001). A licence not listed gets none; a profile with none named is one of the Salesforce licence (cases packaged/001, 003).
+- `packages/org/src/access/permissions/package-grants.ts`, `OBJECT_GRANTS`: The object permissions both kinds of install left on the package's objects (cases packaged/001, 002).
+- `packages/org/src/saving/checks/field-grant-changes.ts`, `noteFieldGrantChange`: The org reads the running user's field permissions once a context; Napex does not, so a changed row is noted for the contexts running, whose checks of it raise a Gap (case tests/Tst_OwnFieldRevoke).
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `ofPackageFields`: A project's administrator has no field permissions from source, but has the rows an install left: only packaged fields go by them.
 - `packages/org/src/access/permissions/object-and-field-access.ts`, `unrecordedInstallGrant`: No recorded package has an auto number, so what an install grants on one is a Gap.
 - `packages/org/src/saving/checks/field-checks.ts`, `UNBOUNDED`: The org describes `FieldPermissions.Field` as 40 long and stores longer names (case packaged/Tst_PackageFieldAccess).

@@ -24,7 +24,7 @@ export interface ProjectSchema {
   missingStandard: string[];
   recordTypeRows: SetupSet['rows'];
   unbuiltAutomations: string[];
-  packagedFields: { object: SObjectSchema; fields: SObjectSchema['fields'] }[];
+  packaged: { object: SObjectSchema; fields: SObjectSchema['fields']; own: boolean }[];
 }
 
 export function projectSchema(standard: SchemaStore, opts: SchemaOptions): ProjectSchema {
@@ -66,19 +66,20 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
       }
     }
   }
-  const packaged = new Map<string, Set<string>>();
+  const packagedNames = new Map<string, { fields: Set<string>; own: boolean }>();
   for (const folder of folders) {
     const prefix = folder.namespace && folder.namespace !== ownNamespace ? `${folder.namespace}__`.toLowerCase() : undefined;
     if (!prefix) continue;
     for (const o of folder.objects.values()) {
-      const names = packaged.get(o.name.toLowerCase()) ?? new Set<string>();
-      for (const f of o.fields) if (f.name.toLowerCase().startsWith(prefix)) names.add(f.name.toLowerCase());
-      if (names.size) packaged.set(o.name.toLowerCase(), names);
+      const found = packagedNames.get(o.name.toLowerCase()) ?? { fields: new Set<string>(), own: false };
+      found.own ||= o.name.toLowerCase().startsWith(prefix);
+      for (const f of o.fields) if (f.name.toLowerCase().startsWith(prefix)) found.fields.add(f.name.toLowerCase());
+      packagedNames.set(o.name.toLowerCase(), found);
     }
   }
-  const packagedFields = [...packaged].flatMap(([key, names]) => {
+  const packaged = [...packagedNames].flatMap(([key, { fields, own }]) => {
     const object = source.get(key);
-    return object ? [{ object, fields: object.fields.filter((f) => names.has(f.name.toLowerCase())) }] : [];
+    return object ? [{ object, fields: object.fields.filter((f) => fields.has(f.name.toLowerCase())), own }] : [];
   });
   const targets = orgTargets([...source.values()]);
   const standardPrefixes = standard.index.objects.flatMap((o) => (o.keyPrefix ? [o.keyPrefix] : []));
@@ -128,7 +129,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     orgSettings: () => settings,
   };
   const typed = [...new Set([...source.values()].map((o) => o.name).concat(Object.keys(variantRecordTypes)))].map((n) => sobject(n)).filter((o): o is SObjectSchema => !!o?.recordTypes);
-  return { schema, missingStandard, packagedFields, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
+  return { schema, missingStandard, packaged, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
 }
 
 function withOrgShape(o: SObjectSchema, keyPrefix: string | undefined, targets: OrgTargets, standard: boolean): SObjectSchema {

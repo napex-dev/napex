@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "readBeforeRevoke",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; run as false false System.QueryException; after run as true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldRevoke.readBeforeRevoke: line 37, column 1"
+    },
+    {
+      "name": "revokeInsideRunAs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before true true query ok; after true true query ok; next run as false false System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldRevoke.revokeInsideRunAs: line 57, column 1"
+    },
+    {
+      "name": "unreadBeforeRevoke",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: after true true query ok",
+      "stackTrace": "External entry point\nClass.Tst_OwnFieldRevoke.unreadBeforeRevoke: line 45, column 1"
+    }
+  ]
+}

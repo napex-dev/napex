@@ -74,7 +74,7 @@ const KINDS: Kinds<OrgState> = {
     },
     carry: 'fresh',
   },
-  user: { fresh: () => ({ runAs: [] }), undo: 'stays', carry: 'fresh' },
+  user: { fresh: () => ({ runAs: [], changedGrants: [new Set<string>()] }), undo: 'stays', carry: 'fresh' },
   mode: { fresh: () => ({ system: 0, user: 0, securityEnforced: 0 }), undo: 'stays', carry: 'fresh' },
   formerOwners: { fresh: () => new Set(), undo: 'stays', carry: 'fresh' },
   atStart: { fresh: () => ({}), undo: 'stays', carry: 'fresh' },

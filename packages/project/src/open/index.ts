@@ -2,6 +2,7 @@
 
 export { cacheRoot, clearProjectCache, folderParseCache, parseCacheDir, projectCacheDir, testTimesFile } from './cache.ts';
 export { inFullRunTurn } from './full-run.ts';
+export { installGrantsOf } from './install-grants.ts';
 export { takeFreeLock, withFirstFreeLock, withMachineLock, type LockHolder, type LockOptions } from './machine-lock.ts';
 export { findProjectRoot, openProject, projectSchema, type OpenedProject } from './open.ts';
 export { fakeClasses, readSignatures, packageStubs } from './packages.ts';

@@ -25,6 +25,27 @@ const GRANTED_LICENSES = new Set([
 
 export const takesPackageGrants = (license: string | undefined): boolean => license === undefined || GRANTED_LICENSES.has(license);
 
+export interface ObjectGrant {
+  profile: string;
+  SobjectType: string;
+  PermissionsRead: boolean;
+  PermissionsCreate: boolean;
+  PermissionsEdit: boolean;
+  PermissionsDelete: boolean;
+  PermissionsViewAllRecords: boolean;
+  PermissionsModifyAllRecords: boolean;
+}
+
+const OBJECT_GRANTS = [
+  { profile: 'System Administrator', PermissionsRead: true, PermissionsCreate: true, PermissionsEdit: true, PermissionsDelete: true, PermissionsViewAllRecords: true, PermissionsModifyAllRecords: true },
+  { profile: 'Analytics Cloud Integration User', PermissionsRead: true, PermissionsCreate: false, PermissionsEdit: false, PermissionsDelete: false, PermissionsViewAllRecords: true, PermissionsModifyAllRecords: false },
+];
+
+export function packageObjectGrants(object: SObjectDescribe): ObjectGrant[] {
+  if (object.customSetting || !/__c$/i.test(object.name)) return [];
+  return OBJECT_GRANTS.map((grant) => ({ ...grant, SobjectType: object.name }));
+}
+
 export function packageFieldGrants(object: SObjectDescribe, fields: readonly FieldDescribe[]): FieldGrant[] {
   if (object.customSetting || /__(?!c$)[a-z]+$/i.test(object.name)) return [];
   return fields

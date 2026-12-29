@@ -7,7 +7,7 @@ export { idOf } from './permissions/save-refusals.ts';
 export { classEntry } from './permissions/class-entry.ts';
 export { noteFormerOwner } from './sharing/former-owners.ts';
 export { undescribed, unseen } from './permissions/hidden-fields.ts';
-export { type FieldGrant, packageFieldGrants, takesPackageGrants } from './permissions/package-grants.ts';
+export { type FieldGrant, type ObjectGrant, packageFieldGrants, packageObjectGrants, takesPackageGrants } from './permissions/package-grants.ts';
 export { takesFieldPermissions } from './permissions/permissionable-fields.ts';
 export type { RecordGrants } from './sharing/sharing.ts';
 export { FILE_NO_ACCESS } from './sharing/files.ts';

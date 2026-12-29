@@ -19,12 +19,20 @@ export function runningUserId(run: OrgRun): string {
 
 export function runAs<T>({ user }: OrgRun, id: string | null, body: () => T): T {
   user.runAs.push(id);
+  user.changedGrants.push(new Set());
   try {
     return body();
   } finally {
     user.runAs.pop();
+    user.changedGrants.pop();
   }
 }
+
+export function noteGrantChange({ user }: OrgRun, grant: string): void {
+  for (const context of user.changedGrants) context.add(grant.toLowerCase());
+}
+
+export const grantChanged = ({ user }: OrgRun, grant: string): boolean => !!user.changedGrants.at(-1)?.has(grant.toLowerCase());
 
 export const runAsUser = <T>(run: OrgRun, id: string, body: () => T): T => (id === runningUserId(run) ? body() : runAs(run, id, body));
 

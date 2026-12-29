@@ -7,7 +7,7 @@ import { strictMode, systemMode } from '../access-mode.ts';
 import { BUILT_IN_OBJECTS, OPENED_BY, builtInProfile, type BuiltInProfile } from './builtin-profiles.ts';
 import { hasRecordedLookups, needsPermission } from './standard-lookups.ts';
 import { flag, type Held, type Route } from './held-sets.ts';
-import { type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
+import { grantChanged, type OrgRun, rowsNamed, type StoredRecord, stringField as text } from '../../records/index.ts';
 
 export type ObjectOp = 'read' | 'create' | 'edit' | 'delete';
 export type FieldOp = 'read' | 'edit';
@@ -218,6 +218,7 @@ export function canField(run: OrgRun, loc: SourceLoc, restriction: () => Restric
   const packaged = isPackageField(`${d.name}.${f.name}`);
   if (mine?.packageFieldsOnly && !packaged) return true;
   if (mine && packaged && !canObject(run, loc, restriction, d, 'read')) return false;
+  if (mine?.held.routes.some((route) => grantChanged(run, `${route.id} ${d.name}.${f.name}`))) throw new NotImplementedError(`the running user's field permissions on ${d.name}.${f.name} after they changed in the same transaction or runAs block`, loc);
   const lookup = mine && NO_ACCESS_PROFILES.test(mine.held.profile?.name ?? '') ? standardLookup(run, loc, restriction, d, f, op) : undefined;
   if (lookup === 'closed') return false;
   if (lookup === 'granted') return granted(run, mine!, d, f, op);

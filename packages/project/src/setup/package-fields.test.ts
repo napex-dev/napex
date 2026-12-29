@@ -74,6 +74,28 @@ describe('the field permissions a package install grants', () => {
     ).toEqual(['Pass']);
   });
 
+  it('gives the System Administrator and the Analytics integration user object permissions on the package objects', async () => {
+    expect(
+      await run(`@IsTest static void t() {
+        List<String> rows = new List<String>();
+        for (ObjectPermissions o : [SELECT Parent.Profile.Name, PermissionsCreate FROM ObjectPermissions WHERE SobjectType = 'acme__Gift__c' ORDER BY PermissionsCreate]) rows.add(o.Parent.Profile.Name + ' ' + o.PermissionsCreate);
+        System.assertEquals('Analytics Cloud Integration User false, System Administrator true', String.join(rows, ', '));
+      }`),
+    ).toEqual(['Pass']);
+  });
+
+  it('stops with a Gap at a field whose permissions the running context changed', async () => {
+    const [only] = await run(`@IsTest static void t() {
+      for (FieldPermissions p : [SELECT Id FROM FieldPermissions WHERE Parent.Profile.Name = 'System Administrator' AND Field = 'Contact.acme__Tier__c']) {
+        p.PermissionsRead = false;
+        p.PermissionsEdit = false;
+        update as system p;
+      }
+      Schema.sObjectType.Contact.fields.acme__Tier__c.isAccessible();
+    }`);
+    expect(only).toContain('after they changed in the same transaction or runAs block');
+  });
+
   it('stops with a Gap at a packaged auto number, whose grant no recording shows', async () => {
     const dir = projectFolder({
       ...files,

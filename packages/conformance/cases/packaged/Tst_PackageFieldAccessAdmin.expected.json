@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "administrator",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: before npe03__Installment_Period__c accessible true updateable true user mode ok, npe01__Private__c accessible true updateable true user mode ok; after npe03__Installment_Period__c accessible true updateable true user mode ok, npe01__Private__c accessible true updateable true user mode ok; run as npe03__Installment_Period__c accessible false updateable false user mode System.QueryException, npe01__Private__c accessible false updateable false user mode System.QueryException",
+      "stackTrace": "External entry point\nClass.Tst_PackageFieldAccessAdmin.administrator: line 39, column 1"
+    }
+  ]
+}

@@ -14,9 +14,15 @@ Modify All Data does not grant field-level security: in user mode the org refuse
 
 ## A library under a namespace is a package installed for all users
 
-An install for all users leaves each profile of an internal licence (and Company Communities; not Chatter, portal, partner, guest or Work.com licences) a `FieldPermissions` row for each custom field of the package that takes field permissions: read, and edit unless the field is a formula or a roll-up. Master-detail and required fields, and the fields of custom settings and platform events, get none. Object permissions stay as they were: only the System Administrator has any. An install for admins only leaves the same rows for the System Administrator and none for the other profiles (cases `packaged/001` and `002`). Such a row does not open the object: a user who may not read the object has no access to the field, and updating a row changes what its profile's users may do, the administrator's in `runAs` (`packaged/Tst_PackageFieldAccess`).
+An install for all users leaves each profile of an internal licence (and Company Communities; not Chatter, portal, partner, guest or Work.com licences) a `FieldPermissions` row for each custom field of the package that takes field permissions: read, and edit unless the field is a formula or a roll-up. Master-detail fields and the fields of custom settings get none. A required field takes no field permissions (`describe/183`); none of the recorded packages has one outside its custom settings. An install for admins only leaves the same rows for the System Administrator and none for the other profiles (cases `packaged/001` and `002`). A custom profile deployed from source after the install has the rows of its licence, and one that names no licence gets the Salesforce licence (`packaged/003`).
+
+Both installs also leave `ObjectPermissions` rows on the package's custom objects, custom settings aside: everything for the System Administrator, read and View All for Analytics Cloud Integration User. No other profile gets one. A field row does not open the object: a user who may not read the object has no access to the field, and updating a row changes what its profile's users may do (`packaged/Tst_PackageFieldAccess`).
 
 Napex takes a `--source <namespace>=<folder>` package as installed for all users: a test of a package's own fields runs as users of other profiles, which have the rows only after such an install. A profile of source that lists a field keeps what it lists. A packaged auto number is a Gap: no recorded package has one.
+
+## A change to the running user's field permissions is a Gap until the next context
+
+The org keeps what the running user may do with a field as it was when the transaction or `runAs` block began: after a test takes it away, the same context still reads `isAccessible` true and queries in user mode, and only a new `runAs` block sees the change (`tests/Tst_OwnFieldRevoke`, `packaged/Tst_PackageFieldAccessAdmin`). Napex reads the rows as they are now, so a check of a field whose row was updated or deleted in a running context raises a Gap. A permission newly granted in the same context has no recording.
 
 ## One view of the running user's access
 

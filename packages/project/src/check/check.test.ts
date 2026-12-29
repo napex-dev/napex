@@ -30,6 +30,13 @@ describe('napex check', () => {
     expect(missingOf(await check(dir))).toEqual(['class:Other', 'customPermission:Do_It', 'field:Account.Tier__c', 'flow:Ghost', 'label:Nope']);
   });
 
+  it('lists an unknown name before a dot that is written as a type, and leaves one that is not', async () => {
+    const dir = sfdx({ [`${CLASSES}/Calls.cls`]: 'public class Calls { public static void go() { Other.run(); Object v = Thing__c.getInstance(); typo.run(); } }' });
+    const { missing, problems } = await check(dir);
+    expect(missing.map((m) => `${m.kind}:${m.name}`).sort()).toEqual(['class:Other', 'object:Thing__c']);
+    expect(problems.map((p) => p.message)).toEqual(['Variable does not exist: typo']);
+  });
+
   it('reads the flow name of createInterview after its namespace', async () => {
     const dir = sfdx({
       [`${CLASSES}/Svc.cls`]: `public class Svc { public static void go(String ns, String name, Map<String, Object> inputs) { Flow.Interview.createInterview('', 'Gone', inputs); Flow.Interview.createInterview(null, 'Lost', inputs); Flow.Interview.createInterview(ns, 'Absent', inputs); Flow.Interview.createInterview('lib', 'Theirs', inputs); Flow.Interview.createInterview('lib', name, inputs); Flow.Interview.createInterview('Plain', inputs); } }`,

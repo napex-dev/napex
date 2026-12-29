@@ -5,5 +5,5 @@ export { atLeastAsSpecific, chooseOverload, mostSpecific, nativeParamRefused, ne
 export { CheckCache } from './walk/cache.ts';
 export type { NativeUse } from './references/missing-members.ts';
 export { qualifiedName } from './classes/qualified-name.ts';
-export { Checker, splitTop, typeRefText, type MissingField, type NativeTypes, type StaticTypes, type Choices, type ConstructorChoice } from './checker.ts';
+export { Checker, splitTop, typeRefText, type MissingField, type MissingName, type NativeTypes, type StaticTypes, type Choices, type ConstructorChoice } from './checker.ts';
 export { NUMBER_WIDENS } from './types/typing.ts';

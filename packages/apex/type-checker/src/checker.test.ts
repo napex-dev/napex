@@ -337,6 +337,30 @@ describe('members out of reach (case compile/119)', () => {
   });
 });
 
+describe('unknown names before a dot (case compile/304)', () => {
+  const org = syntheticSchema({ mayBeType: (name) => /^(string|boolean|object|integer)$/i.test(name) });
+  const check = (statement: string) => problemsWith(org, '', `public class Own { public static Own one; void m() { ${statement} } }`);
+
+  it('names the whole qualifier that is no type, and only the member of a type', () => {
+    expect(check('Object v = nope.y;')).toEqual(['Variable does not exist: nope']);
+    expect(check('nope.a.b();')).toEqual(['Variable does not exist: nope.a']);
+    expect(check('Own.a.b = null;')).toEqual(['Variable does not exist: Own.a']);
+    expect(check('Object v = Own.y;')).toEqual(['Variable does not exist: y']);
+    expect(check('Own.y = null;')).toEqual(['Variable does not exist: y']);
+  });
+
+  it('takes a platform namespace for no variable, also when a type has its name', () => {
+    const platform = syntheticSchema({ mayBeType: (name) => /^(object|metadata|metadata\.metadata)$/i.test(name) });
+    const read = (statement: string) => problemsWith(platform, '', `public class Own { void m() { ${statement} } }`);
+    expect(read('Object v = Metadata.y;')).toEqual(['Variable does not exist: Metadata']);
+    expect(read('Metadata.go();')).toEqual(['Variable does not exist: Metadata']);
+  });
+
+  it('takes a variable, a class and its static field as known', () => {
+    expect(check('Own o = null; Object v = o.one; Own.one.m(); Object w = Own.one;')).toEqual([]);
+  });
+});
+
 describe('assignments and operators (cases compile/280 to 287)', () => {
   const classes = ['public virtual class Parent {}', 'public class Child extends Parent {}', 'public class Other {}', 'public class Sink { public static void take(Child c) {} }'];
   const check = (script: string) => problems(script, ...classes);

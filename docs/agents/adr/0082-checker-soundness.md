@@ -23,7 +23,7 @@ Some compile errors the org would give are missed. A false compile error, which 
 - `packages/apex/type-checker/src/checker.ts`, `Checker.exprInner`: A List of rows, or one row when assigned to an SObject (soql/004): left unknown.
 - `packages/apex/type-checker/src/checker.ts`, `Checker.assignable`: Whether a value of type `from` can be assigned to `to`: 'no' only when certain, so 'maybe' covers everything the checker cannot decide.
 - `packages/apex/type-checker/src/walk/expressions.ts`, `member`: A name the describe lacks may be a child relationship that source does not list.
-- `packages/apex/type-checker/src/walk/expressions.ts`, `checkUnreachableField.mayBeNamespace`: A three-part name asks the schema whether the first part is a namespace, which it answers with true for any member it cannot list (case compile/119).
+- `packages/apex/type-checker/src/walk/unknown-names.ts`, `mayBeType`: A three-part name asks the schema whether the first part is a namespace, which it answers with true for any member it cannot list (case compile/119).
 - `packages/apex/type-checker/src/walk/calls.ts`, `refuseNonStatic`: Silent when several overloads fit or a superclass declares the method, which no case records (case compile/119).
 - `packages/apex/type-checker/src/database/soql.ts`, `queryRefusal`: Anonymous Apex is refused these at compile time (soql/065, 066). A class is refused WITH SECURITY_ENFORCED from API 67 and takes WITH SYSTEM_MODE (case compile/002).
 - `packages/apex/type-checker/src/database/query-rules.ts`, `dateCallProblem`: soql/134: a date function of a field that holds no date. The org shows the query as far as its WHERE.

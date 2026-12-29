@@ -19,6 +19,7 @@ import { argumentFits } from '../references/native-arguments.ts';
 import { shownClass } from '../references/wrong-receiver.ts';
 import { chooseConstructor } from '../types/user-overloads.ts';
 import { inheritsExceptionConstructors } from '../classes/declarations.ts';
+import { unknownBeforeSafeDot } from './unknown-names.ts';
 
 export function missingName(ck: Checker, name: string, loc: A.Loc, ctx: Ctx) {
   const forward = ctx.scriptBody && ck.topLevelNames.has(name.toLowerCase());
@@ -39,18 +40,6 @@ function nameType(ck: Checker, name: string, ctx: Ctx): StaticType | undefined {
   }
   if (!ctx.scriptBody && !ctx.owner?.outer && ck.topLevelNames.has(key)) return UNKNOWN;
   return undefined;
-}
-
-function namesFieldOfOwners(ck: Checker, name: string, ctx: Ctx): boolean {
-  const key = name.toLowerCase();
-  for (let c = ctx.owner; c; c = c.outer) if (ck.table.lineage(c).some((s) => s.fields.has(key) || s.properties.has(key))) return true;
-  return false;
-}
-
-export function checkUnreachableField(ck: Checker, e: A.Expr, left: Target, ctx: Ctx): void {
-  if (!('foreign' in left) || e.kind !== 'Name' || !ck.orgTypes || !namesFieldOfOwners(ck, e.name, ctx)) return;
-  const mayBeNamespace = NAMESPACE.test(e.name) || /^label$/i.test(e.name) || ck.orgTypes.mayBeType(`${e.name}.Type.Inner`);
-  if (!mayBeNamespace && !ck.orgTypes.mayBeType(e.name)) missingName(ck, e.name, e.loc, ctx);
 }
 
 function forwardReference(name: string, ctx: Ctx): A.FieldDecl | A.PropertyDecl | undefined {
@@ -116,14 +105,21 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
       ck.report(`Variable does not exist: ${twice}`, e.loc);
       return note(ck, e, { type: UNKNOWN });
     }
+    if (e.target.kind === 'Super') return note(ck, e, { type: superMember(ck, e, ctx) });
     const token = fieldToken(ck, e.target, ctx);
     if (token) return note(ck, e, { type: tokenMember(ck, token, e.name, e.loc) });
     const left = targetOf(ck, e.target, ctx);
     checkSplitAfterType(ck, e, left, ctx);
-    checkUnreachableField(ck, e.target, left, ctx);
+    if (e.safe && !('type' in left) && unknownBeforeSafeDot(ck, e.target, ctx)) {
+      if (e.target.kind === 'Name') missingName(ck, e.target.name, e.loc, ctx);
+      return note(ck, e, { type: UNKNOWN });
+    }
     if (e.target.kind === 'Dot' && compoundPath(ck, ck.types.get(e.target.target), e.target.name, e.loc)) return note(ck, e, { type: UNKNOWN });
     noteNativeMember(ck, e, left);
-    if ('cls' in left) return note(ck, e, { type: staticMember(ck, left.cls, e.name, e.loc) });
+    if ('cls' in left) {
+      const found = staticMember(ck, left.cls, e.name);
+      return found ? note(ck, e, { type: found }) : { foreign: true };
+    }
     if ('native' in left && left.native.getters?.size === 0) ck.report(`Variable does not exist: ${e.name}`, e.loc);
     if ('native' in left && left.native.name === 'SObjectType' && e.target.kind === 'Name' && ck.orgTypes?.mayBeType(e.name) === false) {
       ck.report(`Variable does not exist: ${qualified}`, e.loc);
@@ -187,13 +183,12 @@ export function leftmostIsValue(ck: Checker, e: A.Expr, ctx: Ctx): boolean {
   return e.kind !== 'Name' || nameType(ck, e.name, ctx) !== undefined;
 }
 
-function staticMember(ck: Checker, cls: UserClass, name: string, loc: A.Loc): StaticType {
+function staticMember(ck: Checker, cls: UserClass, name: string): StaticType | undefined {
   const key = name.toLowerCase();
   if (cls.decl.enumConstants.some((c) => c.name.toLowerCase() === key)) return classType(ck, cls);
   const member = cls.fields.get(key) ?? cls.properties.get(key);
   if (member) return ck.resolveRef(member.type, cls);
-  if (!cls.inner.has(key)) ck.report(`Variable does not exist: ${name}`, loc);
-  return UNKNOWN;
+  return cls.inner.has(key) ? UNKNOWN : undefined;
 }
 
 function member(ck: Checker, t: StaticType, e: A.DotExpr, ctx: Ctx): StaticType {
@@ -225,9 +220,33 @@ function member(ck: Checker, t: StaticType, e: A.DotExpr, ctx: Ctx): StaticType 
   const key = name.toLowerCase();
   for (const s of ck.table.lineage(cls)) {
     const member = s.fields.get(key) ?? s.properties.get(key);
-    if (member) return ck.resolveRef(member.type, s);
+    if (!member) continue;
+    if (e.target.kind === 'This' && isStatic(member)) reportStaticThroughInstance(ck, member.name, s.name, loc);
+    return ck.resolveRef(member.type, s);
   }
   if (!ck.table.foreignBase(cls)) ck.report(`Variable does not exist: ${name}`, loc);
+  return UNKNOWN;
+}
+
+function reportStaticThroughInstance(ck: Checker, name: string, type: string, loc: A.Loc): void {
+  ck.report(`Static field cannot be referenced from a non static context: ${name} from the type ${type}`, loc);
+}
+
+function superMember(ck: Checker, e: A.DotExpr, ctx: Ctx): StaticType {
+  if (!ctx.owner) return UNKNOWN;
+  if (!ctx.instance) {
+    ck.report('Super cannot be referenced in a static context', e.loc);
+    return UNKNOWN;
+  }
+  const parent = ck.table.superOf(ctx.owner);
+  const key = e.name.toLowerCase();
+  for (const s of parent ? ck.table.lineage(parent) : []) {
+    const member = s.fields.get(key) ?? s.properties.get(key);
+    if (!member) continue;
+    if (isStatic(member)) reportStaticThroughInstance(ck, member.name, s.name, e.loc);
+    return ck.resolveRef(member.type, s);
+  }
+  if (!ck.table.foreignBase(ctx.owner)) ck.report(`Variable does not exist: ${e.name}`, e.loc);
   return UNKNOWN;
 }
 

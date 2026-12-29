@@ -25,12 +25,14 @@ import { checkLoadedClass, type CheckCache } from './walk/cache.ts';
 import { assignExpr, block } from './walk/statements.ts';
 import { missingName, targetOf, binary, castExpr, conditional, instanceOf, newExpr } from './walk/expressions.ts';
 import { call } from './walk/calls.ts';
+import { unknownRead, unknownStore } from './walk/unknown-names.ts';
 import { unaryExpr, updateExpr } from './walk/operands.ts';
 import { constructorChain } from './types/user-overloads.ts';
 import type { NativeUse } from './references/missing-members.ts';
 import { soql, sobjectDescribe } from './database/soql.ts';
 import { sosl } from './database/sosl.ts';
 import { refuseReservedName } from './classes/reserved-names.ts';
+import { shownType } from './types/conversions.ts';
 import { refuseUntypedCollection } from './types/narrowing.ts';
 import { DECLARATION, UNRANKED } from './classes/problem-order.ts';
 import { genericFits, isInvalidType, isPrimitiveBesideException, refuseSystemName, classType, nativeNamed, genericInterfaceMismatch, qualifiedNative, enumName, platformEnum } from './types/typing.ts';
@@ -100,9 +102,15 @@ export interface MissingField {
   loc: A.Loc;
 }
 
+export interface MissingName {
+  name: string;
+  loc: A.Loc;
+}
+
 export interface CheckResult {
   problems: CompileProblem[];
   missingFields: MissingField[];
+  missingNames: MissingName[];
   nativeUse: NativeUse;
   types: StaticTypes;
   choices: Choices;
@@ -159,6 +167,7 @@ export type Target = { type: StaticType } | { cls: UserClass } | { native: Nativ
 export class Checker {
   problems: CompileProblem[] = [];
   missingFields: MissingField[] = [];
+  missingNames: MissingName[] = [];
   nativeUse: NativeUse = { uses: 0, unresolved: 0, missing: [] };
   table: ClassTable;
   scriptMethods = new Map<string, A.MethodDecl[]>();
@@ -230,7 +239,7 @@ export class Checker {
     const problems = this.problems.splice(0).sort((a, b) => (a.rank ?? UNRANKED) - (b.rank ?? UNRANKED) || a.loc.line - b.loc.line || a.loc.col - b.loc.col);
     const nativeUse = this.nativeUse;
     this.nativeUse = { uses: 0, unresolved: 0, missing: [] };
-    return { problems, missingFields: this.missingFields.splice(0), nativeUse, types: this.types, choices: this.choices };
+    return { problems, missingFields: this.missingFields.splice(0), missingNames: this.missingNames.splice(0), nativeUse, types: this.types, choices: this.choices };
   }
 
   report(message: string, loc: A.Loc, rank = this.rank) {
@@ -284,10 +293,12 @@ export class Checker {
         const target = targetOf(this, e, ctx);
         if ('type' in target) return target.type;
         if (e.kind === 'Name') missingName(this, e.name, e.loc, ctx);
+        else if (this.stored.has(e)) unknownStore(this, e, ctx);
+        else unknownRead(this, e, ctx);
         return UNKNOWN;
       }
       case 'This':
-        if (ctx.initializing && !ctx.instance) this.report('This cannot be referenced in a static context', e.loc);
+        if (ctx.owner && !ctx.instance) this.report('This cannot be referenced in a static context', e.loc);
         return ctx.owner && ctx.instance ? classType(this, ctx.owner) : UNKNOWN;
       case 'Super':
         return UNKNOWN;
@@ -321,6 +332,7 @@ export class Checker {
       case 'Index': {
         const list = this.expr(e.target, ctx);
         this.expr(e.index, ctx);
+        if (list.kind === 'named' && !isNamed(list, 'List')) this.report(`Expression must be a list type: ${shownType(this, list)}`, e.loc);
         return list.kind === 'named' && isNamed(list, 'List') ? (list.args[0] ?? UNKNOWN) : UNKNOWN;
       }
       case 'Unsupported':

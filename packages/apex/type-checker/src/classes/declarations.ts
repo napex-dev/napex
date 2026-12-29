@@ -11,6 +11,7 @@ import { refuseReservedMembers } from './reserved-names.ts';
 import { DECLARATION, rankOf } from './problem-order.ts';
 import { modifierProblems, type Declaration } from './modifiers.ts';
 import { checkHierarchy } from './hierarchy.ts';
+import { covers } from './return-types.ts';
 import { platformInterface, platformMethods, takesTypeArgument } from './platform-interfaces.ts';
 
 export function checkClass(ck: Checker, cls: UserClass, topLevel: boolean, inScript: boolean) {
@@ -49,6 +50,7 @@ function checkOneClass(ck: Checker, cls: UserClass, topLevel: boolean, inScript:
         checkHierarchy(ck, cls, typeRefText);
         checkDuplicates(ck, cls);
         checkInterfaceToString(ck, cls);
+        checkInheritedReturns(ck, cls);
       }),
     );
   }
@@ -82,7 +84,7 @@ function leadingExpr(s: A.Stmt): A.Expr | undefined {
 
 function checkAccessors(ck: Checker, cls: UserClass) {
   for (const p of cls.decl.properties) {
-    const ctx = (returns: StaticType): Ctx => ({ owner: cls, instance: !isStatic(p), scope: new Scope(null), scriptBody: false, returns });
+    const ctx = (returns: StaticType): Ctx => ({ owner: cls, instance: !isStatic(p), scope: new Scope(null), scriptBody: false, returns, accessor: true });
     if (p.getter?.body) {
       const type = ck.resolveRef(p.type, cls);
       if (!exits(p.getter.body)) ck.report(`Missing return statement required return type: ${formatStatic(type)}`, p.loc);
@@ -388,9 +390,7 @@ function required(ck: Checker, cls: UserClass): Required[] {
 function returnsWhatIsAsked(ck: Checker, m: A.MethodDecl, owner: UserClass, wanted: Required): boolean {
   const returns = m.returnType ? ck.resolveRef(m.returnType, owner) : VOID;
   if (hasUnknown(returns) || hasUnknown(wanted.returns) || sameStatic(returns, wanted.returns)) return true;
-  if (!wanted.platform || returns.kind !== 'named' || wanted.returns.kind !== 'named') return false;
-  const bare = (t: { name: string }) => t.name.toLowerCase().replace(/^(system|database)\./, '');
-  return bare(wanted.returns) === 'object' || (bare(wanted.returns) === 'iterable' && ['querylocator', 'list', 'iterable'].includes(bare(returns)));
+  return covers(ck, wanted.returns, returns);
 }
 
 function everyObjectHas(wanted: Required, lineage: UserClass[]): boolean {
@@ -406,6 +406,18 @@ function checkInterfaceToString(ck: Checker, cls: UserClass) {
     if (m.name.toLowerCase() !== 'tostring' || m.params.length) continue;
     const returns = m.returnType ? ck.resolveRef(m.returnType, cls) : VOID;
     if (!hasUnknown(returns) && !isNamed(returns, 'String')) ck.report(`Method return types clash: ${formatStatic(returns)} vs String from the type ${cls.name}`, { ...m.loc, line: m.nameLine });
+  }
+}
+
+function checkInheritedReturns(ck: Checker, cls: UserClass) {
+  const returned = (m: A.MethodDecl, of: UserClass) => (m.returnType ? ck.resolveRef(m.returnType, of) : VOID);
+  for (const parent of ck.table.interfaces(cls)) {
+    for (const m of cls.decl.methods) {
+      const inherited = (parent.methods.get(m.name.toLowerCase()) ?? []).find((p) => sameParams(ck, m, cls, p, parent));
+      if (!inherited) continue;
+      const [asked, own] = [returned(inherited, parent), returned(m, cls)];
+      if (!hasUnknown(asked) && !hasUnknown(own) && !sameStatic(asked, own)) ck.report(`Method return types clash: ${formatStatic(asked)} vs ${formatStatic(own)} from the type ${parent.name}`, cls.decl.loc);
+    }
   }
 }
 
@@ -443,14 +455,17 @@ function accepts(ck: Checker, have: StaticType, want: StaticType, narrowerOk: bo
   if (isNamed(have, 'SObject') && objectType(want)) return true;
   if (narrowerOk && isNamed(want, 'SObject') && objectType(have)) return true;
   const isList = have.name.toLowerCase() === 'list';
+  if (have.name === 'Iterable' && want.name.toLowerCase() === 'list') return accepts(ck, have.args[0]!, want.args[0]!, false);
   return have.name === want.name && have.args.length === want.args.length && have.args.every((a, i) => accepts(ck, a, want.args[i]!, isList));
 }
 
 function qualifiedSignature(ck: Checker, m: A.MethodDecl, iface: UserClass): string {
   const ref = (t: A.TypeRef): string => {
     const native = ck.natives.findClass(t.name);
-    const name = native?.namespace === 'Schema' ? `Schema.${native.name}` : t.name;
-    return t.args.length ? `${name}<${t.args.map(ref).join(',')}>` : name;
+    const resolved = ck.resolveRef(t, iface);
+    const inSystem = resolved.kind === 'named' && !resolved.user && /^(\w+Exception|Iterable|Iterator|Comparator|Type)$/.test(resolved.name);
+    const shown = native?.namespace === 'Schema' ? `Schema.${native.name}` : inSystem ? `System.${resolved.name}` : resolved.kind === 'named' && resolved.user ? resolved.name : t.name;
+    return t.args.length ? `${shown}<${t.args.map(ref).join(',')}>` : shown;
   };
   return `${m.returnType ? ref(m.returnType) : 'void'} ${iface.name}.${m.name}(${m.params.map((p) => ref(p.type)).join(', ')})`;
 }

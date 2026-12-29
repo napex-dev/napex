@@ -6,7 +6,7 @@ import { hasUnknown, type Ctx, type Checker } from '../checker.ts';
 import { genericFits, isPrimitiveBesideException, isPrimitiveOrScalar, isSObjectList, isScriptOfSource, narrowsElements, unrelatedCollections } from '../types/typing.ts';
 import { kindOfValue, mayBeInterface, shownType } from '../types/conversions.ts';
 import { refusedType } from '../types/narrowing.ts';
-import { refuseFinalStore } from './final-stores.ts';
+import { refuseStore } from './final-stores.ts';
 import { writeable } from './expressions.ts';
 import { storedValue } from './statements.ts';
 
@@ -148,7 +148,7 @@ export function updateExpr(ck: Checker, e: A.UpdateExpr, ctx: Ctx): StaticType {
   }
   const [t, sound] = walked(ck, () => {
     const t = ck.expr(e.target, ctx);
-    refuseFinalStore(ck, e.target, ctx);
+    refuseStore(ck, e.target, ctx, true);
     if (e.target.kind === 'Dot') writeable(ck, ck.types.get(e.target.target), e.target.name, e.target.loc, ctx);
     return t;
   });

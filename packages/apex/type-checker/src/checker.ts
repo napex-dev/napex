@@ -149,6 +149,7 @@ export interface Ctx {
   returns?: Returns;
   chain?: A.Expr;
   loop?: true;
+  accessor?: true;
 }
 
 export type Returns = StaticType | 'constructor' | 'initializer' | 'trigger';

@@ -396,3 +396,21 @@ describe('declarations', () => {
     expect(declared('void f() { return; f(); }')).toContain('Unreachable statement');
   });
 });
+
+describe('what suites write (cases compile/296, 297)', () => {
+  const declared = (body: string) => problems('', `public class C { ${body} }`);
+
+  it('lets an accessor or a constructor store into a final property', () => {
+    expect(declared('public final Integer x { get { if (x == null) { x = 1; } return x; } private set; }')).toEqual([]);
+    expect(declared('public static final Integer x { get; set; } public static void f() { x = 1; }')).toContain('Final members can only be assigned in their declaration, init blocks, or constructors: x');
+  });
+
+  it('refuses a store into a property without a setter', () => {
+    expect(declared('public Integer x { get; } void f() { x = 1; }')).toContain('Variable is not visible: C.x');
+  });
+
+  it('takes a narrower return type of an interface method, and no other one of an override', () => {
+    expect(declared('public interface I { Object f(); } public class S implements I { public String f() { return null; } }')).toEqual([]);
+    expect(declared('public virtual class B { public virtual Object f() { return null; } } public class S extends B { public override String f() { return null; } }')).toContain('Method return types clash: String vs Object from the type C.S');
+  });
+});

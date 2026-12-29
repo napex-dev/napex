@@ -1,17 +1,25 @@
-// Checker: which statements may store into a final field.
+// Checker: which statements may store into a final field or property, and into a property with no setter (cases compile/296).
 
 import * as A from '@napex/apex-parser';
 import type { Ctx, Checker } from '../checker.ts';
 import type { UserClass } from '../classes/classes.ts';
 
-export function refuseFinalStore(ck: Checker, target: A.Expr, ctx: Ctx) {
+export function refuseStore(ck: Checker, target: A.Expr, ctx: Ctx, alsoReads: boolean) {
   const stored = storedField(ck, target, ctx);
-  if (!stored || !stored.field.modifiers.includes('final')) return;
-  const isStatic = stored.field.modifiers.includes('static');
+  if (!stored) return;
+  const { owner, field } = stored;
+  if (field.modifiers.includes('final') && !mayStoreFinal(field, owner, ctx)) {
+    return ck.report(`Final members can only be assigned in their declaration, init blocks, or constructors: ${field.name}`, target.loc);
+  }
+  if (field.kind === 'Property' && (!field.setter || (alsoReads && !field.getter))) ck.report(`Variable is not visible: ${owner.name}.${field.name}`, target.loc);
+}
+
+function mayStoreFinal(field: A.FieldDecl | A.PropertyDecl, owner: UserClass, ctx: Ctx): boolean {
+  const isStatic = field.modifiers.includes('static');
   const initializing = !!ctx.initializing || ctx.returns === 'initializer';
   const building = initializing || (ctx.returns === 'constructor' && !isStatic);
-  if (building && (stored.owner === ctx.owner || !isStatic)) return;
-  ck.report(`Final members can only be assigned in their declaration, init blocks, or constructors: ${stored.field.name}`, target.loc);
+  if (field.kind === 'Property') return building || !!ctx.accessor;
+  return building && (owner === ctx.owner || !isStatic);
 }
 
 function storedField(ck: Checker, target: A.Expr, ctx: Ctx) {

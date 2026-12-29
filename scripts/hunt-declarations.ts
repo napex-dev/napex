@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { classAnswersTo, report, sourceOf, thinned, type Probe } from './compile-hunt.ts';
 
-type Family = 'modifiers' | 'overrides' | 'platform' | 'interfaces' | 'duplicates' | 'constructors' | 'finals' | 'forward' | 'flow' | 'versions';
+type Family = 'modifiers' | 'overrides' | 'platform' | 'interfaces' | 'duplicates' | 'constructors' | 'finals' | 'forward' | 'flow' | 'versions' | 'stores' | 'returns';
 
 interface Unit {
   family: Family;
@@ -589,9 +589,148 @@ function versions(second: boolean) {
   for (const [what, source] of OLD_AND_NEW) for (const version of VERSIONS) if (!second) add('versions', what, source, version);
 }
 
+const MEMBERS: [string, string][] = [
+  ['field', 'final Integer x;'],
+  ['auto property', 'final Integer x { get; set; }'],
+  ['read only auto', 'final Integer x { get; private set; }'],
+  ['get only', 'final Integer x { get; }'],
+  ['getter body', 'final Integer x { get { return 1; } set; }'],
+  ['plain property', 'Integer x { get; set; }'],
+  ['plain get only', 'Integer x { get; }'],
+  ['plain getter only', 'Integer x { get { return 1; } }'],
+  ['plain set only', 'Integer x { set; }'],
+];
+
+const STORES: [string, string][] = [
+  ['name', 'x = 2;'],
+  ['qualified', '$.x = 2;'],
+  ['compound', 'x += 2;'],
+  ['increment', 'x++;'],
+];
+
+function stores() {
+  for (const isStatic of [false, true]) {
+    const mod = isStatic ? 'static ' : '';
+    for (const [member, declared] of MEMBERS) {
+      for (const [form, store] of [...STORES, ...(isStatic ? [] : [['this', 'this.x = 2;'] as [string, string]])]) {
+        if (!isStatic && form === 'qualified') continue;
+        const x = `  public ${mod}${declared}`;
+        const sites: [string, string][] = [
+          ['method', `  public ${mod}void f() {\n    ${store}\n  }`],
+          ['constructor', `  public $() {\n    ${store}\n  }`],
+          ['init block', `  ${mod}{\n    ${store}\n  }`],
+          ['other getter', `  public ${mod}Integer y {\n    get {\n      ${store}\n      return 1;\n    }\n  }`],
+          ['other setter', `  public ${mod}Integer y {\n    get;\n    set {\n      ${store}\n    }\n  }`],
+        ];
+        for (const [site, code] of sites) add('stores', `${mod}${member} ${form} in ${site}`, cls(`${x}\n${code}`));
+      }
+      if (member === 'field') continue;
+      for (const [form, store] of [...STORES, ...(isStatic ? [] : [['this', 'this.x = 2;'] as [string, string]])]) {
+        if (!isStatic && form === 'qualified') continue;
+        add('stores', `${mod}${member} ${form} in own getter`, cls(`  public ${mod}final Integer x {\n    get {\n      ${store}\n      return x;\n    }\n    set;\n  }`));
+        add('stores', `${mod}${member} ${form} in own private set`, cls(`  public ${mod}final Integer x {\n    get {\n      ${store}\n      return x;\n    }\n    private set;\n  }`));
+        add('stores', `${mod}${member} ${form} in own setter`, cls(`  public ${mod}final Integer x {\n    get;\n    set {\n      ${store}\n    }\n  }`));
+        add('stores', `${mod}${member} ${form} in own only getter`, cls(`  public ${mod}final Integer x {\n    get {\n      ${store}\n      return x;\n    }\n  }`));
+      }
+    }
+  }
+  for (const x of ['public final Integer x { get; set; }', 'public final Integer x;', 'public static final Integer x { get; set; }']) {
+    for (const [site, source] of [
+      ['getter of another class', `public class N {\n    public Integer y {\n      get {\n        o.x = 2;\n        return 1;\n      }\n    }\n    $ o;\n  }`],
+      ['method of inner class', `public class N {\n    public void f($ o) {\n      o.x = 2;\n    }\n  }`],
+      ['constructor of inner class', `public class N {\n    public N($ o) {\n      o.x = 2;\n    }\n  }`],
+      ['static method on object', `public static void f($ o) {\n    o.x = 2;\n  }`],
+      ['getter on object', `public Integer y {\n    get {\n      $ o = new $();\n      o.x = 2;\n      return 1;\n    }\n  }`],
+    ] as const) add('stores', `${x} stored by ${site}`, cls(`  ${x}\n  ${source}`));
+  }
+  const lazy = (type: string, value: string) => cls(`  public final ${type} x {\n    get {\n      if (x == null) {\n        x = ${value};\n      }\n      return x;\n    }\n    private set;\n  }`);
+  add('stores', 'lazy boolean', lazy('Boolean', 'false'));
+  add('stores', 'lazy set', lazy('Set<String>', 'new Set<String>()'));
+  add('stores', 'store in block of getter', cls('  public final Integer x {\n    get {\n      try {\n        for (Integer i = 0; i < 1; i++) {\n          x = i;\n        }\n      } finally {\n        x = 3;\n      }\n      return x;\n    }\n  }'));
+  for (const [name, x] of [['field', 'public final Integer x;'], ['property', 'public final Integer x { get; set; }']] as const) {
+    const base = `  public virtual class B {\n    ${x}\n  }`;
+    const own = `  ${x}`;
+    for (const [site, source] of [
+      ['subclass method', `${base}\n  public class S extends B {\n    void f() {\n      x = 2;\n    }\n  }`],
+      ['subclass constructor', `${base}\n  public class S extends B {\n    S() {\n      x = 2;\n    }\n  }`],
+      ['subclass block', `${base}\n  public class S extends B {\n    {\n      x = 2;\n    }\n  }`],
+      ['other object', `${own}\n  void f($ o) {\n    o.x = 2;\n  }`],
+      ['other object constructor', `${own}\n  $($ o) {\n    o.x = 2;\n  }`],
+      ['inner class', `${own}\n  public class N {\n    void f($ o) {\n      o.x = 2;\n    }\n  }`],
+      ['outer class', `${base}\n  void f(B b) {\n    b.x = 2;\n  }`],
+      ['local of the same name', `${own}\n  void f() {\n    Integer x;\n    x = 2;\n  }`],
+      ['parameter of the same name', `${own}\n  void f(Integer x) {\n    x = 2;\n  }`],
+      ['final local', '  void f() {\n    final Integer a = 1;\n    a = 2;\n  }'],
+      ['final local unset', '  void f() {\n    final Integer a;\n    a = 2;\n  }'],
+      ['final parameter', '  void f(final Integer a) {\n    a = 2;\n  }'],
+    ] as const) add('stores', `${name} stored by ${site}`, cls(source));
+  }
+}
+
+const INNER = [
+  'public interface I {}',
+  'public interface J extends I {}',
+  'public virtual class P implements I {}',
+  'public class K extends P {}',
+  'public class Other {}',
+  'public enum E { A }',
+  'public class BadException extends Exception {}',
+];
+
+const RETURNS = [
+  'Object', 'SObject', 'Account', 'Contact', 'List<Object>', 'List<SObject>', 'List<Account>', 'List<I>', 'List<P>', 'List<K>', 'List<String>', 'List<Id>', 'Set<SObject>', 'Set<Account>', 'Set<Object>',
+  'Map<Id, SObject>', 'Map<Id, Account>', 'Map<String, Object>', 'Map<String, String>', 'Iterable<SObject>', 'Iterable<Account>', 'Iterable<Object>', 'Iterator<Account>', 'Iterator<Object>', 'Database.QueryLocator',
+  'I', 'J', 'P', 'K', 'Other', 'E', 'Exception', 'DmlException', 'BadException', 'String', 'Id', 'Integer', 'Long', 'Decimal', 'Boolean', 'void',
+];
+
+const unit = (body: string) => cls(`${INNER.map((line) => `  ${line}`).join('\n')}\n${body}`);
+const returning = (type: string) => (type === 'void' ? '{}' : '{ return null; }');
+
+function returns() {
+  for (const asked of RETURNS) {
+    for (const given of RETURNS) {
+      add('returns', `interface ${asked} given ${given}`, unit(`  public interface Asks {\n    ${asked} f();\n  }\n  public class S implements Asks {\n    public ${given} f() ${returning(given)}\n  }`));
+      add('returns', `virtual ${asked} given ${given}`, unit(`  public virtual class B {\n    public virtual ${asked} f() ${returning(asked)}\n  }\n  public class S extends B {\n    public override ${given} f() ${returning(given)}\n  }`));
+      add('returns', `abstract ${asked} given ${given}`, unit(`  public abstract class B {\n    public abstract ${asked} f();\n  }\n  public class S extends B {\n    public override ${given} f() ${returning(given)}\n  }`));
+    }
+  }
+  const lists = ['List<Object>', 'List<SObject>', 'List<Account>', 'Iterable<Object>', 'Iterable<SObject>', 'Iterable<Account>', 'Set<Object>', 'Object', 'SObject[]', 'Account[]'];
+  for (const element of ['Object', 'SObject', 'Account', 'String']) {
+    for (const scope of lists) {
+      add('returns', `batch execute ${element} takes ${scope}`, `public class $ implements Database.Batchable<${element}> {\n  public Iterable<${element}> start(Database.BatchableContext c) { return null; }\n  public void execute(Database.BatchableContext c, ${scope} scope) {}\n  public void finish(Database.BatchableContext c) {}\n}`);
+      add('returns', `batch start ${element} gives ${scope}`, `public class $ implements Database.Batchable<${element}> {\n  public ${scope} start(Database.BatchableContext c) { return null; }\n  public void execute(Database.BatchableContext c, List<${element}> scope) {}\n  public void finish(Database.BatchableContext c) {}\n}`);
+    }
+  }
+  for (const given of RETURNS) {
+    add('returns', `callable gives ${given}`, unit(`  public class S implements Callable {\n    public ${given} call(String a, Map<String, Object> b) ${returning(given)}\n  }`));
+    add('returns', `comparable gives ${given}`, unit(`  public class S implements Comparable {\n    public ${given} compareTo(Object o) ${returning(given)}\n  }`));
+    add('returns', `iterator next ${given}`, unit(`  public class S implements Iterator<SObject> {\n    public Boolean hasNext() { return false; }\n    public ${given} next() ${returning(given)}\n  }`));
+    add('returns', `queueable asks, gives ${given}`, unit(`  public class S implements Queueable {\n    public ${given} execute(QueueableContext c) ${returning(given)}\n  }`));
+  }
+  const wider = [
+    'Double', 'Integer', 'Long', 'Decimal', 'Date', 'Datetime', 'Time', 'Blob', 'List<Integer>', 'List<Long>', 'List<Decimal>', 'List<Double>', 'List<Date>', 'List<Datetime>', 'List<Exception>', 'List<DmlException>', 'List<J>', 'List<Object>', 'List<List<SObject>>', 'List<List<Account>>', 'List<Set<SObject>>', 'List<Set<Account>>',
+    'Set<String>', 'Set<Id>', 'Set<I>', 'Set<K>', 'Map<Object, Object>', 'Map<String, Integer>', 'Map<String, Long>', 'Map<Id, String>', 'Map<String, String>', 'Map<Id, List<SObject>>', 'Map<Id, List<Account>>', 'Iterable<Id>', 'Iterable<String>', 'Iterable<Long>', 'Iterable<Integer>', 'Iterable<I>', 'Iterable<K>', 'Account[]', 'SObject[]',
+    'SObject', 'Account', 'AggregateResult', 'Opportunity__Share', 'AccountShare', 'List<AggregateResult>', 'Schema.SObjectType', 'Type',
+  ].filter((t) => t !== 'Opportunity__Share');
+  for (const asked of wider) {
+    for (const given of wider) {
+      if (asked !== given) add('returns', `interface ${asked} given ${given}`, unit(`  public interface Asks {\n    ${asked} f();\n  }\n  public class S implements Asks {\n    public ${given} f() { return null; }\n  }`));
+    }
+  }
+  for (const element of ['Object', 'SObject', 'Account']) {
+    for (const start of ['Database.QueryLocator', 'Iterable<String>', 'List<String>', 'Set<Account>', 'Iterator<Account>']) add('returns', `batch start ${element} gives ${start}`, `public class $ implements Database.Batchable<${element}> {\n  public ${start} start(Database.BatchableContext c) { return null; }\n  public void execute(Database.BatchableContext c, List<${element}> scope) {}\n  public void finish(Database.BatchableContext c) {}\n}`);
+  }
+  for (const [asked, given] of [['SObject', 'Account'], ['I', 'K'], ['List<SObject>', 'List<Account>'], ['Object', 'String'], ['P', 'K']] as const) {
+    add('returns', `two interfaces ${asked} ${given}`, unit(`  public interface A1 {\n    ${asked} f();\n  }\n  public interface A2 {\n    ${given} f();\n  }\n  public class S implements A1, A2 {\n    public ${given} f() ${returning(given)}\n  }`));
+    add('returns', `inherited implementation ${asked} ${given}`, unit(`  public interface Asks {\n    ${asked} f();\n  }\n  public virtual class B {\n    public ${given} f() ${returning(given)}\n  }\n  public class S extends B implements Asks {}`));
+    add('returns', `interface extends interface ${asked} ${given}`, unit(`  public interface A1 {\n    ${asked} f();\n  }\n  public interface A2 extends A1 {\n    ${given} f();\n  }\n  public class S implements A2 {\n    public ${given} f() ${returning(given)}\n  }`));
+    add('returns', `private implementation ${asked} ${given}`, unit(`  public interface Asks {\n    ${asked} f();\n  }\n  public class S implements Asks {\n    ${given} f() ${returning(given)}\n  }`));
+  }
+}
+
 const CLASSES_A_DEPLOY = 3500;
 
-const GENERATORS = [modifierGrid, overrides, platform, interfaces, duplicates, constructors, finals, forward, flow, versions] as const;
+const GENERATORS = [modifierGrid, overrides, platform, interfaces, duplicates, constructors, finals, forward, flow, versions, stores, returns] as const;
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { set: { type: 'string', default: 'first' }, stored: { type: 'boolean' }, keep: { type: 'string' }, only: { type: 'string' } } });
 const [folder] = positionals;
@@ -636,12 +775,16 @@ const KEPT: [number, string, Family[]][] = [
   [293, 'members', ['duplicates', 'constructors', 'finals', 'forward']],
   [294, 'flow', ['flow']],
   [295, 'api-versions', ['versions']],
+  [296, 'final-stores', ['stores']],
+  [297, 'return-types', ['returns']],
 ];
 
 if (values.keep) {
   const agreed = compared.filter((p) => p.kind === 'agree').map((p) => ({ ...p, org: p.org?.replace(/^\d+: /, '').replaceAll(/Sb_D[ab]\d+/g, 'C') }));
   for (const [number, slug, among] of KEPT) {
-    const kept = thinned(agreed.filter((p) => among.includes(unitOf(p).family)), (p) => unitOf(p).family, (answer) => (answer === 'compiles' ? 4 : 1));
-    writeFileSync(`${values.keep}/${number}-declaration-${slug}.compile.cls`, `${sourceOf(kept)}\n`);
+    const own = agreed.filter((p) => among.includes(unitOf(p).family));
+    const form = (p: Probe) => (among.includes('stores') ? unitOf(p).what : among.includes('returns') ? unitOf(p).what.replace(/ (given|gives|takes) .*/, '') : unitOf(p).family);
+    const kept = thinned(own, form, (answer) => (answer !== 'compiles' ? 1 : among.includes('returns') ? 8 : 4));
+    if (kept.length) writeFileSync(`${values.keep}/${number}-declaration-${slug}.compile.cls`, `${sourceOf(kept)}\n`);
   }
 }

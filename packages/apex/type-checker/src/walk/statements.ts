@@ -9,7 +9,7 @@ import { refuseLoop, soqlAssignment } from '../database/results.ts';
 import { labelStore } from '../references/labels.ts';
 import { writeable } from './expressions.ts';
 import { bitwiseExpr, compoundAssign, walked } from './operands.ts';
-import { refuseFinalStore } from './final-stores.ts';
+import { refuseStore } from './final-stores.ts';
 import { Scope, type Ctx, Checker } from '../checker.ts';
 import { refuseReservedName } from '../classes/reserved-names.ts';
 import { modifierProblems } from '../classes/modifiers.ts';
@@ -204,7 +204,7 @@ function runAs(ck: Checker, s: A.RunAsStmt, ctx: Ctx) {
 export function assignExpr(ck: Checker, e: Extract<A.Expr, { kind: 'Assign' }>, ctx: Ctx): StaticType {
   if (e.op === '=') ck.stored.add(e.target);
   const to = ck.expr(e.target, ctx);
-  refuseFinalStore(ck, e.target, ctx);
+  refuseStore(ck, e.target, ctx, e.op !== '=');
   labelStore(ck, e.target, ctx);
   const arithmetic = A.arithmeticOfAssign(e.op);
   if (arithmetic) return compoundAssign(ck, e, arithmetic, to, ctx);

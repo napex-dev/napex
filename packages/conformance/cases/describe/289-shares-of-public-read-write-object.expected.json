@@ -1,0 +1,288 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "object Sb_Hist"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "relationship Sb_Hist__Share ParentId cascade true restricted false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "field ParentId ParentId Parent ID REFERENCE ID Parent order null of Sb_Hist__Share same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "field sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "field access true true false false query true true true nillable false pointing false cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "field flags false false false false false false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "field referenceTo (Sb_Hist__c)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "object Sb_Hist__Share Sb_Hist__Share Share: Sb Hist Share: Sb Hist null custom false false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "object access true true true true true false search false merge false feed false hidden false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "object children 0 record types 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "AccessLevel Custom Object Access PICKLIST 40 null () truetruetruefalsefalsefalsefalsetrue"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "AccessLevel values Read=Read Only false, Edit=Read/Write false, All=Owner false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Id Custom Object Share ID ID 18 null () truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "IsDeleted Deleted BOOLEAN 0 null () truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "LastModifiedById Last Modified By ID REFERENCE 18 LastModifiedBy (User) truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "LastModifiedDate Last Modified Date DATETIME 0 null () truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "ParentId Parent ID REFERENCE 18 Parent (Sb_Hist__c) truetruefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "RowCause Row Cause PICKLIST 40 null () truetruefalsetruetruefalsefalsetrue"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "RowCause values Owner=Owner false, Manual=Manual Sharing true, Rule=Sharing Rule false, ImplicitChild=Account Sharing false, ImplicitParent=Associated record owner or sharing false, ImplicitPerson=Person Contact false, Team=Sales Team false, Territory=Territory Assignment Rule false, TerritoryManual=Territory Manual false, Territory2AssociationManual=Territory Manual false, TerritoryRule=Territory Sharing Rule false, Territory2Forecast=Territory assignment for forecasting and reporting false, Territory2SplitsForecast=Territory Splits Share false, GuestRule=Guest User Sharing Rule false, GuestParentImplicit=Associated guest user sharing false, GuestPersonImplicit=Associated Guest User Sharing false, SurveyShare=Survey Sharing Rule false, CompliantDataSharing=Compliant Data Sharing false, MfgTargetShare=Manufacturing Target Sharing Rule false, SharingRecordCollection=Record Collection false, ALMAssignmentSharing=Actionable List Member Sharing Rule false, MktTacticAssigneeSharing=Marketing Tactic Assignee Share false, LearningAssignment=Learning Assignment Share false, LearningAssignmentImplicit=Learning Assignment Implicit Share false, LearningItemAssignment=Learning Item Assignment Share false, ObligationAssigneeShare=Obligation Assignee Share false, LSC4CEAutoShare=Lifesciences Commercial Auto Share false, RcmPolicy=RCM Policy false, AcademicAccessManagement=Academic Access Management false, ReviewAssigneeShare=Review Assignee Share false, SalesPlanAccessShare=Sales Plan Access Share false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "UserOrGroupId User/Group ID REFERENCE 18 UserOrGroup (Group, User) truetruefalsefalsefalsetruefalsefalse"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "global true Sb_Hist__Share"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "forName Sb_Hist__Share null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "newSObject Sb_Hist__Share:{}"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "describeSObjects Sb_Hist__Share"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "query 0"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "subquery null"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "insert true "
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "object Sb_Private"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "relationship Sb_Private__Share ParentId cascade true restricted false"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "field ParentId ParentId Parent ID REFERENCE ID Parent order null of Sb_Private__Share same true null null null null 0"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "field sizes 18 0 0 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "field access true true false false query true true true nillable false pointing false cascade false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "field flags false false false false false false"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "field referenceTo (Sb_Private__c)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "object Sb_Private__Share Sb_Private__Share Share: Sb Private Share: Sb Private null custom false false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "object access true true true true true false search false merge false feed false hidden false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "object children 0 record types 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "AccessLevel Custom Object Access PICKLIST 40 null () truetruetruefalsefalsefalsefalsetrue"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "AccessLevel values Read=Read Only false, Edit=Read/Write false, All=Owner false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Id Custom Object Share ID ID 18 null () truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "IsDeleted Deleted BOOLEAN 0 null () truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "LastModifiedById Last Modified By ID REFERENCE 18 LastModifiedBy (User) truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "LastModifiedDate Last Modified Date DATETIME 0 null () truefalsefalsefalsetruefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "ParentId Parent ID REFERENCE 18 Parent (Sb_Private__c) truetruefalsefalsefalsefalsefalsefalse"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "RowCause Row Cause PICKLIST 40 null () truetruefalsetruetruefalsefalsetrue"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "RowCause values Sb_Reason__c=Sb Reason false, Owner=Owner false, Manual=Manual Sharing true, Rule=Sharing Rule false, ImplicitChild=Account Sharing false, ImplicitParent=Associated record owner or sharing false, ImplicitPerson=Person Contact false, Team=Sales Team false, Territory=Territory Assignment Rule false, TerritoryManual=Territory Manual false, Territory2AssociationManual=Territory Manual false, TerritoryRule=Territory Sharing Rule false, Territory2Forecast=Territory assignment for forecasting and reporting false, Territory2SplitsForecast=Territory Splits Share false, GuestRule=Guest User Sharing Rule false, GuestParentImplicit=Associated guest user sharing false, GuestPersonImplicit=Associated Guest User Sharing false, SurveyShare=Survey Sharing Rule false, CompliantDataSharing=Compliant Data Sharing false, MfgTargetShare=Manufacturing Target Sharing Rule false, SharingRecordCollection=Record Collection false, ALMAssignmentSharing=Actionable List Member Sharing Rule false, MktTacticAssigneeSharing=Marketing Tactic Assignee Share false, LearningAssignment=Learning Assignment Share false, LearningAssignmentImplicit=Learning Assignment Implicit Share false, LearningItemAssignment=Learning Item Assignment Share false, ObligationAssigneeShare=Obligation Assignee Share false, LSC4CEAutoShare=Lifesciences Commercial Auto Share false, RcmPolicy=RCM Policy false, AcademicAccessManagement=Academic Access Management false, ReviewAssigneeShare=Review Assignee Share false, SalesPlanAccessShare=Sales Plan Access Share false"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "UserOrGroupId User/Group ID REFERENCE 18 UserOrGroup (Group, User) truetruefalsefalsefalsetruefalsefalse"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "global true Sb_Private__Share"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "forName Sb_Private__Share null"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "newSObject Sb_Private__Share:{}"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "describeSObjects Sb_Private__Share"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "query 1"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "subquery (Sb_Private__Share:{ParentId=a0A9O00000tV4IzUAK, Id=02c9O0000HDk6n8QQB})"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "insert true "
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "object Sb_Open"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "no Shares"
+    }
+  ],
+  "exception": null
+}

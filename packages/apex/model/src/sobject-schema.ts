@@ -301,6 +301,7 @@ export interface FieldDescribe<P extends PicklistValue = PicklistValue> {
   namePointing?: true;
   namePointingUnrecorded?: true;
   cascadeDelete?: true;
+  cascadeUndescribed?: true;
   defaultValue?: string | number | boolean;
   defaultValueFormula?: string;
   picklist?: readonly P[];

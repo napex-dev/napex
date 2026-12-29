@@ -142,7 +142,7 @@ export const describeFieldsClasses = defineNativeClasses({
             const order = relationshipOrder(objectOf(ctx, sobject), field, ctx.loc);
             return order === null ? null : integer(order);
           } },
-        isCascadeDelete: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!fieldOf(self).field.cascadeDelete) },
+        isCascadeDelete: { params: [], returns: 'Boolean', impl: (_, self) => boolean(!!fieldOf(self).field.cascadeDelete && !fieldOf(self).field.cascadeUndescribed) },
         getCompoundFieldName: { params: [], returns: 'String', impl: (ctx, self) => {
             const { sobject, field } = fieldOf(self);
             const { compoundFieldName, compoundFieldUnrecorded } = field;

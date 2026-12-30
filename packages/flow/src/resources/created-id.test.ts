@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ApexException, findField, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
+import { findField, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
 import type { FlowHost } from '../running/host.ts';
 import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
 
@@ -7,11 +7,9 @@ const ID = 'a01000000000001AAA';
 const WAS_FALSE = 'Value of class java.lang.Boolean is not a ValueType: STRING';
 
 const setId = (row: ApexObject) => setField(sobjectOf(row)!, findField(widget, 'Id')!, string(ID));
-const works = { save: (_: string, rows: ApexObject[]) => rows.forEach(setId) } as Partial<FlowHost>;
+const works: Partial<FlowHost> = { save: (_, rows) => (rows.forEach(setId), []) };
 const fails: Partial<FlowHost> = {
-  save: () => {
-    throw Object.assign(new ApexException('System.DmlException', 'refused'), { data: [{ index: 0, code: 'REQUIRED_FIELD_MISSING', message: 'refused' }] });
-  },
+  save: () => [{ index: 0, code: 'REQUIRED_FIELD_MISSING', message: 'refused' }],
 };
 
 const make = `<recordCreates><name>Make</name><object>Widget__c</object><storeOutputAutomatically>true</storeOutputAutomatically>${to('Use')}${to('Use', 'faultConnector')}</recordCreates>`;
@@ -47,7 +45,7 @@ describe('the element that created a record, read by its name', () => {
   it('goes into a field of the next record', () => {
     const child = `<recordCreates><name>Use</name><object>Widget__c</object><inputAssignments><field>Tag__c</field><value>${reference('Make')}</value></inputAssignments></recordCreates>`;
     const tags: unknown[] = [];
-    run(child, { save: (_, rows) => rows.forEach((row) => { tags.push(read(row, 'Tag__c')); setId(row); }) });
+    run(child, { save: (_, rows) => (rows.forEach((row) => { tags.push(read(row, 'Tag__c')); setId(row); }), []) });
     expect(tags).toEqual([null, ID]);
   });
 

@@ -77,5 +77,4 @@ export const systemValidation: Phase = (at) => {
     at.errors.set(row.index, [refusal]);
     at.refused.add(row.index);
   }
-  if (at.refusalStops && at.refused.size) at.stop = true;
 };

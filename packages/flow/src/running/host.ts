@@ -4,8 +4,14 @@ import type { ApexObject, Census, FlowFormula, InvocableAction, LoggedEmail, Log
 
 export type Statement = 'insert' | 'update' | 'delete';
 
+export interface FailedRow {
+  index: number;
+  code: string;
+  message: string;
+}
+
 interface FlowSaving {
-  save(statement: Statement, rows: ApexObject[]): void;
+  save(statement: Statement, rows: ApexObject[]): FailedRow[];
 }
 
 interface FlowQuerying {

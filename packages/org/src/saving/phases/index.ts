@@ -50,6 +50,6 @@ export function runPlan(at: Attempt, steps: readonly Step[]): void {
       if (!at.host.census || !(err instanceof NotImplementedError)) throw err;
       at.host.census.record(err, 'skip-phase');
     }
-    if (at.stop || at.abandoned) return;
+    if (at.abandoned) return;
   }
 }

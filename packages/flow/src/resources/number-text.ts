@@ -1,4 +1,4 @@
-// Flow runner: how a flow writes a number as text. The number carries its text from where it came: given by Apex, held by the flow itself, or read at a declared scale. One that came any other way carries none, and so stops a condition that needs it (cases dml/1185, 1188-1190, triggers/072). A sum and a large default are recorded as text only: any other read of them is a Gap.
+// Flow runner: how a flow writes a number as text. The number carries its text from where it came: given by Apex, held by the flow itself, or read at a declared scale. One that came any other way carries none, and so stops a condition that needs it (cases dml/1215, 1218-1220, triggers/072). A sum and a large default are recorded as text only: any other read of them is a Gap.
 
 import { Decimal, decimal, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';

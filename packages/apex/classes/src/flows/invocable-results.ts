@@ -1,4 +1,4 @@
-// Invocable.Action.Result and Invocable.Action.Error as types: declared, built from JSON (the way a test builds one), their getters and text (cases core/049, dml/1187). The action that makes them is invocable-action.ts.
+// Invocable.Action.Result and Invocable.Action.Error as types: declared, built from JSON (the way a test builds one), their getters and text (cases core/049, dml/1217). The action that makes them is invocable-action.ts.
 
 import { NotImplementedError, boolean, defineNativeClasses, nativeState as stateOf, string, stringOrNull, type ApexObject, type ApexType, type JsonValue, type NativeContext, type Value } from '@napex/apex-model';
 import type { Node } from '@napex/apex-values';

@@ -44,7 +44,7 @@ describe('a default of ten million or more', () => {
   const decide = `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vIn</leftValueReference><operator>StartsWith</operator><rightValue>${reference('vBig')}</rightValue></conditions>${to('Then')}</rules></decisions>`;
   const texts = variable('vIn', 'String', 'input') + variable('vOut', 'String', 'output');
 
-  it('of a Number variable is compared as text (case dml/1190)', () => {
+  it('of a Number variable is compared as text (case dml/1220)', () => {
     expect(run(texts + own('Number') + decide + assign('Then', 'vOut', literal('met')) + startAt('Which'), { vIn: string('12345678.0') }).vOut).toBe('met');
   });
 
@@ -66,7 +66,7 @@ describe('a number constant', () => {
   const five = '<constants><name>FIVE</name><dataType>Number</dataType><value><numberValue>5.00</numberValue></value></constants>';
   const decide = `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vIn</leftValueReference><operator>StartsWith</operator><rightValue>${reference('FIVE')}</rightValue></conditions>${to('Then')}</rules></decisions>`;
 
-  it('is compared as text (case dml/1188)', () => {
+  it('is compared as text (case dml/1218)', () => {
     const body = five + variable('vIn', 'String', 'input') + variable('vOut', 'String', 'output') + decide + assign('Then', 'vOut', literal('met')) + startAt('Which');
     expect(run(body, { vIn: string('5x') }).vOut).toBe('met');
   });

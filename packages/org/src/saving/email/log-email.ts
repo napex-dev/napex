@@ -3,7 +3,7 @@
 import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
 import type { SaveHost } from '../save-host.ts';
 import { insertUnstamped, isId, orgWideIdOf, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
-import { documentOf, richBody, textOfHtml, trackedHtml } from './html-body.ts';
+import { asSaved, documentOf, richBody, textOfHtml, trackedHtml } from './html-body.ts';
 import { isTemplateId, renderStoredTemplate, templateOf } from './stored-template.ts';
 
 interface Recipient {
@@ -97,7 +97,7 @@ function contentOf(host: SaveHost, templateId: string, whoId: string | null, wha
   const { subject, plainTextBody: plain, htmlBody: html } = rendered;
   if (subject === null) throw gap(host, 'an email from a template without a subject');
   if (html === null) return { subject: trimmed(subject), plain: cut(plain), html: null, templateId };
-  const derived = textOfHtml(html);
+  const derived = textOfHtml(asSaved(html));
   return { subject: trimmed(subject), plain: cut(plain) || derived, html: tracked ? trackedHtml(host, html) : documentOf(html), taskBody: derived, templateId };
 }
 

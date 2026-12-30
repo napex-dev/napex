@@ -1,0 +1,320 @@
+{
+  "open": {
+    "alone/bracketValue": "gap",
+    "alone/entitiesOdd": "gap",
+    "alone/script": "gap",
+    "alone/doctypeOld": "gap",
+    "whole/page": "differs",
+    "whole/pageBodied": "differs",
+    "whole/pageHtml": "gap",
+    "whole/other": "differs",
+    "whole/otherHtml": "gap"
+  },
+  "answers": {
+    "alone/span": {
+      "key": "854b9f0c6c45d773",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcdef]"
+    },
+    "alone/font": {
+      "key": "1547c9e9ecdfad0a",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcde]"
+    },
+    "alone/phrase": {
+      "key": "b16fd05e5e3b0738",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcdefgh]"
+    },
+    "alone/phraseSpaced": {
+      "key": "777838820a44aa85",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a b c d e]"
+    },
+    "alone/phraseOther": {
+      "key": "73ca41836918ed45",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcdefghijk]"
+    },
+    "alone/links": {
+      "key": "fc788ec64992c28a",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcdef]"
+    },
+    "alone/bracketValue": {
+      "key": "fcdd19f16c482a28",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: UNSAFE_HTML_CONTENT, Attribute \"data-x\" on element <td> is not allowed, or has an invalid value.: [HtmlValue] [UNSAFE_HTML_CONTENT (HtmlValue)]"
+    },
+    "alone/imgAlt": {
+      "key": "7f2d3eed9b20c794",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ab]"
+    },
+    "alone/imgBare": {
+      "key": "f641c03f12e898da",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abc]"
+    },
+    "alone/imgAlone": {
+      "key": "2372e7856ba9b6cf",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n\nb]"
+    },
+    "alone/rule": {
+      "key": "f31ce8c260364954",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcd]"
+    },
+    "alone/breaks": {
+      "key": "c9724cf3938668b0",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\nbcd\nefg]"
+    },
+    "alone/breakLines": {
+      "key": "591e2ef0bba81d13",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\nb\n\nc\n\nd]"
+    },
+    "alone/breakIndented": {
+      "key": "36d5ecceb262b698",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n b\n \n c]"
+    },
+    "alone/blocks": {
+      "key": "4fb8efeecb632d4e",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcdefghi]"
+    },
+    "alone/blockAttributes": {
+      "key": "64adb2ac01f95a52",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcd]"
+    },
+    "alone/blockLines": {
+      "key": "cc5ddb859dc1be87",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\nb\n\nc\n\nd]"
+    },
+    "alone/list": {
+      "key": "53c9f8aaa9348f8f",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcde]"
+    },
+    "alone/listLines": {
+      "key": "a44ca9affeeafcc3",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n\n b\n c\n\nd]"
+    },
+    "alone/cells": {
+      "key": "fffb1f316751b5dc",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcde]"
+    },
+    "alone/cellKinds": {
+      "key": "1f56f20d6d046871",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcd]"
+    },
+    "alone/cellsNested": {
+      "key": "9d3d493267922832",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ab]"
+    },
+    "alone/cellsLines": {
+      "key": "dff81a8b65f1177f",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n b\n \n \n c]"
+    },
+    "alone/cellsEmpty": {
+      "key": "69e9d325e6ca1ba0",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ \n \n\nz]"
+    },
+    "alone/indent": {
+      "key": "838e43776a8e450b",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n b\n c]"
+    },
+    "alone/trailing": {
+      "key": "a91ea6fa238fe864",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a \nb \n c]"
+    },
+    "alone/blankSpaces": {
+      "key": "ac873b99e4bfcc3f",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n \nb\n \n \nc]"
+    },
+    "alone/blankMany": {
+      "key": "7497b94b68e58d5d",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n\nb\n \n\n \n\n \nc]"
+    },
+    "alone/deepIndent": {
+      "key": "d0ea89b0bdd58491",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n \n \n b]"
+    },
+    "alone/outerSpace": {
+      "key": "5af60fc26a7beecf",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept false\n[a]"
+    },
+    "alone/tagsSpaced": {
+      "key": "bcbd112da6c109e4",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a b c d]"
+    },
+    "alone/oneLineSpaces": {
+      "key": "cc7cb809f589046c",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a b]"
+    },
+    "alone/tab": {
+      "key": "ce690c5664334ce4",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\tb\n\tc\n\t\n\td]"
+    },
+    "alone/crlf": {
+      "key": "e07bacb9f076b191",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\r\nb\r\n\r\nc\r\n \r\nd\r\ne]"
+    },
+    "alone/nbsp": {
+      "key": "62803c26758a92c3",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ a  b   c ]"
+    },
+    "alone/nbspLines": {
+      "key": "a042c8cf05b50a85",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n \nb\n   \n\n \nc]"
+    },
+    "alone/entities": {
+      "key": "f374b92ac30c182d",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[\"a\" & <b> 'c' &apos;d&apos;]"
+    },
+    "alone/entitiesNamed": {
+      "key": "1bc7e8ddae5697d0",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[© ® € – — … æ ø å ‘a’]"
+    },
+    "alone/entitiesNumbered": {
+      "key": "6e1b7b40fc25f8b5",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ä A  b – \n c]"
+    },
+    "alone/entitiesTwice": {
+      "key": "ce3f9077e337f23c",
+      "asked": "2026-12-30T22:23:18.970Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[&quot; &amp; &lt;p&gt;]"
+    },
+    "alone/entitiesOdd": {
+      "key": "7bdb08b8c3fd6472",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a & b &nope; &amp c]"
+    },
+    "alone/style": {
+      "key": "6875e1aa8510294a",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\nb]"
+    },
+    "alone/styleLines": {
+      "key": "23ced5820bd4fe01",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a]"
+    },
+    "alone/head": {
+      "key": "01a2fa9ef60810a1",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a]"
+    },
+    "alone/title": {
+      "key": "1bc13875459b4e63",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[Titela]"
+    },
+    "alone/script": {
+      "key": "3e25783e8910a54f",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: UNSAFE_HTML_CONTENT, Element <script> is not allowed or has an invalid attribute.: [HtmlValue] [UNSAFE_HTML_CONTENT (HtmlValue)]"
+    },
+    "alone/comment": {
+      "key": "ec57195f84da40b4",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ab<!-- hidden -->cd]"
+    },
+    "alone/commentLines": {
+      "key": "9cc3d9083f7867dc",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a\n\nb]"
+    },
+    "alone/conditional": {
+      "key": "5f080fe7553538a1",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a b c]"
+    },
+    "alone/conditionalOpen": {
+      "key": "bb0e58a76137f9c1",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[ab<!--cde]"
+    },
+    "alone/doctype": {
+      "key": "6c149a0312ab6fe3",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[a]"
+    },
+    "alone/doctypeOld": {
+      "key": "114564502cb050df",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: UNSAFE_HTML_CONTENT, Attribute \"xmlns\" on element <html> is not allowed, or has an invalid value.: [HtmlValue] [UNSAFE_HTML_CONTENT (HtmlValue)]"
+    },
+    "alone/capitals": {
+      "key": "37e7b0b39919ecd4",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[abcde]"
+    },
+    "whole/page": {
+      "key": "eb121b07eee6466e",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept false\n[Kære Nim\n \n \n Din båd ligger klar. Vi ses \"snart\" & hilser.\n \n \n Husk redningsvest, årer og anker:\n \n reb\n kort\n \n \n  Book tid \n \n \n \n \n \n \n \n \n \n  \n Mvh  Havnen]"
+    },
+    "whole/pageBodied": {
+      "key": "e39c1627b02a2286",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept false\n[Egen tekst]"
+    },
+    "whole/pageNote": {
+      "key": "29ad30123d16606d",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\n[\nKære Nim\n \n \n Din båd ligger klar. Vi ses \"snart\" & hilser.\n \n \n Husk redningsvest, årer og anker:\n \n reb\n kort\n \n \n  Book tid \n \n \n \n \n \n \n \n \n \n  \n Mvh  Havnen]"
+    },
+    "whole/pageHtml": {
+      "key": "68ce3d9597a41d18",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\n[<!DOCTYPE html>\n<html>\n <head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <style type=\"text/css\">\n   .box { margin: 0 }\n\n   td > p { padding: 0 }\n  </style>\n  <style type=\"text/css\">a { color: blue }</style>\n </head>\n <body>\n  <table class=\"outer\" style=\"width: 100%\" role=\"presentation\" id=\"frame\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n       <tr>\n     <td width=\"100%\" align=\"center\">\n      <!-- masthead -->\n      <table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\">\n               <tr valign=\"top\">\n             <td class=\"cell\" style=\"padding: 4px\">\n              <img src=\"https://example.net/logo.png\" alt=\"Fjord logo\" width=\"240\" style=\"border: 0\" />\n             </td>\n            </tr>\n                     </table>\n      <table locked=\"0\" style=\"x: y\">\n         <tr>\n          <td>\n           <div style=\"font-size: 12px\">\n            <span style=\"a: b\"><span style=\"c: d\">Kære Nim</span></span>\n           </div>\n           <br />\n           Din båd ligger klar.  Vi ses \"snart\" &amp; hilser.\n           <br />\n           <br />\n           <strong>Husk</strong> <em>redningsvest</em>, <i>årer</i> og <u>anker</u>:\n           <ul>\n            <li>reb</li>\n            <li><font face=\"Verdana\">kort</font></li>\n           </ul>\n           <hr style=\"border: 0\" />\n           <a href=\"https://example.net/book\" style=\"d: e\" target=\"_blank\"><!--[if mso]><i style=\"letter-spacing: 20px; mso-font-width: -100%;\">&nbsp;</i><![endif]--><span>Book tid</span><!--[if mso]><i style=\"letter-spacing: 20px;\">&nbsp;</i><![endif]--></a>\n           <img src=\"https://example.net/line.png\" />\n          </td>\n         </tr>\n         <tr>\n          <td>\n             \n          </td>\n         </tr>\n         <tr>\n          <td>&nbsp;</td>\n          <td>Mvh&nbsp;&nbsp;Havnen</td>\n         </tr>\n       </table>\n     </td>\n    </tr>\n  </table>\n <tracked></body>\n</html>]"
+    },
+    "whole/other": {
+      "key": "f366c0df5a1b6425",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept false\n[Kvittering\n Ordre 42 VareAntal\nTovværk3\n\nMaling1\n Hent i morgen\n Betal <kontant>eller med korti butikken\n\n Åbent: 9'17\n \n Tak,\nOriole]"
+    },
+    "whole/otherNote": {
+      "key": "56031507345fad6e",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\n[\nKvittering\n Ordre 42 VareAntal\nTovværk3\n\nMaling1\n Hent i morgen\n Betal <kontant>eller med korti butikken\n\n Åbent: 9'17\n \n Tak,\nOriole]"
+    },
+    "whole/otherHtml": {
+      "key": "55e93d0c394ab3c8",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\n[<!DOCTYPE html><html lang=\"da\"><head><title>Kvittering</title><meta charset=\"utf-8\" /><style>h2 { m: 0 }</style></head><body style=\"margin:0\">  <center><h2>Ordre   42</h2></center>  <!-- lines -->  <table border=\"1\"><thead><tr><th>Vare</th><th>Antal</th></tr></thead>\n<tr><td><p>Tovværk</p></td><td align=\"right\">3</td></tr>\n\n\n<tr><td><table><tr><td><font color=\"#333\"><b>Maling</b></font></td></tr></table></td><td>1</td></tr></table><ol>\n  <li>Hent <em>i morgen</em></li>\n  <li>Betal &lt;kontant&gt;<br />eller med kort<br />i butikken</li>\n</ol><div>\n      <u>Åbent</u>: <span style=\"x: y\">9'17</span>\n    \n    </div><img alt=\"Kort over havnen\" src=\"map.png\" /><p>Tak,<br />\nOriole</p>\n<tracked></body></html>]"
+    },
+    "whole/bodied": {
+      "key": "38ab90dbf125aa86",
+      "asked": "2026-12-30T22:23:31.032Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nkept true\n[b]"
+    }
+  }
+}

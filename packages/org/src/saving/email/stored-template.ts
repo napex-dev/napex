@@ -111,7 +111,7 @@ export function renderStoredTemplate(host: SaveHost, templateId: string | null, 
   const body = textOf(template, 'Body');
   const htmlValue = textOf(template, 'HtmlValue');
   if (use === 'send' && kind === 'custom' && htmlValue === null) throw new NotImplementedError('Send Email that logs a custom template without an HTML body', host.loc);
-  if (lightning) return { subject, plainTextBody: '', htmlBody: merge(host, htmlValue, true, who, what, true, use) };
+  if (lightning) return { subject, plainTextBody: use === 'send' ? merge(host, body, true, who, what, false, use) : '', htmlBody: merge(host, htmlValue, true, who, what, true, use) };
   if (body === null && use === 'send' && kind === 'custom') return { subject, plainTextBody: null, htmlBody: merge(host, htmlValue, false, who, what, true, use) };
   if (body === null) throw new NotImplementedError('Messaging.renderStoredEmailTemplate of a template without a plain text body', host.loc);
   if (kind === 'text') return { subject, plainTextBody: merge(host, body, false, who, what, false, use), htmlBody: null };

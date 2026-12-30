@@ -44,12 +44,6 @@
     "Trim_St_sub_lead/run": "gap",
     "Trim_St_sub_trail/run": "gap",
     "Trim_St_sub_blank/run": "gap",
-    "R_Neg_CurCur/run": "differs",
-    "R_Neg_CurWide/run": "differs",
-    "R_Neg_CurNum/run": "differs",
-    "R_Neg_NumCur/run": "differs",
-    "R_Neg_NumNum/run": "differs",
-    "R_Neg_CurZero/run": "differs",
     "R_Neg_Default/run": "gap",
     "R_Half_en_US_fr/pm": "gap",
     "R_Half_en_US_es/am": "gap",
@@ -83,34 +77,37 @@
     "R_Lookup_Before_yes/run": "gap",
     "R_Lookup_Create_day/run": "gap",
     "R_Lookup_Before_day/run": "gap",
-    "R_Up_CtPhone/nulled": "differs",
+    "R_Up_CtPhone/nulled": "gap",
     "R_Up_CtPhone/queriedOther": "gap",
     "R_Up_CtPhone/noKey": "gap",
-    "R_Up_CtPhone/nullParent": "differs",
-    "R_Up_CtPhone/nullKey": "differs",
-    "R_Up_CtPhone/noSuch": "differs",
-    "R_Up_CtCity/nulled": "differs",
+    "R_Up_CtPhone/nullParent": "gap",
+    "R_Up_CtPhone/nullKey": "gap",
+    "R_Up_CtPhone/noSuch": "gap",
+    "R_Up_CtPhone/deleted": "gap",
+    "R_Up_CtCity/nulled": "gap",
     "R_Up_CtCity/queriedOther": "gap",
     "R_Up_CtCity/noKey": "gap",
-    "R_Up_CtCity/nullParent": "differs",
-    "R_Up_CtCity/nullKey": "differs",
-    "R_Up_CtCity/noSuch": "differs",
-    "R_UpCustom/noSuch": "differs",
+    "R_Up_CtCity/nullParent": "gap",
+    "R_Up_CtCity/nullKey": "gap",
+    "R_Up_CtCity/noSuch": "gap",
+    "R_Up_CtCity/deleted": "gap",
+    "R_UpCustom/noSuch": "gap",
     "R_El_Formula/unsaved": "gap",
     "R_El_Formula/saved": "gap",
-    "R_El_Filter/saved": "differs",
-    "R_El_Create/saved": "differs",
-    "R_Sub_Var_Date/nothing": "differs",
-    "R_Sub_Var_DateTime/nothing": "differs",
-    "R_Sub_Var_Boolean/nothing": "differs",
-    "R_Sub_Var_Currency/nothing": "differs",
-    "R_Sub_Field_Activity/fresh": "differs",
-    "R_Sub_Field_Reminder/fresh": "differs",
-    "R_Sub_Field_DoNotCal/fresh": "differs",
-    "R_Sub_Field_Budgeted/fresh": "differs",
-    "R_Sub_Field_At/fresh": "differs",
-    "R_Sub_Field_Rating/fresh": "differs",
-    "R_Sub_Field_IsActive/fresh": "differs",
+    "R_El_Filter/saved": "gap",
+    "R_El_Create/saved": "gap",
+    "R_El_Subflow/unsaved": "gap",
+    "R_Sub_Var_Date/nothing": "gap",
+    "R_Sub_Var_DateTime/nothing": "gap",
+    "R_Sub_Var_Boolean/nothing": "gap",
+    "R_Sub_Var_Currency/nothing": "gap",
+    "R_Sub_Field_Activity/fresh": "gap",
+    "R_Sub_Field_Reminder/fresh": "gap",
+    "R_Sub_Field_DoNotCal/fresh": "gap",
+    "R_Sub_Field_Budgeted/fresh": "gap",
+    "R_Sub_Field_At/fresh": "gap",
+    "R_Sub_Field_Rating/fresh": "gap",
+    "R_Sub_Field_IsActive/fresh": "gap",
     "R_Sub_Lit_day/run": "gap",
     "R_Sub_LitMoment/run": "gap",
     "R_Entry_and/both": "gap",
@@ -12433,6 +12430,846 @@
       "key": "6d9b0e385cf7061a",
       "asked": "2026-12-30T18:01:23.127Z",
       "refused": "field integrity exception: unknown (The scale of \"vIn\" can't be null.)"
+    },
+    "Fs_Num_1_2366_Var/run": {
+      "key": "69adfb5324a6e5d1",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Money/run": {
+      "key": "77a1f1bdb73154de",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Text/run": {
+      "key": "fc2a3a59656a2df1",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Field/run": {
+      "key": "59449c01cfde6b05",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vRow = {\"Ratio__c\":1.24}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Int/run": {
+      "key": "2d8804ec7968665b",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vRow = {\"NumberOfEmployees\":1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Exact/run": {
+      "key": "34e8fab96779fcc3",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Rounded/run": {
+      "key": "e1b212a6e32d6847",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Add/run": {
+      "key": "a8e5804dd27a46f1",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Template/run": {
+      "key": "0621eae144276f93",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = [1.24]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Other/run": {
+      "key": "51b10c274f0b117b",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 124.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2366_Sub/run": {
+      "key": "e039b37e431114c9",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Var/run": {
+      "key": "405516009851278e",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Money/run": {
+      "key": "8c4d67cad4dc098d",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Text/run": {
+      "key": "9231866d346ee2f2",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Field/run": {
+      "key": "4ccde4e593ecaf54",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vRow = {\"Ratio__c\":1.23}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Int/run": {
+      "key": "93d72567de6195db",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vRow = {\"NumberOfEmployees\":1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Exact/run": {
+      "key": "7fea340ad053ff65",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Rounded/run": {
+      "key": "3dfa434f810fdda9",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Add/run": {
+      "key": "c85755b686a52c64",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Template/run": {
+      "key": "cea48df66b11fc30",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = [1.23]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Other/run": {
+      "key": "4267b4d844877122",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 123.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_2344_Sub/run": {
+      "key": "df26421941c52903",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Var/run": {
+      "key": "72712b24f7e60704",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Money/run": {
+      "key": "0a7a5b3afba51bcb",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Text/run": {
+      "key": "8ccd037d5ff92b87",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Field/run": {
+      "key": "d8d50086aef1f54d",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vRow = {\"Ratio__c\":1.13}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Int/run": {
+      "key": "b62912431575a41b",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vRow = {\"NumberOfEmployees\":1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Exact/run": {
+      "key": "90edde91b34f1195",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Rounded/run": {
+      "key": "5eff4ada6138a0e2",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Add/run": {
+      "key": "11cf93a80dd11049",
+      "asked": "2026-12-30T19:20:48.204Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Template/run": {
+      "key": "76a5bb66f83d3c09",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = [1.13]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Other/run": {
+      "key": "52eb1867b1a86f4f",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 113.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125_Sub/run": {
+      "key": "9dcdc152be27d129",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Var/run": {
+      "key": "fea170420a31db1a",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Money/run": {
+      "key": "683f8c8e3f66a85c",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Text/run": {
+      "key": "ae6635ab63426e2c",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Field/run": {
+      "key": "08481121806f31f5",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vRow = {\"Ratio__c\":-1.13}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Int/run": {
+      "key": "76870e4ecd1816f4",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vRow = {\"NumberOfEmployees\":-1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Exact/run": {
+      "key": "4384a539c1edaeab",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Rounded/run": {
+      "key": "5b1d276c24ee8240",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Add/run": {
+      "key": "8c315a204868dad6",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Template/run": {
+      "key": "1462d13116fa44df",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = [-1.13]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Other/run": {
+      "key": "0e1923fec026693b",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = -113.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_1_125n_Sub/run": {
+      "key": "2515e293f9bb78aa",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Var/run": {
+      "key": "ece5dcf892718076",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Money/run": {
+      "key": "d294066e0d4a66e3",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Text/run": {
+      "key": "f5c337118f13e061",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 3.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Field/run": {
+      "key": "3fb9309c033e7366",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vRow = {\"Ratio__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Int/run": {
+      "key": "d4ede83d60ad17d3",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vRow = {\"NumberOfEmployees\":3}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Exact/run": {
+      "key": "4eb2105a4bc14e90",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Rounded/run": {
+      "key": "97ac8b4bd100a3e6",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Add/run": {
+      "key": "995486880685dba8",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Template/run": {
+      "key": "5dbcd487215501c0",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = [3.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Other/run": {
+      "key": "12b27b451f5ff1b8",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 300.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_2_996_Sub/run": {
+      "key": "51f744bca6d83a0f",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Var/run": {
+      "key": "dd6fbc4aa7ebab2e",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Money/run": {
+      "key": "c6623141cb433651",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Text/run": {
+      "key": "f1e8f4ef3bd29acb",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vOut = 0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Field/run": {
+      "key": "ab7b1e3e16a1052e",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vRow = {\"Ratio__c\":0.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Int/run": {
+      "key": "4f041555b2670506",
+      "asked": "2026-12-30T19:20:44.301Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Exact/run": {
+      "key": "41210ecaa62d9a97",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Rounded/run": {
+      "key": "2a25ad5782c99530",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Add/run": {
+      "key": "7569fa550cbd465b",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Template/run": {
+      "key": "e1f4c8097ba47f1e",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = [0.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Other/run": {
+      "key": "2985afb7dc64710b",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_0_003n_Sub/run": {
+      "key": "902e8d34a63ee6b5",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Var/run": {
+      "key": "d12a5d0fa40f144f",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Money/run": {
+      "key": "611aca186ef07907",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Text/run": {
+      "key": "473aeec3bdcb5fa6",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = $1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Field/run": {
+      "key": "c954c49554fa32d9",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vRow = {\"Ratio__c\":1.24}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Int/run": {
+      "key": "a65fe7c56a053314",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vRow = {\"NumberOfEmployees\":1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Exact/run": {
+      "key": "67cc127b033e9c60",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Rounded/run": {
+      "key": "a391c345a3574a6f",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Add/run": {
+      "key": "18c12684bad7d7bd",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Template/run": {
+      "key": "49eed6f7998da05b",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = [$1.24]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Other/run": {
+      "key": "3ad35b953d587371",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 124.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2366_Sub/run": {
+      "key": "6e91573221378cb0",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.24\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Var/run": {
+      "key": "273e6e221540673b",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Money/run": {
+      "key": "3cac053ba546f4d7",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Text/run": {
+      "key": "5be0f76918c53413",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = $1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Field/run": {
+      "key": "7d61c0d03f7db46d",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vRow = {\"Ratio__c\":1.23}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Int/run": {
+      "key": "013cfa091fc3f3d4",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vRow = {\"NumberOfEmployees\":1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Exact/run": {
+      "key": "043bb5d8f0d8d52b",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Rounded/run": {
+      "key": "8ae163baa60ac2c6",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Add/run": {
+      "key": "99700f2d006a9dc9",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Template/run": {
+      "key": "e098de270a33aa4f",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = [$1.23]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Other/run": {
+      "key": "1752bc17c8298331",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 123.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_2344_Sub/run": {
+      "key": "a0075c7a8a043d1f",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.23\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Var/run": {
+      "key": "ec9b50650519afc1",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Money/run": {
+      "key": "0fd827b1e29b1015",
+      "asked": "2026-12-30T19:20:34.970Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Text/run": {
+      "key": "5e029c2f03fd36fa",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = $1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Field/run": {
+      "key": "dc67fc869714b29e",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vRow = {\"Ratio__c\":1.13}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Int/run": {
+      "key": "0b5858cd5c83b5a2",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vRow = {\"NumberOfEmployees\":1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Exact/run": {
+      "key": "4dce7fdf946bbe51",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Rounded/run": {
+      "key": "7ead15701e9ac6d3",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Add/run": {
+      "key": "d2b20d9597246cd3",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Template/run": {
+      "key": "c9774b1664d50fed",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = [$1.13]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Other/run": {
+      "key": "1a1d7ee107590b18",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 113.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125_Sub/run": {
+      "key": "23b15dc5cb8c382f",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Var/run": {
+      "key": "86d197ea0de360bc",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Money/run": {
+      "key": "d27527dd619437c3",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Text/run": {
+      "key": "8dd3f045adc873ba",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = -$1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Field/run": {
+      "key": "0ebbf2438a1d2268",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vRow = {\"Ratio__c\":-1.13}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Int/run": {
+      "key": "ace39a0057fcad83",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vRow = {\"NumberOfEmployees\":-1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Exact/run": {
+      "key": "1b0cb0c25db478c2",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Rounded/run": {
+      "key": "ca56b936544a1b5c",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Add/run": {
+      "key": "98a7ec92c9b0da06",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Template/run": {
+      "key": "222f88b906b4b946",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = [-$1.13]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Other/run": {
+      "key": "fa8bb48a7cc793d8",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = -113.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_1_125n_Sub/run": {
+      "key": "e2d4b2441bbacacb",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = -1.13\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Var/run": {
+      "key": "65503bcefdb01161",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Money/run": {
+      "key": "7ee836705a0c78c0",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Text/run": {
+      "key": "d3e50165a3973611",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = $3.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Field/run": {
+      "key": "92d0bb5b2d595fa4",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vRow = {\"Ratio__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Int/run": {
+      "key": "47fc3b1f3d910153",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vRow = {\"NumberOfEmployees\":3}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Exact/run": {
+      "key": "7ed368d5e7fd52d8",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Rounded/run": {
+      "key": "034378977253af0a",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Add/run": {
+      "key": "1f38272008d2617e",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Template/run": {
+      "key": "f13424bc710901df",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = [$3.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Other/run": {
+      "key": "8691954dc6dca30e",
+      "asked": "2026-12-30T19:20:22.203Z",
+      "said": "vOut = 300.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_2_996_Sub/run": {
+      "key": "cdab004c776466bd",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Var/run": {
+      "key": "734f661731ca8169",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Money/run": {
+      "key": "38a8e62bdaa61d89",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Text/run": {
+      "key": "eaa8004fc157fe0e",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Field/run": {
+      "key": "3b344ad496075ee8",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vRow = {\"Ratio__c\":0.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Int/run": {
+      "key": "f41019894c01e059",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Exact/run": {
+      "key": "7e832492f2bd335e",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Rounded/run": {
+      "key": "d5d696779b48c984",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Add/run": {
+      "key": "8878c4e2222e05e8",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Template/run": {
+      "key": "af25465ba98b7aaa",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = [$0.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Other/run": {
+      "key": "646fcbcc39f8229e",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_0_003n_Sub/run": {
+      "key": "ad651f65b7277381",
+      "asked": "2026-12-30T19:20:14.343Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Half_Field/run": {
+      "key": "bcd79e0195494bad",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":2.50}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Half_Money/run": {
+      "key": "d6e95eae39570d90",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":2.50}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Half_Var/run": {
+      "key": "dbf4d895f8c3272e",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Whole_Field/run": {
+      "key": "763008fa3b39e5dc",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Whole_Money/run": {
+      "key": "ff5a2605961a1ade",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Whole_Var/run": {
+      "key": "adcac4688871c040",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Zeros_Field/run": {
+      "key": "60e7f3675aba08a3",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Zeros_Money/run": {
+      "key": "1b9757cdf9c0dbd9",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Zeros_Var/run": {
+      "key": "2d68dc830b896032",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Quotient_Field/run": {
+      "key": "0d218988f52da867",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":2.500}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Quotient_Money/run": {
+      "key": "23c189d6cd5008c2",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":2.500}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Quotient_Var/run": {
+      "key": "2bf9e2c9e80bda12",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Thousand_Field/run": {
+      "key": "91dd362ffb10ac89",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":10000000.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Thousand_Money/run": {
+      "key": "eaba3fbc23fc9405",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":10000000.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_Thousand_Var/run": {
+      "key": "7f2fc25051c5e64f",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 1.0E+7\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_None_Field/run": {
+      "key": "5d10b95cf66955fe",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":4}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_None_Money/run": {
+      "key": "cdb9538830b54ea8",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":4}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Num_None_Var/run": {
+      "key": "71c0c5c4f4e18596",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 4.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Half_Field/run": {
+      "key": "a7e1cc6f4a1e7d92",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":2.50}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Half_Money/run": {
+      "key": "9a2be1ed72ee7ac5",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":2.50}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Half_Var/run": {
+      "key": "c5e9dbdee9edb4e9",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Whole_Field/run": {
+      "key": "d3e98d703babefcb",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Whole_Money/run": {
+      "key": "be2919dd434a0f68",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Whole_Var/run": {
+      "key": "b8cb43a43813f352",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Zeros_Field/run": {
+      "key": "ed6043d07818aef7",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Zeros_Money/run": {
+      "key": "231e6c66f5e24e14",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":3.00}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Zeros_Var/run": {
+      "key": "71a5eed2a4c5bc1a",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Quotient_Field/run": {
+      "key": "027229f808b86057",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Ratio__c\":2.500}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Quotient_Money/run": {
+      "key": "308f83bda25c3501",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vRow = {\"Money__c\":2.500}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Quotient_Var/run": {
+      "key": "7ff09632562151e8",
+      "asked": "2026-12-30T19:25:15.248Z",
+      "said": "vOut = 2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Thousand_Field/run": {
+      "key": "40ca085e4fd7a54b",
+      "asked": "2026-12-30T19:24:23.316Z",
+      "said": "vRow = {\"Ratio__c\":10000000.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Thousand_Money/run": {
+      "key": "11d8d50bfb798ac9",
+      "asked": "2026-12-30T19:24:23.316Z",
+      "said": "vRow = {\"Money__c\":10000000.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_Thousand_Var/run": {
+      "key": "b1e665a831ff35aa",
+      "asked": "2026-12-30T19:24:23.316Z",
+      "said": "vOut = 1.0E+7\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_None_Field/run": {
+      "key": "8fd4b5203227815c",
+      "asked": "2026-12-30T19:24:23.316Z",
+      "said": "vRow = {\"Ratio__c\":4}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_None_Money/run": {
+      "key": "87cf01599243ed6d",
+      "asked": "2026-12-30T19:24:23.316Z",
+      "said": "vRow = {\"Money__c\":4}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Fs_Cur_None_Var/run": {
+      "key": "5fc64abce5281a85",
+      "asked": "2026-12-30T19:24:23.316Z",
+      "said": "vOut = 4.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }
 }

@@ -10,7 +10,7 @@ import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, named } from './resources.ts';
 import { withCopy } from './collections.ts';
-import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, heldByVariable } from './converted-text.ts';
+import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
 import { doubleForm, heldForm } from './number-scale.ts';
 import { atDeclaredScale, heldByFlow, sameText, savedField, withoutText } from './number-text.ts';
@@ -36,12 +36,16 @@ function readsSavedField(b: Build, head: string, name: string): boolean {
   return saved && !writes('assignmentItems') && !writes('outputAssignments') && !writes('outputParameters');
 }
 
+const FAILS_BARE = new Set(['assignments', 'decisions', 'subflows']);
+
 const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (saved && f.type === 'double' ? savedField(v, f.scale) : v);
 
 function compileParentRead(b: Build, element: string, name: string): Read {
   const [head = '', lookup = '', field = '', ...further] = name.split('.');
   const slot = b.slotNamed(head.toLowerCase())!;
   const readById = compileRelationshipRead(element, name, { object: recordVariable(b, head)!, record: (fr) => (fr.slots[slot] as { v: ApexObject }).v });
+  const readId = compileRelationshipRead(element, `${head}.${lookup}.Id`, { object: recordVariable(b, head)!, record: (fr) => (fr.slots[slot] as { v: ApexObject }).v });
+  const failsBare = [...b.def.elements.values()].some((el) => el.name === element && FAILS_BARE.has(el.kind));
   return (fr) => {
     const gap = () => flowGap(fr, element, `a relationship of ${head} (${name})`);
     if (further.length) throw gap();
@@ -60,14 +64,19 @@ function compileParentRead(b: Build, element: string, name: string): Read {
     if (!wasQueried && !isKnown(child, key.name)) throw gap();
     if (wasQueried || getField(child, key) === null) {
       if (getField(child, findField(child.describe, 'Id')!) === null) return null;
-      if (fr.record) throw flowGap(fr, element, `an empty lookup of a saved record (${name}) in a flow that runs for a record`);
+      const emptyLookup = (detail: string) => flowGap(fr, element, `an empty lookup of a saved record (${name}) ${detail}`);
+      if (wasQueried || child.fields.has(key.name.toLowerCase()) || child.queried?.has(key.name.toLowerCase())) throw emptyLookup('that was queried or set to null');
+      if (fr.record) throw emptyLookup('in a flow that runs for a record');
+      if (!failsBare) throw emptyLookup('in an element that words the fault itself');
       throw new ApexException('System.FlowException', `The flow failed to access the value for ${name} because it hasn't been set or assigned.`);
     }
     const [target, ...others] = key.referenceTo ?? [];
     const describe = target && !others.length ? fr.host.sobject(target) : undefined;
     const f = describe && findField(describe, field);
     if (!f || !isTextField(f)) throw gap();
-    return readById(fr);
+    const found = readById(fr);
+    if (found === null && readId(fr) === null) throw flowGap(fr, element, `a lookup that names no record (${name})`);
+    return found;
   };
 }
 
@@ -127,7 +136,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
     return formula.dataType === 'Number' ? (fr) => atDeclaredScale(value(fr), formula.scale) : value;
   }
   const template = !field ? named(b.def.textTemplates, head) : undefined;
-  if (template) return compileTemplate(b, element, template, compileRead);
+  if (template) return compileTemplate(b, element, template, compileTemplateRead);
   const automatic = field ? compileAutomaticRead(b, head, field) : undefined;
   if (automatic) return automatic;
   const slot = b.slotNamed(lower);
@@ -142,6 +151,13 @@ export function compileRead(b: Build, element: string, name: string): Read {
     if (!s || !f) throw flowGap(fr, element, `field ${field} of ${head}`);
     return fieldNumber(flowFieldValue(s, f), f, saved);
   };
+}
+
+export function compileTemplateRead(b: Build, element: string, name: string): Read {
+  const read = compileRead(b, element, name);
+  const formula = named(b.def.formulas, name);
+  if (formula?.dataType !== 'Number' && formula?.dataType !== 'Currency') return read;
+  return (fr) => formulaInTemplate({ frame: fr, element }, formula, read(fr));
 }
 
 const NONE: ReadonlySet<string> = new Set();

@@ -1,6 +1,6 @@
 // Flow runner: a value written to a record's field or a Date variable by an element or an assignment, which converts what Apex refuses: a Datetime for a Date to its day in GMT (cases dml/1162, 1163, 1167), a Date for a Datetime to its midnight in GMT, a number for a whole number field to an Integer, and any other type for a text field to its text (flow questions of #183). An input from Apex takes the day of the running user (cases dml/1167, 1168).
 
-import { MS_PER_DAY, NotImplementedError, dateValue, datetimeValue, fieldApexType, fieldValue, integer, setField, temporalOf, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { MS_PER_DAY, NotImplementedError, dateValue, datetimeValue, decimal, fieldApexType, fieldValue, integer, setField, temporalOf, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { offsetAt, setScale } from '@napex/apex-values';
 import { flowGap } from '../running/gap.ts';
 import { asText, notToText, type Writing } from './converted-text.ts';
@@ -30,6 +30,10 @@ export function writeSavedField(at: Writing, s: SObjectState, f: FieldDescribe, 
   writeField(at, s, f, paddedBySave(v, f.scale ?? 0));
 }
 
+function atScaleOfFormula({ origin }: Writing, v: Value): Value {
+  return origin?.from === 'formula' && origin.scale !== undefined && v?.t === 'Decimal' ? decimal(setScale(v.v, origin.scale, 'HALF_UP')) : v;
+}
+
 function converted(at: Writing, f: FieldDescribe, v: Value): Value {
   if (f.type === 'reference' || fieldApexType(f) === 'String') return asText(at, v);
   notToText(at, v);
@@ -41,7 +45,7 @@ function converted(at: Writing, f: FieldDescribe, v: Value): Value {
     case 'datetime':
       return midnightOf(v);
     default:
-      return withoutText(v);
+      return atScaleOfFormula(at, withoutText(v));
   }
 }
 

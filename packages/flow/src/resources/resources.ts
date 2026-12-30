@@ -29,11 +29,11 @@ export function compileFormula(b: Build, element: string, formula: FlowFormula):
       }
       const own = fr.record && sobjectOf(fr.record)?.describe;
       const object = own ?? Object.values(elements)[0]!.object;
-      return fr.host.evaluateFormula({ object, expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), texts, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
+      return fr.host.evaluateFormula({ object, expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), texts, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
     }
     const object = fr.record && sobjectOf(fr.record)?.describe;
     if (!type || (readsRecord && !object)) throw flowGap(fr, element, `formula ${formula.name} ${!type ? `of data type ${formula.dataType}` : 'in a flow that runs for no record'}`);
-    return fr.host.evaluateFormula({ ...(object && { object }), expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), texts, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
+    return fr.host.evaluateFormula({ ...(object && { object }), expression: atItsScale(formula), type, formulas: formulasOf(fr.flow.def.formulas), texts, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
   };
 }
 
@@ -110,7 +110,11 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
   };
 }
 
-const formulasOf = (formulas: ReadonlyMap<string, FlowFormula>): Record<string, string> => Object.fromEntries([...formulas.values()].map((f) => [f.name.toLowerCase(), f.expression]));
+const isNumberFormula = (f: FlowFormula): boolean => f.dataType === 'Number' || f.dataType === 'Currency';
+
+const atItsScale = (f: FlowFormula): string => (isNumberFormula(f) && f.scale !== undefined ? `ROUND(${f.expression}, ${f.scale})` : f.expression);
+
+const formulasOf = (formulas: ReadonlyMap<string, FlowFormula>): Record<string, string> => Object.fromEntries([...formulas.values()].map((f) => [f.name.toLowerCase(), atItsScale(f)]));
 
 const RESULT_TYPE: Record<string, FlowFormulaType> = { String: 'string', Boolean: 'boolean', Number: 'number', Currency: 'number', Date: 'date', DateTime: 'datetime' };
 

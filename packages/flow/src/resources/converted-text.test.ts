@@ -1,4 +1,4 @@
-import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, getField, integer, ref, setField, setParent, sobjectOf, string, temporalOf, timeValue, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, getField, integer, ref, setField, setParent, sobjectOf, string, temporalOf, timeValue, type ApexObject, type FlowFormula, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import type { FlowHost } from '../running/host.ts';
 import { assign, fakeFlows, flow, record, reference, sobjectNamed, startAt } from '../running/fake-flow-host.ts';
@@ -200,31 +200,46 @@ describe('a text variable', () => {
   });
 
   it('of a subflow takes the text of a number, and a Picklist variable stops with a Gap', () => {
-    const calls = (dataType: string) => {
+    const calls = (dataType: string, value: Value = number('1234.5')) => {
       const child = flow('Child', holds('vIn', dataType) + holds('vOut', 'String') + assign('Put', 'vOut', reference('vIn')) + startAt('Put'));
       const call = `<subflows><name>Call</name><flowName>Child</flowName><inputAssignments><name>vIn</name><value>${reference('vNum')}</value></inputAssignments><outputAssignments><assignToReference>vText</assignToReference><name>vOut</name></outputAssignments></subflows>`;
-      return fakeFlows([flow('Parent', holds('vNum', 'Number', '<scale>2</scale>') + holds('vText', 'String') + call + startAt('Call')), child]).invoke({ vNum: number('1234.5') });
+      return fakeFlows([flow('Parent', holds('vNum', 'Number', '<scale>2</scale>') + holds('vText', 'String') + call + startAt('Call')), child]).invoke({ vNum: value });
     };
     expect(calls('String').vText).toBe('1,234.50');
     expect(() => calls('Picklist')).toThrow('a Decimal given to the Picklist variable vIn');
+    expect(() => calls('String', null)).toThrow('an empty value given to the text variable vIn of a subflow');
   });
 });
 
-describe('a formula that rounds a negative number to zero', () => {
-  const written = (dataType: string) =>
-    plain(assigned('Text__c', `<formulas><name>Fx</name><dataType>${dataType}</dataType><expression>0 - 0.001</expression><scale>2</scale></formulas>`, reference('Fx'), {}, { evaluateFormula: () => number('-0.001') }));
+describe('a number formula', () => {
+  const formula = (name: string, dataType: string, expression: string) => `<formulas><name>${name}</name><dataType>${dataType}</dataType><expression>${expression}</expression><scale>2</scale></formulas>`;
+  const result = (text: string): Partial<FlowHost> => ({ evaluateFormula: () => number(text) });
 
-  it('has no sign as a currency, and stops with a Gap as a number', () => {
-    expect(written('Currency')).toBe('$0.00');
-    expect(() => written('Number')).toThrow('of a formula that rounds a negative number to zero');
+  it.each(['Number', 'Currency'])('is rounded at its own scale, and so is a %s formula it reads', (dataType) => {
+    const asked: FlowFormula[] = [];
+    assigned('Sum__c', formula('Fx', dataType, '{!Gx} * 100') + formula('Gx', dataType, '0 - 0.003'), reference('Fx'), {}, { evaluateFormula: (f) => (asked.push(f), number('0')) });
+    expect(asked[0]).toMatchObject({ expression: 'ROUND({!Gx} * 100, 2)', formulas: { gx: 'ROUND(0 - 0.003, 2)' } });
+  });
+
+  it('has the decimals of its scale in a field, and not in a variable', () => {
+    expect(String(plain(assigned('Sum__c', formula('Fx', 'Number', '5 / 2'), reference('Fx'), {}, result('2.5'))))).toBe('2.50');
+    const holding = flow('Holds', holds('vNum', 'Number', '<scale>4</scale>') + formula('Fx', 'Number', '5 / 2') + assign('Put', 'vNum', reference('Fx')) + startAt('Put'));
+    expect(String(fakeFlows([holding], result('2.5')).invoke().vNum)).toBe('2.5');
+  });
+
+  it.each([['Number', '[3.00]'], ['Currency', '[$3.00]']])('is written in a text template as in a text field: %s', (dataType, text) => {
+    const template = '<textTemplates><name>Tx</name><isViewedAsPlainText>true</isViewedAsPlainText><text>[{!Fx}]</text></textTemplates>';
+    const write = (host: Partial<FlowHost>) => plain(assigned('Text__c', formula('Fx', dataType, '3') + template, reference('Tx'), {}, { ...result('3'), ...host }));
+    expect(write({})).toBe(text);
+    expect(() => write(user('da_DK'))).toThrow('the formula Fx in a text template, for a user of the locale da_DK');
   });
 });
 
 describe('a field of the parent of a record variable', () => {
   const child = sobjectNamed('Child__c', [], { fields: [{ name: 'Id', type: 'id' }, { name: 'Parent__c', type: 'reference', referenceTo: ['Target__c'], relationshipName: 'Parent__r' }] }) as SObjectDescribe;
   const parentKey = findField(child, 'Parent__c')!;
-  const reads = (field: string, source: ApexObject | null, to = 'Text__c') =>
-    plain(fieldOf(fakeFlows([flow('Reads', row('vRow') + holds('vFrom', 'SObject', '<objectType>Child__c</objectType>') + assign('Put', `vRow.${to}`, reference(`vFrom.Parent__r.${field}`)) + startAt('Put'))], { evaluateFormula: () => string('found by Id') }, [target, child]).invoke({ vRow: ref(record(target)), vFrom: source && ref(source) }).vRow, to));
+  const reads = (field: string, source: ApexObject | null, to = 'Text__c', evaluateFormula: FlowHost['evaluateFormula'] = () => string('found by Id')) =>
+    plain(fieldOf(fakeFlows([flow('Reads', row('vRow') + holds('vFrom', 'SObject', '<objectType>Child__c</objectType>') + assign('Put', `vRow.${to}`, reference(`vFrom.Parent__r.${field}`)) + startAt('Put'))], { evaluateFormula }, [target, child]).invoke({ vRow: ref(record(target)), vFrom: source && ref(source) }).vRow, to));
   const childOf = (parent: ApexObject): ApexObject => {
     const source = record(child);
     setParent(sobjectOf(source)!, parentKey, ref(parent));
@@ -243,6 +258,22 @@ describe('a field of the parent of a record variable', () => {
 
   it('stops the flow for a saved record with no parent, as the org does', () => {
     expect(() => reads('Text__c', record(child, { Id: 'a01000000000002AAA' }))).toThrow("The flow failed to access the value for vFrom.Parent__r.Text__c because it hasn't been set or assigned.");
+  });
+
+  it('stops with a Gap for a saved record whose lookup was set to null', () => {
+    const source = record(child, { Id: 'a01000000000002AAA' });
+    setField(sobjectOf(source)!, parentKey, null);
+    expect(() => reads('Text__c', source)).toThrow('an empty lookup of a saved record (vFrom.Parent__r.Text__c) that was queried or set to null');
+  });
+
+  it('stops with a Gap for a saved record with no parent in a record element', () => {
+    const create = `<recordCreates><name>Do</name><object>Target__c</object><inputAssignments><field>Text__c</field><value>${reference('vFrom.Parent__r.Text__c')}</value></inputAssignments></recordCreates>`;
+    const flows = fakeFlows([flow('Makes', holds('vFrom', 'SObject', '<objectType>Child__c</objectType>') + create + startAt('Do'))], {}, [target, child]);
+    expect(() => flows.invoke({ vFrom: ref(record(child, { Id: 'a01000000000002AAA' })) })).toThrow('in an element that words the fault itself');
+  });
+
+  it('stops with a Gap for an Id that names no record', () => {
+    expect(() => reads('Text__c', record(child, { Parent__c: 'a01000000000009AAA' }), 'Text__c', () => null)).toThrow('a lookup that names no record (vFrom.Parent__r.Text__c)');
   });
 
   it('is looked up for a parent given by its Id, and only a text', () => {

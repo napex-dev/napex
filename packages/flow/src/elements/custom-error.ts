@@ -4,14 +4,14 @@ import { childText, childrenNamed, type FlowElement } from '@napex/schema';
 import { findField, sobjectOf } from '@napex/apex-model';
 import type { Build, Element, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileRead } from '../resources/references.ts';
+import { compileTemplateRead } from '../resources/references.ts';
 import { compileTemplate } from '../resources/resources.ts';
 
 const CODE = 'FIELD_CUSTOM_VALIDATION_EXCEPTION';
 
 export function compileCustomError(b: Build, el: FlowElement): Element {
   const messages: { text: Read; field: string | undefined }[] = childrenNamed(el.node, 'customErrorMessages').map((m) => ({
-    text: compileTemplate(b, el.name, { name: el.name, text: childText(m, 'errorMessage') ?? '', plainText: true }, compileRead),
+    text: compileTemplate(b, el.name, { name: el.name, text: childText(m, 'errorMessage') ?? '', plainText: true }, compileTemplateRead),
     field: childText(m, 'isFieldError') === 'true' ? childText(m, 'fieldSelection') ?? '' : undefined,
   }));
   const next = b.link(el.node);

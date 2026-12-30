@@ -1,8 +1,8 @@
 // Flow runner: the text a flow writes for a number, a date or a checkbox that goes into a text field or a text variable, by where the value came from and by the running user's locale and language (flow questions of #183).
 
-import { ApexException, Decimal, MS_PER_DAY, string, temporalOf, type Value } from '@napex/apex-model';
-import { fieldsOf, formatNumber, formatPattern, formatScaled, offsetAt, setScale } from '@napex/apex-values';
-import type { FlowVariable, XmlNode } from '@napex/schema';
+import { ApexException, MS_PER_DAY, string, temporalOf, type Value } from '@napex/apex-model';
+import { fieldsOf, formatNumber, formatPattern, formatScaled, offsetAt } from '@napex/apex-values';
+import type { FlowFormula, FlowVariable, XmlNode } from '@napex/schema';
 import type { Build, Frame, Origin } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { kindOf } from './collections.ts';
@@ -106,12 +106,6 @@ function temporalText(fr: Frame, kind: 'Date' | 'Datetime', key: number, gap: Un
   });
 }
 
-function formulaNumber(number: Decimal, scale: number, dataType: string, gap: Unrecorded): Decimal {
-  if (number.unscaled >= 0n || setScale(number, scale, 'HALF_UP').unscaled !== 0n) return number;
-  if (dataType !== 'Currency') throw gap('of a formula that rounds a negative number to zero');
-  return Decimal.fromInt(0);
-}
-
 function numberText(fr: Frame, v: Value, origin: Origin, gap: Unrecorded): string {
   const exact = exactly(v);
   if (!exact) throw gap('that is not finite');
@@ -121,14 +115,13 @@ function numberText(fr: Frame, v: Value, origin: Origin, gap: Unrecorded): strin
     return (formatNumber(v, locale, fr.host.loc) as { v: string }).v;
   }
   if (origin.scale === undefined) throw gap('with no scale');
-  const number = origin.from === 'formula' ? formulaNumber(exact, origin.scale, origin.dataType, gap) : exact;
   if (origin.dataType !== 'Currency') {
     spellingFor(fr, gap);
-    return formatScaled(number, origin.scale, locale, fr.host.loc);
+    return formatScaled(exact, origin.scale, locale, fr.host.loc);
   }
   const currency = fr.host.companyCurrency();
   if (currency !== 'USD') throw gap(`in the currency ${currency}`);
-  return formatScaled(number, origin.scale, 'en_US', fr.host.loc).replace(/^-?/, '$&$$');
+  return formatScaled(exact, origin.scale, 'en_US', fr.host.loc).replace(/^-?/, '$&$$');
 }
 
 export function asText({ frame, element, origin }: Writing, v: Value): Value {
@@ -154,6 +147,21 @@ export function asText({ frame, element, origin }: Writing, v: Value): Value {
     default:
       throw gap('in a text field');
   }
+}
+
+const WRITTEN_AS_IN_A_TEMPLATE = /^[^.,$]*$/;
+
+export function formulaInTemplate(at: Writing, formula: FlowFormula, v: Value): Value {
+  const text = asText({ ...at, origin: declared('formula', formula) }, v);
+  const { locale } = at.frame.host.userLocale();
+  if (locale !== 'en_US' && text?.t === 'String' && !WRITTEN_AS_IN_A_TEMPLATE.test(text.v)) throw flowGap(at.frame, at.element, `the formula ${formula.name} in a text template, for a user of the locale ${locale}`);
+  return text;
+}
+
+export function givenToSubflow(at: Writing, variable: FlowVariable, v: Value): Value {
+  const text = heldByVariable(at, variable, v);
+  if (text === null && at.origin) throw flowGap(at.frame, at.element, `an empty value given to the text variable ${variable.name} of a subflow`);
+  return text;
 }
 
 export function notToText({ frame, element }: Writing, v: Value): Value {

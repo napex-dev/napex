@@ -155,7 +155,7 @@ describe('a record that Apex passes in (case dml/1223)', () => {
     expect(fieldOf(out.v, 'Count__c')).toEqual(integer(3));
   });
 
-  it('stops with a Gap for a fraction assigned to a whole number field', () => {
-    expect(() => run('vRow.Count__c', 'Assign', row, { vRow: ref(record(total)), vBy: number('1.5') })).toThrow('a flow that writes the number 1.5 to the whole number field Count__c');
+  it('stops with a Gap for a sum too large for a whole number field', () => {
+    expect(() => run('vRow.Count__c', 'Add', row, { vRow: ref(rowWith('Count__c', integer(2147483647))), vBy: number('1') })).toThrow('a total of 2147483648 in a whole number field');
   });
 });

@@ -17,7 +17,7 @@ export { at, parse } from './json/json-read.ts';
 export { immutableCopy } from './native-copy.ts';
 export { number } from './numbers/as-number.ts';
 export { setScale } from './numbers/decimal-rounding.ts';
-export { formatNumber } from './numbers/numbers.ts';
+export { formatNumber, formatScaled } from './numbers/numbers.ts';
 export { writePdf } from './pdf/pdf-file.ts';
 export { layoutPdf } from './pdf/pdf-layout.ts';
 export { newState, search } from './regex/regex-matcher.ts';

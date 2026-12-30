@@ -2,7 +2,7 @@
 
 import { childText, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
 import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
-import { formatPattern, setScale } from '@napex/apex-values';
+import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 
@@ -125,17 +125,13 @@ function dateText(fr: Frame, element: string, days: number): string {
 
 const plain = (text: string): string => (text.includes('.') ? text.replace(/\.?0+$/, '') : text);
 
-const THOUSANDS = /\B(?=(\d{3})+$)/g;
-
 function variableText(fr: Frame, element: string, v: FlowVariable, d: Decimal): string {
   const gap = (detail: string) => flowGap(fr, element, `the variable ${v.name} in a text template, ${detail}`);
   if (v.dataType !== 'Number') throw gap(`a ${v.dataType}`);
   if (v.scale === undefined) throw gap('a number with no scale');
   const { unscaled } = setScale(d, v.scale, 'HALF_UP');
   if (unscaled !== setScale(d, v.scale, 'HALF_EVEN').unscaled) throw gap('a number halfway between two of its scale');
-  const digits = (unscaled < 0n ? -unscaled : unscaled).toString().padStart(v.scale + 1, '0');
-  const whole = digits.length - v.scale;
-  const text = `${d.unscaled < 0n ? '-' : ''}${digits.slice(0, whole).replace(THOUSANDS, ',')}${v.scale ? `.${digits.slice(whole)}` : ''}`;
+  const text = formatScaled(d, v.scale, 'en_US', fr.host.loc);
   const { locale } = fr.host.userLocale();
   if (locale !== 'en_US' && /[.,]/.test(text)) throw gap(`for a user of the locale ${locale}`);
   return text;

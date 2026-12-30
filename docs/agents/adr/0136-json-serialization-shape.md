@@ -29,6 +29,7 @@ Sorting keys or using JSON.stringify would change output that tests compare as t
 - `packages/apex/classes/src/json/json.ts`, `cut`: A cycle of SObjects is a Gap: the org answers with an internal error whose numbers no one can predict.
 - `packages/apex/classes/src/json/json.ts`, `blobFieldNode`: A Blob field of an SObject is written as an object, not as its base64 text (case json/037).
 - `packages/apex/classes/src/json/json.ts`, `sobjectNode`: `{"attributes":{"type":"Account"},"Name":"x"}`: fields in the order set, then parents; `url` once the record has an Id. Nulls stay, whatever suppressNulls says (case json/003).
+- `packages/apex/classes/src/json/json.ts`, `sobjectNode`: A Datetime field of an SObject ends in `+0000`, where a Datetime of its own ends in `Z` (flow questions of #183, all on records a flow handed back).
 - `packages/apex/classes/src/json/json.ts`, `sobjectNode`: Child rows are a query result; a subquery with no rows is left out (case json/039).
 - `packages/apex/classes/src/metadata/metadata-deploy.ts`, `DATA`: The data classes, with their fields in the order JSON.serialize writes them (case tests/Tst_MetadataDeploy deployResultSerialized).
 - `packages/apex/classes/src/metadata/metadata-deploy.ts`, `blank`: A constructor that sets every declared field: null, or an empty list for a List field (so each is there to serialize).

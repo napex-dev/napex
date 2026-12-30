@@ -80,6 +80,11 @@ describe('a check is a function of the row and the schema', () => {
     expect(givenTooLong(sobjectOf(rowOf(box, { Name: 'short' }))!)).toBeNull();
   });
 
+  it('field values: a text a flow wrote to a Time field is a Gap', () => {
+    const d = schemaOf('Shop__c', 'a07', [field('Opens__c', 'time')]);
+    expect(() => fieldErrors(orgOf([d]), sobjectOf(rowOf(d, { Opens__c: '5.00' }))!)).toThrow("a save of the text '5.00' that a flow wrote to the Time field Opens__c");
+  });
+
   it('owners: an inactive one is refused only when the save changes to it, and is a Gap where no recording shows it', () => {
     const user = schemaOf('User', '005', [field('IsActive', 'boolean')]);
     const owned = (name: string) => schemaOf(name, 'a09', [field('OwnerId', 'reference', { referenceTo: ['User'] })]);

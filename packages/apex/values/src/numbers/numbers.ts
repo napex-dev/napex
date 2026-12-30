@@ -29,7 +29,7 @@ import { javaText } from '../dates/dates.ts';
 import { roundQuotient, setScale } from './decimal-rounding.ts';
 import { acos, asin, atan, atan2, cbrt, cosh, sinh, tanh } from './java-math/fdlibm.ts';
 import { cos, exp, log, log10, sin, tan } from './java-math/intel-libm.ts';
-import { numberSymbolsOf } from './number-locale.ts';
+import { numberSymbolsOf, type NumberSymbols } from './number-locale.ts';
 
 
 const ROUNDING_MODES = ['UP', 'DOWN', 'CEILING', 'FLOOR', 'HALF_UP', 'HALF_DOWN', 'HALF_EVEN', 'UNNECESSARY'];
@@ -186,11 +186,19 @@ export function formatNumber(v: Value, locale: string, loc?: SourceLoc): Value {
   const negative = v?.t === 'Double' ? v.v < 0 || Object.is(v.v, -0) : d.unscaled < 0n;
   const text = plainString(d.scale > 3 ? setScale(d, 3, 'HALF_EVEN') : d);
   const [whole = '', fraction = ''] = text.replace('-', '').split('.');
-  const trimmed = fraction.replace(/0+$/, '');
+  return string(localized(negative, whole, fraction.replace(/0+$/, ''), symbols));
+}
+
+export function formatScaled(d: Decimal, scale: number, locale: string, loc?: SourceLoc): string {
+  const [whole = '', fraction = ''] = plainString(setScale(d, scale, 'HALF_UP')).replace('-', '').split('.');
+  return localized(d.unscaled < 0n, whole, fraction, numberSymbolsOf(locale, loc));
+}
+
+function localized(negative: boolean, whole: string, fraction: string, symbols: NumberSymbols): string {
   const grouped = whole.replace(symbols.lakh ? /\B(?=(\d\d)*\d{3}$)/g : /\B(?=(\d{3})+$)/g, symbols.group);
-  const written = `${grouped}${trimmed ? symbols.decimal + trimmed : ''}`;
+  const written = `${grouped}${fraction ? symbols.decimal + fraction : ''}`;
   const digits = written.replace(/[0-9]/g, (digit) => String.fromCharCode(symbols.zero.charCodeAt(0) + Number(digit)));
-  return string(`${negative ? symbols.minus : ''}${digits}`);
+  return `${negative ? symbols.minus : ''}${digits}`;
 }
 
 function numberType(v: Value): 'Integer' | 'Long' | 'Decimal' | 'Double' {

@@ -45,6 +45,7 @@ export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectSta
     const outside = sameNumber(given?.fields.get(slot.name.toLowerCase())?.value, v) ? null : outOfRange(org, f, v);
     if (outside) return outside;
     if (v?.t !== 'String') continue;
+    if (f.type === 'time') throw new NotImplementedError(`a save of the text '${v.v}' that a flow wrote to the Time field ${f.name}`, org.loc);
     if (f.length !== undefined && TEXT.has(f.type) && v.v.length > f.length && !UNBOUNDED.has(`${s.describe.name}.${f.name}`)) return tooLong(f, v.v);
     if (f.type === 'reference' && /^[0-9A-Za-z]{18}$/.test(v.v) && !isId18(v.v)) return { code: 'MALFORMED_ID', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
     if (f.type === 'reference' && !pointsTo(org, f, v.v)) return { code: 'FIELD_INTEGRITY_EXCEPTION', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };

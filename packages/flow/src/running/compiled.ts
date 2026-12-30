@@ -17,8 +17,10 @@ export interface Frame {
   customErrors?: Map<string, RecordFlowError>;
 }
 
+export type Origin = { from: 'field' } | { from: 'literal' } | { from: 'declared'; dataType: string; scale: number | undefined };
+
 export type Read = (fr: Frame) => Value;
-export type Write = (fr: Frame, v: Value) => void;
+export type Write = (fr: Frame, v: Value, origin?: Origin) => void;
 
 export type Step = Element | null | Wait<any>;
 

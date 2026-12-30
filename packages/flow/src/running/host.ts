@@ -18,6 +18,7 @@ interface FlowFormulas {
   clock(): { date: Value; datetime: Value };
   timeZone(): string;
   userLocale(): { locale: string; language: string };
+  companyCurrency(): string;
   userRoleField(field: string): Value;
 }
 

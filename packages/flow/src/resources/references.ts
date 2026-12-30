@@ -9,6 +9,7 @@ import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, named } from './resources.ts';
 import { withCopy } from './collections.ts';
+import { UNSET_CHECKBOX } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
 import { doubleForm, heldForm } from './number-scale.ts';
 import { atDeclaredScale, heldByFlow, sameText, savedField, withoutText } from './number-text.ts';
@@ -25,7 +26,7 @@ export function flowFieldValue(s: SObjectState, f: FieldDescribe): Value {
   const key = f.name.toLowerCase();
   if (s.queried && !s.fields.has(key) && !s.queried.has(key)) throw unhandledFault();
   const v = getField(s, f);
-  return v === null && f.type === 'boolean' ? boolean(false) : v;
+  return v === null && f.type === 'boolean' ? UNSET_CHECKBOX : v;
 }
 
 function readsSavedField(b: Build, head: string, name: string): boolean {
@@ -114,12 +115,12 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
   if (lower === '$record' && field && !deep) {
-    return (fr, v) => {
+    return (fr, v, origin) => {
       if (!fr.recordWritable) throw flowGap(fr, element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
       const s = sobjectOf(fr.record!)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
-      writeSavedField(s, f, v);
+      writeSavedField({ frame: fr, element, origin }, s, f, v);
     };
   }
   const slot = b.slotNamed(lower);
@@ -131,15 +132,16 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   }
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
-    return (fr, v) => {
+    return (fr, v, origin) => {
+      const at = { frame: fr, element, origin };
       const held = fr.slots[slot]!;
       const s = held?.t === 'Ref' ? sobjectOf(held.v) : undefined;
       const describe = s?.describe ?? (held === null && object ? fr.host.sobject(object) : undefined);
       const f = describe && findField(describe, field!);
       if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
-      if (s && !object) return writeField(s, f, v);
+      if (s && !object) return writeField(at, s, f, v);
       const own = held?.t === 'Ref' ? withCopy(held.v) : newSObject(describe);
-      writeField(sobjectOf(own)!, f, v);
+      writeField(at, sobjectOf(own)!, f, v);
       fr.slots[slot] = ref(own);
     };
   }

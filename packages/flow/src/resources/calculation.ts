@@ -3,9 +3,10 @@
 import type { FlowVariable } from '@napex/schema';
 import { Decimal, dateValue, decimal, fieldApexType, findField, sobjectOf, string, temporalOf, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';
-import type { Build, Frame, Read } from '../running/compiled.ts';
+import type { Build, Frame, Origin, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { itemsOf, kindOf } from './collections.ts';
+import { asText } from './converted-text.ts';
 import { doubleForm, heldForm, roundedTo, sum } from './number-scale.ts';
 import { sumText } from './number-text.ts';
 import { compileRead, compileWrite, recordVariable } from './references.ts';
@@ -20,14 +21,15 @@ type Items = keyof typeof ADDED;
 
 const isItems = (type: string | undefined): type is Items => type !== undefined && Object.hasOwn(ADDED, type);
 
-type Kind = { holds: 'number'; scale: number | undefined } | { holds: 'date' | 'text' } | { holds: 'items'; of: Items };
+type Kind = { holds: 'number'; scale: number | undefined; largest?: number } | { holds: 'date' | 'text' } | { holds: 'items'; of: Items };
 
 const ZERO = Decimal.fromInt(0);
+const LARGEST_INTEGER = 2 ** 31 - 1;
 const CALCULATED_FROM_NOTHING = new Set(['double', 'currency', 'int', 'date']);
 
 function kindOfField(f: FieldDescribe | undefined): Kind | undefined {
   if (f?.type === 'double' || f?.type === 'currency') return { holds: 'number', scale: f.scale };
-  if (f?.type === 'int') return { holds: 'number', scale: 0 };
+  if (f?.type === 'int') return { holds: 'number', scale: 0, largest: LARGEST_INTEGER };
   if (f?.type === 'date') return { holds: 'date' };
   return f && fieldApexType(f) === 'String' ? { holds: 'text' } : undefined;
 }
@@ -46,7 +48,7 @@ function decimalOf(v: Value): Decimal | undefined {
   return held?.t === 'Decimal' ? held.v : undefined;
 }
 
-export function compileCalculation(b: Build, element: string, target: string, operator: Operator, more: Read): (fr: Frame) => void {
+export function compileCalculation(b: Build, element: string, target: string, operator: Operator, more: Read, origin: Origin | undefined): (fr: Frame) => void {
   const [head = '', field, ...deeper] = target.split('.');
   const lower = head.toLowerCase();
   const slot = b.slotNamed(lower);
@@ -75,6 +77,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
   const numberFrom = (fr: Frame, kind: Extract<Kind, { holds: 'number' }>, start: Decimal, amount: Decimal, ofNothing: boolean): Value => {
     if (kind.scale === undefined) throw gap(fr, ', a number with no scale');
     const total = roundedTo(sum(start, amount, operator), kind.scale);
+    if (kind.largest !== undefined && Math.abs(total.toNumber()) > kind.largest) throw gap(fr, `, a total of ${total.toString()} in a whole number field`);
     return decimal(ofNothing ? doubleForm(total) : total);
   };
 
@@ -104,10 +107,12 @@ export function compileCalculation(b: Build, element: string, target: string, op
         if (operator === 'Subtract') throw gap(fr);
         if (!(ADDED[kind.of] as readonly string[]).includes(kindOf(after))) throw unbuilt();
         return write(fr, fr.host.scalarList(ITEM_TYPES[kind.of], [...itemsOf(before), after]));
-      case 'text':
+      case 'text': {
         if (operator === 'Subtract') throw gap(fr);
-        if ((after === null && field) || (after !== null && after.t !== 'String') || (before !== null && before.t !== 'String')) throw unbuilt();
-        return write(fr, string((before?.v ?? '') + (after?.v ?? '')));
+        const added = field ? asText({ frame: fr, element, origin }, after) : after;
+        if ((added === null && field) || (added !== null && added.t !== 'String') || (before !== null && before.t !== 'String')) throw unbuilt();
+        return write(fr, string((before?.v ?? '') + (added?.v ?? '')));
+      }
     }
   };
 }

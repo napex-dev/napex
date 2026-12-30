@@ -195,7 +195,7 @@ function sobjectNode(walk: Walk, s: SObjectState): Node {
   const attributes: [string, Node][] = [['type', str(s.describe.name)]];
   if (id?.t === 'String') attributes.push(['url', str(`/services/data/v${API_VERSION}/sobjects/${s.describe.name}/${id.v}`)]);
   const entries: [string, Node][] = [['attributes', { k: 'obj', entries: attributes, pos: 0 }]];
-  for (const slot of orderedFields(s)) entries.push([slot.name, blobOf(slot.value ?? undefined) ? blobFieldNode(blobOf(slot.value ?? undefined)!) : valueNode(walk, slot.value)]);
+  for (const slot of orderedFields(s)) entries.push([slot.name, blobOf(slot.value ?? undefined) ? blobFieldNode(blobOf(slot.value ?? undefined)!) : withDatetimeZone('+0000', () => valueNode(walk, slot.value))]);
   for (const slot of s.parents.values()) entries.push([slot.name, valueNode(walk, slot.value)]);
   for (const slot of s.children.values()) {
     const rows = slot.value && (isA(slot.value, 'List') || isA(slot.value, 'Set')) ? ctx.items(slot.value)! : [];

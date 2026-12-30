@@ -32,7 +32,7 @@ export function notInACopy(v: Value): Value {
 
 const decimalsOf = (text: string): number => text.split('.')[1]?.length ?? 0;
 
-function exactly(v: Value): Decimal | undefined {
+export function exactly(v: Value): Decimal | undefined {
   if (v?.t === 'Decimal') return v.v;
   if (v?.t === 'Integer' || v?.t === 'Long') return Decimal.fromInt(v.v);
   return v?.t === 'Double' && Number.isFinite(v.v) ? Decimal.fromDouble(v.v) : undefined;

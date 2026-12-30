@@ -2,7 +2,7 @@
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, sobjectOf, string, type ApexObject } from '@napex/apex-model';
-import { recordsIn } from '../../resources/collections.ts';
+import { itemsOf, recordsIn } from '../../resources/collections.ts';
 import type { Build, Element, Write } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
@@ -37,8 +37,14 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
     name: el.name,
     run(fr) {
       if (readInput) {
-        const rows = recordsIn(readInput(fr));
-        if (!rows.length) throw flowGap(fr, el.name, 'Create Records of no record');
+        const given = readInput(fr);
+        const rows = recordsIn(given);
+        if (!rows.length) {
+          const items = itemsOf(given);
+          if (!items.length || items.some((item) => item !== null) || fr.record) throw flowGap(fr, el.name, 'Create Records of no record');
+          fr.host.countDml(1);
+          return next();
+        }
         return { batch, request: rows, then: next(), ...faultPath(onFault) };
       }
       const describe = fr.host.sobject(object);

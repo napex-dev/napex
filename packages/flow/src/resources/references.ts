@@ -9,7 +9,7 @@ import { compileCreatedId } from './created-id.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, isNumberFormula, named } from './resources.ts';
+import { compileFormula, compileRelationshipRead, compileTemplate, elementNamed, getRecordsNamed, isNumberFormula, named } from './resources.ts';
 import { withCopy } from './collections.ts';
 import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
@@ -166,6 +166,12 @@ export function compileTemplateRead(b: Build, element: string, name: string): Re
 
 const NONE: ReadonlySet<string> = new Set();
 
+function foundRecordObject(b: Build, name: string): string | undefined {
+  const el = elementNamed(b, name);
+  const one = el?.kind === 'recordLookups' && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
+  return one ? childText(el.node, 'object') : undefined;
+}
+
 export function recordVariable(b: Build, name: string): string | undefined {
   const variable = named(b.def.variables, name);
   return variable?.isCollection ? undefined : variable?.objectType;
@@ -200,11 +206,13 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   }
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
+    const found = foundRecordObject(b, head);
     return (fr, v, origin) => {
       const at = { frame: fr, element, origin };
       const held = fr.slots[slot]!;
       const s = held?.t === 'Ref' ? sobjectOf(held.v) : undefined;
-      const describe = s?.describe ?? (held === null && object ? fr.host.sobject(object) : undefined);
+      const started = held === null ? (object ?? found) : undefined;
+      const describe = s?.describe ?? (started ? fr.host.sobject(started) : undefined);
       const f = describe && findField(describe, field!);
       if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
       if (s && !object) return writeField(at, s, f, v);

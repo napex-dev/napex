@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { gapReport } from '../../format.ts';
 
@@ -27,6 +28,6 @@ describe('gapReport, flows', () => {
     const flow = { flow: 'Route', steps };
     const flows = { startable: 1, built: 0, blocked: [{ object: 'Case', event: 'insert' as const, flows: [flow] }, { object: 'Case', event: 'update' as const, flows: [flow] }], apart: { scheduled: [], screen: [], surveys: [] } };
     const text = gapReport({ warnings: [], root: null, classes: 0, namespaces: {}, parseErrors: [], gaps: [], missing: [], automations: [], flows, nativeUses: { total: 0, unresolved: 0 } }, false);
-    expect(text).toContain('0 features missing · 1 flow with a step that is not built · 0 parse errors');
+    expect(stripVTControlCharacters(text)).toContain('0 features missing · 1 flow with a step that is not built · 0 parse errors');
   });
 });

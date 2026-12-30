@@ -198,10 +198,10 @@ describe('a formula that reads no record', () => {
     expect(flows.invoke()).toEqual({ vOut: 'no object: "a" & "b"' });
   });
 
-  it('is handed the text variables it names, but not one that holds no text', () => {
+  it('is handed the text variables it names, one with no value as empty text', () => {
     const formulas = `<formulas><name>fText</name><dataType>String</dataType><expression>{!vIn} &amp; {!vNone}</expression></formulas>`;
     const flows = fakeFlows([flow('Reads', `${variable('vIn', 'String', 'input')}${variable('vNone')}${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: textsGiven });
-    expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a"}' });
+    expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a","vnone":""}' });
   });
 });
 

@@ -38,12 +38,13 @@ const UNBUILT: [string, string, string][] = [
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
   ['Delete Records with filters', element('recordDeletes', 'Do', '<object>Widget__c</object><filters/>'), 'Delete Records with filters'],
-  ['Update Records of a parent of $Record with a fault path', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference><inputAssignments><field>Name</field></inputAssignments><faultConnector/>'), 'Update Records with faultConnector'],
   ['Update Records of a parent of $Record without field values', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference>'), 'Update Records with no inputAssignments'],
   ['Update Records of a parent of $Record outside an after-save flow', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference><inputAssignments><field>Name</field></inputAssignments>'), 'Update Records with inputReference $Record.Box__r outside an after-save flow'],
   ['Get Records without an output', element('recordLookups', 'Do', '<object>Widget__c</object>'), 'Get Records without an output variable'],
   ['Get Records that hands two fields to one variable', element('recordLookups', 'Do', '<object>Widget__c</object><outputAssignments><assignToReference>v</assignToReference><field>Name</field></outputAssignments><outputAssignments><assignToReference>v</assignToReference><field>Id</field></outputAssignments>'), 'Get Records that hands two fields to v'],
-  ['a subflow that stores its outputs', element('subflows', 'Do', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically>'), 'Subflow with storeOutputAutomatically'],
+  ['a subflow that stores its outputs and hands them over', element('subflows', 'Do', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically><outputAssignments><assignToReference>v</assignToReference><name>vOut</name></outputAssignments>'), 'Subflow with storeOutputAutomatically and outputAssignments'],
+  ['Update Records of a record a subflow stored', element('recordUpdates', 'Do', '<inputReference>Kid.row</inputReference>') + element('subflows', 'Kid', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically>'), "Update Records with inputReference Kid.row, an output stored under an element's name"],
+  ['Create Records of a record a subflow stored and the flow reads', element('recordCreates', 'Do', '<inputReference>Kid.row</inputReference><connector><targetReference>Read</targetReference></connector>') + assign('Read', 'v', reference('Kid.row.Name')) + element('subflows', 'Kid', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically>'), "Create Records of Kid.row, an output stored under an element's name that the flow names elsewhere too"],
 ];
 
 const child = flow('Child', '');
@@ -83,7 +84,7 @@ describe('the steps of a flow that are not built', () => {
   });
 
   it('lists a flow formula that reads what a formula is not given', () => {
-    const formula = (expression: string) => flow('F', `${startAt('Do')}${variable('v')}${variable('n', 'Number')}<formulas><name>f</name><dataType>String</dataType><expression>${expression}</expression></formulas>${assign('Do', 'v', reference('f'))}`);
+    const formula = (expression: string) => flow('F', `${startAt('Do')}${variable('v')}${variable('n', 'Currency')}<formulas><name>f</name><dataType>String</dataType><expression>${expression}</expression></formulas>${assign('Do', 'v', reference('f'))}`);
     expect(listed(formula('{!v}'))).toEqual([]);
     expect(listed(formula('TEXT({!n}) + {!$Profile.Name}'))).toEqual([
       { step: 'Do', reason: 'formula f reading n' },

@@ -1,9 +1,10 @@
 // Flow runner: the Update Records element of the records related to the triggering record (`$Record.<relationship>`), its parent or its children: one query finds them for the save, and one statement writes each distinct row once (flow questions of #177).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { findChildRelationship, findField, findRelationship, getField, newSObject, setField, sobjectOf, type ApexObject, type Query, type SObjectDescribe, type Value } from '@napex/apex-model';
-import type { Batch, Build, Element, Entry, Frame } from '../../running/compiled.ts';
+import { findChildRelationship, findField, findRelationship, getField, newSObject, setField, sobjectOf, type Query, type SObjectDescribe, type Value } from '@napex/apex-model';
+import type { Batch, Build, Element, Frame } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
+import { faultPath } from '../../running/fault.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
 import { recordsIn } from '../../resources/collections.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
@@ -34,34 +35,18 @@ function relatedTo(fr: Frame, element: string, relationship: string): Related | 
   return { object, by: lookup.name, value: getField(triggering, findField(describe, 'Id')!) };
 }
 
-function unwritten(entries: Entry<ApexObject[]>[]): Entry<ApexObject[]>[] {
-  const written = new Set<string>();
-  return entries.map((entry) => ({
-    ...entry,
-    request: entry.request.filter((row) => {
-      const values = JSON.stringify([...sobjectOf(row)!.fields.values()].map((slot) => [slot.name, slot.value]), (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
-      return written.size < written.add(values).size;
-    }),
-  }));
-}
-
-function distinctRows(element: string): Batch<ApexObject[]> {
-  const save = dmlBatch(element, 'update', undefined);
-  return { perform: (entries) => save.perform(unwritten(entries)) };
-}
-
 export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
   const input = childText(el.node, 'inputReference')!;
   const [, relationship = '', ...further] = input.split('.');
   const unbuilt =
-    (hasChild(el.node, 'faultConnector') ? 'faultConnector' : undefined) ??
     (hasChild(el.node, 'inputAssignments') ? undefined : 'no inputAssignments') ??
     (further.length ? `inputReference ${input}` : undefined) ??
     (b.def.start.triggerType === 'RecordAfterSave' ? undefined : `inputReference ${input} outside an after-save flow`);
   const assignFields = compileAssignedFields(b, el);
   const next = b.link(el.node);
   const slot = b.slotOf(`${el.name} related`);
-  const save = distinctRows(el.name);
+  const save = dmlBatch('update');
+  const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const find: Batch<Asked> = queryBatch(el.name, (found) => {
     for (const { frame, query, rows } of found) frame.slots[slot] = frame.host.listOf(query.from, rows);
   });
@@ -77,7 +62,7 @@ export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
         assignFields(fr, sobjectOf(row)!);
         return row;
       });
-      return rows.length ? { batch: save, request: rows, then: next() } : next();
+      return rows.length ? { batch: save, request: rows, then: next(), ...faultPath(onFault) } : next();
     },
   };
   return {

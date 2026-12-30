@@ -2,12 +2,13 @@
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
-import { copyToCollect, itemsOf, recordsIn } from '../../resources/collections.ts';
+import { copyToCollect, itemsOf, recordsIn, withCopy } from '../../resources/collections.ts';
 import type { Build, Element, Write } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
-import { flowGap } from '../../running/gap.ts';
+import { flowGap, gapElement } from '../../running/gap.ts';
 import { NOT_CREATED, storesCreatedId } from '../../resources/created-id.ts';
+import { automaticOutput, namedMoreThanOnce } from '../../resources/automatic-output.ts';
 import { compileRead, compileWrite } from '../../resources/references.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
 
@@ -20,6 +21,8 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const input = childText(el.node, 'inputReference');
   const readInput = input ? compileRead(b, el.name, input) : undefined;
   const holder = input ? b.slotNamed(input.toLowerCase()) : undefined;
+  const stored = input !== undefined && automaticOutput(b, input) !== undefined;
+  if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, `Create Records of ${input}, an output stored under an element's name that the flow names elsewhere too`);
   const idTo = childText(el.node, 'assignRecordIdToReference');
   const writeId: Write | undefined = idTo ? compileWrite(b, el.name, idTo) : undefined;
   const store = storesCreatedId(el) ? b.slotOf(el.name) : undefined;
@@ -29,7 +32,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
     const id = getField(s, findField(s.describe, 'Id')!);
     return id === null ? null : string(String((id as { v: unknown }).v));
   };
-  const batch = dmlBatch(el.name, 'insert', 'create records', (settled) => {
+  const batch = dmlBatch('insert', (settled) => {
     for (const { frame, request, fault } of settled) {
       const [row] = request;
       if (fault && onFault && request.length > 1) throw flowGap(frame, el.name, 'Create Records of a list the org refuses, with a fault path');
@@ -50,7 +53,8 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
           fr.host.countDml(1);
           return next();
         }
-        if (holder !== undefined && holdsRecord(given)) rows = recordsIn(copyToCollect(given));
+        if (stored) rows = rows.map(withCopy);
+        else if (holder !== undefined && holdsRecord(given)) rows = recordsIn(copyToCollect(given));
         else if (holder !== undefined) {
           fr.slots[holder] = fr.host.typedList(sobjectOf(rows[0]!)!.describe.name, itemsOf(given).map(copyToCollect));
           rows = recordsIn(fr.slots[holder]!);

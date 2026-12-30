@@ -5,5 +5,5 @@ import type { Build, Element } from '../../running/compiled.ts';
 import { compileVariableDml } from '../../running/dml-batch.ts';
 
 export function compileRecordDelete(b: Build, el: FlowElement): Element {
-  return compileVariableDml(b, el, { statement: 'delete', label: 'Delete Records', unbuilt: ['filters', 'faultConnector'] });
+  return compileVariableDml(b, el, { statement: 'delete', label: 'Delete Records', unbuilt: ['filters'] });
 }

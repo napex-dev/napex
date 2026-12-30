@@ -92,7 +92,7 @@ const TESTS: Record<keyof typeof elements, () => void> = {
 
   recordDeletes() {
     const remove = `<recordDeletes><name>Delete</name><inputReference>Get</inputReference></recordDeletes>`;
-    const flows = fakeFlows([flow('Remove', `${get('Delete')}${remove}${startAt('Get')}`)], found([record(widget, { Name: 'gone' })]));
+    const flows = fakeFlows([flow('Remove', `${get('Delete')}${remove}${startAt('Get')}`)], found([record(widget, { Id: 'w1', Name: 'gone' })]));
     flows.invoke();
     expect(flows.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Name'))])).toEqual([['delete', ['gone']]]);
   },
@@ -105,6 +105,14 @@ const TESTS: Record<keyof typeof elements, () => void> = {
   },
 
   recordUpdates() {
+    const put = `<recordUpdates><name>Put</name><inputReference>Get</inputReference>${to('After')}${to('Caught', 'faultConnector')}</recordUpdates>`;
+    const caught = flow('Caught', `${out}${get('Put', '<getFirstRecordOnly>false</getFirstRecordOnly>')}${put}${assign('After', 'vOut', literal('after'))}${assign('Caught', 'vOut', reference('$Flow.FaultMessage'))}${startAt('Get')}`);
+    const rows = [record(widget, { Id: 'w1' }), record(widget, { Id: 'w2' })];
+    const refused = { ...found(rows), save: () => [{ index: 1, code: 'CODE', message: 'no' }] };
+    expect(fakeFlows([caught], refused).invoke()).toEqual({ vOut: expect.stringMatching(/^The flow tried to update these records: w2\. This error occurred: CODE: no\. /) });
+    expect(fakeFlows([caught], found(rows)).invoke()).toEqual({ vOut: 'after' });
+    expect(fakeFlows([caught], found([record(widget)])).invoke()).toEqual({ vOut: 'If you use a record variable to update or delete records, the ID value in the variable must be populated.' });
+
     const own = `<recordUpdates><name>Put</name><inputReference>$Record</inputReference>${tagged}</recordUpdates>`;
     const before = fakeFlows([triggering(own, 'Put')]);
     const row = record(widget);
@@ -121,8 +129,8 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     query.save([record(widget)]);
     expect(query.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Tag__c'))])).toEqual([['update', ['set']]]);
 
-    const reference = (name: string, referenceTo: string, relationshipName: string) => ({ ...widget.fields[1]!, name, type: 'reference', referenceTo: [referenceTo], relationshipName });
-    const boxed = { ...widget, fields: [...widget.fields, reference('Box__c', 'Box__c', 'Box__r')] } as typeof widget;
+    const lookupTo = (name: string, referenceTo: string, relationshipName: string) => ({ ...widget.fields[1]!, name, type: 'reference', referenceTo: [referenceTo], relationshipName });
+    const boxed = { ...widget, fields: [...widget.fields, lookupTo('Box__c', 'Box__c', 'Box__r')] } as typeof widget;
     const box = sobjectNamed('Box__c', ['Tag__c'], { childRelationships: [{ childSObject: 'Widget__c', field: 'Box__c', relationshipName: 'Widgets__r' }] });
     const related = (input: string, rows: ReturnType<typeof record>[], started: ReturnType<typeof record>[], object: typeof widget) => {
       const body = `<recordUpdates><name>Put</name><inputReference>${input}</inputReference><inputAssignments><field>Tag__c</field><value><elementReference>$Record.Name</elementReference></value></inputAssignments></recordUpdates>`;
@@ -142,6 +150,13 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const calls = `<subflows><name>Call</name><flowName>Child</flowName><inputAssignments><name>vIn</name><value>${reference('vNote')}</value></inputAssignments><outputAssignments><assignToReference>vOut</assignToReference><name>vOut</name></outputAssignments></subflows>`;
     const outer = flow('Outer', `${variable('vNote', 'String', 'input')}${out}${calls}${startAt('Call')}`);
     expect(fakeFlows([outer, child]).invoke({ vNote: string('hi') })).toEqual({ vOut: 'hi' });
+
+    const own = calls.replace(/<outputAssignments>.*<\/outputAssignments>/, `<storeOutputAutomatically>true</storeOutputAutomatically>${to('Put')}`);
+    const reads = flow('Reads', `${variable('vNote', 'String', 'input')}${out}${own}${assign('Put', 'vOut', reference('Call.vOut'))}${startAt('Call')}`);
+    expect([fakeFlows([reads, child]).invoke({ vNote: string('own') }), fakeFlows([reads, child]).invoke()]).toEqual([{ vOut: 'own' }, { vOut: null }]);
+    const amount = flow('Amount', `${variable('oSum', 'Currency', 'output').replace('</variables>', `<value><numberValue>5</numberValue></value></variables>`)}`);
+    const shows = flow('Shows', `${out}<subflows><name>Call</name><flowName>Amount</flowName><storeOutputAutomatically>true</storeOutputAutomatically>${to('Put')}</subflows><textTemplates><name>T</name><text>{!Call.oSum}</text></textTemplates>${assign('Put', 'vOut', reference('T'))}${startAt('Call')}`);
+    expect(() => fakeFlows([shows, amount]).invoke()).toThrow('flow Shows.Put: oSum, a Currency, in a text template');
   },
 };
 
@@ -165,7 +180,6 @@ describe('an element the runner cannot run', () => {
 
   it.each<[string, () => unknown, string]>([
     ['an operator of Update Records', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${where('Name', 'WasSet', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: filter operator WasSet'],
-    ['a fault connector beside filters', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${to('Upd', 'faultConnector')}${where('Name', 'EqualTo', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: Update Records with filters and faultConnector'],
     ['a class without an @InvocableMethod', saving(call('apex', 'Missing_Class', ''), 'Call'), "flow Triggered.Call: Apex class Missing_Class has no @InvocableMethod in the project's source"],
     ['Send Email without an address', saving(call('emailSimple', 'emailSimple', input('emailSubject', literal('s'))), 'Call'), 'flow Triggered.Call: Send Email without an address'],
     ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
@@ -257,10 +271,10 @@ describe('a formula that reads no record', () => {
     expect(flows.invoke()).toEqual({ vOut: 'no object: "a" & "b"' });
   });
 
-  it('is handed the text variables it names, but not one that holds no text', () => {
+  it('is handed the text variables it names, one with no value as empty text', () => {
     const formulas = `<formulas><name>fText</name><dataType>String</dataType><expression>{!vIn} &amp; {!vNone}</expression></formulas>`;
     const flows = fakeFlows([flow('Reads', `${variable('vIn', 'String', 'input')}${variable('vNone')}${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: textsGiven });
-    expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a"}' });
+    expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a","vnone":""}' });
   });
 });
 

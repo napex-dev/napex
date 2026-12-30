@@ -49,7 +49,7 @@ export const mapValue = (entries: Record<string, Value>): Value => ref({ type: {
 
 const textOf = (value: Value) => (value === null ? 'null' : String((value as { v: unknown }).v));
 
-export const textsGiven = (f: FlowFormula): Value => string(JSON.stringify(Object.fromEntries(Object.entries(f.texts ?? {}).map(([name, text]) => [name, text()]))));
+export const textsGiven = (f: FlowFormula): Value => string(JSON.stringify(Object.fromEntries(Object.entries(f.held ?? {}).map(([name, h]) => [name, h.value() === null ? null : textOf(h.value())]))));
 
 export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHost> = {}, objects: SObjectDescribe[] = [widget]) {
   const saved: { statement: Statement; rows: ApexObject[] }[] = [];
@@ -58,7 +58,10 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
   const host: FlowHost = {
     loc: undefined as never,
     census: undefined,
-    save: (statement, rows) => void saved.push({ statement, rows }),
+    save: (statement, rows) => {
+      saved.push({ statement, rows });
+      return [];
+    },
     queryMany: (queries) => {
       queried.push([...queries]);
       return queries.map(() => []);

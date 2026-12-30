@@ -1,18 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { ApexException, NotImplementedError, findField, ref, setField, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
+import { NotImplementedError, findField, ref, setField, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
 import { fakeFlows, flow, listValue, read, record, startAt, variable, widget } from '../../running/fake-flow-host.ts';
 
 const idOf = (v: Value) => read((v as { v: ApexObject }).v, 'Id');
 const saving = {
-  save: (_: string, rows: ApexObject[]) => rows.forEach((row, i) => setField(sobjectOf(row)!, findField(widget, 'Id')!, string(`a0${i}`))),
+  save: (_: string, rows: ApexObject[]) => (rows.forEach((row, i) => setField(sobjectOf(row)!, findField(widget, 'Id')!, string(`a0${i}`))), []),
 };
 const creates = (collection: boolean) =>
   fakeFlows([flow('Creates', `${variable('vIn', 'SObject', 'input', collection)}<recordCreates><name>C</name><inputReference>vIn</inputReference></recordCreates>${startAt('C')}`.replace('<isInput>true</isInput>', '<isInput>true</isInput><isOutput>true</isOutput><objectType>Widget__c</objectType>'))], saving);
 
 const refusing = (refused: number[]) => ({
-  save: () => {
-    throw Object.assign(new ApexException('System.DmlException', 'refused'), { data: refused.map((index) => ({ index, code: 'REQUIRED_FIELD_MISSING', message: 'Required' })) });
-  },
+  save: () => refused.map((index) => ({ index, code: 'REQUIRED_FIELD_MISSING', message: 'Required' })),
 });
 const caught = (refused: number[]) =>
   fakeFlows([flow('Caught', `${variable('vIn', 'SObject', 'input', true)}<recordCreates><name>C</name><inputReference>vIn</inputReference><faultConnector><targetReference>F</targetReference></faultConnector></recordCreates><assignments><name>F</name></assignments>${startAt('C')}`)], refusing(refused));

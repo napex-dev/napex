@@ -3,6 +3,7 @@
 import { ApexException, SHOWN_AROUND, findField, getField, located, sobjectOf, windowEnd, windowStart, type ApexObject } from '@napex/apex-model';
 import type { Batch, Element, Entry, Fault, Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
+import type { FailedRow, Statement } from './host.ts';
 
 const UNHANDLED_FAULT = ' An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.';
 
@@ -15,31 +16,35 @@ const GUIDE_LINK = `<a href='https://developer.salesforce.com/docs/atlas.en-us.a
 
 const REPEATED_ID = 'Two or more items in this collection have the same ID value. Make sure each ID only appears once.';
 
-export const repeatedIdFault = (): ApexException =>
-  new ApexException('System.FlowException', `This error occurred when the flow tried to update records: ${REPEATED_ID}. You can look up ExceptionCode values in the ${GUIDE_LINK.replace('</a>', ' ')}.`);
+const VERB: Record<Statement, string> = { insert: 'create', update: 'update', delete: 'delete' };
 
-interface FailedRow {
-  index: number;
-  code: string;
-  message: string;
+const LOOKUP = 'You can look up ExceptionCode values in the';
+
+const triedTo = (statement: Statement, problem: string, guide: string): string => `This error occurred when the flow tried to ${VERB[statement]} records: ${problem}. ${LOOKUP} ${guide}.`;
+
+const BROKEN_LINK = GUIDE_LINK.replace('</a>', ' ');
+
+const NO_ID = 'If you use a record variable to update or delete records, the ID value in the variable must be populated.';
+
+const beforeSaving = (statement: Statement, problem: string, message: string): Fault => ({ code: '', message, unhandled: triedTo(statement, problem, BROKEN_LINK) });
+
+export const missingIdFault = (statement: Statement): Fault => beforeSaving(statement, NO_ID, NO_ID);
+
+export const repeatedIdFault = (): Fault => beforeSaving('update', REPEATED_ID, REPEATED_ID);
+
+function idOf(statement: Statement, code: string, row: ApexObject): string {
+  if (statement === 'update' && code === 'ENTITY_IS_DELETED') return 'null';
+  const s = sobjectOf(row)!;
+  return String(getField(s, findField(s.describe, 'Id')!)?.v);
 }
 
-function failedRows(e: unknown): FailedRow[] | undefined {
-  if (!(e instanceof ApexException) || e.type !== 'System.DmlException') return undefined;
-  const rows = e.data as FailedRow[] | undefined;
-  return rows?.length ? rows : undefined;
+function rowFault(statement: Statement, { code, message }: FailedRow, row: ApexObject): Fault {
+  const problem = `${code}: ${message}`;
+  const caught = statement === 'insert' ? triedTo(statement, problem, GUIDE_LINK) : `The flow tried to ${VERB[statement]} these records: ${idOf(statement, code, row)}. This error occurred: ${problem}. ${LOOKUP} ${GUIDE_LINK}.`;
+  return { code, message: caught, unhandled: triedTo(statement, problem, GUIDE) };
 }
 
-function rowFault(row: FailedRow, doing: Doing, entry: Entry<ApexObject[]>): Fault {
-  const text = (guide: string) =>
-    typeof doing === 'string'
-      ? `This error occurred when the flow tried to ${doing}: ${row.code}: ${row.message}. You can look up ExceptionCode values in the ${guide}.`
-      : `The flow tried to update these records: ${entry.request.map((r) => String(getField(sobjectOf(r)!, findField(sobjectOf(r)!.describe, 'Id')!)?.v ?? '')).join(', ')}. This error occurred: ${row.code}: ${row.message}. You can look up ExceptionCode values in the ${guide}.`;
-  return { code: row.code, message: text(GUIDE_LINK), unhandled: text(GUIDE) };
-}
-
-export type Doing = string | typeof UPDATE;
-export const UPDATE = { update: true } as const;
+const joined = (faults: Fault[]): Fault => ({ code: faults[0]!.code, message: faults.map((f) => f.message).join('---'), unhandled: faults.map((f) => f.unhandled).join('---') });
 
 const digits = (count: number): string => String(Math.floor(Math.random() * 10 ** count));
 
@@ -100,24 +105,13 @@ export const refusal: Batch<Fault> = {
 
 export const faultPath = (onFault: (() => Element | null) | undefined): { onFault?: Element | null } => (onFault ? { onFault: onFault() } : {});
 
-export function faulting(entries: Entry<ApexObject[]>[], element: string, doing: Doing | undefined, work: (saving: Entry<ApexObject[]>[]) => void): void {
-  let saving = entries;
-  while (saving.length) {
-    try {
-      work(saving);
-      return;
-    } catch (e) {
-      const failed = failedRows(e);
-      if (!failed) throw e;
-      if (doing === undefined) throw flowGap(entries[0]!.frame, element, `a failed save: ${failed[0]!.code}`);
-      let from = 0;
-      for (const entry of saving) {
-        const row = failed.find((r) => r.index >= from && r.index < from + entry.request.length);
-        if (row) entry.fault = rowFault(row, doing, entry);
-        from += entry.request.length;
-      }
-      if (saving.every((entry) => !entry.fault)) for (const entry of saving) entry.fault = rowFault(failed[0]!, doing, entry);
-      saving = saving.filter((entry) => !entry.fault);
-    }
-  }
+export function faultRows(entries: Entry<ApexObject[]>[], statement: Statement, saved: readonly number[][], failed: readonly FailedRow[]): void {
+  const refused = new Map(failed.map((row) => [row.index, row]));
+  entries.forEach((entry, i) => {
+    const own = entry.request.flatMap((record, row) => {
+      const refusal = refused.get(saved[i]![row]!);
+      return refusal ? [rowFault(statement, refusal, record)] : [];
+    });
+    if (own.length) entry.fault = joined(own);
+  });
 }

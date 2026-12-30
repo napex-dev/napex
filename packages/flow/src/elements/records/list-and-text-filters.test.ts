@@ -1,11 +1,11 @@
 // The filters that look inside a text or in a list, as the query a Get Records hands its host.
 
 import { describe, expect, it } from 'vitest';
-import { Decimal, boolean, dateValue, decimal, string, type FieldDescribe, type Value } from '@napex/apex-model';
+import { Decimal, boolean, dateValue, decimal, string, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
 import { assign, fakeFlows, flow, listValue, literal, mapValue, record, recordStart, reference, sobjectNamed, startAt, to, variable, widget } from '../../running/fake-flow-host.ts';
 
 const typed = (name: string, type: string, extra: Partial<FieldDescribe> = {}): FieldDescribe => ({ name, type, ...extra });
-const options = ['Red', 'Green', 'Blue'].map((value) => ({ value, label: value }));
+const options = ['Red', 'Green', 'Blue', 'Dark Red'].map((value) => ({ value, label: value, active: true as const }));
 const base = sobjectNamed('Widget__c', ['Tag__c']);
 const object = { ...base, fields: [...base.fields, typed('Score__c', 'double'), typed('Parent__c', 'reference'), typed('Pick__c', 'picklist'), typed('Multi__c', 'multipicklist', { picklist: options }), typed('Short__c', 'textarea', { length: 255 }), typed('Long__c', 'textarea', { length: 32768 }), typed('Day__c', 'date'), typed('Money__c', 'currency'), typed('Flag__c', 'boolean'), typed('Share__c', 'percent')] };
 
@@ -96,6 +96,15 @@ describe('a filter on a field of another type', () => {
     expect(flows.queried[0]![0]!.where).toEqual({ kind: 'or', items: [compare('Day__c', 'in', [day])] });
   });
 
+  it.each([
+    ['assigned', assign('Collect', 'vOwnDays', reference('vDays'), 'Get')],
+    ['added to', assign('Collect', 'vOwnDays', reference('vDays'), 'More') + assign('More', 'vOwnDays', reference('vDay'), 'Get').replace('Assign<', 'Add<')],
+    ['looped over', '<loops><name>Each</name><collectionReference>vDays</collectionReference><iterationOrder>Asc</iterationOrder><nextValueConnector><targetReference>Collect</targetReference></nextValueConnector><noMoreValuesConnector><targetReference>Get</targetReference></noMoreValuesConnector></loops>' + assign('Collect', 'vOwnDays', reference('Each'), 'Each').replace('Assign<', 'Add<')],
+  ])('is a gap for dates given to the flow in a collection and then %s', (how, steps) => {
+    const flows = fakeFlows([flow('Finds', inputs + steps + get('Day__c', 'In', reference('vOwnDays'), 'and') + startAt(how === 'looped over' ? 'Each' : 'Collect'))], {}, [object]);
+    expect(() => flows.invoke({ vDay: dateValue(1), vDays: listValue([dateValue(2)]) })).toThrow('In with date values from a collection given to the flow');
+  });
+
   it('puts a multi-select value in the order of the picklist', () => {
     expect(whereOf('Multi__c', 'In', reference('vList'), texts('blue;Red', 'Green'))).toEqual(compare('Multi__c', 'in', [string('Red;Blue'), string('Green')]));
   });
@@ -107,6 +116,60 @@ describe('a filter on a field of another type', () => {
   it('takes a single null for nothing in In and for every row in NotIn', () => {
     expect([whereOf('Day__c', 'In', reference('vDay')), whereOf('Flag__c', 'NotIn', reference('vFlag'))]).toEqual([compare('Day__c', 'in', []), compare('Flag__c', 'not in', [])]);
     expect(whereOf('Parent__c', 'NotIn', reference('vText'), {}, 'NOT 1')).toEqual(compare('Parent__c', 'in', []));
+  });
+});
+
+describe('a search inside a multi-select', () => {
+  const rows = ['Red', 'Dark Red', 'Red;Green', 'Blue;Dark Red', 'a_b;100%', null];
+
+  function meets(row: string | null, c: QueryCondition): boolean {
+    if (c.kind === 'not') return !meets(row, c.item);
+    if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => meets(row, x)) : c.items.some((x) => meets(row, x));
+    if (c.op === '!=') return row !== null;
+    if (c.op === 'in') return false;
+    const sought = (c.value as { v: string }).v.toLowerCase();
+    const text = sought.replace(/^%|%$/g, '').replace(/\\(.)/g, '$1');
+    const at = row?.toLowerCase().indexOf(text) ?? -1;
+    if (sought.startsWith('%') && sought.endsWith('%')) return at >= 0;
+    if (sought.startsWith('%')) return row?.toLowerCase().endsWith(text) ?? false;
+    return sought.endsWith('%') ? at === 0 : row?.toLowerCase() === text;
+  }
+
+  function found(text: string, logic: string, among = rows): (string | null)[] {
+    const kept: (string | null)[][] = [];
+    const queryMany: Parameters<typeof fakeFlows>[1] = {
+      queryMany: (queries) => queries.map((q) => {
+        const met = among.filter((row) => meets(row, q.where!));
+        kept.push(met);
+        return met.map(() => record(object));
+      }),
+    };
+    fakeFlows([flow('Finds', inputs + get('Multi__c', 'Contains', reference('vText'), logic) + startAt('Get'))], queryMany, [object]).invoke({ vText: string(text) });
+    return kept[0]!;
+  }
+
+  it.each<[string, (string | null)[], (string | null)[]]>([
+    ['red', ['Red', 'Red;Green'], ['a_b;100%']],
+    ['Red;Green', ['Red;Green'], ['Red', 'Dark Red', 'Blue;Dark Red', 'a_b;100%']],
+    ['Green;Red', [], ['Red', 'Dark Red', 'Blue;Dark Red', 'a_b;100%']],
+    [' Red; ', ['Red;Green'], ['Dark Red', 'Blue;Dark Red', 'a_b;100%']],
+    [';', [], ['Red', 'Dark Red']],
+    [' ', [], []],
+  ])('for "%s" compares whole values and the text, and its NOT is no complement', (text, met, unmet) => {
+    expect([found(text, 'and'), found(text, 'NOT 1')]).toEqual([met, unmet]);
+  });
+
+  it('answers for a value the picklist lacks where its past makes no difference', () => {
+    expect([found('Dark', 'and'), found('a_b', 'and')]).toEqual([[], ['a_b;100%']]);
+    expect(found('Dark', 'NOT 1', ['Red', 'Dark Red'])).toEqual(['Red']);
+  });
+
+  it.each([
+    ['a blank field', 'zzz', 'NOT 1', null],
+    ['a field with the other values, under NOT', 'Red;zzz', 'NOT 1', 'Red'],
+    ['a field with the text across its values', 'Red;G', 'and', 'Red;Green'],
+  ])('is a gap for %s and a value the picklist lacks', (_, text, logic, row) => {
+    expect(() => found(text, logic, [row])).toThrow('Contains for a value the picklist does not define');
   });
 });
 
@@ -168,8 +231,8 @@ describe('a filter nobody recorded or that crashes the org', () => {
     ['a single value on a number', () => whereOf('Score__c', 'NotIn', '<numberValue>1</numberValue>'), 'NotIn with a single'],
     ['a single Id on a lookup', () => whereOf('Parent__c', 'In', reference('vText'), { vText: string(ID) }), 'In with a single Id on a lookup'],
     ['a single null on a lookup', () => whereOf('Parent__c', 'NotIn', reference('vText')), 'NotIn with a single value that is blank on a lookup'],
-    ['dates given to the flow', () => whereOf('Day__c', 'In', reference('vDays'), { vDays: listValue([dateValue(1)]) }), 'In with a collection of date values given to the flow'],
-    ['a search inside a multi-select', () => whereOf('Multi__c', 'Contains', literal('Red')), 'Contains on a field of the type multipicklist'],
+    ['dates given to the flow', () => whereOf('Day__c', 'In', reference('vDays'), { vDays: listValue([dateValue(1)]) }), 'In with date values from a collection given to the flow'],
+    ['a number sought in a multi-select', () => whereOf('Multi__c', 'Contains', '<numberValue>1</numberValue>'), 'Contains with a Decimal on a field of the type multipicklist'],
     ['a multi-select outside a list', () => whereOf('Multi__c', 'NotIn', reference('vList'), texts('Red')), 'NotIn with a value outside the list'],
     ['a multi-select in a list with a blank', () => whereOf('Multi__c', 'In', reference('vList'), texts(null)), 'In with a blank'],
     ['a percent', () => whereOf('Share__c', 'In', reference('vNums'), numbers('1')), 'In on a field of the type percent'],

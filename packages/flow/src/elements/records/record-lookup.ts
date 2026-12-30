@@ -53,11 +53,11 @@ function requestOf(fr: Frame, element: string, object: string, filters: Filter[]
   const query: Query = {
     from: describe.name,
     select: fields.map((f) => ({ kind: 'field', path: [f.name] })),
-    ...condition,
+    ...(condition.where && { where: condition.where }),
     orderBy: sort ? [{ path: [sort.field], desc: sort.order === 'Desc', nullsLast: false }] : [],
     ...(first && { limit: 1 }),
   };
-  return { query };
+  return { query, ...(condition.doubt && { doubt: condition.doubt }) };
 }
 
 export function compileRecordLookup(b: Build, el: FlowElement): Element {

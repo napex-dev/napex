@@ -2,6 +2,7 @@
 
 import type { FlowDefinition, FlowVariable } from '@napex/schema';
 import { ApexException, NotImplementedError, defineNativeClasses, isId, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
+import { noteGivenItems } from '../resources/collections.ts';
 import { compiledFlow, type Flows } from './compile.ts';
 import { REFUSED_QUERY, unhandledFault } from './fault.ts';
 import { declaredOutputs, interviewFrame, outputsOf } from './frame.ts';
@@ -12,6 +13,7 @@ function inputsOf(host: FlowHost, map: Value): Map<string, Value> {
   const out = new Map<string, Value>();
   if (map === null) return out;
   for (const [key, value] of host.entriesOf(map)) if (key !== null) out.set(host.textOf(key).toLowerCase(), value);
+  noteGivenItems(out.values());
   return out;
 }
 

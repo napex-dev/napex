@@ -1,4 +1,4 @@
-// Flow runner: the collections and records a flow's variables hold, as Apex values: the records and the items of a record or a collection.
+// Flow runner: the collections and records a flow's variables hold, as Apex values: the records and the items of a record or a collection, and which items came in a collection from Apex.
 
 import { sobjectOf, type ApexObject, type Value } from '@napex/apex-model';
 
@@ -11,3 +11,11 @@ export function recordsIn(v: Value): ApexObject[] {
 export function itemsOf(v: Value): Value[] {
   return v?.t === 'Ref' ? ((v.v.native as { items?: Value[] } | undefined)?.items ?? []) : [];
 }
+
+const given = new WeakSet<ApexObject>();
+
+export function noteGivenItems(values: Iterable<Value>): void {
+  for (const value of values) for (const item of itemsOf(value)) if (item?.t === 'Ref') given.add(item.v);
+}
+
+export const holdsGivenItem = (items: readonly Value[]): boolean => items.some((item) => item?.t === 'Ref' && given.has(item.v));

@@ -1,0 +1,223 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r01 stored [Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r02 stored [Dark Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r03 stored [Red;Green]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r04 stored [Green;Blue]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r05 stored [Red;Green;Blue]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r06 stored [Blue;Dark Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r07 stored [null]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r08 stored [Red;Dark Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r09 stored [a_b;100%]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r10 stored [axb]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Dark] = 7: r01 r03 r04 r05 r07 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [d;D] = 9: r01 r02 r03 r04 r05 r06 r07 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [%] = 9: r01 r02 r03 r04 r05 r06 r07 r08 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [_] = 9: r01 r02 r03 r04 r05 r06 r07 r08 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Re%] = 10: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [R_d] = 10: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [a_b] = 8: r01 r02 r03 r04 r05 r06 r08 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [a%b] = 10: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [100%] = 8: r01 r02 r03 r04 r05 r06 r08 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [ed] = 4: r04 r07 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Red;G] = 2: r03 r05"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [ed;Green] = 2: r03 r05"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Red;Dark] = 1: r08"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [d;Green] = 2: r03 r05"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Red;G] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [ed;Green] = 6: r01 r02 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Red;zzz] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [zzz;Red] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Red;Dark] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Dark;Red] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [d;Green] = 6: r01 r02 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [a_b;] = 8: r01 r02 r03 r04 r05 r06 r08 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [100%;a_b] = 8: r01 r02 r03 r04 r05 r06 r08 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [a_b;100%] = 8: r01 r02 r03 r04 r05 r06 r08 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [axb;] = 8: r01 r02 r03 r04 r05 r06 r08 r09"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [zzz] = 10: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [x;x] = 10: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [a_b] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [axb] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [100%] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Grey] = 1: r11"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [zzz] = 3: r07 r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Red;a_b] = 2: r11 r12"
+    }
+  ],
+  "exception": null
+}

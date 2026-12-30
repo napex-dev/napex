@@ -3,6 +3,7 @@
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
 import type { Value } from '@napex/apex-model';
 import type { Batch, Build, Element } from '../running/compiled.ts';
+import { noteGivenItems } from '../resources/collections.ts';
 import { storeAutomaticOutputs, storesAutomatically } from '../resources/automatic-output.ts';
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
@@ -55,6 +56,7 @@ function compileAction(b: Build, el: FlowElement): Element {
         return;
       }
       entries.forEach(({ frame }, i) => {
+        noteGivenItems(results[i]!.values());
         for (const o of outputs) o.write(frame, results[i]!.get(o.name) ?? null);
         if (automatic) storeAutomaticOutputs(b, el.name, frame, results[i]!);
       });

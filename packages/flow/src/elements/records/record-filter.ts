@@ -1,4 +1,4 @@
-// Flow runner: the `<filters>` of a record element (Get Records, Update Records) as the WHERE condition of a query, with the values read from the interview when it runs (cases dml/170, 171, 239, 1184-1211).
+// Flow runner: the `<filters>` of a record element (Get Records, Update Records) as the WHERE condition of a query, with the values read from the interview when it runs (cases dml/170, 171, 239, 1184-1213).
 
 import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
 import { findField, windowStart, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
@@ -7,7 +7,8 @@ import type { RefusedQuery } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import type { Join } from '../../resources/conditions.ts';
 import { compileValue } from '../../resources/references.ts';
-import { LIST_AND_TEXT_FILTERS, asWritten, negatable, type Compared, type Refused, type Source } from './list-and-text-filters.ts';
+import { negatable, type Compared } from './compared.ts';
+import { LIST_AND_TEXT_FILTERS, asWritten, type Refused, type Source } from './list-and-text-filters.ts';
 
 const OPERATORS: Record<string, QueryOp> = { EqualTo: '=', NotEqualTo: '!=', GreaterThan: '>', GreaterThanOrEqualTo: '>=', LessThan: '<', LessThanOrEqualTo: '<=' };
 
@@ -51,8 +52,8 @@ function comparedBy(fr: Frame, element: string, object: SObjectDescribe, f: Filt
 }
 
 const joinedBy = (kind: 'and' | 'or', items: Compared[]): Compared => ({
-  met: () => ({ kind, items: items.map((c) => c.met()) }),
-  unmet: () => ({ kind: kind === 'and' ? 'or' : 'and', items: items.map((c) => c.unmet()) }),
+  met: (certainty) => ({ kind, items: items.map((c) => c.met(certainty)) }),
+  unmet: (certainty) => ({ kind: kind === 'and' ? 'or' : 'and', items: items.map((c) => c.unmet(certainty)) }),
 });
 
 export interface Refusal {
@@ -61,7 +62,22 @@ export interface Refusal {
   written(): { condition: string; at: number; fields: string[] };
 }
 
-export type Condition = { where?: QueryCondition } | { refusal: Refusal };
+export interface Doubt {
+  where: QueryCondition;
+  gap(): Error;
+}
+
+export type Condition = { where?: QueryCondition; doubt?: Doubt } | { refusal: Refusal };
+
+function doubtOf(fr: Frame, element: string, filters: Filter[], compared: (Compared | Refused)[], whole: Compared): Doubt | undefined {
+  const at = compared.findIndex((c) => 'doubt' in c);
+  if (at < 0) return undefined;
+  const { doubt } = compared[at] as Compared;
+  return {
+    where: { kind: 'and', items: [whole.met('possibly'), { kind: 'not', item: whole.met('surely') }] },
+    gap: () => flowGap(fr, element, `filter operator ${filters[at]!.operator} ${doubt}`),
+  };
+}
 
 function writtenBy(fr: Frame, element: string, f: Filter, compared: Compared | Refused): string {
   if ('problem' in compared && compared.written) return compared.written();
@@ -92,14 +108,14 @@ export function conditionOf(fr: Frame, element: string, object: SObjectDescribe,
   if (refusal) return { refusal };
   const items = compared.filter((c): c is Compared => !('problem' in c));
   if (!items.length) return {};
-  if (typeof join === 'string') return { where: joinedBy(join, items).met() };
-  const met = join<Compared>({
+  const whole = typeof join === 'string' ? joinedBy(join, items) : join<Compared>({
     item: (i) => items[i]!,
     not: (c) => ({ met: c.unmet, unmet: c.met }),
     and: (a, b) => joinedBy('and', [a, b]),
     or: (a, b) => joinedBy('or', [a, b]),
-  }).met();
-  return { where: met };
+  });
+  const doubt = doubtOf(fr, element, filters, compared, whole);
+  return { where: whole.met('surely'), ...(doubt && { doubt }) };
 }
 
 export interface WrittenQuery {

@@ -37,8 +37,8 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
         const refused = refusedQuery(fr, el.name, condition.refusal, { doing: 'update records', object: describe.name, selected: () => [], tail: () => ({ text: 'LIMIT 10001', ends: true }) });
         return { batch, request: { fault: queryFault(fr, el.name, refused) }, then: next() };
       }
-      const query: Query = { from: describe.name, select: [{ kind: 'field', path: ['Id'] }], ...condition, orderBy: [] };
-      return { batch, request: { query }, then: next() };
+      const query: Query = { from: describe.name, select: [{ kind: 'field', path: ['Id'] }], ...(condition.where && { where: condition.where }), orderBy: [] };
+      return { batch, request: { query, ...(condition.doubt && { doubt: condition.doubt }) }, then: next() };
     },
   };
 }

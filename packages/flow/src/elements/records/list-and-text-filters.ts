@@ -1,14 +1,11 @@
-// Flow runner: the record filters that look inside a text (Contains, StartsWith, EndsWith) and in a list (In, NotIn), as conditions of a query, by the type of the field (cases dml/1184-1211).
+// Flow runner: the record filters that look inside a text (Contains, StartsWith, EndsWith) and in a list (In, NotIn), as conditions of a query, by the type of the field (cases dml/1184-1213).
 
 import { string, temporalOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
-import { itemsOf } from '../../resources/collections.ts';
+import { holdsGivenItem, itemsOf } from '../../resources/collections.ts';
+import { likeText, negatable, type Compared } from './compared.ts';
+import { containsInMultiSelect } from './multi-select-contains.ts';
 
 export type Source = 'collection' | 'input collection' | 'single' | 'unknown';
-
-export interface Compared {
-  met(): QueryCondition;
-  unmet(): QueryCondition;
-}
 
 export interface Refused {
   problem: string;
@@ -21,8 +18,6 @@ export interface Comparing {
   source: Source;
   gap(detail: string): Error;
 }
-
-export const negatable = (met: QueryCondition): Compared => ({ met: () => met, unmet: () => ({ kind: 'not', item: met }) });
 
 const TEXTS: ReadonlySet<string> = new Set(['string', 'picklist', 'textarea', 'email', 'phone', 'url']);
 const ITEM_KINDS: Readonly<Record<string, string>> = { id: 'String', reference: 'String', multipicklist: 'String', double: 'Decimal', currency: 'Decimal', date: 'Date', datetime: 'Datetime', boolean: 'Boolean' };
@@ -54,7 +49,13 @@ function soughtText({ value, gap }: Comparing): string {
   throw gap(value.t === 'Decimal' ? 'with a number that has decimals' : `with a ${value.t}`);
 }
 
-const textFilter = (before: '%' | '', after: '%' | '', onMultiPicklist: 'faults' | 'gap') => (c: Comparing): Compared | Refused => {
+function multiSelectContains(c: Comparing): Compared {
+  if (c.value !== null && c.value.t !== 'String') throw c.gap(`with a ${kindOf(c.value)} on a field of the type multipicklist`);
+  const text = soughtText(c);
+  return containsInMultiSelect(c.field, text, text.split(';').map((item) => trimmed(item, c.gap)).filter(Boolean));
+}
+
+const textFilter = (before: '%' | '', after: '%' | '') => (c: Comparing): Compared | Refused => {
   const { field, gap } = c;
   if (isId(field)) {
     return {
@@ -62,12 +63,12 @@ const textFilter = (before: '%' | '', after: '%' | '', onMultiPicklist: 'faults'
       written: () => `${field.name} LIKE '${before}${asWritten(soughtText(c), gap)}${after}'`,
     };
   }
-  if (isLongText(field) || (field.type === 'multipicklist' && onMultiPicklist === 'faults')) return { problem: `a text sought in a ${field.type}` };
+  if (field.type === 'multipicklist' && before && after) return multiSelectContains(c);
+  if (isLongText(field) || field.type === 'multipicklist') return { problem: `a text sought in a ${field.type}` };
   if (!TEXTS.has(field.type)) throw gap(`on a field of the type ${field.type}`);
   const text = soughtText(c);
-  const path = [field.name];
-  if (!text) return negatable({ kind: 'compare', path, op: '!=', value: null });
-  return negatable({ kind: 'compare', path, op: 'like', value: string(before + text.replace(/[\\%_]/g, '\\$&') + after) });
+  if (!text) return negatable({ kind: 'compare', path: [field.name], op: '!=', value: null });
+  return negatable(likeText(field, before, text, after));
 };
 
 const isBlank = (v: Value): boolean => v === null || (v.t === 'String' && v.v === '');
@@ -110,7 +111,7 @@ function listed(c: Comparing, items: Value[], operator: ListOperator): Compared 
     return { problem: `invalid ID field: ${stranger.v}`, written };
   }
   if (kind !== 'String' && items.length > 1 && blanks) throw gap(`with a null among several values on a field of the type ${field.type}, which crashes the org`);
-  if (isDay(field) && source === 'input collection' && given.length) throw gap(`with a collection of ${field.type} values given to the flow, which crashes the org`);
+  if (isDay(field) && given.length && (source === 'input collection' || holdsGivenItem(items))) throw gap(`with ${field.type} values from a collection given to the flow, which crashes the org`);
   const multi = field.type === 'multipicklist';
   const sought = multi ? given.map((v) => inPicklistOrder(c, v)) : given;
   const crash = (what: string) => gap(`with ${what} on a field of the type multipicklist, which crashes the org`);
@@ -169,9 +170,9 @@ const listFilter = (operator: ListOperator) => (c: Comparing): Compared | Refuse
 };
 
 export const LIST_AND_TEXT_FILTERS: Record<string, (c: Comparing) => Compared | Refused> = {
-  Contains: textFilter('%', '%', 'gap'),
-  StartsWith: textFilter('', '%', 'faults'),
-  EndsWith: textFilter('%', '', 'faults'),
+  Contains: textFilter('%', '%'),
+  StartsWith: textFilter('', '%'),
+  EndsWith: textFilter('%', ''),
   In: listFilter('IN'),
   NotIn: listFilter('NOT IN'),
 };

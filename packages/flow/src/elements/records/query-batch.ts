@@ -4,8 +4,9 @@ import type { ApexObject, Query } from '@napex/apex-model';
 import type { Batch, Fault, Frame } from '../../running/compiled.ts';
 import { isFault } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
+import type { Doubt } from './record-filter.ts';
 
-export type Asked = { query: Query } | { fault: Fault };
+export type Asked = { query: Query; doubt?: Doubt } | { fault: Fault };
 
 export interface Found {
   frame: Frame;
@@ -26,15 +27,18 @@ export function queryBatch(element: string, take: (found: Found[]) => void, hasF
   return {
     perform(entries) {
       const first = entries[0]!.frame;
-      const asked: { frame: Frame; query: Query }[] = [];
+      const asked: { frame: Frame; query: Query; doubt?: Doubt }[] = [];
       for (const entry of entries) {
-        if ('query' in entry.request) asked.push({ frame: entry.frame, query: entry.request.query });
+        if ('query' in entry.request) asked.push({ frame: entry.frame, ...entry.request });
         else if (entries.length > 1) throw flowGap(first, element, 'a record filter that faults for one of several records');
         else entry.fault = entry.request.fault;
       }
       if (!asked.length) return;
-      const rows = rowsOf(first, element, asked.map((a) => a.query), hasFaultPath);
-      take(asked.map((a, i) => ({ ...a, rows: rows[i]! })));
+      const doubted = asked.flatMap(({ query, doubt }) => (doubt ? [{ doubt, query: { ...query, where: doubt.where } }] : []));
+      const rows = rowsOf(first, element, [...asked, ...doubted].map((a) => a.query), hasFaultPath);
+      const unsettled = doubted.find((_, i) => rows[asked.length + i]!.length);
+      if (unsettled) throw unsettled.doubt.gap();
+      take(asked.map(({ frame, query }, i) => ({ frame, query, rows: rows[i]! })));
     },
   };
 }

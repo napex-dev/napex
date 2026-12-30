@@ -30,6 +30,7 @@ const RECORDING = /\.(expected|coverage)\.json$/;
 const DIFF_LINES = 6;
 const LINE_WIDTH = 220;
 const TAIL = 60;
+const CHECK_WAITS = 18;
 
 const root = rootOf([]);
 const argv = process.argv.slice(2);
@@ -200,7 +201,12 @@ function green() {
 }
 
 function ci() {
-  const watched = run("gh", ["pr", "checks", "--watch", "--interval", "20"]);
+  const watch = () => run("gh", ["pr", "checks", "--watch", "--interval", "20"]);
+  let watched = watch();
+  for (let waits = 0; waits < CHECK_WAITS && watched.out.includes("no checks reported"); waits++) {
+    run("sleep", ["10"]);
+    watched = watch();
+  }
   if (watched.ok) return console.log("CI passed");
   const branch = git("rev-parse", "--abbrev-ref", "HEAD")[0];
   const failed = JSON.parse(run("gh", ["run", "list", "--branch", branch, "--limit", "10", "--json", "databaseId,conclusion"]).out || "[]").find((one) => one.conclusion === "failure");

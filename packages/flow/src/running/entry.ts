@@ -1,10 +1,11 @@
 // Flow runner: entry conditions, the rows a record-triggered flow starts for: its conditions or its formula, evaluated on `$Record`, and whether the record must have changed to meet them.
 
-import { childText, type FlowDefinition, type XmlNode } from '@napex/schema';
-import { boolean, double, findField, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { childText, type XmlNode } from '@napex/schema';
+import { boolean, double, findField, FLOW_FORMULA_GLOBALS, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { isChanged, joined, joinOf, OPERATORS } from '../resources/conditions.ts';
 import { flowFieldValue } from '../resources/references.ts';
-import type { EntryConditions } from './compiled.ts';
+import { MERGE_FIELD, named } from '../resources/resources.ts';
+import type { Build, EntryConditions } from './compiled.ts';
 import type { FlowHost } from './host.ts';
 
 interface Env {
@@ -55,15 +56,22 @@ const RECORDED_FIELD_TYPES: Readonly<Record<string, readonly string[]>> = {
   NotIn: TEXT_TYPES,
 };
 
-const stopsAt = (gap: string): Test => ({ host, what }) => { throw new NotImplementedError(`${what}: ${gap}`, host.loc); };
+const ENTRY = 'entry conditions';
 
-function compileFilter(filter: XmlNode, n: number): Test {
+function stopsAt(b: Build, reason: string): Test {
+  b.gap(ENTRY, reason);
+  return ({ host, what }) => {
+    throw new NotImplementedError(`${what}: ${reason}`, host.loc);
+  };
+}
+
+function compileFilter(b: Build, filter: XmlNode, n: number): Test {
   const name = childText(filter, 'field') ?? '';
   const operator = childText(filter, 'operator') ?? '';
   const value = filter.children.find((c) => c.name === 'value')?.children[0];
-  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(`condition ${n}, operator ${operator}`);
+  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(b, `condition ${n}, operator ${operator}`);
   const right = LITERALS[operator]!.includes(value?.name ?? '') ? literal(value) : undefined;
-  if (right === undefined) return stopsAt(`condition ${n}, operator ${operator} with a value of ${value?.name ?? 'no kind'}`);
+  if (right === undefined) return stopsAt(b, `condition ${n}, operator ${operator} with a value of ${value?.name ?? 'no kind'}`);
   return ({ host, object, what, record, prior }) => {
     const f = findField(object, name);
     if (!f) throw new NotImplementedError(`${what}: condition ${n}, a field ${name} the object ${object.name} lacks`, host.loc);
@@ -76,26 +84,38 @@ function compileFilter(filter: XmlNode, n: number): Test {
   };
 }
 
-function formulaTest(expression: string): Test {
+function noteUnreadGlobals(b: Build, expression: string, seen: readonly string[] = []): void {
+  for (const [, ref = ''] of expression.matchAll(MERGE_FIELD)) {
+    const lower = ref.split('.')[0]!.toLowerCase();
+    const other = named(b.def.formulas, ref);
+    if (other && !seen.includes(lower)) noteUnreadGlobals(b, other.expression, [...seen, lower]);
+    else if (lower.startsWith('$') && !FLOW_FORMULA_GLOBALS.has(lower)) b.gap(ENTRY, `the formula reading ${ref}`);
+  }
+}
+
+function formulaTest(b: Build, expression: string): Test {
+  noteUnreadGlobals(b, expression);
   return ({ host, object, what, record, prior }) => {
     const v = host.evaluateFormula({ object, expression, type: 'boolean', record, ...(prior && { prior }), entry: true, what });
     return v?.t === 'Boolean' && v.v;
   };
 }
 
-function entryTest(start: FlowDefinition['start']): Test {
-  const tests = start.filters.map((f, i) => compileFilter(f, i + 1));
+function entryTest(b: Build): Test {
+  const { start } = b.def;
+  const tests = start.filters.map((f, i) => compileFilter(b, f, i + 1));
   const logic = (start.filterLogic ?? 'and').trim();
   const join = joinOf(logic, tests.length);
-  return join ? joined(join, tests) : stopsAt(`condition logic ${logic}`);
+  return join ? joined(join, tests) : stopsAt(b, `condition logic ${logic}`);
 }
 
-export function compileEntry(def: FlowDefinition): EntryConditions | null {
+export function compileEntry(b: Build): EntryConditions | null {
+  const { def } = b;
   const { start } = def;
   const formula = childText(start.node, 'filterFormula');
   const logic = start.filterLogic;
   if (formula === undefined && !start.filters.length && (logic === undefined || logic === 'no_conditions')) return null;
-  const test = formula !== undefined ? formulaTest(formula) : entryTest(start);
+  const test = formula !== undefined ? formulaTest(b, formula) : entryTest(b);
   const what = `flow ${def.name}, its entry conditions`;
   const requireChanged = childText(start.node, 'doesRequireRecordChangedToMeetCriteria') === 'true';
   return {

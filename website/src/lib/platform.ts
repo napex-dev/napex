@@ -89,7 +89,7 @@ const AREAS: { name: string; group: Group; more?: Topic['more']; topics: Topic[]
   { name: 'Tools and testing', group: 'Features', topics: [
     { name: 'Code coverage', state: 'runs', words: 'percent lines 75%', text: 'Line coverage, counted as the org counts it. Run `napex test --coverage`.', more: ['napex test', '/reference/cli/test'] },
     { name: 'Missing metadata check', state: 'runs', words: 'napex check deploy errors', text: '`napex check` lists objects, fields and labels your code uses that your source does not have.', more: ['napex check', '/reference/cli/check'] },
-    { name: 'Gap check', state: 'runs', words: 'napex gaps not implemented unsupported whole project', text: '`napex gaps` lists everything your project uses that Napex cannot run yet.', more: ['napex gaps', '/reference/cli/gaps'] },
+    { name: 'Gap check', state: 'runs', words: 'napex gaps not implemented unsupported whole project flow steps count', text: '`napex gaps` lists what your project uses that Napex cannot run yet, and counts the flows with every step built. A Gap that depends on a value only shows in a run.', more: ['napex gaps', '/reference/cli/gaps'] },
     { name: 'Continuous integration', state: 'runs', words: 'ci github actions pipeline', text: 'Run your tests on every pull request, with no org and no login.', more: ['Run in CI', '/how-to/run-in-ci'] },
     { name: 'Managed packages', state: 'partly', words: 'namespace installed package', text: 'Their code is hidden, so every method returns `null` until you write a fake.', more: PACKAGES },
     { name: 'Stub API', state: 'runs', words: 'createstub stubprovider mocking', text: '`Test.createStub` works, so mocking libraries built on it can run.', seen: 'tests/Tst_StubCalls.cls' },

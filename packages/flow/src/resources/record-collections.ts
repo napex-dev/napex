@@ -38,9 +38,10 @@ export function compileRecordAdd(b: Build, element: string, target: string, oper
   const source = sourceOf(b, node);
   const current = compileRead(b, element, target);
   const write = compileWrite(b, element, target);
+  const unbuilt = `assignment operator ${operator} on ${target} of anything but a record variable, a loop item or what Get Records found`;
+  if (!source) return b.gap(element, unbuilt);
   return (fr) => {
-    const gap = () => flowGap(fr, element, `assignment operator ${operator} on ${target} of anything but a record variable, a loop item or what Get Records found`);
-    if (!source) throw gap();
+    const gap = () => flowGap(fr, element, unbuilt);
     const before = current(fr);
     const added = value(fr);
     let more: Value[];
@@ -61,8 +62,8 @@ export function compileCount(b: Build, element: string, target: string, value: R
   const source = sourceOf(b, node);
   const variable = named(b.def.variables, target);
   const write: Write = compileWrite(b, element, target);
+  if (source?.holds !== 'records' || variable?.dataType !== 'Number' || variable.isCollection) return b.gap(element, `assignment operator AssignCount on ${target} of anything but a record collection`);
   return (fr) => {
-    if (source?.holds !== 'records' || variable?.dataType !== 'Number' || variable.isCollection) throw flowGap(fr, element, `assignment operator AssignCount on ${target} of anything but a record collection`);
     write(fr, decimal(doubleForm(Decimal.fromInt(itemsOf(value(fr)).length))));
   };
 }

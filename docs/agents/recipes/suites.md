@@ -1,6 +1,6 @@
 # The suites and the yardstick
 
-"Checks" in `CLAUDE.md` says when to run them. Run them when the code is done: a run that saw the code change is refused. Each waits while another agent runs one on this machine.
+Run them when the code is done: a run that saw the code change is refused. Each waits while another agent runs one on this machine.
 
 ## Suites
 

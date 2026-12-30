@@ -23,7 +23,7 @@ const USAGE = `npm run -s flow -- <command>
   check <spec>... --org then asks a scratch org, in one check-only deploy with every flow's own errors
   write <spec>...       checks, and writes the flow files of the conformance org
   deploy <spec>...      checks, writes, and deploys the flows to every org of the pool
-A spec is a .ts file in .flows/ whose default export is flow(...) or a list of them. Example: docs/agents/recipes/flow.md`;
+A spec is a .ts file in .flows/ whose default export is flow(...) or a list of them. Example: docs/agents/recipes/flow-generator.md`;
 
 const SUFFIX = '.flow-meta.xml';
 const root = rootOf([]);

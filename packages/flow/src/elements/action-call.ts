@@ -7,6 +7,7 @@ import { storeAutomaticOutputs, storesAutomatically } from '../resources/automat
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
 import { flowGap, gapElement } from '../running/gap.ts';
+import { withoutText } from '../resources/number-text.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
 
 type Request = Map<string, Value>;
@@ -64,7 +65,7 @@ function compileAction(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
-      const request: Request = new Map(inputs.map((i) => [i.name, i.read(fr)]));
+      const request: Request = new Map(inputs.map((i) => [i.name, withoutText(i.read(fr))]));
       return { batch, request, then: next(), ...faultPath(onFault) };
     },
   };

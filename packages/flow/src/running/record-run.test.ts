@@ -79,7 +79,7 @@ describe('entry conditions', () => {
 
   it.each<[string, ReturnType<typeof before>, string]>([
     ['a comparison not built', filtered('A', 'IsEmpty', yes), 'flow A, its entry conditions: condition 1, operator IsEmpty'],
-    ['an In on a field that is no text or picklist', filtered('I', 'In', text, '', 'Id'), 'flow I, its entry conditions: condition 1, operator In on a field of the type id'],
+    ['an In on a field of an unrecorded type', filtered('I', 'In', text, '', 'Id'), 'flow I, its entry conditions: condition 1, operator In on a field of the type id'],
     ['an IsChanged whose value is text', filtered('B', 'IsChanged', literal('true')), 'flow B, its entry conditions: condition 1, operator IsChanged with a value of stringValue'],
     ['an IsNull whose value is a reference', filtered('C', 'IsNull', reference('vCopy')), 'flow C, its entry conditions: condition 1, operator IsNull with a value of elementReference'],
     ['GreaterThan on text', filtered('D', 'GreaterThan', '<numberValue>1</numberValue>'), 'flow D, its entry conditions: condition 1, operator GreaterThan on a String'],

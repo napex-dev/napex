@@ -5,6 +5,7 @@ import { string } from '@napex/apex-model';
 import type { Build, Element, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { itemsOf } from '../resources/collections.ts';
+import { sum } from '../resources/number-text.ts';
 import { compileRead, compileValue, compileWrite } from '../resources/references.ts';
 
 function added(b: Build, element: string, target: string, more: Read): Read {
@@ -12,9 +13,14 @@ function added(b: Build, element: string, target: string, more: Read): Read {
   const variable = [...b.def.variables.values()].find((v) => v.name.toLowerCase() === target.toLowerCase());
   const text = variable?.dataType === 'String';
   const collection = variable?.isCollection === true;
+  const addsNumbers = variable?.dataType === 'Number' && !collection && !variable.isOutput;
   return (fr) => {
     const [before, after] = [current(fr), more(fr)];
     const unbuilt = () => flowGap(fr, element, `assignment operator Add of a ${after?.t ?? 'null'} to ${collection ? `a ${variable!.dataType} collection` : `a ${before?.t ?? 'null'}`}`);
+    if (addsNumbers) {
+      const total = sum(before, after, variable.scale);
+      if (total) return total;
+    }
     if (after?.t !== 'String' && !(text && after === null)) throw unbuilt();
     if (collection) {
       if (!text) throw unbuilt();

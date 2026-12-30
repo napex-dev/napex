@@ -10,9 +10,10 @@ const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
 
 export function compileFormula(b: Build, element: string, formula: FlowFormula): Read {
   const type = RESULT_TYPE[formula.dataType];
-  const { lookups, readsRecord } = lookupsRead(b, formula);
+  const { lookups, textSlots, readsRecord } = lookupsRead(b, formula);
   return (fr) => {
     const what = `flow ${fr.flow.def.name}.${element}, formula ${formula.name}`;
+    const texts = heldTexts(fr, textSlots);
     if (lookups.length && type) {
       const elements: Record<string, { object: SObjectDescribe; record?: ApexObject }> = {};
       for (const l of lookups) {
@@ -24,16 +25,25 @@ export function compileFormula(b: Build, element: string, formula: FlowFormula):
       }
       const own = fr.record && sobjectOf(fr.record)?.describe;
       const object = own ?? Object.values(elements)[0]!.object;
-      return fr.host.evaluateFormula({ object, expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
+      return fr.host.evaluateFormula({ object, expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), texts, elements, ...(own && { record: fr.record! }), ...(fr.prior && { prior: fr.prior }), what });
     }
     const object = fr.record && sobjectOf(fr.record)?.describe;
     if (!type || (readsRecord && !object)) throw flowGap(fr, element, `formula ${formula.name} ${!type ? `of data type ${formula.dataType}` : 'in a flow that runs for no record'}`);
-    return fr.host.evaluateFormula({ ...(object && { object }), expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what: `flow ${fr.flow.def.name}.${element}, formula ${formula.name}` });
+    return fr.host.evaluateFormula({ ...(object && { object }), expression: formula.expression, type, formulas: formulasOf(fr.flow.def.formulas), texts, ...(fr.record && { record: fr.record }), ...(fr.prior && { prior: fr.prior }), what });
   };
 }
 
-function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; readsRecord: boolean } {
+function heldTexts(fr: Frame, slots: ReadonlyMap<string, number>): Record<string, string> {
+  return Object.fromEntries([...slots].flatMap(([name, slot]) => {
+    const v = fr.slots[slot]!;
+    return v?.t === 'String' && v.v !== '' ? [[name, v.v]] : [];
+  }));
+}
+
+function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; textSlots: Map<string, number>; readsRecord: boolean } {
   const heads = new Set<string>();
+  const textSlots = new Map<string, number>();
+  const textVariables = new Set([...b.def.variables.values()].filter((v) => v.dataType === 'String' && !v.isCollection).map((v) => v.name.toLowerCase()));
   let readsRecord = false;
   const scan = (expression: string, seen: readonly string[]): void => {
     for (const m of expression.matchAll(MERGE_FIELD)) {
@@ -44,6 +54,7 @@ function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string;
         if (!seen.includes(lower)) scan(other.expression, [...seen, lower]);
       } else if (lower.startsWith('$record')) readsRecord = true;
       else if (path.length && !lower.startsWith('$')) heads.add(lower);
+      else if (textVariables.has(lower)) textSlots.set(lower, b.slotNamed(lower)!);
     }
   };
   scan(formula.expression, [formula.name.toLowerCase()]);
@@ -53,7 +64,7 @@ function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string;
     const slot = el && b.slotNamed(lower);
     return el && object && slot !== undefined ? [{ name: el.name, object, slot }] : [];
   });
-  return { lookups, readsRecord };
+  return { lookups, textSlots, readsRecord };
 }
 
 export const getRecordsNamed = (b: Build, lower: string) => [...b.def.elements.values()].find((e) => e.kind === 'recordLookups' && e.name.toLowerCase() === lower);

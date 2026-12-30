@@ -94,6 +94,11 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
       if (result.fault) return { fault: result.fault.code };
       return Object.fromEntries([...result.outputs].map(([k, v]) => [k, v === null ? null : (v as { v: unknown }).v]));
     },
+    start(inputs: Record<string, Value> = {}): ReadonlyMap<string, Value> {
+      const interview = runner.newInterview(ctx, definitions[0]!.name, mapValue(inputs))!;
+      runner.startInterview(ctx, interview);
+      return interview.outputs!;
+    },
     save(rows: ApexObject[], run: Partial<RecordFlowRun> = {}): RecordFlowFailure[] {
       return runner.runRecordFlows(ctx, { object: widget, phase: 'after', event: 'insert', flows: definitions.map((d) => d.name), rows: rows.map((r) => ({ record: r })), ...run });
     },

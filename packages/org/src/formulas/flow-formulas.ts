@@ -1,4 +1,4 @@
-// Flow formulas: a flow's formula or entry condition written with merge fields (`{!$Record.Amount__c}`), evaluated by the formula engine over a record (docs/explanation/design/data.md). A merge field may also name another formula of the flow (inlined) or read `$Flow.CurrentDate` / `CurrentDateTime`.
+// Flow formulas: a flow's formula or entry condition written with merge fields (`{!$Record.Amount__c}`), evaluated by the formula engine over a record (docs/explanation/design/data.md). A merge field may also name another formula of the flow (inlined), a text the flow holds, or read `$Flow.CurrentDate` / `CurrentDateTime`.
 
 import { findField, MS_PER_DAY, NotImplementedError, sobjectOf, string, type FieldDescribe, type FlowFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
 import { ORGANIZATION_ID, runningTimeZone, type StoredFields } from '../records/index.ts';
@@ -62,6 +62,7 @@ function engineFormula(host: FormulaHost, f: FlowFormula, expression = f.express
       const url = apiUrl(host, path[0]!);
       if (url) return url;
     }
+    if (f.texts?.[lower] !== undefined && !path.length) return `$${lower}.${HELD_TEXT.fields[0]!.name}`;
     if (f.elements?.[lower] && path.length) return `$${lower}.${path.join('.')}`;
     if (lower === '$record' && path.length) return path.join('.');
     if (lower === '$setup' && path.length === 2) return ref;
@@ -96,6 +97,8 @@ const emptyTextSource = (src: FormulaSource): FormulaSource => ({ ...src, stored
 
 const NO_OBJECT: SObjectDescribe = { name: '', fields: [] };
 
+const HELD_TEXT: SObjectDescribe = { name: '', fields: [{ name: 'Text', type: 'string' } as FieldDescribe] };
+
 export function evaluateFlowFormula(host: FormulaHost, f: FlowFormula) {
   const object = f.object ?? NO_OBJECT;
   const read = (r: FlowFormula['prior']) => (f.entry ? emptyTextSource(sourceOf(host, object, r)) : sourceOf(host, object, r));
@@ -103,8 +106,12 @@ export function evaluateFlowFormula(host: FormulaHost, f: FlowFormula) {
   const prior = f.prior ? read(f.prior) : record;
   const formula = engineFormula(host, f);
   const elements = Object.entries(f.elements ?? {});
-  const sources = Object.fromEntries(elements.map(([name, e]) => [`$${name}`, sourceOf(host, e.object, e.record)]));
+  const texts = Object.entries(f.texts ?? {});
+  const sources = Object.fromEntries([
+    ...elements.map(([name, e]) => [`$${name}`, sourceOf(host, e.object, e.record)] as const),
+    ...texts.map(([name, text]) => [`$${name}`, fieldsSource(host, HELD_TEXT, new Map([['text', { name: 'Text', value: string(text) }]]))] as const),
+  ]);
   if (!f.prior && f.entry) sources[NEW_PRIOR] = read(undefined);
-  const objects = [['', object] as const, ...elements.map(([name, e]) => [name, e.object] as const)];
+  const objects = [['', object] as const, ...elements.map(([name, e]) => [name, e.object] as const), ...texts.map(([name]) => [name, HELD_TEXT] as const)];
   return evaluate(host, record, fieldOf(formula, f.type, formula, objects), 0, { prior, isNew: !f.prior, what: f.what, sources, flow: true });
 }

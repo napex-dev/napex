@@ -1,6 +1,6 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
-import { childText, type XmlNode } from '@napex/schema';
+import { childText, childrenNamed, type XmlNode } from '@napex/schema';
 import { Decimal, boolean, decimal, findField, findRelationship, getField, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { compileAutomaticRead } from './automatic-output.ts';
@@ -9,6 +9,8 @@ import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed } from './resources.ts';
 import { dayOf, writeField } from './field-write.ts';
+import { atDeclaredScale, heldByFlow, sameText, withoutText } from './number-text.ts';
+import { isDate, isNumber } from './variable-types.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
   const parts = name.split('.');
@@ -24,6 +26,14 @@ export function flowFieldValue(s: SObjectState, f: FieldDescribe): Value {
   return v === null && f.type === 'boolean' ? boolean(false) : v;
 }
 
+function readsSavedField(b: Build, head: string, name: string): boolean {
+  const saved = head === '$record' ? b.def.start.triggerType === 'RecordAfterSave' : getRecordsNamed(b, head) !== undefined;
+  const writes = (tag: string) => [...b.def.elements.values()].flatMap((el) => childrenNamed(el.node, tag)).some((item) => childText(item, 'assignToReference')?.toLowerCase() === name.toLowerCase());
+  return saved && !writes('assignmentItems') && !writes('outputAssignments') && !writes('outputParameters');
+}
+
+const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (saved && f.type === 'double' ? atDeclaredScale(v, f.scale) : v);
+
 export function compileRead(b: Build, element: string, name: string): Read {
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
@@ -31,13 +41,14 @@ export function compileRead(b: Build, element: string, name: string): Read {
     if (deep && lower === '$record') return compileRelationshipRead(element, name);
     if (deep) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
     if (!field) return (fr) => { const o = recordOf(fr, lower); return o ? ref(o) : null; };
+    const saved = readsSavedField(b, lower, name);
     return (fr) => {
       const o = recordOf(fr, lower);
       if (!o) return null;
       const s = sobjectOf(o)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
-      return flowFieldValue(s, f);
+      return fieldNumber(flowFieldValue(s, f), f, saved);
     };
   }
   if (lower === '$flow') return compileFlowGlobal(element, field);
@@ -60,27 +71,41 @@ export function compileRead(b: Build, element: string, name: string): Read {
     return compileRelationshipRead(element, name, { object, record });
   }
   const formula = !field ? named(b.def.formulas, head) : undefined;
-  if (formula) return compileFormula(b, element, formula);
+  if (formula) {
+    const value = compileFormula(b, element, formula);
+    return formula.dataType === 'Number' ? (fr) => atDeclaredScale(value(fr), formula.scale) : value;
+  }
   const template = !field ? named(b.def.textTemplates, head) : undefined;
   if (template) return compileTemplate(b, element, template, compileRead);
+  const constant = !field ? numberConstant(b, lower) : undefined;
+  if (constant) return () => constant;
   const automatic = field ? compileAutomaticRead(b, head, field) : undefined;
   if (automatic) return automatic;
   const slot = b.slotNamed(lower);
   if (slot === undefined) return (fr) => { throw flowGap(fr, element, `reference to ${name}`); };
   if (!field) return (fr) => fr.slots[slot]!;
+  const saved = readsSavedField(b, lower, name);
   return (fr) => {
     const v = fr.slots[slot]!;
     if (v === null) return null;
     const s = v.t === 'Ref' ? sobjectOf(v.v) : undefined;
     const f = s && findField(s.describe, field);
     if (!s || !f) throw flowGap(fr, element, `field ${field} of ${head}`);
-    return flowFieldValue(s, f);
+    return fieldNumber(flowFieldValue(s, f), f, saved);
   };
 }
 
 function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
   return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
 }
+
+function numberConstant(b: Build, lower: string): Value | undefined {
+  const node = childrenNamed(b.def.node, 'constants').find((c) => childText(c, 'name')?.toLowerCase() === lower);
+  const held = node && childText(node, 'dataType') === 'Number' ? node.children.find((c) => c.name === 'value')?.children[0] : undefined;
+  return held?.name === 'numberValue' ? literalNumber(held.text) : undefined;
+}
+
+const literalNumber = (text: string): Value => heldByFlow(decimal(Decimal.parse(text)), text);
 
 function asNumber(v: Value): Value {
   if (v === null) return v;
@@ -104,9 +129,10 @@ export function compileWrite(b: Build, element: string, name: string): Write {
   }
   const slot = b.slotNamed(lower);
   if (slot !== undefined && !field) {
-    const number = [...b.def.variables.values()].some((x) => x.name.toLowerCase() === lower && x.dataType === 'Number' && !x.isCollection);
-    const date = [...b.def.variables.values()].some((x) => x.name.toLowerCase() === lower && x.dataType === 'Date' && !x.isCollection);
-    return (fr, v) => { fr.slots[slot] = number ? asNumber(v) : date ? dayOf(v) : v; };
+    const variable = [...b.def.variables.values()].find((x) => x.name.toLowerCase() === lower);
+    if (variable && isNumber(variable)) return (fr, v) => { fr.slots[slot] = sameText(v, variable.dataType === 'Number' ? asNumber(v) : v, variable.scale); };
+    if (variable && isDate(variable)) return (fr, v) => { fr.slots[slot] = dayOf(withoutText(v)); };
+    return (fr, v) => { fr.slots[slot] = withoutText(v); };
   }
   if (slot !== undefined && !deep) {
     return (fr, v) => {
@@ -133,7 +159,7 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
       return () => v;
     }
     case 'numberValue': {
-      const v = decimal(Decimal.parse(lit.text));
+      const v = literalNumber(lit.text);
       return () => v;
     }
     case 'elementReference':

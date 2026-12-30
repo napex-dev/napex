@@ -19,6 +19,7 @@ export interface FlowFormula {
   name: string;
   dataType: string;
   expression: string;
+  scale?: number;
 }
 
 export interface FlowTextTemplate {
@@ -106,7 +107,7 @@ export function parseFlowDefinition(xml: XmlNode, name: string): FlowDefinition 
     },
     elements,
     variables: named('variables', (n, nm) => ({ name: nm, dataType: childText(n, 'dataType') ?? '', isCollection: flag(n, 'isCollection'), isInput: flag(n, 'isInput'), isOutput: flag(n, 'isOutput'), ...(n.children.some((c) => c.name === 'value') && { value: n.children.find((c) => c.name === 'value')! }), ...(childText(n, 'objectType') !== undefined && { objectType: childText(n, 'objectType')! }), ...(childText(n, 'scale') !== undefined && { scale: Number(childText(n, 'scale')) }) })),
-    formulas: named('formulas', (n, nm) => ({ name: nm, dataType: childText(n, 'dataType') ?? '', expression: childText(n, 'expression') ?? '' })),
+    formulas: named('formulas', (n, nm) => ({ name: nm, dataType: childText(n, 'dataType') ?? '', expression: childText(n, 'expression') ?? '', ...(childText(n, 'scale') !== undefined && { scale: Number(childText(n, 'scale')) }) })),
     textTemplates: named('textTemplates', (n, nm) => ({ name: nm, text: childText(n, 'text') ?? '', plainText: flag(n, 'isViewedAsPlainText') })),
     node: xml,
   };

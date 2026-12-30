@@ -1,0 +1,69 @@
+// Flow runner: how a flow writes a number as text. The number carries its text from where it came: given by Apex, held by the flow itself, or read at a declared scale. One that came any other way carries none, and so stops a condition that needs it (cases dml/1185, 1188-1190, triggers/072).
+
+import { Decimal, decimal, type Value } from '@napex/apex-model';
+import { setScale } from '@napex/apex-values';
+
+interface Written {
+  text: string;
+  scale: number;
+  declared?: true;
+}
+
+const EXPONENT = /e/i;
+const SMALLEST_HELD = 0.001;
+
+const written = (v: Value): Written | undefined => (v as { written?: Written } | null)?.written;
+
+export const numberText = (v: Value): string | undefined => written(v)?.text;
+
+function writtenAs(v: Value, as: Written | undefined): Value {
+  if (v === null || (!as && !written(v))) return v;
+  const { written: _, ...plain } = v as NonNullable<Value> & { written?: Written };
+  return (as ? { ...plain, written: as } : plain) as Value;
+}
+
+export const withoutText = (v: Value): Value => writtenAs(v, undefined);
+
+const decimalsOf = (text: string): number => text.split('.')[1]?.length ?? 0;
+
+function exactly(v: Value): Decimal | undefined {
+  if (v?.t === 'Decimal') return v.v;
+  if (v?.t === 'Integer' || v?.t === 'Long') return Decimal.fromInt(v.v);
+  return v?.t === 'Double' && Number.isFinite(v.v) ? Decimal.fromDouble(v.v) : undefined;
+}
+
+const sameNumber = (a: Decimal, b: Decimal): boolean => {
+  const [x, y] = Decimal.align(a, b);
+  return x === y;
+};
+
+export function givenByApex(v: Value): Value {
+  const text = v?.t === 'Integer' || v?.t === 'Long' || v?.t === 'Decimal' ? String(v.v) : undefined;
+  return writtenAs(v, text === undefined || EXPONENT.test(text) ? undefined : { text, scale: decimalsOf(text) });
+}
+
+export function heldByFlow(v: Value, literal: string): Value {
+  const n = Number(literal);
+  if (n !== 0 && Math.abs(n) < SMALLEST_HELD) return withoutText(v);
+  const text = Decimal.fromDouble(n).toString().replace(/\.0$/, '');
+  return writtenAs(v, { text, scale: EXPONENT.test(text) ? 0 : decimalsOf(text) });
+}
+
+export function atDeclaredScale(v: Value, scale: number | undefined): Value {
+  const exact = exactly(v);
+  if (!exact || scale === undefined) return withoutText(v);
+  const scaled = setScale(exact, scale, 'HALF_UP');
+  return writtenAs(v, sameNumber(exact, scaled) ? { text: scaled.toString(), scale, declared: true } : undefined);
+}
+
+export function sameText(from: Value, to: Value, scale: number | undefined): Value {
+  const as = written(from);
+  return writtenAs(to, as && (scale === undefined || as.scale <= scale) ? as : undefined);
+}
+
+export function sum(before: Value, after: Value, scale: number | undefined): Value | undefined {
+  if (before?.t !== 'Decimal' || after?.t !== 'Decimal' || !written(before) || !written(after)?.declared) return undefined;
+  const [a, b, most] = Decimal.align(before.v, after.v);
+  const total = atDeclaredScale(decimal(new Decimal(a + b, most)), scale);
+  return written(after)!.scale === scale && written(total) ? total : undefined;
+}

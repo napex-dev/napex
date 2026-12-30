@@ -2,6 +2,7 @@
 
 import { MS_PER_DAY, dateValue, fieldValue, setField, temporalOf, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { offsetAt } from '@napex/apex-values';
+import { withoutText } from './number-text.ts';
 
 export function dayOf(v: Value, zone?: string): Value {
   const t = temporalOf(v);
@@ -10,5 +11,5 @@ export function dayOf(v: Value, zone?: string): Value {
 }
 
 export function writeField(s: SObjectState, f: FieldDescribe, v: Value): void {
-  setField(s, f, fieldValue(s.describe, f, f.type === 'date' ? dayOf(v) : v));
+  setField(s, f, fieldValue(s.describe, f, f.type === 'date' ? dayOf(v) : withoutText(v)));
 }

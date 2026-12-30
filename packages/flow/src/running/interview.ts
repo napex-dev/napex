@@ -2,13 +2,12 @@
 
 import type { FlowDefinition, FlowVariable } from '@napex/schema';
 import { ApexException, NotImplementedError, defineNativeClasses, isId, string, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
-import { itemsOf } from '../resources/collections.ts';
+import { givenByApex } from '../resources/number-text.ts';
+import { isNumber } from '../resources/variable-types.ts';
 import { compiledFlow, type Flows } from './compile.ts';
 import { unhandledFault } from './fault.ts';
 import { declaredOutputs, interviewFrame, outputsOf } from './frame.ts';
-import type { Frame } from './compiled.ts';
 import type { FlowHost } from './host.ts';
-import { isNumber } from './variable-start.ts';
 import { advance } from './scheduler.ts';
 
 function inputsOf(host: FlowHost, map: Value): Map<string, Value> {
@@ -35,44 +34,24 @@ function refuseStart(def: FlowDefinition, host: FlowHost): void {
   throw new NotImplementedError(`flow ${def.name}: Flow.Interview of the process type ${def.processType}`, host.loc);
 }
 
-const SPACE_AROUND = /^[ \t\n]+|[ \t\n]+$/g;
+const EDGES = /^[\0- ]+|[\0- ]+$/g;
 
-function trimmedInputs(def: FlowDefinition, host: FlowHost, inputs: ReadonlyMap<string, Value>): Map<string, Value> {
-  const texts = new Map([...def.variables.values()].filter((v) => v.isInput && v.dataType === 'String').map((v) => [v.name.toLowerCase(), v]));
-  return new Map([...inputs].map(([name, value]) => {
-    const unrecorded = (what: string) => new NotImplementedError(`flow ${def.name}: Flow.Interview with ${what} in the input ${texts.get(name)!.name}`, host.loc);
-    if (!texts.has(name)) return [name, value];
-    if (itemsOf(value).some(isPadded)) throw unrecorded('a text collection that holds spaces around a text');
-    if (value?.t !== 'String' || !isPadded(value)) return [name, value];
-    const text = value.v.replace(SPACE_AROUND, '');
-    if (text !== text.trim()) throw unrecorded('white space other than spaces, tabs and line feeds around a text');
-    return [name, string(text)];
-  }));
+function takenByInterview(v: FlowVariable, value: Value): Value {
+  if (isNumber(v)) return givenByApex(value);
+  return v.dataType === 'String' && value?.t === 'String' && !value.id ? string(value.v.replace(EDGES, '')) : value;
 }
 
-const isPadded = (v: Value): boolean => v?.t === 'String' && v.v !== v.v.trim();
-
-const UNRECORDED_FROM = 1e7;
-
-function writtenNumber(v: Value): string | undefined {
-  if (v?.t !== 'Integer' && v?.t !== 'Decimal') return undefined;
-  const text = String(v.v);
-  return Math.abs(Number(text)) < UNRECORDED_FROM && !/e/i.test(text) ? text : undefined;
-}
-
-function givenNumbers(frame: Frame, inputs: ReadonlyMap<string, Value>): Frame['givenNumbers'] {
-  return new Map([...frame.flow.def.variables.values()].flatMap((v, i) => {
-    const written = v.isInput && isNumber(v) ? writtenNumber(inputs.get(v.name.toLowerCase()) ?? null) : undefined;
-    return written === undefined ? [] : [[i, { held: frame.slots[i]!, written }] as const];
+function interviewInputs(def: FlowDefinition, inputs: ReadonlyMap<string, Value>): Map<string, Value> {
+  return new Map([...def.variables.values()].flatMap((v) => {
+    const name = v.name.toLowerCase();
+    return v.isInput && inputs.has(name) ? [[name, takenByInterview(v, inputs.get(name)!)] as const] : [];
   }));
 }
 
 export function startInterview(flows: Flows, host: FlowHost, interview: InterviewState): void {
   const def = flows.get(interview.flow.toLowerCase())!;
   refuseStart(def, host);
-  const inputs = trimmedInputs(def, host, interview.inputs);
-  const frame = interviewFrame(host, compiledFlow(flows, def), inputs);
-  frame.givenNumbers = givenNumbers(frame, inputs);
+  const frame = interviewFrame(host, compiledFlow(flows, def), interviewInputs(def, interview.inputs));
   try {
     const [failure] = advance([frame], frame.flow);
     if (failure) throw host.runningTest() ? new ApexException('System.FlowException', failure.fault.unhandled) : unhandledFault();
@@ -87,11 +66,7 @@ export function invokeFlow(flows: Flows, host: FlowHost, name: string, inputs: V
   const def = flows.get(name.toLowerCase())!;
   if (def.processType !== undefined && def.processType !== 'AutoLaunchedFlow') throw new NotImplementedError(`flow ${def.name}: Invocable.Action of the process type ${def.processType}`, host.loc);
   const refused = refusedInput(def, interview.inputs);
-  if (refused) return { fault: refused };
-  for (const v of def.variables.values()) {
-    const value = v.isInput && v.dataType === 'String' ? (interview.inputs.get(v.name.toLowerCase()) ?? null) : null;
-    if ([value, ...itemsOf(value)].some(isPadded)) throw new NotImplementedError(`flow ${def.name}: Invocable.Action with spaces around a text in the input ${v.name}`, host.loc);
-  }
+  if (refused) return { fault: { ...refused, beforeStart: true } };
   const frame = interviewFrame(host, compiledFlow(flows, def), interview.inputs);
   const [failure] = advance([frame], frame.flow);
   if (!failure) return { outputs: declaredOutputs(frame) };
@@ -100,11 +75,13 @@ export function invokeFlow(flows: Flows, host: FlowHost, name: string, inputs: V
   return { fault: { code: failure.fault.code, message: failure.fault.unhandled } };
 }
 
+const LISTS_REFUSED: ReadonlySet<string> = new Set(['Id', 'String']);
+
 function refusedInput(def: FlowDefinition, inputs: ReadonlyMap<string, Value>): { code: string; message: string } | undefined {
   for (const v of def.variables.values()) {
     if (!v.isInput || v.dataType !== 'String') continue;
     const value = inputs.get(v.name.toLowerCase());
-    const given = !v.isCollection ? isId(value ?? null) && 'ID' : value?.t === 'Ref' && value.v.type.args[0]?.name === 'Id' && 'ScalarList';
+    const given = !v.isCollection ? isId(value ?? null) && 'ID' : value?.t === 'Ref' && LISTS_REFUSED.has(value.v.type.args[0]?.name ?? '') && 'ScalarList';
     if (given) return { code: 'INVALID_INPUT', message: `The input parameter "${v.name}" can't accept values of type ${given}.` };
   }
   return undefined;

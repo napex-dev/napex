@@ -21,7 +21,7 @@ These stop the test with `not implemented`:
 - Fuzzy matching in duplicate rules, and rules that match another object.
 - Teams, territories and external users in [record sharing](permissions.md#what-raises-a-gap).
 - Multi-currency orgs.
-- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform, adding to a number, and Starts With, Ends With and In as a filter of Get Records. Decisions and entry conditions do have these operators where the org does.
+- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform, most sums, and Starts With, Ends With and In as a filter of Get Records. In entry conditions these three run only with a literal text, and only on some field types: In and Not In stop on a number, checkbox, multi-select or lookup field.
 - Some [SOQL clauses and functions](https://napex.dev/features#soql-and-sosl), such as `FIELDS(ALL)`, `INCLUDES` and `CALENDAR_MONTH`.
 
 > [!NOTE]

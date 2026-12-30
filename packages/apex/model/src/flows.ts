@@ -20,6 +20,7 @@ export interface FlowFormula {
   prior?: ApexObject;
   entry?: boolean;
   formulas?: Readonly<Record<string, string>>;
+  texts?: Readonly<Record<string, string>>;
   what: string;
 }
 
@@ -53,7 +54,7 @@ export interface RecordFlowFailure {
   errors: RecordFlowError[];
 }
 
-export type FlowInvocation = { outputs: ReadonlyMap<string, Value>; fault?: undefined } | { fault: { code: string; message: string }; outputs?: undefined };
+export type FlowInvocation = { outputs: ReadonlyMap<string, Value>; fault?: undefined } | { fault: { code: string; message: string; beforeStart?: true }; outputs?: undefined };
 
 export interface InvocableParam {
   name: string;

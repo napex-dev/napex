@@ -1,5 +1,5 @@
 // Loops and the caller's records (#250, #251, #252).
-import { ask, assign, child, item, list, rec, ref, start, v } from '../ask.ts';
+import { ask, assign, child, cond, item, list, rec, ref, start, v } from '../ask.ts';
 import { go, left, loopOver, three } from '../fixtures.ts';
 
 const callers = "Account one = new Account(Name = 'a'); List<Account> rows = new List<Account>{one, new Account(Name = 'b')};";
@@ -38,4 +38,38 @@ const kid = child(251, 'Kid', [rec('vOne', 'Contact'), rec('vRows', 'Contact', {
 ask(251, 'In_subflow', [...made, start('K'), { subflows: [{ name: 'K', flowName: kid, inputAssignments: [{ name: 'vOne', value: ref('vOne') }, { name: 'vRows', value: ref('vRows') }], outputAssignments: [{ name: 'vOne', assignToReference: 'vOne' }, { name: 'vRows', assignToReference: 'vRows' }] }] }], handed(''));
 ask(251, 'Fails', [...made, start('A'), { recordCreates: [{ ...create('A', 'vRows'), faultConnector: 'Fault' }] }, assign('Fault', [item('vMsg', ref('$Flow.FaultMessage'))])], {
   oneBad: "Contact one = new Contact(LastName = 'one'); List<Contact> rows = new List<Contact>{new Contact(LastName = 'a'), new Contact()}; Hq_T.go(F, new Map<String, Object>{'vRows' => rows}, 'vRows,vMsg'); " + ids + " Hq_T.say('saved ' + [SELECT COUNT() FROM Contact]);",
+});
+const over = (collectionReference: string, name: string, next: string, more = {}) => ({ loops: [{ name, collectionReference, iterationOrder: 'Asc', nextValueConnector: next, ...more }] });
+const names = "String s = ''; for (SObject x : rows) s += x.get('LastName') + '/' + x.get('Title') + ' '; Hq_T.say('caller ' + s);";
+const leads = "List<Lead> rows = new List<Lead>{new Lead(LastName = 'u', Company = 'c', NumberOfEmployees = 5), new Lead(LastName = 'w', Company = 'c')};";
+const people = "List<Contact> rows = new List<Contact>{new Contact(LastName = 'm', Title = 't1'), new Contact(LastName = 'n', Title = 't2')};";
+ask(250, 'Prove_count', [rec('vRows', 'Lead', { isCollection: true }), v('vOut', 'String'), rec('vNew', 'Lead', { isCollection: true }), start('L'), over('vRows', 'L', 'In'), assign('In', [item('L.NumberOfEmployees', 2, 'Add'), item('L.NumberOfEmployees', 3, 'Add'), item('vNew', ref('L'), 'AddAtStart'), item('L.Company', 'gone')], 'L')], {
+  two: `${leads} Flow.Interview iv = Hq_T.go(F, new Map<String, Object>{'vRows' => rows}, 'vRows,vNew'); Hq_T.say('caller ' + Hq_T.show(rows)); List<Lead> back = (List<Lead>) iv.getVariableValue('vRows'); back.add(new Lead(LastName = 'x')); back[1].Company = 'apex'; Hq_T.say(rows.size() + ' ' + rows[1].Company);`,
+});
+const marker = child(250, 'Marker', [rec('vRec', 'Contact'), v('vOut', 'String'), start('A'), assign('A', [item('vRec.Title', 'child'), item('vOut', ref('vRec.Title'))])]);
+ask(250, 'Prove_handed_on', [rec('vRows', 'Contact', { isCollection: true }), v('vOut', 'String'), rec('vKept', 'Contact'), start('L'), over('vRows', 'L', 'In'), assign('In', [item('L.Title', 'first')], 'K'), { subflows: [{ name: 'K', flowName: marker, inputAssignments: [{ name: 'vRec', value: ref('L') }], connector: 'After' }] }, assign('After', [item('vOut', ref('L.Title'), 'Add'), item('vKept', ref('L')), item('L.Title', 'second'), item('vOut', ref('vKept.Title'), 'Add'), item('vOut', ref('L.Title'), 'Add')], 'L')], {
+  two: `${people} Hq_T.go(F, new Map<String, Object>{'vRows' => rows}, 'vRows,vKept,vOut'); ${names}`,
+});
+ask(250, 'Prove_own_list', [rec('vRows', 'Contact', { isCollection: true }), rec('vNew', 'Contact', { isCollection: true }), v('vOut', 'String'), start('A'), assign('A', [item('vNew', ref('vRows'), 'Add')], 'L'), over('vNew', 'L', 'In', { noMoreValuesConnector: 'M' }), assign('In', [item('L.Title', 'own')], 'L'), over('vNew', 'M', 'Say'), assign('Say', [item('vOut', ref('M.Title'), 'Add')], 'M')], {
+  two: `${people} Hq_T.go(F, new Map<String, Object>{'vRows' => rows}, 'vRows,vNew,vOut'); ${names}`,
+});
+const cases = "Account p = new Account(Name = 'par'); insert p; List<Case> rows = new List<Case>{new Case(Subject = 's1', AccountId = p.Id), new Case(Subject = 's2', AccountId = p.Id)};";
+ask(250, 'Prove_parent', [rec('vRows', 'Case', { isCollection: true }), v('vOut', 'String'), start('L'), over('vRows', 'L', 'In', { noMoreValuesConnector: 'M' }), assign('In', [item('L.Subject', 'new'), item('vOut', ref('L.Account.Name'), 'Add'), item('vOut', ref('L.Subject'), 'Add')], 'L'), over('vRows', 'M', 'Say'), assign('Say', [item('vOut', ref('M.Account.Name'), 'Add'), item('vOut', ref('M.Subject'), 'Add')], 'M')], {
+  two: `${cases} Hq_T.go(F, new Map<String, Object>{'vRows' => rows}, 'vOut'); Hq_T.say('caller ' + rows[0].Subject + rows[1].Subject);`,
+});
+const contactsFound = { recordLookups: [{ name: 'G', object: 'Contact', getFirstRecordOnly: false, storeOutputAutomatically: true, filterLogic: 'and', filters: [{ field: 'Department', operator: 'EqualTo', value: 'hunt' }], sortField: 'LastName', sortOrder: 'Asc', connector: 'L' }] };
+const seeded = "insert new List<Contact>{new Contact(LastName = 'm', Title = 't1', Department = 'hunt'), new Contact(LastName = 'n', Title = 't2', Department = 'hunt')};";
+const stored250 = "for (Contact k : [SELECT LastName, Title, Description FROM Contact ORDER BY LastName]) Hq_T.say(k.LastName + ' ' + k.Title + ' ' + k.Description);";
+ask(250, 'Prove_update_item', [v('vOut', 'String'), start('G'), contactsFound, over('G', 'L', 'In', { noMoreValuesConnector: 'All' }), assign('In', [item('L.Title', 'one')], 'U'), { recordUpdates: [{ name: 'U', inputReference: 'L', connector: 'L' }] }, assign('All', [item('vOut', 'done')], 'M'), over('G', 'M', 'Say'), assign('Say', [item('vOut', ref('M.Title'), 'Add')], 'M')], { two: go('', 'vOut', seeded, stored250) });
+ask(250, 'Prove_update_item_then_list', [start('G'), contactsFound, over('G', 'L', 'In', { noMoreValuesConnector: 'All' }), assign('In', [item('L.Title', 'one')], 'U'), { recordUpdates: [{ name: 'U', inputReference: 'L', connector: 'L' }] }, { recordUpdates: [{ name: 'All', inputReference: 'G' }] }], { two: go('', '', seeded, stored250) });
+const current = [rec('vRows', 'Contact', { isCollection: true }), rec('vCur', 'Contact'), v('vOut', 'String')];
+const named = { assignNextValueToReference: 'vCur' };
+const handedOver = (more = '') => ({ two: `${people} Flow.Interview iv = Hq_T.go(F, new Map<String, Object>{'vRows' => rows${more}}, 'vCur,vOut'); Hq_T.say('first ' + (iv.getVariableValue('vCur') === rows[0])); ${names}` });
+ask(250, 'Prove_var_write', [...current, start('L'), over('vRows', 'L', 'In', named), assign('In', [item('vOut', ref('vCur.Title'), 'Add'), item('vCur.Title', 'w'), item('vOut', ref('vCur.Title'), 'Add')], 'L')], handedOver());
+ask(250, 'Prove_var_first_written', [...current, start('L'), over('vRows', 'L', 'D', named), { decisions: [{ name: 'D', defaultConnectorLabel: 'no', defaultConnector: 'L', rules: [{ name: 'R', conditionLogic: 'and', conditions: [cond('vCur.LastName', 'EqualTo', 'm')], connector: 'In' }] }] }, assign('In', [item('vCur.Title', 'w')], 'L')], handedOver());
+ask(250, 'Prove_var_left_early', [...current, start('L'), over('vRows', 'L', 'In', named), assign('In', [item('vOut', ref('vCur.Title'), 'Add')], 'End'), assign('End', [item('vOut', '.', 'Add')])], handedOver());
+ask(250, 'Prove_var_and_name', [...current, start('L'), over('vRows', 'L', 'In', named), assign('In', [item('vCur.Title', 'w'), item('vOut', ref('L.Title'), 'Add')], 'L')], handedOver());
+ask(250, 'Prove_var_given', [...current, start('L'), over('vRows', 'L', 'In', named), assign('In', [item('vOut', ref('vCur.Title'), 'Add')], 'L')], handedOver(", 'vCur' => new Contact(LastName = 'z')"));
+ask(250, 'Prove_types', [rec('vRows', 'Contact', { isCollection: true }), v('vOut', 'String'), start('L'), over('vRows', 'L', 'In'), assign('In', [item('L.Title', 'seen')], 'L')], {
+  untyped: "List<SObject> rows = new List<SObject>{new Contact(LastName = 'm')}; Flow.Interview iv = Hq_T.go(F, new Map<String, Object>{'vRows' => rows}, ''); Object back = iv.getVariableValue('vRows'); Hq_T.say('same ' + (back === rows)); List<SObject> got = (List<SObject>) back; try { got.add(new Account()); Hq_T.say('added ' + got.size()); } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); } Hq_T.say('caller ' + rows.size() + ' ' + rows[0].get('Title'));",
 });

@@ -10,7 +10,7 @@ import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, elementNamed, getRecordsNamed, isNumberFormula, named } from './resources.ts';
-import { withCopy } from './collections.ts';
+import { copyToCollect, withCopy } from './collections.ts';
 import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
 import { doubleForm, heldForm } from './number-scale.ts';
@@ -233,6 +233,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
     const found = foundRecordObject(b, head);
+    const loopItem = elementNamed(b, head)?.kind === 'loops';
     return (fr, v, origin) => {
       const at = { frame: fr, element, origin };
       const held = fr.slots[slot]!;
@@ -241,10 +242,10 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
       const describe = s?.describe ?? (started ? fr.host.sobject(started) : undefined);
       const f = describe && findField(describe, field!);
       if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
-      if (s && !object) return writeField(at, s, f, v);
-      const own = held?.t === 'Ref' ? withCopy(held.v) : newSObject(describe);
-      writeField(at, sobjectOf(own)!, f, v);
-      fr.slots[slot] = ref(own);
+      if (s && !object && !loopItem) return writeField(at, s, f, v);
+      const own = held?.t !== 'Ref' ? ref(newSObject(describe)) : loopItem ? copyToCollect(held) : ref(withCopy(held.v));
+      writeField(at, sobjectOf((own as { v: ApexObject }).v)!, f, v);
+      fr.slots[slot] = own;
     };
   }
   return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };

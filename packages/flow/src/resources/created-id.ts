@@ -4,6 +4,7 @@ import { childText, type FlowElement } from '@napex/schema';
 import { ApexException, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
+import { elementNamed } from './names.ts';
 
 export const NOT_CREATED: Value = { t: 'Boolean', v: false };
 
@@ -13,8 +14,8 @@ export const storesCreatedId = (el: FlowElement): boolean =>
 export const publishesEvent = (el: FlowElement): boolean => /__e$/i.test(childText(el.node, 'object') ?? '');
 
 function creatorNamed(b: Build, name: string): FlowElement | undefined {
-  const lower = name.toLowerCase();
-  return [...b.def.elements.values()].find((el) => el.name.toLowerCase() === lower && storesCreatedId(el));
+  const el = elementNamed(b, name);
+  return el && storesCreatedId(el) ? el : undefined;
 }
 
 export function compileCreatedId(b: Build, element: string, name: string): Read | undefined {

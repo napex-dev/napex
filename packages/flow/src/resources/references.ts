@@ -1,7 +1,7 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { ApexException, Decimal, boolean, dateValue, datetimeValue, decimal, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { ApexException, boolean, dateValue, datetimeValue, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { automaticOutput, compileAutomaticRead, compileTemplateOutput } from './automatic-output.ts';
@@ -9,13 +9,14 @@ import { compileCreatedId } from './created-id.ts';
 import { compileFlowGlobal, compileLabel, compileUser, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compilePriorRelationshipRead, compileRelationshipRead, compileTemplate, elementNamed, getRecordsNamed, isNumberFormula, named } from './resources.ts';
+import { compileFormula, compilePriorRelationshipRead, compileRelationshipRead, compileTemplate, getRecordsNamed, isNumberFormula, named } from './resources.ts';
 import { copyToCollect, withCopy } from './collections.ts';
 import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
-import { doubleForm, heldForm } from './number-scale.ts';
-import { atDeclaredScale, heldByFlow, sameText, savedField, withoutText } from './number-text.ts';
+import { heldForm } from './number-scale.ts';
+import { atDeclaredScale, sameText, savedField, withoutText, literalNumber } from './number-text.ts';
 import { isDate, isNumber } from './variable-types.ts';
+import { elementNamed, storesFirstRecord } from './names.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
   const parts = name.split('.');
@@ -132,9 +133,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
     };
   }
   if (deep) {
-    const el = getRecordsNamed(b, lower);
-    const one = el && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
-    const object = one ? childText(el.node, 'object') : undefined;
+    const object = foundRecordObject(b, head);
     const slot = object ? b.slotNamed(lower) : undefined;
     if (!object || slot === undefined) return b.gap(element, `a relationship of ${head} (${name})`);
     const lookup = name.split('.')[1]!.split(':')[0]!;
@@ -199,48 +198,13 @@ const RECORD_WRITING: ReadonlySet<string> = new Set(['RecordBeforeSave', 'Record
 
 function foundRecordObject(b: Build, name: string): string | undefined {
   const el = elementNamed(b, name);
-  const one = el?.kind === 'recordLookups' && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
-  return one ? childText(el.node, 'object') : undefined;
+  return el && storesFirstRecord(el) ? childText(el.node, 'object') : undefined;
 }
 
 export function recordVariable(b: Build, name: string): string | undefined {
   const variable = named(b.def.variables, name);
   return variable?.isCollection ? undefined : variable?.objectType;
 }
-
-function constantLiteral(b: Build, lower: string, dataType: string): XmlNode | undefined {
-  const node = childrenNamed(b.def.node, 'constants').find((c) => childText(c, 'name')?.toLowerCase() === lower);
-  return node && childText(node, 'dataType') === dataType ? node.children.find((c) => c.name === 'value')?.children[0] : undefined;
-}
-
-function textConstant(b: Build, node: XmlNode | undefined): string | undefined {
-  const lit = node?.children[0];
-  const held = lit?.name === 'elementReference' ? constantLiteral(b, lit.text.toLowerCase(), 'String') : undefined;
-  return held?.name === 'stringValue' ? held.text : undefined;
-}
-
-export const isEmptyConstant = (b: Build, node: XmlNode | undefined): boolean => textConstant(b, node) === '';
-
-export function compileTextConstant(b: Build, node: XmlNode | undefined): Read | undefined {
-  const text = textConstant(b, node);
-  if (text === undefined) return undefined;
-  const v = text === '' ? null : string(text);
-  return () => v;
-}
-
-export function compileActionInput(b: Build, element: string, node: XmlNode | undefined): Read {
-  const text = textConstant(b, node);
-  if (text === undefined) return compileValue(b, element, node);
-  const v = string(text);
-  return () => v;
-}
-
-function numberConstant(b: Build, lower: string): Value | undefined {
-  const held = constantLiteral(b, lower, 'Number');
-  return held?.name === 'numberValue' ? literalNumber(held.text) : undefined;
-}
-
-const literalNumber = (text: string): Value => heldByFlow(decimal(doubleForm(Decimal.parse(text))), text);
 
 export function compileWrite(b: Build, element: string, name: string, startsRecord: ReadonlySet<string> = NONE): Write {
   const { head, field, deep } = pathOf(name);
@@ -315,11 +279,4 @@ export function compileWrittenValue(b: Build, element: string, node: XmlNode | u
   if (days === undefined && ms === undefined) return compileValue(b, element, node);
   const v = days === undefined ? datetimeValue(ms!) : dateValue(days);
   return () => v;
-}
-
-export function compileComparedValue(b: Build, element: string, node: XmlNode | undefined): Read {
-  const lit = node?.children[0];
-  const lower = lit?.name === 'elementReference' ? lit.text.toLowerCase() : undefined;
-  const constant = lower === undefined ? undefined : numberConstant(b, lower);
-  return constant ? () => constant : compileValue(b, element, node);
 }

@@ -11,7 +11,8 @@ import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.
 import { flowGap, gapElement } from '../running/gap.ts';
 import { hasRecordedScale } from '../resources/number-scale.ts';
 import { withoutText } from '../resources/number-text.ts';
-import { compileActionInput, compileWrite, isEmptyConstant } from '../resources/references.ts';
+import { compileActionInput, isEmptyConstant } from '../resources/constants.ts';
+import { compileWrite } from '../resources/references.ts';
 
 type Request = Map<string, Value>;
 

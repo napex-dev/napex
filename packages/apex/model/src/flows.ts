@@ -15,6 +15,11 @@ const FORMULA_GLOBALS: ReadonlySet<string> = new Set(['$record', '$record__prior
 
 export const isGivenToFormula = (ref: string, entry: boolean): boolean => FORMULA_GLOBALS.has(ref.split('.')[0]!.toLowerCase()) || (!entry && FORMULA_GLOBALS.has(ref.toLowerCase()));
 
+export function addressKind(entry: string): 'address' | 'wrong' | 'unrecorded' {
+  if (!entry.includes('@') || entry.includes(';')) return 'wrong';
+  return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(entry) ? 'address' : 'unrecorded';
+}
+
 export interface FlowFormula {
   object?: SObjectDescribe;
   expression: string;

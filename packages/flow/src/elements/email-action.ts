@@ -1,11 +1,12 @@
 // Flow runner: the email actions, Send Email (`emailSimple`) and Email Alert (`emailAlert`), whose alert and template come from source (spec #52, #119).
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
-import { ApexException, boolean, string, type LoggedEmail, type Value } from '@napex/apex-model';
+import { ApexException, addressKind, boolean, string, type LoggedEmail, type Value } from '@napex/apex-model';
 import type { Build, Element, Frame, Read, Step } from '../running/compiled.ts';
 import { faultPath, refusal } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileActionInput, compileTextConstant, compileValue } from '../resources/references.ts';
+import { compileActionInput, compileTextConstant } from '../resources/constants.ts';
+import { compileValue } from '../resources/references.ts';
 import { COPIES, NO_TEXT, bccAlone, idOf, isBlank, isTrue, listedIn, noAddress, otherSender, templateWithoutUse, textOf, unbuiltInputs, unbuiltLogging, unbuiltOfDefinition, unbuiltTemplated, unbuiltWritten, type SendInputs, type Unbuilt } from './email-unbuilt.ts';
 
 function compileInput(b: Build, element: string, p: XmlNode): Input {
@@ -97,10 +98,9 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
   };
   const wrongCopy = (fr: Frame): boolean => {
     const entries = COPIES.flatMap((name) => listedIn(named(fr, name)));
-    const wrong = entries.filter((entry) => !entry.includes('@') || entry.includes(';'));
-    const unrecorded = entries.find((entry) => !wrong.includes(entry) && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(entry));
+    const unrecorded = entries.find((entry) => addressKind(entry) === 'unrecorded');
     if (unrecorded !== undefined) throw flowGap(fr, el.name, `Send Email with the CC or BCC address ${unrecorded}`);
-    return wrong.length > 0;
+    return entries.some((entry) => addressKind(entry) === 'wrong');
   };
   const orgWideRefused = (fr: Frame): boolean => {
     const address = named(fr, 'senderAddress');

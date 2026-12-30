@@ -6,7 +6,8 @@ import type { Build, Frame } from '../../running/compiled.ts';
 import { flowGap } from '../../running/gap.ts';
 import { originOf } from '../../resources/converted-text.ts';
 import { writeSavedField } from '../../resources/field-write.ts';
-import { compileTextConstant, compileValue, compileWrittenValue } from '../../resources/references.ts';
+import { compileTextConstant } from '../../resources/constants.ts';
+import { compileValue, compileWrittenValue } from '../../resources/references.ts';
 
 const DATES = new Set(['dateValue', 'dateTimeValue']);
 const OF_ITS_OWN_TYPE = new Set(['stringValue', 'elementReference']);

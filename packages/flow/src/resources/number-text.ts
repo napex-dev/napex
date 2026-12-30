@@ -1,7 +1,8 @@
 // Flow runner: how a flow writes a number as text. The number carries its text from where it came: given by Apex, held by the flow itself, or read at a declared scale. One that came any other way carries none, and so stops a condition that needs it (cases dml/1215, 1218-1220, triggers/072). The text of a sum and of a large default is recorded only where it is held, so a copy carries none.
 
-import { Decimal, type Value } from '@napex/apex-model';
+import { Decimal, decimal, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';
+import { doubleForm } from './number-scale.ts';
 
 interface Written {
   text: string;
@@ -78,3 +79,5 @@ export function sumText(before: Value, after: Value, total: Value, scale: number
   const [held, added] = [written(before), written(after)];
   return held && !held.stays && added?.savedField && added.scale === scale ? notInACopy(atDeclaredScale(total, scale)) : withoutText(total);
 }
+
+export const literalNumber = (text: string): Value => heldByFlow(decimal(doubleForm(Decimal.parse(text))), text);

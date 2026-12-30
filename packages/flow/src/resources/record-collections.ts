@@ -1,6 +1,6 @@
 // Flow runner: what an assignment does to a record collection: Add and Add at Start put copies of records into a new list, Count counts its items (flow questions of #179).
 
-import { childText, type XmlNode } from '@napex/schema';
+import type { XmlNode } from '@napex/schema';
 import { decimal, Decimal, sobjectOf, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
@@ -8,8 +8,9 @@ import { automaticOutput, calledSlot } from './automatic-output.ts';
 import { copyToCollect, isCollection, itemsOf } from './collections.ts';
 import { doubleForm } from './number-scale.ts';
 import { compileRead, compileWrite } from './references.ts';
-import { elementNamed, named } from './resources.ts';
+import { named } from './resources.ts';
 import { isText } from './variable-types.ts';
+import { elementNamed, storesFirstRecord, storesFound } from './names.ts';
 
 type Item = (fr: Frame) => void;
 
@@ -24,8 +25,8 @@ function sourceOf(b: Build, node: XmlNode | undefined): Source | undefined {
   if (variable) return variable.objectType ? { holds: variable.isCollection ? 'records' : 'record' } : undefined;
   const el = elementNamed(b, value.text);
   if (el?.kind === 'loops') return { holds: 'record' };
-  if (el?.kind !== 'recordLookups' || childText(el.node, 'storeOutputAutomatically') !== 'true') return undefined;
-  return { holds: childText(el.node, 'getFirstRecordOnly') === 'true' ? 'record' : 'records' };
+  if (!el || !storesFound(el)) return undefined;
+  return { holds: storesFirstRecord(el) ? 'record' : 'records' };
 }
 
 const isRecord = (v: Value): boolean => v?.t === 'Ref' && !!sobjectOf(v.v);

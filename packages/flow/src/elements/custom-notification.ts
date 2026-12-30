@@ -6,7 +6,7 @@ import type { Build, Element, Frame } from '../running/compiled.ts';
 import { faultPath, refusal, refusedFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { isCollection, itemsOf } from '../resources/collections.ts';
-import { compileActionInput } from '../resources/references.ts';
+import { compileActionInput } from '../resources/constants.ts';
 
 const INPUTS = ['customNotifTypeId', 'recipientIds', 'title', 'body', 'targetId'];
 

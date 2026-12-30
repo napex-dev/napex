@@ -1,11 +1,5 @@
 {
   "open": {
-    "Row_Add/filled": "gap",
-    "Row_Add/emptyList": "gap",
-    "Row_Add/nothing": "gap",
-    "Row_AddAtStart/filled": "gap",
-    "Row_AddAtStart/emptyList": "gap",
-    "Row_AddAtStart/nothing": "gap",
     "Row_RemoveFirst/filled": "gap",
     "Row_RemoveFirst/emptyList": "gap",
     "Row_RemoveFirst/nothing": "gap",
@@ -18,19 +12,12 @@
     "Row_RemoveAfterFirst/filled": "gap",
     "Row_RemoveAfterFirst/emptyList": "gap",
     "Row_RemoveAfterFirst/nothing": "gap",
-    "Rows_Add/filled": "gap",
-    "Rows_Add/emptyList": "gap",
-    "Rows_Add/nothing": "gap",
-    "Rows_AddAtStart/filled": "gap",
-    "Rows_AddAtStart/emptyList": "gap",
-    "Rows_AddAtStart/nothing": "gap",
     "Rows_RemoveAll/filled": "gap",
     "Rows_RemoveAll/emptyList": "gap",
     "Rows_RemoveAll/nothing": "gap",
     "Rows_RemoveUncommon/filled": "gap",
     "Rows_RemoveUncommon/emptyList": "gap",
     "Rows_RemoveUncommon/nothing": "gap",
-    "Rows_Assign/nothing": "differs",
     "Text_AddAtStart/there": "gap",
     "Text_AddAtStart/otherCase": "gap",
     "Text_AddAtStart/absent": "gap",
@@ -56,73 +43,35 @@
     "Text_RemoveAfterFirst/absent": "gap",
     "Text_RemoveAfterFirst/nothing": "gap",
     "Text_RemoveAfterFirst/noList": "gap",
-    "AssignCount/filled": "gap",
-    "AssignCount/emptyList": "gap",
-    "AssignCount/nothing": "gap",
-    "Twice_then_change/filled": "gap",
-    "Twice_then_change/emptyList": "gap",
-    "Twice_then_change/nothing": "gap",
-    "Change_then_add_again/filled": "gap",
-    "Change_then_add_again/emptyList": "gap",
-    "Change_then_add_again/nothing": "gap",
-    "Add_itself/filled": "gap",
-    "Add_itself/emptyList": "gap",
-    "Add_itself/nothing": "gap",
-    "Caller_list/kept": "gap",
-    "Loop_Item/two": "gap",
-    "Loop_Item/same": "gap",
-    "Loop_Item_change/two": "gap",
-    "Loop_Item_change/same": "gap",
-    "Loop_Item_twice/two": "gap",
-    "Loop_Item_twice/same": "gap",
-    "Loop_Item_change_between/two": "gap",
-    "Loop_Item_change_between/same": "gap",
-    "Loop_Item_start/two": "gap",
-    "Loop_Item_start/same": "gap",
-    "Found_one_add/found": "gap",
-    "Found_one_add/one": "gap",
-    "Found_one_add/none": "gap",
-    "Found_one_add/noneNoList": "gap",
-    "Found_one_twice/found": "gap",
-    "Found_one_twice/one": "gap",
-    "Found_one_twice/none": "gap",
-    "Found_one_twice/noneNoList": "gap",
-    "Found_one_start/found": "gap",
-    "Found_one_start/one": "gap",
-    "Found_one_start/none": "gap",
-    "Found_one_start/noneNoList": "gap",
-    "Found_one_change/found": "gap",
-    "Found_one_change/one": "gap",
-    "Found_one_change/none": "gap",
-    "Found_one_change/noneNoList": "gap",
-    "Found_all_add/found": "gap",
-    "Found_all_add/one": "gap",
-    "Found_all_add/none": "gap",
-    "Found_all_add/noneNoList": "gap",
-    "Found_all_twice/found": "gap",
-    "Found_all_twice/one": "gap",
-    "Found_all_twice/none": "gap",
-    "Found_all_twice/noneNoList": "gap",
-    "Found_all_start/found": "gap",
-    "Found_all_start/one": "gap",
-    "Found_all_start/none": "gap",
-    "Found_all_start/noneNoList": "gap",
-    "Update_collected/two": "gap",
-    "Update_twice/found": "gap",
-    "Create_twice/run": "gap",
-    "Create_collected/two": "gap",
+    "Loop_Item_change/two": "differs",
+    "Loop_Item_change_between/two": "differs",
+    "Found_one_add/found": "differs",
+    "Found_one_add/one": "differs",
+    "Found_one_twice/found": "differs",
+    "Found_one_twice/one": "differs",
+    "Found_one_start/found": "differs",
+    "Found_one_start/one": "differs",
+    "Found_one_change/found": "differs",
+    "Found_one_change/one": "differs",
+    "Found_all_add/found": "differs",
+    "Found_all_add/one": "differs",
+    "Found_all_twice/found": "differs",
+    "Found_all_twice/one": "differs",
+    "Found_all_start/found": "differs",
+    "Found_all_start/one": "differs",
+    "Update_twice/found": "differs",
+    "Create_twice/run": "differs",
+    "Create_collected/two": "differs",
     "Create_collected/empty": "gap",
-    "Creates_nothing_added/run": "gap",
-    "Updates_nothing_added/run": "gap",
     "Update_collected_caught/two": "gap",
     "Update_collected_caught/none": "gap",
     "Update_twice_caught/found": "gap",
-    "Create_twice_caught/run": "gap",
-    "Create_collected_caught/two": "gap",
+    "Create_twice_caught/run": "differs",
+    "Create_collected_caught/two": "differs",
     "Create_collected_caught/empty": "gap",
-    "Creates_nothing_added_caught/run": "gap",
     "Updates_nothing_added_caught/run": "gap",
-    "Contacts/two": "gap"
+    "Contacts/two": "differs",
+    "Prove_Update_row_and_null/run": "limits"
   },
   "answers": {
     "Row_Add/filled": {
@@ -884,6 +833,166 @@
       "key": "ee318f39a062f232",
       "asked": "2026-12-30T20:28:48.510Z",
       "said": "vRows = [{\"AccountId\":null,\"AssistantName\":null,\"AssistantPhone\":null,\"Birthdate\":null,\"BuyerAttributes\":null,\"CleanStatus\":\"Pending\",\"ContactSource\":null,\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"Department\":\"d\",\"Description\":null,\"DoNotCall\":false,\"Email\":null,\"EmailBouncedDate\":null,\"EmailBouncedReason\":null,\"Fax\":null,\"FirstName\":null,\"GenderIdentity\":null,\"HasOptedOutOfEmail\":false,\"HasOptedOutOfFax\":false,\"HomePhone\":null,\"Id\":\"003HF00000Lys9YYAR\",\"IndividualId\":null,\"IsDeleted\":false,\"IsEmailBounced\":false,\"Jigsaw\":null,\"JigsawContactId\":null,\"LastActivityDate\":null,\"LastCURequestDate\":null,\"LastCUUpdateDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastName\":\"b\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"LeadSource\":null,\"MailingAddress\":null,\"MailingCity\":null,\"MailingCountry\":null,\"MailingGeocodeAccuracy\":null,\"MailingLatitude\":null,\"MailingLongitude\":null,\"MailingPostalCode\":null,\"MailingState\":null,\"MailingStreet\":null,\"MasterRecordId\":null,\"MobilePhone\":null,\"Name\":\"b\",\"OtherAddress\":null,\"OtherCity\":null,\"OtherCountry\":null,\"OtherGeocodeAccuracy\":null,\"OtherLatitude\":null,\"OtherLongitude\":null,\"OtherPhone\":null,\"OtherPostalCode\":null,\"OtherState\":null,\"OtherStreet\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/003HF00000Lys9YYAR\",\"Pronouns\":null,\"ReportsToId\":null,\"Salutation\":null,\"Sb_Dst__c\":null,\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"Title\":null},{\"AccountId\":null,\"AssistantName\":null,\"AssistantPhone\":null,\"Birthdate\":null,\"BuyerAttributes\":null,\"CleanStatus\":\"Pending\",\"ContactSource\":null,\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"Department\":\"d\",\"Description\":null,\"DoNotCall\":false,\"Email\":null,\"EmailBouncedDate\":null,\"EmailBouncedReason\":null,\"Fax\":null,\"FirstName\":null,\"GenderIdentity\":null,\"HasOptedOutOfEmail\":false,\"HasOptedOutOfFax\":false,\"HomePhone\":null,\"Id\":\"003HF00000Lys9XYAR\",\"IndividualId\":null,\"IsDeleted\":false,\"IsEmailBounced\":false,\"Jigsaw\":null,\"JigsawContactId\":null,\"LastActivityDate\":null,\"LastCURequestDate\":null,\"LastCUUpdateDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastName\":\"a\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"LeadSource\":null,\"MailingAddress\":null,\"MailingCity\":null,\"MailingCountry\":null,\"MailingGeocodeAccuracy\":null,\"MailingLatitude\":null,\"MailingLongitude\":null,\"MailingPostalCode\":null,\"MailingState\":null,\"MailingStreet\":null,\"MasterRecordId\":null,\"MobilePhone\":null,\"Name\":\"a\",\"OtherAddress\":null,\"OtherCity\":null,\"OtherCountry\":null,\"OtherGeocodeAccuracy\":null,\"OtherLatitude\":null,\"OtherLongitude\":null,\"OtherPhone\":null,\"OtherPostalCode\":null,\"OtherState\":null,\"OtherStreet\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/003HF00000Lys9XYAR\",\"Pronouns\":null,\"ReportsToId\":null,\"Salutation\":null,\"Sb_Dst__c\":null,\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"Title\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Prove_record_variable/filled": {
+      "key": "322c8c88a712410a",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 4\nmoved\nx\ny\nmade\ncount 4.0"
+    },
+    "Prove_record_variable/unset": {
+      "key": "5a92c978b58c0ac7",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nmoved\nmade\ncount 2.0"
+    },
+    "Prove_lists_Add/two": {
+      "key": "9a919f85cd5889e8",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 3\nx\nm\nn\ncount 3.0"
+    },
+    "Prove_lists_Add/ontoEmptyNothing": {
+      "key": "d40668e52a675a67",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_lists_Add/ontoNothingEmpty": {
+      "key": "ed92cb67c981ca43",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 1\nnull row\ncount 1.0"
+    },
+    "Prove_lists_Add/ontoFilledNothing": {
+      "key": "d8d5fd0a189004c3",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nx\ny\ncount 2.0"
+    },
+    "Prove_lists_Add/ontoNothingTwo": {
+      "key": "64701ee18c820a51",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nm\nn\ncount 2.0"
+    },
+    "Prove_lists_Add/withNullRow": {
+      "key": "7d164f840dc92c14",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nm\nnull row\ncount 2.0"
+    },
+    "Prove_lists_AddAtStart/two": {
+      "key": "9fb44c7829f6e337",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 3\nm\nn\nx\ncount 3.0"
+    },
+    "Prove_lists_AddAtStart/ontoEmptyNothing": {
+      "key": "574bdbea7506a8a6",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_lists_AddAtStart/ontoNothingEmpty": {
+      "key": "e5f6004620b54882",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_lists_AddAtStart/ontoFilledNothing": {
+      "key": "e47032f6391ddcc6",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nx\ny\ncount 2.0"
+    },
+    "Prove_lists_AddAtStart/ontoNothingTwo": {
+      "key": "17e47d09f4bb14f4",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nm\nn\ncount 2.0"
+    },
+    "Prove_lists_AddAtStart/withNullRow": {
+      "key": "491c039d2de3945f",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 2\nm\nnull row\ncount 2.0"
+    },
+    "Prove_found_start/two": {
+      "key": "c634d37df192aa1b",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 2, dml 0, dml rows 0\nsize 5\np1\np2\np1\np2\nx\ncount 5.0"
+    },
+    "Prove_found_start/none": {
+      "key": "2ac1f664ec86e86d",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_found_start/noneNoList": {
+      "key": "ef6573d53f0421ad",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_unfound_twice_all/none": {
+      "key": "f10160c21848ab33",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nsize 1\nnull row\ncount 1.0"
+    },
+    "Prove_unfound_twice_all/onEmpty": {
+      "key": "a4bbcb48b77dc299",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_unfound_twice_one/none": {
+      "key": "833d9d29bd928637",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nsize 2\nnull row\nnull row\ncount 2.0"
+    },
+    "Prove_unfound_twice_one/onEmpty": {
+      "key": "fd1c2ae0af3a7737",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nsize 2\nnull row\nnull row\ncount 2.0"
+    },
+    "Prove_assign_unset/filled": {
+      "key": "8a6017b900e4187d",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_assign_unset/nothing": {
+      "key": "74474e3b81f42dc4",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0\ncount 0.0"
+    },
+    "Prove_count_found/two": {
+      "key": "90872416c719b6b6",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 2, dml 0, dml rows 0\nno list\ncount 2.0"
+    },
+    "Prove_count_found/none": {
+      "key": "7ccd26535799f6cf",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 1, query rows 0, dml 0, dml rows 0\nno list\ncount 0.0"
+    },
+    "Prove_loop_null/unset": {
+      "key": "996360bfddabc381",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nsize 1\nnull row\ncount 1.0"
+    },
+    "Prove_Create_two_nulls/run": {
+      "key": "409fe9eba2ffa42a",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "vOut = after\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Prove_Create_row_and_null/run": {
+      "key": "a9bc235f256f0fa8",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nlimits: queries 1, query rows 0, dml 1, dml rows 1"
+    },
+    "Prove_Update_two_nulls/run": {
+      "key": "19e1aa3ea96d900d",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "vOut = after\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_Update_row_and_null/run": {
+      "key": "c1970fffce57aba2",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "vOut = after\nlimits: queries 1, query rows 1, dml 1, dml rows 1\np1 saved\np2 null"
+    },
+    "Prove_Update_found_twice/two": {
+      "key": "2b2bf7ae6ae54d15",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: Two or more items in this collection have the same ID value. Make sure each ID only appears once.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Prove_Update_found_twice/none": {
+      "key": "d8fa2fd554e55a52",
+      "asked": "2026-12-30T20:44:47.152Z",
+      "said": "vRows = [null]\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
     }
   }
 }

@@ -1,11 +1,11 @@
 // Flow runner: what the DML elements share: the batch that saves the rows of every interview waiting at the element in one statement, and Update and Delete Records of a variable's records.
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import type { ApexObject } from '@napex/apex-model';
+import { findField, getField, sobjectOf, type ApexObject } from '@napex/apex-model';
 import type { Statement } from './host.ts';
 import { recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
-import { faulting, type Doing } from './fault.ts';
+import { faulting, repeatedIdFault, type Doing } from './fault.ts';
 import { flowGap, gapElement } from './gap.ts';
 import { compileRead } from '../resources/references.ts';
 
@@ -34,7 +34,20 @@ export function compileVariableDml(b: Build, el: FlowElement, spec: { statement:
         if (spec.statement === 'update') return next();
         throw flowGap(fr, el.name, `${spec.label} of no record`);
       }
+      if (hasRepeatedId(rows)) {
+        if (spec.statement === 'delete' || fr.record || fr.onEvent) throw flowGap(fr, el.name, `${spec.label} of two records with one Id`);
+        throw repeatedIdFault();
+      }
       return { batch, request: rows, then: next() };
     },
   };
+}
+
+function hasRepeatedId(rows: ApexObject[]): boolean {
+  const ids = rows.flatMap((row) => {
+    const s = sobjectOf(row)!;
+    const id = getField(s, findField(s.describe, 'Id')!);
+    return id === null ? [] : [String((id as { v: unknown }).v)];
+  });
+  return new Set(ids).size < ids.length;
 }

@@ -29,7 +29,8 @@ const UNBUILT: [string, string, string][] = [
   ['a logged template to an address', sends(['logEmailOnSend', 'True'], ['useEmailTemplate', 'True'], ['emailAddresses', 'a@b.example']), 'Send Email that logs a template to an address'],
   ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference'],
   ['an assignment operator', element('assignments', 'Do', '<assignmentItems><assignToReference>v</assignToReference><operator>RemoveAll</operator></assignmentItems>'), 'assignment operator RemoveAll'],
-  ['an Add to a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Add</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Add on rows'],
+  ['a Subtract from a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Subtract</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Subtract on rows'],
+  ['an Add of a text to a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Add</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Add on rows of anything but a record variable, a loop item or what Get Records found'],
   ['a value that names nothing Napex reads', assign('Do', 'v', reference('$User.Id')), 'reference to $User.Id'],
   ['a kind of value', assign('Do', 'v', '<apexValue>x</apexValue>'), 'apexValue as a value'],
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
@@ -43,7 +44,7 @@ const child = flow('Child', '');
 
 describe('the steps of a flow that are not built', () => {
   it.each(UNBUILT)('lists %s, where a run stops', (_, body, reason) => {
-    const parent = flow('F', `${startAt('Do')}${variable('v')}${variable('rows', 'SObject', 'own', true)}${body}`);
+    const parent = flow('F', `${startAt('Do')}${variable('v')}<variables><name>rows</name><dataType>SObject</dataType><isCollection>true</isCollection><objectType>Widget__c</objectType></variables>${body}`);
     expect(listed(parent, child)).toEqual([{ step: 'Do', reason }]);
     expect(stop(parent, child)).toBe(`not implemented: flow F.Do: ${reason}`);
   });

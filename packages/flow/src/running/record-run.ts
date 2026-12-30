@@ -1,6 +1,6 @@
 // Flow runner: running the record-triggered flows of one phase of a save, and which rows they fail.
 
-import type { RecordFlowFailure, RecordFlowRun } from '@napex/apex-model';
+import { NotImplementedError, findField, getField, sobjectOf, type RecordFlowFailure, type RecordFlowRun } from '@napex/apex-model';
 import { activeFlow, compiledFlow, type Flows } from './compile.ts';
 import type { Frame } from './compiled.ts';
 import { recordFailure } from './fault.ts';
@@ -9,6 +9,13 @@ import { newFrame } from './frame.ts';
 import type { FlowHost } from './host.ts';
 import { inRunOrder, warnOfUnordered } from './order.ts';
 import { advance } from './scheduler.ts';
+
+function writesOneTwice({ object, rows }: RecordFlowRun, admitted: readonly number[]): boolean {
+  const id = findField(object, 'Id');
+  if (!id) return false;
+  const ids = admitted.map((i) => getField(sobjectOf(rows[i]!.record)!, id)).map((v) => (v as { v: string } | null)?.v);
+  return new Set(ids).size < ids.length;
+}
 
 export function runRecordFlows(flows: Flows, host: FlowHost, run: RecordFlowRun): RecordFlowFailure[] {
   const defs = run.flows.map((name) => activeFlow(flows, host, name));
@@ -24,6 +31,7 @@ export function runRecordFlows(flows: Flows, host: FlowHost, run: RecordFlowRun)
       rowOf.set(newFrame(host, flow, { record, prior: row.prior, recordWritable: run.phase === 'before' || copy, recordIsCopy: copy }), i);
     });
     if (!rowOf.size) continue;
+    if (run.event === 'update' && writesOneTwice(run, [...rowOf.values()])) throw new NotImplementedError(`flow ${def.name}: a statement that writes one record twice`, host.loc);
     ran.push(def);
     const faults = new Map(advance([...rowOf.keys()], flow).map(({ frame, fault }) => [frame, fault]));
     for (const [frame, row] of rowOf) {

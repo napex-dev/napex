@@ -47,6 +47,13 @@ describe('the trigger context', () => {
     });
   });
 
+  it('is a gap for a statement that writes one record twice', () => {
+    const { host } = fakeHost([widget], { Widget__c: () => {} });
+    const Id = inserted(host);
+    const twice = [row(widget, { Id, Name: 'b' }), row(widget, { Id, Name: 'c' })];
+    expect(() => save(host, { verb: 'update', rows: twice, allOrNone: true })).toThrow('triggers of a statement that writes one Widget__c twice');
+  });
+
   it('is shared by the triggers of an event: a later before trigger sees an earlier one\'s changes', () => {
     let seen: string | null = null;
     const { host } = fakeHost([widget], {

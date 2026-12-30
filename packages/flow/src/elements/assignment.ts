@@ -2,9 +2,10 @@
 
 import { childText, childrenNamed, type FlowElement } from '@napex/schema';
 import { string } from '@napex/apex-model';
-import type { Build, Element, Read, Write } from '../running/compiled.ts';
+import type { Build, Element, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { itemsOf } from '../resources/collections.ts';
+import { compileCalculation } from '../resources/calculation.ts';
 import { compileRead, compileValue, compileWrite } from '../resources/references.ts';
 
 function added(b: Build, element: string, target: string, more: Read): Read {
@@ -25,21 +26,30 @@ function added(b: Build, element: string, target: string, more: Read): Read {
   };
 }
 
+type Item = (fr: Frame) => void;
+
+function compileItem(b: Build, element: string, operator: string, target: string, value: Read): Item {
+  const write = compileWrite(b, element, target);
+  if (operator === 'Assign') return (fr) => write(fr, value(fr));
+  if (operator !== 'Add' && operator !== 'Subtract') return (fr) => { throw flowGap(fr, element, `assignment operator ${operator}`); };
+  const calculated = compileCalculation(b, element, target, operator, value);
+  const text = added(b, element, target, value);
+  return (fr) => {
+    if (calculated(fr)) return;
+    if (operator === 'Subtract') throw flowGap(fr, element, `assignment operator Subtract on ${target}`);
+    write(fr, text(fr));
+  };
+}
+
 export function compileAssignment(b: Build, el: FlowElement): Element {
-  const items: { write: Write; read: Read }[] = [];
-  for (const item of childrenNamed(el.node, 'assignmentItems')) {
-    const operator = childText(item, 'operator') ?? '';
-    const target = childText(item, 'assignToReference') ?? '';
-    const read = compileValue(b, el.name, item.children.find((c) => c.name === 'value'));
-    if (operator === 'Assign') items.push({ write: compileWrite(b, el.name, target), read });
-    else if (operator === 'Add') items.push({ write: compileWrite(b, el.name, target), read: added(b, el.name, target, read) });
-    else items.push({ write: (fr) => { throw flowGap(fr, el.name, `assignment operator ${operator}`); }, read: () => null });
-  }
+  const items = childrenNamed(el.node, 'assignmentItems').map((item) =>
+    compileItem(b, el.name, childText(item, 'operator') ?? '', childText(item, 'assignToReference') ?? '', compileValue(b, el.name, item.children.find((c) => c.name === 'value'))),
+  );
   const next = b.link(el.node);
   return {
     name: el.name,
     run(fr) {
-      for (const { write, read } of items) write(fr, read(fr));
+      for (const item of items) item(fr);
       return next();
     },
   };

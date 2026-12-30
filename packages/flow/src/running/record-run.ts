@@ -1,18 +1,14 @@
 // Flow runner: running the record-triggered flows of one phase of a save, and which rows they fail.
 
-import { copySObjectState, sobjectOf, type ApexObject, type RecordFlowFailure, type RecordFlowRun } from '@napex/apex-model';
+import type { RecordFlowFailure, RecordFlowRun } from '@napex/apex-model';
 import { activeFlow, compiledFlow, type Flows } from './compile.ts';
 import type { Frame } from './compiled.ts';
 import { recordFailure } from './fault.ts';
+import { withCopy } from '../resources/collections.ts';
 import { newFrame } from './frame.ts';
 import type { FlowHost } from './host.ts';
 import { inRunOrder, warnOfUnordered } from './order.ts';
 import { advance } from './scheduler.ts';
-
-function withCopy(record: ApexObject): ApexObject {
-  const state = sobjectOf(record);
-  return state ? { ...record, fields: new Map(record.fields), native: copySObjectState(state, (v) => v) } : record;
-}
 
 export function runRecordFlows(flows: Flows, host: FlowHost, run: RecordFlowRun): RecordFlowFailure[] {
   const defs = run.flows.map((name) => activeFlow(flows, host, name));

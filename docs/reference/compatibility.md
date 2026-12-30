@@ -21,7 +21,7 @@ These stop the test with `not implemented`:
 - Fuzzy matching in duplicate rules, and rules that match another object.
 - Teams, territories and external users in [record sharing](permissions.md#what-raises-a-gap).
 - Multi-currency orgs.
-- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform and adding to a number.
+- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform and adding a record to a collection. Add and Subtract run on a number, a currency or a date, but not yet on a field of `$Record`.
 - Some [SOQL clauses and functions](https://napex.dev/features#soql-and-sosl), such as `FIELDS(ALL)`, `INCLUDES` and `CALENDAR_MONTH`.
 
 > [!NOTE]

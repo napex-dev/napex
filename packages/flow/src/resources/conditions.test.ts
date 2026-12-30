@@ -55,3 +55,41 @@ describe('Is Empty', () => {
     expect(() => started(decided('IsEmpty', 'vText', '<booleanValue>true</booleanValue>', text), { vText: string('a') })).toThrow('condition IsEmpty on a String');
   });
 });
+
+describe('dates, date-times and null', () => {
+  const day = (iso: string): Value => dateValue(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
+  const moment = (iso: string): Value => datetimeValue(Date.parse(iso));
+  const operators = ['EqualTo', 'NotEqualTo', 'GreaterThan', 'LessThan', 'GreaterThanOrEqualTo', 'LessThanOrEqualTo'];
+  const holding = (leftType: string, rightType: string, left: Value, right: Value) =>
+    operators.filter((operator) => started(decided(operator, 'vLeft', reference('vRight'), variable('vLeft', leftType, 'input') + variable('vRight', rightType, 'input')), { vLeft: left, vRight: right }));
+  const same = ['EqualTo', 'GreaterThanOrEqualTo', 'LessThanOrEqualTo'];
+  const greater = ['NotEqualTo', 'GreaterThan', 'GreaterThanOrEqualTo'];
+  const less = ['NotEqualTo', 'LessThan', 'LessThanOrEqualTo'];
+
+  it.each<[string, string, string, Value, Value, string[]]>([
+    ['one day', 'Date', 'Date', day('2026-03-10'), day('2026-03-10'), same],
+    ['a later instant', 'DateTime', 'DateTime', moment('2026-03-10T09:00:00Z'), moment('2026-03-10T00:00:00Z'), greater],
+    ['a day and its midnight in GMT', 'Date', 'DateTime', day('2026-03-10'), moment('2026-03-10T00:00:00Z'), same],
+    ['a day and a later instant of it', 'Date', 'DateTime', day('2026-03-10'), moment('2026-03-10T09:00:00Z'), less],
+    ['a null and a day', 'Date', 'Date', null, day('2026-03-10'), less],
+    ['an instant and a null', 'DateTime', 'DateTime', moment('2026-03-10T00:00:00Z'), null, greater],
+    ['two null days', 'Date', 'Date', null, null, same],
+    ['a null and a number', 'Number', 'Number', null, integer(2), less],
+  ])('order %s', (_, leftType, rightType, left, right, held) => {
+    expect(holding(leftType, rightType, left, right)).toEqual(held);
+  });
+
+  it.each<[string, Value, boolean]>([
+    ['a day', day('2026-03-10'), false],
+    ['a null', null, true],
+  ])('see whether %s is blank', (_, value, blank) => {
+    const met = (wanted: boolean) => started(decided('IsBlank', 'vDay', `<booleanValue>${wanted}</booleanValue>`, variable('vDay', 'Date', 'input')), { vDay: value });
+    expect([met(true), met(false)]).toEqual([blank, !blank]);
+  });
+
+  it('are a gap against a text, and so is a null', () => {
+    const met = (left: Value) => started(decided('GreaterThan', 'vDay', reference('vText'), variable('vDay', 'Date', 'input') + text), { vDay: left, vText: string('a') });
+    expect(() => met(day('2026-03-10'))).toThrow('condition GreaterThan on a Ref and a String');
+    expect(() => met(null)).toThrow('condition GreaterThan on a String');
+  });
+});

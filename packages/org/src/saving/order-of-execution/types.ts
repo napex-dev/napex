@@ -58,7 +58,7 @@ interface SaveTerms {
   allOrNone: boolean;
   options?: SaveOptions;
   entry?: Entry;
-  refusalStops?: true;
+  ofFlow?: true;
 }
 
 export interface SaveCall extends SaveTerms {

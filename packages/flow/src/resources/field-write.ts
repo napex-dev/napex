@@ -3,7 +3,7 @@
 import { MS_PER_DAY, NotImplementedError, dateValue, datetimeValue, fieldApexType, fieldValue, integer, setField, temporalOf, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { offsetAt, setScale } from '@napex/apex-values';
 import { flowGap } from '../running/gap.ts';
-import { asText, type Writing } from './converted-text.ts';
+import { asText, notToText, type Writing } from './converted-text.ts';
 import { hasRecordedScale, paddedBySave } from './number-scale.ts';
 import { exactly, withoutText } from './number-text.ts';
 
@@ -31,6 +31,8 @@ export function writeSavedField(at: Writing, s: SObjectState, f: FieldDescribe, 
 }
 
 function converted(at: Writing, f: FieldDescribe, v: Value): Value {
+  if (f.type === 'reference' || fieldApexType(f) === 'String') return asText(at, v);
+  notToText(at, v);
   switch (f.type) {
     case 'int':
       return wholeOf(v);
@@ -38,10 +40,8 @@ function converted(at: Writing, f: FieldDescribe, v: Value): Value {
       return dayOf(v);
     case 'datetime':
       return midnightOf(v);
-    case 'reference':
-      return asText(at, v);
     default:
-      return fieldApexType(f) === 'String' ? asText(at, v) : withoutText(v);
+      return withoutText(v);
   }
 }
 

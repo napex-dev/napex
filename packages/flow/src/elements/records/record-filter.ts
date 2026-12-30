@@ -1,7 +1,7 @@
 // Flow runner: the `<filters>` of a record element (Get Records, Update Records) as the WHERE condition of a query, with the values read from the interview when it runs (cases dml/170, 171, 239, 1184-1213).
 
 import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
-import { findField, windowStart, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
+import { findField, sobjectOf, windowStart, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../../running/compiled.ts';
 import type { RefusedQuery } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
@@ -44,6 +44,7 @@ function comparedBy(fr: Frame, element: string, object: SObjectDescribe, f: Filt
   const value = f.read(fr);
   if (f.operator === 'IsNull') return negatable({ kind: 'compare', path: [f.field], op: value?.t === 'Boolean' && !value.v ? '!=' : '=', value: null });
   const op = OPERATORS[f.operator];
+  if (op && value?.t === 'Ref' && sobjectOf(value.v)) throw filterGap(fr, element, f)('with a record as its value');
   if (op) return negatable({ kind: 'compare', path: [f.field], op, value });
   const filter = Object.hasOwn(LIST_AND_TEXT_FILTERS, f.operator) ? LIST_AND_TEXT_FILTERS[f.operator] : undefined;
   if (!filter) throw flowGap(fr, element, `filter operator ${f.operator}`);

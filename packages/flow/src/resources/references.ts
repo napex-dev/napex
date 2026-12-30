@@ -1,7 +1,8 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { Decimal, boolean, decimal, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { ApexException, Decimal, boolean, dateValue, datetimeValue, decimal, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { compileAutomaticRead } from './automatic-output.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
@@ -9,7 +10,7 @@ import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, named } from './resources.ts';
 import { withCopy } from './collections.ts';
-import { UNSET_CHECKBOX } from './converted-text.ts';
+import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
 import { doubleForm, heldForm } from './number-scale.ts';
 import { atDeclaredScale, heldByFlow, sameText, savedField, withoutText } from './number-text.ts';
@@ -40,17 +41,39 @@ const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (save
 function compileParentRead(b: Build, element: string, name: string): Read {
   const [head = '', lookup = '', field = '', ...further] = name.split('.');
   const slot = b.slotNamed(head.toLowerCase())!;
+  const readById = compileRelationshipRead(element, name, { object: recordVariable(b, head)!, record: (fr) => (fr.slots[slot] as { v: ApexObject }).v });
   return (fr) => {
+    const gap = () => flowGap(fr, element, `a relationship of ${head} (${name})`);
+    if (further.length) throw gap();
     const child = sobjectIn(fr.slots[slot]!);
-    const key = child && findRelationship(child.describe, lookup);
-    const parent = child && key && sobjectIn(getParent(child, key));
-    const f = parent && findField(parent.describe, field);
-    if (!f || parent.queried || further.length) throw flowGap(fr, element, `a relationship of ${head} (${name})`);
-    const v = getField(parent, f);
-    if (v === null && f.type === 'boolean') throw flowGap(fr, element, `an empty checkbox of a parent record (${name})`);
-    return v;
+    if (!child) return null;
+    const key = findRelationship(child.describe, lookup);
+    if (!key) throw gap();
+    const parent = sobjectIn(getParent(child, key));
+    if (parent) {
+      const f = findField(parent.describe, field);
+      if (!f || (parent.queried && !(isTextField(f) && isKnown(parent, f.name)))) throw gap();
+      const v = getField(parent, f);
+      return v === null && f.type === 'boolean' ? UNSET_PARENT_CHECKBOX : v;
+    }
+    const wasQueried = child.queried?.has(lookup.toLowerCase());
+    if (!wasQueried && !isKnown(child, key.name)) throw gap();
+    if (wasQueried || getField(child, key) === null) {
+      if (getField(child, findField(child.describe, 'Id')!) === null) return null;
+      if (fr.record) throw flowGap(fr, element, `an empty lookup of a saved record (${name}) in a flow that runs for a record`);
+      throw new ApexException('System.FlowException', `The flow failed to access the value for ${name} because it hasn't been set or assigned.`);
+    }
+    const [target, ...others] = key.referenceTo ?? [];
+    const describe = target && !others.length ? fr.host.sobject(target) : undefined;
+    const f = describe && findField(describe, field);
+    if (!f || !isTextField(f)) throw gap();
+    return readById(fr);
   };
 }
+
+const isTextField = (f: FieldDescribe): boolean => fieldApexType(f) === 'String';
+
+const isKnown = (s: SObjectState, field: string): boolean => !s.queried || s.fields.has(field.toLowerCase()) || s.queried.has(field.toLowerCase());
 
 const sobjectIn = (v: Value): SObjectState | undefined => (v?.t === 'Ref' ? sobjectOf(v.v) : undefined);
 
@@ -74,7 +97,14 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (lower === '$flow') return compileFlowGlobal(element, field);
   if (lower === '$userrole') return compileUserRole(element, field, deep);
   if (lower === '$label') return compileLabel(element, field, deep);
-  if (deep && recordVariable(b, head)) return compileParentRead(b, element, name);
+  if (deep && recordVariable(b, head)) {
+    const read = compileParentRead(b, element, name);
+    return (fr) => {
+      const v = read(fr);
+      if (v === UNSET_PARENT_CHECKBOX) throw flowGap(fr, element, `an empty checkbox of a parent record (${name})`);
+      return v;
+    };
+  }
   if (deep) {
     const el = getRecordsNamed(b, lower);
     const one = el && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
@@ -146,7 +176,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
     const variable = named(b.def.variables, head);
     if (variable && isNumber(variable)) return (fr, v) => { fr.slots[slot] = sameText(v, heldForm(v), variable.scale); };
     if (variable && isDate(variable)) return (fr, v) => { fr.slots[slot] = dayOf(withoutText(v)); };
-    return (fr, v) => { fr.slots[slot] = withoutText(v); };
+    return (fr, v, origin) => { fr.slots[slot] = withoutText(variable ? heldByVariable({ frame: fr, element, origin }, variable, v) : v); };
   }
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
@@ -187,6 +217,16 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     default:
       return (fr) => { throw flowGap(fr, element, `${lit.name} as a value`); };
   }
+}
+
+export function compileWrittenValue(b: Build, element: string, node: XmlNode | undefined): Read {
+  const lit = node?.children[0];
+  if (lit?.name === 'elementReference' && pathOf(lit.text).deep && recordVariable(b, pathOf(lit.text).head)) return compileParentRead(b, element, lit.text);
+  const days = lit?.name === 'dateValue' ? parseIsoDate(lit.text) : undefined;
+  const ms = lit?.name === 'dateTimeValue' ? parseIsoDatetime(lit.text) : undefined;
+  if (days === undefined && ms === undefined) return compileValue(b, element, node);
+  const v = days === undefined ? datetimeValue(ms!) : dateValue(days);
+  return () => v;
 }
 
 export function compileComparedValue(b: Build, element: string, node: XmlNode | undefined): Read {

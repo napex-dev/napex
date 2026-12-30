@@ -4,7 +4,10 @@ import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/sch
 import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { interviewFrame, outputsToCaller } from '../running/frame.ts';
+import { heldByVariable, originOf } from '../resources/converted-text.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
+import { named } from '../resources/resources.ts';
+import { isText } from '../resources/variable-types.ts';
 import { advance } from '../running/scheduler.ts';
 
 interface Call {
@@ -15,10 +18,13 @@ export function compileSubflow(b: Build, el: FlowElement): Element {
   const flowName = childText(el.node, 'flowName') ?? '';
   const callee = b.resolveFlow(flowName);
   const unbuilt = ['faultConnector', 'storeOutputAutomatically'].find((tag) => hasChild(el.node, tag));
-  const inputs: { name: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => ({
-    name: (childText(a, 'name') ?? '').toLowerCase(),
-    read: compileValue(b, el.name, a.children.find((c) => c.name === 'value')),
-  }));
+  const inputs: { name: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => {
+    const name = (childText(a, 'name') ?? '').toLowerCase();
+    const value = a.children.find((c) => c.name === 'value');
+    const [read, origin] = [compileValue(b, el.name, value), originOf(b, value)];
+    const variable = callee && named(callee.def.variables, name);
+    return { name, read: variable && isText(variable) ? (fr) => heldByVariable({ frame: fr, element: el.name, origin }, variable, read(fr)) : read };
+  });
   const outputs: { name: string; write: Write }[] = childrenNamed(el.node, 'outputAssignments').map((a) => ({
     name: (childText(a, 'name') ?? '').toLowerCase(),
     write: compileWrite(b, el.name, childText(a, 'assignToReference') ?? ''),

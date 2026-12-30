@@ -48,6 +48,15 @@ describe('flows without a trigger order', () => {
 });
 
 describe('entry conditions', () => {
+  it('do not reach a comparison not built when one before it already fails', () => {
+    const filters = `<filterLogic>and</filterLogic><filters><field>Name</field><operator>EqualTo</operator><value>${literal('other')}</value></filters><filters><field>Tag__c</field><operator>IsEmpty</operator><value>${literal('x')}</value></filters>`;
+    const flows = fakeFlows([flow('Gated', assign('Put', '$Record.Tag__c', literal('ran')) + recordStart('Put', 'RecordBeforeSave', filters))]);
+    const row = record(widget, { Name: 'mine' });
+    flows.save([row], { phase: 'before' });
+    expect(read(row, 'Tag__c')).toBeNull();
+    expect(() => flows.save([record(widget, { Name: 'other' })], { phase: 'before' })).toThrow('condition 2, operator IsEmpty');
+  });
+
   const filtered = (name: string, operator: string, value: string, extra = '', field = 'Name') =>
     before(name, undefined, `${extra}<filters><field>${field}</field><operator>${operator}</operator><value>${value}</value></filters>`);
   const save = (definition: ReturnType<typeof before>, stated = {}) => {

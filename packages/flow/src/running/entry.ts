@@ -55,13 +55,15 @@ const RECORDED_FIELD_TYPES: Readonly<Record<string, readonly string[]>> = {
   NotIn: TEXT_TYPES,
 };
 
-function compileFilter(filter: XmlNode, n: number): Test | { gap: string } {
+const stopsAt = (gap: string): Test => ({ host, what }) => { throw new NotImplementedError(`${what}: ${gap}`, host.loc); };
+
+function compileFilter(filter: XmlNode, n: number): Test {
   const name = childText(filter, 'field') ?? '';
   const operator = childText(filter, 'operator') ?? '';
   const value = filter.children.find((c) => c.name === 'value')?.children[0];
-  if (!Object.hasOwn(LITERALS, operator)) return { gap: `condition ${n}, operator ${operator}` };
+  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(`condition ${n}, operator ${operator}`);
   const right = LITERALS[operator]!.includes(value?.name ?? '') ? literal(value) : undefined;
-  if (right === undefined) return { gap: `condition ${n}, operator ${operator} with a value of ${value?.name ?? 'no kind'}` };
+  if (right === undefined) return stopsAt(`condition ${n}, operator ${operator} with a value of ${value?.name ?? 'no kind'}`);
   return ({ host, object, what, record, prior }) => {
     const f = findField(object, name);
     if (!f) throw new NotImplementedError(`${what}: condition ${n}, a field ${name} the object ${object.name} lacks`, host.loc);
@@ -81,16 +83,11 @@ function formulaTest(expression: string): Test {
   };
 }
 
-function entryTest(start: FlowDefinition['start']): Test | { gap: string } {
-  const tests: Test[] = [];
-  for (const [i, f] of start.filters.entries()) {
-    const t = compileFilter(f, i + 1);
-    if ('gap' in t) return t;
-    tests.push(t);
-  }
+function entryTest(start: FlowDefinition['start']): Test {
+  const tests = start.filters.map((f, i) => compileFilter(f, i + 1));
   const logic = (start.filterLogic ?? 'and').trim();
   const join = joinOf(logic, tests.length);
-  return join ? joined(join, tests) : { gap: `condition logic ${logic}` };
+  return join ? joined(join, tests) : stopsAt(`condition logic ${logic}`);
 }
 
 export function compileEntry(def: FlowDefinition): EntryConditions | null {
@@ -100,9 +97,6 @@ export function compileEntry(def: FlowDefinition): EntryConditions | null {
   if (formula === undefined && !start.filters.length && (logic === undefined || logic === 'no_conditions')) return null;
   const test = formula !== undefined ? formulaTest(formula) : entryTest(start);
   const what = `flow ${def.name}, its entry conditions`;
-  if ('gap' in test) {
-    return { admits: (host) => { throw new NotImplementedError(`${what}: ${test.gap}`, host.loc); } };
-  }
   const requireChanged = childText(start.node, 'doesRequireRecordChangedToMeetCriteria') === 'true';
   return {
     admits(host, object, row) {

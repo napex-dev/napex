@@ -1,4 +1,4 @@
-import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, getField, integer, ref, setField, setParent, sobjectOf, temporalOf, timeValue, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, getField, integer, ref, setField, setParent, sobjectOf, string, temporalOf, timeValue, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import type { FlowHost } from '../running/host.ts';
 import { assign, fakeFlows, flow, record, reference, sobjectNamed, startAt } from '../running/fake-flow-host.ts';
@@ -91,6 +91,19 @@ describe('a date in a text field', () => {
     expect(written.map(plain)).toEqual([date, morning, afternoon]);
   });
 
+  it.each([
+    ['en_IN', 'da', '10/03/2026, 9:00 AM', '10/03/2026, 3:00 PM'],
+    ['en_US', 'es', undefined, '3/10/2026, 3:00 p.\u00a0m.'],
+    ['en_CA', 'fr', undefined, '2026-03-10, 3:00 PM'],
+    ['en_US', 'da', undefined, undefined],
+  ])('writes the halves of the day by the locale %s and the language %s, and stops where no recording shows one', (locale, language, morning, afternoon) => {
+    for (const [hour, text] of [[9, morning], [15, afternoon]] as const) {
+      const write = () => plain(given('DateTime', moment(hour), 'Text__c', user(locale, language)));
+      if (text === undefined) expect(write).toThrow(`in the locale ${locale} and the language ${language}`);
+      else expect(write()).toBe(text);
+    }
+  });
+
   it('stops with a Gap for a month name and a time no recording shows', () => {
     expect(() => given('Date', day(), 'Text__c', user('en_GB', 'es'))).toThrow('the name of month 3 in the language es');
     expect(() => given('DateTime', datetimeValue(-3_000_000_000_000), 'Text__c', user('en_US', 'en_US', 'America/New_York'))).toThrow('before 1900');
@@ -136,31 +149,111 @@ describe('adding to a text', () => {
 });
 
 describe('a literal in a record element, for a text field', () => {
-  const make = (element: string, value: string) =>
-    fakeFlows([flow('Makes', `<${element}><name>Do</name><object>Target__c</object><inputAssignments><field>Text__c</field><value>${value}</value></inputAssignments></${element}>` + startAt('Do'))], {}, [target]);
+  const literals = [['<numberValue>4321.5</numberValue>', '4,321.5'], ['<dateValue>2027-09-02</dateValue>', 'September 2, 2027'], ['<dateTimeValue>2027-09-02T15:30:00.000Z</dateTimeValue>', '9/2/2027, 3:30 PM'], ['<booleanValue>true</booleanValue>', 'true']] as const;
+  const assigns = (value: string) => `<inputAssignments><field>Text__c</field><value>${value}</value></inputAssignments>`;
+  const update = (value: string, triggerType: string) =>
+    flow('Updates', `<recordUpdates><name>Do</name><inputReference>$Record</inputReference>${assigns(value)}</recordUpdates>` + startAt('Do', `<object>Target__c</object><recordTriggerType>CreateAndUpdate</recordTriggerType><triggerType>${triggerType}</triggerType>`));
 
-  it.each(['<numberValue>4321.5</numberValue>', '<dateValue>2027-09-02</dateValue>'])('leaves the field empty in Create Records: %s', (value) => {
-    const flows = make('recordCreates', value);
+  it.each(literals)('leaves the field empty in Create Records: %s', (value) => {
+    const flows = fakeFlows([flow('Makes', `<recordCreates><name>Do</name><object>Target__c</object>${assigns(value)}</recordCreates>` + startAt('Do'))], {}, [target]);
     flows.invoke();
     expect(fieldOf(flows.saved[0]!.rows[0], 'Text__c')).toBeNull();
   });
 
-  it('stops with a Gap for a checkbox', () => {
-    expect(() => make('recordCreates', '<booleanValue>true</booleanValue>').invoke()).toThrow('booleanValue for the text field Text__c');
+  it.each(literals)('leaves the field empty in Update Records by filters: %s', (value) => {
+    const filter = '<filterLogic>and</filterLogic><filters><field>Text__c</field><operator>EqualTo</operator><value><stringValue>was</stringValue></value></filters>';
+    const flows = fakeFlows([flow('Updates', `<recordUpdates><name>Do</name><object>Target__c</object>${filter}${assigns(value)}</recordUpdates>` + startAt('Do'))], { queryMany: () => [[record(target, { Text__c: 'was' })]] }, [target]);
+    flows.invoke();
+    expect(fieldOf(flows.saved[0]!.rows[0], 'Text__c')).toBeNull();
+  });
+
+  it.each(literals)('is written as text to the record a before-save flow runs for: %s', (value, text) => {
+    const saving = record(target);
+    fakeFlows([update(value, 'RecordBeforeSave')], {}, [target]).save([saving], { object: target, phase: 'before' });
+    expect(plain(fieldOf(saving, 'Text__c'))).toBe(text);
+  });
+
+  it('stops with a Gap in an after-save update of the triggering record', () => {
+    expect(() => fakeFlows([update(literals[0][0], 'RecordAfterSave')], {}, [target]).save([record(target)], { object: target })).toThrow('numberValue for the text field Text__c in an after-save update of $Record');
+  });
+});
+
+describe('a text variable', () => {
+  const puts = (value: string, more = '', inputs: Record<string, Value> = {}, host: Partial<FlowHost> = {}) =>
+    fakeFlows([flow('Holds', holds('vText', 'String') + holds('vOut', 'String') + more + assign('Put', 'vText', value, 'Next') + `<assignments><name>Next</name><assignmentItems><assignToReference>vOut</assignToReference><operator>Add</operator><value>${reference('vText')}</value></assignmentItems></assignments>` + startAt('Put'))], host, [target]).invoke(inputs);
+
+  it.each([
+    ['Number', number('-8765.4321'), '-8,765.43'], ['Currency', number('8765.4'), '$8,765.40'], ['Date', day(), 'March 10, 2026'], ['DateTime', moment(13), '3/10/2026, 1:00 PM'], ['Boolean', boolean(false), 'false'],
+  ] as const)('holds the text of an assigned %s, which a later element reads', (dataType, value, text) => {
+    const scale = dataType === 'Number' || dataType === 'Currency' ? '<scale>2</scale>' : '';
+    expect(puts(reference('vIn'), holds('vIn', dataType, scale), { vIn: value })).toMatchObject({ vText: text, vOut: text });
+  });
+
+  it.each([['<numberValue>77</numberValue>', '77'], ['<dateValue>2029-12-01</dateValue>', 'December 1, 2029'], ['<booleanValue>true</booleanValue>', 'true']])('holds the text of a literal: %s', (value, text) => {
+    expect(puts(value)).toMatchObject({ vText: text, vOut: text });
+  });
+
+  it('refuses a Time field, as a text field does', () => {
+    const source = record(target);
+    setField(sobjectOf(source)!, findField(target, 'At__c')!, timeValue(0));
+    expect(() => puts(reference('vFrom.At__c'), row('vFrom'), { vFrom: ref(source) })).toThrow('Value of class com.force.swag.soap.Time is not a ValueType: STRING');
+  });
+
+  it('of a subflow takes the text of a number, and a Picklist variable stops with a Gap', () => {
+    const calls = (dataType: string) => {
+      const child = flow('Child', holds('vIn', dataType) + holds('vOut', 'String') + assign('Put', 'vOut', reference('vIn')) + startAt('Put'));
+      const call = `<subflows><name>Call</name><flowName>Child</flowName><inputAssignments><name>vIn</name><value>${reference('vNum')}</value></inputAssignments><outputAssignments><assignToReference>vText</assignToReference><name>vOut</name></outputAssignments></subflows>`;
+      return fakeFlows([flow('Parent', holds('vNum', 'Number', '<scale>2</scale>') + holds('vText', 'String') + call + startAt('Call')), child]).invoke({ vNum: number('1234.5') });
+    };
+    expect(calls('String').vText).toBe('1,234.50');
+    expect(() => calls('Picklist')).toThrow('a Decimal given to the Picklist variable vIn');
+  });
+});
+
+describe('a formula that rounds a negative number to zero', () => {
+  const written = (dataType: string) =>
+    plain(assigned('Text__c', `<formulas><name>Fx</name><dataType>${dataType}</dataType><expression>0 - 0.001</expression><scale>2</scale></formulas>`, reference('Fx'), {}, { evaluateFormula: () => number('-0.001') }));
+
+  it('has no sign as a currency, and stops with a Gap as a number', () => {
+    expect(written('Currency')).toBe('$0.00');
+    expect(() => written('Number')).toThrow('of a formula that rounds a negative number to zero');
   });
 });
 
 describe('a field of the parent of a record variable', () => {
   const child = sobjectNamed('Child__c', [], { fields: [{ name: 'Id', type: 'id' }, { name: 'Parent__c', type: 'reference', referenceTo: ['Target__c'], relationshipName: 'Parent__r' }] }) as SObjectDescribe;
-  const reads = (source: ApexObject) =>
-    fakeFlows([flow('Reads', row('vRow') + holds('vFrom', 'SObject', '<objectType>Child__c</objectType>') + assign('Put', 'vRow.Text__c', reference('vFrom.Parent__r.Sum__c')) + startAt('Put'))], {}, [target, child]).invoke({ vRow: ref(record(target)), vFrom: ref(source) });
+  const parentKey = findField(child, 'Parent__c')!;
+  const reads = (field: string, source: ApexObject | null, to = 'Text__c') =>
+    plain(fieldOf(fakeFlows([flow('Reads', row('vRow') + holds('vFrom', 'SObject', '<objectType>Child__c</objectType>') + assign('Put', `vRow.${to}`, reference(`vFrom.Parent__r.${field}`)) + startAt('Put'))], { evaluateFormula: () => string('found by Id') }, [target, child]).invoke({ vRow: ref(record(target)), vFrom: source && ref(source) }).vRow, to));
+  const childOf = (parent: ApexObject): ApexObject => {
+    const source = record(child);
+    setParent(sobjectOf(source)!, parentKey, ref(parent));
+    return source;
+  };
 
-  it('is read from the parent set in memory, and is a Gap when none is', () => {
-    const [source, parent] = [record(child), record(target)];
+  it('is read from the parent set in memory', () => {
+    const parent = record(target);
     setField(sobjectOf(parent)!, findField(target, 'Sum__c')!, number('-4.50'));
-    expect(() => reads(source)).toThrow('a relationship of vFrom (vFrom.Parent__r.Sum__c)');
-    setParent(sobjectOf(source)!, findField(child, 'Parent__c')!, ref(parent));
-    expect(plain(fieldOf(reads(source).vRow, 'Text__c'))).toBe('-4.5');
+    expect(reads('Sum__c', childOf(parent))).toBe('-4.5');
+  });
+
+  it('is nothing for no record and for no parent', () => {
+    expect([reads('Text__c', null), reads('Text__c', record(child))]).toEqual([null, null]);
+  });
+
+  it('stops the flow for a saved record with no parent, as the org does', () => {
+    expect(() => reads('Text__c', record(child, { Id: 'a01000000000002AAA' }))).toThrow("The flow failed to access the value for vFrom.Parent__r.Text__c because it hasn't been set or assigned.");
+  });
+
+  it('is looked up for a parent given by its Id, and only a text', () => {
+    const source = record(child, { Parent__c: 'a01000000000001AAA' });
+    expect(reads('Text__c', source)).toBe('found by Id');
+    expect(() => reads('Sum__c', source)).toThrow('a relationship of vFrom (vFrom.Parent__r.Sum__c)');
+  });
+
+  it('writes nothing to a text for an empty checkbox, and stops with a Gap elsewhere', () => {
+    expect(reads('Done__c', childOf(record(target)))).toBeNull();
+    expect(() => reads('Done__c', childOf(record(target)), 'Done__c')).toThrow('an empty checkbox of a parent record');
   });
 });
 

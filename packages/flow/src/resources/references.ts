@@ -4,7 +4,7 @@ import { childText, childrenNamed, type XmlNode } from '@napex/schema';
 import { ApexException, Decimal, boolean, dateValue, datetimeValue, decimal, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
-import { compileAutomaticRead } from './automatic-output.ts';
+import { automaticOutput, compileAutomaticRead, compileTemplateOutput } from './automatic-output.ts';
 import { compileCreatedId } from './created-id.ts';
 import { compileFlowGlobal, compileLabel, compileUser, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
@@ -109,6 +109,19 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (lower === '$user') return compileUser(b, element, name, field, deep);
   if (lower === '$userrole') return compileUserRole(b, element, field, deep);
   if (lower === '$label') return compileLabel(b, element, field, deep);
+  const automatic = automaticOutput(b, name);
+  if (automatic) {
+    const [, output, inner, further] = name.split('.');
+    const read = compileAutomaticRead(b, automatic);
+    if (inner === undefined) return read;
+    if (further !== undefined || automatic.element.kind !== 'subflows') return b.gap(element, `a relationship of ${head} (${name})`);
+    const value = compileFieldRead(element, `${head}.${output}`, inner, read, false);
+    return (fr) => {
+      const v = value(fr);
+      if (v === UNSET_CHECKBOX) throw flowGap(fr, element, `an empty checkbox of a record a subflow stored (${name})`);
+      return v;
+    };
+  }
   if (deep && recordVariable(b, head)) {
     const read = compileParentRead(b, element, name);
     return (fr) => {
@@ -140,16 +153,17 @@ export function compileRead(b: Build, element: string, name: string): Read {
   }
   const template = !field ? named(b.def.textTemplates, head) : undefined;
   if (template) return compileTemplate(b, element, template, compileTemplateRead);
-  const automatic = field ? compileAutomaticRead(b, head, field) : undefined;
-  if (automatic) return automatic;
   const createdId = !field ? compileCreatedId(b, element, head) : undefined;
   if (createdId) return createdId;
   const slot = b.slotNamed(lower);
   if (slot === undefined) return b.gap(element, `reference to ${name}`);
   if (!field) return (fr) => fr.slots[slot]!;
-  const saved = readsSavedField(b, lower, name);
+  return compileFieldRead(element, head, field, (fr) => fr.slots[slot]!, readsSavedField(b, lower, name));
+}
+
+function compileFieldRead(element: string, head: string, field: string, record: Read, saved: boolean): Read {
   return (fr) => {
-    const v = fr.slots[slot]!;
+    const v = record(fr);
     if (v === null) return null;
     const s = v.t === 'Ref' ? sobjectOf(v.v) : undefined;
     const f = s && findField(s.describe, field);
@@ -160,6 +174,8 @@ export function compileRead(b: Build, element: string, name: string): Read {
 
 export function compileTemplateRead(b: Build, element: string, name: string): Read {
   const read = compileRead(b, element, name);
+  const stored = automaticOutput(b, name);
+  if (stored?.element.kind === 'subflows') return compileTemplateOutput(element, stored, read);
   const formula = named(b.def.formulas, name);
   if (!formula || !isNumberFormula(formula)) return read;
   return (fr) => formulaInTemplate({ frame: fr, element }, formula, read(fr));

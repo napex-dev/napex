@@ -7,6 +7,7 @@ import { recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
 import { faulting, repeatedIdFault, type Doing } from './fault.ts';
 import { flowGap, gapElement } from './gap.ts';
+import { automaticOutput } from '../resources/automatic-output.ts';
 import { compileRead } from '../resources/references.ts';
 
 export function dmlBatch(element: string, statement: Statement, doing: Doing | undefined, settled?: (entries: Entry<ApexObject[]>[]) => void): Batch<ApexObject[]> {
@@ -21,7 +22,7 @@ export function dmlBatch(element: string, statement: Statement, doing: Doing | u
 
 export function compileVariableDml(b: Build, el: FlowElement, spec: { statement: 'update' | 'delete'; label: string; unbuilt: string[] }): Element {
   const input = childText(el.node, 'inputReference');
-  const unbuilt = spec.unbuilt.find((tag) => hasChild(el.node, tag)) ?? (/^\$record/i.test(input ?? '$record') ? 'inputReference ' + (input ?? 'none') : undefined);
+  const unbuilt = spec.unbuilt.find((tag) => hasChild(el.node, tag)) ?? (/^\$record/i.test(input ?? '$record') ? 'inputReference ' + (input ?? 'none') : undefined) ?? (automaticOutput(b, input!) ? `inputReference ${input}, an output stored under an element's name` : undefined);
   const read = input && !unbuilt ? compileRead(b, el.name, input) : undefined;
   const next = b.link(el.node);
   const batch = dmlBatch(el.name, spec.statement, undefined);

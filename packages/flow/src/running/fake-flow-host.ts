@@ -58,7 +58,10 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
   const host: FlowHost = {
     loc: undefined as never,
     census: undefined,
-    save: (statement, rows) => void saved.push({ statement, rows }),
+    save: (statement, rows) => {
+      saved.push({ statement, rows });
+      return [];
+    },
     queryMany: (queries) => {
       queried.push([...queries]);
       return queries.map(() => []);

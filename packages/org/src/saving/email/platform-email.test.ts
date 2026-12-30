@@ -18,7 +18,7 @@ function attemptOf(d: SObjectDescribe, values: Record<string, string>) {
   const incoming: ApexObject = newSObject(d);
   for (const [k, v] of Object.entries(values)) sobjectOf(incoming)!.fields.set(k.toLowerCase(), { name: findField(d, k)!.name, value: string(v) });
   const row = { index: 0, kind: 'insert', incoming } as unknown as AttemptRow;
-  const at = { host, rows: [row], errors: new Map(), refused: new Set(), stop: false } as unknown as Attempt;
+  const at = { host, rows: [row], errors: new Map(), refused: new Set() } as unknown as Attempt;
   return { at, row };
 }
 
@@ -78,7 +78,7 @@ describe('the email platform family', () => {
       const created: unknown[][] = [];
       const store = { records: { get: () => ({ fields }), update: (_id: string, fn: (f: typeof fields) => void) => fn(fields) } };
       const saveCreated = (...args: unknown[]) => (created.push(args), [{ id: 'task1', errors: [] }]);
-      const at = { host: userHost, rows: [row], errors: new Map(), refused: new Set(), stop: false, store, saveCreated } as unknown as Attempt;
+      const at = { host: userHost, rows: [row], errors: new Map(), refused: new Set(), store, saveCreated } as unknown as Attempt;
       phasesOf('EmailMessage')[standardPlan.indexOf('write') + 2]!(at);
       return { created, fields };
     }

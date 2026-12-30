@@ -4,7 +4,7 @@ import { hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
 import type { Build, Element } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
-import { UPDATE, faultPath } from '../../running/fault.ts';
+import { faultPath } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
 
@@ -12,7 +12,7 @@ export function compileTriggeringUpdate(b: Build, el: FlowElement): Element {
   const assignFields = compileAssignedFields(b, el);
   const next = b.link(el.node);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
-  const batch = dmlBatch(el.name, 'update', onFault ? UPDATE : undefined);
+  const batch = dmlBatch('update');
   return {
     name: el.name,
     run(fr) {

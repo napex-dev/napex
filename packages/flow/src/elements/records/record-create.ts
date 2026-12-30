@@ -32,7 +32,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
     const id = getField(s, findField(s.describe, 'Id')!);
     return id === null ? null : string(String((id as { v: unknown }).v));
   };
-  const batch = dmlBatch(el.name, 'insert', 'create records', (settled) => {
+  const batch = dmlBatch('insert', (settled) => {
     for (const { frame, request, fault } of settled) {
       const [row] = request;
       if (fault && onFault && request.length > 1) throw flowGap(frame, el.name, 'Create Records of a list the org refuses, with a fault path');

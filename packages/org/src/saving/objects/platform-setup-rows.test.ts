@@ -17,7 +17,7 @@ function attemptOf(d: SObjectDescribe, values: Record<string, string>, kind = 'i
   const incoming: ApexObject = newSObject(d);
   for (const [k, v] of Object.entries(values)) sobjectOf(incoming)!.fields.set(k.toLowerCase(), { name: findField(d, k)!.name, value: string(v) });
   const row = { index: 0, kind, incoming, record: newSObject(d) } as unknown as AttemptRow;
-  const at = { host, describe: d, rows: [row], errors: new Map(), refused: new Set(), stop: false } as unknown as Attempt;
+  const at = { host, describe: d, rows: [row], errors: new Map(), refused: new Set() } as unknown as Attempt;
   return { at, row };
 }
 

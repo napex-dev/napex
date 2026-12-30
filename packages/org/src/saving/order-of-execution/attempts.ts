@@ -47,7 +47,6 @@ export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, 
       errors: new Map(),
       refused: new Set(),
       sameCall: new Set(),
-      stop: false,
       saveParents: (changes) => parentErrors(host, describe, changes, parentBaseline ?? attemptPoint.records, call.now),
       priorFields,
       saveRefire: (records, priors) => saveRefire(host, call, saveAttempts, records, priors),
@@ -56,9 +55,9 @@ export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, 
     if (attempt > 1) traceSave(host, describe.name, kind, `attempt ${attempt}, without the refused rows`);
     whileSaving(host, at, () => runPlan(at, phases));
     const undone = [...at.errors.keys()].filter((i) => !at.refused.has(i));
-    if (at.stop || !undone.length) {
+    if (!undone.length) {
       for (const [i, e] of at.errors) fail(i, e);
-      if (at.stop || (allOrNone && at.errors.size)) throwFailed();
+      if (allOrNone && at.errors.size) throwFailed();
       for (const row of at.rows.filter((r) => !at.errors.has(r.index))) {
         if (row.published) {
           results[row.index] = { id: row.published, errors: [enqueued()], success: true };

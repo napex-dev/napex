@@ -4,11 +4,12 @@ import { childText, type XmlNode } from '@napex/schema';
 import { decimal, Decimal, sobjectOf, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { automaticOutput } from './automatic-output.ts';
+import { automaticOutput, calledSlot } from './automatic-output.ts';
 import { copyToCollect, isCollection, itemsOf } from './collections.ts';
 import { doubleForm } from './number-scale.ts';
 import { compileRead, compileWrite } from './references.ts';
 import { elementNamed, named } from './resources.ts';
+import { isText } from './variable-types.ts';
 
 type Item = (fr: Frame) => void;
 
@@ -63,7 +64,9 @@ export function compileCount(b: Build, element: string, target: string, value: R
   const source = sourceOf(b, node);
   const variable = named(b.def.variables, target);
   const write: Write = compileWrite(b, element, target);
-  if (source?.holds !== 'records' || variable?.dataType !== 'Number' || variable.isCollection) return b.gap(element, `assignment operator AssignCount on ${target} of anything but a record collection`);
+  const from = node?.children[0];
+  const ofAction = from?.name === 'elementReference' && automaticOutput(b, from.text)?.element.kind === 'actionCalls';
+  if ((source?.holds !== 'records' && !ofAction) || variable?.dataType !== 'Number' || variable.isCollection) return b.gap(element, `assignment operator AssignCount on ${target} of anything but a record collection`);
   return (fr) => {
     write(fr, decimal(doubleForm(Decimal.fromInt(itemsOf(value(fr)).length))));
   };
@@ -71,13 +74,23 @@ export function compileCount(b: Build, element: string, target: string, value: R
 
 function holdsRecords(b: Build, reference: string): boolean {
   if (recordCollection(b, reference)) return true;
-  const stored = automaticOutput(b, reference)?.variable;
-  return !!stored?.isCollection && !!stored.objectType;
+  const stored = automaticOutput(b, reference);
+  return stored?.element.kind === 'actionCalls' || (!!stored?.variable?.isCollection && !!stored.variable.objectType);
+}
+
+function emptyTextsBeforeCall(b: Build, target: string, value: Read, reference: string): Read {
+  const variable = named(b.def.variables, target);
+  const stored = variable?.isCollection && isText({ ...variable, isCollection: false }) ? automaticOutput(b, reference) : undefined;
+  if (stored?.element.kind !== 'actionCalls') return value;
+  const called = b.slotOf(calledSlot(stored.element.name));
+  return (fr) => value(fr) ?? (fr.slots[called] === null ? fr.host.typedList('String', []) : null);
 }
 
 export function emptyWhenUnset(b: Build, target: string, value: Read, node: XmlNode | undefined): Read {
   const object = recordCollection(b, target);
   const from = node?.children[0];
-  if (!object || from?.name !== 'elementReference' || !holdsRecords(b, from.text)) return value;
+  if (from?.name !== 'elementReference') return value;
+  if (!object) return emptyTextsBeforeCall(b, target, value, from.text);
+  if (!holdsRecords(b, from.text)) return value;
   return (fr) => value(fr) ?? fr.host.typedList(object, []);
 }

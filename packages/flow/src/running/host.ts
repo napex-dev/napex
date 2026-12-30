@@ -42,6 +42,7 @@ export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   listOf(object: string, rows: ApexObject[]): Value;
   typedList(type: string, items: Value[]): Value;
   countDml(rows: number): void;
+  countDmlRows(rows: number): void;
   entriesOf(map: Value): [Value, Value][];
   textOf(value: Value): string;
   equals(a: Value, b: Value): boolean;

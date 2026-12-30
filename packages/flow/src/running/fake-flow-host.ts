@@ -90,6 +90,7 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     warn: (message) => void warnings.push(message),
     runningTest: () => false,
     countDml: () => {},
+    countDmlRows: () => {},
     ...stated,
   };
   const runner = new FlowRunner(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), () => host);

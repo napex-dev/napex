@@ -77,7 +77,7 @@ export function invokeFlow(flows: Flows, host: FlowHost, name: string, inputs: V
   if (!failure) return { outputs: declaredOutputs(frame) };
   if (failure.fault.code === 'APEX_FAILED') throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose Apex action fails`, host.loc);
   if (failure.fault.code === REFUSED_QUERY) throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose record filter fails`, host.loc);
-  if (failure.fault.hidesCode) throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose logged email is refused (${failure.fault.code})`, host.loc);
+  if (failure.fault.hidesCode) throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow that fails with ${failure.fault.code}`, host.loc);
   return { fault: { code: failure.fault.code, message: failure.fault.unhandled } };
 }
 

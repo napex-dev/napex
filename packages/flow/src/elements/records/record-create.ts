@@ -1,8 +1,8 @@
-// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement (cases dml/170, 171).
+// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement (cases dml/170, 171). The records of a variable are inserted as copies, so only the variable the element names holds their Ids (flow questions of #251).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { findField, getField, newSObject, sobjectOf, string, type ApexObject } from '@napex/apex-model';
-import { itemsOf, recordsIn } from '../../resources/collections.ts';
+import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
+import { copyToCollect, itemsOf, recordsIn } from '../../resources/collections.ts';
 import type { Build, Element, Write } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
@@ -11,12 +11,15 @@ import { NOT_CREATED, storesCreatedId } from '../../resources/created-id.ts';
 import { compileRead, compileWrite } from '../../resources/references.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
 
+const holdsRecord = (v: Value): boolean => v?.t === 'Ref' && !!sobjectOf(v.v);
+
 export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const assignFields = compileAssignedFields(b, el);
   const input = childText(el.node, 'inputReference');
   const readInput = input ? compileRead(b, el.name, input) : undefined;
+  const holder = input ? b.slotNamed(input.toLowerCase()) : undefined;
   const idTo = childText(el.node, 'assignRecordIdToReference');
   const writeId: Write | undefined = idTo ? compileWrite(b, el.name, idTo) : undefined;
   const store = storesCreatedId(el) ? b.slotOf(el.name) : undefined;
@@ -29,6 +32,8 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const batch = dmlBatch('insert', (settled) => {
     for (const { frame, request, fault } of settled) {
       const [row] = request;
+      if (fault && onFault && request.length > 1) throw flowGap(frame, el.name, 'Create Records of a list the org refuses, with a fault path');
+      if (holder !== undefined && !fault && holdsRecord(frame.slots[holder]!)) frame.slots[holder] = ref(row!);
       if (store !== undefined) frame.slots[store] = fault ? NOT_CREATED : idOf(row!);
       if (writeId && !readInput && !fault) writeId(frame, idOf(row!));
     }
@@ -38,12 +43,17 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
     run(fr) {
       if (readInput) {
         const given = readInput(fr);
-        const rows = recordsIn(given);
+        let rows = recordsIn(given);
         if (!rows.length) {
           const items = itemsOf(given);
           if (!items.length || items.some((item) => item !== null) || fr.record) throw flowGap(fr, el.name, 'Create Records of no record');
           fr.host.countDml(1);
           return next();
+        }
+        if (holder !== undefined && holdsRecord(given)) rows = recordsIn(copyToCollect(given));
+        else if (holder !== undefined) {
+          fr.slots[holder] = fr.host.typedList(sobjectOf(rows[0]!)!.describe.name, itemsOf(given).map(copyToCollect));
+          rows = recordsIn(fr.slots[holder]!);
         }
         return { batch, request: rows, then: next(), ...faultPath(onFault) };
       }

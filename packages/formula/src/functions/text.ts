@@ -280,7 +280,7 @@ export function registerTextFunctions(registry: FunctionRegistry): void {
     if (ctx.args.length !== 1)
       throw new FormulaError("Incorrect number of parameters for function 'VALUE()'. Expected 1, received " + ctx.args.length);
     const text = toText(ctx.evaluate(ctx.args[0]!));
-    if (text === null) return null;
+    if (text === null || (ctx.options.flow && text.trim() === '')) return null;
     const n = Number(text);
     if (isNaN(n)) throw new FormulaError(`VALUE: cannot convert "${text}" to number`);
     return n;

@@ -22,7 +22,7 @@ export interface FlowFormula {
   prior?: ApexObject;
   entry?: boolean;
   formulas?: Readonly<Record<string, string>>;
-  texts?: Readonly<Record<string, () => string>>;
+  held?: Readonly<Record<string, { type: FlowFormulaType; value: () => Value }>>;
   what: string;
 }
 

@@ -44,6 +44,7 @@ const inLowerCase = (v: FlowVariable): string => v.name.toLowerCase();
 const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(doubleForm(v.v)) : v);
 
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
+  if (v.isCollection && v.objectType && value !== null) return frame.host.typedList(v.objectType, [...itemsOf(value)]);
   if (v.dataType !== 'String') return withoutText(value);
   return v.isCollection && value !== null ? frame.host.typedList('String', itemsOf(value).map(asString)) : asString(value);
 }

@@ -1,32 +1,11 @@
 {
   "open": {
-    "text/emptyRow": "gap",
-    "text/nothing": "gap",
-    "text_blank/emptyRow": "gap",
-    "text_blank/nothing": "gap",
-    "text_len/emptyRow": "gap",
-    "text_len/nothing": "gap",
-    "text_null/emptyRow": "gap",
-    "text_null/nothing": "gap",
-    "text_eq/emptyRow": "gap",
-    "text_eq/nothing": "gap",
-    "text_upper/emptyRow": "gap",
-    "text_upper/nothing": "gap",
-    "num_plus/filled": "gap",
-    "num_plus/emptyRow": "gap",
-    "num_plus/nothing": "gap",
-    "num_text/filled": "gap",
-    "num_text/emptyRow": "gap",
-    "num_text/nothing": "gap",
     "num_blank/filled": "gap",
     "num_blank/emptyRow": "gap",
     "num_blank/nothing": "gap",
     "num_eq0/filled": "gap",
     "num_eq0/emptyRow": "gap",
     "num_eq0/nothing": "gap",
-    "num_value/filled": "gap",
-    "num_value/emptyRow": "gap",
-    "num_value/nothing": "gap",
     "money_text/filled": "gap",
     "money_text/emptyRow": "gap",
     "money_text/nothing": "gap",
@@ -99,68 +78,37 @@
     "mixed/filled": "gap",
     "mixed/emptyRow": "gap",
     "mixed/nothing": "gap",
-    "other_case/emptyRow": "gap",
-    "other_case/nothing": "gap",
     "loop_name/two": "gap",
     "loop_num/two": "gap",
     "loop_blank/two": "gap",
     "loop_pick/two": "gap",
-    "at_of_day_value/filled": "gap",
-    "at_of_day_value/nothing": "gap",
-    "at_of_day_value_plus/filled": "gap",
-    "at_of_day_value_plus/nothing": "gap",
-    "at_of_day_if_blank/filled": "gap",
-    "at_of_day_if_blank/nothing": "gap",
-    "at_of_day_blank_value/filled": "gap",
-    "at_of_day_blank_value/nothing": "gap",
-    "at_of_day_text/filled": "gap",
-    "at_of_day_text/nothing": "gap",
-    "over_texts_plain_loop/three": "gap",
-    "over_texts_plain_loop/two": "gap",
+    "at_of_day_if_blank/nothing": "differs",
     "over_texts_plain_var/three": "gap",
     "over_texts_plain_var/two": "gap",
     "over_texts_plain_var/empty": "gap",
     "over_texts_plain_var/nothing": "gap",
-    "over_texts_bare_loop/three": "gap",
-    "over_texts_bare_loop/two": "gap",
     "over_texts_bare_var/three": "gap",
     "over_texts_bare_var/two": "gap",
     "over_texts_bare_var/empty": "gap",
     "over_texts_bare_var/nothing": "gap",
-    "over_texts_upper_loop/three": "gap",
-    "over_texts_upper_loop/two": "gap",
     "over_texts_upper_var/three": "gap",
     "over_texts_upper_var/two": "gap",
     "over_texts_upper_var/empty": "gap",
     "over_texts_upper_var/nothing": "gap",
-    "over_texts_blank_loop/three": "gap",
-    "over_texts_blank_loop/two": "gap",
     "over_texts_blank_var/three": "gap",
     "over_texts_blank_var/two": "gap",
     "over_texts_blank_var/empty": "gap",
     "over_texts_blank_var/nothing": "gap",
-    "over_texts_equals_loop/three": "gap",
-    "over_texts_equals_loop/two": "gap",
     "over_texts_equals_var/three": "gap",
     "over_texts_equals_var/two": "gap",
     "over_texts_equals_var/empty": "gap",
     "over_texts_equals_var/nothing": "gap",
-    "scale_0_number/minus": "gap",
-    "scale_0_number/round": "gap",
-    "scale_0_number/big": "gap",
-    "scale_0_number/nothing": "gap",
-    "scale_0_text/minus": "gap",
-    "scale_0_text/round": "gap",
-    "scale_0_text/big": "gap",
-    "scale_0_text/nothing": "gap",
-    "scale_2_number/minus": "gap",
-    "scale_2_number/round": "gap",
-    "scale_2_number/big": "gap",
-    "scale_2_number/nothing": "gap",
-    "scale_2_text/minus": "gap",
-    "scale_2_text/round": "gap",
-    "scale_2_text/big": "gap",
-    "scale_2_text/nothing": "gap"
+    "proof_day_queried/found": "gap",
+    "proof_day_queried/lost": "gap",
+    "proof_str_begins/empty": "gap",
+    "proof_str_begins/space": "gap",
+    "proof_str_begins/none": "gap",
+    "proof_str_begins/unset": "gap"
   },
   "answers": {
     "text/filled": {
@@ -1117,6 +1065,666 @@
       "key": "844d0dff24a70498",
       "asked": "2026-12-30T20:27:43.954Z",
       "said": "vOut = n=\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_minus/late": {
+      "key": "c3a40903de87c232",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2027-12-23 18:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_minus/old": {
+      "key": "52eccee21eeb15dd",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 1899-02-20 18:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_minus/none": {
+      "key": "ab2f3e1b521a0a3b",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_upper/late": {
+      "key": "5c61848126416ded",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2028-01-02 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_upper/old": {
+      "key": "a54e21f7ed4e6a02",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 1899-03-02 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_upper/none": {
+      "key": "934cb86d6c67b027",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_other/late": {
+      "key": "e20e37ed61fc9612",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2027-12-31 12:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_other/old": {
+      "key": "787f8d97ba93a958",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 1899-02-28 12:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_other/none": {
+      "key": "7df70a2f984df82e",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2030-06-01 12:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_nulltext/late": {
+      "key": "66e2040ebf591711",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2027-12-31 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_nulltext/old": {
+      "key": "102bebfaafbc079d",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 1899-02-28 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_nulltext/none": {
+      "key": "adad9a1360d04ed8",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2001-02-03 04:05:06Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_inner/late": {
+      "key": "d3ac64eff6553b2c",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2028-01-02 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_inner/old": {
+      "key": "14bf5bb86c8c76f4",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 1899-03-02 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_inner/none": {
+      "key": "a1d9ef8047da101d",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_day_queried/found": {
+      "key": "0a6a3f499be574b2",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 2028-03-01 00:00:00Z\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "proof_day_queried/lost": {
+      "key": "df5a4f9cdee4ef14",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_sum/zero": {
+      "key": "d2aafc1eb4ba8353",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_sum/round": {
+      "key": "25be4912b5e35a99",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 140.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_sum/frac": {
+      "key": "498057e1cb813cba",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 992.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_sum/tiny": {
+      "key": "9c27a5106e3ba383",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 0.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_sum/one": {
+      "key": "b1fe97e928b36a8d",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_sum/none": {
+      "key": "d6011965efdff75b",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_div/zero": {
+      "key": "8db9f1d69ed91a17",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_div/round": {
+      "key": "436f757e5eee0132",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 73.3333\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_div/frac": {
+      "key": "9da091f05f25b31b",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 325.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_div/tiny": {
+      "key": "34f479b1bff30130",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 0.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_div/one": {
+      "key": "1e974268c9a48f02",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_div/none": {
+      "key": "617a86f8c889bfc7",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_blankvalue/zero": {
+      "key": "3c4018dbbf7ad2c6",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_blankvalue/round": {
+      "key": "2bdaf0eab53db2e9",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 4000.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_blankvalue/frac": {
+      "key": "1b46d752e87ee062",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = -8004.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_blankvalue/tiny": {
+      "key": "9bb3440e81c5c851",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_blankvalue/one": {
+      "key": "443a79bfcbb6a158",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = -4.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_blankvalue/none": {
+      "key": "70fd0316b942442d",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text/zero": {
+      "key": "6759234af45ddd41",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = a0b3\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text/round": {
+      "key": "389b18ae133bfa25",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = a100b40\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text/frac": {
+      "key": "026dd5131fb85d52",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = a1000.5b-8\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text/tiny": {
+      "key": "3613fef613343ce9",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = a0.000001b0.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text/one": {
+      "key": "f748729ec24252b5",
+      "asked": "2026-12-30T21:10:34.013Z",
+      "said": "vOut = ab2\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text/none": {
+      "key": "99261b2e1f0f4fbe",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = ab\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_div/zero": {
+      "key": "155af2f5c30013fb",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_div/round": {
+      "key": "311483006270e6cd",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 12.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_div/frac": {
+      "key": "e550908e7f3b47c3",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 125.0625\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_div/tiny": {
+      "key": "45c2ad6208ab15a2",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 0.000000125\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_div/one": {
+      "key": "87b2255a4e0c11d5",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_div/none": {
+      "key": "92e7253a8a206b7b",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_round/zero": {
+      "key": "93f83204039817b6",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_round/round": {
+      "key": "2b7961540d7c6724",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 100\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_round/frac": {
+      "key": "e359db058c6c7a79",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 1000.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_round/tiny": {
+      "key": "992b437f65372373",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_round/one": {
+      "key": "daac6f9e9cfc5b7b",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_text_round/none": {
+      "key": "f010f50797be3e1c",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_if_blank/zero": {
+      "key": "c770cecd36eab25d",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_if_blank/round": {
+      "key": "29975c391ea79d9a",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 1000\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_if_blank/frac": {
+      "key": "a99933614942cc74",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 10005\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_if_blank/tiny": {
+      "key": "70489dd9bd4d552a",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 0.00001\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_if_blank/one": {
+      "key": "3554a5de922c2038",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = none\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_if_blank/none": {
+      "key": "78c5ee973739a886",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = none\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_assigned/defaults": {
+      "key": "3008ad7bcfb4e192",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 100/2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_assigned/given": {
+      "key": "76818392f59ef092",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 980/10\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_num_queried/found": {
+      "key": "4e9ba76a1cef89ba",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 200/3001\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "proof_num_queried/blank": {
+      "key": "12fd2fca8bf35c1a",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = /\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "proof_str_join/empty": {
+      "key": "5916b73d8d049beb",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_join/space": {
+      "key": "aedca89d5b3fff98",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_join/word": {
+      "key": "c68fe15985cce450",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = ZedZed\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_join/none": {
+      "key": "a14e3d5d5ae6cd70",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_join/unset": {
+      "key": "5c6c6ace36c85864",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_len/empty": {
+      "key": "f7b748a223a5d6bb",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 1.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_len/space": {
+      "key": "8a7cb1e9f3d7fb46",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 1.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_len/word": {
+      "key": "20d36e5639b65b61",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 4.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_len/none": {
+      "key": "913c26ed7b08db0c",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 1.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_len/unset": {
+      "key": "4ea85958a06106a1",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = 1.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_null/empty": {
+      "key": "9b24c3c3132c96ab",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_null/space": {
+      "key": "16f12c22bb3c8b57",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_null/word": {
+      "key": "226167b64679cb46",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_null/none": {
+      "key": "8cfde88a84d8d23a",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_null/unset": {
+      "key": "a976bddb3b6a991c",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_blank/empty": {
+      "key": "540774f898ea2e44",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_blank/space": {
+      "key": "69b09b955059d0fb",
+      "asked": "2026-12-30T21:10:41.311Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_blank/word": {
+      "key": "f39e39170dfe78c9",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_blank/none": {
+      "key": "117c701208ac5d20",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_blank/unset": {
+      "key": "e73d3b57dcc22220",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_eq/empty": {
+      "key": "e81ccd2c382f3833",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_eq/space": {
+      "key": "3bda5b93146759a8",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_eq/word": {
+      "key": "8d15e646c56011ce",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_eq/none": {
+      "key": "6103c15adc883678",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_eq/unset": {
+      "key": "460ea46efd30eb4e",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_ne/empty": {
+      "key": "c685a640250fbb44",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_ne/space": {
+      "key": "cb0646374a649f55",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_ne/word": {
+      "key": "6b8097603f79d377",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_ne/none": {
+      "key": "cb9f410efeea22bc",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_ne/unset": {
+      "key": "4971188293f42590",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_begins/empty": {
+      "key": "5f8d67d7382299e4",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_begins/space": {
+      "key": "d7dcad134c76ba95",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_begins/word": {
+      "key": "53841ebf56934bda",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_begins/none": {
+      "key": "70f9c34458716fbf",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_begins/unset": {
+      "key": "d90311e0a3b39499",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_contains/empty": {
+      "key": "d77c4311dba5fc42",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_contains/space": {
+      "key": "ad774930ff7519e6",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_contains/word": {
+      "key": "c62136bd14d9efc8",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_contains/none": {
+      "key": "6cfb3fa030671938",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_contains/unset": {
+      "key": "16eb3a01e1da1325",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_value/empty": {
+      "key": "93df6e1b2f861745",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = other.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_value/space": {
+      "key": "c6fbbf7370484a19",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = other.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_value/word": {
+      "key": "be6acd6b3bebeb5e",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = Zed.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_value/none": {
+      "key": "490009e8e2302d7d",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = other.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_value/unset": {
+      "key": "3be2309e8bf7c8b1",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = other.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_sub/empty": {
+      "key": "9f474ef00b14ceba",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_sub/space": {
+      "key": "333faa293d0a2156",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_sub/word": {
+      "key": "4ea519805517dbd0",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = <zed>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_sub/none": {
+      "key": "0f89e75a4101a5c7",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_sub/unset": {
+      "key": "d865957e54312191",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_date/empty": {
+      "key": "8d81c605f3c26508",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_date/space": {
+      "key": "a6335157140779dc",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_date/none": {
+      "key": "1e39d644c2e95532",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_date/unset": {
+      "key": "e60e2ac2cd4fe6a9",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_num/empty": {
+      "key": "2d8898f2d1c50e96",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_num/space": {
+      "key": "61522b6f384d1ef4",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_num/none": {
+      "key": "756bc6f650a97b09",
+      "asked": "2026-12-30T21:10:45.866Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_num/unset": {
+      "key": "278326c7021b28d5",
+      "asked": "2026-12-30T21:10:49.624Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_str_default/unset": {
+      "key": "a6699be7967cf370",
+      "asked": "2026-12-30T21:10:49.624Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_desc/mixed": {
+      "key": "3260fb65cf95fe43",
+      "asked": "2026-12-30T21:10:49.624Z",
+      "said": "vOut = Zed;;q r;;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_desc/one": {
+      "key": "c1642af0efc7a306",
+      "asked": "2026-12-30T21:10:49.624Z",
+      "said": "vOut = ;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_both/mixed": {
+      "key": "97243731c82bd169",
+      "asked": "2026-12-30T21:10:49.624Z",
+      "said": "vOut = -;q r-;-;Zed-;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_both/one": {
+      "key": "d2f0d5f87fed4312",
+      "asked": "2026-12-30T21:10:49.624Z",
+      "said": "vOut = -;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_same/mixed": {
+      "key": "22b2605d75bdab75",
+      "asked": "2026-12-30T21:10:06.476Z",
+      "said": "vOut = s;d;s;d;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_same/one": {
+      "key": "e4a7b1db6f0678f1",
+      "asked": "2026-12-30T21:10:06.476Z",
+      "said": "vOut = s;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_mid/mixed": {
+      "key": "d59e4f237d5d3c72",
+      "asked": "2026-12-30T21:10:06.476Z",
+      "said": "vOut = <Ze><><q ><>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_mid/one": {
+      "key": "126277124b360e75",
+      "asked": "2026-12-30T21:10:06.476Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_inner/mixed": {
+      "key": "a6fa9529a2272999",
+      "asked": "2026-12-30T21:10:06.476Z",
+      "said": "vOut = ()(Q R)()(ZED)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_item_inner/one": {
+      "key": "63caabf327aac604",
+      "asked": "2026-12-30T21:10:06.476Z",
+      "said": "vOut = ()\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }
 }

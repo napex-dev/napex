@@ -178,7 +178,7 @@ describe('an element the runner cannot run', () => {
     ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
     ['Send Email that logs an email from the default workflow user', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('senderType', literal('DefaultWorkflowUser')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs an email from another sender'],
     ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
-    ['a loop that names its own variable for the item', stops(flow('Outer', `<loops><name>Each</name><assignNextValueToReference>vItem</assignNextValueToReference></loops>${startAt('Each')}`)), 'flow Outer.Each: Loop with assignNextValueToReference'],
+    ['a loop that names its own variable for the item', stops(flow('Outer', `<loops><name>Each</name><assignNextValueToReference>vItem</assignNextValueToReference></loops>${startAt('Each')}`)), 'flow Outer.Each: Loop with assignNextValueToReference of anything but a record variable'],
     ['a subflow that is not in the source', stops(flow('Outer', `<subflows><name>Call</name><flowName>Gone</flowName></subflows>${startAt('Call')}`)), 'flow Outer.Call: subflow Gone is not in the source'],
     ['a screen flow as a subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Screen</flowName></subflows>${startAt('Call')}`), [flow('Screen', '', 'Flow')]), 'subflow Screen of the process type Flow, which the org does not deploy'],
     ['a record-triggered subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Rec</flowName></subflows>${startAt('Call')}`), [flow('Rec', recordStart('x'))]), 'subflow Rec is a RecordAfterSave flow, which the org does not deploy'],
@@ -264,10 +264,10 @@ describe('a formula that reads no record', () => {
     expect(flows.invoke()).toEqual({ vOut: 'no object: "a" & "b"' });
   });
 
-  it('is handed the text variables it names, but not one that holds no text', () => {
+  it('is handed the text variables it names, one with no value as empty text', () => {
     const formulas = `<formulas><name>fText</name><dataType>String</dataType><expression>{!vIn} &amp; {!vNone}</expression></formulas>`;
     const flows = fakeFlows([flow('Reads', `${variable('vIn', 'String', 'input')}${variable('vNone')}${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: textsGiven });
-    expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a"}' });
+    expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a","vnone":""}' });
   });
 });
 

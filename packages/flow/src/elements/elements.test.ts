@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ApexException, Decimal, decimal, setField, sobjectOf, string, type InvocableAction, type LoggedEmail, type Value } from '@napex/apex-model';
-import { assign, fakeFlows, flow, listValue, literal, read, record, recordStart, reference, sobjectNamed, startAt, to, variable, widget } from '../running/fake-flow-host.ts';
+import { assign, fakeFlows, flow, listValue, literal, read, record, recordStart, reference, sobjectNamed, startAt, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
 import * as elements from './index.ts';
 
 const out = variable('vOut', 'String', 'output');
@@ -190,7 +190,7 @@ describe('a formula that reads no record', () => {
 
   it('is handed the text variables it names, but not one that holds no text', () => {
     const formulas = `<formulas><name>fText</name><dataType>String</dataType><expression>{!vIn} &amp; {!vNone}</expression></formulas>`;
-    const flows = fakeFlows([flow('Reads', `${variable('vIn', 'String', 'input')}${variable('vNone')}${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: (f) => string(JSON.stringify(Object.fromEntries(Object.entries(f.texts ?? {}).map(([name, text]) => [name, text()])))) });
+    const flows = fakeFlows([flow('Reads', `${variable('vIn', 'String', 'input')}${variable('vNone')}${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: textsGiven });
     expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a"}' });
   });
 });

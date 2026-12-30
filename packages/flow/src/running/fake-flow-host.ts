@@ -1,7 +1,7 @@
 // The Flow runner's host for tests: a schema of the stated objects, DML and queries that are only noted down, and the records and flows to run over them.
 
 import { parseFlowDefinition, parseXml, type FlowDefinition } from '@napex/schema';
-import { findField, getField, newSObject, ref, setField, sobjectOf, string, type ApexObject, type NativeContext, type Query, type RecordFlowFailure, type RecordFlowRun, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { findField, getField, newSObject, ref, setField, sobjectOf, string, type ApexObject, type FlowFormula, type NativeContext, type Query, type RecordFlowFailure, type RecordFlowRun, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { FlowRunner } from './flow-runner.ts';
 import type { FlowHost, Statement } from './host.ts';
 
@@ -48,6 +48,8 @@ export const listValue = (items: Value[]): Value => ref({ type: { name: 'List', 
 export const mapValue = (entries: Record<string, Value>): Value => ref({ type: { name: 'Map', args: [] }, fields: new Map(), native: Object.entries(entries).map(([k, v]) => [string(k), v]) });
 
 const textOf = (value: Value) => (value === null ? 'null' : String((value as { v: unknown }).v));
+
+export const textsGiven = (f: FlowFormula): Value => string(JSON.stringify(Object.fromEntries(Object.entries(f.texts ?? {}).map(([name, text]) => [name, text()]))));
 
 export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHost> = {}, objects: SObjectDescribe[] = [widget]) {
   const saved: { statement: Statement; rows: ApexObject[] }[] = [];

@@ -77,3 +77,16 @@ proof('second_item', [v('vTwo', 'String'), assign('Use', [item('vOut', 'one'), i
 proof('fault_path', [{ recordCreates: [{ name: 'Use', object: 'Contact', inputAssignments: [{ field: 'LastName', value: 'k' }, { field: 'AccountId', value: ref('Make') }], connector: 'Done', faultConnector: 'Own' }] }, assign('Done', [item('vOut', 'created')]), assign('Own', [item('vOut', 'own fault path')])]);
 proof('get_fault_path', [{ recordLookups: [{ name: 'Use', object: 'Account', filterLogic: 'and', filters: [{ field: 'Id', operator: 'EqualTo', value: ref('Make') }], getFirstRecordOnly: true, storeOutputAutomatically: true, connector: 'Done', faultConnector: 'Own' }] }, assign('Done', [item('vOut', ref('Use.Id'))]), assign('Own', [item('vOut', 'own fault path')])]);
 proof('update_by_id', [{ recordUpdates: [{ name: 'Use', object: 'Account', filterLogic: 'and', filters: [{ field: 'Id', operator: 'EqualTo', value: ref('Make') }], inputAssignments: [{ field: 'Site', value: ref('Make') }], connector: 'Get' }], recordLookups: [{ name: 'Get', object: 'Account', filterLogic: 'and', filters: [{ field: 'Name', operator: 'EqualTo', value: 'n' }], getFirstRecordOnly: true, storeOutputAutomatically: true, connector: 'Say' }] }, say(ref('Get.Site'))]);
+
+for (const operator of ['StartsWith', 'EndsWith', 'Contains']) proof(`filter_${operator}`, [getAccount('Site', operator), say(ref('Use.Name'))]);
+for (const [name, expression] of Object.entries({
+  or: 'IF(OR(TRUE, ISBLANK({!Make})), "a", "b")',
+  or_sign: 'IF(TRUE || ISBLANK({!Make}), "a", "b")',
+  and: 'IF(AND(FALSE, ISBLANK({!Make})), "a", "b")',
+  and_sign: 'IF(FALSE && ISBLANK({!Make}), "a", "b")',
+  if_other_branch: 'IF(FALSE, {!Make}, "b")',
+  if_of_a_variable: 'IF(ISBLANK({!vName}), "a", {!Make})',
+  case_result: 'CASE(1, 1, "a", 2, {!Make}, "b")',
+  case_default: 'CASE(1, 1, "a", {!Make})',
+  blankvalue: 'BLANKVALUE("a", {!Make})',
+})) proof(`formula_${name}`, [formula('Fx', 'String', expression), assign('Use', [item('vOut', ref('Fx'))])]);

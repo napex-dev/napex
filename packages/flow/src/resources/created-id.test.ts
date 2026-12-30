@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ApexException, findField, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
 import type { FlowHost } from '../running/host.ts';
-import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, to, variable, widget } from '../running/fake-flow-host.ts';
+import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
 
 const ID = 'a01000000000001AAA';
 const WAS_FALSE = 'Value of class java.lang.Boolean is not a ValueType: STRING';
@@ -22,7 +22,7 @@ const when = (left: string, operator: string, right: string) =>
   `<decisions><name>Use</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>${left}</leftValueReference><operator>${operator}</operator><rightValue>${right}</rightValue></conditions>${to('Then')}</rules></decisions>${assign('Then', 'vOut', literal('met'))}`;
 
 const run = (body: string, host: Partial<FlowHost>, first = 'Make') =>
-  fakeFlows([flow('Makes', make + vOut + body + startAt(first))], { evaluateFormula: (f) => string(JSON.stringify(Object.fromEntries(Object.entries(f.texts ?? {}).map(([name, text]) => [name, text()])))), ...host }).invoke();
+  fakeFlows([flow('Makes', make + vOut + body + startAt(first))], { evaluateFormula: textsGiven, ...host }).invoke();
 
 const READERS: Record<string, [body: string, made: string, before: string | null]> = {
   'a text variable': [assign('Use', 'vOut', reference('Make')), ID, null],
@@ -53,6 +53,11 @@ describe('the element that created a record, read by its name', () => {
 
   it('fails a formula only when the formula reaches it', () => {
     expect(run(formula + assign('Use', 'vOut', reference('fText')), { ...fails, evaluateFormula: () => string('a') })).toEqual({ vOut: 'a' });
+  });
+
+  it('is a Gap in a formula with a CASE after the fault path, where an org reads every branch', () => {
+    const cased = formula.replace('LEFT({!Make}, 3)', 'CASE(1, 1, "a", {!Make})');
+    expect(() => run(cased + assign('Use', 'vOut', reference('fText')), fails)).toThrow('formula fText with a CASE and the record that Make failed to create');
   });
 
   it('holds what an assignment writes over it after the fault path', () => {

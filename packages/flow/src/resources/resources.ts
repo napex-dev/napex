@@ -5,7 +5,7 @@ import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileCreatedId } from './created-id.ts';
+import { compileCreatedId, compileFailedCreatorName } from './created-id.ts';
 
 export function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
   return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
@@ -15,10 +15,13 @@ const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
 
 export function compileFormula(b: Build, element: string, formula: FlowFormula): Read {
   const type = RESULT_TYPE[formula.dataType];
-  const { lookups, textSlots, createdIds, readsRecord } = lookupsRead(b, element, formula);
+  const { lookups, textSlots, createdIdReads, readsRecord, hasCase } = lookupsRead(b, element, formula);
+  const failedCreatorName = compileFailedCreatorName(b, hasCase ? [...createdIdReads.keys()] : []);
   return (fr) => {
     const what = `flow ${fr.flow.def.name}.${element}, formula ${formula.name}`;
-    const texts = heldTexts(fr, textSlots, createdIds);
+    const failed = failedCreatorName(fr);
+    if (failed) throw flowGap(fr, element, `formula ${formula.name} with a CASE and the record that ${failed} failed to create`);
+    const texts = heldTexts(fr, textSlots, createdIdReads);
     if (lookups.length && type) {
       const elements: Record<string, { object: SObjectDescribe; record?: ApexObject }> = {};
       for (const l of lookups) {
@@ -38,22 +41,24 @@ export function compileFormula(b: Build, element: string, formula: FlowFormula):
   };
 }
 
-function heldTexts(fr: Frame, slots: ReadonlyMap<string, number>, createdIds: ReadonlyMap<string, Read>): Record<string, () => string> {
+function heldTexts(fr: Frame, slots: ReadonlyMap<string, number>, createdIdReads: ReadonlyMap<string, Read>): Record<string, () => string> {
   const held = [...slots].flatMap(([name, slot]): [string, () => string][] => {
     const v = fr.slots[slot]!;
     return v?.t === 'String' && v.v !== '' ? [[name, () => v.v]] : [];
   });
-  const created = [...createdIds].map(([name, read]) => [name, () => { const id = read(fr); return id === null ? '' : fr.host.textOf(id); }] as const);
+  const created = [...createdIdReads].map(([name, read]) => [name, () => { const id = read(fr); return id === null ? '' : fr.host.textOf(id); }] as const);
   return Object.fromEntries([...held, ...created]);
 }
 
-function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; textSlots: Map<string, number>; createdIds: Map<string, Read>; readsRecord: boolean } {
+function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; textSlots: Map<string, number>; createdIdReads: Map<string, Read>; readsRecord: boolean; hasCase: boolean } {
   const heads = new Set<string>();
   const textSlots = new Map<string, number>();
-  const createdIds = new Map<string, Read>();
+  const createdIdReads = new Map<string, Read>();
   const textVariables = new Set([...b.def.variables.values()].filter((v) => v.dataType === 'String' && !v.isCollection).map((v) => v.name.toLowerCase()));
   let readsRecord = false;
+  let hasCase = false;
   const scan = (expression: string, seen: readonly string[]): void => {
+    hasCase ||= /\bCASE\s*\(/i.test(expression);
     for (const m of expression.matchAll(MERGE_FIELD)) {
       const [head, ...path] = m[1]!.split('.');
       const lower = head!.toLowerCase();
@@ -65,7 +70,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
       else if (textVariables.has(lower)) textSlots.set(lower, b.slotNamed(lower)!);
       else if (!path.length) {
         const createdId = compileCreatedId(b, element, lower);
-        if (createdId) createdIds.set(lower, createdId);
+        if (createdId) createdIdReads.set(lower, createdId);
       }
     }
   };
@@ -76,7 +81,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
     const slot = el && b.slotNamed(lower);
     return el && object && slot !== undefined ? [{ name: el.name, object, slot }] : [];
   });
-  return { lookups, textSlots, createdIds, readsRecord };
+  return { lookups, textSlots, createdIdReads, readsRecord, hasCase };
 }
 
 export const getRecordsNamed = (b: Build, lower: string) => [...b.def.elements.values()].find((e) => e.kind === 'recordLookups' && e.name.toLowerCase() === lower);

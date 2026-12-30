@@ -27,7 +27,7 @@ export function compileCreatedId(b: Build, element: string, name: string): Read 
   };
 }
 
-export function compileFailedCreate(b: Build, names: readonly string[]): (fr: Frame) => string | undefined {
+export function compileFailedCreatorName(b: Build, names: readonly string[]): (fr: Frame) => string | undefined {
   const creators = names.flatMap((name) => creatorNamed(b, name) ?? []).map(({ name }) => ({ name, slot: b.slotOf(name) }));
   return (fr) => creators.find(({ slot }) => fr.slots[slot] === NOT_CREATED)?.name;
 }

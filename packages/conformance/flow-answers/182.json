@@ -11,7 +11,10 @@
     "proof_right_StartsWith/fails": "gap",
     "proof_right_EndsWith/fails": "gap",
     "proof_right_Contains/fails": "gap",
-    "proof_second_item/fails": "differs"
+    "proof_second_item/fails": "differs",
+    "proof_formula_if_of_a_variable/fails": "gap",
+    "proof_formula_case_result/fails": "gap",
+    "proof_formula_case_default/fails": "gap"
   },
   "answers": {
     "text/made": {
@@ -848,6 +851,186 @@
       "key": "f260e08dd07b1e19",
       "asked": "2026-12-30T19:46:06.430Z",
       "said": "vOut = null\nvMsg = null\nlimits: queries 2, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_filter_StartsWith/made": {
+      "key": "183f00dee2e42c92",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_filter_StartsWith/fails": {
+      "key": "81c8195e654cd4dc",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "threw System.FlowException: Value of class java.lang.Boolean is not a ValueType: STRING\nvOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_filter_StartsWith/skipped": {
+      "key": "a1247ee7e7a6cebf",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_filter_EndsWith/made": {
+      "key": "c0cab829ce2cf6ec",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_filter_EndsWith/fails": {
+      "key": "6e088d48ede6e3ec",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "threw System.FlowException: Value of class java.lang.Boolean is not a ValueType: STRING\nvOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_filter_EndsWith/skipped": {
+      "key": "a29642a39bc1de31",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_filter_Contains/made": {
+      "key": "1f718fbf8ea1503f",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_filter_Contains/fails": {
+      "key": "f5271f96b2cda72f",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "threw System.FlowException: Value of class java.lang.Boolean is not a ValueType: STRING\nvOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_filter_Contains/skipped": {
+      "key": "802b4ea823ed70cf",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_or/made": {
+      "key": "931bb8aca7e5ab1a",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_or/fails": {
+      "key": "1fcf7cef66fac6e4",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_or/skipped": {
+      "key": "497c4f783f9f4493",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_or_sign/made": {
+      "key": "3271a37838e65582",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_or_sign/fails": {
+      "key": "4bb284ab2137f7a0",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_or_sign/skipped": {
+      "key": "4d2e7be5566de57a",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_and/made": {
+      "key": "c08e1d8c04d215cf",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_and/fails": {
+      "key": "a43fd3e1267e3e5b",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_and/skipped": {
+      "key": "9d734733cbd679f8",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_and_sign/made": {
+      "key": "dbcdf59c029cb6ea",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_and_sign/fails": {
+      "key": "4b7dde027a17263f",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_and_sign/skipped": {
+      "key": "6f9636dcc1b4675d",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_if_other_branch/made": {
+      "key": "968356fbb7c084ac",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_if_other_branch/fails": {
+      "key": "d759b3e2b5e5335c",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_if_other_branch/skipped": {
+      "key": "01dd4e9ad1a19fce",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = b\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_if_of_a_variable/made": {
+      "key": "48d6c8988cf2773b",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = 0019O0000260hgbQAA\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_if_of_a_variable/fails": {
+      "key": "2806ac5a6c49a31d",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_if_of_a_variable/skipped": {
+      "key": "50749a39d71f6c2f",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_case_result/made": {
+      "key": "88288ef07bc1f31e",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_case_result/fails": {
+      "key": "95c541a6da97f8ff",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "threw System.FlowException: Value of class java.lang.Boolean is not a ValueType: STRING\nvOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_case_result/skipped": {
+      "key": "8a5bc93ef58838d5",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_case_default/made": {
+      "key": "11823e11f4575b31",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_case_default/fails": {
+      "key": "c662213f63066250",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "threw System.FlowException: Value of class java.lang.Boolean is not a ValueType: STRING\nvOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_case_default/skipped": {
+      "key": "9bb8eea984406e5b",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "proof_formula_blankvalue/made": {
+      "key": "9fa83fa193650685",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_blankvalue/fails": {
+      "key": "75aac6929f6859ff",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "proof_formula_blankvalue/skipped": {
+      "key": "c8dfdb49f59d5f2f",
+      "asked": "2026-12-30T19:51:30.862Z",
+      "said": "vOut = a\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }
 }

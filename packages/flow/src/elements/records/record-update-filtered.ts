@@ -9,8 +9,7 @@ import { flowGap } from '../../running/gap.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
 import { compileFilters, conditionOf, filterLogicOf, refusedQuery } from './record-filter.ts';
 import { joinOf } from '../../resources/conditions.ts';
-import { compileAssignedFields, type AssignedField } from './assigned-fields.ts';
-import { writeSavedField } from '../../resources/field-write.ts';
+import { compileAssignedFields, type AssignFields } from './assigned-fields.ts';
 
 export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
@@ -18,11 +17,11 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const filters = compileFilters(b, el);
   const join = joinOf(logic, filters.length);
   const unbuilt = ['faultConnector', 'inputReference'].find((tag) => hasChild(el.node, tag)) ?? (join ? undefined : `filter logic ${logic}`) ?? (hasChild(el.node, 'inputAssignments') ? undefined : 'no inputAssignments');
-  const fields = compileAssignedFields(b, el);
+  const assignFields = compileAssignedFields(b, el);
   const next = b.link(el.node);
   const save = dmlBatch(el.name, 'update', undefined);
   const batch: Batch<Asked> = queryBatch(el.name, (found) => {
-    const matched: Entry<ApexObject[]>[] = found.map(({ frame, rows }) => ({ frame, request: rows.map((match) => updateOf(frame, el.name, match, fields)) }));
+    const matched: Entry<ApexObject[]>[] = found.map(({ frame, rows }) => ({ frame, request: rows.map((match) => updateOf(frame, match, assignFields)) }));
     const updating = matched.filter((e) => e.request.length);
     if (updating.length) save.perform(updating);
   });
@@ -43,17 +42,13 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   };
 }
 
-function updateOf(fr: Frame,element: string, match: ApexObject, fields: AssignedField[]): ApexObject {
+function updateOf(fr: Frame, match: ApexObject, assignFields: AssignFields): ApexObject {
   const matched = sobjectOf(match)!;
   const describe = matched.describe;
   const row = newSObject(describe);
   const s = sobjectOf(row)!;
   const id = findField(describe, 'Id')!;
   setField(s, id, getField(matched, id));
-  for (const { field, read, origin } of fields) {
-    const f = findField(describe, field);
-    if (!f) throw flowGap(fr, element, `field ${field} of ${describe.name}`);
-    writeSavedField({ frame: fr, element, origin }, s, f, read(fr));
-  }
+  assignFields(fr, s);
   return row;
 }

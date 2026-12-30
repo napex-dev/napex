@@ -14,6 +14,11 @@ describe('the white space around a text input', () => {
     expect(trims.start({ vText: string(given) }).get('vtext')).toEqual(string(taken));
   });
 
+  it.each(['Picklist', 'Multipicklist'])('is cut off a %s input as a whole, and one of spaces is null', (dataType) => {
+    const picks = fakeFlows([flow('Picks', handsBack('vText').replace('String', dataType))]);
+    expect(['\ta ;  b ', '   '].map((given) => picks.start({ vText: string(given) }).get('vtext'))).toEqual([string('a ;  b'), null]);
+  });
+
   it('stays in a text collection and in an Invocable.Action', () => {
     expect(trims.start({ vList: listValue([string(' x ')]) }).get('vlist')).toMatchObject({ v: { native: { items: [string(' x ')] } } });
     expect(trims.invoke({ vText: string(' x ') }).vText).toBe(' x ');

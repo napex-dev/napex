@@ -1,7 +1,7 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { Decimal, boolean, decimal, findField, findRelationship, getField, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { Decimal, boolean, decimal, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { compileAutomaticRead } from './automatic-output.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
@@ -37,6 +37,23 @@ function readsSavedField(b: Build, head: string, name: string): boolean {
 
 const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (saved && f.type === 'double' ? savedField(v, f.scale) : v);
 
+function compileParentRead(b: Build, element: string, name: string): Read {
+  const [head = '', lookup = '', field = '', ...further] = name.split('.');
+  const slot = b.slotNamed(head.toLowerCase())!;
+  return (fr) => {
+    const child = sobjectIn(fr.slots[slot]!);
+    const key = child && findRelationship(child.describe, lookup);
+    const parent = child && key && sobjectIn(getParent(child, key));
+    const f = parent && findField(parent.describe, field);
+    if (!f || parent.queried || further.length) throw flowGap(fr, element, `a relationship of ${head} (${name})`);
+    const v = getField(parent, f);
+    if (v === null && f.type === 'boolean') throw flowGap(fr, element, `an empty checkbox of a parent record (${name})`);
+    return v;
+  };
+}
+
+const sobjectIn = (v: Value): SObjectState | undefined => (v?.t === 'Ref' ? sobjectOf(v.v) : undefined);
+
 export function compileRead(b: Build, element: string, name: string): Read {
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
@@ -57,6 +74,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (lower === '$flow') return compileFlowGlobal(element, field);
   if (lower === '$userrole') return compileUserRole(element, field, deep);
   if (lower === '$label') return compileLabel(element, field, deep);
+  if (deep && recordVariable(b, head)) return compileParentRead(b, element, name);
   if (deep) {
     const el = getRecordsNamed(b, lower);
     const one = el && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';

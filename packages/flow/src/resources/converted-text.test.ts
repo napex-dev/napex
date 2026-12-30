@@ -1,4 +1,4 @@
-import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, getField, integer, ref, setField, sobjectOf, temporalOf, timeValue, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, getField, integer, ref, setField, setParent, sobjectOf, temporalOf, timeValue, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import type { FlowHost } from '../running/host.ts';
 import { assign, fakeFlows, flow, record, reference, sobjectNamed, startAt } from '../running/fake-flow-host.ts';
@@ -69,7 +69,7 @@ describe('a number in a text field', () => {
 });
 
 describe('a date in a text field', () => {
-  it.each([['en_US', 'en_US', 'March 10, 2026'], ['en_US', 'fr', 'mars 10, 2026'], ['da_DK', 'da', '10. marts 2026'], ['fr_FR', 'en_US', '10 March 2026'], ['ja_JP', 'ja', '2026年3月10日']])('is written by the locale %s with the month of the language %s', (locale, language, text) => {
+  it.each([['en_US', 'en_US', 'March 10, 2026'], ['en_US', 'fr', 'mars 10, 2026'], ['da_DK', 'da', '10. marts 2026'], ['fr_FR', 'en_US', '10 March 2026'], ['ja_JP', 'ja', '2026年3月10日'], ['en_US', 'da', 'marts 10, 2026']])('is written by the locale %s with the month of the language %s', (locale, language, text) => {
     expect(plain(given('Date', day(), 'Text__c', user(locale, language)))).toBe(text);
   });
 
@@ -77,10 +77,22 @@ describe('a date in a text field', () => {
     expect(plain(given('DateTime', moment(5), 'Text__c', user(locale, 'en_US', zone)))).toBe(text);
   });
 
-  it('stops with a Gap for a month, a day or a half of the day no recording shows', () => {
-    expect(() => given('Date', day(30), 'Text__c', user('da_DK', 'da'))).toThrow('the name of month 4 in the language da');
-    expect(() => given('Date', day(-5), 'Text__c', user('ja_JP', 'ja'))).toThrow('a day below 10 in the locale ja_JP');
-    expect(() => given('DateTime', moment(20), 'Text__c', user('en_IN'))).toThrow('PM in the locale en_IN');
+  it.each([['da', 'august'], ['de', 'August'], ['fr', 'août']])('has the month names of the language %s', (language, name) => {
+    expect(plain(given('Date', day(153), 'Text__c', user('en_GB', language)))).toBe(`10 ${name} 2026`);
+  });
+
+  it.each([
+    ['ja_JP', '2026年3月4日', '2026/03/04 9:00', '2026/03/04 15:00'],
+    ['en_IN', '4 March 2026', '04/03/2026, 9:00 am', '04/03/2026, 3:00 pm'],
+    ['en_CA', 'March 4, 2026', '2026-03-04, 9:00 a.m.', '2026-03-04, 3:00 p.m.'],
+    ['de_CH', '4. March 2026', '04.03.2026, 09:00', '04.03.2026, 15:00'],
+  ])('writes a day below 10 and both halves of the day in %s', (locale, date, morning, afternoon) => {
+    const written = [given('Date', day(-6), 'Text__c', user(locale)), ...[9, 15].map((hour) => given('DateTime', moment(hour, -6), 'Text__c', user(locale)))];
+    expect(written.map(plain)).toEqual([date, morning, afternoon]);
+  });
+
+  it('stops with a Gap for a month name and a time no recording shows', () => {
+    expect(() => given('Date', day(), 'Text__c', user('en_GB', 'es'))).toThrow('the name of month 3 in the language es');
     expect(() => given('DateTime', datetimeValue(-3_000_000_000_000), 'Text__c', user('en_US', 'en_US', 'America/New_York'))).toThrow('before 1900');
   });
 });
@@ -102,6 +114,53 @@ describe('other values in a text field', () => {
     const add = `<assignments><name>Put</name><assignmentItems><assignToReference>vRow.Text__c</assignToReference><operator>Add</operator><value>${reference('vIn')}</value></assignmentItems></assignments>`;
     const out = fakeFlows([flow('Adds', row('vRow') + holds('vIn', 'Date') + add + startAt('Put'))], {}, [target]).invoke({ vRow: ref(record(target, { Text__c: 'on ' })), vIn: day() });
     expect(plain(fieldOf(out.vRow, 'Text__c'))).toBe('on March 10, 2026');
+  });
+});
+
+describe('adding to a text', () => {
+  const add = (to: string, value: string) => `<assignments><name>Put</name><assignmentItems><assignToReference>${to}</assignToReference><operator>Add</operator><value>${reference(value)}</value></assignmentItems></assignments>`;
+  const adds = (to: string, value: string, inputs: Record<string, Value>) =>
+    fakeFlows([flow('Adds', row('vRow') + row('vFrom') + holds('vOut', 'String') + holds('vIn', 'Date') + add(to, value) + startAt('Put'))], {}, [target]).invoke(inputs);
+
+  it('leaves what a field holds when nothing is added, and makes an empty field the empty text', () => {
+    expect(plain(fieldOf(adds('vRow.Text__c', 'vIn', { vRow: ref(record(target, { Text__c: 'on ' })) }).vRow, 'Text__c'))).toBe('on ');
+    expect(plain(fieldOf(adds('vRow.Text__c', 'vFrom.At__c', { vRow: ref(record(target)), vFrom: ref(record(target)) }).vRow, 'Text__c'))).toBe('');
+  });
+
+  it('gives a text variable the text of a record field, and stops with a Gap for a date variable', () => {
+    const source = record(target);
+    setField(sobjectOf(source)!, findField(target, 'Sum__c')!, number('1234.50'));
+    expect(adds('vOut', 'vFrom.Sum__c', { vFrom: ref(source) }).vOut).toBe('1,234.5');
+    expect(() => adds('vOut', 'vIn', { vIn: day() })).toThrow('assignment operator Add on vOut, a Date on a null');
+  });
+});
+
+describe('a literal in a record element, for a text field', () => {
+  const make = (element: string, value: string) =>
+    fakeFlows([flow('Makes', `<${element}><name>Do</name><object>Target__c</object><inputAssignments><field>Text__c</field><value>${value}</value></inputAssignments></${element}>` + startAt('Do'))], {}, [target]);
+
+  it.each(['<numberValue>4321.5</numberValue>', '<dateValue>2027-09-02</dateValue>'])('leaves the field empty in Create Records: %s', (value) => {
+    const flows = make('recordCreates', value);
+    flows.invoke();
+    expect(fieldOf(flows.saved[0]!.rows[0], 'Text__c')).toBeNull();
+  });
+
+  it('stops with a Gap for a checkbox', () => {
+    expect(() => make('recordCreates', '<booleanValue>true</booleanValue>').invoke()).toThrow('booleanValue for the text field Text__c');
+  });
+});
+
+describe('a field of the parent of a record variable', () => {
+  const child = sobjectNamed('Child__c', [], { fields: [{ name: 'Id', type: 'id' }, { name: 'Parent__c', type: 'reference', referenceTo: ['Target__c'], relationshipName: 'Parent__r' }] }) as SObjectDescribe;
+  const reads = (source: ApexObject) =>
+    fakeFlows([flow('Reads', row('vRow') + holds('vFrom', 'SObject', '<objectType>Child__c</objectType>') + assign('Put', 'vRow.Text__c', reference('vFrom.Parent__r.Sum__c')) + startAt('Put'))], {}, [target, child]).invoke({ vRow: ref(record(target)), vFrom: ref(source) });
+
+  it('is read from the parent set in memory, and is a Gap when none is', () => {
+    const [source, parent] = [record(child), record(target)];
+    setField(sobjectOf(parent)!, findField(target, 'Sum__c')!, number('-4.50'));
+    expect(() => reads(source)).toThrow('a relationship of vFrom (vFrom.Parent__r.Sum__c)');
+    setParent(sobjectOf(source)!, findField(child, 'Parent__c')!, ref(parent));
+    expect(plain(fieldOf(reads(source).vRow, 'Text__c'))).toBe('-4.5');
   });
 });
 

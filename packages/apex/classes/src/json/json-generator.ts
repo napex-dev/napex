@@ -1,7 +1,7 @@
 // System.JSONGenerator: JSON written value by value, compact or Jackson pretty, with Jackson's out-of-sequence errors (cases jsonstream/*).
 import { NotImplementedError, holdsNaN, ApexException, Decimal, defineNativeClasses, formatDouble, type NativeContext, type NativeInstanceMethod, type Value, string, boolean, blobOf } from '@napex/apex-model';
 import { jsonError, type Node } from '@napex/apex-values';
-import { CUT, quote, toNode, withDatetimeZone, type Cycle } from './json.ts';
+import { CUT, quote, toNode, type Cycle } from './json.ts';
 import { toId } from '../system/id.ts';
 
 const GENERATOR = 'JSONGenerator';
@@ -142,7 +142,7 @@ function numberText(value: Value): { kind: Kind; text: string } {
 }
 
 function writeValue(g: GeneratorState, ctx: NativeContext, v: Value): void {
-  const { node, cycle } = withDatetimeZone('+0000', () => toNode(ctx, v, { rootMapInOrder: true }));
+  const { node, cycle } = toNode(ctx, v, { generator: true });
   emit(g, node, cycle);
 }
 

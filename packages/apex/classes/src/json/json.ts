@@ -31,21 +31,10 @@ function isA(v: Value, name: string): v is { t: 'Ref'; v: ApexObject } {
   return v?.t === 'Ref' && v.v.type.name === name;
 }
 
-let datetimeZone: 'Z' | '+0000' = 'Z';
-export function withDatetimeZone<T>(zone: 'Z' | '+0000', fn: () => T): T {
-  const before = datetimeZone;
-  datetimeZone = zone;
-  try {
-    return fn();
-  } finally {
-    datetimeZone = before;
-  }
-}
-
 interface Walk {
   ctx: NativeContext;
   suppressNulls: boolean;
-  rootMapInOrder: boolean;
+  generator: boolean;
   inside: Set<ApexObject>;
   step?: string;
   cycle?: Cycle;
@@ -58,9 +47,9 @@ export interface Cycle {
 
 export const CUT: Node = { k: 'null' };
 
-export function toNode(ctx: NativeContext, v: Value, { suppressNulls = false, rootMapInOrder = false } = {}): { node: Node; cycle?: Cycle } {
-  const walk: Walk = { ctx, suppressNulls, rootMapInOrder, inside: new Set() };
-  return { node: valueNode(walk, v, true), cycle: walk.cycle };
+export function toNode(ctx: NativeContext, v: Value, { suppressNulls = false, generator = false } = {}): { node: Node; cycle?: Cycle } {
+  const walk: Walk = { ctx, suppressNulls, generator, inside: new Set() };
+  return { node: valueNode(walk, v, { root: true, offset: generator }), cycle: walk.cycle };
 }
 
 function shortened(text: string): string {
@@ -83,7 +72,7 @@ function collect<T, R>(walk: Walk, items: readonly T[], each: (item: T, index: n
   return out;
 }
 
-function valueNode(walk: Walk, v: Value, root = false): Node {
+function valueNode(walk: Walk, v: Value, { root = false, offset = false } = {}): Node {
   if (v === null) return NULL;
   switch (v.t) {
     case 'String':
@@ -104,8 +93,7 @@ function valueNode(walk: Walk, v: Value, root = false): Node {
   if (temporal) {
     if (temporal.kind === 'Date') return str(isoDate(temporal.key));
     if (temporal.kind === 'Time') return str(`${isoTime(temporal.key)}Z`);
-    if (datetimeZone === '+0000') return str(`${gmtDatetime(temporal.key)}.${String(((temporal.key % 1000) + 1000) % 1000).padStart(3, '0')}+0000`.replace(' ', 'T'));
-    return str(`${gmtDatetime(temporal.key)}.${String(((temporal.key % 1000) + 1000) % 1000).padStart(3, '0')}Z`.replace(' ', 'T'));
+    return str(`${gmtDatetime(temporal.key)}.${String(((temporal.key % 1000) + 1000) % 1000).padStart(3, '0')}${offset ? '+0000' : 'Z'}`.replace(' ', 'T'));
   }
   const obj = v.v;
   if (walk.inside.has(obj)) return cut(walk, obj, v);
@@ -119,6 +107,7 @@ function valueNode(walk: Walk, v: Value, root = false): Node {
 function objectNode(walk: Walk, v: Value & { t: 'Ref' }, root: boolean): Node {
   const { ctx, suppressNulls } = walk;
   const obj = v.v;
+  const held = { offset: root && walk.generator };
   const own = ctx.jsonOf(obj, suppressNulls);
   if (own !== undefined) return shaped(walk, own);
   const constant = ctx.enumName(obj);
@@ -127,17 +116,17 @@ function objectNode(walk: Walk, v: Value & { t: 'Ref' }, root: boolean): Node {
     const type = v.v.type.name === 'List' ? 'java.util.ArrayList' : 'java.util.LinkedHashSet';
     const items = collect(walk, ctx.items(v)!, (x, i) => {
       if (root) walk.step = `${type}[${i}]`;
-      return valueNode(walk, x);
+      return valueNode(walk, x, held);
     });
     return { k: 'arr', items, pos: 0 };
   }
   if (isA(v, 'Map')) {
     const keys = ctx.items(ctx.call(v, 'keySet', []))!;
-    const ordered = root && walk.rootMapInOrder ? keys : [...keys].reverse();
+    const ordered = root && walk.generator ? keys : [...keys].reverse();
     const entries = collect(walk, ordered, (k): [string, Node] => {
       const key = keyText(ctx, k, suppressNulls);
       if (root) walk.step = `java.util.LinkedHashMap["${key}"]`;
-      return [key, valueNode(walk, ctx.call(v, 'get', [k]))];
+      return [key, valueNode(walk, ctx.call(v, 'get', [k]), held)];
     });
     return { k: 'obj', entries, pos: 0 };
   }
@@ -195,7 +184,7 @@ function sobjectNode(walk: Walk, s: SObjectState): Node {
   const attributes: [string, Node][] = [['type', str(s.describe.name)]];
   if (id?.t === 'String') attributes.push(['url', str(`/services/data/v${API_VERSION}/sobjects/${s.describe.name}/${id.v}`)]);
   const entries: [string, Node][] = [['attributes', { k: 'obj', entries: attributes, pos: 0 }]];
-  for (const slot of orderedFields(s)) entries.push([slot.name, blobOf(slot.value ?? undefined) ? blobFieldNode(blobOf(slot.value ?? undefined)!) : withDatetimeZone('+0000', () => valueNode(walk, slot.value))]);
+  for (const slot of orderedFields(s)) entries.push([slot.name, blobOf(slot.value ?? undefined) ? blobFieldNode(blobOf(slot.value ?? undefined)!) : valueNode(walk, slot.value, { offset: true })]);
   for (const slot of s.parents.values()) entries.push([slot.name, valueNode(walk, slot.value)]);
   for (const slot of s.children.values()) {
     const rows = slot.value && (isA(slot.value, 'List') || isA(slot.value, 'Set')) ? ctx.items(slot.value)! : [];

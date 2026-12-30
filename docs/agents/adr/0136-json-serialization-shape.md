@@ -18,7 +18,7 @@ Sorting keys or using JSON.stringify would change output that tests compare as t
 - `packages/apex/classes/src/json/json-dml-options.ts`, `MEMBERS`: The JSON members of each type, in the order the org writes them: \[JSON name, Apex field\]. A name without a field (LocalizeErrors) is always null.
 - `packages/apex/classes/src/json/json-generator.ts`, `writable`: The org fails here with an unrecoverable system error whose text is random (cases jsonstream/015).
 - `packages/apex/classes/src/json/json-generator.ts`, `decimalText`: Java's BigDecimal.toString: scientific once the exponent is below -6 (case jsonstream/003).
-- `packages/apex/classes/src/json/json-generator.ts`, `objectNode`: What writeObject writes for a value: JSON.serialize's tree, with a Datetime as `+0000` and a top-level Map in insertion order.
+- `packages/apex/classes/src/json/json-generator.ts`, `objectNode`: What writeObject writes for a value: JSON.serialize's tree, with a top-level Map in insertion order, and a Datetime as `+0000` where it is the value itself or directly in a List, Set or Map that is the value. Deeper, and in a field of an Apex class, it ends in `Z` (case json/156).
 - `packages/apex/classes/src/json/json-generator.ts`, `objectNode`: JSON.serialize lists a Map's entries newest first; writeObject's top level lists them as put (case jsonstream/018).
 - `packages/apex/classes/src/json/json.ts`, `API_VERSION`: The API version in an SObject's `attributes.url` (case json/003): the scratch org's.
 - `packages/apex/classes/src/json/json.ts`, `objectNode.ordered`: Reverse insertion order (cases json/001, 010). A generator writes the root Map in insertion order, and the walk follows the order written, which decides where a cycle stops it (case jsonstream/021).
@@ -29,7 +29,7 @@ Sorting keys or using JSON.stringify would change output that tests compare as t
 - `packages/apex/classes/src/json/json.ts`, `cut`: A cycle of SObjects is a Gap: the org answers with an internal error whose numbers no one can predict.
 - `packages/apex/classes/src/json/json.ts`, `blobFieldNode`: A Blob field of an SObject is written as an object, not as its base64 text (case json/037).
 - `packages/apex/classes/src/json/json.ts`, `sobjectNode`: `{"attributes":{"type":"Account"},"Name":"x"}`: fields in the order set, then parents; `url` once the record has an Id. Nulls stay, whatever suppressNulls says (case json/003).
-- `packages/apex/classes/src/json/json.ts`, `sobjectNode`: A Datetime field of an SObject ends in `+0000`, where a Datetime of its own ends in `Z` (flow questions of #183, all on records a flow handed back).
+- `packages/apex/classes/src/json/json.ts`, `sobjectNode`: A Datetime field of an SObject ends in `+0000`, at any depth and by every method, where JSON.serialize ends a Datetime of its own in `Z`, one read off the record too (case json/156).
 - `packages/apex/classes/src/json/json.ts`, `sobjectNode`: Child rows are a query result; a subquery with no rows is left out (case json/039).
 - `packages/apex/classes/src/metadata/metadata-deploy.ts`, `DATA`: The data classes, with their fields in the order JSON.serialize writes them (case tests/Tst_MetadataDeploy deployResultSerialized).
 - `packages/apex/classes/src/metadata/metadata-deploy.ts`, `blank`: A constructor that sets every declared field: null, or an empty list for a List field (so each is there to serialize).

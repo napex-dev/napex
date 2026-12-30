@@ -9,12 +9,11 @@ import { faultPath } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileRead, compileWrite } from '../../resources/references.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
-import { writeSavedField } from '../../resources/field-write.ts';
 
 export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
-  const fields = compileAssignedFields(b, el);
+  const assignFields = compileAssignedFields(b, el);
   const input = childText(el.node, 'inputReference');
   const readInput = input ? compileRead(b, el.name, input) : undefined;
   const idTo = childText(el.node, 'assignRecordIdToReference');
@@ -44,12 +43,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
       const describe = fr.host.sobject(object);
       if (!describe) throw flowGap(fr, el.name, `Create Records of ${object}`);
       const row = newSObject(describe);
-      const s = sobjectOf(row)!;
-      for (const { field, read, origin } of fields) {
-        const f = findField(describe, field);
-        if (!f) throw flowGap(fr, el.name, `field ${field} of ${object}`);
-        writeSavedField({ frame: fr, element: el.name, origin }, s, f, read(fr));
-      }
+      assignFields(fr, sobjectOf(row)!);
       return { batch, request: [row], then: next(), ...faultPath(onFault) };
     },
   };

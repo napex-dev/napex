@@ -109,8 +109,8 @@ export function compileCalculation(b: Build, element: string, target: string, op
         return write(fr, fr.host.scalarList(ITEM_TYPES[kind.of], [...itemsOf(before), after]));
       case 'text': {
         if (operator === 'Subtract') throw gap(fr);
-        const added = field ? asText({ frame: fr, element, origin }, after) : after;
-        if ((added === null && field) || (added !== null && added.t !== 'String') || (before !== null && before.t !== 'String')) throw unbuilt();
+        const added = field || origin?.from === 'field' ? asText({ frame: fr, element, origin }, after) : after;
+        if ((added !== null && added.t !== 'String') || (before !== null && before.t !== 'String')) throw unbuilt();
         return write(fr, string((before?.v ?? '') + (added?.v ?? '')));
       }
     }

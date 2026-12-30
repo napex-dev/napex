@@ -40,7 +40,6 @@ interface Spelling {
   date: string;
   moment: string;
   halves?: Readonly<Record<string, string>>;
-  shortDayUnrecorded?: true;
 }
 
 const ENGLISH_HALVES = { AM: 'AM', PM: 'PM' };
@@ -51,16 +50,19 @@ const SPELLINGS: Readonly<Record<string, Spelling>> = {
   de_DE: { date: 'd. MMMM yyyy', moment: 'dd.MM.yyyy, HH:mm' },
   en_GB: { date: 'd MMMM yyyy', moment: 'dd/MM/yyyy, HH:mm' },
   fr_FR: { date: 'd MMMM yyyy', moment: 'dd/MM/yyyy HH:mm' },
-  de_CH: { date: 'd. MMMM yyyy', moment: 'dd.MM.yyyy, HH:mm', shortDayUnrecorded: true },
-  en_CA: { date: 'MMMM d, yyyy', moment: 'yyyy-MM-dd, h:mm a', halves: { PM: 'p.m.' }, shortDayUnrecorded: true },
-  en_IN: { date: 'd MMMM yyyy', moment: 'dd/MM/yyyy, h:mm a', halves: { AM: 'am' }, shortDayUnrecorded: true },
-  ja_JP: { date: 'yyyy年M月d日', moment: 'yyyy/MM/dd H:mm', shortDayUnrecorded: true },
+  de_CH: { date: 'd. MMMM yyyy', moment: 'dd.MM.yyyy, HH:mm' },
+  en_CA: { date: 'MMMM d, yyyy', moment: 'yyyy-MM-dd, h:mm a', halves: { AM: 'a.m.', PM: 'p.m.' } },
+  en_IN: { date: 'd MMMM yyyy', moment: 'dd/MM/yyyy, h:mm a', halves: { AM: 'am', PM: 'pm' } },
+  ja_JP: { date: 'yyyy年M月d日', moment: 'yyyy/MM/dd H:mm' },
 };
 
-const MONTHS: Readonly<Record<string, Readonly<Record<number, string>>>> = { da: { 3: 'marts' }, de: { 3: 'März' }, fr: { 3: 'mars' } };
+const MONTHS: Readonly<Record<string, readonly string[]>> = {
+  da: ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'],
+  de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+};
 
 const ENGLISH = { locale: 'en_US', language: 'en_US' };
-const FIRST_LONG_DAY = 10;
 const STANDARD_TIMES = Date.UTC(1900, 0, 1);
 const HALF_OF_DAY = /[AP]M$/;
 
@@ -75,15 +77,14 @@ function spellingFor(fr: Frame, gap: Unrecorded): Spelling {
 
 function temporalText(fr: Frame, kind: 'Date' | 'Datetime', key: number, gap: Unrecorded): string {
   const { locale, language } = fr.host.userLocale();
-  const { date, moment, halves, shortDayUnrecorded } = spellingFor(fr, gap);
+  const { date, moment, halves } = spellingFor(fr, gap);
   const zone = kind === 'Date' ? 'GMT' : fr.host.timeZone();
   const ms = kind === 'Date' ? key * MS_PER_DAY : key;
   if (zone !== 'GMT' && ms < STANDARD_TIMES) throw gap('before 1900');
-  const { day, month } = fieldsOf(ms, offsetAt(zone, ms));
-  if (shortDayUnrecorded && day < FIRST_LONG_DAY) throw gap(`on a day below ${FIRST_LONG_DAY} in the locale ${locale}`);
+  const { month } = fieldsOf(ms, offsetAt(zone, ms));
   const pattern = kind === 'Date' ? date : moment;
   const monthName = (): string => {
-    const name = MONTHS[language]?.[month];
+    const name = MONTHS[language]?.[month - 1];
     if (!name) throw gap(`with the name of month ${month} in the language ${language}`);
     return `'${name}'`;
   };

@@ -36,11 +36,14 @@ function refuseStart(def: FlowDefinition, host: FlowHost): void {
   throw new NotImplementedError(`flow ${def.name}: Flow.Interview of the process type ${def.processType}`, host.loc);
 }
 
+const TRIMMED = new Set(['String', 'Picklist', 'Multipicklist']);
 const EDGES = /^[\0- ]+|[\0- ]+$/g;
 
 function takenByInterview(v: FlowVariable, value: Value): Value {
   if (isNumber(v)) return givenByApex(value);
-  return v.dataType === 'String' && value?.t === 'String' && !value.id ? string(value.v.replace(EDGES, '')) : value;
+  if (!TRIMMED.has(v.dataType) || value?.t !== 'String' || value.id) return value;
+  const text = value.v.replace(EDGES, '');
+  return text === '' && v.dataType !== 'String' ? null : string(text);
 }
 
 function interviewInputs(def: FlowDefinition, inputs: ReadonlyMap<string, Value>): Map<string, Value> {

@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "in abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "in null = true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "in_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "in fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id IN ('abc')))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "in_caught null = true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "notin abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "notin null = true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "notin_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "notin fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id NOT IN ('abc')))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "notin_caught null = true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "contains abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "contains null = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "contains_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE '%abc%'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "contains_caught null = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "contains fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE '%%'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "starts abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "starts null = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "starts_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "starts fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE 'abc%'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "starts_caught null = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "starts fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE '%'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ends abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ends null = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ends_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "ends fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE '%abc'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "ends_caught null = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "ends fault = This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE '%'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkin abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkin null = true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkin_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "linkin fault = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c IN ('abc')))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkin_caught null = true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkcontains abc = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkcontains null = false CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X | ()"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkcontains_caught abc = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "linkcontains fault = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%abc%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "linkcontains_caught null = true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "linkcontains fault = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>."
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "thrown = System.DmlException CANNOT_EXECUTE_FLOW_TRIGGER | Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information. Error ID: X: []"
+    }
+  ],
+  "exception": null
+}

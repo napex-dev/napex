@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_in_one  = 1: r01"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_in_two  = 2: r01 r03"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_in_nul  = null"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_in_one_not  = 4: r02 r03 r04 r05"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_in_two_not  = 3: r02 r04 r05"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_in_nul_not  = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_notin_one  = 4: r02 r03 r04 r05"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_notin_two  = 3: r02 r04 r05"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_notin_nul  = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_notin_one_not  = 1: r01"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_notin_two_not  = 2: r01 r03"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "day_notin_nul_not  = null"
+    }
+  ],
+  "exception": null
+}

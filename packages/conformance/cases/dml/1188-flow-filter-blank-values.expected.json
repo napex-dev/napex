@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains lead space = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains lead space Beta = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains lead two spaces = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains trail two spaces = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains both = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains trail tab = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains lead tab = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains trail newline = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains tab only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains newline only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains spaces only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "contains nbsp only = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts lead space = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts lead space Beta = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts lead two spaces = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts trail two spaces = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts both = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts trail tab = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts lead tab = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts trail newline = 3: r01 r02 r03"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts tab only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts newline only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts spaces only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "starts nbsp only = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends lead space = 1: r02"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends lead space Beta = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends lead two spaces = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends trail two spaces = 1: r02"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends both = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends trail tab = 1: r02"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends lead tab = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends trail newline = 1: r02"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends tab only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends newline only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends spaces only = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "ends nbsp only = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "in [null,null] = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "in [null,a_b] = 1: r05"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "notin [null,null] = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "notin [null,a_b] = 10: r01 r02 r03 r04 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "in_or [null,alpha] = 2: r01 r02"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "in_or [empty text] = 1: r01"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "notin_not [null,alpha] = 1: r02"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "notin_not [empty text] = null"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "in_not [null,alpha] = 10: r01 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "in_not [empty text] = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "soql () in: | not in: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "soql (null) in: r08 | not in: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "soql () in: r08 | not in: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "soql (null, alpha) in: r02 r08 | not in: r01 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    }
+  ],
+  "exception": null
+}

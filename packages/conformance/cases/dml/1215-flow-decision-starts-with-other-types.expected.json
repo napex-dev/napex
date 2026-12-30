@@ -1,0 +1,263 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nothing [] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nothing [x] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nothing [true] - sw_true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "nothing [1] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null text [null] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5 [5] - sw_num ew_num sw_cur ew_cur"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5 [5.0] - sw_num sw_cur"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5 [5.00] - sw_num sw_cur"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5 [15] - ew_num ew_cur sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5 [51] - sw_num sw_cur"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5 [x5.00] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1.5 [1.5] - sw_num ew_num sw_cur ew_cur sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1.5 [1.50] - sw_num sw_cur sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1.5 [1,5] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1000 [1000] - sw_num ew_num sw_cur ew_cur sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1000 [1,000] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1000 [1000.00] - sw_num sw_cur sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1000 [1,000.00] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 1000 [$1,000.00] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5.00 [5] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5.00 [5.00] - sw_num ew_num sw_cur ew_cur"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num 5.00 [05] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num -0.5 [-0.5] - sw_num ew_num sw_cur ew_cur"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num -0.5 [-.5] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "num -0.5 [0.5] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool true [true] - sw_bool ew_bool sw_true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool true [TRUE] - sw_bool ew_bool sw_true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool true [True] - sw_bool ew_bool sw_true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool true [false] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool true [1] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool false [false] - sw_bool ew_bool"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool false [FALSE] - sw_bool ew_bool"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool false [true] - sw_true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "bool false [0] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [2024-01-05] - sw_date ew_date"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [1/5/2024] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [01/05/2024] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [Fri Jan 05] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [2024] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [05] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "date [2024-01-05 00:00:00] - sw_date"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [2024-01-05 18:30:00] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [2024-01-05T18:30:00Z] - sw_time ew_time"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [2024-01-05T18:30:00.000Z] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [2024-01-05T10:30:00] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [1/5/2024] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [1/5/2024, 10:30 AM] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [1/5/2024 10:30 AM] - sw_one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [2024-01-05] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [Z] -"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "datetime [00] -"
+    }
+  ],
+  "exception": null
+}

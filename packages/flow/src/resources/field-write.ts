@@ -3,6 +3,7 @@
 import { MS_PER_DAY, NotImplementedError, dateValue, fieldValue, integer, setField, temporalOf, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { offsetAt } from '@napex/apex-values';
 import { hasRecordedScale, paddedBySave } from './number-scale.ts';
+import { withoutText } from './number-text.ts';
 
 export function dayOf(v: Value, zone?: string): Value {
   const t = temporalOf(v);
@@ -25,5 +26,5 @@ export function writeSavedField(s: SObjectState, f: FieldDescribe, v: Value): vo
 
 export function writeField(s: SObjectState, f: FieldDescribe, v: Value): void {
   if (f.type !== 'int' && !hasRecordedScale(v)) throw new NotImplementedError(`the scale of the number a flow writes to the field ${f.name}`);
-  setField(s, f, fieldValue(s.describe, f, f.type === 'date' ? dayOf(v) : f.type === 'int' ? wholeOf(f, v) : v));
+  setField(s, f, fieldValue(s.describe, f, f.type === 'date' ? dayOf(v) : f.type === 'int' ? wholeOf(f, v) : withoutText(v)));
 }

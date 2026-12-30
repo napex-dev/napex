@@ -1,0 +1,253 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single unset = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single null = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single '' = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single alpha = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single ALPHA = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single alpha space = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single alpha,a_b = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single alp = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_single % = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single unset = 13: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single null = 13: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single '' = 13: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single alpha = 13: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single ALPHA = 13: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single alpha space = 13: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single alpha,a_b = 14: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single alp = 14: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_single % = 14: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_literal literal = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_literal literal = 14: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_emptylit literal = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_emptylit literal = 13: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_number literal = 3: r11 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_number literal = 3: r11 r13 r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_number literal = 1: r14"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id null = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id whole = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id fifteen = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id lower = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id prefix = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id last four = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id '%' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "contains_id 'zzz' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id null = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id whole = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id fifteen = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id lower = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id prefix = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id last four = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id '%' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "starts_id 'zzz' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id null = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id whole = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id fifteen = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id lower = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id prefix = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id last four = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id '%' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ends_id 'zzz' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    }
+  ],
+  "exception": null
+}

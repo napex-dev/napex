@@ -1,12 +1,13 @@
 // Flow runner: the one operator table and the one join of conditions. Decisions build their tests over the frame here (cases dml/171, 1014), entry conditions and record filters build on the same two.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { parseFilterLogic, type FilterLogic, type Value } from '@napex/apex-model';
-import { itemsOf } from './collections.ts';
+import { MS_PER_DAY, parseFilterLogic, temporalOf, type FilterLogic, type Value } from '@napex/apex-model';
+import { isCollection, itemsOf } from './collections.ts';
+import { numberText } from './number-text.ts';
 import type { Build, Frame } from '../running/compiled.ts';
 import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileRead, compileValue } from './references.ts';
+import { compileComparedValue, compileRead, compileValue } from './references.ts';
 
 export type Test = (fr: Frame) => boolean;
 
@@ -38,6 +39,28 @@ function wanted(r: Value, gap: Gap): boolean {
   return r.v;
 }
 
+function comparedText(v: NonNullable<Value>, gap: Gap): string {
+  if (v.t === 'String') return v.v;
+  if (v.t === 'Boolean') return String(v.v);
+  if (number(v) !== undefined) {
+    const text = numberText(v);
+    if (text === undefined) throw gap(`with the number ${String(v.v)}, whose text no recording gives`);
+    return text;
+  }
+  const time = temporalOf(v);
+  if (time?.kind === 'Date') return new Date(time.key * MS_PER_DAY).toISOString().slice(0, 10);
+  if (time?.kind === 'Datetime') return new Date(time.key).toISOString().replace(/\.\d+Z$/, 'Z');
+  throw gap(`with a ${time?.kind ?? v.t}`);
+}
+
+const textTest = (holds: (text: string, part: string) => boolean): Operator => (l, r, gap) => {
+  if (l === null || r === null) return false;
+  if (l.t !== 'String') throw gap(`on a ${l.t}`);
+  return holds(l.v.toLowerCase(), comparedText(r, gap).toLowerCase());
+};
+
+const COMPARES_TEXT: ReadonlySet<string> = new Set(['StartsWith', 'EndsWith']);
+
 export const OPERATORS: Record<string, Operator> = {
   EqualTo: equality,
   NotEqualTo: (l, r, gap) => !equality(l, r, gap),
@@ -46,11 +69,17 @@ export const OPERATORS: Record<string, Operator> = {
     if (l.t === 'String' && r.t === 'String') return l.v.toLowerCase().includes(r.v.toLowerCase());
     throw gap(`on a ${[l, r].filter((v) => v.t !== 'String').map((v) => v.t).join(' and a ')}`);
   },
+  StartsWith: textTest((text, part) => text.startsWith(part)),
+  EndsWith: textTest((text, part) => text.endsWith(part)),
   GreaterThan: ordered((c) => c > 0),
   GreaterThanOrEqualTo: ordered((c) => c >= 0),
   LessThan: ordered((c) => c < 0),
   LessThanOrEqualTo: ordered((c) => c <= 0),
   IsNull: (l, r, gap) => blank(l) === wanted(r, gap),
+  IsEmpty(l, r, gap) {
+    if (l !== null && !isCollection(l)) throw gap(`on a ${l.t}`);
+    return r !== null && (itemsOf(l).length === 0) === wanted(r, gap);
+  },
   IsBlank(l, r, gap) {
     const expected = wanted(r, gap);
     if (l !== null && l.t !== 'String' && l.t !== 'Boolean') throw gap(`on a ${l.t}`);
@@ -89,8 +118,8 @@ function isFoundCollection(b: Build, reference: string): boolean {
 
 function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const left = compileRead(b, element, childText(node, 'leftValueReference') ?? '');
-  const right = compileValue(b, element, node.children.find((c) => c.name === 'rightValue'));
   const operator = childText(node, 'operator') ?? '';
+  const right = (COMPARES_TEXT.has(operator) ? compileComparedValue : compileValue)(b, element, node.children.find((c) => c.name === 'rightValue'));
   const found = operator === 'IsNull' && isFoundCollection(b, childText(node, 'leftValueReference') ?? '');
   if (operator === 'IsChanged') return compileIsChanged(b, element, childText(node, 'leftValueReference') ?? '', left, right);
   const test = Object.hasOwn(OPERATORS, operator) ? OPERATORS[operator] : undefined;

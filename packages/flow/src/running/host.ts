@@ -25,12 +25,13 @@ export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   readonly loc: SourceLoc;
   readonly census: Census | undefined;
   sobject(name: string): SObjectDescribe | undefined;
+  sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;
   customLabel(name: string): string | undefined;
   invocable(className: string): InvocableAction | undefined;
   logEmail(mail: LoggedEmail): LogRefusal | null;
   renderEmailTemplate(templateId: string, whoId: string | null, whatId: string | null): RenderedEmail;
   listOf(object: string, rows: ApexObject[]): Value;
-  textList(items: Value[]): Value;
+  scalarList(type: 'String' | 'Date' | 'Datetime' | 'Boolean', items: Value[]): Value;
   entriesOf(map: Value): [Value, Value][];
   textOf(value: Value): string;
   equals(a: Value, b: Value): boolean;

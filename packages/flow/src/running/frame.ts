@@ -5,9 +5,11 @@ import { asString, decimal, type ApexObject, type Value } from '@napex/apex-mode
 import { itemsOf } from '../resources/collections.ts';
 import { dayOf } from '../resources/field-write.ts';
 import { doubleForm } from '../resources/number-scale.ts';
+import { withoutText } from '../resources/number-text.ts';
+import { isDate, isNumber } from '../resources/variable-types.ts';
 import type { CompiledFlow, Frame } from './compiled.ts';
 import type { FlowHost } from './host.ts';
-import { isDate, isNumber, startVariables } from './variable-start.ts';
+import { startVariables } from './variable-start.ts';
 
 export interface FrameStart {
   record?: ApexObject;
@@ -42,12 +44,12 @@ const inLowerCase = (v: FlowVariable): string => v.name.toLowerCase();
 const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(doubleForm(v.v)) : v);
 
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
-  if (v.dataType !== 'String') return value;
-  return v.isCollection && value !== null ? frame.host.textList(itemsOf(value).map(asString)) : asString(value);
+  if (v.dataType !== 'String') return withoutText(value);
+  return v.isCollection && value !== null ? frame.host.scalarList('String', itemsOf(value).map(asString)) : asString(value);
 }
 
 export const declaredOutputs = (frame: Frame): Map<string, Value> => outputsBy(frame, (v) => v.name, asReadByApex);
 
 export const outputsOf = (frame: Frame): Map<string, Value> => outputsBy(frame, inLowerCase, asReadByApex);
 
-export const outputsToCaller = (frame: Frame): Map<string, Value> => outputsBy(frame, inLowerCase, (v) => v);
+export const outputsToCaller = (frame: Frame): Map<string, Value> => outputsBy(frame, inLowerCase, withoutText);

@@ -1,0 +1,288 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "all null = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Mail__c 0 = id_sw id_swl mail_ew mail_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Mail__c 1 = id_sw id_swl mail_ew mail_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Mail__c 2 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Mail__c 3 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Mail__c 0 holds [ab@x.com]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Mail__c 1 holds [ab@x.com]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Mail__c 2 holds [xy@x.dk]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Mail__c 3 holds [xab@x.comx]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Site__c 0 = id_sw id_swl owner_sw url_ew url_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Site__c 1 = id_sw id_swl owner_sw url_ew url_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Site__c 2 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Site__c 3 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Site__c 4 = id_sw id_swl owner_sw url_ew url_sw"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Site__c 0 holds [https://x.com/Ab]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Site__c 1 holds [HTTPS://X.COM/AB]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Site__c 2 holds [www.x.dk/abx]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Site__c 3 holds [x https://]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Site__c 4 holds [https://x.com/ab]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Tel__c 0 = id_sw id_swl owner_sw tel_ew tel_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Tel__c 1 = id_sw id_swl owner_sw tel_ew tel_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Tel__c 2 = id_sw id_swl owner_sw tel_ew tel_swx"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Tel__c 3 = id_sw id_swl owner_sw tel_swx"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Tel__c 4 = id_sw id_swl owner_sw tel_ew"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Tel__c 5 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Tel__c 0 holds [+45 12 34 56 99]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Tel__c 1 holds [+4512345699]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Tel__c 2 holds [45123499]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Tel__c 3 holds [4512345678]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Tel__c 4 holds [(45) 12 99]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Tel__c 5 holds [12345678]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Memo__c 0 = id_sw id_swl memo_ew memo_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Memo__c 1 = id_sw id_swl memo_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Memo__c 2 = id_sw id_swl memo_ew owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Memo__c 3 = id_sw id_swl memo_ew memo_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Memo__c 4 = id_sw id_swl memo_ew memo_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Memo__c 5 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Memo__c 0 holds [Ab]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Memo__c 1 holds [ab\nmore]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Memo__c 2 holds [x\nAB]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Memo__c 3 holds [ab]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Memo__c 4 holds [ab]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Memo__c 5 holds [xx]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Multi__c 0 = id_sw id_swl multi_sw owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Multi__c 1 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Multi__c 2 = id_sw id_swl multi_sw multi_sws owner_sw"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Multi__c 3 = id_sw id_swl multi_sw multi_sws owner_sw"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Multi__c 0 holds [Red]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Multi__c 1 holds [Blue]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Multi__c 2 holds [Red;Blue]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Multi__c 3 holds [Red;Blue]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Pick__c 0 = id_sw id_swl owner_sw pick_ew"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Pick__c 1 = id_sw id_swl owner_sw"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Pick__c 0 holds [Red]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Pick__c 1 holds [Blue]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "kin set = id_sw id_swl kin_ew kin_sw owner_sw"
+    }
+  ],
+  "exception": null
+}

@@ -1,4 +1,4 @@
-// Invocable.Action.Result and Invocable.Action.Error as types: declared, built from JSON (the way a test builds one), their getters (case core/049). The action that makes them is invocable-action.ts.
+// Invocable.Action.Result and Invocable.Action.Error as types: declared, built from JSON (the way a test builds one), their getters and text (cases core/049, dml/1217). The action that makes them is invocable-action.ts.
 
 import { NotImplementedError, boolean, defineNativeClasses, nativeState as stateOf, string, stringOrNull, type ApexObject, type ApexType, type JsonValue, type NativeContext, type Value } from '@napex/apex-model';
 import type { Node } from '@napex/apex-values';
@@ -70,6 +70,11 @@ function errorJson(_ctx: NativeContext, self: ApexObject): JsonValue {
   return { members: [['message', e.message === null ? null : string(e.message)], ['code', e.code === null ? null : string(e.code)]] };
 }
 
+function errorText(ctx: NativeContext, { code, message }: ActionError): string {
+  if (code === null || message === null) throw new NotImplementedError(`the text of an ${ERROR} without a code or a message`, ctx.loc);
+  return `Error:[code=${code}, message=${message}]`;
+}
+
 export const invocableResultsClasses = defineNativeClasses({
   name: 'apex-classes/invocable-results',
   register(r) {
@@ -94,6 +99,7 @@ export const invocableResultsClasses = defineNativeClasses({
       instance: {
         getCode: { params: [], returns: 'String', impl: (_, self) => stringOrNull(stateOf<ActionError>(self).code) },
         getMessage: { params: [], returns: 'String', impl: (_, self) => stringOrNull(stateOf<ActionError>(self).message) },
+        toString: { params: [], returns: 'String', impl: (ctx: NativeContext, self: Value) => string(errorText(ctx, stateOf<ActionError>(self))) },
       },
     });
   },

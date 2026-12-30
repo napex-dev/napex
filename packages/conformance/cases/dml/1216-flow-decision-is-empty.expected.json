@@ -1,0 +1,103 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "not given - text_empty num_empty row_empty"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "null - text_empty num_empty row_empty"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "empty - text_empty num_empty row_empty"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one null - text_full num_full row_full"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one blank - text_full num_full row_full"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "one - text_full num_full row_full"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag null texts empty -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag null texts one -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag null texts null -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag true texts empty - flag"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag true texts one -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag true texts null - flag"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag false texts empty -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag false texts one - flag"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "flag false texts null -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get found - auto_full kept_full nulled_full"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get found over empty lists - auto_full kept_full nulled_full"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get missing - auto_empty kept_empty nulled_empty"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "get missing over empty lists - auto_empty kept_empty nulled_empty"
+    }
+  ],
+  "exception": null
+}

@@ -68,12 +68,13 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     userLocale: () => ({ locale: 'en_US', language: 'en_US' }),
     userRoleField: () => null,
     sobject: (name) => objects.find((d) => d.name.toLowerCase() === name.toLowerCase()),
+    sobjectByKeyPrefix: (prefix) => objects.find((d) => d.keyPrefix === prefix),
     customLabel: () => undefined,
     invocable: () => undefined,
     logEmail: () => null,
     renderEmailTemplate: () => ({ subject: null, plainTextBody: null, htmlBody: null }),
     listOf: (_object, rows) => listValue(rows.map(ref)),
-    textList: listValue,
+    scalarList: (_type, items) => listValue(items),
     entriesOf: (map) => (map as { v: { native: [Value, Value][] } }).v.native,
     textOf,
     equals: (a, b) => textOf(a) === textOf(b),
@@ -93,6 +94,11 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
       const result = runner.invokeFlow(ctx, name, mapValue(inputs))!;
       if (result.fault) return { fault: result.fault.code };
       return Object.fromEntries([...result.outputs].map(([k, v]) => [k, v === null ? null : (v as { v: unknown }).v]));
+    },
+    start(inputs: Record<string, Value> = {}): ReadonlyMap<string, Value> {
+      const interview = runner.newInterview(ctx, definitions[0]!.name, mapValue(inputs))!;
+      runner.startInterview(ctx, interview);
+      return interview.outputs!;
     },
     save(rows: ApexObject[], run: Partial<RecordFlowRun> = {}): RecordFlowFailure[] {
       return runner.runRecordFlows(ctx, { object: widget, phase: 'after', event: 'insert', flows: definitions.map((d) => d.name), rows: rows.map((r) => ({ record: r })), ...run });

@@ -5,14 +5,22 @@ import { Decimal, dateValue, decimal, fieldApexType, findField, sobjectOf, strin
 import { setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { itemsOf } from './collections.ts';
+import { itemsOf, kindOf } from './collections.ts';
 import { doubleForm, heldForm, roundedTo, sum } from './number-scale.ts';
+import { sumText } from './number-text.ts';
 import { compileRead, compileWrite, recordVariable } from './references.ts';
 import { named } from './resources.ts';
 
 export type Operator = 'Add' | 'Subtract';
 
-type Kind = { holds: 'number'; scale: number | undefined } | { holds: 'date' | 'text' | 'texts' };
+const ADDED = { String: ['String', 'null'], Date: ['Date', 'null'], DateTime: ['Datetime', 'null'], Boolean: ['null'] } as const satisfies Record<string, readonly string[]>;
+const ITEM_TYPES = { String: 'String', Date: 'Date', DateTime: 'Datetime', Boolean: 'Boolean' } as const;
+
+type Items = keyof typeof ADDED;
+
+const isItems = (type: string | undefined): type is Items => type !== undefined && Object.hasOwn(ADDED, type);
+
+type Kind = { holds: 'number'; scale: number | undefined } | { holds: 'date' | 'text' } | { holds: 'items'; of: Items };
 
 const ZERO = Decimal.fromInt(0);
 const CALCULATED_FROM_NOTHING = new Set(['double', 'currency', 'int', 'date']);
@@ -25,8 +33,9 @@ function kindOfField(f: FieldDescribe | undefined): Kind | undefined {
 }
 
 function kindOfVariable(v: FlowVariable | undefined): Kind | undefined {
-  if (v?.dataType === 'String') return { holds: v.isCollection ? 'texts' : 'text' };
-  if (!v || v.isCollection) return undefined;
+  if (!v) return undefined;
+  if (v.isCollection) return isItems(v.dataType) ? { holds: 'items', of: v.dataType } : undefined;
+  if (v.dataType === 'String') return { holds: 'text' };
   if (v.dataType === 'Number' || v.dataType === 'Currency') return { holds: 'number', scale: v.scale };
   return v.dataType === 'Date' ? { holds: 'date' } : undefined;
 }
@@ -43,6 +52,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
   const slot = b.slotNamed(lower);
   const object = recordVariable(b, head);
   const declared = kindOfVariable(named(b.def.variables, head));
+  const isNumberVariable = !field && named(b.def.variables, head)?.dataType === 'Number';
   const current = compileRead(b, element, target);
   const write = compileWrite(b, element, target, CALCULATED_FROM_NOTHING);
   const gap = (fr: Frame, detail = '') => flowGap(fr, element, `assignment operator ${operator} on ${target}${detail}`);
@@ -54,7 +64,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
     return held === null && object ? fr.host.sobject(object) : undefined;
   };
 
-  const kindOf = (fr: Frame): Kind | undefined => {
+  const targetKind = (fr: Frame): Kind | undefined => {
     if (deeper.length) return undefined;
     if (!field) return declared;
     const describe = describeOf(fr);
@@ -69,15 +79,18 @@ export function compileCalculation(b: Build, element: string, target: string, op
   };
 
   return (fr) => {
-    const kind = kindOf(fr);
+    const kind = targetKind(fr);
     if (!kind) throw gap(fr);
     const [before, after] = [current(fr), more(fr)];
-    const unbuilt = () => gap(fr, `, a ${after?.t ?? 'null'} on a ${before?.t ?? 'null'}`);
+    const unbuilt = () => gap(fr, `, a ${kindOf(after)} on a ${kindOf(before)}`);
     switch (kind.holds) {
       case 'number': {
         const [start, amount] = [decimalOf(before), decimalOf(after)];
         if (!start || !amount) throw unbuilt();
-        return write(fr, numberFrom(fr, kind, start, amount, before === null || after === null));
+        const total = numberFrom(fr, kind, start, amount, before === null || after === null);
+        write(fr, total);
+        if (isNumberVariable && operator === 'Add') fr.slots[slot!] = sumText(before, after, fr.slots[slot!]!, kind.scale);
+        return;
       }
       case 'date': {
         const amount = decimalOf(after);
@@ -87,10 +100,10 @@ export function compileCalculation(b: Build, element: string, target: string, op
         if (from?.kind !== 'Date') throw unbuilt();
         return write(fr, dateValue(Number(sum(Decimal.fromInt(from.key), setScale(amount, 0, 'DOWN'), operator).unscaled)));
       }
-      case 'texts':
+      case 'items':
         if (operator === 'Subtract') throw gap(fr);
-        if (after !== null && after.t !== 'String') throw unbuilt();
-        return write(fr, fr.host.textList([...itemsOf(before), after]));
+        if (!(ADDED[kind.of] as readonly string[]).includes(kindOf(after))) throw unbuilt();
+        return write(fr, fr.host.scalarList(ITEM_TYPES[kind.of], [...itemsOf(before), after]));
       case 'text':
         if (operator === 'Subtract') throw gap(fr);
         if ((after === null && field) || (after !== null && after.t !== 'String') || (before !== null && before.t !== 'String')) throw unbuilt();

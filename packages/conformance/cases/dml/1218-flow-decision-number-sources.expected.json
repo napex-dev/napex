@@ -1,0 +1,188 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1.5 [1.5] - alit15:sw alit15:ew alit5:ew def15:sw def15:ew def5:ew const:ew clit15:sw clit15:ew clit5:ew passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1.5 [1.5] subget - sw_one subdef - sw_num ew_num sw_one sublit - ew_num sw_one subpassed - sw_num ew_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1.5 [1.50] - get:sw get:ew fcopy:sw fcopy:ew fmath:sw fmath:ew flit15:sw flit15:ew asg:sw asg:ew add:sw add:ew alit15:sw def15:sw clit15:sw passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "1.5 [1.50] subget - sw_num ew_num sw_one subdef - sw_num sw_one sublit - sw_one subpassed - sw_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 [5] - alit5:sw alit5:ew def5:sw def5:ew const:sw const:ew clit5:sw clit5:ew passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "5 [5] subget - subdef - sublit - sw_num ew_num subpassed - sw_num ew_num"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 [5.0] - alit5:sw def5:sw const:sw clit5:sw passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "5 [5.0] subget - subdef - sublit - sw_num subpassed - sw_num"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 [5.00] - get:sw get:ew fcopy:sw fcopy:ew fmath:sw fmath:ew flit5:sw flit5:ew asg:sw asg:ew add:sw add:ew alit5:sw def5:sw const:sw clit5:sw passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "5 [5.00] subget - sw_num ew_num subdef - sublit - sw_num subpassed - sw_num"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "0 [0] - passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "0 [0] subget - subdef - sublit - subpassed - sw_num ew_num"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "0 [0.0] - passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "0 [0.0] subget - subdef - sublit - subpassed - sw_num ew_num"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "0 [0.00] - get:sw get:ew fcopy:sw fcopy:ew fmath:sw fmath:ew asg:sw asg:ew add:sw add:ew passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "0 [0.00] subget - sw_num ew_num subdef - sublit - subpassed - sw_num ew_num"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "100 [100] - passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "100 [100] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_num ew_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "100 [100.00] - get:sw get:ew fcopy:sw fcopy:ew fmath:sw fmath:ew asg:sw asg:ew add:sw add:ew passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "100 [100.00] subget - sw_num ew_num sw_one subdef - sw_one sublit - sw_one subpassed - sw_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "100 [1E+2] -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "100 [1E+2] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [10000000] - passed:sw passed:ew asgpassed:sw asgpassed:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [10000000] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_num ew_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [10000000.00] - get:sw get:ew fcopy:sw fcopy:ew fmath:sw fmath:ew asg:sw asg:ew add:sw add:ew passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [10000000.00] subget - sw_num ew_num sw_one subdef - sw_one sublit - sw_one subpassed - sw_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [1.0E7] -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [1.0E7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [1E+7] -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [1E+7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [10000000.0] - passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [10000000.0] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [1E7] -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [1E7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [1.0E+7] - defbig:sw defbig:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [1.0E+7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    }
+  ],
+  "exception": null
+}

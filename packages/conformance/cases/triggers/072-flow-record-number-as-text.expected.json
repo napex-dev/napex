@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:-.5 /- / sub -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:-0.5 /- / sub -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:-0.50 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:0 /- / sub -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:0.0 /- / sub -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:0.00 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:1.0E7 /- / sub - sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:1.5 /- / sub - sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:1.50 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:100 /- / sub - sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:100.00 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:10000000 /- / sub - sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:10000000.00 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:12.34 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:1E+2 /- / sub - sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:1E+7 /- / sub - sw_one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:5 /- / sub -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:5.0 /- / sub -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:5.00 /- rec:sw rec:ew frec:sw frec:ew asgrec:sw asgrec:ew / sub - sw_num ew_num"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "cond:num:none /- / sub -"
+    }
+  ],
+  "exception": null
+}

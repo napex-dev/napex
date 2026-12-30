@@ -7,8 +7,10 @@ import type { Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 import { dayOf } from '../resources/field-write.ts';
 import { defaultForm, heldForm, linkedForm } from '../resources/number-scale.ts';
+import { heldByFlow, notInACopy, sameText, withoutText } from '../resources/number-text.ts';
 import { flowFieldValue } from '../resources/references.ts';
 import { named } from '../resources/resources.ts';
+import { isDate, isNumber } from '../resources/variable-types.ts';
 
 const WHOLE_MERGE = /^\{!(.*)\}$/s;
 const RECORD_FIELD = /^\$Record\.(\w+)$/i;
@@ -42,9 +44,13 @@ function savedRecord({ flow, record }: Frame): ApexObject | undefined {
   return saves ? record : undefined;
 }
 
-export const isNumber = (v: FlowVariable): boolean => !v.isCollection && (v.dataType === 'Number' || v.dataType === 'Currency');
+const WRITTEN_WITH_AN_EXPONENT = 1e7;
 
-export const isDate = (v: FlowVariable): boolean => !v.isCollection && v.dataType === 'Date';
+function defaultNumber(v: FlowVariable, literal: string): Value {
+  const held = decimal(defaultForm(Decimal.parse(literal)));
+  if (Math.abs(Number(literal)) < WRITTEN_WITH_AN_EXPONENT) return heldByFlow(held, literal);
+  return v.dataType === 'Currency' ? held : notInACopy(heldByFlow(held, literal));
+}
 
 function givenNumber(frame: Frame, v: FlowVariable, value: Value): Value {
   const stored = heldForm(value);
@@ -88,7 +94,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       case 'Number numberValue':
       case 'Currency numberValue':
         if (v.scale !== undefined && (DECIMALS.exec(literal.text)?.[1]?.length ?? 0) > v.scale) throw gap();
-        return decimal(defaultForm(Decimal.parse(literal.text)));
+        return defaultNumber(v, literal.text);
       case 'Date dateValue': {
         const days = parseIsoDate(literal.text);
         if (days === undefined) throw gap();
@@ -138,7 +144,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
   variables.forEach((v, i) => {
     const given = v.isInput ? inputs?.get(v.name.toLowerCase()) : undefined;
     if (given === undefined) return;
-    frame.slots[i] = isNumber(v) ? givenNumber(frame, v, given) : isDate(v) && temporalOf(given)?.kind === 'Datetime' ? dayOf(given, frame.host.timeZone()) : given;
+    frame.slots[i] = isNumber(v) && given !== null ? sameText(given, givenNumber(frame, v, given), v.scale) : isDate(v) && temporalOf(given)?.kind === 'Datetime' ? dayOf(given, frame.host.timeZone()) : withoutText(given);
     started.add(i);
   });
   variables.forEach((_, i) => start(i));

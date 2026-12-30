@@ -114,6 +114,7 @@ function invokeFlow(ctx: NativeContext, name: string, invocations: readonly Valu
   return invocations.map((inputs) => {
     const run = runner.invokeFlow(ctx, name, inputs);
     if (!run) return missingAction(ctx, name);
+    if (run.fault?.beforeStart) return failedResult(ctx, run.fault.code, run.fault.message);
     if (run.fault) {
       return resultValue(ctx, { success: false, errors: [run.fault], outputs: mapOf(ctx, interviewOutputs('Error')) });
     }

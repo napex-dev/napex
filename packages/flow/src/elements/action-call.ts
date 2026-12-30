@@ -3,11 +3,13 @@
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
 import type { Value } from '@napex/apex-model';
 import type { Batch, Build, Element } from '../running/compiled.ts';
+import { noteGivenItems } from '../resources/collections.ts';
 import { storeAutomaticOutputs, storesAutomatically } from '../resources/automatic-output.ts';
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
 import { flowGap, gapElement } from '../running/gap.ts';
 import { hasRecordedScale } from '../resources/number-scale.ts';
+import { withoutText } from '../resources/number-text.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
 
 type Request = Map<string, Value>;
@@ -56,6 +58,7 @@ function compileAction(b: Build, el: FlowElement): Element {
         return;
       }
       entries.forEach(({ frame }, i) => {
+        noteGivenItems(results[i]!.values());
         for (const o of outputs) o.write(frame, results[i]!.get(o.name) ?? null);
         if (automatic) storeAutomaticOutputs(b, el.name, frame, results[i]!);
       });
@@ -65,7 +68,7 @@ function compileAction(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
-      const request: Request = new Map(inputs.map((i) => [i.name, i.read(fr)]));
+      const request: Request = new Map(inputs.map((i) => [i.name, withoutText(i.read(fr))]));
       for (const [name, value] of request) if (!hasRecordedScale(value)) throw flowGap(fr, el.name, `the scale of the number passed to ${name}`);
       return { batch, request, then: next(), ...faultPath(onFault) };
     },

@@ -1,0 +1,333 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText null = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText '' = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText Red = 2: r01 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText red = 2: r01 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText '%' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText '_' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText 'zzz' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText Dark Red = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText Dark = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText Unlisted = 1: r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText null = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText '' = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText Red = 1: r01"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText red = 1: r01"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText '%' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText '_' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText 'zzz' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_starts_vText Dark Red = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText null = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText '' = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText Red = 2: r01 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText red = 2: r01 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText '%' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText '_' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText 'zzz' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_ends_vText Dark Red = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText_not null = 1: r04"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText_not '' = 1: r04"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_contains_vText_not Red = 3: r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts_not null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts_not empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts_not [full] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts_not [null] = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts_not [null,full] = 3: r01 r02 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts_not null = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts_not empty = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts_not [full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts_not [null] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts_not [null,full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts unset = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts null = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts empty = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts [full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts [full other case] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts [frag] = 1: r01"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts [null] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts [null,full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts [''] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts ['zzz'] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts ['Unlisted'] = 1: r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts ['Dark'] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_in_vTexts ['red ', 'green'] = 1: r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts unset = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts [full] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts [full other case] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts [frag] = 4: r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts [null] = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts [null,full] = 3: r01 r02 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts [''] = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts ['zzz'] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts ['Unlisted'] = 4: r01 r02 r03 r04"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts ['Dark'] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "pick_notin_vTexts ['red ', 'green'] = 4: r01 r03 r04 r05"
+    }
+  ],
+  "exception": null
+}

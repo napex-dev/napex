@@ -1,7 +1,7 @@
 // Flow runner: faults, what an element's failure becomes: the text a fault connector reads, the text the org reports when nothing handles it, and the exception an interview from Apex fails with.
 
-import { ApexException, findField, getField, sobjectOf, type ApexObject } from '@napex/apex-model';
-import type { Element, Entry, Fault } from './compiled.ts';
+import { ApexException, SHOWN_AROUND, findField, getField, located, sobjectOf, windowEnd, windowStart, type ApexObject } from '@napex/apex-model';
+import type { Element, Entry, Fault, Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 
 const UNHANDLED_FAULT = ' An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.';
@@ -38,9 +38,46 @@ export const UPDATE = { update: true } as const;
 
 const digits = (count: number): string => String(Math.floor(Math.random() * 10 ** count));
 
+const errorId = (inTest: boolean): string => (inTest ? '' : ` Error ID: ${digits(9)}-${digits(5)} (-${digits(9)})`);
+
 export function apexFault(e: ApexException, inTest: boolean): Fault {
   const message = `An Apex error occurred: ${e.type}: ${e.message}\n`;
-  return { code: 'APEX_FAILED', message, unhandled: inTest ? message : `${message} Error ID: ${digits(9)}-${digits(5)} (-${digits(9)})` };
+  return { code: 'APEX_FAILED', message, unhandled: message + errorId(inTest) };
+}
+
+export const REFUSED_QUERY = 'REFUSED_QUERY';
+
+const UNHANDLED_IN_SAVE = '<b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.';
+
+export interface RefusedQuery {
+  doing: 'look up records' | 'update records';
+  hasText: boolean;
+  problem: string;
+  written(): { text: string; at: number; ends: boolean };
+}
+
+export function queryFault(fr: Frame, element: string, refused: RefusedQuery): Fault {
+  const gap = (where: string) => flowGap(fr, element, `the fault of a record filter (${refused.problem}) ${where}`);
+  if (fr.onEvent) throw gap('in a platform event flow');
+  const detailed = (guide: string): string => {
+    if (!refused.hasText) throw gap('as a text');
+    const { text, at, ends } = refused.written();
+    if (!ends && at + SHOWN_AROUND > text.length) throw gap('at the end of a query');
+    const start = windowStart(text, at);
+    return `This error occurred when the flow tried to ${refused.doing}: ${located(text.slice(start, windowEnd(text, at)), at - start, at + 1, refused.problem)}. You can look up ExceptionCode values in the ${guide}.`;
+  };
+  return {
+    code: REFUSED_QUERY,
+    hidesCode: true,
+    get message() {
+      return detailed(GUIDE_LINK);
+    },
+    get unhandled() {
+      if (!fr.record) return detailed(GUIDE_LINK.replace('</a>', ' '));
+      if (!refused.hasText || refused.doing !== 'look up records') throw gap('in a record-triggered flow');
+      return UNHANDLED_IN_SAVE + errorId(fr.host.runningTest());
+    },
+  };
 }
 
 export const recordFailure = (label: string, fault: Fault): { code: string; message: string } => ({

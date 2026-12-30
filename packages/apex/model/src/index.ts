@@ -10,6 +10,7 @@ export * from './unbuilt-automations.ts';
 export * from './sobjects.ts';
 export * from './ids.ts';
 export * from './query.ts';
+export * from './query-excerpt.ts';
 export * from './filter-logic.ts';
 export * from './date-functions.ts';
 export * from './sosl.ts';

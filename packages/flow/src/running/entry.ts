@@ -34,12 +34,25 @@ const LITERALS: Record<string, readonly string[]> = {
   EqualTo: ['stringValue', 'numberValue', 'booleanValue'],
   NotEqualTo: ['stringValue', 'numberValue', 'booleanValue'],
   Contains: ['stringValue'],
+  StartsWith: ['stringValue'],
+  EndsWith: ['stringValue'],
+  In: ['stringValue'],
+  NotIn: ['stringValue'],
   GreaterThan: ['numberValue'],
   GreaterThanOrEqualTo: ['numberValue'],
   LessThan: ['numberValue'],
   LessThanOrEqualTo: ['numberValue'],
   IsChanged: ['booleanValue'],
   IsNull: ['booleanValue'],
+};
+
+const TEXT_TYPES: readonly string[] = ['string', 'picklist', 'email', 'phone', 'url', 'textarea'];
+
+const RECORDED_FIELD_TYPES: Readonly<Record<string, readonly string[]>> = {
+  StartsWith: [...TEXT_TYPES, 'multipicklist', 'reference', 'id'],
+  EndsWith: [...TEXT_TYPES, 'multipicklist', 'reference', 'id'],
+  In: TEXT_TYPES,
+  NotIn: TEXT_TYPES,
 };
 
 function compileFilter(filter: XmlNode, n: number): Test | { gap: string } {
@@ -52,9 +65,11 @@ function compileFilter(filter: XmlNode, n: number): Test | { gap: string } {
   return ({ host, object, what, record, prior }) => {
     const f = findField(object, name);
     if (!f) throw new NotImplementedError(`${what}: condition ${n}, a field ${name} the object ${object.name} lacks`, host.loc);
+    if (RECORDED_FIELD_TYPES[operator]?.includes(f.type) === false) throw new NotImplementedError(`${what}: condition ${n}, operator ${operator} on a field of the type ${f.type}`, host.loc);
     const read = (of: ApexObject) => flowFieldValue(sobjectOf(of)!, f);
     const now = read(record);
     if (operator === 'IsChanged') return isChanged(host, !!prior, now, () => read(prior!), (right as { v: boolean }).v);
+    if (operator === 'In' || operator === 'NotIn') return operator === 'NotIn';
     return OPERATORS[operator]!(now, right, (detail) => new NotImplementedError(`${what}: condition ${n}, operator ${operator} ${detail}`, host.loc));
   };
 }

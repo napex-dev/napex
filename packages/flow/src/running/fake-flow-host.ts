@@ -64,6 +64,7 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
       return queries.map(() => []);
     },
     hasOrgWideAddress: () => false,
+    idsOf: () => [],
     evaluateFormula: () => null,
     clock: () => ({ date: null, datetime: null }),
     timeZone: () => 'GMT',

@@ -1,7 +1,7 @@
 // Flow runner: faults, what an element's failure becomes: the text a fault connector reads, the text the org reports when nothing handles it, and the exception an interview from Apex fails with.
 
 import { ApexException, SHOWN_AROUND, findField, getField, located, sobjectOf, windowEnd, windowStart, type ApexObject } from '@napex/apex-model';
-import type { Element, Entry, Fault, Frame } from './compiled.ts';
+import type { Batch, Element, Entry, Fault, Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 
 const UNHANDLED_FAULT = ' An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.';
@@ -45,6 +45,8 @@ export function apexFault(e: ApexException, inTest: boolean): Fault {
   return { code: 'APEX_FAILED', message, unhandled: message + errorId(inTest) };
 }
 
+export const refusedFault = (code: string, message: string, inTest: boolean): Fault => ({ code, message, unhandled: message + errorId(inTest) });
+
 export const REFUSED_QUERY = 'REFUSED_QUERY';
 
 const UNHANDLED_IN_SAVE = '<b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.';
@@ -84,6 +86,12 @@ export const recordFailure = (label: string, fault: Fault): { code: string; mess
   code: fault.hidesCode ? 'CANNOT_EXECUTE_FLOW_TRIGGER' : fault.code,
   message: `We can't save this record because the “${label}” process failed. Give your Salesforce admin these details. ${fault.hidesCode ? '' : 'CANNOT_EXECUTE_FLOW_TRIGGER: '}${fault.unhandled}`,
 });
+
+export const refusal: Batch<Fault> = {
+  perform(entries) {
+    for (const entry of entries) entry.fault = entry.request;
+  },
+};
 
 export const faultPath = (onFault: (() => Element | null) | undefined): { onFault?: Element | null } => (onFault ? { onFault: onFault() } : {});
 

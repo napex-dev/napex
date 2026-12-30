@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aheadOfGmt",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: add_vDate 3 | sub_vDate -3",
+      "stackTrace": "External entry point\nClass.Tst_FlowNullDate.observe: line 18, column 1\nClass.Tst_FlowNullDate.aheadOfGmt: line 22, column 1"
+    },
+    {
+      "name": "behindGmt",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: add_vDate 3 | sub_vDate -3",
+      "stackTrace": "External entry point\nClass.Tst_FlowNullDate.observe: line 18, column 1\nClass.Tst_FlowNullDate.behindGmt: line 25, column 1"
+    }
+  ]
+}

@@ -99,6 +99,8 @@ const NO_OBJECT: SObjectDescribe = { name: '', fields: [] };
 
 const HELD_TEXT: SObjectDescribe = { name: '', fields: [{ name: 'Text', type: 'string' } as FieldDescribe] };
 
+const heldTextSource = (text: () => string): FormulaSource => ({ describe: HELD_TEXT, stored: () => string(text()), parent: () => undefined, readWhenReached: true });
+
 export function evaluateFlowFormula(host: FormulaHost, f: FlowFormula) {
   const object = f.object ?? NO_OBJECT;
   const read = (r: FlowFormula['prior']) => (f.entry ? emptyTextSource(sourceOf(host, object, r)) : sourceOf(host, object, r));
@@ -109,7 +111,7 @@ export function evaluateFlowFormula(host: FormulaHost, f: FlowFormula) {
   const texts = Object.entries(f.texts ?? {});
   const sources = Object.fromEntries([
     ...elements.map(([name, e]) => [`$${name}`, sourceOf(host, e.object, e.record)] as const),
-    ...texts.map(([name, text]) => [`$${name}`, fieldsSource(host, HELD_TEXT, new Map([['text', { name: 'Text', value: string(text) }]]))] as const),
+    ...texts.map(([name, text]) => [`$${name}`, heldTextSource(text)] as const),
   ]);
   if (!f.prior && f.entry) sources[NEW_PRIOR] = read(undefined);
   const objects = [['', object] as const, ...elements.map(([name, e]) => [name, e.object] as const), ...texts.map(([name]) => [name, HELD_TEXT] as const)];

@@ -9,12 +9,12 @@ import { faulting, type Doing } from './fault.ts';
 import { flowGap } from './gap.ts';
 import { compileRead } from '../resources/references.ts';
 
-export function dmlBatch(element: string, statement: Statement, doing: Doing | undefined, saved?: (entries: Entry<ApexObject[]>[]) => void): Batch<ApexObject[]> {
+export function dmlBatch(element: string, statement: Statement, doing: Doing | undefined, settled?: (entries: Entry<ApexObject[]>[]) => void): Batch<ApexObject[]> {
   return {
     perform(entries) {
       const first = entries[0]!.frame;
       faulting(entries, element, doing, (saving) => first.host.save(statement, saving.flatMap((e) => e.request)));
-      saved?.(entries.filter((e) => !e.fault));
+      settled?.(entries);
     },
   };
 }

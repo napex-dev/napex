@@ -5,6 +5,7 @@ import { ApexException, Decimal, boolean, dateValue, datetimeValue, decimal, fie
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { compileAutomaticRead } from './automatic-output.ts';
+import { compileCreatedId } from './created-id.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
@@ -140,6 +141,8 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (template) return compileTemplate(b, element, template, compileTemplateRead);
   const automatic = field ? compileAutomaticRead(b, head, field) : undefined;
   if (automatic) return automatic;
+  const createdId = !field ? compileCreatedId(b, element, head) : undefined;
+  if (createdId) return createdId;
   const slot = b.slotNamed(lower);
   if (slot === undefined) return (fr) => { throw flowGap(fr, element, `reference to ${name}`); };
   if (!field) return (fr) => fr.slots[slot]!;

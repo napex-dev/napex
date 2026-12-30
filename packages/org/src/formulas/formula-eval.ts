@@ -18,6 +18,7 @@ import {
   type SalesforceFieldType,
 } from '@napex/formula';
 import {
+  ApexException,
   Decimal,
   MS_PER_DAY,
   NotImplementedError,
@@ -47,6 +48,7 @@ export interface FormulaSource {
   stored(f: FieldDescribe): Value;
   parent(lookup: FieldDescribe): FormulaSource | undefined;
   rollup?(f: FieldDescribe): Value;
+  readWhenReached?: true;
 }
 
 export interface EvalOptions {
@@ -189,6 +191,7 @@ export function evaluateRaw(host: FormulaHost, src: FormulaSource, f: FieldDescr
     result = evaluator.evaluate(ast);
   } catch (err) {
     if (err instanceof FormulaError && RUNTIME_ERROR.test(err.message)) return { result: null, failed: true, scale: build.scale };
+    if (err instanceof ApexException) throw err;
     throw new NotImplementedError(`${what}: ${(err as Error).message}`, host.loc);
   }
   return { result, failed: false, scale: build.scale, wholeAfterQuotient: evaluator.wholeAfterQuotient };
@@ -215,6 +218,11 @@ function place(host: FormulaHost, src: FormulaSource, what: string, parts: strin
   const field = findField(describe, name);
   if (!field) throw new NotImplementedError(`${what}: ${parts.join('.')}, which the schema does not list`, host.loc, 'project-data');
   if (build.flow && field.type === 'address') throw new NotImplementedError(`${what}: ${parts.join('.')}, a compound address`, host.loc);
+  if (at?.readWhenReached) {
+    const source = at;
+    Object.defineProperty(target, name, { enumerable: true, get: () => toFormula(host, source.stored(field)) });
+    return;
+  }
   const value = at ? fieldValue(host, at, field, depth + 1) : null;
   if (value?.t === 'Decimal') build.scale = Math.max(build.scale, value.v.scale);
   const read = at ? toFormula(host, value) : null;

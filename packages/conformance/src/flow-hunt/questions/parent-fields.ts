@@ -1,5 +1,5 @@
 // Parent fields of a loop item, a record variable and $Record__Prior (#189).
-import { ask, assign, item, list, on, rec, ref, set, start, template } from '../ask.ts';
+import { ask, assign, item, list, on, rec, ref, set, start, template, v } from '../ask.ts';
 import { go, clean, loopOver } from '../fixtures.ts';
 
 const parented = "Account a = new Account(Name = 'acme', Industry = 'Banking'); insert a; Contact c = new Contact(LastName = 'k', AccountId = a.Id); insert c; Contact lone = new Contact(LastName = 'lone'); insert lone;";
@@ -76,3 +76,24 @@ for (const path of ['NumberOfEmployees', 'AnnualRevenue', 'Rating', 'IsDeleted',
   const name = `Deal_text_${clean(path)}`;
   ask(189, name, [on('Opportunity', 'RecordBeforeSave', ['NextStep', `Hq_189_${name}`], 'A', { recordTriggerType: 'Update' }), template('T', `<{!$Record__Prior.Account.${path}}> now <{!$Record.Account.${path}}>`), described(ref('T') as never, 'A')], deals);
 }
+
+const lookups = [
+  { n: 'std', object: 'Contact', path: '$Record.ReportsTo.HasOptedOutOfEmail', gate: 'Department', out: 'Description', far: (ticked: boolean) => `Contact x = new Contact(LastName = 'x', HasOptedOutOfEmail = ${ticked}); insert x;`, made: (link: string) => `new Contact(LastName = 'k', Department = F${link && ', ReportsToId = x.Id'})` },
+  { n: 'custom', object: 'Sb_Prior__c', path: '$Record.Kin__r.Flag__c', gate: 'Name', out: 'Text__c', far: (ticked: boolean) => `Sb_Prior__c x = new Sb_Prior__c(Name = 'x', Flag__c = ${ticked}); insert x;`, made: (link: string) => `new Sb_Prior__c(Name = F${link && ', Kin__c = x.Id'})` },
+] as const;
+for (const { n, object, path, gate, out, far, made } of lookups)
+  for (const when of ['RecordBeforeSave', 'RecordAfterSave'] as const) {
+    const run = (before: string, link: string) => `${before} SObject c = ${made(link)}; ${tried('insert c;')} ${said(`[SELECT ${out} FROM ${object} WHERE Id = :c.Id]`).replace("k.get('Description')", `k.get('${out}')`)}`;
+    const runs = { empty: run('', ''), ticked: run(far(true), 'x'), unticked: run(far(false), 'x') };
+    const put = (value: string, at: string) => (when === 'RecordBeforeSave' ? assign(at, [item(`$Record.${out}`, value)]) : { recordUpdates: [{ name: at, inputReference: '$Record', inputAssignments: [{ field: out, value }] }] });
+    const puts = (...all: (readonly [string, string])[]) => (when === 'RecordBeforeSave' ? all.map(([value, at]) => put(value, at)) : [{ recordUpdates: all.flatMap(([value, at]) => (put(value, at) as { recordUpdates: object[] }).recordUpdates) }]);
+    const starts = (name: string, first: string) => on(object, when, [gate, `Hq_192_${name}`], first);
+    const rule = (name: string, leftValueReference: string, operator: string, rightValue: unknown, connector: string, defaultConnector: string) => ({ name, defaultConnector, defaultConnectorLabel: 'n', rules: [{ name: `R${name}`, conditionLogic: 'and', conditions: [{ leftValueReference, operator, rightValue }], connector }] });
+    for (const [m, operator, right] of [['true', 'EqualTo', true], ['false', 'EqualTo', false], ['not_false', 'NotEqualTo', false], ['null', 'IsNull', true]] as const) {
+      const name = `Box_${m}_${n}_${when.slice(6)}`;
+      ask(192, name, [starts(name, 'D'), { decisions: [rule('D', path, operator, right, 'Yes', 'No')] }, ...puts(['yes', 'Yes'], ['no', 'No'])], runs);
+    }
+    const name = `Box_assigned_${n}_${when.slice(6)}`;
+    ask(192, name, [starts(name, 'A'), v('vB', 'Boolean', { value: true }), assign('A', [item('vB', ref(path))], 'D'),
+      { decisions: [rule('D', 'vB', 'IsNull', true, 'None', 'E'), rule('E', 'vB', 'EqualTo', true, 'Yes', 'No')] }, ...puts(['null', 'None'], ['true', 'Yes'], ['false', 'No'])], runs);
+  }

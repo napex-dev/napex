@@ -17,7 +17,7 @@ function stop(...definitions: ReturnType<typeof flow>[]): string {
 
 const element = (kind: string, name: string, body = '') => `<${kind}><name>${name}</name>${body}</${kind}>`;
 const action = (actionType: string) => element('actionCalls', 'Do', `<actionType>${actionType}</actionType><actionName>x</actionName>`);
-const email = (input: string) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType><inputParameters><name>${input}</name><value>${literal('x')}</value></inputParameters>`);
+const email = (input: string) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType><inputParameters><name>emailAddresses</name><value>${literal('a@b.example')}</value></inputParameters><inputParameters><name>${input}</name><value>${literal('x')}</value></inputParameters>`);
 const sends = (...inputs: [string, string][]) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType>${inputs.map(([n, v]) => `<inputParameters><name>${n}</name><value>${literal(v)}</value></inputParameters>`).join('')}`);
 const condition = (left: string, operator: string) => element('decisions', 'Do', `<rules><name>r</name><conditions><leftValueReference>${left}</leftValueReference><operator>${operator}</operator><rightValue>${literal('x')}</rightValue></conditions></rules>`);
 
@@ -26,8 +26,13 @@ const UNBUILT: [string, string, string][] = [
   ['an action type', action('quickAction'), 'action type quickAction'],
   ['an input of Send Email', email('madeUpInput'), 'Send Email with the input madeUpInput'],
   ['an input of Send Custom Notification', element('actionCalls', 'Do', `<actionType>customNotificationAction</actionType><inputParameters><name>targetPageRef</name><value>${literal('x')}</value></inputParameters>`), 'Send Custom Notification with the input targetPageRef'],
-  ['a logged email with a rich text body', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True']), 'Send Email that logs a rich text body'],
-  ['a logged template to an address', sends(['logEmailOnSend', 'True'], ['useEmailTemplate', 'True'], ['emailAddresses', 'a@b.example']), 'Send Email that logs a template to an address'],
+  ['a logged email with a rich text body to a recipient', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True'], ['emailSubject', 's'], ['emailBody', 'b'], ['recipientId', 'x']), 'Send Email that logs a rich text body to a recipient'],
+  ['a logged email without a body', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailAddresses', 'a@b.example']), 'Send Email that logs an email without a subject or a body'],
+  ['a logged email without a recipient', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailBody', 'b']), 'Send Email that logs an email without a recipient'],
+  ['a logged template with a subject of its own', sends(['logEmailOnSend', 'True'], ['emailTemplateId', 'x'], ['emailSubject', 's']), 'Send Email that logs a template with a subject or a body of its own'],
+  ['an email without an address', sends(['emailSubject', 's']), 'Send Email without an address'],
+  ['a sender of Send Email', sends(['emailAddresses', 'a@b.example'], ['senderType', 'DefaultWorkflowUser']), 'Send Email with the sender DefaultWorkflowUser'],
+  ['an input of an Email Alert', element('actionCalls', 'Do', `<actionType>emailAlert</actionType><actionName>Widget__c.Mail</actionName><inputParameters><name>other</name><value>${literal('x')}</value></inputParameters>`), 'Email Alert with the input other'],
   ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference of anything but a record variable'],
   ['a loop into a variable the flow also assigns', `<variables><name>w</name><dataType>SObject</dataType><isCollection>false</isCollection><objectType>Widget__c</objectType></variables>${element('loops', 'Do', '<assignNextValueToReference>w</assignNextValueToReference>')}${element('assignments', 'Other', '<assignmentItems><assignToReference>w</assignToReference><operator>Assign</operator></assignmentItems>')}`, 'Loop with assignNextValueToReference to w, which the flow also assigns as a whole'],
   ['an assignment operator', element('assignments', 'Do', '<assignmentItems><assignToReference>v</assignToReference><operator>RemoveAll</operator></assignmentItems>'), 'assignment operator RemoveAll'],

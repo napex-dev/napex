@@ -76,6 +76,8 @@ function description(host: SaveHost, to: string, cc: string, bcc: string, subjec
 const fieldsOf = (values: [string, Value][]): StoredFields => new Map(values.map(([n, v]) => [n.toLowerCase(), { name: n, value: v }]));
 const lines = (list: (string | null)[] | null) => (list ?? []).filter((x): x is string => x !== null).join(', ');
 
+const copyFields = (copies: [string, string][]) => copies.filter(([, list]) => list).map(([name, list]): [string, Value] => [name, string(list)]);
+
 export function insertUnstamped(host: SaveHost, describe: SObjectDescribe, values: [string, Value][]): string {
   const records = host.run.store.records;
   const id = records.insert(describe, fieldsOf(values), { asIs: true });
@@ -83,7 +85,7 @@ export function insertUnstamped(host: SaveHost, describe: SObjectDescribe, value
   return id;
 }
 
-export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[] }): string {
+export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[]; holdsCopies?: boolean }): string {
   const records = host.run.store.records;
   const task = host.sobject('Task');
   const message = host.sobject('EmailMessage');
@@ -113,6 +115,7 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
     [
       ['Subject', string(subject)],
       ['ToAddress', string(lines(mail.to))],
+      ...(mail.holdsCopies ? copyFields([['CcAddress', lines(mail.cc)], ['BccAddress', lines(mail.bcc)]]) : []),
       ['FromAddress', senderOf(host, 'FromAddress', mail.orgWideId)],
       ['FromName', senderOf(host, 'FromName', mail.orgWideId)],
       ['ValidatedFromAddress', senderOf(host, 'ValidatedFromAddress', mail.orgWideId)],

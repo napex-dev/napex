@@ -1,13 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { documentOf, richBody, textOfHtml } from './html-body.ts';
+import { asSaved, documentOf, richBody, textOfHtml } from './html-body.ts';
 
 describe('textOfHtml', () => {
-  it('drops the tags of tables and styled spans, and a closed line break', () => {
-    expect(textOfHtml('<table><tr><td>a</td></tr></table><span style="color: red">b</span><br />c')).toBe('abc');
+  it('drops every tag and comment, whatever its kind, and reads <br> alone as a line break', () => {
+    expect(textOfHtml('<!DOCTYPE html><table id="t"><tr><td>a</td></tr></table><!-- c --><font face="x">b</font><BR>c<br />d<br style="x: y">e')).toBe('ab\ncde');
+    expect(textOfHtml('x < y & z > w')).toBe('x w');
+    expect(textOfHtml('a<!-- <p>b</p> -->')).toBe('a<!-- b -->');
+  });
+
+  it('reads a style element, with what it holds, as a line break', () => {
+    expect(textOfHtml('a<style type="text/css">\np > a { c: d }\n</style>b')).toBe('a\nb');
+  });
+
+  it('reads <br> in a whole document as the org saves it, closed', () => {
+    expect(textOfHtml(asSaved('<!doctype html><p>a<br>b</p>'))).toBe('ab');
+    expect(textOfHtml(asSaved('<p>a<br>b</p>'))).toBe('a\nb');
+  });
+
+  it('cuts runs of spaces and of line breaks, and keeps tabs, carriage returns and no-break spaces', () => {
+    expect(textOfHtml('<p>a</p>\n    \n  <p>b\tc\r\nd</p>\n\n\n\n&nbsp;')).toBe('a\n \n b\tc\r\nd\n\n\u00a0');
+  });
+
+  it('decodes the entities once', () => {
+    expect(textOfHtml('&quot;&#39;&#x41; &amp;quot; &apos; &copy;')).toBe('"\'A &quot; &apos; ©');
   });
 
   it('leaves unread the text of HTML forms no recording shows', () => {
-    for (const html of ['<p style="color: red">a</p>', '<!-- c -->a', 'a\tb', '&copy; a', '<p>a</p>\n  \n<p>b</p>']) {
+    for (const html of ['<script>a</script>', '<html xmlns="x">a</html>', 'a<br >b', '<span title="x > y">a</span>', '&frac12;', '&#150;', '\ta']) {
       expect(textOfHtml(html), html).toHaveProperty('unread');
     }
   });

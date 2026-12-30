@@ -1,26 +1,39 @@
-// The bodies of a logged email with HTML, from a template or a rich text body: the text the org reads out of the HTML, and the HTML as a document, with a tracking image or without (cases dml/1161, 1165, flow answers of #203 and #315).
+// The bodies of a logged email with HTML, from a template or a rich text body: the text the org reads out of the HTML, and the HTML as a document, with a tracking image or without (cases dml/1161, 1165, flow answers of #203, #315 and #321).
 
 import { ORGANIZATION_ID } from '../../records/index.ts';
 import type { SaveHost } from '../save-host.ts';
 import type { Body } from './email-activity.ts';
 
-const TAGS = /<\/?(p|b|br|div|h1|ul|li|html|head|body|table|tr|td)>|<a href="[^"<>]*">|<\/a>|<span style="[^"<>]*">|<\/span>/g;
-const ENTITIES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': '\u00a0' };
+const HIDDEN = /<style\b[^<>]*>[\s\S]*?<\/style>/gi;
+const LINE_BREAK = /<br>/gi;
+const DOCUMENT = /^\s*<(!doctype|html)\b/i;
+const MARKUP = /<[^<>]*>/g;
+const UNRECORDED = /<script\b|<br\s+>|<html\b[^<>]*\sxmlns\s*=|<[A-Za-z][^<>]*=\s*(?:"[^"]*[<>][^"]*"|'[^']*[<>][^']*')/i;
+const ENTITY = /&(#x[0-9A-Fa-f]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);/g;
+const NAMED = new Map(Object.entries({ amp: '&', lt: '<', gt: '>', quot: '"', nbsp: '\u00a0', copy: '©', reg: '®', euro: '€', ndash: '–', mdash: '—', hellip: '…', lsquo: '‘', rsquo: '’', aelig: 'æ', oslash: 'ø', aring: 'å', apos: '&apos;' }));
 
-const unreadText: Body = { unread: 'the text of a logged email whose template HTML holds a form not recorded' };
+const unreadText: Body = { unread: 'the text of a logged email whose HTML holds a form not recorded' };
+
+function decoded(name: string): string | undefined {
+  if (!name.startsWith('#')) return NAMED.get(name);
+  const code = Number(name.startsWith('#x') ? `0x${name.slice(2)}` : name.slice(1));
+  const recorded = code === 10 || (code >= 32 && code < 128) || (code >= 160 && code < 0xd800);
+  return recorded ? String.fromCharCode(code) : undefined;
+}
+
+export const asSaved = (html: string): string => (DOCUMENT.test(html) ? html.replace(LINE_BREAK, '<br />') : html);
 
 export function textOfHtml(html: string): Body {
+  if (UNRECORDED.test(html)) return unreadText;
   const stripped = html
-    .replace(/<style>[^<]*<\/style>/g, '')
-    .replace(/<br>/g, '\n')
-    .replace(/<br ?\/>/g, '')
-    .replace(TAGS, '');
-  if (/[<\t\r]|\n +\n|&(?!(amp|lt|gt|nbsp);)/.test(stripped)) return unreadText;
-  return stripped
+    .replace(HIDDEN, '\n')
+    .replace(LINE_BREAK, '\n')
+    .replace(MARKUP, '')
     .replace(/ {2,}/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
-    .replace(/^[ \n]+|[ \n]+$/g, '')
-    .replace(/&(amp|lt|gt|nbsp);/g, (entity) => ENTITIES[entity]!);
+    .replace(/^[ \n]+|[ \n]+$/g, '');
+  if (/^[\t\r]|[\t\r]$/.test(stripped) || [...stripped.matchAll(ENTITY)].some(([, name]) => decoded(name!) === undefined)) return unreadText;
+  return stripped.replace(ENTITY, (_, name: string) => decoded(name)!);
 }
 
 export function richBody(written: string, lineBreaks: boolean): { body: Body; text: Body } {

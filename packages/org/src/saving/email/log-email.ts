@@ -3,7 +3,7 @@
 import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
 import type { SaveHost } from '../save-host.ts';
 import { insertUnstamped, isId, orgWideIdOf, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
-import { documentOf, richBody, textOfHtml, trackedHtml } from './html-body.ts';
+import { asSaved, documentOf, richBody, textOfHtml, trackedHtml } from './html-body.ts';
 import { isTemplateId, renderStoredTemplate, templateOf } from './stored-template.ts';
 
 interface Recipient {
@@ -97,7 +97,7 @@ function contentOf(host: SaveHost, templateId: string, whoId: string | null, wha
   const { subject, plainTextBody: plain, htmlBody: html } = rendered;
   if (subject === null) throw gap(host, 'an email from a template without a subject');
   if (html === null) return { subject: trimmed(subject), plain: cut(plain), html: null, templateId };
-  const derived = textOfHtml(html);
+  const derived = textOfHtml(asSaved(html));
   return { subject: trimmed(subject), plain: cut(plain) || derived, html: tracked ? trackedHtml(host, html) : documentOf(html), taskBody: derived, templateId };
 }
 
@@ -147,7 +147,6 @@ function orgWideRefusal(host: SaveHost, mail: LoggedEmail): LogRefusal {
   if (mail.templateId !== undefined) {
     if (!isTemplateId(mail.templateId)) return templateNotFound(mail.templateId);
     templateOf(host, mail.templateId);
-    if (mail.recipientId === null) throw gap(host, 'an email from a template without a recipient and from an org-wide address that is refused');
   }
   return { code: 'INVALID_ARGUMENT_TYPE', text: 'Org-Wide Email provided is not valid. Please fix and try again.\n' };
 }
@@ -166,10 +165,10 @@ function writtenContent(host: SaveHost, mail: LoggedEmail & { templateId?: undef
 }
 
 function checked(host: SaveHost, mail: LoggedEmail): Checked | LogRefusal {
+  if (mail.templateId !== undefined && mail.recipientId === null) return noRecipientRefusal(host, mail.templateId);
   const typed = mail.templateId === undefined ? writtenAddresses(host, mail) : templateAddresses(host, mail);
   const orgWideId = mail.orgWideAddress === undefined ? null : orgWideIdOf(host, mail.orgWideAddress);
   if (mail.orgWideAddress !== undefined && orgWideId === null) return orgWideRefusal(host, mail);
-  if (mail.templateId !== undefined && mail.recipientId === null) return noRecipientRefusal(host, mail.templateId);
 
   const found = mail.recipientId === null ? null : recipientOf(host, mail.recipientId);
   if (found && 'text' in found) {

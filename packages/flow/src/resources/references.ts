@@ -9,7 +9,7 @@ import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed } from './resources.ts';
 import { dayOf, writeField } from './field-write.ts';
-import { atDeclaredScale, heldByFlow, sameText, withoutText } from './number-text.ts';
+import { atDeclaredScale, heldByFlow, isTextOnly, sameText, savedField, withoutText } from './number-text.ts';
 import { isDate, isNumber } from './variable-types.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
@@ -32,7 +32,7 @@ function readsSavedField(b: Build, head: string, name: string): boolean {
   return saved && !writes('assignmentItems') && !writes('outputAssignments') && !writes('outputParameters');
 }
 
-const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (saved && f.type === 'double' ? atDeclaredScale(v, f.scale) : v);
+const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (saved && f.type === 'double' ? savedField(v, f.scale) : v);
 
 export function compileRead(b: Build, element: string, name: string): Read {
   const { head, field, deep } = pathOf(name);
@@ -83,7 +83,13 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (automatic) return automatic;
   const slot = b.slotNamed(lower);
   if (slot === undefined) return (fr) => { throw flowGap(fr, element, `reference to ${name}`); };
-  if (!field) return (fr) => fr.slots[slot]!;
+  if (!field) {
+    return (fr) => {
+      const v = fr.slots[slot]!;
+      if (isTextOnly(v)) throw flowGap(fr, element, `reading ${name}, a number recorded only as the text a condition compares with`);
+      return v;
+    };
+  }
   const saved = readsSavedField(b, lower, name);
   return (fr) => {
     const v = fr.slots[slot]!;
@@ -167,4 +173,11 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     default:
       return (fr) => { throw flowGap(fr, element, `${lit.name} as a value`); };
   }
+}
+
+export function compileComparedValue(b: Build, element: string, node: XmlNode | undefined): Read {
+  const lit = node?.children[0];
+  const lower = lit?.name === 'elementReference' ? lit.text.toLowerCase() : undefined;
+  const slot = [...b.def.variables.values()].some((v) => v.name.toLowerCase() === lower) ? b.slotNamed(lower!) : undefined;
+  return slot === undefined ? compileValue(b, element, node) : (fr) => fr.slots[slot]!;
 }

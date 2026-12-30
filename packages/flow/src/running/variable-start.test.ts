@@ -1,6 +1,6 @@
-import { integer, type Value } from '@napex/apex-model';
+import { integer, string, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
-import { fakeFlows, flow, literal, reference } from './fake-flow-host.ts';
+import { assign, fakeFlows, flow, literal, reference, startAt, to, variable } from './fake-flow-host.ts';
 
 const held = (name: string, dataType: string, value: string, more = '') => `<variables><name>${name}</name><dataType>${dataType}</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput>${more}<value>${value}</value></variables>`;
 const run = (body: string, inputs: Record<string, Value> = {}) => fakeFlows([flow('Starts', body)]).invoke(inputs);
@@ -36,4 +36,28 @@ it('a collection default stops with a Gap, which no org deploys', () => {
 it('a Number input past the recorded whole numbers is taken as the org converts it (case core/214)', () => {
   const body = '<variables><name>vIn</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>true</isOutput></variables>';
   expect(String(run(body, { vIn: integer(10000000) }).vIn)).toBe('1.0E+7');
+});
+
+describe('a default of ten million or more', () => {
+  const large = '<numberValue>12345678.00</numberValue>';
+  const own = (type: string) => held('vBig', type, large).replace('<isOutput>true', '<isOutput>false');
+  const decide = `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vIn</leftValueReference><operator>StartsWith</operator><rightValue>${reference('vBig')}</rightValue></conditions>${to('Then')}</rules></decisions>`;
+  const texts = variable('vIn', 'String', 'input') + variable('vOut', 'String', 'output');
+
+  it('of a Number variable is compared as text (case dml/1190)', () => {
+    expect(run(texts + own('Number') + decide + assign('Then', 'vOut', literal('met')) + startAt('Which'), { vIn: string('12345678.0') }).vOut).toBe('met');
+  });
+
+  it.each([
+    ['a Number that Apex reads', held('vBig', 'Number', large)],
+    ['a Currency that Apex reads', held('vBig', 'Currency', large)],
+    ['a Currency', own('Currency')],
+    ['a Number that another default names', own('Number') + held('vBig2', 'Number', reference('vBig'))],
+  ])('stops with a Gap for %s', (_, body) => {
+    expect(() => run(body)).toThrow(/flow Starts\.vBig2?: the default value of a (Number|Currency) variable/);
+  });
+
+  it('stops with a Gap when it is assigned to an output', () => {
+    expect(() => run(own('Number') + variable('vOut', 'Number', 'output') + assign('Put', 'vOut', reference('vBig')) + startAt('Put'))).toThrow('flow Starts.Put: reading vBig');
+  });
 });

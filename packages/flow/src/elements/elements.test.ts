@@ -1,7 +1,7 @@
 // One entry for each element the runner builds, over a fake host; the list of entries must be the list of elements.
 
 import { describe, expect, it } from 'vitest';
-import { ApexException, string, type InvocableAction, type LoggedEmail, type Value } from '@napex/apex-model';
+import { ApexException, Decimal, decimal, setField, sobjectOf, string, type InvocableAction, type LoggedEmail, type Value } from '@napex/apex-model';
 import { assign, fakeFlows, flow, listValue, literal, read, record, recordStart, reference, sobjectNamed, startAt, to, variable, widget } from '../running/fake-flow-host.ts';
 import * as elements from './index.ts';
 
@@ -191,5 +191,36 @@ describe('a formula that reads no record', () => {
     const formulas = `<formulas><name>fText</name><dataType>String</dataType><expression>{!vIn} &amp; {!vNone}</expression></formulas>`;
     const flows = fakeFlows([flow('Reads', `${variable('vIn', 'String', 'input')}${variable('vNone')}${out}${formulas}${assign('Put', 'vOut', reference('fText'))}${startAt('Put')}`)], { evaluateFormula: (f) => string(JSON.stringify(f.texts)) });
     expect(flows.invoke({ vIn: string('a') })).toEqual({ vOut: '{"vin":"a"}' });
+  });
+});
+
+describe('a sum of a saved field', () => {
+  const counted = { ...widget, fields: [...widget.fields, { ...widget.fields[1]!, name: 'Num__c', type: 'double', scale: 2 }] } as typeof widget;
+  const numberVariable = (name: string, value = '') => `<variables><name>${name}</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput><scale>2</scale>${value}</variables>`;
+  const held = numberVariable('vSum', '<value><numberValue>0</numberValue></value>') + numberVariable('vCopy') + `<formulas><name>fx</name><dataType>Number</dataType><expression>2</expression><scale>2</scale></formulas>`;
+  const add = (value: string, next: string) => assign('Add', 'vSum', reference(value), next).replace('<operator>Assign<', '<operator>Add<');
+  const stop = '<customErrors><name>Stop</name><customErrorMessages><errorMessage>met</errorMessage><isFieldError>false</isFieldError></customErrorMessages></customErrors>';
+  const decide = (operator: string, right = 'vSum') => `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>$Record.Name</leftValueReference><operator>${operator}</operator><rightValue>${reference(right)}</rightValue></conditions>${to('Stop')}</rules></decisions>`;
+  const run = (body: string) => {
+    const row = record(counted, { Name: '5.00' });
+    setField(sobjectOf(row)!, counted.fields.at(-1)!, decimal(Decimal.parse('5')));
+    return fakeFlows([triggering(held + body, 'Add')], { evaluateFormula: () => decimal(Decimal.parse('2')) }, [counted]).save([row], { object: counted });
+  };
+
+  it.each(['StartsWith', 'EndsWith'])('is compared as text by %s', (operator) => {
+    expect(run(add('$Record.Num__c', 'Which') + decide(operator) + stop)).toMatchObject([{ errors: [{ message: 'met' }] }]);
+  });
+
+  it.each([
+    ['assigned to another variable', assign('Then', 'vCopy', reference('vSum'))],
+    ['added to again', assign('Then', 'vSum', reference('$Record.Num__c')).replace('<operator>Assign<', '<operator>Add<')],
+    ['compared as a number', decide('EqualTo').replace('Which', 'Then') + stop],
+    ['written into a text', stop.replace('Stop', 'Then').replace('met', '{!vSum}')],
+  ])('stops with a Gap when it is %s', (_, then) => {
+    expect(() => run(add('$Record.Num__c', 'Then') + then)).toThrow('flow Triggered.Then: reading vSum, a number recorded only as the text a condition compares with');
+  });
+
+  it('stops with a Gap when a formula is added', () => {
+    expect(() => run(add('fx', 'Which') + decide('StartsWith') + stop)).toThrow('flow Triggered.Add: assignment operator Add of a Decimal to a Decimal');
   });
 });

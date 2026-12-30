@@ -7,7 +7,7 @@ import { numberText } from './number-text.ts';
 import type { Build, Frame } from '../running/compiled.ts';
 import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileRead, compileValue } from './references.ts';
+import { compileComparedValue, compileRead, compileValue } from './references.ts';
 
 export type Test = (fr: Frame) => boolean;
 
@@ -58,6 +58,8 @@ const textTest = (holds: (text: string, part: string) => boolean): Operator => (
   if (l.t !== 'String') throw gap(`on a ${l.t}`);
   return holds(l.v.toLowerCase(), comparedText(r, gap).toLowerCase());
 };
+
+const COMPARES_TEXT: ReadonlySet<string> = new Set(['StartsWith', 'EndsWith']);
 
 export const OPERATORS: Record<string, Operator> = {
   EqualTo: equality,
@@ -117,7 +119,7 @@ function isFoundCollection(b: Build, reference: string): boolean {
 function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const left = compileRead(b, element, childText(node, 'leftValueReference') ?? '');
   const operator = childText(node, 'operator') ?? '';
-  const right = compileValue(b, element, node.children.find((c) => c.name === 'rightValue'));
+  const right = (COMPARES_TEXT.has(operator) ? compileComparedValue : compileValue)(b, element, node.children.find((c) => c.name === 'rightValue'));
   const found = operator === 'IsNull' && isFoundCollection(b, childText(node, 'leftValueReference') ?? '');
   if (operator === 'IsChanged') return compileIsChanged(b, element, childText(node, 'leftValueReference') ?? '', left, right);
   const test = Object.hasOwn(OPERATORS, operator) ? OPERATORS[operator] : undefined;

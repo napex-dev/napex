@@ -1,7 +1,7 @@
 // Flow runner: interviews started from Apex (`Flow.Interview`): reading the input map, running an autolaunched flow to its end (as `start()` and as an `Invocable.Action` do), and the Apex classes `Flow.Interview.<Name>` of the project's flows.
 
 import type { FlowDefinition, FlowVariable } from '@napex/schema';
-import { ApexException, NotImplementedError, defineNativeClasses, isId, string, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, defineNativeClasses, isId, string, type ApexType, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
 import { givenByApex } from '../resources/number-text.ts';
 import { isNumber } from '../resources/variable-types.ts';
 import { compiledFlow, type Flows } from './compile.ts';
@@ -75,13 +75,13 @@ export function invokeFlow(flows: Flows, host: FlowHost, name: string, inputs: V
   return { fault: { code: failure.fault.code, message: failure.fault.unhandled } };
 }
 
-const LISTS_REFUSED: ReadonlySet<string> = new Set(['Id', 'String']);
+const isScalarList = ({ name, args }: ApexType): boolean => args[0]?.name === 'Id' || (name === 'List' && args[0]?.name === 'String');
 
 function refusedInput(def: FlowDefinition, inputs: ReadonlyMap<string, Value>): { code: string; message: string } | undefined {
   for (const v of def.variables.values()) {
     if (!v.isInput || v.dataType !== 'String') continue;
     const value = inputs.get(v.name.toLowerCase());
-    const given = !v.isCollection ? isId(value ?? null) && 'ID' : value?.t === 'Ref' && LISTS_REFUSED.has(value.v.type.args[0]?.name ?? '') && 'ScalarList';
+    const given = !v.isCollection ? isId(value ?? null) && 'ID' : value?.t === 'Ref' && isScalarList(value.v.type) && 'ScalarList';
     if (given) return { code: 'INVALID_INPUT', message: `The input parameter "${v.name}" can't accept values of type ${given}.` };
   }
   return undefined;

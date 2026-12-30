@@ -20,8 +20,17 @@ describe('the white space around a text input', () => {
   });
 });
 
-it('an Invocable.Action refuses a list of texts before the flow starts', () => {
-  const texts = listValue([string('x')]);
-  const typed = { ...texts, v: { ...(texts as { v: object }).v, type: { name: 'List', args: [{ name: 'String', args: [] }] } } } as unknown as typeof texts;
-  expect(trims.invoke({ vList: typed })).toEqual({ fault: 'INVALID_INPUT' });
+describe('an Invocable.Action given a collection for a text collection', () => {
+  const typed = (name: string, ...args: string[]) => {
+    const texts = listValue([string('x')]);
+    return { ...texts, v: { ...(texts as { v: object }).v, type: { name, args: args.map((arg) => ({ name: arg, args: [] })) } } } as unknown as typeof texts;
+  };
+
+  it('refuses a list of texts before the flow starts', () => {
+    expect(trims.invoke({ vList: typed('List', 'String') })).toEqual({ fault: 'INVALID_INPUT' });
+  });
+
+  it.each([['Set', 'String'], ['Map', 'String', 'String']])('does not refuse a %s of texts, which no recording shows', (name, ...args) => {
+    expect(trims.invoke({ vList: typed(name, ...args) })).not.toHaveProperty('fault');
+  });
 });

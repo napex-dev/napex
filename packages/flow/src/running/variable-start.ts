@@ -6,7 +6,7 @@ import { parseIsoDate, parseIsoDatetime, setScale } from '@napex/apex-values';
 import type { Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 import { dayOf } from '../resources/field-write.ts';
-import { heldByFlow, sameText, withoutText } from '../resources/number-text.ts';
+import { heldByFlow, isTextOnly, sameText, textOnly, withoutText } from '../resources/number-text.ts';
 import { flowFieldValue } from '../resources/references.ts';
 import { isDate, isNumber } from '../resources/variable-types.ts';
 
@@ -94,7 +94,9 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       case 'Number numberValue':
       case 'Currency numberValue':
         if (v.scale !== undefined && (DECIMALS.exec(literal.text)?.[1]?.length ?? 0) > v.scale) throw gap();
-        return heldByFlow(Math.abs(Number(literal.text)) >= EXPONENT_FROM ? decimal(Decimal.fromDouble(Number(literal.text))) : shortest(Decimal.parse(literal.text)), literal.text);
+        if (Math.abs(Number(literal.text)) < EXPONENT_FROM) return heldByFlow(shortest(Decimal.parse(literal.text)), literal.text);
+        if (v.dataType === 'Currency' || v.isOutput) throw gap();
+        return textOnly(heldByFlow(decimal(Decimal.parse(literal.text)), literal.text));
       case 'Date dateValue': {
         const days = parseIsoDate(literal.text);
         if (days === undefined) throw gap();
@@ -129,6 +131,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       start(i);
       return () => {
         const value = frame.slots[i]!;
+        if (isTextOnly(value)) throw gap();
         if (!isNumber(v) || value?.t !== 'Decimal') return value;
         return shortest(v.scale !== undefined && value.v.scale > v.scale ? setScale(value.v, v.scale, 'HALF_UP') : value.v);
       };

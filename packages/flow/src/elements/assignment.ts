@@ -11,8 +11,7 @@ import { compileTextConstant, compileWrite, compileWrittenValue } from '../resou
 
 type Item = (fr: Frame) => void;
 
-const ASSIGNED_INTO_NOTHING = new Set(['double', 'currency', 'int', 'string', 'date']);
-const USER_ID_INTO_NOTHING = new Set([...ASSIGNED_INTO_NOTHING, 'reference']);
+const ASSIGNED_INTO_NOTHING = new Set(['double', 'currency', 'int', 'string', 'date', 'reference']);
 
 const ownCopy = (v: Value): Value => (v?.t === 'Ref' && sobjectOf(v.v) ? ref(withCopy(v.v)) : v);
 
@@ -24,8 +23,7 @@ function compileItem(b: Build, element: string, operator: string, target: string
   if (operator === 'AssignCount') return compileCount(b, element, target, value, node);
   if (operator === 'Add' || operator === 'Subtract') return compileCalculation(b, element, target, operator, value, origin);
   if (operator !== 'Assign') return b.gap(element, `assignment operator ${operator}`);
-  const userId = node && childText(node, 'elementReference')?.toLowerCase() === '$user.id';
-  const write = compileWrite(b, element, target, userId ? USER_ID_INTO_NOTHING : ASSIGNED_INTO_NOTHING);
+  const write = compileWrite(b, element, target, ASSIGNED_INTO_NOTHING);
   const given = emptyWhenUnset(b, target, value, node);
   return (fr) => write(fr, ownCopy(given(fr)), origin);
 }

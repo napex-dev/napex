@@ -147,7 +147,6 @@ function orgWideRefusal(host: SaveHost, mail: LoggedEmail): LogRefusal {
   if (mail.templateId !== undefined) {
     if (!isTemplateId(mail.templateId)) return templateNotFound(mail.templateId);
     templateOf(host, mail.templateId);
-    if (mail.recipientId === null) throw gap(host, 'an email from a template without a recipient and from an org-wide address that is refused');
   }
   return { code: 'INVALID_ARGUMENT_TYPE', text: 'Org-Wide Email provided is not valid. Please fix and try again.\n' };
 }
@@ -166,10 +165,10 @@ function writtenContent(host: SaveHost, mail: LoggedEmail & { templateId?: undef
 }
 
 function checked(host: SaveHost, mail: LoggedEmail): Checked | LogRefusal {
+  if (mail.templateId !== undefined && mail.recipientId === null) return noRecipientRefusal(host, mail.templateId);
   const typed = mail.templateId === undefined ? writtenAddresses(host, mail) : templateAddresses(host, mail);
   const orgWideId = mail.orgWideAddress === undefined ? null : orgWideIdOf(host, mail.orgWideAddress);
   if (mail.orgWideAddress !== undefined && orgWideId === null) return orgWideRefusal(host, mail);
-  if (mail.templateId !== undefined && mail.recipientId === null) return noRecipientRefusal(host, mail.templateId);
 
   const found = mail.recipientId === null ? null : recipientOf(host, mail.recipientId);
   if (found && 'text' in found) {

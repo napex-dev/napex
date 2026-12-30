@@ -1,46 +1,14 @@
 {
   "open": {
-    "Update_filter_caught/fine": "gap",
-    "Update_filter_caught/tooLong": "gap",
-    "Update_filter_caught/noMatch": "gap",
-    "Update_var_caught/fine": "gap",
-    "Update_var_caught/oneFails": "gap",
-    "Update_var_caught/allFail": "gap",
-    "Update_var_caught/noId": "gap",
-    "Delete_var_caught/fine": "gap",
-    "Delete_var_caught/oneFails": "gap",
-    "Delete_var_caught/gone": "gap",
-    "Update_filter_bare/tooLong": "gap",
-    "Update_var_bare/oneFails": "gap",
-    "Update_var_bare/allFail": "gap",
-    "Update_var_bare/noId": "gap",
-    "Delete_var_bare/oneFails": "gap",
-    "Delete_var_bare/gone": "gap",
-    "Found_caught/fine": "gap",
-    "Found_caught/tooLong": "gap",
+    "Delete_var_caught/oneFails": "differs",
+    "Delete_var_bare/oneFails": "differs",
     "Found_caught/noMatch": "gap",
     "Found_gone_caught/gone": "gap",
-    "Found_unchanged_caught/match": "gap",
-    "Found_unchanged_caught/noMatch": "gap",
-    "Found_all_caught/match": "gap",
-    "Found_all_caught/noMatch": "gap",
-    "Found_bare/tooLong": "gap",
     "Found_bare/noMatch": "gap",
     "Found_gone_bare/gone": "gap",
-    "Parent_values_bare/tooLong": "gap",
-    "Parent_values_bare/thrown": "gap",
-    "Parent_values_bare/oneOfTwoSame": "gap",
-    "Parent_values_bare/longFirstSame": "gap",
-    "Parent_values_bare/oneOfTwoParents": "gap",
-    "Parent_values_bare/allOrNone": "gap",
-    "Parent_values_caught/fine": "gap",
-    "Parent_values_caught/tooLong": "gap",
-    "Parent_values_caught/thrown": "gap",
-    "Parent_values_caught/oneOfTwoSame": "gap",
-    "Parent_values_caught/longFirstSame": "gap",
-    "Parent_values_caught/oneOfTwoParents": "gap",
-    "Parent_values_caught/allOrNone": "gap",
-    "Parent_values_caught/emptyLookup": "gap"
+    "Mixed_create_caught/twoFail": "gap",
+    "Saved_delete_caught/held": "differs",
+    "Saved_delete_bare/held": "differs"
   },
   "answers": {
     "Update_filter_caught/fine": {
@@ -222,6 +190,196 @@
       "key": "c46aff379f503117",
       "asked": "2026-12-30T20:29:05.998Z",
       "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Mixed_update_caught/twoKinds": {
+      "key": "c60ed06c6bef0a97",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: 0039O000048HefXQAS. This error occurred: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to update these records: 0039O000048HefZQAS. This error occurred: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 null null\npv2 kept null\npv3 null null"
+    },
+    "Mixed_update_caught/lastFails": {
+      "key": "9aaad37e79abe4c6",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: 0039O000048HefcQAC. This error occurred: STRING_TOO_LONG: Title: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=128). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 kept null\npv2 null kept\npv3 null null"
+    },
+    "Mixed_update_caught/oneNoId": {
+      "key": "f22a7f1ddbf54aeb",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0\npv1 null null\npv2 null null\npv3 null null"
+    },
+    "Mixed_update_caught/repeated": {
+      "key": "3a0a951b13430b0e",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = Two or more items in this collection have the same ID value. Make sure each ID only appears once.\nlimits: queries 0, query rows 0, dml 0, dml rows 0\npv1 null null\npv2 null null\npv3 null null"
+    },
+    "Mixed_delete_caught/oneNoId": {
+      "key": "ffae3bdf25aac6d5",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0\npv1 null null\npv2 null null\npv3 null null"
+    },
+    "Mixed_delete_caught/oneGone": {
+      "key": "8db03b617a155951",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = The flow tried to delete these records: 0039O000048HegHQAS. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 3"
+    },
+    "Gone_update_caught/one": {
+      "key": "fe44df84c9d951cc",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: null. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\npv1 null null\npv3 null null"
+    },
+    "Gone_update_caught/some": {
+      "key": "c92eff64082726f4",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: null. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to update these records: null. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 kept null"
+    },
+    "Mixed_create_caught/twoFail": {
+      "key": "83bb1ec8ad51c605",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to create records: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 null null"
+    },
+    "Filter_range_caught/long": {
+      "key": "c40fc04139e21455",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vMsg = The flow tried to update these records: 0019O0000260mbvQAA. This error occurred: STRING_TOO_LONG: Account Phone: data value too large: 111111111111111111111111111111111111111111111111111111111111 (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to update these records: 0019O0000260mbwQAA. This error occurred: STRING_TOO_LONG: Account Phone: data value too large: 111111111111111111111111111111111111111111111111111111111111 (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 1, query rows 2, dml 1, dml rows 2\npva pv null null null\npvb pv null null null"
+    },
+    "Filter_faults_caught/nothing": {
+      "key": "6df077db59dce70a",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Same_parent_caught/same": {
+      "key": "d2db06a805d7f546",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 3, rows 5\ntrue \ntrue \npv fault null null null The flow tried to update these records: 0019O0000260mbLQAQ. This error occurred: STRING_TOO_LONG: Account Site: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\npv fault null null null The flow tried to update these records: 0019O0000260mbLQAQ. This error occurred: STRING_TOO_LONG: Account Site: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\npva old null null null\npvb old null null null"
+    },
+    "Same_parent_caught/one": {
+      "key": "5ee27f08448c54c3",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 3, rows 5\ntrue \ntrue \npv fault null null null The flow tried to update these records: 0019O0000260mbQQAQ. This error occurred: STRING_TOO_LONG: Account Site: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\npva fits null null null\npvb old null null null"
+    },
+    "Children_caught/both": {
+      "key": "824674a7745e88d3",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "pv1 null null\npv2 null null\npv fault null null null The flow tried to update these records: 0039O000048HefdQAC. This error occurred: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to update these records: 0039O000048HefeQAC. This error occurred: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\npva Hq_184_Children_caught null null yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    "Own_update_caught/one": {
+      "key": "eeb25c95bd7c4d7f",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "pv fault null null null The flow tried to update these records: 0019O0000260mbUQAQ. This error occurred: STRING_TOO_LONG: Account Phone: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=40). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\npva Hq_184_Own_update_caught null null yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    },
+    "Saved_delete_caught/two": {
+      "key": "6d6c132f521aa4ab",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 4\ntrue \ntrue"
+    },
+    "Saved_delete_caught/held": {
+      "key": "50f637474a47929c",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 3, rows 4\ntrue \npv fault null null null The flow tried to delete these records: 0019O0000260mbZQAQ. This error occurred: DELETE_FAILED: Your attempt to delete pvb could not be completed because it is associated with the following cases.: 00101109\n. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\npvb pv null null null"
+    },
+    "Saved_filter_caught/two": {
+      "key": "b11f89c776edd721",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 4\ntrue \ntrue \npva pv null null Hq_184_Saved_filter_caught\npvb pv null null Hq_184_Saved_filter_caught"
+    },
+    "Saved_filter_caught/held": {
+      "key": "acf2f1f4b04e53aa",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 3\ntrue \npva pv null null Hq_184_Saved_filter_caught\npvb pv null null Hq_184_Saved_filter_caught"
+    },
+    "Mixed_update_bare/twoKinds": {
+      "key": "11da93e33ef9bdb3",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to update records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 null null\npv2 kept null\npv3 null null"
+    },
+    "Mixed_update_bare/lastFails": {
+      "key": "f75621d9ed855429",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Title: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=128). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 kept null\npv2 null kept\npv3 null null"
+    },
+    "Mixed_update_bare/oneNoId": {
+      "key": "4e25e39764d1b832",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\npv1 null null\npv2 null null\npv3 null null"
+    },
+    "Mixed_update_bare/repeated": {
+      "key": "b7d49c767f65a344",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: Two or more items in this collection have the same ID value. Make sure each ID only appears once.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\npv1 null null\npv2 null null\npv3 null null"
+    },
+    "Mixed_delete_bare/oneNoId": {
+      "key": "64bc52b289ba8856",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\npv1 null null\npv2 null null\npv3 null null"
+    },
+    "Mixed_delete_bare/oneGone": {
+      "key": "8033e15b6b1ff34c",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 3"
+    },
+    "Gone_update_bare/one": {
+      "key": "ce61e06dd2fe1394",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\npv1 null null\npv3 null null"
+    },
+    "Gone_update_bare/some": {
+      "key": "9eb59d46961a7a20",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to update records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 kept null"
+    },
+    "Mixed_create_bare/twoFail": {
+      "key": "99067cdd5f906f69",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 3\npv1 null null"
+    },
+    "Filter_range_bare/long": {
+      "key": "ddec485a47554d7c",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Phone: data value too large: 111111111111111111111111111111111111111111111111111111111111 (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Phone: data value too large: 111111111111111111111111111111111111111111111111111111111111 (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\npva pv null null null\npvb pv null null null"
+    },
+    "Filter_faults_bare/nothing": {
+      "key": "c2abfc81343c8030",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Same_parent_bare/same": {
+      "key": "b7ed0a6839be1750",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 1, rows 2\nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Same parent bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Same parent bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\npva old null null null\npvb old null null null"
+    },
+    "Same_parent_bare/one": {
+      "key": "d622389a8a43dbad",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 3\ntrue \nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Same parent bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\npva fits null null null\npvb old null null null"
+    },
+    "Children_bare/both": {
+      "key": "450bc3484bd816dc",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.DmlException: Update failed. First exception on row 0 with id 0019O0000260mblQAA; first error: STRING_TOO_LONG, We can't save this record because the “Hq 184 Children bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to update records: STRING_TOO_LONG: Department: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.: [] [STRING_TOO_LONG ()]\npv1 null null\npv2 null null\npva null null null null"
+    },
+    "Own_update_bare/one": {
+      "key": "f5b10ce1b8382ed7",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "threw System.DmlException: Update failed. First exception on row 0 with id 0019O0000260mbmQAA; first error: STRING_TOO_LONG, We can't save this record because the “Hq 184 Own update bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Phone: data value too large: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=40). You can look up ExceptionCode values in the SOAP API Developer Guide.: [] [STRING_TOO_LONG ()]\npva null null null null"
+    },
+    "Saved_delete_bare/two": {
+      "key": "f54c2aaf97e08bc6",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 4\ntrue \ntrue"
+    },
+    "Saved_delete_bare/held": {
+      "key": "5629d379359c2cef",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 1, rows 1\nfalse DELETE_FAILED We can't save this record because the “Hq 184 Saved delete bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to delete records: DELETE_FAILED: Your attempt to delete pvb could not be completed because it is associated with the following cases.: 00101109\n. You can look up ExceptionCode values in the SOAP API Developer Guide.\npva pv null null null\npvb pv null null null"
+    },
+    "Saved_filter_bare/two": {
+      "key": "4b4f5a1ab49c01da",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 4\ntrue \ntrue \npva pv null null Hq_184_Saved_filter_bare\npvb pv null null Hq_184_Saved_filter_bare"
+    },
+    "Saved_filter_bare/held": {
+      "key": "104ddfd7d346ed39",
+      "asked": "2026-12-30T21:16:14.304Z",
+      "said": "dml 2, rows 3\ntrue \npva pv null null Hq_184_Saved_filter_bare\npvb pv null null Hq_184_Saved_filter_bare"
     },
     "Parent_values_bare/fine": {
       "key": "474ca8cdd23c4e9d",

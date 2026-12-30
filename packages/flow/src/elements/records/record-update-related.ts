@@ -4,7 +4,7 @@ import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findChildRelationship, findField, findRelationship, getField, newSObject, setField, sobjectOf, type ApexObject, type Query, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Entry, Frame } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
-import { flowGap } from '../../running/gap.ts';
+import { flowGap, gapElement } from '../../running/gap.ts';
 import { recordsIn } from '../../resources/collections.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
@@ -65,6 +65,7 @@ export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
   const find: Batch<Asked> = queryBatch(el.name, (found) => {
     for (const { frame, query, rows } of found) frame.slots[slot] = frame.host.listOf(query.from, rows);
   });
+  if (unbuilt) return gapElement(b, el.name, `Update Records with ${unbuilt}`);
   const update: Element = {
     name: el.name,
     run(fr) {
@@ -82,7 +83,6 @@ export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
-      if (unbuilt) throw flowGap(fr, el.name, `Update Records with ${unbuilt}`);
       const related = fr.record && relatedTo(fr, el.name, relationship);
       if (related === undefined) throw flowGap(fr, el.name, `Update Records of ${input} in a flow without a triggering record`);
       if (related === null) return next();

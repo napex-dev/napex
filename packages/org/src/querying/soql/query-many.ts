@@ -24,7 +24,7 @@ function merged(queries: readonly Query[]): Query {
 }
 
 export function queryMany(run: OrgRun, querier: Querier, queries: readonly Query[]): ApexObject[][] {
-  countedQuery(run, querier, merged(queries));
+  countedQuery(run, querier, queries.length === 1 ? queries[0]! : merged(queries));
   const done = new Map<string, ApexObject[]>();
   return queries.map((q) => {
     const key = keyOf(q);

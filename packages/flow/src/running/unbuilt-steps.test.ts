@@ -36,7 +36,7 @@ const UNBUILT: [string, string, string][] = [
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
   ['Delete Records with filters', element('recordDeletes', 'Do', '<object>Widget__c</object><filters/>'), 'Delete Records with filters'],
-  ['Get Records into single variables', element('recordLookups', 'Do', '<object>Widget__c</object><outputAssignments/>'), 'Get Records with outputAssignments'],
+  ['Get Records without an output', element('recordLookups', 'Do', '<object>Widget__c</object>'), 'Get Records without an output variable'],
   ['a subflow that stores its outputs', element('subflows', 'Do', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically>'), 'Subflow with storeOutputAutomatically'],
 ];
 

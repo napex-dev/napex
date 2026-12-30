@@ -6,10 +6,11 @@ import type { Batch, Build, Element, Frame } from '../../running/compiled.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
 import { faultPath, queryFault } from '../../running/fault.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
+import { compileFoundFields } from './found-fields.ts';
 import { compileFilters, conditionOf, filterLogicOf, refusedQuery, type Filter } from './record-filter.ts';
 import { joinOf, type Join } from '../../resources/conditions.ts';
 
-type SelectRule = { kind: 'all' } | { kind: 'id' } | { kind: 'queried'; fields: string[] };
+type SelectRule = { kind: 'all' } | { kind: 'id' } | { kind: 'assigned'; fields: string[] } | { kind: 'queried'; fields: string[] };
 
 interface Sort {
   field: string;
@@ -33,20 +34,21 @@ function requestOf(fr: Frame, element: string, object: string, filters: Filter[]
   if ('refusal' in condition) {
     const gap = (what: string) => flowGap(fr, element, `the fault of a record filter ${what}`);
     const selected = () => {
-      if (rule.kind === 'id' || (rule.kind === 'all' && readsOutput(fr.flow.def.node, element))) throw gap('in a query whose fields nobody recorded');
+      if (rule.kind === 'id' || rule.kind === 'assigned' || (rule.kind === 'all' && readsOutput(fr.flow.def.node, element))) throw gap('in a query whose fields nobody recorded');
       const fields = rule.kind === 'queried' ? rule.fields.filter((f) => f !== 'Id') : [];
       if (sort && !fields.includes(sort.field)) throw gap('sorted by a field it does not store');
       return fields;
     };
     return { fault: queryFault(fr, element, refusedQuery(fr, element, condition.refusal, { doing: 'look up records', object: describe.name, selected, tail: () => tailOf(sort, first, gap) })) };
   }
-  const wanted = new Set(rule.kind === 'queried' ? rule.fields.map((f) => f.toLowerCase()) : []);
+  const named = rule.kind === 'queried' || rule.kind === 'assigned';
+  const wanted = new Set(named ? rule.fields.map((f) => f.toLowerCase()) : []);
   for (const f of wanted) {
     if (f.includes('.')) throw flowGap(fr, element, `Get Records with a relationship field in queriedFields (${f})`);
     if (!describe.fields.some((d) => d.name.toLowerCase() === f)) throw flowGap(fr, element, `Get Records with queriedFields naming ${f}, a field ${object} does not have`);
   }
   const fields = describe.fields.filter((f) => {
-    if (rule.kind === 'queried') return f.name === 'Id' || wanted.has(f.name.toLowerCase());
+    if (named) return f.name === 'Id' || wanted.has(f.name.toLowerCase());
     if (rule.kind === 'id') return f.name === 'Id';
     return !f.hidden && f.type !== 'address' && f.type !== 'location';
   });
@@ -65,19 +67,26 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
   const logic = filterLogicOf(el);
   const filters = compileFilters(b, el);
   const join = joinOf(logic, filters.length);
-  const unbuilt = (hasChild(el.node, 'outputAssignments') ? 'outputAssignments' : undefined) ?? (join ? undefined : `filter logic ${logic}`);
+  const found = compileFoundFields(b, el);
+  const unbuilt = join ? undefined : `filter logic ${logic}`;
   const sortField = childText(el.node, 'sortField');
   const sort = sortField ? { field: sortField, order: childText(el.node, 'sortOrder') } : undefined;
-  const first = childText(el.node, 'getFirstRecordOnly') === 'true';
+  const firstOnly = childText(el.node, 'getFirstRecordOnly');
+  const first = firstOnly === 'true' || !!found;
   const output = childText(el.node, 'outputReference');
   const assignNull = childText(el.node, 'assignNullValuesIfNoRecordsFound') === 'true';
   const slot = output ? b.slotNamed(output) : childText(el.node, 'storeOutputAutomatically') === 'true' ? b.slotOf(el.name) : undefined;
   const queried = childrenNamed(el.node, 'queriedFields').map((n) => n.text ?? '');
-  const rule: SelectRule = queried.length ? { kind: 'queried', fields: queried } : output !== undefined ? { kind: 'id' } : { kind: 'all' };
+  const rule: SelectRule = found ? { kind: 'assigned', fields: found.fields } : queried.length ? { kind: 'queried', fields: queried } : output !== undefined ? { kind: 'id' } : { kind: 'all' };
   const next = b.link(el.node);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
-  const batch: Batch<Asked> = queryBatch(el.name, (found) => {
-    for (const { frame, query, rows } of found) {
+  const beside = found && (firstOnly === 'false' ? 'hands fields of every record' : ['queriedFields', 'outputReference', 'storeOutputAutomatically'].filter((tag) => childText(el.node, tag) !== undefined && childText(el.node, tag) !== 'false').map((tag) => `has outputAssignments and ${tag}`)[0]);
+  const batch: Batch<Asked> = queryBatch(el.name, (answered) => {
+    for (const { frame, query, rows } of answered) {
+      if (found) {
+        if (rows.length || assignNull) found.hand(frame, rows[0]);
+        continue;
+      }
       if (!rows.length && output) {
         if (assignNull) frame.slots[slot!] = null;
         continue;
@@ -87,10 +96,15 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
     }
   }, !!onFault);
   if (unbuilt) return gapElement(b, el.name, `Get Records with ${unbuilt}`);
-  if (slot === undefined) return gapElement(b, el.name, 'Get Records without an output variable');
+  if (beside) return gapElement(b, el.name, `Get Records that ${beside}`);
+  if (!found && slot === undefined) return gapElement(b, el.name, 'Get Records without an output variable');
   return {
     name: el.name,
     run(fr) {
+      if (found) {
+        const describe = fr.host.sobject(object);
+        if (describe) found.check(fr, describe);
+      }
       return { batch, request: requestOf(fr, el.name, object, filters, join!, sort, first, rule), then: next(), ...faultPath(onFault) };
     },
   };

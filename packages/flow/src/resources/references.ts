@@ -273,7 +273,8 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
       if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
       if (s && !object && !loopItem) return writeField(at, s, f, v);
       const own = held?.t !== 'Ref' ? ref(newSObject(describe)) : loopItem ? copyToCollect(held) : ref(withCopy(held.v));
-      writeField(at, sobjectOf((own as { v: ApexObject }).v)!, f, v);
+      const emptyConstant = started && f.type === 'reference' && v === null && origin?.from === 'constant';
+      writeField(at, sobjectOf((own as { v: ApexObject }).v)!, f, emptyConstant ? string('') : v);
       fr.slots[slot] = own;
     };
   }

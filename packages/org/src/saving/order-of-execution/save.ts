@@ -37,7 +37,7 @@ function refuseTriggers(host: SaveHost, rows: readonly ApexObject[]): void {
   throw new NotImplementedError(`triggers of a statement of a flow that writes one ${name} twice`, host.loc);
 }
 
-export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, entry, refusalStops, uncounted, once, plan }: PlannedRequest): RowResult[] {
+export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, entry, ofFlow, uncounted, once, plan }: PlannedRequest): RowResult[] {
   if (verb === 'merge') throw new NotImplementedError('merge', host.loc);
   eventRefusal(host, { verb, rows, allOrNone, entry });
   return nested(host, () => {
@@ -58,11 +58,11 @@ export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, 
     const unsaved = rows.filter((r, i) => kinds[i] === 'insert' && idOf(r) === null);
     const call = undoPoint(host.run);
     try {
-      const twice = !!refusalStops && verb === 'update' && writesOneTwice(rows);
+      const twice = !!ofFlow && verb === 'update' && writesOneTwice(rows);
       if (twice) refuseTriggers(host, rows);
       for (const { kind, indices } of groupsOf(rows, kinds)) {
         const own = plan?.(planFor(host, sobject(rows[indices[0]!]!).describe.name, kind));
-        saveAttempts(host, { verb, allOrNone, options, entry, refusalStops, now, ...(twice && { writesOneTwice: true }) }, { kind, rows, indices, results }, { call, matched: match?.ids, once, plan: own });
+        saveAttempts(host, { verb, allOrNone, options, entry, ofFlow, now, ...(twice && { writesOneTwice: true }) }, { kind, rows, indices, results }, { call, matched: match?.ids, once, plan: own });
       }
     } catch (err) {
       if (allOrNone) unsaved.forEach((r) => sobject(r).fields.delete('id'));

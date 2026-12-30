@@ -60,6 +60,16 @@ const row = (d: SObjectDescribe, values: Record<string, string>, id?: string): A
 const stored = (host: SaveHost, d: SObjectDescribe) => host.run.store.records.rowsOf(d);
 const run = (host: SaveHost, request: Partial<SaveRequest> & Pick<SaveRequest, 'verb' | 'rows'>) => save(host, { allOrNone: true, ...request });
 
+describe('an empty lookup', () => {
+  it('is saved as null on a record a flow inserts, which keeps the empty text in memory', () => {
+    const { host } = fakeHost([item, box]);
+    const given = row(item, { Name: 'a', Box__c: '' });
+    run(host, { verb: 'insert', rows: [given], ofFlow: true });
+    expect(stored(host, item)[0]!.fields.get('box__c')?.value).toBeNull();
+    expect(text(given, 'Box__c')).toBe('');
+  });
+});
+
 describe('the standard plan', () => {
   it('lists every phase once: those Salesforce documents, in its order, and the two Napex names', () => {
     expect(standardPlan).toEqual([

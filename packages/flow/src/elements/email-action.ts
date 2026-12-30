@@ -2,7 +2,8 @@
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
 import { ApexException, type LoggedEmail, type Value } from '@napex/apex-model';
-import type { Batch, Build, Element, Fault, Frame, Read, Step } from '../running/compiled.ts';
+import type { Build, Element, Frame, Read, Step } from '../running/compiled.ts';
+import { refusal } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileActionInput, compileValue } from '../resources/references.ts';
 
@@ -21,12 +22,6 @@ const SEND_INPUTS = new Set([
   'relatedRecordId',
   'logEmailOnSend',
 ]);
-
-const refusal: Batch<Fault> = {
-  perform(entries) {
-    for (const entry of entries) entry.fault = entry.request;
-  },
-};
 
 const isBlank = (v: Value | undefined): boolean => v === null || v === undefined || (v.t === 'String' && v.v.trim() === '');
 

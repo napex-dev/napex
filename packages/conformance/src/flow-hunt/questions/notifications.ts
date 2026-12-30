@@ -49,3 +49,44 @@ for (const caught of [false, true]) {
 ask(202, 'In_save', [on('Account', 'RecordAfterSave', ['Site', 'Hq_202_In_save'], 'G'), list('vTo', 'String'), { recordLookups: [{ name: 'G', object: 'CustomNotificationType', getFirstRecordOnly: true, storeOutputAutomatically: true, filterLogic: 'and', filters: [{ field: 'DeveloperName', operator: 'EqualTo', value: 'Hq_Note' }], connector: 'A' }] }, assign('A', [item('vTo', ref('$Record.OwnerId'), 'Add')], 'N'), notify({ customNotifTypeId: ref('G.Id'), recipientIds: ref('vTo'), title: ref('$Record.Name'), body: 'body', targetId: ref('$Record.Id') })], {
   three: "Integer d = Limits.getDmlStatements(), q = Limits.getQueries(), w = Limits.getDmlRows(); insert new List<Account>{new Account(Name = 'a', Site = F), new Account(Name = 'b', Site = F), new Account(Name = 'c', Site = F)}; Hq_T.say('dml ' + (Limits.getDmlStatements() - d) + ' rows ' + (Limits.getDmlRows() - w) + ' queries ' + (Limits.getQueries() - q));",
 });
+
+{
+  const some = "String typeId = [SELECT Id FROM CustomNotificationType WHERE DeveloperName = 'Hq_Note'].Id; Contact c = new Contact(LastName = 'hq'); insert c; Case k = new Case(Subject = 'hq'); insert k;";
+  const out = (caught: boolean) => [v('vOut', 'String'), v('vMsg', 'String'), assign('After', [item('vOut', 'done')]), ...(caught ? [FAULT()] : [])];
+  const given = [v('vType', 'String'), list('vTo', 'String'), v('vTitle', 'String'), v('vBody', 'String'), v('vTarget', 'String')];
+  const all = { customNotifTypeId: ref('vType'), recipientIds: ref('vTo'), title: ref('vTitle'), body: ref('vBody'), targetId: ref('vTarget') };
+  const good: Record<string, string> = { vType: 'typeId', vTo: 'new List<String>{UserInfo.getUserId()}', vTitle: "'Ticket'", vBody: "'See it'", vTarget: 'k.Id' };
+  const run = (changed: Record<string, string | null> = {}, before = some) => go(Object.entries({ ...good, ...changed }).flatMap(([name, value]) => (value === null ? [] : [`'${name}' => ${value}`])).join(', '), 'vOut,vMsg', before);
+  const me = 'UserInfo.getUserId()';
+  const cases: Record<string, string> = {
+    typeAndTarget: run({ vType: null, vTarget: null }),
+    typeAndRecipients: run({ vType: "'x'", vTo: 'new List<String>()' }),
+    recipientsAndTitle: run({ vTo: "new List<String>{'x'}", vTitle: null }),
+    titleAndTarget: run({ vTitle: null, vTarget: null }),
+    recipientAndTarget: run({ vTo: "new List<String>{'x'}", vTarget: "'x'" }),
+    emptyType: run({ vType: "''" }),
+    emptyTitle: run({ vTitle: "''" }),
+    spaceTitle: run({ vTitle: "' '" }),
+    emptyTarget: run({ vTarget: "''" }),
+    nullBody: run({ vBody: null }),
+    emptyBody: run({ vBody: "''" }),
+    shortIds: run({ vType: 'typeId.left(15)', vTo: 'new List<String>{((String) UserInfo.getUserId()).left(15)}', vTarget: '((String) k.Id).left(15)' }),
+    contactRecipient: run({ vTo: 'new List<String>{c.Id}' }),
+    contactAndMe: run({ vTo: `new List<String>{${me}, c.Id}` }),
+    caseRecipient: run({ vTo: 'new List<String>{k.Id}' }),
+    madeUpAccount: run({ vTo: "new List<String>{'001000000000009AAA'}" }),
+    contactTarget: run({ vTarget: 'c.Id' }),
+    madeUpTarget: run({ vTarget: "'500000000000009AAA'" }),
+    unknownPrefix: run({ vTarget: "'999000000000001AAA'" }),
+    wrongSuffix: run({ vTarget: "((String) k.Id).left(15) + 'ZZZ'" }),
+  };
+  for (const [name, code] of Object.entries(cases)) ask(202, `Then_${name}`, [...given, start('N'), notify(all, { connector: 'After', faultConnector: 'Fault' }), ...out(true)], { run: code });
+  ask(202, 'Then_unhandled', [...given, start('N'), notify(all, { connector: 'After' }), ...out(false)], { run: run({ vTo: "new List<String>{'x'}" }) });
+
+  const inSave = (name: string, title: string, faulted: boolean) =>
+    ask(202, `Then_${name}`, [on('Contact', 'RecordAfterSave', ['Department', `Hq_202_Then_${name}`], 'G'), list('vTo', 'String'), v('vMsg', 'String'), assign('A', [item('vTo', ref('$Record.OwnerId'), 'Add')], 'N'), { recordLookups: [{ name: 'G', object: 'CustomNotificationType', getFirstRecordOnly: true, storeOutputAutomatically: true, filterLogic: 'and', filters: [{ field: 'DeveloperName', operator: 'EqualTo', value: 'Hq_Note' }], connector: 'A' }] }, notify({ customNotifTypeId: ref('G.Id'), recipientIds: ref('vTo'), title: ref(title), body: ref('$Record.LastName'), targetId: ref('$Record.Id') }, faulted ? { faultConnector: 'Fault' } : {}), ...(faulted ? [assign('Fault', [item('vMsg', ref('$Flow.FaultMessage'))])] : [])], {
+      two: "try { insert new List<Contact>{new Contact(LastName = 'a', Department = F, Title = 't'), new Contact(LastName = 'b', Department = F)}; Hq_T.say('saved'); } catch (Exception e) { Hq_T.say(Hq_T.err(e).replaceAll('[0-9]{6,}-[0-9]+ \\\\(-?[0-9]+\\\\)', 'N')); }",
+    });
+  inSave('saveHandled', '$Record.Title', true);
+  inSave('saveUnhandled', '$Record.Title', false);
+}

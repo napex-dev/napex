@@ -96,7 +96,8 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
     }
   }, !!onFault);
   if (unbuilt) return gapElement(b, el.name, `Get Records with ${unbuilt}`);
-  if (beside) return gapElement(b, el.name, `Get Records that ${beside}`);
+  const refused = beside || found?.unbuilt;
+  if (refused) return gapElement(b, el.name, `Get Records that ${refused}`);
   if (!found && slot === undefined) return gapElement(b, el.name, 'Get Records without an output variable');
   return {
     name: el.name,

@@ -25,6 +25,7 @@ const UNBUILT: [string, string, string][] = [
   ['an element with no builder', element('transforms', 'Do'), 'element transforms'],
   ['an action type', action('quickAction'), 'action type quickAction'],
   ['an input of Send Email', email('madeUpInput'), 'Send Email with the input madeUpInput'],
+  ['an input of Send Custom Notification', element('actionCalls', 'Do', `<actionType>customNotificationAction</actionType><inputParameters><name>targetPageRef</name><value>${literal('x')}</value></inputParameters>`), 'Send Custom Notification with the input targetPageRef'],
   ['a logged email with a rich text body', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True']), 'Send Email that logs a rich text body'],
   ['a logged template to an address', sends(['logEmailOnSend', 'True'], ['useEmailTemplate', 'True'], ['emailAddresses', 'a@b.example']), 'Send Email that logs a template to an address'],
   ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference of anything but a record variable'],
@@ -38,6 +39,7 @@ const UNBUILT: [string, string, string][] = [
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
   ['Delete Records with filters', element('recordDeletes', 'Do', '<object>Widget__c</object><filters/>'), 'Delete Records with filters'],
   ['Get Records without an output', element('recordLookups', 'Do', '<object>Widget__c</object>'), 'Get Records without an output variable'],
+  ['Get Records that hands two fields to one variable', element('recordLookups', 'Do', '<object>Widget__c</object><outputAssignments><assignToReference>v</assignToReference><field>Name</field></outputAssignments><outputAssignments><assignToReference>v</assignToReference><field>Id</field></outputAssignments>'), 'Get Records that hands two fields to v'],
   ['a subflow that stores its outputs', element('subflows', 'Do', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically>'), 'Subflow with storeOutputAutomatically'],
 ];
 

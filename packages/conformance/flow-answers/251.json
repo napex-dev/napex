@@ -1,15 +1,65 @@
 {
   "open": {
+    "Prove_leads/given": "differs",
+    "Prove_tasks/given": "differs",
+    "Prove_other_holders/given": "differs",
+    "Prove_all_refused/given": "gap",
     "Create_list/two": "differs",
     "Create_list/empty": "gap",
     "Create_list/nothing": "gap",
-    "Create_one/one": "differs",
-    "Then_apex_inserts/given": "differs",
-    "Then_flow_updates/given": "differs",
-    "In_subflow/given": "differs",
-    "Fails/oneBad": "differs"
+    "Fails/oneBad": "gap"
   },
   "answers": {
+    "Prove_leads/given": {
+      "key": "5ab02163ee1f14d6",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRows = [{\"Company\":\"one\",\"LastName\":\"x\",\"Id\":\"00Q9O00000qniOXUAY\"},{\"Company\":\"two\",\"LastName\":\"y\",\"Id\":\"00Q9O00000qniOYUAY\"},{\"Company\":\"three\",\"LastName\":\"z\",\"Id\":\"00Q9O00000qniOZUAY\"}]\nvTwin = {\"LastName\":\"t\",\"Company\":\"c\"}\nlimits: queries 0, query rows 0, dml 1, dml rows 3\ncaller [{\"LastName\":\"x\",\"Company\":\"one\"},{\"LastName\":\"y\",\"Company\":\"two\"},{\"LastName\":\"z\",\"Company\":\"three\"}]\nsame list false, same twin true\nsaved 6"
+    },
+    "Prove_tasks/given": {
+      "key": "dbd2d0163752ec5f",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRows = [{\"Id\":\"00T9O000015gM2LUAU\",\"Subject\":\"s1\"},{\"Id\":\"00T9O000015gM2MUAU\",\"Subject\":\"s2\"}]\nlimits: queries 0, query rows 0, dml 1, dml rows 2"
+    },
+    "Prove_one/given": {
+      "key": "ed46a64c0c00a8a5",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRow = {\"LastName\":\"x\",\"Company\":\"c\",\"Id\":\"00Q9O00000qniOdUAI\",\"Title\":\"later\"}\nvOut = 00Q9O00000qniOdUAI\nlimits: queries 0, query rows 0, dml 2, dml rows 2\ncaller {\"LastName\":\"x\",\"Company\":\"c\"}\nlater"
+    },
+    "Prove_one/action": {
+      "key": "cf8896485345dccc",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "success true\noutput {\"LastName\":\"x\",\"Company\":\"c\",\"Id\":\"00Q9O00000qniOeUAI\",\"Title\":\"later\"}\ncaller {\"LastName\":\"x\",\"Company\":\"c\"}\nsaved 1"
+    },
+    "Prove_other_holders/given": {
+      "key": "47755a1b0a97bec4",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRows = [{\"Id\":\"5009O00001G1AZuQAN\",\"Subject\":\"a\"},{\"Id\":\"5009O00001G1AZvQAN\",\"Subject\":\"b\"}]\nvSame = [{\"Subject\":\"a\"},{\"Subject\":\"b\"}]\nvRow = {\"Subject\":\"o\",\"Id\":\"5009O00001G1AZwQAN\"}\nvSpare = {\"Subject\":\"o\"}\nvNew = [{\"Subject\":\"o\",\"Id\":\"5009O00001G1AZwQAN\"}]\nlimits: queries 0, query rows 0, dml 2, dml rows 3"
+    },
+    "Prove_subflow_no_output/given": {
+      "key": "8f40ca2ad14b5633",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRow = {\"LastName\":\"o\",\"Company\":\"c\"}\nvRows = [{\"LastName\":\"x\",\"Company\":\"one\"},{\"LastName\":\"y\",\"Company\":\"two\"},{\"LastName\":\"z\",\"Company\":\"three\"}]\nlimits: queries 0, query rows 0, dml 2, dml rows 4\ncaller {\"LastName\":\"o\",\"Company\":\"c\"}\ncaller [{\"LastName\":\"x\",\"Company\":\"one\"},{\"LastName\":\"y\",\"Company\":\"two\"},{\"LastName\":\"z\",\"Company\":\"three\"}]\nsaved 4"
+    },
+    "Prove_loop_item/one": {
+      "key": "86d671b20c3d8efe",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRows = [{\"LastName\":\"x\",\"Company\":\"c\"}]\nvOut = 00Q9O00000qniOjUAI\nlimits: queries 0, query rows 0, dml 1, dml rows 1\ncaller [{\"LastName\":\"x\",\"Company\":\"c\"}]"
+    },
+    "Prove_from_action/given": {
+      "key": "916b75ff77dc1eed",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRow = {\"LastName\":\"kept\",\"Company\":\"c\",\"Id\":\"00Q9O00000qniOkUAI\"}\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nkept {\"LastName\":\"kept\",\"Company\":\"c\"}"
+    },
+    "Prove_one_refused/given": {
+      "key": "11e9c6cac21bc089",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRow = {\"Company\":\"c\"}\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\ncaller {\"Company\":\"c\"}\nsame true\nsaved 0"
+    },
+    "Prove_all_refused/given": {
+      "key": "df93a6e4d144337c",
+      "asked": "2026-12-30T21:05:13.522Z",
+      "said": "vRows = [{\"Company\":\"c\"},{\"Company\":\"d\"}]\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 2\ncaller [{\"Company\":\"c\"},{\"Company\":\"d\"}]\nsame list false\nsaved 0"
+    },
     "Create_list/two": {
       "key": "da1400eec1212ee5",
       "asked": "2026-12-30T17:38:47.047Z",

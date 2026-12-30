@@ -18,23 +18,27 @@ export function compileActionCall(b: Build, el: FlowElement): Element {
   const action = compileAction(b, el);
   const model = childText(el.node, 'flowTransactionModel') ?? 'CurrentTransaction';
   if (model === 'CurrentTransaction') return action;
+  const onEvent = b.def.start.triggerType === 'PlatformEvent';
   const neverRuns = model === 'NewTransaction' && childText(el.node, 'actionType') === 'apex';
+  const reason = `an action of the transaction model ${model} in a flow a platform event triggers`;
+  const stop = onEvent && !neverRuns ? b.gap(el.name, reason) : undefined;
   return {
     name: el.name,
     run(fr) {
       if (!fr.onEvent) return action.run(fr);
-      if (neverRuns && b.def.start.triggerType === 'PlatformEvent') return null;
-      throw flowGap(fr, el.name, `an action of the transaction model ${model} in a flow a platform event triggers`);
+      if (neverRuns && onEvent) return null;
+      if (stop) return stop(fr);
+      throw flowGap(fr, el.name, reason);
     },
   };
 }
 
 function compileAction(b: Build, el: FlowElement): Element {
-  if (b.def.start.triggerType === 'RecordBeforeSave') return gapElement(el.name, 'an action in a before-save flow');
+  if (b.def.start.triggerType === 'RecordBeforeSave') return gapElement(b, el.name, 'an action in a before-save flow');
   const actionType = childText(el.node, 'actionType') ?? '';
   if (actionType === 'emailSimple') return compileSendEmail(b, el);
   if (actionType === 'emailAlert') return compileEmailAlert(b, el);
-  if (actionType !== 'apex') return gapElement(el.name, `action type ${actionType}`);
+  if (actionType !== 'apex') return gapElement(b, el.name, `action type ${actionType}`);
   const className = childText(el.node, 'actionName') ?? '';
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => ({ name: childText(p, 'name') ?? '', read: compileValue(b, el.name, p.children.find((c) => c.name === 'value')) }));
   const outputs = childrenNamed(el.node, 'outputParameters').map((p) => ({ name: childText(p, 'name') ?? '', write: compileWrite(b, el.name, childText(p, 'assignToReference') ?? '') }));

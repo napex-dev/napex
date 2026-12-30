@@ -32,7 +32,10 @@ function sourceOf(b: Build, value: XmlNode | undefined): Source {
 export function compileFilters(b: Build, el: FlowElement): Filter[] {
   return childrenNamed(el.node, 'filters').map((f) => {
     const value = f.children.find((c) => c.name === 'value');
-    return { field: childText(f, 'field') ?? '', operator: childText(f, 'operator') ?? '', read: compileValue(b, el.name, value), source: sourceOf(b, value) };
+    const operator = childText(f, 'operator') ?? '';
+    const built = operator === 'IsNull' || Object.hasOwn(OPERATORS, operator) || Object.hasOwn(LIST_AND_TEXT_FILTERS, operator);
+    const read = built ? compileValue(b, el.name, value) : b.gap(el.name, `filter operator ${operator}`);
+    return { field: childText(f, 'field') ?? '', operator, read, source: sourceOf(b, value) };
   });
 }
 

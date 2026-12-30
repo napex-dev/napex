@@ -93,7 +93,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   const lower = head.toLowerCase();
   if (lower === '$record' || lower === '$record__prior') {
     if (deep && lower === '$record') return compileRelationshipRead(element, name);
-    if (deep) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
+    if (deep) return b.gap(element, `a relationship of ${head} (${name})`);
     if (!field) return (fr) => { const o = recordOf(fr, lower); return o ? ref(o) : null; };
     const saved = readsSavedField(b, lower, name);
     return (fr) => {
@@ -105,9 +105,9 @@ export function compileRead(b: Build, element: string, name: string): Read {
       return fieldNumber(flowFieldValue(s, f), f, saved);
     };
   }
-  if (lower === '$flow') return compileFlowGlobal(element, field);
-  if (lower === '$userrole') return compileUserRole(element, field, deep);
-  if (lower === '$label') return compileLabel(element, field, deep);
+  if (lower === '$flow') return compileFlowGlobal(b, element, field);
+  if (lower === '$userrole') return compileUserRole(b, element, field, deep);
+  if (lower === '$label') return compileLabel(b, element, field, deep);
   if (deep && recordVariable(b, head)) {
     const read = compileParentRead(b, element, name);
     return (fr) => {
@@ -121,7 +121,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
     const one = el && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
     const object = one ? childText(el.node, 'object') : undefined;
     const slot = object ? b.slotNamed(lower) : undefined;
-    if (!object || slot === undefined) return (fr) => { throw flowGap(fr, element, `a relationship of ${head} (${name})`); };
+    if (!object || slot === undefined) return b.gap(element, `a relationship of ${head} (${name})`);
     const lookup = name.split('.')[1]!.split(':')[0]!;
     const record = (fr: Frame) => {
       const v = fr.slots[slot]!;
@@ -144,7 +144,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   const createdId = !field ? compileCreatedId(b, element, head) : undefined;
   if (createdId) return createdId;
   const slot = b.slotNamed(lower);
-  if (slot === undefined) return (fr) => { throw flowGap(fr, element, `reference to ${name}`); };
+  if (slot === undefined) return b.gap(element, `reference to ${name}`);
   if (!field) return (fr) => fr.slots[slot]!;
   const saved = readsSavedField(b, lower, name);
   return (fr) => {
@@ -213,7 +213,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
       fr.slots[slot] = ref(own);
     };
   }
-  return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };
+  return b.gap(element, `assignment to ${name}`);
 }
 
 export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
@@ -235,7 +235,7 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     case 'elementReference':
       return compileRead(b, element, lit.text);
     default:
-      return (fr) => { throw flowGap(fr, element, `${lit.name} as a value`); };
+      return b.gap(element, `${lit.name} as a value`);
   }
 }
 

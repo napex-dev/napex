@@ -6,7 +6,7 @@ import type { Statement } from './host.ts';
 import { recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
 import { faulting, type Doing } from './fault.ts';
-import { flowGap } from './gap.ts';
+import { flowGap, gapElement } from './gap.ts';
 import { compileRead } from '../resources/references.ts';
 
 export function dmlBatch(element: string, statement: Statement, doing: Doing | undefined, settled?: (entries: Entry<ApexObject[]>[]) => void): Batch<ApexObject[]> {
@@ -25,10 +25,10 @@ export function compileVariableDml(b: Build, el: FlowElement, spec: { statement:
   const read = input && !unbuilt ? compileRead(b, el.name, input) : undefined;
   const next = b.link(el.node);
   const batch = dmlBatch(el.name, spec.statement, undefined);
+  if (!read) return gapElement(b, el.name, `${spec.label} with ${unbuilt ?? 'no inputReference'}`);
   return {
     name: el.name,
     run(fr) {
-      if (unbuilt || !read) throw flowGap(fr, el.name, `${spec.label} with ${unbuilt ?? 'no inputReference'}`);
       const rows = recordsIn(read(fr));
       if (!rows.length) {
         if (spec.statement === 'update') return next();

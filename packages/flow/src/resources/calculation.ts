@@ -81,6 +81,9 @@ export function compileCalculation(b: Build, element: string, target: string, op
     return decimal(ofNothing ? doubleForm(total) : total);
   };
 
+  const never = deeper.length > 0 || (!field && (!declared || (operator === 'Subtract' && (declared.holds === 'items' || declared.holds === 'text'))));
+  if (never) return b.gap(element, `assignment operator ${operator} on ${target}`);
+
   return (fr) => {
     const kind = targetKind(fr);
     if (!kind) throw gap(fr);

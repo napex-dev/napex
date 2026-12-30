@@ -1,4 +1,4 @@
-// `napex gaps [TestClass]`: the unsupported syntax and missing native members in the classes a test class reaches, or in the whole project with its automations that are not built.
+// `napex gaps [TestClass]`: the unsupported syntax and missing native members in the classes a test class reaches, or in the whole project with its automations and flow steps that are not built.
 
 import pc from 'picocolors';
 import { findGaps, type GapReport } from '@napex/project/check';
@@ -17,5 +17,5 @@ export function gapsCommand(inv: Invocation): void {
     for (const n of report.warnings) console.error(pc.dim(` ${n}`));
     console.log(gapReport(report, inv.has('--all')));
   }
-  process.exitCode = report.gaps.length || report.missing.length || report.automations.length || report.parseErrors.length ? 1 : 0;
+  process.exitCode = report.gaps.length || report.missing.length || report.automations.length || report.flows.blocked.length || report.parseErrors.length ? 1 : 0;
 }

@@ -57,6 +57,11 @@ export interface EntryConditions {
   admits(host: FlowHost, object: SObjectDescribe, row: RecordFlowRow): boolean;
 }
 
+export interface UnbuiltStep {
+  step: string;
+  reason: string;
+}
+
 export interface CompiledFlow {
   def: FlowDefinition;
   slots: number;
@@ -64,10 +69,12 @@ export interface CompiledFlow {
   outcomes: readonly number[];
   entry: EntryConditions | null;
   bindings: ReadonlyMap<string, FlowDefinition | undefined>;
+  unbuilt: readonly UnbuiltStep[];
 }
 
 export interface Build {
   def: FlowDefinition;
+  gap(step: string, reason: string): (fr: Frame) => never;
   existingSlot(name: string): number | undefined;
   outcomeSlot(rule: string): number | undefined;
   slotOf(name: string): number;

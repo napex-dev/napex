@@ -10,6 +10,7 @@ import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed } from './resources.ts';
 import { withCopy } from './collections.ts';
 import { dayOf, writeField } from './field-write.ts';
+import { isSettled, shortest, storedNumber } from './number-scale.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
   const parts = name.split('.');
@@ -83,14 +84,6 @@ function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: 
   return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
 }
 
-function asNumber(v: Value): Value {
-  if (v === null) return v;
-  const whole = (text: string) => decimal(Decimal.parse(text.includes('.') ? text : `${text}.0`));
-  if (v.t === 'Integer' || v.t === 'Long') return whole(String(v.v));
-  if (v.t === 'Double') return whole(String(v.v));
-  return v;
-}
-
 const NONE: ReadonlySet<string> = new Set();
 
 export function recordVariable(b: Build, name: string): string | undefined {
@@ -112,9 +105,11 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   }
   const slot = b.slotNamed(lower);
   if (slot !== undefined && !field) {
-    const number = [...b.def.variables.values()].some((x) => x.name.toLowerCase() === lower && x.dataType === 'Number' && !x.isCollection);
-    const date = [...b.def.variables.values()].some((x) => x.name.toLowerCase() === lower && x.dataType === 'Date' && !x.isCollection);
-    return (fr, v) => { fr.slots[slot] = number ? asNumber(v) : date ? dayOf(v) : v; };
+    const variable = named(b.def.variables, head);
+    const type = variable?.isCollection ? undefined : variable?.dataType;
+    if (type === 'Number' || type === 'Currency') return (fr, v) => { fr.slots[slot] = storedNumber(v); };
+    if (type === 'Date') return (fr, v) => { fr.slots[slot] = dayOf(v); };
+    return (fr, v) => { fr.slots[slot] = v?.t === 'Ref' && v.v === fr.record ? ref(withCopy(v.v)) : v; };
   }
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
@@ -133,7 +128,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };
 }
 
-export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
+export function compileOperand(b: Build, element: string, node: XmlNode | undefined): Read {
   const lit = node?.children[0];
   if (!lit) return () => null;
   switch (lit.name) {
@@ -154,4 +149,12 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     default:
       return (fr) => { throw flowGap(fr, element, `${lit.name} as a value`); };
   }
+}
+
+export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
+  const lit = node?.children[0];
+  if (lit?.name !== 'numberValue') return compileOperand(b, element, node);
+  const written = Decimal.parse(lit.text);
+  const v = decimal(shortest(written));
+  return isSettled(written) ? () => v : (fr) => { throw flowGap(fr, element, `the number ${lit.text} as a value`); };
 }

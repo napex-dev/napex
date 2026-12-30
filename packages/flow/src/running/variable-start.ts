@@ -6,7 +6,7 @@ import { parseIsoDate, parseIsoDatetime, setScale } from '@napex/apex-values';
 import type { Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 import { dayOf } from '../resources/field-write.ts';
-import { sameNumber } from '../resources/calculation.ts';
+import { shortest, storedNumber } from '../resources/number-scale.ts';
 import { flowFieldValue } from '../resources/references.ts';
 
 const WHOLE_MERGE = /^\{!(.*)\}$/s;
@@ -46,33 +46,11 @@ export const isNumber = (v: FlowVariable): boolean => !v.isCollection && (v.data
 
 export const isDate = (v: FlowVariable): boolean => !v.isCollection && v.dataType === 'Date';
 
-function shortest(d: Decimal): Value {
-  let { unscaled, scale } = d;
-  while (scale > 1 && unscaled % 10n === 0n) [unscaled, scale] = [unscaled / 10n, scale - 1];
-  return decimal(scale < 1 ? new Decimal(unscaled * 10n ** BigInt(1 - scale), 1) : new Decimal(unscaled, scale));
-}
-
-export function handedNumber(d: Decimal): Value {
-  const asDouble = Decimal.fromDouble(d.toNumber());
-  return sameNumber(asDouble, d) ? decimal(asDouble) : shortest(d);
-}
-
-function wholeNumber(n: number): Value {
-  if (Math.abs(n) < EXPONENT_FROM) return shortest(new Decimal(BigInt(n), 0));
-  const [mantissa = '', exponent = ''] = n.toExponential().split('e');
-  const [units = '', fraction = '0'] = mantissa.split('.');
-  return decimal(new Decimal(BigInt(units + fraction), fraction.length - Number(exponent)));
-}
-
 function givenNumber(frame: Frame, v: FlowVariable, value: Value): Value {
-  if (value === null) return null;
-  if (value.t === 'Decimal') return value;
-  if (value.t === 'Double') return shortest(Decimal.parse(String(value.v)));
-  if (value.t === 'Integer' || value.t === 'Long') {
-    const n = Number(value.v);
-    if (Number.isSafeInteger(n)) return wholeNumber(n);
-  }
-  throw flowGap(frame, v.name, `a ${value.t} given to a ${v.dataType} variable`);
+  const stored = storedNumber(value);
+  if (stored === null) return null;
+  if (stored.t === 'Decimal' && (value?.t !== 'Long' || Number.isSafeInteger(Number(value.v)))) return stored;
+  throw flowGap(frame, v.name, `a ${value?.t} given to a ${v.dataType} variable`);
 }
 
 export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> | undefined): void {
@@ -111,7 +89,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       case 'Currency numberValue':
         if (Math.abs(Number(literal.text)) >= EXPONENT_FROM) throw gap();
         if (v.scale !== undefined && (DECIMALS.exec(literal.text)?.[1]?.length ?? 0) > v.scale) throw gap();
-        return shortest(Decimal.parse(literal.text));
+        return decimal(Decimal.parse(literal.text));
       case 'Date dateValue': {
         const days = parseIsoDate(literal.text);
         if (days === undefined) throw gap();
@@ -147,7 +125,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       return () => {
         const value = frame.slots[i]!;
         if (!isNumber(v) || value?.t !== 'Decimal') return value;
-        return shortest(v.scale !== undefined && value.v.scale > v.scale ? setScale(value.v, v.scale, 'HALF_UP') : value.v);
+        return decimal(shortest(v.scale !== undefined && value.v.scale > v.scale ? setScale(value.v, v.scale, 'HALF_UP') : value.v));
       };
     }
     if (v.dataType !== 'String') throw gap();

@@ -1,12 +1,13 @@
 // Flow runner: the state of one run of a compiled flow, for a record-triggered flow, an Apex start and a subflow alike: how it is made, and the outputs it hands back.
 
 import type { FlowVariable } from '@napex/schema';
-import { asString, type ApexObject, type Value } from '@napex/apex-model';
+import { asString, decimal, type ApexObject, type Value } from '@napex/apex-model';
 import { itemsOf } from '../resources/collections.ts';
 import { dayOf } from '../resources/field-write.ts';
+import { readBack } from '../resources/number-scale.ts';
 import type { CompiledFlow, Frame } from './compiled.ts';
 import type { FlowHost } from './host.ts';
-import { handedNumber, isDate, isNumber, startVariables } from './variable-start.ts';
+import { isDate, isNumber, startVariables } from './variable-start.ts';
 
 export interface FrameStart {
   record?: ApexObject;
@@ -28,17 +29,25 @@ export function interviewFrame(host: FlowHost, flow: CompiledFlow, inputs: Reado
   return newFrame(host, flow, caller?.onEvent ? { onEvent: true } : {}, given);
 }
 
-export function declaredOutputs(frame: Frame): Map<string, Value> {
+function outputsBy(frame: Frame, nameOf: (v: FlowVariable) => string, number: (v: Value) => Value): Map<string, Value> {
   const variables = [...frame.flow.def.variables.values()];
-  return new Map(variables.flatMap((v, i): [string, Value][] => (v.isOutput ? [[v.name, handedOut(frame, v, frame.slots[i]!)]] : [])));
+  return new Map(variables.flatMap((v, i): [string, Value][] => {
+    if (!v.isOutput) return [];
+    const held = frame.slots[i]!;
+    return [[nameOf(v), isNumber(v) ? number(held) : handedOut(frame, v, held)]];
+  }));
 }
 
+const inLowerCase = (v: FlowVariable): string => v.name.toLowerCase();
+const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(readBack(v.v)) : v);
+
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
-  if (isNumber(v) && value?.t === 'Decimal') return handedNumber(value.v);
   if (v.dataType !== 'String') return value;
   return v.isCollection && value !== null ? frame.host.textList(itemsOf(value).map(asString)) : asString(value);
 }
 
-export function outputsOf(frame: Frame): Map<string, Value> {
-  return new Map([...declaredOutputs(frame)].map(([name, value]) => [name.toLowerCase(), value]));
-}
+export const declaredOutputs = (frame: Frame): Map<string, Value> => outputsBy(frame, (v) => v.name, asReadByApex);
+
+export const outputsOf = (frame: Frame): Map<string, Value> => outputsBy(frame, inLowerCase, asReadByApex);
+
+export const outputsToCaller = (frame: Frame): Map<string, Value> => outputsBy(frame, inLowerCase, (v) => v);

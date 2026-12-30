@@ -1,4 +1,4 @@
-// Flow runner: Add and Subtract on what a variable or a field of a record holds, by the type of the target (cases core/191, 223, 224, tests/Tst_FlowNullDate).
+// Flow runner: Add and Subtract on what a variable or a field of a record holds, by the type of the target (cases core/191, 223-227, tests/Tst_FlowNullDate).
 
 import type { FlowVariable } from '@napex/schema';
 import { Decimal, dateValue, decimal, fieldApexType, findField, sobjectOf, string, temporalOf, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/apex-model';
@@ -6,18 +6,18 @@ import { setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { itemsOf } from './collections.ts';
+import { isSettled, sameNumber, shortest } from './number-scale.ts';
 import { compileRead, compileWrite, recordVariable } from './references.ts';
 
 export type Operator = 'Add' | 'Subtract';
 
-type Kind = { holds: 'number'; scale: number | undefined; keepsExact?: true } | { holds: 'date' | 'text' | 'texts' };
+type Kind = { holds: 'number'; scale: number | undefined } | { holds: 'date' | 'text' | 'texts' };
 
 const ZERO = Decimal.parse('0.0');
 const CALCULATED_FROM_NOTHING = new Set(['double', 'currency', 'int', 'date']);
 
 function kindOfField(f: FieldDescribe | undefined): Kind | undefined {
-  if (f?.type === 'double') return { holds: 'number', scale: f.scale };
-  if (f?.type === 'currency') return { holds: 'number', scale: f.scale, keepsExact: true };
+  if (f?.type === 'double' || f?.type === 'currency') return { holds: 'number', scale: f.scale };
   if (f?.type === 'int') return { holds: 'number', scale: 0 };
   if (f?.type === 'date') return { holds: 'date' };
   return f && fieldApexType(f) === 'String' ? { holds: 'text' } : undefined;
@@ -40,11 +40,6 @@ function decimalOf(v: Value): Decimal | undefined {
 function sum(before: Decimal, more: Decimal, operator: Operator): Decimal {
   const [a, b, scale] = Decimal.align(before, more);
   return new Decimal(operator === 'Add' ? a + b : a - b, scale);
-}
-
-export function sameNumber(x: Decimal, y: Decimal): boolean {
-  const [a, b] = Decimal.align(x, y);
-  return a === b;
 }
 
 export function compileCalculation(b: Build, element: string, target: string, operator: Operator, more: Read): (fr: Frame) => void {
@@ -72,13 +67,14 @@ export function compileCalculation(b: Build, element: string, target: string, op
     return lower === '$record' && kind?.holds !== 'text' ? undefined : kind;
   };
 
-  const numberFrom = (fr: Frame, kind: Extract<Kind, { holds: 'number' }>, start: Decimal, amount: Decimal): Value => {
+  const numberFrom = (fr: Frame, kind: Extract<Kind, { holds: 'number' }>, start: Decimal, amount: Decimal, ofNothing: boolean): Value => {
     if (kind.scale === undefined) throw gap(fr, ', a number with no scale');
     const total = sum(start, amount, operator);
     const exact = setScale(total, kind.scale, 'HALF_UP');
-    const rounded = Decimal.fromDouble(exact.toNumber());
-    if (!sameNumber(exact, rounded)) throw gap(fr, ', with a result of more digits than a Double holds');
-    return decimal(kind.keepsExact && total.scale <= kind.scale ? total : rounded);
+    if (!sameNumber(exact, Decimal.fromDouble(exact.toNumber()))) throw gap(fr, ', with a result of more digits than a Double holds');
+    if (!ofNothing && sameNumber(total, exact)) return decimal(total);
+    if (field && !isSettled(exact)) throw gap(fr, `, with the result ${exact.toString()}`);
+    return decimal(shortest(exact));
   };
 
   return (fr) => {
@@ -90,7 +86,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
       case 'number': {
         const [start, amount] = [decimalOf(before), decimalOf(after)];
         if (!start || !amount) throw unbuilt();
-        return write(fr, numberFrom(fr, kind, start, amount));
+        return write(fr, numberFrom(fr, kind, start, amount, before === null || after === null));
       }
       case 'date': {
         const amount = decimalOf(after);

@@ -6,7 +6,7 @@ import { itemsOf } from './collections.ts';
 import type { Build, Frame } from '../running/compiled.ts';
 import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileRead, compileValue } from './references.ts';
+import { compileRead, compileOperand } from './references.ts';
 
 export type Test = (fr: Frame) => boolean;
 
@@ -89,7 +89,7 @@ function isFoundCollection(b: Build, reference: string): boolean {
 
 function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const left = compileRead(b, element, childText(node, 'leftValueReference') ?? '');
-  const right = compileValue(b, element, node.children.find((c) => c.name === 'rightValue'));
+  const right = compileOperand(b, element, node.children.find((c) => c.name === 'rightValue'));
   const operator = childText(node, 'operator') ?? '';
   const found = operator === 'IsNull' && isFoundCollection(b, childText(node, 'leftValueReference') ?? '');
   if (operator === 'IsChanged') return compileIsChanged(b, element, childText(node, 'leftValueReference') ?? '', left, right);

@@ -1,6 +1,6 @@
 import { Decimal, dateValue, decimal, findField, getField, integer, ref, setField, sobjectOf, temporalOf, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
-import { fakeFlows, flow, mapValue, record, recordStart, reference, sobjectNamed, startAt } from '../running/fake-flow-host.ts';
+import { assign, fakeFlows, flow, mapValue, record, recordStart, reference, sobjectNamed, startAt } from '../running/fake-flow-host.ts';
 
 const total = sobjectNamed('Total__c', [], {
   fields: [
@@ -66,7 +66,7 @@ const rowWith = (name: string, value: Value) => {
   return made;
 };
 
-describe('Add and Subtract on a field of a record variable (cases core/223, core/224)', () => {
+describe('Add and Subtract on a field of a record variable (cases core/223-226)', () => {
   it('rounds to the scale of the field', () => {
     expect(fieldOf(run('vRow.Count__c', 'Add', row, { vRow: ref(rowWith('Count__c', integer(10))), vBy: number('1.5') }).vRow, 'Count__c')).toEqual(integer(12));
   });
@@ -74,11 +74,16 @@ describe('Add and Subtract on a field of a record variable (cases core/223, core
   it.each<[string, string, string | null, string]>([
     ['a sum within the scale as it is', '10', '3', '13'],
     ['a large sum within the scale as it is', '99999999.99', '0.01', '100000000.00'],
-    ['nothing added as 0.0', '10', null, '10.0'],
+    ['a sum with the larger scale of the two', '10.0', '3.00', '13.00'],
+    ['what it holds with no zeros at the end when nothing is added', '10.00', null, '10.0'],
     ['a rounded sum as a Double is written', '0', '0.0049999999', '0.0'],
   ])('writes to a currency field %s', (_, before, more, result) => {
     const out = run('vRow.Price__c', 'Add', row, given({ vRow: ref(rowWith('Price__c', number(before))), vBy: more === null ? null : number(more) })).vRow;
     expect(textOf(out, 'Price__c')).toBe(result);
+  });
+
+  it('stops with a Gap where a Double and a Decimal print a large result differently', () => {
+    expect(() => run('vRow.Price__c', 'Add', row, { vRow: ref(rowWith('Price__c', number('10000000'))) })).toThrow('assignment operator Add on vRow.Price__c, with the result 10000000');
   });
 
   it('writes nothing when nothing is added to a date', () => {
@@ -109,8 +114,22 @@ describe('a record variable that holds no record (case core/224)', () => {
     expect(temporalOf(fieldOf(run('vRow.Day__c', 'Add', row, { vBy: number('1.9') }).vRow, 'Day__c'))?.key).toBe(TODAY + 1);
   });
 
-  it('stops with a Gap for an Assign to a field that holds no number', () => {
-    for (const name of ['Day__c', 'Note__c']) expect(() => run(`vRow.${name}`, 'Assign', row, {})).toThrow(`flow Calc.Put: assignment to vRow.${name}`);
+  it.each<[string, string, string]>([
+    ['Note__c', 'String', 'an empty text variable'],
+    ['Day__c', 'Date', 'an empty date variable'],
+  ])('is given one by an Assign to %s of %s, which holds the field (case core/228)', (name, type) => {
+    const body = holds('vGiven', type) + row + assign('Put', `vRow.${name}`, reference('vGiven')) + startAt('Put');
+    const out = fakeFlows([flow('Calc', body)], {}, [total]).invoke({}).vRow;
+    expect([fieldOf(out, name), stateOf(out).fields.has(name.toLowerCase())]).toEqual([null, true]);
+  });
+
+  it('takes a date written in the flow (case core/228)', () => {
+    const out = fakeFlows([flow('Calc', row + assign('Put', 'vRow.Day__c', '<dateValue>1970-01-03</dateValue>') + startAt('Put'))], {}, [total]).invoke({}).vRow;
+    expect(temporalOf(fieldOf(out, 'Day__c'))?.key).toBe(2);
+  });
+
+  it('stops with a Gap for an Assign to a field of a type no recording holds', () => {
+    expect(() => run('vRow.Rate__c', 'Assign', row, {})).toThrow('flow Calc.Put: assignment to vRow.Rate__c');
   });
 });
 

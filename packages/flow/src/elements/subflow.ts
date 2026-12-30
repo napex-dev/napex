@@ -3,7 +3,7 @@
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
 import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { interviewFrame, outputsOf } from '../running/frame.ts';
+import { interviewFrame, outputsToCaller } from '../running/frame.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
 import { advance } from '../running/scheduler.ts';
 
@@ -30,7 +30,7 @@ export function compileSubflow(b: Build, el: FlowElement): Element {
       const failures = advance(entries.map((e) => e.request.callee), callee!.compiled());
       if (failures.length) throw flowGap(first, el.name, 'a fault in the subflow');
       for (const { frame, request } of entries) {
-        const out = outputsOf(request.callee);
+        const out = outputsToCaller(request.callee);
         for (const { name, write } of outputs) write(frame, out.get(name) ?? null);
       }
     },

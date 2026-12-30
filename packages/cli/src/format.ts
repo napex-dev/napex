@@ -100,6 +100,26 @@ export const header = (title: string, detail: string) => `\n ${pc.bold(pc.cyan(t
 
 const where = (l: Loc) => `${slashed(l.file).replace(/^.*\/(?:main\/default\/)?/, '')}:${l.line}`;
 
+function flowLines({ startable, built, blocked, apart }: GapReport['flows'], all: boolean): string[] {
+  const rows = blocked.flatMap(({ object, event, flows }) => {
+    const title = object === null ? 'autolaunched, started by Apex or a flow' : `${object}, on ${event}`;
+    return flows.map(({ flow, steps }) => ({ title, flow, steps }));
+  });
+  const shown = all ? rows : rows.slice(0, 15);
+  const lines = shown.length ? [` ${pc.bold('flows with a step that is not built, by the save or the event they stop')}`] : [];
+  shown.forEach(({ title, flow, steps }, i) => {
+    if (title !== shown[i - 1]?.title) lines.push(`  ${title}`);
+    lines.push(...steps.map((s) => ` ${sym.todo} ${flow}${s.step ? `.${s.step}` : ''}  ${s.reason}`));
+  });
+  if (shown.length < rows.length) lines.push(pc.dim(`   … ${rows.length - shown.length} more (--all)`));
+  if (shown.length) lines.push('');
+  const others = Object.entries({ scheduled: apart.scheduled, 'screen flows': apart.screen, surveys: apart.surveys }).filter(([, names]) => names.length);
+  if (!startable && !others.length) return lines;
+  lines.push(` ${built} of ${startable} active flows a test can start have every step built${pc.dim('; a Gap that depends on a value only shows in a run')}`);
+  if (others.length) lines.push(pc.dim(` apart: ${others.map(([kind, names]) => `${names.length} ${kind}${all ? ` (${names.join(', ')})` : ''}`).join(', ')}`));
+  return lines;
+}
+
 export function gapReport(scan: GapReport, all: boolean): string {
   const { root, classes, namespaces, parseErrors, nativeUses } = scan;
   const lines = [
@@ -123,6 +143,7 @@ export function gapReport(scan: GapReport, all: boolean): string {
     if (shown.length < scan.automations.length) lines.push(pc.dim(`   … ${scan.automations.length - shown.length} more (--all)`));
     lines.push('');
   }
+  lines.push(...flowLines(scan.flows, all));
   const n = scan.gaps.length + scan.missing.length + scan.automations.length;
   lines.push(` ${n ? pc.yellow(`${n} features missing`) : pc.green('0 features missing')}${pc.dim(' · ')}${parseErrors.length ? pc.red(`${parseErrors.length} parse errors`) : pc.dim('0 parse errors')}`);
   if (nativeUses.unresolved) lines.push(pc.dim(` ${nativeUses.unresolved} of the project's ${nativeUses.total} uses of native classes are on a type the checker cannot tell; \`test --census\` finds what a run meets there`));

@@ -4,7 +4,7 @@ import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/sch
 import { validId18, type Value } from '@napex/apex-model';
 import type { Build, Element, Frame } from '../running/compiled.ts';
 import { faultPath, refusal, refusedFault } from '../running/fault.ts';
-import { flowGap, gapElement } from '../running/gap.ts';
+import { flowGap } from '../running/gap.ts';
 import { isCollection, itemsOf } from '../resources/collections.ts';
 import { compileActionInput } from '../resources/references.ts';
 
@@ -27,10 +27,9 @@ const invalid = (name: string): Problem => ({ message: `Invalid parameter value 
 
 export function compileCustomNotification(b: Build, el: FlowElement): Element {
   const written = childrenNamed(el.node, 'inputParameters').map((p) => ({ name: childText(p, 'name') ?? '', value: p.children.find((c) => c.name === 'value') }));
-  const other = written.find((i) => !INPUTS.includes(i.name));
-  if (other) return gapElement(el.name, `Send Custom Notification with the input ${other.name}`);
-  if (hasChild(el.node, 'outputParameters')) return gapElement(el.name, 'Send Custom Notification with an output');
-  const reads = new Map(written.map((i) => [i.name, compileActionInput(b, el.name, i.value)]));
+  const unbuilt = written.filter((i) => !INPUTS.includes(i.name)).map((i) => b.gap(el.name, `Send Custom Notification with the input ${i.name}`));
+  if (hasChild(el.node, 'outputParameters')) unbuilt.push(b.gap(el.name, 'Send Custom Notification with an output'));
+  const reads = new Map(written.filter((i) => INPUTS.includes(i.name)).map((i) => [i.name, compileActionInput(b, el.name, i.value)]));
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const next = b.link(el.node);
   const gap = (fr: Frame, what: string, kind?: 'project-data') => flowGap(fr, el.name, what, kind);
@@ -88,6 +87,7 @@ export function compileCustomNotification(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
+      unbuilt[0]?.(fr);
       const given = new Map([...reads].map(([name, read]) => [name, read(fr)]));
       const problem = problemOf(fr, (name) => given.get(name) ?? null);
       if (!problem) return next();

@@ -3,16 +3,16 @@
 import { childText, childrenNamed, type FlowDefinition, type FlowElement } from '@napex/schema';
 import { NotImplementedError } from '@napex/apex-model';
 import * as elements from '../elements/index.ts';
-import type { Build, CompiledFlow, Element } from './compiled.ts';
+import type { Build, CompiledFlow, Element, UnbuiltStep } from './compiled.ts';
 import type { FlowHost } from './host.ts';
 import { compileEntry } from './entry.ts';
-import { gapElement } from './gap.ts';
+import { flowGap, gapElement } from './gap.ts';
 
 export type Flows = ReadonlyMap<string, FlowDefinition>;
 
 const compilers: Readonly<Record<string, ((b: Build, el: FlowElement) => Element) | undefined>> = elements;
 
-const compileElement = (b: Build, el: FlowElement): Element => compilers[el.kind]?.(b, el) ?? gapElement(el.name, `element ${el.kind}`);
+const compileElement = (b: Build, el: FlowElement): Element => compilers[el.kind]?.(b, el) ?? gapElement(b, el.name, `element ${el.kind}`);
 
 const compiled = new WeakMap<FlowDefinition, CompiledFlow>();
 
@@ -38,8 +38,15 @@ export function compiledFlow(flows: Flows, def: FlowDefinition): CompiledFlow {
   const built = new Map<string, Element>();
   const readOutputs = new Map<string, Map<string, number>>();
   const element = (name: string | undefined) => () => (name ? built.get(name) ?? null : null);
+  const unbuilt: UnbuiltStep[] = [];
   const b: Build = {
     def,
+    gap(step, reason) {
+      unbuilt.push({ step, reason });
+      return (fr) => {
+        throw flowGap(fr, step, reason);
+      };
+    },
     outcomeSlot: (rule) => outcomes.get(rule.toLowerCase()),
     existingSlot: (name) => slots.get(name.toLowerCase()),
     slotOf(name) {
@@ -73,7 +80,8 @@ export function compiledFlow(flows: Flows, def: FlowDefinition): CompiledFlow {
     },
   };
   for (const el of def.elements.values()) built.set(el.name, compileElement(b, el));
-  flow = { def, slots: slots.size, start: built.get(def.start.connector ?? childText(def.node, 'startElementReference') ?? '') ?? null, outcomes: [...outcomes.values()], entry: compileEntry(def), bindings };
+  const entry = compileEntry(b);
+  flow = { def, slots: slots.size, start: built.get(def.start.connector ?? childText(def.node, 'startElementReference') ?? '') ?? null, outcomes: [...outcomes.values()], entry, bindings, unbuilt };
   compiled.set(def, flow);
   return flow;
 }

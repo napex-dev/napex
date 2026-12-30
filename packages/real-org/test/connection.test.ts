@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { connectOrg, escapeXml, xmlElements, xmlText } from '@napex/real-org';
+import { connectOrg, escapeXml, metadataWsdl, xmlElements, xmlText } from '@napex/real-org';
 
 const credentials = (accessToken: string) => ({ apiVersion: '68.0', instanceUrl: 'https://org.example', accessToken });
 
@@ -68,5 +68,19 @@ describe('SOAP XML', () => {
 
   it('escapes what a script can hold', () => {
     expect(escapeXml(`a<b>&'"`)).toBe('a&lt;b&gt;&amp;&apos;&quot;');
+  });
+});
+
+describe('metadataWsdl', () => {
+  it('asks for the WSDL with the session as a cookie', async () => {
+    const sent = fakeFetch(new Response('<definitions/>'));
+    expect(await metadataWsdl('alias', async () => credentials('00D1!t'))).toBe('<definitions/>');
+    expect(sent[0]!.url).toBe('https://org.example/services/wsdl/metadata');
+    expect(new Headers(sent[0]!.init.headers).get('cookie')).toBe('sid=00D1!t');
+  });
+
+  it('refuses a page that is no WSDL, as an ended session gives', async () => {
+    fakeFetch(new Response('<html>login</html>'));
+    await expect(metadataWsdl('alias', async () => credentials('00D1!t'))).rejects.toThrow('alias gave no WSDL of the Metadata API');
   });
 });

@@ -93,7 +93,15 @@ function packageOf(sources: ApexSource[]): Package {
 
 export async function compileProblemsIn(org: ScratchOrg, classes: { name: string; body: string; apiVersion: number | null; trigger?: true }[]): Promise<Map<string, CompileProblem[]>> {
   const sources = classes.map(({ name, body, apiVersion, trigger }): ApexSource => ({ type: trigger ? 'ApexTrigger' : 'ApexClass', name, body, apiVersion: apiVersion ?? Number(org.apiVersion) }));
-  const status = await deployStatus(org, packageOf(sources), true);
+  return problemsByName(await deployStatus(org, packageOf(sources), true));
+}
+
+export async function flowProblemsIn(org: ScratchOrg, flows: readonly { name: string; xml: string }[], { keep }: { keep: boolean }): Promise<Map<string, CompileProblem[]>> {
+  const pkg: Package = { members: { Flow: flows.map((f) => f.name) }, files: new Map(flows.map((f) => [`flows/${f.name}.flow`, f.xml])) };
+  return problemsByName(await deployStatus(org, pkg, !keep));
+}
+
+function problemsByName(status: string): Map<string, CompileProblem[]> {
   const out = new Map<string, CompileProblem[]>();
   for (const f of xmlElements(status, 'componentFailures')) {
     const name = xmlText(f, 'fullName') ?? '';

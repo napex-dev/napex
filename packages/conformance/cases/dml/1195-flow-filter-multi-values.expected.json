@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText null = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText '' = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText Red = 1: r01"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText red = 1: r01"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText '%' = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText '_' = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText 'zzz' = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText Dark Red = 1: r03"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText Red;Green = 1: r01"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText Green;Red = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText ed;Gr = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText ; = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText Blue;Dark Red = 1: r03"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText Dark Red;Blue = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText d;D = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText null = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText '' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText Red = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText red = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText '%' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText '_' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText 'zzz' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_starts_vText Dark Red = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText null = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText '' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText Red = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText red = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText '%' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText '_' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText 'zzz' = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_ends_vText Dark Red = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText_not null = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText_not '' = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_contains_vText_not Red = 2: r02 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts_not null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts_not empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts_not [null] = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts_not null = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts_not empty = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts_not [full] = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts unset = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts null = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts empty = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts [full] = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts [full other case] = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts [frag] = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['zzz'] = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Red;Green'] = 1: r01"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Green;Red'] = 1: r01"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['red;green'] = 1: r01"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Red'] = null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Green'] = 1: r02"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Blue;Dark Red'] = 1: r03"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Dark Red;Blue'] = 1: r03"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_in_vTexts ['Red', 'Blue'] = 1: r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts unset = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts [null] = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "multi_notin_vTexts [''] = 4: r01 r02 r03 r05"
+    }
+  ],
+  "exception": null
+}

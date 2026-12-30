@@ -21,7 +21,7 @@ These stop the test with `not implemented`:
 - Fuzzy matching in duplicate rules, and rules that match another object.
 - Teams, territories and external users in [record sharing](permissions.md#what-raises-a-gap).
 - Multi-currency orgs.
-- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform, most sums, and Starts With, Ends With and In as a filter of Get Records. In entry conditions these three run only with a literal text, and only on some field types: In and Not In stop on a number, checkbox, multi-select or lookup field.
+- Some [flow elements, operators and resources](https://napex.dev/features#flows), such as Transform and most sums. In entry conditions, Starts With, Ends With, In and Not In run only with a literal text, and only on some field types: In and Not In stop on a number, checkbox, multi-select or lookup field. In record filters, In and Not In work on text, decimal number, currency, date, date/time, checkbox, picklist, lookup and record Id fields, and Contains, Starts With and Ends With on text, picklist, email, phone and URL fields, and In and Contains on multi-select picklists. On a multi-select picklist, Contains stops the test where a value the picklist does not define makes the answer depend on past records. Whole-number fields such as `NumberOfEmployees`, percent and time fields, and what crashes an org, such as a collection of dates passed in from Apex, stop the test too.
 - Some [SOQL clauses and functions](https://napex.dev/features#soql-and-sosl), such as `FIELDS(ALL)`, `INCLUDES` and `CALENDAR_MONTH`.
 
 > [!NOTE]

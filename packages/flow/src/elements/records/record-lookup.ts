@@ -1,18 +1,45 @@
-// Flow runner: the Get Records element, which queries the object with its filters and stores the first record or the collection (cases dml/170, 171).
+// Flow runner: the Get Records element, which queries the object with its filters and stores the first record or the collection (cases dml/170, 171, 1211).
 
-import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
+import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
 import { ref, type Query, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Frame } from '../../running/compiled.ts';
 import { flowGap } from '../../running/gap.ts';
-import { compileFilters, conditionOf, filterLogicOf, type Filter } from './record-filter.ts';
+import { faultPath, queryFault } from '../../running/fault.ts';
+import { queryBatch, type Asked } from './query-batch.ts';
+import { compileFilters, conditionOf, filterLogicOf, refusedQuery, type Filter } from './record-filter.ts';
 import { joinOf, type Join } from '../../resources/conditions.ts';
 
 type SelectRule = { kind: 'all' } | { kind: 'id' } | { kind: 'queried'; fields: string[] };
 
-function queryOf(fr: Frame, element: string, object: string, filters: Filter[], join: Join, sort: { field: string; desc: boolean } | undefined, first: boolean, rule: SelectRule): Query {
+interface Sort {
+  field: string;
+  order: string | undefined;
+}
+
+const NAMES = new Set(['name', 'label', 'targetReference']);
+
+const readsOutput = (node: XmlNode, element: string): boolean => (!NAMES.has(node.name) && new RegExp(`\\b${element}\\b`, 'i').test(node.text)) || node.children.some((c) => readsOutput(c, element));
+
+function tailOf(sort: Sort | undefined, first: boolean, gap: (what: string) => Error): { text: string; ends: boolean } {
+  if (first && !sort) return { text: 'LIMIT 1', ends: true };
+  if (!first && sort?.order === 'Asc') return { text: `ORDER BY ${sort.field} ASC`, ends: false };
+  throw gap(sort ? 'with this sort' : 'without a sort');
+}
+
+function requestOf(fr: Frame, element: string, object: string, filters: Filter[], join: Join, sort: Sort | undefined, first: boolean, rule: SelectRule): Asked {
   const describe = fr.host.sobject(object);
   if (!describe) throw flowGap(fr, element, `Get Records of ${object}`);
-  const where = conditionOf(fr, element, filters, join);
+  const condition = conditionOf(fr, element, describe, filters, join);
+  if ('refusal' in condition) {
+    const gap = (what: string) => flowGap(fr, element, `the fault of a record filter ${what}`);
+    const selected = () => {
+      if (rule.kind === 'id' || (rule.kind === 'all' && readsOutput(fr.flow.def.node, element))) throw gap('in a query whose fields nobody recorded');
+      const fields = rule.kind === 'queried' ? rule.fields.filter((f) => f !== 'Id') : [];
+      if (sort && !fields.includes(sort.field)) throw gap('sorted by a field it does not store');
+      return fields;
+    };
+    return { fault: queryFault(fr, element, refusedQuery(fr, element, condition.refusal, { doing: 'look up records', object: describe.name, selected, tail: () => tailOf(sort, first, gap) })) };
+  }
   const wanted = new Set(rule.kind === 'queried' ? rule.fields.map((f) => f.toLowerCase()) : []);
   for (const f of wanted) {
     if (f.includes('.')) throw flowGap(fr, element, `Get Records with a relationship field in queriedFields (${f})`);
@@ -23,13 +50,14 @@ function queryOf(fr: Frame, element: string, object: string, filters: Filter[], 
     if (rule.kind === 'id') return f.name === 'Id';
     return !f.hidden && f.type !== 'address' && f.type !== 'location';
   });
-  return {
+  const query: Query = {
     from: describe.name,
     select: fields.map((f) => ({ kind: 'field', path: [f.name] })),
-    ...(where && { where }),
-    orderBy: sort ? [{ path: [sort.field], desc: sort.desc, nullsLast: false }] : [],
+    ...(condition.where && { where: condition.where }),
+    orderBy: sort ? [{ path: [sort.field], desc: sort.order === 'Desc', nullsLast: false }] : [],
     ...(first && { limit: 1 }),
   };
+  return { query, ...(condition.doubt && { doubt: condition.doubt }) };
 }
 
 export function compileRecordLookup(b: Build, el: FlowElement): Element {
@@ -37,9 +65,9 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
   const logic = filterLogicOf(el);
   const filters = compileFilters(b, el);
   const join = joinOf(logic, filters.length);
-  const unbuilt = ['outputAssignments', 'faultConnector'].find((tag) => hasChild(el.node, tag)) ?? (join ? undefined : `filter logic ${logic}`);
+  const unbuilt = (hasChild(el.node, 'outputAssignments') ? 'outputAssignments' : undefined) ?? (join ? undefined : `filter logic ${logic}`);
   const sortField = childText(el.node, 'sortField');
-  const sort = sortField ? { field: sortField, desc: childText(el.node, 'sortOrder') === 'Desc' } : undefined;
+  const sort = sortField ? { field: sortField, order: childText(el.node, 'sortOrder') } : undefined;
   const first = childText(el.node, 'getFirstRecordOnly') === 'true';
   const output = childText(el.node, 'outputReference');
   const assignNull = childText(el.node, 'assignNullValuesIfNoRecordsFound') === 'true';
@@ -47,26 +75,23 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
   const queried = childrenNamed(el.node, 'queriedFields').map((n) => n.text ?? '');
   const rule: SelectRule = queried.length ? { kind: 'queried', fields: queried } : output !== undefined ? { kind: 'id' } : { kind: 'all' };
   const next = b.link(el.node);
-  const batch: Batch<Query> = {
-    perform(entries) {
-      const found = entries[0]!.frame.host.queryMany(entries.map((e) => e.request));
-      entries.forEach(({ frame, request }, i) => {
-        const rows = found[i]!;
-        if (!rows.length && output) {
-          if (assignNull) frame.slots[slot!] = null;
-          return;
-        }
-        const value: Value = first ? (rows[0] ? ref(rows[0]) : null) : frame.host.listOf(request.from, rows);
-        frame.slots[slot!] = value;
-      });
-    },
-  };
+  const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
+  const batch: Batch<Asked> = queryBatch(el.name, (found) => {
+    for (const { frame, query, rows } of found) {
+      if (!rows.length && output) {
+        if (assignNull) frame.slots[slot!] = null;
+        continue;
+      }
+      const value: Value = first ? (rows[0] ? ref(rows[0]) : null) : frame.host.listOf(query.from, rows);
+      frame.slots[slot!] = value;
+    }
+  }, !!onFault);
   return {
     name: el.name,
     run(fr) {
       if (unbuilt) throw flowGap(fr, el.name, `Get Records with ${unbuilt}`);
       if (slot === undefined) throw flowGap(fr, el.name, 'Get Records without an output variable');
-      return { batch, request: queryOf(fr, el.name, object, filters, join!, sort, first, rule), then: next() };
+      return { batch, request: requestOf(fr, el.name, object, filters, join!, sort, first, rule), then: next(), ...faultPath(onFault) };
     },
   };
 }

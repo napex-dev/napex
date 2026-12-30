@@ -122,6 +122,7 @@
   "coverage/Tst_CovFolds.cls": "fail",
   "coverage/Tst_CovSteps.cls": "fail",
   "dml/1000-flow-send-email-log-address-order.apex": "not-implemented: not implemented: Send Email that logs several addresses (dml/1000-flow-send-email-log-address-order.apex:14:9)",
+  "dml/1213-flow-filter-multi-contains-undefined.apex": "not-implemented: not implemented: flow Sb_Filter_Types.E_get_multi_contains_vText_not: filter operator Contains for a value the picklist does not define, where the answer depends on whether a record ever held it (dml/1213-flow-filter-multi-contains-undefined.apex:24:13)",
   "dml/501-npsp-standard-duplicate-rules.apex": "fail",
   "dml/557-save-a-record-whose-put-id-is-no-id.apex": "not-implemented: not implemented: a DML statement on a record whose Id was put as a text that is no Id (dml/557-save-a-record-whose-put-id-is-no-id.apex:5:11)",
   "formulaeval/020-decimal-repeating-results.apex": "not-implemented: not implemented: FormulaEval: a number result for the return type DECIMAL (formulaeval/020-decimal-repeating-results.apex:2:16)",

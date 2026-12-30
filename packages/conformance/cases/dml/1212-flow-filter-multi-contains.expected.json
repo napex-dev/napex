@@ -1,0 +1,593 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r01 stored [Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r02 stored [Dark Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r03 stored [Red;Green]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r04 stored [Green;Blue]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r05 stored [Red;Green;Blue]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r06 stored [Blue;Dark Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r07 stored [null]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r08 stored [Red;Dark Red]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r09 stored [a_b;100%]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "r10 stored [axb]"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Dark] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Dark Red] = 3: r02 r06 r08"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Blue] = 3: r04 r05 r06"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Green;Red] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red;Green] = 2: r03 r05"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [d;D] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [;] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [dARK rED] = 3: r02 r06 r08"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [red;GREEN] = 2: r03 r05"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [ Red] = 4: r01 r03 r05 r08"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red ] = 4: r01 r03 r05 r08"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [ Red ] = 4: r01 r03 r05 r08"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [%] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [_] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [null] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Green;Blue] = 2: r04 r05"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red;Blue] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red;Green;Blue] = 1: r05"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Blue;Green;Red] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [;Red] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red;] = 3: r03 r05 r08"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [;Red;] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [;;] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red;;Green] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red; Green] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red ;Green] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Red;Red] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [ ] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Re%] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [R_d] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [a_b] = 1: r09"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [a%b] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [100%] = 1: r09"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [ed] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "has [Green] = 3: r03 r04 r05"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Dark Red] = 6: r01 r03 r04 r05 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Blue] = 6: r01 r02 r03 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Green;Red] = 7: r01 r02 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red;Green] = 7: r01 r02 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [;] = 3: r01 r02 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [dARK rED] = 6: r01 r03 r04 r05 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [red;GREEN] = 7: r01 r02 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [ Red] = 3: r04 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red ] = 3: r04 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [ Red ] = 3: r04 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [null] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Green;Blue] = 7: r01 r02 r03 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red;Blue] = 8: r01 r02 r03 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red;Green;Blue] = 8: r01 r02 r03 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Blue;Green;Red] = 8: r01 r02 r03 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [;Red] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red;] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [;Red;] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [;;] = 9: r01 r02 r03 r04 r05 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red;;Green] = 7: r01 r02 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red; Green] = 7: r01 r02 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red ;Green] = 7: r01 r02 r04 r06 r08 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Red;Red] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [ ] = null"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "not [Green] = 6: r01 r02 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [;Green] = 2: r03 r05"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Green;] = 2: r04 r05"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [;Dark Red] = 2: r06 r08"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Blue;] = 1: r06"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Green;Blue;] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Red;zzz] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [zzz;Red] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Dark;Red] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [ Green;Blue ] = 2: r04 r05"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [DARK RED;] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [a_b;] = 1: r09"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [100%;a_b] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [a_b;100%] = 1: r09"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [axb;] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [zzz] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [Red;\t] = 3: r03 r05 r08"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more has [x;x] = null"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [;Green] = 6: r01 r02 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Green;] = 6: r01 r02 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [;Dark Red] = 6: r01 r03 r04 r05 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Blue;] = 6: r01 r02 r03 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Green;Blue;] = 7: r01 r02 r03 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [ Green;Blue ] = 7: r01 r02 r03 r06 r08 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [DARK RED;] = 6: r01 r03 r04 r05 r09 r10"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "more not [Red;\t] = 5: r02 r04 r06 r09 r10"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Red] = 1: r11"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Green] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Blue] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Dark Red] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [a_b] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [axb] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [100%] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Grey] = 1: r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [zzz] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Red;Blue] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Red;a_b] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [Blue;zzz] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later has [;] = null"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Red] = 1: r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Green] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Blue] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Dark Red] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Red;Blue] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [Blue;zzz] = 2: r11 r12"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "later not [;] = 2: r11 r12"
+    }
+  ],
+  "exception": null
+}

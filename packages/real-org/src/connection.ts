@@ -88,6 +88,14 @@ export async function connectOrg(targetOrg: string, readCredentials: (targetOrg:
   };
 }
 
+export async function metadataWsdl(targetOrg: string, readCredentials: (targetOrg: string) => Promise<OrgCredentials> = sfCredentials): Promise<string> {
+  const { instanceUrl, accessToken } = await readCredentials(targetOrg);
+  const res = await fetch(`${instanceUrl}/services/wsdl/metadata`, { headers: { cookie: `sid=${accessToken}` } });
+  const text = await res.text();
+  if (!res.ok || !text.includes('<definitions')) throw new Error(`${targetOrg} gave no WSDL of the Metadata API: HTTP ${res.status}`);
+  return text;
+}
+
 function restError(text: string): string | undefined {
   try {
     const err = (JSON.parse(text) as { errorCode?: string; message?: string }[])[0];

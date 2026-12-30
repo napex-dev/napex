@@ -1,0 +1,473 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains unset = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains null = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains ' ' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'alpha' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'ALPHA' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'bet' = 2: r01 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'pha B' = 1: r01"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '%' = 2: r04 r11"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '_' = 2: r05 r11"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'a%' = 1: r04"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'a_b' = 1: r05"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'a%b' = 1: r04"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '\\\\' = 1: r07"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '\\\\%' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '\\'' = 1: r10"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains '*' = 1: r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'a*' = 1: r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'é' = 1: r09"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'E' = 3: r01 r03 r11"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'zzz' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'alpha ' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains ' Beta' = 1: r01"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains 'Alpha Beta!' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts unset = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts null = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts ' ' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'alpha' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'ALPHA' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'bet' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'pha B' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '%' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '_' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'a%' = 1: r04"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'a_b' = 1: r05"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'a%b' = 1: r04"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '\\\\' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '\\\\%' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '\\'' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts '*' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'a*' = 1: r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'é' = 1: r09"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'E' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'zzz' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'alpha ' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts ' Beta' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts 'Alpha Beta!' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends unset = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends null = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends ' ' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'alpha' = 1: r02"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'ALPHA' = 1: r02"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'bet' = 1: r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'pha B' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '%' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '_' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'a%' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'a_b' = 1: r05"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'a%b' = 1: r04"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '\\\\' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '\\\\%' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '\\'' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends '*' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'a*' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'é' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'E' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'zzz' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'alpha ' = 1: r02"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends ' Beta' = 1: r01"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends 'Alpha Beta!' = null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_or null = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_or '' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_or 'alpha' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_not null = 1: r08"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_not '' = 1: r08"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_not 'alpha' = 9: r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_or null = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_or '' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_or 'alpha' = 3: r01 r02 r03"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_not null = 1: r08"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_not '' = 1: r08"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_not 'alpha' = 9: r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_or null = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_or '' = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_or 'alpha' = 2: r01 r02"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_not null = 1: r08"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_not '' = 1: r08"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_not 'alpha' = 11: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "contains_empty literal = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "starts_empty literal = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "ends_empty literal = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    }
+  ],
+  "exception": null
+}

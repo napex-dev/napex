@@ -4,8 +4,10 @@ import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/sch
 import { findField, getField, newSObject, setField, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
 import type { Batch, Build, Element, Entry, Frame, Read } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
+import { queryFault } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
-import { compileFilters, conditionOf, filterLogicOf } from './record-filter.ts';
+import { queryBatch, type Asked } from './query-batch.ts';
+import { compileFilters, conditionOf, filterLogicOf, refusedQuery } from './record-filter.ts';
 import { joinOf } from '../../resources/conditions.ts';
 import { compileValue } from '../../resources/references.ts';
 import { writeField } from '../../resources/field-write.ts';
@@ -19,22 +21,24 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const fields: { field: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => ({ field: childText(a, 'field') ?? '', read: compileValue(b, el.name, a.children.find((c) => c.name === 'value')) }));
   const next = b.link(el.node);
   const save = dmlBatch(el.name, 'update', undefined);
-  const batch: Batch<Query> = {
-    perform(entries) {
-      const found = entries[0]!.frame.host.queryMany(entries.map((e) => e.request));
-      const matched: Entry<ApexObject[]>[] = entries.map(({ frame }, i) => ({ frame, request: found[i]!.map((match) => updateOf(frame, el.name, match, fields)) }));
-      const updating = matched.filter((e) => e.request.length);
-      if (updating.length) save.perform(updating);
-    },
-  };
+  const batch: Batch<Asked> = queryBatch(el.name, (found) => {
+    const matched: Entry<ApexObject[]>[] = found.map(({ frame, rows }) => ({ frame, request: rows.map((match) => updateOf(frame, el.name, match, fields)) }));
+    const updating = matched.filter((e) => e.request.length);
+    if (updating.length) save.perform(updating);
+  });
   return {
     name: el.name,
     run(fr) {
       if (unbuilt) throw flowGap(fr, el.name, `Update Records with filters and ${unbuilt}`);
       const describe = fr.host.sobject(object);
       if (!describe) throw flowGap(fr, el.name, `Update Records of ${object}`);
-      const where = conditionOf(fr, el.name, filters, join!);
-      return { batch, request: { from: describe.name, select: [{ kind: 'field', path: ['Id'] }], ...(where && { where }), orderBy: [] }, then: next() };
+      const condition = conditionOf(fr, el.name, describe, filters, join!);
+      if ('refusal' in condition) {
+        const refused = refusedQuery(fr, el.name, condition.refusal, { doing: 'update records', object: describe.name, selected: () => [], tail: () => ({ text: 'LIMIT 10001', ends: true }) });
+        return { batch, request: { fault: queryFault(fr, el.name, refused) }, then: next() };
+      }
+      const query: Query = { from: describe.name, select: [{ kind: 'field', path: ['Id'] }], ...(condition.where && { where: condition.where }), orderBy: [] };
+      return { batch, request: { query, ...(condition.doubt && { doubt: condition.doubt }) }, then: next() };
     },
   };
 }

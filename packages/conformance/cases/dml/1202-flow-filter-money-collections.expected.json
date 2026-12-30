@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys unset = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys null = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys empty = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [1] = 1: r01"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [1.00,1.5] = 2: r01 r02"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [0] = 1: r03"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [-1] = 1: r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [1.001] = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [99] = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys [null] = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys_not null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys_not empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys_not [one] = 4: r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_in_vMoneys_not [null] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys unset = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [1] = 4: r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [1.00,1.5] = 3: r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [0] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [-1] = 4: r01 r02 r03 r04"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [1.001] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [99] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys [null] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys_not null = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys_not empty = null"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys_not [one] = 1: r01"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "money_notin_vMoneys_not [null] = null"
+    }
+  ],
+  "exception": null
+}

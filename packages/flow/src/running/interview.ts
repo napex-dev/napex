@@ -2,10 +2,11 @@
 
 import type { FlowDefinition, FlowVariable } from '@napex/schema';
 import { ApexException, NotImplementedError, defineNativeClasses, isId, string, type ApexType, type FlowInvocation, type InterviewState, type NativeContext, type NativeClasses, type Value } from '@napex/apex-model';
+import { noteGivenItems } from '../resources/collections.ts';
 import { givenByApex } from '../resources/number-text.ts';
 import { isNumber } from '../resources/variable-types.ts';
 import { compiledFlow, type Flows } from './compile.ts';
-import { unhandledFault } from './fault.ts';
+import { REFUSED_QUERY, unhandledFault } from './fault.ts';
 import { declaredOutputs, interviewFrame, outputsOf } from './frame.ts';
 import type { FlowHost } from './host.ts';
 import { advance } from './scheduler.ts';
@@ -14,6 +15,7 @@ function inputsOf(host: FlowHost, map: Value): Map<string, Value> {
   const out = new Map<string, Value>();
   if (map === null) return out;
   for (const [key, value] of host.entriesOf(map)) if (key !== null) out.set(host.textOf(key).toLowerCase(), value);
+  noteGivenItems(out.values());
   return out;
 }
 
@@ -54,7 +56,7 @@ export function startInterview(flows: Flows, host: FlowHost, interview: Intervie
   const frame = interviewFrame(host, compiledFlow(flows, def), interviewInputs(def, interview.inputs));
   try {
     const [failure] = advance([frame], frame.flow);
-    if (failure) throw host.runningTest() ? new ApexException('System.FlowException', failure.fault.unhandled) : unhandledFault();
+    if (failure) throw host.runningTest() ? Object.assign(new ApexException('System.FlowException', failure.fault.unhandled), { systemCode: true }) : unhandledFault();
   } finally {
     interview.outputs = outputsOf(frame);
   }
@@ -71,6 +73,7 @@ export function invokeFlow(flows: Flows, host: FlowHost, name: string, inputs: V
   const [failure] = advance([frame], frame.flow);
   if (!failure) return { outputs: declaredOutputs(frame) };
   if (failure.fault.code === 'APEX_FAILED') throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose Apex action fails`, host.loc);
+  if (failure.fault.code === REFUSED_QUERY) throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose record filter fails`, host.loc);
   if (failure.fault.hidesCode) throw new NotImplementedError(`flow ${def.name}: Invocable.Action of a flow whose logged email is refused (${failure.fault.code})`, host.loc);
   return { fault: { code: failure.fault.code, message: failure.fault.unhandled } };
 }

@@ -4,9 +4,12 @@ import { childText, childrenNamed, type FlowElement } from '@napex/schema';
 import { string } from '@napex/apex-model';
 import type { Build, Element, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { itemsOf } from '../resources/collections.ts';
+import { itemsOf, kindOf } from '../resources/collections.ts';
 import { sum } from '../resources/number-text.ts';
 import { compileRead, compileValue, compileWrite } from '../resources/references.ts';
+
+const ITEMS = { String: 'String', Date: 'Date', DateTime: 'Datetime', Boolean: 'Boolean' } as const;
+const ADDED: Readonly<Record<string, readonly string[]>> = { String: ['String', 'null'], Date: ['Date', 'null'], DateTime: ['Datetime', 'null'], Boolean: ['null'] };
 
 function added(b: Build, element: string, target: string, more: Read): Read {
   const current = compileRead(b, element, target);
@@ -16,16 +19,16 @@ function added(b: Build, element: string, target: string, more: Read): Read {
   const addsNumbers = variable?.dataType === 'Number' && !collection && !variable.isOutput;
   return (fr) => {
     const [before, after] = [current(fr), more(fr)];
-    const unbuilt = () => flowGap(fr, element, `assignment operator Add of a ${after?.t ?? 'null'} to ${collection ? `a ${variable!.dataType} collection` : `a ${before?.t ?? 'null'}`}`);
+    const unbuilt = () => flowGap(fr, element, `assignment operator Add of a ${kindOf(after)} to ${collection ? `a ${variable!.dataType} collection` : `a ${before?.t ?? 'null'}`}`);
     if (addsNumbers) {
       const total = sum(before, after, variable.scale);
       if (total) return total;
     }
-    if (after?.t !== 'String' && !(text && after === null)) throw unbuilt();
     if (collection) {
-      if (!text) throw unbuilt();
-      return fr.host.textList([...itemsOf(before), after]);
+      if (!ADDED[variable!.dataType]?.includes(kindOf(after))) throw unbuilt();
+      return fr.host.scalarList(ITEMS[variable!.dataType as keyof typeof ITEMS], [...itemsOf(before), after]);
     }
+    if (after?.t !== 'String' && !(text && after === null)) throw unbuilt();
     if (before !== null && before.t !== 'String') throw unbuilt();
     return string((before?.v ?? '') + (after?.t === 'String' ? after.v : ''));
   };

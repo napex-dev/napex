@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "pick_in_vText null = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "pick_in_vText '' = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "pick_in_vText Red = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "pick_notin_vText null = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "pick_notin_vText '' = 4: r01 r02 r03 r05"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "pick_notin_vText Red = 4: r02 r03 r04 r05"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "money_in_vMoney null = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "money_notin_vMoney null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "day_in_vDay null = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "day_in_vDay jan2 = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "day_notin_vDay null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "day_notin_vDay jan2 = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "flag_in_vFlag null = null"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "flag_in_vFlag true = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "flag_in_vFlag false = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "flag_notin_vFlag null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "flag_notin_vFlag true = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "flag_notin_vFlag false = System.FlowException  An unhandled fault has occurred in this flow  An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information."
+    }
+  ],
+  "exception": null
+}

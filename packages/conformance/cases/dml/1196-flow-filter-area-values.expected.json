@@ -1,0 +1,333 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText null = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText '' = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText Alpha = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText ALPHA = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText '%' = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText '_' = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText 'zzz' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText a_b 100% = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText second line = 1: r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText alpha\\nsecond = 1: r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText Beta\\n = 1: r01"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText   Alpha   = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText null = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText '' = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText Alpha = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText ALPHA = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText '%' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText '_' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText 'zzz' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_starts_vText a_b 100% = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText null = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText '' = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText Alpha = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText ALPHA = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText '%' = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText '_' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText 'zzz' = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_ends_vText a_b 100% = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText_not null = 2: r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText_not '' = 2: r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_contains_vText_not Alpha = 3: r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts_not null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts_not empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts_not [full] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts_not [null] = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts_not [null,full] = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts_not null = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts_not empty = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts_not [full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts_not [null] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts_not [null,full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts unset = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts null = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts empty = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts [full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts [full other case] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts [frag] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts [null] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts [null,full] = 1: r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts [''] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts ['zzz'] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts ['alpha~second line'] = 1: r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_in_vTexts ['alpha'] = null"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts unset = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts null = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts empty = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts [full] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts [full other case] = 4: r01 r02 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts [frag] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts [null] = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts [null,full] = 2: r01 r02"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts [''] = 3: r01 r02 r03"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts ['zzz'] = 5: r01 r02 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts ['alpha~second line'] = 4: r01 r03 r04 r05"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "area_notin_vTexts ['alpha'] = 5: r01 r02 r03 r04 r05"
+    }
+  ],
+  "exception": null
+}

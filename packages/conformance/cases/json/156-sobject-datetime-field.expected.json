@@ -1,0 +1,703 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "constructor custom serialize {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "constructor custom pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "constructor custom writeObject {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "assigned custom with millis serialize {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.089+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "assigned custom with millis pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.089+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "assigned custom with millis writeObject {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.089+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "put custom serialize {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "put custom pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "put custom writeObject {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "constructor standard serialize {\"attributes\":{\"type\":\"Task\"},\"ReminderDateTime\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "constructor standard pretty { \"attributes\" : { \"type\" : \"Task\" }, \"ReminderDateTime\" : \"2031-03-10T05:06:07.000+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "constructor standard writeObject {\"attributes\":{\"type\":\"Task\"},\"ReminderDateTime\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "assigned standard serialize {\"attributes\":{\"type\":\"Task\"},\"ReminderDateTime\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "assigned standard pretty { \"attributes\" : { \"type\" : \"Task\" }, \"ReminderDateTime\" : \"2031-03-10T05:06:07.000+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "assigned standard writeObject {\"attributes\":{\"type\":\"Task\"},\"ReminderDateTime\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "event serialize {\"attributes\":{\"type\":\"Event\"},\"StartDateTime\":\"2031-03-10T05:06:07.000+0000\",\"EndDateTime\":\"2031-03-10T06:06:07.000+0000\",\"ActivityDateTime\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "event pretty { \"attributes\" : { \"type\" : \"Event\" }, \"StartDateTime\" : \"2031-03-10T05:06:07.000+0000\", \"EndDateTime\" : \"2031-03-10T06:06:07.000+0000\", \"ActivityDateTime\" : \"2031-03-10T05:06:07.000+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "event writeObject {\"attributes\":{\"type\":\"Event\"},\"StartDateTime\":\"2031-03-10T05:06:07.000+0000\",\"EndDateTime\":\"2031-03-10T06:06:07.000+0000\",\"ActivityDateTime\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "null field serialize {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "null field pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : null }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "null field writeObject {\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "deserialized from Z serialize {\"attributes\":{\"type\":\"Sb_Child__c\"},\"CreatedDate\":\"2031-03-10T05:06:07.000+0000\",\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "deserialized from Z pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"CreatedDate\" : \"2031-03-10T05:06:07.000+0000\", \"At__c\" : \"2031-03-10T05:06:07.000+0000\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "deserialized from Z writeObject {\"attributes\":{\"type\":\"Sb_Child__c\"},\"CreatedDate\":\"2031-03-10T05:06:07.000+0000\",\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list serialize [{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list pretty [ { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list writeObject [{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object list with a datetime after serialize [{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"2031-03-10T05:06:07.000Z\",{\"at\":null}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object list with a datetime after pretty [ { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" }, \"2031-03-10T05:06:07.000Z\", { \"at\" : null } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object list with a datetime after writeObject [{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"2031-03-10T05:06:07.000+0000\",{\"at\":null}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime then sobject serialize [\"2031-03-10T05:06:07.000Z\",{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"2031-03-10T05:06:07.000Z\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime then sobject pretty [ \"2031-03-10T05:06:07.000Z\", { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" }, \"2031-03-10T05:06:07.000Z\" ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime then sobject writeObject [\"2031-03-10T05:06:07.000+0000\",{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"2031-03-10T05:06:07.000+0000\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "parent serialize {\"attributes\":{\"type\":\"Sb_Hist__c\"},\"Name\":\"kid\",\"When__c\":\"2031-03-10T05:06:07.000+0000\",\"Self__r\":{\"attributes\":{\"type\":\"Sb_Hist__c\"},\"Name\":\"mum\",\"When__c\":\"2031-03-10T05:06:07.089+0000\"}}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "parent pretty { \"attributes\" : { \"type\" : \"Sb_Hist__c\" }, \"Name\" : \"kid\", \"When__c\" : \"2031-03-10T05:06:07.000+0000\", \"Self__r\" : { \"attributes\" : { \"type\" : \"Sb_Hist__c\" }, \"Name\" : \"mum\", \"When__c\" : \"2031-03-10T05:06:07.089+0000\" } }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "parent writeObject {\"attributes\":{\"type\":\"Sb_Hist__c\"},\"Name\":\"kid\",\"When__c\":\"2031-03-10T05:06:07.000+0000\",\"Self__r\":{\"attributes\":{\"type\":\"Sb_Hist__c\"},\"Name\":\"mum\",\"When__c\":\"2031-03-10T05:06:07.089+0000\"}}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "apex class serialize {\"records\":[{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}],\"record\":{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"at\":\"2031-03-10T05:06:07.000Z\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "apex class pretty { \"records\" : [ { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" } ], \"record\" : { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" }, \"at\" : \"2031-03-10T05:06:07.000Z\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "apex class writeObject {\"records\":[{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}],\"record\":{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"at\":\"2031-03-10T05:06:07.000Z\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map value serialize {\"at\":\"2031-03-10T05:06:07.000Z\",\"record\":{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"}}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map value pretty { \"at\" : \"2031-03-10T05:06:07.000Z\", \"record\" : { \"attributes\" : { \"type\" : \"Sb_Child__c\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\" } }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map value writeObject {\"record\":{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"at\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bare datetime serialize \"2031-03-10T05:06:07.000Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bare datetime pretty \"2031-03-10T05:06:07.000Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bare datetime writeObject \"2031-03-10T05:06:07.000+0000\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bare datetime with millis serialize \"2031-03-10T05:06:07.089Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bare datetime with millis pretty \"2031-03-10T05:06:07.089Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "bare datetime with millis writeObject \"2031-03-10T05:06:07.089+0000\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime in apex class serialize {\"at\":\"2031-03-10T05:06:07.000Z\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime in apex class pretty { \"at\" : \"2031-03-10T05:06:07.000Z\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime in apex class writeObject {\"at\":\"2031-03-10T05:06:07.000Z\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime list serialize [\"2031-03-10T05:06:07.000Z\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime list pretty [ \"2031-03-10T05:06:07.000Z\" ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "datetime list writeObject [\"2031-03-10T05:06:07.000+0000\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "field read from the record serialize \"2031-03-10T05:06:07.000Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "field read from the record pretty \"2031-03-10T05:06:07.000Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "field read from the record writeObject \"2031-03-10T05:06:07.000+0000\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "populated fields map serialize {\"At__c\":\"2031-03-10T05:06:07.000Z\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "populated fields map pretty { \"At__c\" : \"2031-03-10T05:06:07.000Z\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "populated fields map writeObject {\"At__c\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried custom and system serialize {\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\",\"LastModifiedDate\":\"NOW.000+0000\",\"SystemModstamp\":\"NOW.000+0000\",\"Id\":\"ID\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried custom and system pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Child__c/ID\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\", \"CreatedDate\" : \"NOW.000+0000\", \"LastModifiedDate\" : \"NOW.000+0000\", \"SystemModstamp\" : \"NOW.000+0000\", \"Id\" : \"ID\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried custom and system writeObject {\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\",\"LastModifiedDate\":\"NOW.000+0000\",\"SystemModstamp\":\"NOW.000+0000\",\"Id\":\"ID\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried standard serialize [{\"attributes\":{\"type\":\"Task\",\"url\":\"/services/data/v68.0/sobjects/Task/ID\"},\"ReminderDateTime\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\",\"Id\":\"ID\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried standard pretty [ { \"attributes\" : { \"type\" : \"Task\", \"url\" : \"/services/data/v68.0/sobjects/Task/ID\" }, \"ReminderDateTime\" : \"2031-03-10T05:06:07.000+0000\", \"CreatedDate\" : \"NOW.000+0000\", \"Id\" : \"ID\" } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried standard writeObject [{\"attributes\":{\"type\":\"Task\",\"url\":\"/services/data/v68.0/sobjects/Task/ID\"},\"ReminderDateTime\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\",\"Id\":\"ID\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried list serialize [{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"Id\":\"ID\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried list pretty [ { \"attributes\" : { \"type\" : \"Sb_Child__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Child__c/ID\" }, \"At__c\" : \"2031-03-10T05:06:07.000+0000\", \"Id\" : \"ID\" } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried list writeObject [{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"Id\":\"ID\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried parent serialize [{\"attributes\":{\"type\":\"Sb_Hist__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Hist__c/ID\"},\"When__c\":\"2031-03-10T05:06:07.000+0000\",\"Self__c\":\"ID\",\"Id\":\"ID\",\"Self__r\":{\"attributes\":{\"type\":\"Sb_Hist__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Hist__c/ID\"},\"Id\":\"ID\",\"When__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\"}}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried parent pretty [ { \"attributes\" : { \"type\" : \"Sb_Hist__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Hist__c/ID\" }, \"When__c\" : \"2031-03-10T05:06:07.000+0000\", \"Self__c\" : \"ID\", \"Id\" : \"ID\", \"Self__r\" : { \"attributes\" : { \"type\" : \"Sb_Hist__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Hist__c/ID\" }, \"Id\" : \"ID\", \"When__c\" : \"2031-03-10T05:06:07.000+0000\", \"CreatedDate\" : \"NOW.000+0000\" } } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried parent writeObject [{\"attributes\":{\"type\":\"Sb_Hist__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Hist__c/ID\"},\"When__c\":\"2031-03-10T05:06:07.000+0000\",\"Self__c\":\"ID\",\"Id\":\"ID\",\"Self__r\":{\"attributes\":{\"type\":\"Sb_Hist__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Hist__c/ID\"},\"Id\":\"ID\",\"When__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\"}}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried children serialize [{\"attributes\":{\"type\":\"Sb_Parent__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Parent__c/ID\"},\"Name\":\"sbj156\",\"Id\":\"ID\",\"Children__r\":{\"totalSize\":1,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"Parent__c\":\"ID\",\"Id\":\"ID\",\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\"}]}}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried children pretty [ { \"attributes\" : { \"type\" : \"Sb_Parent__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Parent__c/ID\" }, \"Name\" : \"sbj156\", \"Id\" : \"ID\", \"Children__r\" : { \"totalSize\" : 1, \"done\" : true, \"records\" : [ { \"attributes\" : { \"type\" : \"Sb_Child__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Child__c/ID\" }, \"Parent__c\" : \"ID\", \"Id\" : \"ID\", \"At__c\" : \"2031-03-10T05:06:07.000+0000\", \"CreatedDate\" : \"NOW.000+0000\" } ] } } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried children writeObject [{\"attributes\":{\"type\":\"Sb_Parent__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Parent__c/ID\"},\"Name\":\"sbj156\",\"Id\":\"ID\",\"Children__r\":{\"totalSize\":1,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"Parent__c\":\"ID\",\"Id\":\"ID\",\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\"}]}}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried field read serialize \"2031-03-10T05:06:07.000Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried field read pretty \"2031-03-10T05:06:07.000Z\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried field read writeObject \"2031-03-10T05:06:07.000+0000\""
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried populated fields map serialize {\"Id\":\"ID\",\"SystemModstamp\":\"NOW.000Z\",\"LastModifiedDate\":\"NOW.000Z\",\"CreatedDate\":\"NOW.000Z\",\"At__c\":\"2031-03-10T05:06:07.000Z\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried populated fields map pretty { \"Id\" : \"ID\", \"SystemModstamp\" : \"NOW.000Z\", \"LastModifiedDate\" : \"NOW.000Z\", \"CreatedDate\" : \"NOW.000Z\", \"At__c\" : \"2031-03-10T05:06:07.000Z\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried populated fields map writeObject {\"At__c\":\"2031-03-10T05:06:07.000+0000\",\"CreatedDate\":\"NOW.000+0000\",\"LastModifiedDate\":\"NOW.000+0000\",\"SystemModstamp\":\"NOW.000+0000\",\"Id\":\"ID\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "aggregate serialize [{\"attributes\":{\"type\":\"AggregateResult\"},\"low\":\"2031-03-10T05:06:07.000+0000\",\"high\":\"NOW.000+0000\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "aggregate pretty [ { \"attributes\" : { \"type\" : \"AggregateResult\" }, \"low\" : \"2031-03-10T05:06:07.000+0000\", \"high\" : \"NOW.000+0000\" } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "aggregate writeObject [{\"attributes\":{\"type\":\"AggregateResult\"},\"low\":\"2031-03-10T05:06:07.000+0000\",\"high\":\"NOW.000+0000\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried then assigned serialize {\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"At__c\":\"2031-03-10T05:06:07.089+0000\",\"CreatedDate\":\"NOW.000+0000\",\"LastModifiedDate\":\"NOW.000+0000\",\"SystemModstamp\":\"NOW.000+0000\",\"Id\":\"ID\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried then assigned pretty { \"attributes\" : { \"type\" : \"Sb_Child__c\", \"url\" : \"/services/data/v68.0/sobjects/Sb_Child__c/ID\" }, \"At__c\" : \"2031-03-10T05:06:07.089+0000\", \"CreatedDate\" : \"NOW.000+0000\", \"LastModifiedDate\" : \"NOW.000+0000\", \"SystemModstamp\" : \"NOW.000+0000\", \"Id\" : \"ID\" }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "queried then assigned writeObject {\"attributes\":{\"type\":\"Sb_Child__c\",\"url\":\"/services/data/v68.0/sobjects/Sb_Child__c/ID\"},\"At__c\":\"2031-03-10T05:06:07.089+0000\",\"CreatedDate\":\"NOW.000+0000\",\"LastModifiedDate\":\"NOW.000+0000\",\"SystemModstamp\":\"NOW.000+0000\",\"Id\":\"ID\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a list serialize {\"nested\":null,\"mapped\":null,\"loose\":null,\"listed\":[\"2031-03-10T05:06:07.000Z\"]}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a list pretty { \"nested\" : null, \"mapped\" : null, \"loose\" : null, \"listed\" : [ \"2031-03-10T05:06:07.000Z\" ] }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a list writeObject {\"nested\":null,\"mapped\":null,\"loose\":null,\"listed\":[\"2031-03-10T05:06:07.000Z\"]}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a map serialize {\"nested\":null,\"mapped\":{\"k\":\"2031-03-10T05:06:07.000Z\"},\"loose\":null,\"listed\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a map pretty { \"nested\" : null, \"mapped\" : { \"k\" : \"2031-03-10T05:06:07.000Z\" }, \"loose\" : null, \"listed\" : null }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a map writeObject {\"nested\":null,\"mapped\":{\"k\":\"2031-03-10T05:06:07.000Z\"},\"loose\":null,\"listed\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding an Object serialize {\"nested\":null,\"mapped\":null,\"loose\":\"2031-03-10T05:06:07.000Z\",\"listed\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding an Object pretty { \"nested\" : null, \"mapped\" : null, \"loose\" : \"2031-03-10T05:06:07.000Z\", \"listed\" : null }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding an Object writeObject {\"nested\":null,\"mapped\":null,\"loose\":\"2031-03-10T05:06:07.000Z\",\"listed\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a class serialize {\"nested\":{\"at\":\"2031-03-10T05:06:07.000Z\"},\"mapped\":null,\"loose\":null,\"listed\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a class pretty { \"nested\" : { \"at\" : \"2031-03-10T05:06:07.000Z\" }, \"mapped\" : null, \"loose\" : null, \"listed\" : null }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class holding a class writeObject {\"nested\":{\"at\":\"2031-03-10T05:06:07.000Z\"},\"mapped\":null,\"loose\":null,\"listed\":null}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class in a list serialize [{\"at\":\"2031-03-10T05:06:07.000Z\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class in a list pretty [ { \"at\" : \"2031-03-10T05:06:07.000Z\" } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class in a list writeObject [{\"at\":\"2031-03-10T05:06:07.000Z\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class then datetime serialize [{\"at\":\"2031-03-10T05:06:07.000Z\"},\"2031-03-10T05:06:07.000Z\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class then datetime pretty [ { \"at\" : \"2031-03-10T05:06:07.000Z\" }, \"2031-03-10T05:06:07.000Z\" ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "class then datetime writeObject [{\"at\":\"2031-03-10T05:06:07.000Z\"},\"2031-03-10T05:06:07.000+0000\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a map serialize {\"l\":[\"2031-03-10T05:06:07.000Z\"]}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a map pretty { \"l\" : [ \"2031-03-10T05:06:07.000Z\" ] }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a map writeObject {\"l\":[\"2031-03-10T05:06:07.000Z\"]}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a list serialize [[\"2031-03-10T05:06:07.000Z\"]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a list pretty [ [ \"2031-03-10T05:06:07.000Z\" ] ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a list writeObject [[\"2031-03-10T05:06:07.000Z\"]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a list then datetime serialize [[\"2031-03-10T05:06:07.000Z\"],\"2031-03-10T05:06:07.000Z\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a list then datetime pretty [ [ \"2031-03-10T05:06:07.000Z\" ], \"2031-03-10T05:06:07.000Z\" ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list in a list then datetime writeObject [[\"2031-03-10T05:06:07.000Z\"],\"2031-03-10T05:06:07.000+0000\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map in a list serialize [{\"k\":\"2031-03-10T05:06:07.000Z\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map in a list pretty [ { \"k\" : \"2031-03-10T05:06:07.000Z\" } ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map in a list writeObject [{\"k\":\"2031-03-10T05:06:07.000Z\"}]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map in a map serialize {\"m\":{\"k\":\"2031-03-10T05:06:07.000Z\"}}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map in a map pretty { \"m\" : { \"k\" : \"2031-03-10T05:06:07.000Z\" } }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map in a map writeObject {\"m\":{\"k\":\"2031-03-10T05:06:07.000Z\"}}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list three deep serialize [[[\"2031-03-10T05:06:07.000Z\"]]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list three deep pretty [ [ [ \"2031-03-10T05:06:07.000Z\" ] ] ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "list three deep writeObject [[[\"2031-03-10T05:06:07.000Z\"]]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "set serialize [\"2031-03-10T05:06:07.000Z\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "set pretty [ \"2031-03-10T05:06:07.000Z\" ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "set writeObject [\"2031-03-10T05:06:07.000+0000\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "set in a list serialize [[\"2031-03-10T05:06:07.000Z\"]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "set in a list pretty [ [ \"2031-03-10T05:06:07.000Z\" ] ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "set in a list writeObject [[\"2031-03-10T05:06:07.000Z\"]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "typed list in a list serialize [[\"2031-03-10T05:06:07.000Z\"]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "typed list in a list pretty [ [ \"2031-03-10T05:06:07.000Z\" ] ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "typed list in a list writeObject [[\"2031-03-10T05:06:07.000Z\"]]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map list beside a datetime serialize {\"b\":\"2031-03-10T05:06:07.000Z\",\"a\":[\"2031-03-10T05:06:07.000Z\"]}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map list beside a datetime pretty { \"b\" : \"2031-03-10T05:06:07.000Z\", \"a\" : [ \"2031-03-10T05:06:07.000Z\" ] }"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "map list beside a datetime writeObject {\"a\":[\"2031-03-10T05:06:07.000Z\"],\"b\":\"2031-03-10T05:06:07.000+0000\"}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "array of datetimes serialize [\"2031-03-10T05:06:07.000Z\",\"2031-03-10T05:06:07.089Z\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "array of datetimes pretty [ \"2031-03-10T05:06:07.000Z\", \"2031-03-10T05:06:07.089Z\" ]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "array of datetimes writeObject [\"2031-03-10T05:06:07.000+0000\",\"2031-03-10T05:06:07.089+0000\"]"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "generator fields {\"writeDateTimeField\":\"2031-03-10T05:06:07.000Z\",\"datetime\":\"2031-03-10T05:06:07.000+0000\",\"record\":{\"attributes\":{\"type\":\"Sb_Child__c\"},\"At__c\":\"2031-03-10T05:06:07.000+0000\"},\"class\":{\"at\":\"2031-03-10T05:06:07.000Z\"},\"list\":[\"2031-03-10T05:06:07.000+0000\"],\"writeDateTime\":\"2031-03-10T05:06:07.000Z\",\"after\":\"2031-03-10T05:06:07.000+0000\"}"
+    }
+  ],
+  "exception": null
+}

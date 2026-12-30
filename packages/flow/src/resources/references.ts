@@ -8,7 +8,7 @@ import { compileAutomaticRead } from './automatic-output.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, named } from './resources.ts';
+import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, isNumberFormula, named } from './resources.ts';
 import { withCopy } from './collections.ts';
 import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
@@ -43,8 +43,9 @@ const fieldNumber = (v: Value, f: FieldDescribe, saved: boolean): Value => (save
 function compileParentRead(b: Build, element: string, name: string): Read {
   const [head = '', lookup = '', field = '', ...further] = name.split('.');
   const slot = b.slotNamed(head.toLowerCase())!;
-  const readById = compileRelationshipRead(element, name, { object: recordVariable(b, head)!, record: (fr) => (fr.slots[slot] as { v: ApexObject }).v });
-  const readId = compileRelationshipRead(element, `${head}.${lookup}.Id`, { object: recordVariable(b, head)!, record: (fr) => (fr.slots[slot] as { v: ApexObject }).v });
+  const held = { object: recordVariable(b, head)!, record: (fr: Frame) => (fr.slots[slot] as { v: ApexObject }).v };
+  const readById = compileRelationshipRead(element, name, held);
+  const readId = compileRelationshipRead(element, `${head}.${lookup}.Id`, held);
   const failsBare = [...b.def.elements.values()].some((el) => el.name === element && FAILS_BARE.has(el.kind));
   return (fr) => {
     const gap = () => flowGap(fr, element, `a relationship of ${head} (${name})`);
@@ -156,7 +157,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
 export function compileTemplateRead(b: Build, element: string, name: string): Read {
   const read = compileRead(b, element, name);
   const formula = named(b.def.formulas, name);
-  if (formula?.dataType !== 'Number' && formula?.dataType !== 'Currency') return read;
+  if (!formula || !isNumberFormula(formula)) return read;
   return (fr) => formulaInTemplate({ frame: fr, element }, formula, read(fr));
 }
 

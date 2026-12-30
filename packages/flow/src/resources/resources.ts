@@ -110,7 +110,7 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
   };
 }
 
-const isNumberFormula = (f: FlowFormula): boolean => f.dataType === 'Number' || f.dataType === 'Currency';
+export const isNumberFormula = (f: FlowFormula): boolean => f.dataType === 'Number' || f.dataType === 'Currency';
 
 const atItsScale = (f: FlowFormula): string => (isNumberFormula(f) && f.scale !== undefined ? `ROUND(${f.expression}, ${f.scale})` : f.expression);
 

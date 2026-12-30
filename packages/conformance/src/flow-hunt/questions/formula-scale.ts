@@ -32,3 +32,13 @@ for (const type of ['Number', 'Currency'])
   for (const [n, expression, scale] of [['Half', '2.5', 2], ['Whole', '3', 2], ['Zeros', '3.00', 2], ['Quotient', '5 / 2', 3], ['Thousand', '10000000', 1], ['None', '3.7', 0]] as const)
     for (const [reader, [parts, run]] of Object.entries({ Field: intoField('Ratio__c'), Money: intoField('Money__c'), Var: [set('Number', ref('Fx'), { scale: 6 }), go()] as [readonly object[], string] }))
       ask(183, `Fs_${type.slice(0, 3)}_${n}_${reader}`, [formula('Fx', type, expression, { scale }), ...parts], { run });
+
+for (const type of ['Number', 'Currency'])
+  for (const [n, expression, rounded] of [['Third', '5 / 3', '1.67'], ['Down', '1.2344', '1.23'], ['Whole', '2.996', '3'], ['Zero', '0 - 0.003', '0']] as const) {
+    ask(183, `Fs_${type.slice(0, 3)}_${n}_InText`, [formula('Fx', type, expression, { scale: 2 }), formula('Gx', 'String', 'TEXT({!Fx})'), ...set('String', ref('Gx'))], { run: go() });
+    ask(183, `Fs_${type.slice(0, 3)}_${n}_InTest`, [formula('Fx', type, expression, { scale: 2 }), formula('Gx', 'Boolean', `{!Fx} = ${rounded}`), ...set('Boolean', ref('Gx'))], { run: go() });
+  }
+
+for (const [n, value] of [['num', { numberValue: '5.50' }], ['long', { numberValue: '-1234.5675' }], ['yes', { booleanValue: true }], ['day', { dateValue: '2030-02-03' }], ['moment', { dateTimeValue: '2030-02-03T15:45:00.000Z' }]] as const)
+  for (const [held, given] of [['some', "Description = 'was '"], ['none', '']] as const)
+    ask(183, `Fs_AddLit_${n}_${held}`, [rec('vRow', 'Task'), start('A'), assign('A', [item('vRow.Description', value, 'Add')])], { run: go(`'vRow' => new Task(${given})`, 'vRow') });

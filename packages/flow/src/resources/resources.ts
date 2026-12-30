@@ -1,7 +1,7 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
 import { childText, type FlowElement, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
-import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { Decimal, FLOW_FORMULA_GLOBALS, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
@@ -16,7 +16,7 @@ export function elementNamed(b: Build, name: string): FlowElement | undefined {
   return [...b.def.elements.values()].find((e) => e.name.toLowerCase() === lower);
 }
 
-const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
+export const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
 
 export function compileFormula(b: Build, element: string, formula: FlowFormula): Read {
   const type = RESULT_TYPE[formula.dataType];
@@ -62,6 +62,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
   const textVariables = new Set([...b.def.variables.values()].filter((v) => v.dataType === 'String' && !v.isCollection).map((v) => v.name.toLowerCase()));
   let readsRecord = false;
   let hasCase = false;
+  const unread = (ref: string) => void b.gap(element, `formula ${formula.name} reading ${ref}`);
   const scan = (expression: string, seen: readonly string[]): void => {
     hasCase ||= /\bCASE\s*\(/i.test(expression);
     for (const m of expression.matchAll(MERGE_FIELD)) {
@@ -71,11 +72,17 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
       if (other) {
         if (!seen.includes(lower)) scan(other.expression, [...seen, lower]);
       } else if (lower.startsWith('$record')) readsRecord = true;
-      else if (path.length && !lower.startsWith('$')) heads.add(lower);
+      else if (lower.startsWith('$')) {
+        if (!FLOW_FORMULA_GLOBALS.has(lower)) unread(m[1]!);
+      } else if (path.length) {
+        if (getRecordsNamed(b, lower)) heads.add(lower);
+        else unread(m[1]!);
+      }
       else if (textVariables.has(lower)) textSlots.set(lower, b.slotNamed(lower)!);
       else if (!path.length) {
         const createdId = compileCreatedId(b, element, lower);
         if (createdId) createdIdReads.set(lower, createdId);
+        else unread(m[1]!);
       }
     }
   };

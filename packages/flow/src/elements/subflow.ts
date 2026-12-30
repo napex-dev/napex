@@ -1,8 +1,8 @@
 // Flow runner: the Subflow element, which starts an interview of another flow of the source with its inputs and hands its outputs back; the subflow runs in the caller's transaction, and the interviews that reach the element together run their subflows in step.
 
-import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
+import { childText, childrenNamed, hasChild, type FlowDefinition, type FlowElement } from '@napex/schema';
 import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
-import { flowGap } from '../running/gap.ts';
+import { flowGap, gapElement } from '../running/gap.ts';
 import { interviewFrame, outputsToCaller } from '../running/frame.ts';
 import { givenToSubflow, originOf } from '../resources/converted-text.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
@@ -12,6 +12,13 @@ import { advance } from '../running/scheduler.ts';
 
 interface Call {
   callee: Frame;
+}
+
+function refusalOf(flowName: string, callee: FlowDefinition | undefined, unbuilt: string | undefined): string | undefined {
+  if (!callee) return `subflow ${flowName} is not in the source`;
+  if (unbuilt) return `Subflow with ${unbuilt}`;
+  if (callee.processType !== undefined && callee.processType !== 'AutoLaunchedFlow') return `subflow ${flowName} of the process type ${callee.processType}, which the org does not deploy`;
+  return callee.start.triggerType === undefined ? undefined : `subflow ${flowName} is a ${callee.start.triggerType} flow, which the org does not deploy`;
 }
 
 export function compileSubflow(b: Build, el: FlowElement): Element {
@@ -41,13 +48,11 @@ export function compileSubflow(b: Build, el: FlowElement): Element {
       }
     },
   };
+  const reason = refusalOf(flowName, callee?.def, unbuilt);
+  if (!callee || reason) return gapElement(b, el.name, reason!);
   return {
     name: el.name,
     run(fr) {
-      if (!callee) throw flowGap(fr, el.name, `subflow ${flowName} is not in the source`);
-      if (unbuilt) throw flowGap(fr, el.name, `Subflow with ${unbuilt}`);
-      if (callee.def.processType !== undefined && callee.def.processType !== 'AutoLaunchedFlow') throw flowGap(fr, el.name, `subflow ${flowName} of the process type ${callee.def.processType}, which the org does not deploy`);
-      if (callee.def.start.triggerType !== undefined) throw flowGap(fr, el.name, `subflow ${flowName} is a ${callee.def.start.triggerType} flow, which the org does not deploy`);
       const given = new Map(inputs.map(({ name, read }) => [name, read(fr)]));
       const call: Call = { callee: interviewFrame(fr.host, callee.compiled(), given, fr) };
       return { batch, request: call, then: next() };

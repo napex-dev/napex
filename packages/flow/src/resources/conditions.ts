@@ -128,9 +128,9 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const found = operator === 'IsNull' && isFoundCollection(b, leftName);
   if (operator === 'IsChanged') return compileIsChanged(b, element, leftName, left, right);
   const test = Object.hasOwn(OPERATORS, operator) ? OPERATORS[operator] : undefined;
+  if (!test) return b.gap(element, `condition ${operator}`);
   return (fr) => {
     const gap = (detail: string) => flowGap(fr, element, `condition ${operator} ${detail}`);
-    if (!test) throw flowGap(fr, element, `condition ${operator}`);
     const failed = failedCreate?.(fr);
     if (failed) throw gap(`on the record that ${failed} failed to create`);
     const l = left(fr);
@@ -140,7 +140,7 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
 
 function compileIsChanged(b: Build, element: string, reference: string, current: (fr: Frame) => Value, right: (fr: Frame) => Value): Test {
   const field = /^\$Record\.([^.]+)$/i.exec(reference)?.[1];
-  if (!field) return (fr) => { throw flowGap(fr, element, `condition IsChanged on ${reference}`); };
+  if (!field) return b.gap(element, `condition IsChanged on ${reference}`);
   const stored = compileRead(b, element, `$Record__Prior.${field}`);
   return (fr) => {
     const r = right(fr);
@@ -153,5 +153,5 @@ export function compileConditions(b: Build, element: string, rule: XmlNode): Tes
   const tests = childrenNamed(rule, 'conditions').map((c) => compileCondition(b, element, c));
   const logic = childText(rule, 'conditionLogic') ?? 'and';
   const join = joinOf(logic, tests.length);
-  return join ? joined(join, tests) : (fr) => { throw flowGap(fr, element, `condition logic ${logic}`); };
+  return join ? joined(join, tests) : b.gap(element, `condition logic ${logic}`);
 }

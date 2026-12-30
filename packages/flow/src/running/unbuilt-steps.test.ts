@@ -1,0 +1,87 @@
+// The steps `napex gaps` lists are the ones a run stops at.
+
+import { describe, expect, it } from 'vitest';
+import { assign, fakeFlows, flow, literal, record, recordStart, reference, startAt, variable, widget } from './fake-flow-host.ts';
+import { unbuiltSteps } from './unbuilt-steps.ts';
+
+const listed = (...definitions: ReturnType<typeof flow>[]) => unbuiltSteps(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), definitions[0]!);
+
+function stop(...definitions: ReturnType<typeof flow>[]): string {
+  try {
+    fakeFlows(definitions).start();
+  } catch (e) {
+    return (e as Error).message;
+  }
+  return 'ran';
+}
+
+const element = (kind: string, name: string, body = '') => `<${kind}><name>${name}</name>${body}</${kind}>`;
+const action = (actionType: string) => element('actionCalls', 'Do', `<actionType>${actionType}</actionType><actionName>x</actionName>`);
+const email = (input: string) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType><inputParameters><name>${input}</name><value>${literal('x')}</value></inputParameters>`);
+const sends = (...inputs: [string, string][]) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType>${inputs.map(([n, v]) => `<inputParameters><name>${n}</name><value>${literal(v)}</value></inputParameters>`).join('')}`);
+const condition = (left: string, operator: string) => element('decisions', 'Do', `<rules><name>r</name><conditions><leftValueReference>${left}</leftValueReference><operator>${operator}</operator><rightValue>${literal('x')}</rightValue></conditions></rules>`);
+
+const UNBUILT: [string, string, string][] = [
+  ['an element with no builder', element('transforms', 'Do'), 'element transforms'],
+  ['an action type', action('quickAction'), 'action type quickAction'],
+  ['an input of Send Email', email('madeUpInput'), 'Send Email with the input madeUpInput'],
+  ['a logged email with a rich text body', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True']), 'Send Email that logs a rich text body'],
+  ['a logged template to an address', sends(['logEmailOnSend', 'True'], ['useEmailTemplate', 'True'], ['emailAddresses', 'a@b.example']), 'Send Email that logs a template to an address'],
+  ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference'],
+  ['an assignment operator', element('assignments', 'Do', '<assignmentItems><assignToReference>v</assignToReference><operator>RemoveAll</operator></assignmentItems>'), 'assignment operator RemoveAll'],
+  ['a Subtract from a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Subtract</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Subtract on rows'],
+  ['an Add of a text to a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Add</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Add on rows of anything but a record variable, a loop item or what Get Records found'],
+  ['a value that names nothing Napex reads', assign('Do', 'v', reference('$User.Id')), 'reference to $User.Id'],
+  ['a kind of value', assign('Do', 'v', '<apexValue>x</apexValue>'), 'apexValue as a value'],
+  ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
+  ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
+  ['Delete Records with filters', element('recordDeletes', 'Do', '<object>Widget__c</object><filters/>'), 'Delete Records with filters'],
+  ['Get Records without an output', element('recordLookups', 'Do', '<object>Widget__c</object>'), 'Get Records without an output variable'],
+  ['a subflow that stores its outputs', element('subflows', 'Do', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically>'), 'Subflow with storeOutputAutomatically'],
+];
+
+const child = flow('Child', '');
+
+describe('the steps of a flow that are not built', () => {
+  it.each(UNBUILT)('lists %s, where a run stops', (_, body, reason) => {
+    const parent = flow('F', `${startAt('Do')}${variable('v')}<variables><name>rows</name><dataType>SObject</dataType><isCollection>true</isCollection><objectType>Widget__c</objectType></variables>${body}`);
+    expect(listed(parent, child)).toEqual([{ step: 'Do', reason }]);
+    expect(stop(parent, child)).toBe(`not implemented: flow F.Do: ${reason}`);
+  });
+
+  it('lists entry conditions, where a save stops', () => {
+    const def = flow('F', recordStart('Do', 'RecordAfterSave', `<filters><field>Name</field><operator>WasSet</operator><value>${literal('x')}</value></filters>`) + assign('Do', 'v', literal('x')) + variable('v'));
+    expect(listed(def)).toEqual([{ step: 'entry conditions', reason: 'condition 1, operator WasSet' }]);
+    expect(() => fakeFlows([def]).save([record(widget)])).toThrow('flow F, its entry conditions: condition 1, operator WasSet');
+  });
+
+  it('lists an entry formula that reads a global a formula is not given', () => {
+    const def = flow('F', recordStart('Do', 'RecordAfterSave', '<filterFormula>{!$Permission.Skip}</filterFormula>') + assign('Do', 'v', literal('x')) + variable('v'));
+    expect(listed(def)).toEqual([{ step: 'entry conditions', reason: 'the formula reading $Permission.Skip' }]);
+  });
+
+  it('lists nothing for a flow Napex runs', () => {
+    expect(listed(flow('F', `${startAt('Do')}${variable('v')}${assign('Do', 'v', literal('x'))}`))).toEqual([]);
+  });
+
+  it('leaves out an element the start does not reach', () => {
+    expect(listed(flow('F', `${startAt('Do')}${variable('v')}${assign('Do', 'v', literal('x'))}${element('transforms', 'Alone')}`))).toEqual([]);
+    expect(listed(flow('F', `${startAt('Do')}${variable('v')}${assign('Do', 'v', literal('x'), 'Then')}${element('transforms', 'Then')}`))).toEqual([{ step: 'Then', reason: 'element transforms' }]);
+  });
+
+  it('counts a subflow with a step that is not built against its caller, at any depth and in a cycle', () => {
+    const calls = (name: string, other: string) => flow(name, `${startAt('Call')}${element('subflows', 'Call', `<flowName>${other}</flowName>`)}`);
+    const leaf = flow('Leaf', `${startAt('Do')}${element('transforms', 'Do')}`);
+    expect(listed(calls('Top', 'Mid'), calls('Mid', 'Leaf'), leaf)).toEqual([{ step: 'Call', reason: 'the subflow Mid, which has a step that is not built' }]);
+    expect(listed(calls('A', 'B'), calls('B', 'A'))).toEqual([]);
+  });
+
+  it('lists a flow formula that reads what a formula is not given', () => {
+    const formula = (expression: string) => flow('F', `${startAt('Do')}${variable('v')}${variable('n', 'Number')}<formulas><name>f</name><dataType>String</dataType><expression>${expression}</expression></formulas>${assign('Do', 'v', reference('f'))}`);
+    expect(listed(formula('{!v}'))).toEqual([]);
+    expect(listed(formula('TEXT({!n}) + {!$Profile.Name}'))).toEqual([
+      { step: 'Do', reason: 'formula f reading n' },
+      { step: 'Do', reason: 'formula f reading $Profile.Name' },
+    ]);
+  });
+});

@@ -113,11 +113,12 @@ export function compileRead(b: Build, element: string, name: string): Read {
     const [, output, inner, further] = name.split('.');
     const read = compileAutomaticRead(b, automatic);
     if (inner === undefined) return read;
-    if (further !== undefined || automatic.element.kind !== 'subflows') return b.gap(element, `a relationship of ${head} (${name})`);
-    const value = compileFieldRead(element, `${head}.${output}`, inner, read, false);
+    if (further !== undefined) return b.gap(element, `a relationship of ${head} (${name})`);
+    const record = automatic.element.kind === 'actionCalls' ? failingUnqueried(b, element, name, inner, read) : read;
+    const value = compileFieldRead(element, `${head}.${output}`, inner, record, false);
     return (fr) => {
       const v = value(fr);
-      if (v === UNSET_CHECKBOX) throw flowGap(fr, element, `an empty checkbox of a record a subflow stored (${name})`);
+      if (v === UNSET_CHECKBOX) throw flowGap(fr, element, `an empty checkbox of a record stored under an element's name (${name})`);
       return v;
     };
   }
@@ -160,6 +161,17 @@ export function compileRead(b: Build, element: string, name: string): Read {
   return compileFieldRead(element, head, field, (fr) => fr.slots[slot]!, readsSavedField(b, lower, name));
 }
 
+function failingUnqueried(b: Build, element: string, name: string, field: string, record: Read): Read {
+  const failsBare = [...b.def.elements.values()].some((el) => el.name === element && FAILS_BARE.has(el.kind));
+  return (fr) => {
+    const v = record(fr);
+    const s = sobjectIn(v);
+    if (!s?.queried || !findField(s.describe, field) || isKnown(s, field)) return v;
+    if (fr.record || !failsBare) throw flowGap(fr, element, `a field that was not queried (${name}) ${fr.record ? 'in a flow that runs for a record' : 'in an element that words the fault itself'}`);
+    throw new ApexException('System.FlowException', `The flow failed to access the value for ${name} because it hasn't been set or assigned.`);
+  };
+}
+
 function compileFieldRead(element: string, head: string, field: string, record: Read, saved: boolean): Read {
   return (fr) => {
     const v = record(fr);
@@ -174,7 +186,7 @@ function compileFieldRead(element: string, head: string, field: string, record: 
 export function compileTemplateRead(b: Build, element: string, name: string): Read {
   const read = compileRead(b, element, name);
   const stored = automaticOutput(b, name);
-  if (stored?.element.kind === 'subflows') return compileTemplateOutput(element, stored, read);
+  if (stored) return compileTemplateOutput(element, stored, read, name.split('.').length > 2);
   const formula = named(b.def.formulas, name);
   if (!formula || !isNumberFormula(formula)) return read;
   return (fr) => formulaInTemplate({ frame: fr, element }, formula, read(fr));

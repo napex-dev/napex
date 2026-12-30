@@ -45,7 +45,7 @@ export function read(row: ApexObject, field: string): unknown {
 
 export const listValue = (items: Value[]): Value => ref({ type: { name: 'List', args: [] }, fields: new Map(), native: { items } });
 
-const mapValue = (entries: Record<string, Value>): Value => ref({ type: { name: 'Map', args: [] }, fields: new Map(), native: Object.entries(entries).map(([k, v]) => [string(k), v]) });
+export const mapValue = (entries: Record<string, Value>): Value => ref({ type: { name: 'Map', args: [] }, fields: new Map(), native: Object.entries(entries).map(([k, v]) => [string(k), v]) });
 
 const textOf = (value: Value) => (value === null ? 'null' : String((value as { v: unknown }).v));
 

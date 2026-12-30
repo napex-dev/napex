@@ -1,13 +1,14 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, type XmlNode } from '@napex/schema';
-import { Decimal, boolean, decimal, findField, findRelationship, getField, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { Decimal, boolean, decimal, findField, findRelationship, getField, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { compileAutomaticRead } from './automatic-output.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed } from './resources.ts';
+import { withCopy } from './collections.ts';
 import { dayOf, writeField } from './field-write.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
@@ -90,7 +91,14 @@ function asNumber(v: Value): Value {
   return v;
 }
 
-export function compileWrite(b: Build, element: string, name: string): Write {
+const NONE: ReadonlySet<string> = new Set();
+
+export function recordVariable(b: Build, name: string): string | undefined {
+  const variable = named(b.def.variables, name);
+  return variable?.isCollection ? undefined : variable?.objectType;
+}
+
+export function compileWrite(b: Build, element: string, name: string, startsRecord: ReadonlySet<string> = NONE): Write {
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
   if (lower === '$record' && field && !deep) {
@@ -109,12 +117,17 @@ export function compileWrite(b: Build, element: string, name: string): Write {
     return (fr, v) => { fr.slots[slot] = number ? asNumber(v) : date ? dayOf(v) : v; };
   }
   if (slot !== undefined && !deep) {
+    const object = recordVariable(b, head);
     return (fr, v) => {
       const held = fr.slots[slot]!;
       const s = held?.t === 'Ref' ? sobjectOf(held.v) : undefined;
-      const f = s && findField(s.describe, field!);
-      if (!s || !f) throw flowGap(fr, element, `assignment to ${name}`);
-      writeField(s, f, v);
+      const describe = s?.describe ?? (held === null && object ? fr.host.sobject(object) : undefined);
+      const f = describe && findField(describe, field!);
+      if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
+      if (s && !object) return writeField(s, f, v);
+      const own = held?.t === 'Ref' ? withCopy(held.v) : newSObject(describe);
+      writeField(sobjectOf(own)!, f, v);
+      fr.slots[slot] = ref(own);
     };
   }
   return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };

@@ -6,6 +6,7 @@ import { parseIsoDate, parseIsoDatetime, setScale } from '@napex/apex-values';
 import type { Frame } from './compiled.ts';
 import { flowGap } from './gap.ts';
 import { dayOf } from '../resources/field-write.ts';
+import { sameNumber } from '../resources/calculation.ts';
 import { flowFieldValue } from '../resources/references.ts';
 
 const WHOLE_MERGE = /^\{!(.*)\}$/s;
@@ -41,7 +42,7 @@ function savedRecord({ flow, record }: Frame): ApexObject | undefined {
   return saves ? record : undefined;
 }
 
-const isNumber = (v: FlowVariable): boolean => !v.isCollection && (v.dataType === 'Number' || v.dataType === 'Currency');
+export const isNumber = (v: FlowVariable): boolean => !v.isCollection && (v.dataType === 'Number' || v.dataType === 'Currency');
 
 export const isDate = (v: FlowVariable): boolean => !v.isCollection && v.dataType === 'Date';
 
@@ -49,6 +50,11 @@ function shortest(d: Decimal): Value {
   let { unscaled, scale } = d;
   while (scale > 1 && unscaled % 10n === 0n) [unscaled, scale] = [unscaled / 10n, scale - 1];
   return decimal(scale < 1 ? new Decimal(unscaled * 10n ** BigInt(1 - scale), 1) : new Decimal(unscaled, scale));
+}
+
+export function handedNumber(d: Decimal): Value {
+  const asDouble = Decimal.fromDouble(d.toNumber());
+  return sameNumber(asDouble, d) ? decimal(asDouble) : shortest(d);
 }
 
 function wholeNumber(n: number): Value {
@@ -60,7 +66,7 @@ function wholeNumber(n: number): Value {
 
 function givenNumber(frame: Frame, v: FlowVariable, value: Value): Value {
   if (value === null) return null;
-  if (value.t === 'Decimal') return shortest(value.v);
+  if (value.t === 'Decimal') return value;
   if (value.t === 'Double') return shortest(Decimal.parse(String(value.v)));
   if (value.t === 'Integer' || value.t === 'Long') {
     const n = Number(value.v);

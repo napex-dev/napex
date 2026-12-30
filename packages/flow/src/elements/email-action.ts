@@ -35,12 +35,12 @@ const isBlank = (v: Value | undefined): boolean => v === null || v === undefined
 function compileInput(b: Build, element: string, p: XmlNode): Input {
   const name = childText(p, 'name') ?? '';
   const value = p.children.find((c) => c.name === 'value');
-  const parts = (value?.children ?? []).filter((c) => c.name !== 'inputConfiguratorMode');
+  const parts = value?.children ?? [];
   if (parts.length && parts.every((c) => c.name === 'collectionElements')) {
     const reads = parts.map((c) => compileActionInput(b, element, { ...c, name: 'value' }));
     return { name, read: () => null, list: (fr) => reads.map((r) => r(fr)) };
   }
-  return { name, read: compileActionInput(b, element, value && { ...value, children: parts }) };
+  return { name, read: compileActionInput(b, element, value) };
 }
 
 const textOf = (v: Value | undefined): string => (v?.t === 'String' ? v.v : '');
@@ -82,7 +82,7 @@ interface Input {
 }
 
 function noteUnbuiltInputs(b: Build, el: FlowElement): void {
-  const given = new Map(childrenNamed(el.node, 'inputParameters').map((p) => [childText(p, 'name') ?? '', p.children.find((c) => c.name === 'value')?.children.find((c) => c.name !== 'inputConfiguratorMode')]));
+  const given = new Map(childrenNamed(el.node, 'inputParameters').map((p) => [childText(p, 'name') ?? '', p.children.find((c) => c.name === 'value')?.children[0]]));
   const on = (name: string) => given.get(name)?.text === (given.get(name)?.name === 'stringValue' ? 'True' : 'true');
   const has = (...names: string[]) => names.some((name) => given.has(name));
   for (const name of given.keys()) if (!SEND_INPUTS.has(name) && (!THREADING.has(name) || on(name))) b.gap(el.name, `Send Email with the input ${name}`);

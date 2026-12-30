@@ -13,6 +13,11 @@ export const isFault = (e: unknown): e is ApexException => e instanceof ApexExce
 const GUIDE = 'SOAP API Developer Guide';
 const GUIDE_LINK = `<a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>${GUIDE}</a>`;
 
+const REPEATED_ID = 'Two or more items in this collection have the same ID value. Make sure each ID only appears once.';
+
+export const repeatedIdFault = (): ApexException =>
+  new ApexException('System.FlowException', `This error occurred when the flow tried to update records: ${REPEATED_ID}. You can look up ExceptionCode values in the ${GUIDE_LINK.replace('</a>', ' ')}.`);
+
 interface FailedRow {
   index: number;
   code: string;

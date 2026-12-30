@@ -24,6 +24,13 @@ export function noteGivenItems(values: Iterable<Value>): void {
 
 export const holdsGivenItem = (items: readonly Value[]): boolean => items.some((item) => item?.t === 'Ref' && given.has(item.v));
 
+export function copyToCollect(v: Value): Value {
+  if (v?.t !== 'Ref') return v;
+  const copy = withCopy(v.v);
+  if (given.has(v.v)) given.add(copy);
+  return { t: 'Ref', v: copy };
+}
+
 export function withCopy(record: ApexObject): ApexObject {
   const state = sobjectOf(record);
   return state ? { ...record, fields: new Map(record.fields), native: copySObjectState(state, (v) => v) } : record;

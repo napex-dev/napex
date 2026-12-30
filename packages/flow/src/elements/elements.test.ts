@@ -1,7 +1,7 @@
 // One entry for each element the runner builds, over a fake host; the list of entries must be the list of elements.
 
 import { describe, expect, it } from 'vitest';
-import { ApexException, Decimal, decimal, setField, sobjectOf, string, type InvocableAction, type LoggedEmail, type Value } from '@napex/apex-model';
+import { ApexException, Decimal, decimal, ref, setField, sobjectOf, string, type ApexObject, type InvocableAction, type LoggedEmail, type Value } from '@napex/apex-model';
 import { assign, fakeFlows, flow, listValue, literal, read, record, recordStart, reference, sobjectNamed, startAt, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
 import * as elements from './index.ts';
 
@@ -53,6 +53,16 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     expect(fakeFlows([defaulted]).invoke({ vIn: string('a') })).toEqual({ vOut: 'start-a' });
     const unrecorded = flow('Unrecorded', `${variable('vIn', 'String', 'input')}${prefilled('Percent', 'isOutput')}${add('vOut')}`);
     expect(() => fakeFlows([unrecorded]).invoke()).toThrow('flow Unrecorded.vOut: the default value of a Percent variable');
+
+    const records = (name: string, use: 'input' | 'output', collection = false) => variable(name, 'SObject', use, collection).replace('</variables>', '<objectType>Widget__c</objectType></variables>');
+    const item = (target: string, operator: string, value: string) => `<assignmentItems><assignToReference>${target}</assignToReference><operator>${operator}</operator><value>${value}</value></assignmentItems>`;
+    const items = item('vRows', 'Add', reference('vOne')) + item('vOne.Name', 'Assign', literal('later')) + item('vRows', 'AddAtStart', reference('vOne')) + item('vRows', 'Add', reference('vNone'));
+    const gather = flow('Gather', `${records('vOne', 'input')}${records('vNone', 'input', true)}${records('vRows', 'output', true)}<assignments><name>Put</name>${items}</assignments>${startAt('Put')}`);
+    const gathered = (inputs: Record<string, Value>) => (fakeFlows([gather]).invoke(inputs).vRows as { native: { items: ({ v: ApexObject } | null)[] } }).native.items.map((row) => row && read(row.v, 'Name'));
+    expect(gathered({ vOne: ref(record(widget, { Name: 'first' })) })).toEqual(['later', 'first']);
+    expect(gathered({})).toEqual(['later', null]);
+    const none = flow('None', `${records('vNone', 'input', true)}${records('vRows', 'output', true)}<assignments><name>Put</name>${item('vRows', 'Add', reference('vNone'))}</assignments>${startAt('Put')}`);
+    expect((fakeFlows([none]).invoke().vRows as { native: { items: Value[] } }).native.items).toEqual([null]);
   },
 
   customErrors() {

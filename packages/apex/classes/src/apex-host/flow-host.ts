@@ -4,7 +4,7 @@ import { ApexException, NotImplementedError, nullPointer } from '@napex/apex-mod
 import { programOf } from '@napex/apex-model/host';
 import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
-import { rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
+import { countDml, rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
 import { logEmail, orgWideIdOf, save, type Verb } from '@napex/org/saving';
@@ -43,7 +43,7 @@ export const flowHost = (ctx: NativeContext) => ({
   renderEmailTemplate: (templateId: string, whoId: string | null, whatId: string | null) => programOf(ctx).renderEmailTemplate(templateId, whoId, whatId),
   logEmail: (mail: LoggedEmail) => logEmail(saveHost(ctx), mail),
   listOf: (object: string, rows: ApexObject[]) => orgRun(ctx).host.listOf(object, rows),
-  scalarList: (type: string, items: Value[]) => ctx.listOf(type, items),
+  typedList: (type: string, items: Value[]) => ctx.listOf(type, items),
   entriesOf: (map: Value) => entriesOf(ctx, map),
   textOf: (value: Value) => ctx.toString(value),
   equals: (a: Value, b: Value) => ctx.equals(a, b),
@@ -58,4 +58,5 @@ export const flowHost = (ctx: NativeContext) => ({
   },
   warn: (message: string) => ctx.warn(message),
   runningTest: () => ctx.runningTest(),
+  countDml: (rows: number) => countDml(orgRun(ctx), rows, ctx.loc),
 });

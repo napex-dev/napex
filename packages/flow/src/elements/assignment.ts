@@ -6,7 +6,7 @@ import type { Build, Element, Frame, Origin, Read } from '../running/compiled.ts
 import { compileCalculation } from '../resources/calculation.ts';
 import { withCopy } from '../resources/collections.ts';
 import { originOf } from '../resources/converted-text.ts';
-import { compileWrite, compileWrittenValue } from '../resources/references.ts';
+import { compileTextConstant, compileWrite, compileWrittenValue } from '../resources/references.ts';
 
 type Item = (fr: Frame) => void;
 
@@ -24,7 +24,10 @@ function compileItem(b: Build, element: string, operator: string, target: string
 export function compileAssignment(b: Build, el: FlowElement): Element {
   const items = childrenNamed(el.node, 'assignmentItems').map((item) => {
     const value = item.children.find((c) => c.name === 'value');
-    return compileItem(b, el.name, childText(item, 'operator') ?? '', childText(item, 'assignToReference') ?? '', compileWrittenValue(b, el.name, value), originOf(b, value));
+    const operator = childText(item, 'operator') ?? '';
+    const target = childText(item, 'assignToReference') ?? '';
+    const constant = operator === 'Assign' && target.includes('.') ? compileTextConstant(b, value) : undefined;
+    return compileItem(b, el.name, operator, target, constant ?? compileWrittenValue(b, el.name, value), originOf(b, value));
   });
   const next = b.link(el.node);
   return {

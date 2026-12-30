@@ -171,9 +171,35 @@ export function recordVariable(b: Build, name: string): string | undefined {
   return variable?.isCollection ? undefined : variable?.objectType;
 }
 
-function numberConstant(b: Build, lower: string): Value | undefined {
+function constantLiteral(b: Build, lower: string, dataType: string): XmlNode | undefined {
   const node = childrenNamed(b.def.node, 'constants').find((c) => childText(c, 'name')?.toLowerCase() === lower);
-  const held = node && childText(node, 'dataType') === 'Number' ? node.children.find((c) => c.name === 'value')?.children[0] : undefined;
+  return node && childText(node, 'dataType') === dataType ? node.children.find((c) => c.name === 'value')?.children[0] : undefined;
+}
+
+function textConstant(b: Build, node: XmlNode | undefined): string | undefined {
+  const lit = node?.children[0];
+  const held = lit?.name === 'elementReference' ? constantLiteral(b, lit.text.toLowerCase(), 'String') : undefined;
+  return held?.name === 'stringValue' ? held.text : undefined;
+}
+
+export const isEmptyConstant = (b: Build, node: XmlNode | undefined): boolean => textConstant(b, node) === '';
+
+export function compileTextConstant(b: Build, node: XmlNode | undefined): Read | undefined {
+  const text = textConstant(b, node);
+  if (text === undefined) return undefined;
+  const v = text === '' ? null : string(text);
+  return () => v;
+}
+
+export function compileActionInput(b: Build, element: string, node: XmlNode | undefined): Read {
+  const text = textConstant(b, node);
+  if (text === undefined) return compileValue(b, element, node);
+  const v = string(text);
+  return () => v;
+}
+
+function numberConstant(b: Build, lower: string): Value | undefined {
+  const held = constantLiteral(b, lower, 'Number');
   return held?.name === 'numberValue' ? literalNumber(held.text) : undefined;
 }
 

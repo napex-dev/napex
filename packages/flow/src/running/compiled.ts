@@ -17,7 +17,7 @@ export interface Frame {
   customErrors?: Map<string, RecordFlowError>;
 }
 
-export type Origin = { from: 'field' } | { from: 'literal' } | { from: 'variable' | 'formula'; dataType: string; scale: number | undefined };
+export type Origin = { from: 'field' } | { from: 'literal' } | { from: 'constant' } | { from: 'variable' | 'formula'; dataType: string; scale: number | undefined };
 
 export type Read = (fr: Frame) => Value;
 export type Write = (fr: Frame, v: Value, origin?: Origin) => void;

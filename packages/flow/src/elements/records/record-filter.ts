@@ -6,7 +6,7 @@ import type { Build, Frame, Read } from '../../running/compiled.ts';
 import type { RefusedQuery } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import type { Join } from '../../resources/conditions.ts';
-import { compileValue } from '../../resources/references.ts';
+import { compileTextConstant, compileValue } from '../../resources/references.ts';
 import { negatable, type Compared } from './compared.ts';
 import { LIST_AND_TEXT_FILTERS, asWritten, isRefused, type Refused, type Source } from './list-and-text-filters.ts';
 
@@ -34,7 +34,7 @@ export function compileFilters(b: Build, el: FlowElement): Filter[] {
     const value = f.children.find((c) => c.name === 'value');
     const operator = childText(f, 'operator') ?? '';
     const built = operator === 'IsNull' || Object.hasOwn(OPERATORS, operator) || Object.hasOwn(LIST_AND_TEXT_FILTERS, operator);
-    const read = built ? compileValue(b, el.name, value) : b.gap(el.name, `filter operator ${operator}`);
+    const read = built ? (compileTextConstant(b, value) ?? compileValue(b, el.name, value)) : b.gap(el.name, `filter operator ${operator}`);
     return { field: childText(f, 'field') ?? '', operator, read, source: sourceOf(b, value) };
   });
 }

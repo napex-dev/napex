@@ -6,7 +6,7 @@ import type { Build, Frame } from '../../running/compiled.ts';
 import { flowGap } from '../../running/gap.ts';
 import { originOf } from '../../resources/converted-text.ts';
 import { writeSavedField } from '../../resources/field-write.ts';
-import { compileValue, compileWrittenValue } from '../../resources/references.ts';
+import { compileTextConstant, compileValue, compileWrittenValue } from '../../resources/references.ts';
 
 const DATES = new Set(['dateValue', 'dateTimeValue']);
 const OF_ITS_OWN_TYPE = new Set(['stringValue', 'elementReference']);
@@ -18,7 +18,7 @@ export function compileAssignedFields(b: Build, el: FlowElement): AssignFields {
   const fields = childrenNamed(el.node, 'inputAssignments').map((a) => {
     const value = a.children.find((c) => c.name === 'value');
     const kind = value?.children[0]?.name;
-    const readText = compileWrittenValue(b, el.name, value);
+    const readText = compileTextConstant(b, value) ?? compileWrittenValue(b, el.name, value);
     return { field: childText(a, 'field') ?? '', kind, readText, read: kind && DATES.has(kind) ? compileValue(b, el.name, value) : readText, origin: originOf(b, value) };
   });
   return (fr, s) => {

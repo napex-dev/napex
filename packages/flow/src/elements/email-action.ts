@@ -4,7 +4,7 @@ import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } fr
 import { ApexException, type LoggedEmail, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Fault, Frame, Read, Step } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileValue } from '../resources/references.ts';
+import { compileActionInput, compileValue } from '../resources/references.ts';
 
 const SEND_INPUTS = new Set([
   'emailAddresses',
@@ -35,10 +35,10 @@ function compileInput(b: Build, element: string, p: XmlNode): Input {
   const value = p.children.find((c) => c.name === 'value');
   const parts = (value?.children ?? []).filter((c) => c.name !== 'inputConfiguratorMode');
   if (parts.length && parts.every((c) => c.name === 'collectionElements')) {
-    const reads = parts.map((c) => compileValue(b, element, { ...c, name: 'value' }));
+    const reads = parts.map((c) => compileActionInput(b, element, { ...c, name: 'value' }));
     return { name, read: () => null, list: (fr) => reads.map((r) => r(fr)) };
   }
-  return { name, read: compileValue(b, element, value && { ...value, children: parts }) };
+  return { name, read: compileActionInput(b, element, value && { ...value, children: parts }) };
 }
 
 const threadingOff = (fr: Frame, i: Input): boolean => {

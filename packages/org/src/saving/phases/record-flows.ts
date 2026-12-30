@@ -28,6 +28,7 @@ export const beforeSaveFlows: Phase = (at) => {
       object: at.describe,
       phase: 'before',
       event: running.event,
+      ...(at.writesOneTwice && { writesOneTwice: true }),
       flows: running.flows.map((f) => f.name),
       rows: rows.map((r) => ({ record: (r.kind === 'delete' ? r.outgoing : r.incoming)!, ...(r.kind === 'update' && { prior: r.outgoing! }) })),
     }));
@@ -55,6 +56,7 @@ export const afterSaveFlows: Phase = (at) => {
     object: at.describe,
     phase: 'after',
     event: running.event,
+    ...(at.writesOneTwice && { writesOneTwice: true }),
     flows: running.flows.map((f) => f.name),
     rows: rows.map((r) => ({ record: storedNow(at, r), ...(r.kind === 'update' && { prior: r.outgoing! }) })),
   }));

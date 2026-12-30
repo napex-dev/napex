@@ -120,6 +120,21 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const query = fakeFlows([triggering(filtered, 'Put')], found([matched]));
     query.save([record(widget)]);
     expect(query.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Tag__c'))])).toEqual([['update', ['set']]]);
+
+    const reference = (name: string, referenceTo: string, relationshipName: string) => ({ ...widget.fields[1]!, name, type: 'reference', referenceTo: [referenceTo], relationshipName });
+    const boxed = { ...widget, fields: [...widget.fields, reference('Box__c', 'Box__c', 'Box__r')] } as typeof widget;
+    const box = sobjectNamed('Box__c', ['Tag__c'], { childRelationships: [{ childSObject: 'Widget__c', field: 'Box__c', relationshipName: 'Widgets__r' }] });
+    const related = (input: string, rows: ReturnType<typeof record>[], started: ReturnType<typeof record>[], object: typeof widget) => {
+      const body = `<recordUpdates><name>Put</name><inputReference>${input}</inputReference><inputAssignments><field>Tag__c</field><value><elementReference>$Record.Name</elementReference></value></inputAssignments></recordUpdates>`;
+      const flows = fakeFlows([triggering(body, 'Put')], found(rows), [boxed, box]);
+      flows.save(started, { object });
+      return flows.saved.map((s) => s.rows.map((r) => read(r, 'Tag__c')));
+    };
+    const boxes = [record(box, { Id: 'b1' })];
+    const inBox = (name: string) => record(boxed, { Name: name, Box__c: 'b1' });
+    expect(related('$Record.Box__r', boxes, [inBox('a'), inBox('b'), inBox('a')], boxed)).toEqual([['a', 'b']]);
+    expect(related('$Record.Box__r', boxes, [record(boxed, { Name: 'none' })], boxed)).toEqual([]);
+    expect(related('$Record.Widgets__r', [record(boxed, { Id: 'w1' }), record(boxed, { Id: 'w2' })], [record(box, { Id: 'b1', Name: 'n' })], box)).toEqual([['n', 'n']]);
   },
 
   subflows() {
@@ -156,7 +171,7 @@ describe('an element the runner cannot run', () => {
     ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
     ['Send Email that logs an email from the default workflow user', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('senderType', literal('DefaultWorkflowUser')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs an email from another sender'],
     ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
-    ['a loop that names its own variable for the item', stops(flow('Outer', `<loops><name>Each</name><assignNextValueToReference>vItem</assignNextValueToReference></loops>${startAt('Each')}`)), 'flow Outer.Each: Loop with assignNextValueToReference'],
+    ['a loop that names its own variable for the item', stops(flow('Outer', `<loops><name>Each</name><assignNextValueToReference>vItem</assignNextValueToReference></loops>${startAt('Each')}`)), 'flow Outer.Each: Loop with assignNextValueToReference of anything but a record variable'],
     ['a subflow that is not in the source', stops(flow('Outer', `<subflows><name>Call</name><flowName>Gone</flowName></subflows>${startAt('Call')}`)), 'flow Outer.Call: subflow Gone is not in the source'],
     ['a screen flow as a subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Screen</flowName></subflows>${startAt('Call')}`), [flow('Screen', '', 'Flow')]), 'subflow Screen of the process type Flow, which the org does not deploy'],
     ['a record-triggered subflow', stops(flow('Outer', `<subflows><name>Call</name><flowName>Rec</flowName></subflows>${startAt('Call')}`), [flow('Rec', recordStart('x'))]), 'subflow Rec is a RecordAfterSave flow, which the org does not deploy'],
@@ -181,6 +196,50 @@ describe('an element the runner cannot run', () => {
     const emailAlerts = [{ name: 'Mail', template: 'unfiled$public/Gone', templateInSource: false }];
     const flows = fakeFlows([flow('Mails', call('emailAlert', 'Widget__c.Mail', '') + startAt('Call'))], {}, [sobjectNamed('Widget__c', [], { emailAlerts })]);
     expect(() => flows.invoke()).toThrow("email template unfiled$public/Gone of email alert Widget__c.Mail is not in the project's source");
+  });
+});
+
+describe('a custom notification', () => {
+  const type = '0ML000000000001GAA';
+  const me = '005000000000001AAA';
+  const vars = `${variable('vType', 'String', 'input')}${variable('vTo', 'String', 'input', true)}${variable('vTarget', 'String', 'input')}${variable('vBody', 'String', 'input')}${out}${variable('vMsg', 'String', 'output')}`;
+  const inputs = input('customNotifTypeId', reference('vType')) + input('recipientIds', reference('vTo')) + input('title', literal('t')) + input('body', reference('vBody')) + input('targetId', reference('vTarget'));
+  const notify = (extra = '') => flow('Notifies', `${vars}${call('customNotificationAction', 'customNotificationAction', inputs + extra + to('Caught', 'faultConnector'), 'Put')}${assign('Put', 'vOut', literal('after'))}${assign('Caught', 'vMsg', reference('$Flow.FaultMessage'))}${startAt('Call')}`);
+  const stored: Record<string, string[]> = { CustomNotificationType: [type], User: [me] };
+  const run = (given: Record<string, Value> = {}, held = stored) =>
+    fakeFlows([notify()], { idsOf: (object) => held[object] ?? [] }, [sobjectNamed('Account', [], { keyPrefix: '001' }), sobjectNamed('User', [], { keyPrefix: '005' })]).invoke({ vType: string(type), vTo: listValue([string(me)]), vTarget: string('001000000000001AAA'), vBody: string('b'), ...given });
+  const failed = (message: string) => ({ vOut: null, vMsg: `${message}\n` });
+
+  it('sends nothing, and the flow goes on', () => {
+    expect(run()).toEqual({ vOut: 'after', vMsg: null });
+  });
+
+  it.each<[string, Record<string, Value>, string]>([
+    ['no type', { vType: null }, 'Missing required input parameter: customNotifTypeId'],
+    ['a blank body', { vBody: string(' ') }, 'Missing required input parameter: body'],
+    ['a wrong recipient and a wrong target', { vTo: listValue([string('nobody')]), vTarget: string('nope') }, 'Invalid parameter value for: recipientIds'],
+    ['a type the org does not hold', { vType: string('0ML000000000001AAA') }, 'Invalid parameter value for: customNotifTypeId'],
+    ['no recipients', { vTo: null }, 'Missing required input parameter: recipientIds'],
+    ['an empty collection', { vTo: listValue([]) }, 'Missing parameter: recipientIds'],
+    ['one recipient that is no user', { vTo: listValue([string(me), string('nobody')]) }, 'Invalid parameter value for: recipientIds'],
+    ['an account', { vTo: listValue([string('001000000000001AAA')]) }, 'Enable Account Team Selling to send notifications to account team'],
+    ['a target that is no Id', { vTarget: string('nope') }, 'Invalid parameter value for: targetId'],
+    ['no target', { vTarget: null }, "You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action."],
+  ])('hands the fault path the org message for %s', (_, given, message) => {
+    expect(run(given)).toEqual(failed(message));
+  });
+
+  it('is a gap for two wrong inputs whose order is not recorded', () => {
+    expect(() => run({ vType: string('x'), vTarget: null })).toThrow('flow Notifies.Call: a custom notification with a wrong type beside another wrong input');
+  });
+
+  it('is a gap where the run holds no notification type to know the constant by', () => {
+    expect(() => run({}, { User: [me] })).toThrow(`flow Notifies.Call: the notification type ${type}, of which the project's data holds none`);
+  });
+
+  it('is a gap for an input it does not take', () => {
+    const flows = fakeFlows([notify(input('targetPageRef', literal('{}')))]);
+    expect(() => flows.invoke()).toThrow('flow Notifies.Call: Send Custom Notification with the input targetPageRef');
   });
 });
 

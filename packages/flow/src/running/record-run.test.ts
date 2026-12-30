@@ -47,6 +47,21 @@ describe('flows without a trigger order', () => {
   });
 });
 
+describe('one statement that writes one record twice', () => {
+  const gated = `<filterLogic>and</filterLogic><filters><field>Name</field><operator>EqualTo</operator><value>${literal('mine')}</value></filters>`;
+  const twice = (name: string) => [record(widget, { Id: 'a01', Name: name }), record(widget, { Id: 'a01', Name: name })];
+  const flows = fakeFlows([flow('Sees', assign('Put', '$Record.Tag__c', literal('ran')) + recordStart('Put', 'RecordAfterSave', gated))]);
+
+  it('is a gap where a record-triggered flow starts for it', () => {
+    expect(() => flows.save(twice('mine'), { event: 'update', writesOneTwice: true })).toThrow('flow Sees: a statement that writes one record twice');
+  });
+
+  it('runs where none does, and for a statement that writes each record one way', () => {
+    expect(flows.save(twice('other'), { event: 'update', writesOneTwice: true })).toEqual([]);
+    expect(flows.save(twice('mine'), { event: 'update' })).toEqual([]);
+  });
+});
+
 describe('entry conditions', () => {
   it('do not reach a comparison not built when one before it already fails', () => {
     const filters = `<filterLogic>and</filterLogic><filters><field>Name</field><operator>EqualTo</operator><value>${literal('other')}</value></filters><filters><field>Tag__c</field><operator>IsEmpty</operator><value>${literal('x')}</value></filters>`;

@@ -1,86 +1,196 @@
 {
   "open": {
-    "Account/there": "gap",
-    "Account/emptyLookup": "gap",
-    "Account/samePerent": "gap",
-    "ReportsTo/there": "gap",
-    "ReportsTo/emptyLookup": "gap",
-    "ReportsTo/samePerent": "gap",
+    "Master_values/backAndForth": "gap",
+    "Master_seen/backAndForth": "gap",
+    "Case_contact/there": "gap",
     "Account_caught/there": "gap",
     "Account_caught/emptyLookup": "gap",
     "Account_caught/samePerent": "gap",
     "ReportsTo_caught/there": "gap",
     "ReportsTo_caught/emptyLookup": "gap",
-    "ReportsTo_caught/samePerent": "gap",
-    "Account_Text/there": "gap",
-    "Account_Text/emptySource": "gap",
-    "Account_Text/emptyLookup": "gap",
-    "Account_Text/samePerent": "gap",
-    "Account_Text/twoParents": "gap",
-    "Account_Formula/there": "gap",
-    "Account_Formula/emptySource": "gap",
-    "Account_Formula/emptyLookup": "gap",
-    "Account_Formula/samePerent": "gap",
-    "Account_Formula/twoParents": "gap",
-    "Account_ParentField/there": "gap",
-    "Account_ParentField/emptySource": "gap",
-    "Account_ParentField/emptyLookup": "gap",
-    "Account_ParentField/samePerent": "gap",
-    "Account_ParentField/twoParents": "gap",
-    "Account_Department/there": "gap",
-    "Account_Department/emptySource": "gap",
-    "Account_Department/emptyLookup": "gap",
-    "Account_Department/samePerent": "gap",
-    "Account_Department/twoParents": "gap",
-    "Account_Empty/there": "gap",
-    "Account_Empty/emptySource": "gap",
-    "Account_Empty/emptyLookup": "gap",
-    "Account_Empty/samePerent": "gap",
-    "Account_Empty/twoParents": "gap",
-    "Account_NoValue/there": "gap",
-    "Account_NoValue/emptySource": "gap",
-    "Account_NoValue/emptyLookup": "gap",
-    "Account_NoValue/samePerent": "gap",
-    "Account_NoValue/twoParents": "gap",
-    "ReportsTo_Text/there": "gap",
-    "ReportsTo_Text/emptySource": "gap",
-    "ReportsTo_Text/emptyLookup": "gap",
-    "ReportsTo_Text/samePerent": "gap",
-    "ReportsTo_Text/twoParents": "gap",
-    "ReportsTo_Formula/there": "gap",
-    "ReportsTo_Formula/emptySource": "gap",
-    "ReportsTo_Formula/emptyLookup": "gap",
-    "ReportsTo_Formula/samePerent": "gap",
-    "ReportsTo_Formula/twoParents": "gap",
-    "ReportsTo_ParentField/there": "gap",
-    "ReportsTo_ParentField/emptySource": "gap",
-    "ReportsTo_ParentField/emptyLookup": "gap",
-    "ReportsTo_ParentField/samePerent": "gap",
-    "ReportsTo_ParentField/twoParents": "gap",
-    "ReportsTo_Department/there": "gap",
-    "ReportsTo_Department/emptySource": "gap",
-    "ReportsTo_Department/emptyLookup": "gap",
-    "ReportsTo_Department/samePerent": "gap",
-    "ReportsTo_Department/twoParents": "gap",
-    "ReportsTo_Empty/there": "gap",
-    "ReportsTo_Empty/emptySource": "gap",
-    "ReportsTo_Empty/emptyLookup": "gap",
-    "ReportsTo_Empty/samePerent": "gap",
-    "ReportsTo_Empty/twoParents": "gap",
-    "ReportsTo_NoValue/there": "gap",
-    "ReportsTo_NoValue/emptySource": "gap",
-    "ReportsTo_NoValue/emptyLookup": "gap",
-    "ReportsTo_NoValue/samePerent": "gap",
-    "ReportsTo_NoValue/twoParents": "gap",
-    "Account_Number/there": "gap",
-    "Account_Number/emptySource": "gap",
-    "Account_Number/emptyLookup": "gap",
-    "Account_Number/samePerent": "gap",
-    "Account_Number/twoParents": "gap",
-    "Updated_contact/moved": "gap",
-    "Updated_contact/cleared": "gap"
+    "ReportsTo_caught/samePerent": "gap"
   },
   "answers": {
+    "Kids_Field/none": {
+      "key": "085d1b9d946fe7fe",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 2, queries 1, query rows 0\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Field/several": {
+      "key": "791bb4e903c49d1c",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 3\nhq f1 hq one 1.00\nhq f2 hq one 1.00\nhq f3 hq one 1.00\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Field/two": {
+      "key": "067df5bf9d1e9b6c",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 8, queries 1, query rows 4\nhq f1 hq one 1.00\nhq f2 hq one 1.00\nhq f3 hq one 1.00\nhq f4 hq two 2.00\nhq f5 old null"
+    },
+    "Kids_Field/oneWithout": {
+      "key": "e7d22e8978a28251",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 1\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 hq two 2.00\nhq f5 old null"
+    },
+    "Kids_Field/held": {
+      "key": "7b25e8e809c17cef",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 6, rows 10, queries 2, query rows 6\nhq f1 hq one 1.00\nhq f2 hq one 1.00\nhq f3 hq one 1.00\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Text/none": {
+      "key": "64a5e8c16128f824",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 2, queries 1, query rows 0\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Text/several": {
+      "key": "37f14abd562b6624",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 3\nhq f1 go null\nhq f2 go null\nhq f3 go null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Text/two": {
+      "key": "ee8ea2dfea541b0d",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 8, queries 1, query rows 4\nhq f1 go null\nhq f2 go null\nhq f3 go null\nhq f4 go null\nhq f5 old null"
+    },
+    "Kids_Text/oneWithout": {
+      "key": "a637566f6ad1ee1c",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 1\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 go null\nhq f5 old null"
+    },
+    "Kids_Text/held": {
+      "key": "c47e6349c815b514",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 6, rows 10, queries 2, query rows 6\nhq f1 go null\nhq f2 go null\nhq f3 go null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Formula/none": {
+      "key": "41a660c01a082a96",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 2, queries 1, query rows 0\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Formula/several": {
+      "key": "bd18d22b8ddb7585",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 3\nhq f1 hq one! null\nhq f2 hq one! null\nhq f3 hq one! null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Formula/two": {
+      "key": "01a804a35ee484d4",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 8, queries 1, query rows 4\nhq f1 hq one! null\nhq f2 hq one! null\nhq f3 hq one! null\nhq f4 hq two! null\nhq f5 old null"
+    },
+    "Kids_Formula/oneWithout": {
+      "key": "199b93314fa6e415",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 1\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 hq two! null\nhq f5 old null"
+    },
+    "Kids_Formula/held": {
+      "key": "0a3c755f4cbecddf",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 6, rows 10, queries 2, query rows 6\nhq f1 hq one! null\nhq f2 hq one! null\nhq f3 hq one! null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Empty/none": {
+      "key": "2ef14c33e6cebf79",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 2, queries 1, query rows 0\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Empty/several": {
+      "key": "85298e72bd76df2a",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 3\nhq f1 null null\nhq f2 null null\nhq f3 null null\nhq f4 old null\nhq f5 old null"
+    },
+    "Kids_Empty/two": {
+      "key": "bcaef2c3f2ec6ad1",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 8, queries 1, query rows 4\nhq f1 null null\nhq f2 null null\nhq f3 null null\nhq f4 null null\nhq f5 old null"
+    },
+    "Kids_Empty/oneWithout": {
+      "key": "3efd2610dc265c2f",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 1, query rows 1\nhq f1 old null\nhq f2 null null\nhq f3 go null\nhq f4 null null\nhq f5 old null"
+    },
+    "Kids_Empty/held": {
+      "key": "98781cc85e95c081",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 6, rows 10, queries 2, query rows 6\nhq f1 null null\nhq f2 null null\nhq f3 null null\nhq f4 old null\nhq f5 old null"
+    },
+    "Contacts/none": {
+      "key": "b2477c59305b636d",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 1, rows 1, queries 1, query rows 0\nhq c1 old\nhq c2 null\nhq c3 null\nhq c4 null"
+    },
+    "Contacts/several": {
+      "key": "24c31e8cadcd49dc",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 3, queries 1, query rows 2\nhq c1 first\nhq c2 first\nhq c3 null\nhq c4 null"
+    },
+    "Contacts/two": {
+      "key": "c2e910c38f1ec1a4",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 6, queries 1, query rows 3\nhq c1 first\nhq c2 first\nhq c3 second\nhq c4 null"
+    },
+    "Contacts_created/create": {
+      "key": "9e23c72e39584c1c",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 1, rows 1, queries 1, query rows 0"
+    },
+    "Contacts_then/several": {
+      "key": "72b1d3111cf5600a",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 3, rows 5, queries 2, query rows 4\nhq c1 first second\nhq c2 first second\nhq c3 null null\nhq c4 null null"
+    },
+    "Master_values/one": {
+      "key": "453746eacd468c18",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 4, rows 4, queries 1, query rows 1\nhq o old null\nhq p old 7"
+    },
+    "Master_values/backAndForth": {
+      "key": "1d8aa1f9a10c6503",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 4, rows 7, queries 1, query rows 1\nhq o old null\nhq p old 9"
+    },
+    "Master_values/equalApart": {
+      "key": "0477b9fcc652a07c",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 4, rows 10, queries 1, query rows 2\nhq o old 9\nhq p old 7"
+    },
+    "Master_unchanged/one": {
+      "key": "49c16e9f6e8b9ef1",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: STRING_TOO_LONG, Kind: data value too large: Hq_177_Master_unchanged (max length=20): [Kind__c] [STRING_TOO_LONG (Kind__c)]"
+    },
+    "Master_unchanged/backAndForth": {
+      "key": "7376d9caed0ec6f9",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: STRING_TOO_LONG, Kind: data value too large: Hq_177_Master_unchanged (max length=20): [Kind__c] [STRING_TOO_LONG (Kind__c)]"
+    },
+    "Master_unchanged/equalApart": {
+      "key": "1b6f98e9399ac5c1",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: STRING_TOO_LONG, Kind: data value too large: Hq_177_Master_unchanged (max length=20): [Kind__c] [STRING_TOO_LONG (Kind__c)]"
+    },
+    "Master_seen/backAndForth": {
+      "key": "5f8d45534609dc76",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 4, rows 7, queries 1, query rows 1\nhq o old null\nhq p old 9\nseen 7 from null\nseen 9 from 7\nseen 9 from 9"
+    },
+    "Read_back/there": {
+      "key": "182c63083da218e6",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "new old new"
+    },
+    "Read_after/there": {
+      "key": "8c4b4e44ca7b9485",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "new null new"
+    },
+    "Case_contact/there": {
+      "key": "4dcaed9699e0d85d",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 2, rows 2, queries 1, query rows 1\n2026-03-10 00:00:00 true hq who"
+    },
+    "Case_contact/empty": {
+      "key": "710530fab2fcc16f",
+      "asked": "2026-12-30T20:42:26.164Z",
+      "said": "dml 1, rows 1, queries 0, query rows 0"
+    },
     "Account/there": {
       "key": "8b4d337ed2bc04e4",
       "asked": "2026-12-30T17:39:28.728Z",

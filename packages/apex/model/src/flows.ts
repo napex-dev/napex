@@ -32,6 +32,7 @@ export interface RecordFlowRun {
   event: 'insert' | 'update' | 'delete';
   flows: readonly string[];
   rows: readonly RecordFlowRow[];
+  writesOneTwice?: true;
 }
 
 export interface EventFlowRun {

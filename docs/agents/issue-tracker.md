@@ -1,6 +1,6 @@
 # Issue tracker
 
-Issues and specs are GitHub issues in napex-dev/napex. Use `gh`: `gh issue view <number> --comments` fetches a ticket.
+Issues and specs are GitHub issues in napex-dev/napex. `gh issue view <number> --comments` fetches a ticket.
 
 ## Rules for an issue
 

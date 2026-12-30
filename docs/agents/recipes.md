@@ -2,11 +2,11 @@
 
 ## Every change
 
-1. **Record.** Write the [cases](recipes/cases.md) and record them in one run: `npm run -s napex -- conformance record <filter>...`, where a filter is a part of the case path. `npm run -s napex -- docs <Class.member | topic>` helps you see what to ask. What cannot be recorded raises a [Gap](#gaps).
-2. **Red.** `npm run -s napex -- conformance check <filter>` lists the cases that differ. Build one, then open the next.
-3. **Green.** The same check passes, and so does `npx vitest run <path>`. Take each case that now passes off `packages/conformance/known-gaps.json`.
+A compile rule goes by the skill `hunt`, and a flow by [flow.md](recipes/flow.md). Anything else:
 
-A compile rule goes by the skill `hunt`, and a flow by [flow.md](recipes/flow.md).
+1. **Record.** Write the [cases](recipes/cases.md), then `npm run -s napex -- conformance record <filter>...`, all in one run. `npm run -s napex -- docs <Class.member | topic>` shows what there is to ask. Done when every value, error, null and order the change depends on has a recording or a [Gap](#gaps).
+2. **Red.** `npm run -s napex -- conformance check <filter>` lists the cases that differ. Build one, then open the next.
+3. **Green.** Done when that check passes, and each case that now passes is off `packages/conformance/known-gaps.json`.
 
 ## The recipe for your change
 

@@ -1,4 +1,4 @@
-// Flow runner: the fields a Create or Update Records element assigns (`inputAssignments`), each with the reader of its value and where that value comes from. A number, a checkbox or a date written in the element for a text field leaves the field empty, but is written as text to the record a before-save flow runs for (flow questions Q_Create, Q_Update and Q_Before of #183).
+// Flow runner: the fields a Create or Update Records element assigns (`inputAssignments`), each with the reader of its value and where that value comes from. A number, a checkbox or a date written in the element for a text field or a lookup leaves the field empty, but is written as text to the record a before-save flow runs for (flow questions Q_Create, Q_Update and Q_Before of #183).
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
 import { fieldApexType, findField, sobjectOf, type SObjectState } from '@napex/apex-model';
@@ -26,7 +26,9 @@ export function compileAssignedFields(b: Build, el: FlowElement): AssignFields {
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, el.name, `field ${field} of ${s.describe.name}`);
       const at = { frame: fr, element: el.name, origin };
-      const converts = kind !== undefined && !OF_ITS_OWN_TYPE.has(kind) && fieldApexType(f) === 'String';
+      const lookup = f.type === 'reference';
+      const converts = kind !== undefined && !OF_ITS_OWN_TYPE.has(kind) && (lookup || fieldApexType(f) === 'String');
+      if (converts && lookup && !updatesTriggering && el.kind !== 'recordCreates') throw flowGap(fr, el.name, `${kind} for the lookup ${f.name} in Update Records`);
       if (!converts) writeSavedField(at, s, f, read(fr));
       else if (!updatesTriggering) writeSavedField(at, s, f, null);
       else if (fr.record && sobjectOf(fr.record) === s) writeSavedField(at, s, f, readText(fr));

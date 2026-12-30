@@ -12,23 +12,11 @@
     "Filter_bare/oneFails": "gap",
     "Logic_bare/one": "gap",
     "Logic_bare/both": "gap",
-    "Record_AfterSave/insert": "gap",
-    "Own_bare/insertOne": "gap",
-    "Own_bare/insertSeveral": "gap",
-    "Own_bare/updateOne": "gap",
-    "Own_bare/updateSeveral": "gap",
-    "Own_bare/updateAfterwards": "gap",
-    "Held_bare/free": "gap",
-    "Held_bare/held": "gap",
-    "Held_bare/oneHeld": "gap",
-    "Own_caught/insertOne": "gap",
-    "Own_caught/insertSeveral": "gap",
-    "Own_caught/updateOne": "gap",
-    "Own_caught/updateSeveral": "gap",
-    "Own_caught/updateAfterwards": "gap",
-    "Held_caught/free": "gap",
-    "Held_caught/held": "gap",
-    "Held_caught/oneHeld": "gap"
+    "Held_bare/held": "differs",
+    "Held_bare/oneHeld": "differs",
+    "Held_caught/held": "differs",
+    "Held_caught/oneHeld": "differs",
+    "Prove_lead/upserted": "gap"
   },
   "answers": {
     "Filter_caught/two": {
@@ -185,6 +173,56 @@
       "key": "767726930c63a3df",
       "asked": "2026-12-30T20:29:05.998Z",
       "said": "true ()\ntrue ()\nhq fault null The flow tried to delete these records: 0019X00002dBxHpQAK. This error occurred: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq2 Hq_194_Held_caught null"
+    },
+    "Prove_lead/several": {
+      "key": "c696bdb227484b18",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "dml 2, rows 5\nhas Id true\nhas Id true\nhas Id true\ndeleted true null\ndeleted true null\ndeleted false null\nleft 1"
+    },
+    "Prove_lead/again": {
+      "key": "4a4c34999c8977b5",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "threw System.DmlException: Delete failed. First exception on row 0 with id 00Q9O00000qnkS0UAI; first error: ENTITY_IS_DELETED, entity is deleted: [] [ENTITY_IS_DELETED ()]"
+    },
+    "Prove_lead/upserted": {
+      "key": "c3d59f42b2cf819e",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "threw System.DmlException: Upsert failed. First exception on row 0 with id 00Q9O00000qnkS1UAI; first error: ENTITY_IS_DELETED, entity is deleted: [] [ENTITY_IS_DELETED ()]"
+    },
+    "Prove_task/updated": {
+      "key": "e68352b6f1176317",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "dml 2, rows 4\ndeleted true\ndeleted true\nleft 0"
+    },
+    "Prove_reads/one": {
+      "key": "6c13f2ed7c0ea4b0",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "dml 3, rows 3\nhq log hq opp null"
+    },
+    "Prove_thenUpdate/one": {
+      "key": "fbef66c5492a7b3f",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "hq log null The flow tried to update these records: null. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\ndeleted true null"
+    },
+    "Prove_twice/one": {
+      "key": "dee4c915701e05a5",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "hq log null The flow tried to delete these records: 0069O00000tpGFzQAM. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\ndeleted true null"
+    },
+    "Prove_heldContact/partial": {
+      "key": "2e7e62bbe018ac48",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "true\nfalse\ntrue\ndml 2, rows 5\nthrew System.NullPointerException: Attempt to de-reference a null object"
+    },
+    "Prove_heldContactBare/all": {
+      "key": "e49dcb9d2f6a1181",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "1 1 DELETE_FAILED We can't save this record because the “Hq 194 Prove heldContactBare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to delete records: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: N\n. You can look up ExceptionCode values in the SOAP API Developer Guide.\nhq1 deleted false null\nhq2 deleted false null\nhq3 deleted false null"
+    },
+    "Prove_cascade/children": {
+      "key": "6da14a380a8ca428",
+      "asked": "2026-12-30T21:43:45.062Z",
+      "said": "dml 2, rows 2\nhq1 deleted true null\nhq2 deleted true null"
     }
   }
 }

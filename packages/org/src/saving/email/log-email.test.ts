@@ -51,4 +51,14 @@ describe('logEmail', () => {
     expect(logEmail(host, mail({ addresses: [], recipientId: 'abc' }))).toEqual({ code: 'MALFORMED_ID', text: 'bad id abc\n' });
     expect(logEmail(host, mail({ relatedId: 'abc' }))).toEqual({ code: 'MALFORMED_ID', text: 'bad id abc\n' });
   });
+
+  it('refuses a CC address that is none', () => {
+    const { host } = fakeHost([]);
+    expect(logEmail(host, mail({ cc: 'nope' }))).toEqual({ text: 'Email address is invalid: nope\n' });
+  });
+
+  it('stops at several CC addresses, whose order the org does not keep', () => {
+    const { host } = fakeHost([]);
+    expect(() => logEmail(host, mail({ cc: 'a@example.com,b@example.com' }))).toThrow('several CC or BCC addresses');
+  });
 });

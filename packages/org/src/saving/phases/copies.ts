@@ -19,7 +19,7 @@ function makeCopies(at: Attempt, rows: AttemptRow[]): void {
     const idSlot = row.kind === 'update' && row.id && row.incoming ? sobject(row.incoming).fields.get('id') : undefined;
     if (idSlot) idSlot.value = string(row.id!);
     if (row.incoming) {
-      trimText(d, row.incoming);
+      trimText(d, row.incoming, row.kind === 'insert' && !!at.ofFlow);
       canonicalPicklists(d, row.incoming, store.records, (name) => at.host.sobject(name));
     }
   }

@@ -14,7 +14,7 @@ import type { Attempt, AttemptRow, Phase, RowError } from '../order-of-execution
 function refusalOf(at: Attempt, row: AttemptRow): RowError | null {
   const id = row.id;
   if (isPlatformEvent(at.describe)) return id && at.entry !== 'eventBus' ? { code: 'INVALID_FIELD_FOR_INSERT_UPDATE', message: "The event can't be published because it contains an ID value.", fields: [] } : null;
-  if (row.kind === 'insert') return id ? { code: 'INVALID_FIELD_FOR_INSERT_UPDATE', message: 'cannot specify Id in an insert call', fields: ['Id'] } : recordTypeRefusal(at.describe, row.record, (d) => accessView(at.host.run, at.host.caller).recordTypes(d)) ?? restrictedPicklistRefusal(at.describe, row.record, (name) => at.host.sobject(name));
+  if (row.kind === 'insert') return id ? { code: 'INVALID_FIELD_FOR_INSERT_UPDATE', message: 'cannot specify Id in an insert call', fields: ['Id'] } : recordTypeRefusal(at.describe, row.record, (d) => accessView(at.host.run, at.host.caller).recordTypes(d), at.ofFlow) ?? restrictedPicklistRefusal(at.describe, row.record, (name) => at.host.sobject(name));
   if (!id) return { code: 'MISSING_ARGUMENT', message: `Id not specified in an ${row.kind} call`, fields: [] };
   const { name, keyPrefix } = sobject(row.record).describe;
   if (row.kind === 'update' && keyPrefix && !id.startsWith(keyPrefix)) {

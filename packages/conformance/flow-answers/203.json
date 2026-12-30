@@ -1,23 +1,11 @@
 {
   "open": {
-    "ccRecipientAddressList_text_1/right": "gap",
-    "ccRecipientAddressList_text_1/wrong": "gap",
-    "ccRecipientAddressList_text_1/nothing": "gap",
-    "ccRecipientAddressList_text_3/right": "gap",
-    "ccRecipientAddressList_text_3/wrong": "gap",
-    "ccRecipientAddressList_text_3/nothing": "gap",
     "ccRecipientAddressCollection_list_1/right": "gap",
     "ccRecipientAddressCollection_list_1/wrong": "gap",
     "ccRecipientAddressCollection_list_1/nothing": "gap",
     "ccRecipientAddressCollection_list_3/right": "gap",
     "ccRecipientAddressCollection_list_3/wrong": "gap",
     "ccRecipientAddressCollection_list_3/nothing": "gap",
-    "bccRecipientAddressList_text_1/right": "gap",
-    "bccRecipientAddressList_text_1/wrong": "gap",
-    "bccRecipientAddressList_text_1/nothing": "gap",
-    "bccRecipientAddressList_text_3/right": "gap",
-    "bccRecipientAddressList_text_3/wrong": "gap",
-    "bccRecipientAddressList_text_3/nothing": "gap",
     "bccRecipientAddressCollection_list_1/right": "gap",
     "bccRecipientAddressCollection_list_1/wrong": "gap",
     "bccRecipientAddressCollection_list_1/nothing": "gap",
@@ -30,20 +18,10 @@
     "emailAddressesArray_list_3/right": "gap",
     "emailAddressesArray_list_3/wrong": "gap",
     "emailAddressesArray_list_3/nothing": "gap",
-    "useLineBreaks_yes_1/right": "gap",
-    "useLineBreaks_yes_1/wrong": "gap",
-    "useLineBreaks_yes_1/nothing": "gap",
-    "useLineBreaks_yes_3/right": "gap",
-    "useLineBreaks_yes_3/wrong": "gap",
-    "useLineBreaks_yes_3/nothing": "gap",
     "addThreadingTokenToBody_yes_1/right": "gap",
     "addThreadingTokenToBody_yes_3/right": "gap",
     "addThreadingTokenToSubject_yes_1/right": "gap",
-    "addThreadingTokenToSubject_yes_1/wrong": "gap",
-    "addThreadingTokenToSubject_yes_1/nothing": "gap",
     "addThreadingTokenToSubject_yes_3/right": "gap",
-    "addThreadingTokenToSubject_yes_3/wrong": "gap",
-    "addThreadingTokenToSubject_yes_3/nothing": "gap",
     "senderType_text_1/wrong": "gap",
     "senderType_text_1/nothing": "gap",
     "senderType_text_3/wrong": "gap",
@@ -66,91 +44,32 @@
     "replyToEmail_text_3/right": "gap",
     "replyToEmail_text_3/wrong": "gap",
     "replyToEmail_text_3/nothing": "gap",
-    "ccRecipientAddressList_bare_1/run": "gap",
     "ccRecipientAddressCollection_bare_1/run": "gap",
-    "bccRecipientAddressList_bare_1/run": "gap",
     "bccRecipientAddressCollection_bare_1/run": "gap",
-    "addThreadingTokenToSubject_bare_1/run": "gap",
-    "useLineBreaks_bare_1/run": "gap",
-    "all_bare_1/run": "gap",
-    "cc_and_bcc_1/right": "gap",
-    "cc_and_bcc_1/emptyText": "gap",
-    "cc_and_bcc_1/semicolons": "gap",
-    "cc_and_bcc_1/spaced": "gap",
-    "cc_and_bcc_1/sixteen": "gap",
-    "lines_1/on": "gap",
-    "lines_1/off": "gap",
-    "ccRecipientAddressList_bare_3/run": "gap",
     "ccRecipientAddressCollection_bare_3/run": "gap",
-    "bccRecipientAddressList_bare_3/run": "gap",
     "bccRecipientAddressCollection_bare_3/run": "gap",
-    "addThreadingTokenToSubject_bare_3/run": "gap",
-    "useLineBreaks_bare_3/run": "gap",
-    "all_bare_3/run": "gap",
-    "cc_and_bcc_3/right": "gap",
-    "cc_and_bcc_3/emptyText": "gap",
-    "cc_and_bcc_3/semicolons": "gap",
-    "cc_and_bcc_3/spaced": "gap",
-    "cc_and_bcc_3/sixteen": "gap",
-    "lines_3/on": "gap",
-    "lines_3/off": "gap",
-    "template_address_1/right": "gap",
-    "template_address_1/wrong": "gap",
-    "template_address_1/none": "gap",
-    "template_address_1/emptyText": "gap",
     "template_address_1/two": "gap",
     "template_address_1/wrongTemplate": "gap",
-    "template_address_1/noTemplate": "gap",
-    "template_address_related_1/right": "gap",
-    "template_address_related_1/wrong": "gap",
-    "template_address_related_1/none": "gap",
-    "template_address_related_1/emptyText": "gap",
     "template_address_related_1/two": "gap",
     "template_address_related_1/wrongTemplate": "gap",
-    "template_address_related_1/noTemplate": "gap",
-    "template_address_recipient_1/right": "gap",
-    "template_address_recipient_1/wrong": "gap",
-    "template_address_recipient_1/none": "differs",
-    "template_address_recipient_1/emptyText": "differs",
     "template_address_recipient_1/two": "gap",
     "template_address_recipient_1/wrongTemplate": "gap",
-    "template_address_recipient_1/noTemplate": "gap",
-    "template_address_both_1/right": "gap",
-    "template_address_both_1/wrong": "gap",
-    "template_address_both_1/none": "differs",
-    "template_address_both_1/emptyText": "differs",
     "template_address_both_1/two": "gap",
     "template_address_both_1/wrongTemplate": "gap",
-    "template_address_both_1/noTemplate": "gap",
-    "template_address_3/right": "gap",
-    "template_address_3/wrong": "gap",
-    "template_address_3/none": "gap",
-    "template_address_3/emptyText": "gap",
     "template_address_3/two": "gap",
     "template_address_3/wrongTemplate": "gap",
-    "template_address_3/noTemplate": "gap",
-    "template_address_related_3/right": "gap",
-    "template_address_related_3/wrong": "gap",
-    "template_address_related_3/none": "gap",
-    "template_address_related_3/emptyText": "gap",
     "template_address_related_3/two": "gap",
     "template_address_related_3/wrongTemplate": "gap",
-    "template_address_related_3/noTemplate": "gap",
-    "template_address_recipient_3/right": "gap",
-    "template_address_recipient_3/wrong": "gap",
-    "template_address_recipient_3/none": "differs",
-    "template_address_recipient_3/emptyText": "differs",
     "template_address_recipient_3/two": "gap",
     "template_address_recipient_3/wrongTemplate": "gap",
-    "template_address_recipient_3/noTemplate": "gap",
-    "template_address_both_3/right": "gap",
-    "template_address_both_3/wrong": "gap",
-    "template_address_both_3/none": "differs",
-    "template_address_both_3/emptyText": "differs",
     "template_address_both_3/two": "gap",
     "template_address_both_3/wrongTemplate": "gap",
-    "template_address_both_3/noTemplate": "gap",
-    "template_no_address_input/right": "differs"
+    "rich_1/bare": "gap",
+    "rich_1/wrongTo": "gap",
+    "rich_1/noTo": "gap",
+    "copies_logged/several": "gap",
+    "sends_template/wrongWho": "gap",
+    "unsaid_utility/wrongTemplate": "gap"
   },
   "answers": {
     "ccRecipientAddressList_text_1/right": {
@@ -1007,6 +926,326 @@
       "key": "189c4d74b118138e",
       "asked": "2026-12-30T20:33:31.829Z",
       "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "rich_1/page": {
+      "key": "9ce18c14d0b24006",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"Hi you\\nbye & <more>\",\"<html><p>Hi <b>you</b></p><br/><br>bye &amp; &lt;more&gt;</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nHi you\\nbye & <more>\",\"null\",\"account\"]"
+    },
+    "rich_1/plain": {
+      "key": "bcd906ecf2f984da",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"onetwothree\",\"<html>one<br/>two<br/><br/>three</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nonetwothree\",\"null\",\"account\"]"
+    },
+    "rich_1/spaces": {
+      "key": "246cddb7dcb502c3",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"a b c\",\"<html>a    b  <br/><br/><br/><br/>c</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\na b c\",\"null\",\"account\"]"
+    },
+    "rich_1/bare": {
+      "key": "f2bf94cdd4a3f9e8",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"x w \\\"q\\\" 'r'\",\"<html>x < y & z > w \\\"q\\\" 'r'</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nx w \\\"q\\\" 'r'\",\"null\",\"account\"]"
+    },
+    "rich_1/blocks": {
+      "key": "e6450d1882114461",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"d1d2l1l2headc1c2\",\"<html><div>d1</div><div>d2</div><ul><li>l1</li><li>l2</li></ul><h1>head</h1><table><tr><td>c1</td><td>c2</td></tr></table></html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nd1d2l1l2headc1c2\",\"null\",\"account\"]"
+    },
+    "rich_1/link": {
+      "key": "585cc9211e97333b",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"s goxy\",\"<html><span style=\\\"color: red\\\">s</span> <a href=\\\"https://example.org/p\\\">go</a><br/>x<br />y</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\ns goxy\",\"null\",\"account\"]"
+    },
+    "rich_1/whole": {
+      "key": "60aca870dee5dafb",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"w\",\"<html><head><style>p {color: red}</style></head><body><p>w</p></body></html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nw\",\"null\",\"account\"]"
+    },
+    "rich_1/crlf": {
+      "key": "7d0ec6a1725dddb3",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"ab\\nc\",\"<html>a<br/>b<br><br/>c</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nab\\nc\",\"null\",\"account\"]"
+    },
+    "rich_1/off": {
+      "key": "0da422b39b6e06c8",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"<p>Hi <b>you</b></p>\\n<br>bye &amp; &lt;more&gt;\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\n<p>Hi <b>you</b></p>\\n<br>bye &amp; &lt;more&gt;\",\"null\",\"account\"]"
+    },
+    "rich_1/unsaid": {
+      "key": "9e901ebcb51f8311",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"<p>Hi <b>you</b></p>\\n<br>bye &amp; &lt;more&gt;\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\n<p>Hi <b>you</b></p>\\n<br>bye &amp; &lt;more&gt;\",\"null\",\"account\"]"
+    },
+    "rich_1/noLines": {
+      "key": "3832686488710a58",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"one\\ntwo\\n\\nthree\",\"<html>one\\ntwo\\n\\nthree</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\none\\ntwo\\n\\nthree\",\"null\",\"account\"]"
+    },
+    "rich_1/noLinesPage": {
+      "key": "ca83625b9c5775c9",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"Hi you\\n\\nbye & <more>\",\"<html><p>Hi <b>you</b></p>\\n<br>bye &amp; &lt;more&gt;</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nHi you\\n\\nbye & <more>\",\"null\",\"account\"]"
+    },
+    "rich_1/linesUnsaid": {
+      "key": "121011589aad65c1",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"one\\ntwo\\n\\nthree\",\"<html>one\\ntwo\\n\\nthree</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\none\\ntwo\\n\\nthree\",\"null\",\"account\"]"
+    },
+    "rich_1/noBody": {
+      "key": "00ff7c1da0bb98fd",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_1/spaceBody": {
+      "key": "37cb237aff7a7864",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_1/wrongTo": {
+      "key": "427041745ea424ea",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Probably Limit Exceeded or 0 recipients. Possible invalid email addresses: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_1/noTo": {
+      "key": "35e1acea40e1465a",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = 0 recipients\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_1/wrongRelated": {
+      "key": "ecf5c6ed36de0e1b",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = bad id nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_3/page": {
+      "key": "f4c25e83bb104324",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"Hi you\\n\\nbye & <more>\",\"<html><p>Hi <b>you</b></p>\\n<br>bye &amp; &lt;more&gt;</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\nHi you\\n\\nbye & <more>\",\"null\",\"account\"]"
+    },
+    "rich_3/plain": {
+      "key": "7dd08d7267ba562c",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Ny <b> & sag\",\"zeta@example.org\",null,null,\"one\\ntwo\\n\\nthree\",\"<html>one\\ntwo\\n\\nthree</html>\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Ny <b> & sag\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Ny <b> & sag\\nBody:\\none\\ntwo\\n\\nthree\",\"null\",\"account\"]"
+    },
+    "rich_3/noBody": {
+      "key": "e00c2b6f99ab8edd",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_sender/absent": {
+      "key": "c1c59f409aa23719",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Org-Wide Email provided is not valid. Please fix and try again.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "copies_logged/right": {
+      "key": "6c8764d2265b82fa",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"zeta@example.org\",\"cecil@example.org\",\"boris@example.org\",\"tekst\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\nrelation CcAddress|cecil@example.org|null|null\nrelation BccAddress|boris@example.org|null|null\n[\"Email: Kopi\",\"To: zeta@example.org\\nCC: cecil@example.org\\nBCC: boris@example.org\\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"null\",\"account\"]"
+    },
+    "copies_logged/spaced": {
+      "key": "66139c1763bc7228",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"zeta@example.org\",\"cecil@example.org\",\"boris@example.org\",\"tekst\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\nrelation CcAddress|cecil@example.org|null|null\nrelation BccAddress|boris@example.org|null|null\n[\"Email: Kopi\",\"To: zeta@example.org\\nCC: cecil@example.org\\nBCC: boris@example.org\\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"null\",\"account\"]"
+    },
+    "copies_logged/several": {
+      "key": "a4ffce98a3d34824",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"zeta@example.org\",\"cecil@example.org; anna@example.org; dora@example.org\",null,\"tekst\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\nrelation CcAddress|anna@example.org|null|null\nrelation CcAddress|cecil@example.org|null|null\nrelation CcAddress|dora@example.org|null|null\n[\"Email: Kopi\",\"To: zeta@example.org\\nCC: cecil@example.org; anna@example.org; dora@example.org\\nBCC: \\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"null\",\"account\"]"
+    },
+    "copies_logged/wrongCc": {
+      "key": "6c205903d51e9632",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Email address is invalid: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "copies_logged/wrongBcc": {
+      "key": "559e6508454dcb06",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Email address is invalid: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "copies_logged/semicolon": {
+      "key": "5a82de1b51861142",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Email address is invalid: cecil@example.org;dora@example.org\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "copies_logged/empty": {
+      "key": "f6b75a1c6b372ff5",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"zeta@example.org\",null,null,\"tekst\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Kopi\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"null\",\"account\"]"
+    },
+    "copies_logged/none": {
+      "key": "6307d65b6270045a",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"zeta@example.org\",null,null,\"tekst\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Kopi\",\"To: zeta@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"null\",\"account\"]"
+    },
+    "copies_logged/sameAsTo": {
+      "key": "e29f49f9082b9cd0",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"zeta@example.org\",\"zeta@example.org\",null,\"tekst\",\"null\",\"account\",\"null\"]\nrelation ToAddress|zeta@example.org|null|null\nrelation CcAddress|zeta@example.org|null|null\n[\"Email: Kopi\",\"To: zeta@example.org\\nCC: zeta@example.org\\nBCC: \\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"null\",\"account\"]"
+    },
+    "copies_recipient/right": {
+      "key": "dfc3af8bbf189f5e",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"vole@example.org\",\"cecil@example.org\",null,\"tekst\",\"null\",\"null\",\"null\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation CcAddress|cecil@example.org|null|null\n[\"Email: Kopi\",\"To: vole@example.org\\nCC: cecil@example.org\\nBCC: \\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"contact\",\"null\"]"
+    },
+    "copies_recipient/lead": {
+      "key": "6eaca2a6bb35f8f3",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kopi\",\"wren@example.org\",\"cecil@example.org\",null,\"tekst\",\"null\",\"null\",\"null\"]\nrelation ToAddress|wren@example.org|Lead|lead\nrelation CcAddress|cecil@example.org|null|null\n[\"Email: Kopi\",\"To: wren@example.org\\nCC: cecil@example.org\\nBCC: \\nAttachment: --none--\\n\\nSubject: Kopi\\nBody:\\ntekst\",\"lead\",\"null\"]"
+    },
+    "copies_recipient/wrong": {
+      "key": "b3facb3bc6810292",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = null\nvMsg = Email address is invalid: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sends_template/contact": {
+      "key": "505755e0e8c8d6c5",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"zeta@example.org; vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"account\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Hej volevole\",\"To: zeta@example.org; vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"account\"]"
+    },
+    "sends_template/opportunity": {
+      "key": "ce2d27386d928b7c",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"abe@example.org; vole@example.org\",null,null,\"Line umbra\\n\\n  End deal\",\"null\",\"opportunity\",\"template\"]\nrelation ToAddress|abe@example.org|null|null\nrelation ToAddress|vole@example.org|Contact|contact\n[\"Email: Hej volevole\",\"To: abe@example.org; vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End deal\",\"contact\",\"opportunity\"]"
+    },
+    "sends_template/lead": {
+      "key": "9320b05da2c04f93",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej wrenwren\",\"zeta@example.org; wren@example.org\",null,null,\"Line quill\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|wren@example.org|Lead|lead\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Hej wrenwren\",\"To: zeta@example.org; wren@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej wrenwren\\nBody:\\nLine quill\\n\\n  End\",\"lead\",\"null\"]"
+    },
+    "sends_template/mixed": {
+      "key": "3ff78af3f949ef8b",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"zeta@example.org; vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Hej volevole\",\"To: zeta@example.org; vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"null\"]"
+    },
+    "sends_template/spaced": {
+      "key": "76353ae939de1556",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"zeta@example.org; vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Hej volevole\",\"To: zeta@example.org; vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"null\"]"
+    },
+    "sends_template/semicolon": {
+      "key": "0df2e634d1214ce9",
+      "asked": "2026-12-30T21:39:43.754Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\n[\"Email: Hej volevole\",\"To: vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"null\"]"
+    },
+    "sends_template/same": {
+      "key": "b5063ab8c60f7e2d",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\n[\"Email: Hej volevole\",\"To: vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"null\"]"
+    },
+    "sends_template/mute": {
+      "key": "cc0beb0787acc95f",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = The target object's email address \"null\" is not valid\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sends_template/wrongWho": {
+      "key": "8d52bd30c90fa719",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = insufficient access rights on cross-reference id\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sends_template/html": {
+      "key": "9c651cd86758bb5a",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Page vole\",\"zeta@example.org; vole@example.org\",null,null,\"Plain vole\",\"<html><p>Rich vole</p><img></html>\",\"null\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Page vole\",\"To: zeta@example.org; vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Page vole\\nBody:\\nRich vole\",\"contact\",\"null\"]"
+    },
+    "sends_template/htmlAlone": {
+      "key": "818a7cd608c42086",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sends_template/wrongRelated": {
+      "key": "7d6ea17a4136b8b4",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = bad id nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_utility/right": {
+      "key": "dfb5e2747d192669",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"zeta@example.org; vole@example.org\",\"cecil@example.org\",\"boris@example.org\",\"Line umbra\\n\\n  End\",\"null\",\"account\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation ToAddress|zeta@example.org|null|null\nrelation CcAddress|cecil@example.org|null|null\nrelation BccAddress|boris@example.org|null|null\n[\"Email: Hej volevole\",\"To: zeta@example.org; vole@example.org\\nCC: cecil@example.org\\nBCC: boris@example.org\\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"account\"]"
+    },
+    "unsaid_utility/html": {
+      "key": "1b306e8fab971f3a",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Page vole\",\"zeta@example.org; vole@example.org\",null,null,\"Plain vole\",\"<html><p>Rich vole</p><img></html>\",\"account\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\nrelation ToAddress|zeta@example.org|null|null\n[\"Email: Page vole\",\"To: zeta@example.org; vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Page vole\\nBody:\\nRich vole\",\"contact\",\"account\"]"
+    },
+    "unsaid_utility/bare": {
+      "key": "c06503d809fa6766",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\n[\"Email: Hej volevole\",\"To: vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"null\"]"
+    },
+    "unsaid_utility/noTemplate": {
+      "key": "cb1a91b6869a13d7",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_utility/emptyTemplate": {
+      "key": "ccad14d4d1e73d17",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_utility/wrongTemplate": {
+      "key": "8d0b59f2c440393c",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000009AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_utility/noWho": {
+      "key": "5554bba32118f789",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_utility/wrongCc": {
+      "key": "6bd39103ed20295c",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Email address is invalid: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_utility/nothing": {
+      "key": "d2a9aa7086cf8b74",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_short/right": {
+      "key": "ee97bd808f641f06",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej volevole\",\"vole@example.org\",null,null,\"Line umbra\\n\\n  End\",\"null\",\"account\",\"template\"]\nrelation ToAddress|vole@example.org|Contact|contact\n[\"Email: Hej volevole\",\"To: vole@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej volevole\\nBody:\\nLine umbra\\n\\n  End\",\"contact\",\"account\"]"
+    },
+    "unsaid_short/lead": {
+      "key": "61a06c1d0260217d",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Hej wrenwren\",\"wren@example.org\",null,null,\"Line quill\\n\\n  End\",\"null\",\"null\",\"template\"]\nrelation ToAddress|wren@example.org|Lead|lead\n[\"Email: Hej wrenwren\",\"To: wren@example.org\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Hej wrenwren\\nBody:\\nLine quill\\n\\n  End\",\"lead\",\"null\"]"
+    },
+    "unsaid_short/noTemplate": {
+      "key": "7268d49b3f28cf38",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_short/wrongTemplate": {
+      "key": "5ebff776796a280d",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = email template id not found: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_short/noWho": {
+      "key": "ca36071e8f853d74",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "unsaid_short/nothing": {
+      "key": "77f077a138fd5e7b",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "zero_recipients/onlyCc": {
+      "key": "53bf2dac1eef00ef",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "copies_unhandled/wrong": {
+      "key": "6848b54c61056e21",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "threw System.FlowException: One or more email addresses failed validation\n\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "copies_saved/wrong": {
+      "key": "3f79bdf79d0cfd09",
+      "asked": "2026-12-30T21:40:06.592Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_EMAIL_ADDRESS, We can't save this record because the “Hq 203 copies saved” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: One or more email addresses failed validation\n: [] [INVALID_EMAIL_ADDRESS ()]"
     }
   }
 }

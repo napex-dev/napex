@@ -195,6 +195,8 @@ export function compileTemplateRead(b: Build, element: string, name: string): Re
 
 const NONE: ReadonlySet<string> = new Set();
 
+const RECORD_WRITING: ReadonlySet<string> = new Set(['RecordBeforeSave', 'RecordAfterSave', 'RecordBeforeDelete']);
+
 function foundRecordObject(b: Build, name: string): string | undefined {
   const el = elementNamed(b, name);
   const one = el?.kind === 'recordLookups' && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'getFirstRecordOnly') === 'true';
@@ -244,8 +246,8 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
   if (lower === '$record' && field && !deep) {
+    if (!RECORD_WRITING.has(b.def.start.triggerType ?? '')) return b.gap(element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
     return (fr, v, origin) => {
-      if (!fr.recordWritable) throw flowGap(fr, element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
       const s = sobjectOf(fr.record!)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
@@ -273,7 +275,8 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
       if (!f || (!s && !startsRecord.has(f.type))) throw flowGap(fr, element, `assignment to ${name}`);
       if (s && !object && !loopItem) return writeField(at, s, f, v);
       const own = held?.t !== 'Ref' ? ref(newSObject(describe)) : loopItem ? copyToCollect(held) : ref(withCopy(held.v));
-      writeField(at, sobjectOf((own as { v: ApexObject }).v)!, f, v);
+      const emptyConstant = started && f.type === 'reference' && v === null && origin?.from === 'constant';
+      writeField(at, sobjectOf((own as { v: ApexObject }).v)!, f, emptyConstant ? string('') : v);
       fr.slots[slot] = own;
     };
   }

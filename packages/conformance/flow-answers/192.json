@@ -1,17 +1,12 @@
 {
   "open": {
-    "Custom_text/read": "gap",
-    "Custom_number/read": "gap",
-    "Resource_text/read": "gap",
-    "Resource_number/read": "gap",
-    "In_condition/same": "gap",
-    "In_condition/other": "gap",
-    "Field_text/read": "differs",
-    "Filter_text/read": "gap",
     "Action_text/read": "gap",
-    "Subflow_text/read": "gap",
     "Action_ref/read": "gap",
-    "Custom_empty_text/read": "gap"
+    "P_constant/read": "gap",
+    "P_constant_written/read": "gap",
+    "P_create_typed/read": "gap",
+    "P_create_converted/read": "gap",
+    "P_create_from_variable/read": "gap"
   },
   "answers": {
     "Custom_text/read": {
@@ -153,6 +148,446 @@
       "key": "881cff34f2f5b418",
       "asked": "2026-12-30T20:27:51.380Z",
       "said": "vOut = \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_decimal/read": {
+      "key": "2dd87c39e0883f6e",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = -12.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_currency/read": {
+      "key": "95882397f48b25d6",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = 1000.25\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_false/read": {
+      "key": "de2fb59b5996bf18",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "refused": "vOut (Variable) - The field for the Text value \"true\" can't be used with the data type Boolean."
+    },
+    "P_record_field/read": {
+      "key": "63b8968621b54848",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = Vale\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_record_field/nothing": {
+      "key": "cd72486064f4f229",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_formula/read": {
+      "key": "0548947b6ec0c692",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = 42.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_template/read": {
+      "key": "fdce39b69608dd03",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = made of parts\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_constant/read": {
+      "key": "c81a7ef57e102a48",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = fixed\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_add/read": {
+      "key": "663cf5a3ca7c7736",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = 6.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_append/read": {
+      "key": "81204fe422705af8",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = ab\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_default/read": {
+      "key": "22ea7535553e2aee",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = begun!\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_default_number/read": {
+      "key": "15cb76e6fddcb22f",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = 9.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_constant_written/read": {
+      "key": "7f91142e3e9a98fc",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = fixed\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_decide_over/low": {
+      "key": "150f279efaee94aa",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_decide_over/high": {
+      "key": "0fcfd381ab37fd7c",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_decide_same/low": {
+      "key": "70eb32f00ebc02bd",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_decide_same/high": {
+      "key": "e5ec4a5c67935236",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_filter_number/read": {
+      "key": "58190417571ed517",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = hq2\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "P_filter_boolean/read": {
+      "key": "42d86f62218dd1be",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = hqb\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "P_create_typed/read": {
+      "key": "ebd4c58cb19e0421",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nhq deal Prospecting 2027-01-31 00:00:00 250.75 null null"
+    },
+    "P_create_converted/read": {
+      "key": "50751a3696b76098",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nhq deal Prospecting 2027-01-31 00:00:00 250.75 null null"
+    },
+    "P_create_from_variable/read": {
+      "key": "874d6c2d09e994a3",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nhq deal Prospecting 2027-01-31 00:00:00 250.75 9.50 null"
+    },
+    "P_update/read": {
+      "key": "8e025ba3759ea7ac",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "limits: queries 1, query rows 1, dml 1, dml rows 1\nContact:{Title=set, DoNotCall=true, Id=0039O000048I86PQAS}"
+    },
+    "P_subflow/read": {
+      "key": "028222af44dad1e2",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "vOut = 6.25\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_entry_text/met": {
+      "key": "35258e5adc2edda8",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "ran"
+    },
+    "P_entry_text/unmet": {
+      "key": "6a4cb55774b7e4e5",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": ""
+    },
+    "P_entry_boolean/met": {
+      "key": "546d0ee090af82d9",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "ran"
+    },
+    "P_entry_boolean/unmet": {
+      "key": "be2e7667f864d1b7",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": ""
+    },
+    "Box_true_std_BeforeSave/empty": {
+      "key": "604f2444687da1f6",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_true_std_BeforeSave/ticked": {
+      "key": "d692dc54b28ceb51",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "yes"
+    },
+    "Box_true_std_BeforeSave/unticked": {
+      "key": "195517a8d32a1f3b",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_false_std_BeforeSave/empty": {
+      "key": "13ccc240b129573a",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_false_std_BeforeSave/ticked": {
+      "key": "040fd0d94f85ad39",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_false_std_BeforeSave/unticked": {
+      "key": "6add91017e1fce27",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "yes"
+    },
+    "Box_not_false_std_BeforeSave/empty": {
+      "key": "4ae7f3765efd4ab4",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "yes"
+    },
+    "Box_not_false_std_BeforeSave/ticked": {
+      "key": "ba67f58df2ed7f2c",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "yes"
+    },
+    "Box_not_false_std_BeforeSave/unticked": {
+      "key": "02c836f490b3b505",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_null_std_BeforeSave/empty": {
+      "key": "704efc039ed66526",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "yes"
+    },
+    "Box_null_std_BeforeSave/ticked": {
+      "key": "24b13839eff809d8",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_null_std_BeforeSave/unticked": {
+      "key": "9c9aef6b032733d3",
+      "asked": "2026-12-30T21:48:50.510Z",
+      "said": "no"
+    },
+    "Box_assigned_std_BeforeSave/empty": {
+      "key": "8b53fa82bd18e104",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "null"
+    },
+    "Box_assigned_std_BeforeSave/ticked": {
+      "key": "07f0a93f8542e536",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "true"
+    },
+    "Box_assigned_std_BeforeSave/unticked": {
+      "key": "23ae521b4ff43598",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "false"
+    },
+    "Box_true_std_AfterSave/empty": {
+      "key": "28f1d97a1304b92d",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "no"
+    },
+    "Box_true_std_AfterSave/ticked": {
+      "key": "482bc97bf4298d9f",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "yes"
+    },
+    "Box_true_std_AfterSave/unticked": {
+      "key": "4465d1f7d36c38ed",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "no"
+    },
+    "Box_false_std_AfterSave/empty": {
+      "key": "a4c3448d26bc9c1a",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "no"
+    },
+    "Box_false_std_AfterSave/ticked": {
+      "key": "91b9e79dab50fbd4",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "no"
+    },
+    "Box_false_std_AfterSave/unticked": {
+      "key": "50ce388426a0cd81",
+      "asked": "2026-12-30T21:48:56.540Z",
+      "said": "yes"
+    },
+    "Box_not_false_std_AfterSave/empty": {
+      "key": "73bc6b240a2dd370",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_std_AfterSave/ticked": {
+      "key": "1236970885226d8b",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_std_AfterSave/unticked": {
+      "key": "d8f524dfce4c54a6",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_null_std_AfterSave/empty": {
+      "key": "b7826d87a1bb8572",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_null_std_AfterSave/ticked": {
+      "key": "096b6752d639d485",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_null_std_AfterSave/unticked": {
+      "key": "1dfeab1ecd50a9fe",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_assigned_std_AfterSave/empty": {
+      "key": "37506ce399275764",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "null"
+    },
+    "Box_assigned_std_AfterSave/ticked": {
+      "key": "8ebe08ebaa717814",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "true"
+    },
+    "Box_assigned_std_AfterSave/unticked": {
+      "key": "46a21ecb78ddda2f",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "false"
+    },
+    "Box_true_custom_BeforeSave/empty": {
+      "key": "b0271cb567ddfbc3",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_true_custom_BeforeSave/ticked": {
+      "key": "d50e96472c3df3f6",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_true_custom_BeforeSave/unticked": {
+      "key": "78b1d6216b3eeff6",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_false_custom_BeforeSave/empty": {
+      "key": "4e5f5847bfabe823",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_false_custom_BeforeSave/ticked": {
+      "key": "34e74f037758ff51",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_false_custom_BeforeSave/unticked": {
+      "key": "6e67ab75850ca856",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_custom_BeforeSave/empty": {
+      "key": "c5e506a4dd91c713",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_custom_BeforeSave/ticked": {
+      "key": "232ea63d5a622cd5",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_custom_BeforeSave/unticked": {
+      "key": "f68b022d5d9e222a",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_null_custom_BeforeSave/empty": {
+      "key": "c4ebbcd1809546c7",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_null_custom_BeforeSave/ticked": {
+      "key": "39ddf6bf2aed49cd",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_null_custom_BeforeSave/unticked": {
+      "key": "00e2e68500898232",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_assigned_custom_BeforeSave/empty": {
+      "key": "e23dcdec663a8305",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "null"
+    },
+    "Box_assigned_custom_BeforeSave/ticked": {
+      "key": "87b23fe7e8a57d50",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "true"
+    },
+    "Box_assigned_custom_BeforeSave/unticked": {
+      "key": "7b2577ee4433c107",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "false"
+    },
+    "Box_true_custom_AfterSave/empty": {
+      "key": "e582c53c7de1a57c",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_true_custom_AfterSave/ticked": {
+      "key": "87a17cc1b366e47f",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_true_custom_AfterSave/unticked": {
+      "key": "b7728f6e82c82c3d",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_false_custom_AfterSave/empty": {
+      "key": "d9ade5c0101142c9",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_false_custom_AfterSave/ticked": {
+      "key": "e5a7eca8f710768d",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_false_custom_AfterSave/unticked": {
+      "key": "9e2726b777e2abf5",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_custom_AfterSave/empty": {
+      "key": "9cca0ca38ecd292b",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_custom_AfterSave/ticked": {
+      "key": "ea8cdb6933cc5c09",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_not_false_custom_AfterSave/unticked": {
+      "key": "a6237b59c7d07b18",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_null_custom_AfterSave/empty": {
+      "key": "0a887ac1fdb7e81a",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "yes"
+    },
+    "Box_null_custom_AfterSave/ticked": {
+      "key": "825c8278d5899b6f",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_null_custom_AfterSave/unticked": {
+      "key": "b776bf92facae9a7",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "no"
+    },
+    "Box_assigned_custom_AfterSave/empty": {
+      "key": "4178471bd877c67e",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "null"
+    },
+    "Box_assigned_custom_AfterSave/ticked": {
+      "key": "096dbeabc3fa6140",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "true"
+    },
+    "Box_assigned_custom_AfterSave/unticked": {
+      "key": "fce80da2701c41c5",
+      "asked": "2026-12-30T21:48:04.457Z",
+      "said": "false"
     }
   }
 }

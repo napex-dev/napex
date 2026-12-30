@@ -17,7 +17,7 @@ function stop(...definitions: ReturnType<typeof flow>[]): string {
 
 const element = (kind: string, name: string, body = '') => `<${kind}><name>${name}</name>${body}</${kind}>`;
 const action = (actionType: string) => element('actionCalls', 'Do', `<actionType>${actionType}</actionType><actionName>x</actionName>`);
-const email = (input: string) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType><inputParameters><name>${input}</name><value>${literal('x')}</value></inputParameters>`);
+const email = (input: string) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType><inputParameters><name>emailAddresses</name><value>${literal('a@b.example')}</value></inputParameters><inputParameters><name>${input}</name><value>${literal('x')}</value></inputParameters>`);
 const sends = (...inputs: [string, string][]) => element('actionCalls', 'Do', `<actionType>emailSimple</actionType>${inputs.map(([n, v]) => `<inputParameters><name>${n}</name><value>${literal(v)}</value></inputParameters>`).join('')}`);
 const condition = (left: string, operator: string) => element('decisions', 'Do', `<rules><name>r</name><conditions><leftValueReference>${left}</leftValueReference><operator>${operator}</operator><rightValue>${literal('x')}</rightValue></conditions></rules>`);
 
@@ -26,18 +26,25 @@ const UNBUILT: [string, string, string][] = [
   ['an action type', action('quickAction'), 'action type quickAction'],
   ['an input of Send Email', email('madeUpInput'), 'Send Email with the input madeUpInput'],
   ['an input of Send Custom Notification', element('actionCalls', 'Do', `<actionType>customNotificationAction</actionType><inputParameters><name>targetPageRef</name><value>${literal('x')}</value></inputParameters>`), 'Send Custom Notification with the input targetPageRef'],
-  ['a logged email with a rich text body', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True']), 'Send Email that logs a rich text body'],
-  ['a logged template to an address', sends(['logEmailOnSend', 'True'], ['useEmailTemplate', 'True'], ['emailAddresses', 'a@b.example']), 'Send Email that logs a template to an address'],
+  ['a logged email with a rich text body to a recipient', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True'], ['emailSubject', 's'], ['emailBody', 'b'], ['recipientId', 'x']), 'Send Email that logs a rich text body to a recipient'],
+  ['a logged email without a body', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailAddresses', 'a@b.example']), 'Send Email that logs an email without a subject or a body'],
+  ['a logged email without a recipient', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailBody', 'b']), 'Send Email that logs an email without a recipient'],
+  ['a logged template with a subject of its own', sends(['logEmailOnSend', 'True'], ['emailTemplateId', 'x'], ['emailSubject', 's']), 'Send Email that logs a template with a subject or a body of its own'],
+  ['an email without an address', sends(['emailSubject', 's']), 'Send Email without an address'],
+  ['a sender of Send Email', sends(['emailAddresses', 'a@b.example'], ['senderType', 'DefaultWorkflowUser']), 'Send Email with the sender DefaultWorkflowUser'],
+  ['an input of an Email Alert', element('actionCalls', 'Do', `<actionType>emailAlert</actionType><actionName>Widget__c.Mail</actionName><inputParameters><name>other</name><value>${literal('x')}</value></inputParameters>`), 'Email Alert with the input other'],
   ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference of anything but a record variable'],
   ['a loop into a variable the flow also assigns', `<variables><name>w</name><dataType>SObject</dataType><isCollection>false</isCollection><objectType>Widget__c</objectType></variables>${element('loops', 'Do', '<assignNextValueToReference>w</assignNextValueToReference>')}${element('assignments', 'Other', '<assignmentItems><assignToReference>w</assignToReference><operator>Assign</operator></assignmentItems>')}`, 'Loop with assignNextValueToReference to w, which the flow also assigns as a whole'],
   ['an assignment operator', element('assignments', 'Do', '<assignmentItems><assignToReference>v</assignToReference><operator>RemoveAll</operator></assignmentItems>'), 'assignment operator RemoveAll'],
   ['a Subtract from a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Subtract</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Subtract on rows'],
   ['an Add of a text to a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Add</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Add on rows of anything but a record variable, a loop item or what Get Records found'],
   ['a value that names nothing Napex reads', assign('Do', 'v', reference('$User.Title')), 'reference to $User.Title'],
+  ['an input mode', assign('Do', 'v', `<inputConfiguratorMode>Formula</inputConfiguratorMode>${literal('x')}`), 'inputConfiguratorMode as a value'],
   ['a kind of value', assign('Do', 'v', '<apexValue>x</apexValue>'), 'apexValue as a value'],
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
   ['Delete Records with filters', element('recordDeletes', 'Do', '<object>Widget__c</object><filters/>'), 'Delete Records with filters'],
+  ['Delete Records of $Record outside an after-save flow', element('recordDeletes', 'Do', '<inputReference>$Record</inputReference>'), 'Delete Records with inputReference $Record outside an after-save flow'],
   ['Update Records of a parent of $Record without field values', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference>'), 'Update Records with no inputAssignments'],
   ['Update Records of a parent of $Record outside an after-save flow', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference><inputAssignments><field>Name</field></inputAssignments>'), 'Update Records with inputReference $Record.Box__r outside an after-save flow'],
   ['Update Records of $Record without a triggering record', element('recordUpdates', 'Do', '<inputReference>$Record</inputReference>'), 'Update Records of $Record in a flow without a triggering record'],
@@ -71,6 +78,11 @@ describe('the steps of a flow that are not built', () => {
   ])('lists Update Records with filters in %s', (_, phase, input, operator, reason) => {
     const def = flow('F', recordStart('Do', phase) + element('recordUpdates', 'Do', `<inputReference>${input}</inputReference><filters><field>Name</field><operator>${operator}</operator><value>${literal('x')}</value></filters><inputAssignments><field>Name</field></inputAssignments>`));
     expect(listed(def)).toEqual([{ step: 'Do', reason }]);
+  });
+
+  it('lists an assignment to $Record in a flow a platform event starts, which cannot write it', () => {
+    const def = flow('F', `${startAt('Do', '<object>Widget__c</object><triggerType>PlatformEvent</triggerType>')}${assign('Do', '$Record.Tag__c', literal('x'))}`);
+    expect(listed(def)).toEqual([{ step: 'Do', reason: 'assignment to $Record.Tag__c in a flow that runs for a delete or a platform event' }]);
   });
 
   it('lists an entry formula that reads a global a formula is not given', () => {

@@ -24,7 +24,7 @@ export const flowHost = (ctx: NativeContext) => ({
     return programOf(ctx).census;
   },
   save: (verb: Verb, rows: ApexObject[]) =>
-    save(saveHost(ctx), { verb, rows, allOrNone: false, refusalStops: true }).flatMap(({ errors, success }, index) =>
+    save(saveHost(ctx), { verb, rows, allOrNone: false, ofFlow: true }).flatMap(({ errors, success }, index) =>
       errors.length && !success ? [{ index, code: errors[0]!.code, message: errors[0]!.message }] : []),
   queryMany: (queries: readonly Query[]) => queryMany(orgRun(ctx), querierOf(ctx), queries),
   hasOrgWideAddress: (address: string) => orgWideIdOf(saveHost(ctx), address) !== null,

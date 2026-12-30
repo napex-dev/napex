@@ -3,7 +3,7 @@
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
 import { ref, type Query, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Frame } from '../../running/compiled.ts';
-import { flowGap } from '../../running/gap.ts';
+import { flowGap, gapElement } from '../../running/gap.ts';
 import { faultPath, queryFault } from '../../running/fault.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
 import { compileFoundFields } from './found-fields.ts';
@@ -95,15 +95,17 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
       frame.slots[slot!] = value;
     }
   }, !!onFault);
+  if (unbuilt) return gapElement(b, el.name, `Get Records with ${unbuilt}`);
+  const refused = beside || found?.unbuilt;
+  if (refused) return gapElement(b, el.name, `Get Records that ${refused}`);
+  if (!found && slot === undefined) return gapElement(b, el.name, 'Get Records without an output variable');
   return {
     name: el.name,
     run(fr) {
-      if (unbuilt) throw flowGap(fr, el.name, `Get Records with ${unbuilt}`);
-      if (beside) throw flowGap(fr, el.name, `Get Records that ${beside}`);
       if (found) {
         const describe = fr.host.sobject(object);
         if (describe) found.check(fr, describe);
-      } else if (slot === undefined) throw flowGap(fr, el.name, 'Get Records without an output variable');
+      }
       return { batch, request: requestOf(fr, el.name, object, filters, join!, sort, first, rule), then: next(), ...faultPath(onFault) };
     },
   };

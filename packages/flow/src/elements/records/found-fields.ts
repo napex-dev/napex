@@ -26,6 +26,7 @@ interface Handed {
 
 export interface FoundFields {
   fields: string[];
+  unbuilt: string | undefined;
   check(fr: Frame, object: SObjectDescribe): void;
   hand(fr: Frame, row: ApexObject | undefined): void;
 }
@@ -37,24 +38,25 @@ export function compileFoundFields(b: Build, el: FlowElement): FoundFields | und
   });
   if (!handed.length) return undefined;
 
+  const unbuilt = handed.flatMap(({ target, variable }, i) => {
+    if (!variable || variable.isCollection) return [`hands a field to ${target}, which is no single variable`];
+    return handed.slice(0, i).some((h) => h.target.toLowerCase() === target.toLowerCase()) ? [`hands two fields to ${target}`] : [];
+  })[0];
+
   const fieldOf = (fr: Frame, object: SObjectDescribe, { field, target, variable }: Handed): FieldDescribe => {
     const gap = (what: string) => flowGap(fr, el.name, `Get Records that ${what}`);
     const f = findField(object, field);
     if (!f) throw gap(`hands over ${field}, a field ${object.name} does not have`);
-    if (!variable || variable.isCollection) throw gap(`hands a field to ${target}, which is no single variable`);
-    if (!HELD[variable.dataType]?.has(f.type)) throw gap(`gives ${f.name}, a ${f.type} field, to the ${variable.dataType} variable ${target}`);
+    const { dataType } = variable!;
+    if (!HELD[dataType]?.has(f.type)) throw gap(`gives ${f.name}, a ${f.type} field, to the ${dataType} variable ${target}`);
     return f;
   };
 
   return {
     fields: handed.map((h) => h.field),
+    unbuilt,
     check(fr, object) {
-      const taken = new Set<string>();
-      for (const h of handed) {
-        fieldOf(fr, object, h);
-        if (taken.has(h.target.toLowerCase())) throw flowGap(fr, el.name, `Get Records that hands two fields to ${h.target}`);
-        taken.add(h.target.toLowerCase());
-      }
+      for (const h of handed) fieldOf(fr, object, h);
     },
     hand(fr, row) {
       const s = row && sobjectOf(row)!;

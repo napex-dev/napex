@@ -5,6 +5,7 @@ import type { Value } from '@napex/apex-model';
 import type { Batch, Build, Element } from '../running/compiled.ts';
 import { noteGivenItems } from '../resources/collections.ts';
 import { storeAutomaticOutputs, storesAutomatically } from '../resources/automatic-output.ts';
+import { compileCustomNotification } from './custom-notification.ts';
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
 import { flowGap, gapElement } from '../running/gap.ts';
@@ -18,23 +19,28 @@ export function compileActionCall(b: Build, el: FlowElement): Element {
   const action = compileAction(b, el);
   const model = childText(el.node, 'flowTransactionModel') ?? 'CurrentTransaction';
   if (model === 'CurrentTransaction') return action;
+  const onEvent = b.def.start.triggerType === 'PlatformEvent';
   const neverRuns = model === 'NewTransaction' && childText(el.node, 'actionType') === 'apex';
+  const reason = `an action of the transaction model ${model} in a flow a platform event triggers`;
+  const stop = onEvent && !neverRuns ? b.gap(el.name, reason) : undefined;
   return {
     name: el.name,
     run(fr) {
       if (!fr.onEvent) return action.run(fr);
-      if (neverRuns && b.def.start.triggerType === 'PlatformEvent') return null;
-      throw flowGap(fr, el.name, `an action of the transaction model ${model} in a flow a platform event triggers`);
+      if (neverRuns && onEvent) return null;
+      if (stop) return stop(fr);
+      throw flowGap(fr, el.name, reason);
     },
   };
 }
 
 function compileAction(b: Build, el: FlowElement): Element {
-  if (b.def.start.triggerType === 'RecordBeforeSave') return gapElement(el.name, 'an action in a before-save flow');
+  if (b.def.start.triggerType === 'RecordBeforeSave') return gapElement(b, el.name, 'an action in a before-save flow');
   const actionType = childText(el.node, 'actionType') ?? '';
   if (actionType === 'emailSimple') return compileSendEmail(b, el);
   if (actionType === 'emailAlert') return compileEmailAlert(b, el);
-  if (actionType !== 'apex') return gapElement(el.name, `action type ${actionType}`);
+  if (actionType === 'customNotificationAction') return compileCustomNotification(b, el);
+  if (actionType !== 'apex') return gapElement(b, el.name, `action type ${actionType}`);
   const className = childText(el.node, 'actionName') ?? '';
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => {
     const value = p.children.find((c) => c.name === 'value');

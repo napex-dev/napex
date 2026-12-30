@@ -184,6 +184,50 @@ describe('an element the runner cannot run', () => {
   });
 });
 
+describe('a custom notification', () => {
+  const type = '0ML000000000001GAA';
+  const me = '005000000000001AAA';
+  const vars = `${variable('vType', 'String', 'input')}${variable('vTo', 'String', 'input', true)}${variable('vTarget', 'String', 'input')}${variable('vBody', 'String', 'input')}${out}${variable('vMsg', 'String', 'output')}`;
+  const inputs = input('customNotifTypeId', reference('vType')) + input('recipientIds', reference('vTo')) + input('title', literal('t')) + input('body', reference('vBody')) + input('targetId', reference('vTarget'));
+  const notify = (extra = '') => flow('Notifies', `${vars}${call('customNotificationAction', 'customNotificationAction', inputs + extra + to('Caught', 'faultConnector'), 'Put')}${assign('Put', 'vOut', literal('after'))}${assign('Caught', 'vMsg', reference('$Flow.FaultMessage'))}${startAt('Call')}`);
+  const stored: Record<string, string[]> = { CustomNotificationType: [type], User: [me] };
+  const run = (given: Record<string, Value> = {}, held = stored) =>
+    fakeFlows([notify()], { idsOf: (object) => held[object] ?? [] }, [sobjectNamed('Account', [], { keyPrefix: '001' }), sobjectNamed('User', [], { keyPrefix: '005' })]).invoke({ vType: string(type), vTo: listValue([string(me)]), vTarget: string('001000000000001AAA'), vBody: string('b'), ...given });
+  const failed = (message: string) => ({ vOut: null, vMsg: `${message}\n` });
+
+  it('sends nothing, and the flow goes on', () => {
+    expect(run()).toEqual({ vOut: 'after', vMsg: null });
+  });
+
+  it.each<[string, Record<string, Value>, string]>([
+    ['no type', { vType: null }, 'Missing required input parameter: customNotifTypeId'],
+    ['a blank body', { vBody: string(' ') }, 'Missing required input parameter: body'],
+    ['a wrong recipient and a wrong target', { vTo: listValue([string('nobody')]), vTarget: string('nope') }, 'Invalid parameter value for: recipientIds'],
+    ['a type the org does not hold', { vType: string('0ML000000000001AAA') }, 'Invalid parameter value for: customNotifTypeId'],
+    ['no recipients', { vTo: null }, 'Missing required input parameter: recipientIds'],
+    ['an empty collection', { vTo: listValue([]) }, 'Missing parameter: recipientIds'],
+    ['one recipient that is no user', { vTo: listValue([string(me), string('nobody')]) }, 'Invalid parameter value for: recipientIds'],
+    ['an account', { vTo: listValue([string('001000000000001AAA')]) }, 'Enable Account Team Selling to send notifications to account team'],
+    ['a target that is no Id', { vTarget: string('nope') }, 'Invalid parameter value for: targetId'],
+    ['no target', { vTarget: null }, "You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action."],
+  ])('hands the fault path the org message for %s', (_, given, message) => {
+    expect(run(given)).toEqual(failed(message));
+  });
+
+  it('is a gap for two wrong inputs whose order is not recorded', () => {
+    expect(() => run({ vType: string('x'), vTarget: null })).toThrow('flow Notifies.Call: a custom notification with a wrong type beside another wrong input');
+  });
+
+  it('is a gap where the run holds no notification type to know the constant by', () => {
+    expect(() => run({}, { User: [me] })).toThrow(`flow Notifies.Call: the notification type ${type}, of which the project's data holds none`);
+  });
+
+  it('is a gap for an input it does not take', () => {
+    const flows = fakeFlows([notify(input('targetPageRef', literal('{}')))]);
+    expect(() => flows.invoke()).toThrow('flow Notifies.Call: Send Custom Notification with the input targetPageRef');
+  });
+});
+
 describe('a required @InvocableVariable input that is null', () => {
   it('fails the flow with a FlowException', () => {
     const flows = fakeFlows([flow('Shout', `${variable('vIn')}${call('apex', 'Shout', input('names', reference('vIn')))}${startAt('Call')}`)], { invocable: () => shout([]) });

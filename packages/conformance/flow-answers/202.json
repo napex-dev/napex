@@ -1,39 +1,17 @@
 {
   "open": {
-    "Notify/right": "gap",
-    "Notify/noTarget": "gap",
-    "Notify/noTitle": "gap",
-    "Notify/wrongRecipient": "gap",
-    "Notify/accountRecipient": "gap",
-    "Notify/noRecipients": "gap",
-    "Notify/wrongType": "gap",
-    "Notify/noType": "gap",
     "Chatter/record": "gap",
     "Chatter/me": "gap",
     "Chatter/wrong": "gap",
     "Chatter/nobody": "gap",
     "Chatter/noText": "gap",
     "Chatter/mention": "gap",
-    "Notify_caught/right": "gap",
-    "Notify_caught/noTarget": "gap",
-    "Notify_caught/noTitle": "gap",
-    "Notify_caught/wrongRecipient": "gap",
-    "Notify_caught/accountRecipient": "gap",
-    "Notify_caught/noRecipients": "gap",
-    "Notify_caught/wrongType": "gap",
-    "Notify_caught/noType": "gap",
     "Chatter_caught/record": "gap",
     "Chatter_caught/me": "gap",
     "Chatter_caught/wrong": "gap",
     "Chatter_caught/nobody": "gap",
     "Chatter_caught/noText": "gap",
     "Chatter_caught/mention": "gap",
-    "Constant_word/run": "gap",
-    "Constant_shaped/run": "gap",
-    "Constant_empty/run": "gap",
-    "Constant_otherId/run": "gap",
-    "Body_formula/filled": "gap",
-    "Body_formula/long_": "gap",
     "Body_formula/wrongTarget": "gap",
     "Body_formula/goneTarget": "gap",
     "Body_formula/userTarget": "gap",
@@ -43,16 +21,6 @@
     "Body_formula/emptyOne": "gap",
     "Body_formula/noList": "gap",
     "Body_formula/unknownUser": "gap",
-    "Found_target/found": "gap",
-    "Found_target/none": "gap",
-    "Created_target/found": "gap",
-    "Created_target/none": "gap",
-    "Constant_word_caught/run": "gap",
-    "Constant_shaped_caught/run": "gap",
-    "Constant_empty_caught/run": "gap",
-    "Constant_otherId_caught/run": "gap",
-    "Body_formula_caught/filled": "gap",
-    "Body_formula_caught/long_": "gap",
     "Body_formula_caught/wrongTarget": "gap",
     "Body_formula_caught/goneTarget": "gap",
     "Body_formula_caught/userTarget": "gap",
@@ -61,12 +29,7 @@
     "Body_formula_caught/nullOne": "gap",
     "Body_formula_caught/emptyOne": "gap",
     "Body_formula_caught/noList": "gap",
-    "Body_formula_caught/unknownUser": "gap",
-    "Found_target_caught/found": "gap",
-    "Found_target_caught/none": "gap",
-    "Created_target_caught/found": "gap",
-    "Created_target_caught/none": "gap",
-    "In_save/three": "gap"
+    "Body_formula_caught/unknownUser": "gap"
   },
   "answers": {
     "Notify/right": {
@@ -413,6 +376,121 @@
       "key": "db8a83821f9ee95c",
       "asked": "2026-12-30T20:32:58.239Z",
       "said": "dml 1 rows 3 queries 1"
+    },
+    "Then_typeAndTarget/run": {
+      "key": "98f0ab31a82cf14b",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_typeAndRecipients/run": {
+      "key": "ab6bbb95b2b9d231",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing parameter: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_recipientsAndTitle/run": {
+      "key": "cfeaf4934174f3c1",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: title\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_titleAndTarget/run": {
+      "key": "118a940f7d9b3a4a",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: title\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_recipientAndTarget/run": {
+      "key": "df17564cd3b38ffb",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_emptyType/run": {
+      "key": "ea8e2c432a4e8f9a",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_emptyTitle/run": {
+      "key": "0fe84f10458d2df6",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: title\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_spaceTitle/run": {
+      "key": "9fe7a5c824d449b9",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: title\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_emptyTarget/run": {
+      "key": "805389893f3da0ae",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_nullBody/run": {
+      "key": "8d8087c11c582dc3",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: body\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_emptyBody/run": {
+      "key": "5062a6af209ef3d2",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: body\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_shortIds/run": {
+      "key": "6b7162803d3ab81f",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = done\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_contactRecipient/run": {
+      "key": "840fa9bd3e217eb0",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_contactAndMe/run": {
+      "key": "b512839985485f22",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_caseRecipient/run": {
+      "key": "d812c2ac54623a7e",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_madeUpAccount/run": {
+      "key": "9601c03966cbae0d",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Enable Account Team Selling to send notifications to account team\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_contactTarget/run": {
+      "key": "6407ffd05742ef7b",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = done\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_madeUpTarget/run": {
+      "key": "bf7e8e76bb7337d4",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = done\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_unknownPrefix/run": {
+      "key": "0c2d69a438857bd2",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = done\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_wrongSuffix/run": {
+      "key": "5f477f1062edc30c",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: targetId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_unhandled/run": {
+      "key": "367b23fc1590e833",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "threw System.FlowException: Invalid parameter value for: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_saveHandled/two": {
+      "key": "1decf6449f011ac6",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "saved"
+    },
+    "Then_saveUnhandled/two": {
+      "key": "d5032e2d3a4f2704",
+      "asked": "2026-12-30T20:57:17.067Z",
+      "said": "System.DmlException: Insert failed. First exception on row 1; first error: REQUIRED_FIELD_MISSING, We can't save this record because the “Hq 202 Then saveUnhandled” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: Missing required input parameter: title\n: [] [REQUIRED_FIELD_MISSING ()]"
     }
   }
 }

@@ -5,7 +5,7 @@ import { findField, getField, newSObject, setField, sobjectOf, type ApexObject, 
 import type { Batch, Build, Element, Entry, Frame } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { queryFault } from '../../running/fault.ts';
-import { flowGap } from '../../running/gap.ts';
+import { flowGap, gapElement } from '../../running/gap.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
 import { compileFilters, conditionOf, filterLogicOf, refusedQuery } from './record-filter.ts';
 import { joinOf } from '../../resources/conditions.ts';
@@ -25,10 +25,10 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
     const updating = matched.filter((e) => e.request.length);
     if (updating.length) save.perform(updating);
   });
+  if (unbuilt) return gapElement(b, el.name, `Update Records with filters and ${unbuilt}`);
   return {
     name: el.name,
     run(fr) {
-      if (unbuilt) throw flowGap(fr, el.name, `Update Records with filters and ${unbuilt}`);
       const describe = fr.host.sobject(object);
       if (!describe) throw flowGap(fr, el.name, `Update Records of ${object}`);
       const condition = conditionOf(fr, el.name, describe, filters, join!);

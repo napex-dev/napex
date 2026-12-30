@@ -2,7 +2,8 @@
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
 import { ApexException, type LoggedEmail, type Value } from '@napex/apex-model';
-import type { Batch, Build, Element, Fault, Frame, Read, Step } from '../running/compiled.ts';
+import type { Build, Element, Frame, Read, Step } from '../running/compiled.ts';
+import { refusal } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileActionInput, compileValue } from '../resources/references.ts';
 
@@ -21,12 +22,6 @@ const SEND_INPUTS = new Set([
   'relatedRecordId',
   'logEmailOnSend',
 ]);
-
-const refusal: Batch<Fault> = {
-  perform(entries) {
-    for (const entry of entries) entry.fault = entry.request;
-  },
-};
 
 const isBlank = (v: Value | undefined): boolean => v === null || v === undefined || (v.t === 'String' && v.v.trim() === '');
 
@@ -80,8 +75,27 @@ interface Input {
   list?: (fr: Frame) => Value[];
 }
 
+function noteUnbuiltInputs(b: Build, el: FlowElement): void {
+  const given = new Map(childrenNamed(el.node, 'inputParameters').map((p) => [childText(p, 'name') ?? '', p.children.find((c) => c.name === 'value')?.children.find((c) => c.name !== 'inputConfiguratorMode')]));
+  const on = (name: string) => given.get(name)?.text === (given.get(name)?.name === 'stringValue' ? 'True' : 'true');
+  for (const name of given.keys()) if (!SEND_INPUTS.has(name) && (name !== 'addThreadingTokenToBody' || on(name))) b.gap(el.name, `Send Email with the input ${name}`);
+  const templateUnsaid = given.has('emailTemplateId') && !given.has('useEmailTemplate');
+  if (!on('logEmailOnSend')) {
+    if (templateUnsaid) b.gap(el.name, 'Send Email with a template without useEmailTemplate');
+    return;
+  }
+  const logs = (what: string) => b.gap(el.name, `Send Email that logs ${what}`);
+  if (templateUnsaid) logs('a template without useEmailTemplate');
+  if (on('sendRichBody')) logs('a rich text body');
+  if (given.has('recipientAddresses') && given.get('recipientAddresses')?.name !== 'collectionElements') logs('an email to a collection of addresses');
+  if (!on('useEmailTemplate')) return;
+  if (given.has('emailSubject') || given.has('emailBody')) logs('a template with a subject or a body of its own');
+  if (given.has('emailAddresses') || given.has('recipientAddresses')) logs('a template to an address');
+}
+
 export function compileSendEmail(b: Build, el: FlowElement): Element {
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => compileInput(b, el.name, p));
+  noteUnbuiltInputs(b, el);
   const next = b.link(el.node);
   const hasFaultPath = hasChild(el.node, 'faultConnector');
   const refuse = (fr: Frame, code: string, text: string, hidesCode?: true): Step => {

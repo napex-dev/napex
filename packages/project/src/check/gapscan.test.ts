@@ -125,3 +125,45 @@ describe('what one test class can reach', () => {
     expect(findGaps({ folder: dir }).missing.map((m) => [m.feature, m.reached]).sort()).toContainEqual(['HttpRequest.madeUpByString', 1]);
   });
 });
+
+describe('flows with a step that is not built', () => {
+  const flow = (start: string, body = '', head = '<processType>AutoLaunchedFlow</processType><status>Active</status>') => `<Flow xmlns="http://soap.sforce.com/2006/04/metadata">${head}<start>${body ? '<connector><targetReference>Do</targetReference></connector>' : ''}${start}</start>${body}</Flow>`;
+  const on = (object: string, events: string, triggerType = 'RecordAfterSave') => `<object>${object}</object><recordTriggerType>${events}</recordTriggerType><triggerType>${triggerType}</triggerType>`;
+  const unbuilt = '<transforms><name>Do</name></transforms>';
+  const calls = (name: string) => `<subflows><name>Do</name><flowName>${name}</flowName></subflows>`;
+  const flows = (of: Record<string, string>) => projectFolder(Object.fromEntries(Object.entries(of).map(([name, xml]) => [`force-app/main/default/flows/${name}.flow-meta.xml`, xml])));
+  const dir = () =>
+    flows({
+      On_Case: flow(on('Case', 'Create'), unbuilt),
+      On_Account: flow(on('Account', 'CreateAndUpdate'), unbuilt),
+      Calls_Child: flow(on('Account', 'Update', 'RecordBeforeSave'), calls('Child')),
+      Child: flow('', unbuilt),
+      On_Event: flow('<object>Ping__e</object><triggerType>PlatformEvent</triggerType>', unbuilt),
+      Built: flow(on('Contact', 'Delete', 'RecordBeforeDelete')),
+      Nightly: flow('<triggerType>Scheduled</triggerType>', unbuilt),
+      Wizard: flow('', unbuilt, '<processType>Flow</processType><status>Active</status>'),
+      Poll: flow('', unbuilt, '<processType>Survey</processType><status>Active</status>'),
+      Old: flow(on('Account', 'Create'), unbuilt, '<processType>AutoLaunchedFlow</processType><status>Obsolete</status>'),
+    });
+  const step = { step: 'Do', reason: 'element transforms' };
+
+  it('lists them by the object and event whose save they stop, the most blocked object first', () => {
+    expect(findGaps({ folder: dir() }).flows.blocked).toEqual([
+      { object: 'Account', event: 'update', flows: [{ flow: 'Calls_Child', steps: [{ step: 'Do', reason: 'the subflow Child, which has a step that is not built' }] }, { flow: 'On_Account', steps: [step] }] },
+      { object: 'Account', event: 'insert', flows: [{ flow: 'On_Account', steps: [step] }] },
+      { object: 'Case', event: 'insert', flows: [{ flow: 'On_Case', steps: [step] }] },
+      { object: 'Ping__e', event: 'publish', flows: [{ flow: 'On_Event', steps: [step] }] },
+      { object: null, event: null, flows: [{ flow: 'Child', steps: [step] }] },
+    ]);
+  });
+
+  it('counts the built ones out of the active flows a test can start, and lists the others apart', () => {
+    const { flows: found } = findGaps({ folder: dir() });
+    expect(found).toMatchObject({ startable: 6, built: 1, apart: { scheduled: ['Nightly'], screen: ['Wizard'], surveys: ['Poll'] } });
+  });
+
+  it('tells nothing of flows for one test class, whose saves it cannot tell', () => {
+    const folder = projectFolder({ 'force-app/main/default/classes/T.cls': '@IsTest class T { }', 'force-app/main/default/flows/F.flow-meta.xml': flow(on('Case', 'Create'), unbuilt) });
+    expect(findGaps({ folder, root: 'T' }).flows).toMatchObject({ startable: 0, blocked: [] });
+  });
+});

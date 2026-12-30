@@ -79,6 +79,7 @@ export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
+      if (!fr.record) throw flowGap(fr, el.name, `Update Records of ${input} in a flow without a triggering record`);
       const related = relatedTo(fr, el.name, relationship, filtered);
       if (related === null) return next();
       const linked: QueryCondition = { kind: 'compare', path: [related.by], op: '=', value: related.value };

@@ -79,6 +79,15 @@ describe('the steps of a flow that are not built', () => {
     expect(listed(def)).toEqual([{ step: 'Do', reason }]);
   });
 
+  it.each<[string, string, string]>([
+    ['an assignment to $Record', assign('Do', '$Record.Name', literal('x')), 'assignment to $Record.Name'],
+    ['Update Records of $Record', element('recordUpdates', 'Do', '<inputReference>$Record</inputReference><inputAssignments><field>Name</field></inputAssignments>'), 'Update Records of $Record'],
+    ['Update Records of its parent', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference><inputAssignments><field>Name</field></inputAssignments>'), 'Update Records of $Record.Box__r'],
+  ])('stops %s in a record-triggered flow that is started by name, without a record', (_, body, what) => {
+    const flows = fakeFlows([flow('F', recordStart('Do', body.startsWith('<assignments') ? 'RecordBeforeSave' : 'RecordAfterSave') + body)]);
+    expect(() => flows.invoke()).toThrow(`${what} in a flow without a triggering record`);
+  });
+
   it('lists an assignment to $Record in a flow a platform event starts, which cannot write it', () => {
     const def = flow('F', `${startAt('Do', '<object>Widget__c</object><triggerType>PlatformEvent</triggerType>')}${assign('Do', '$Record.Tag__c', literal('x'))}`);
     expect(listed(def)).toEqual([{ step: 'Do', reason: 'assignment to $Record.Tag__c in a flow that runs for a delete or a platform event' }]);

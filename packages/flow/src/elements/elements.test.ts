@@ -120,6 +120,21 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const query = fakeFlows([triggering(filtered, 'Put')], found([matched]));
     query.save([record(widget)]);
     expect(query.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Tag__c'))])).toEqual([['update', ['set']]]);
+
+    const reference = (name: string, referenceTo: string, relationshipName: string) => ({ ...widget.fields[1]!, name, type: 'reference', referenceTo: [referenceTo], relationshipName });
+    const boxed = { ...widget, fields: [...widget.fields, reference('Box__c', 'Box__c', 'Box__r')] } as typeof widget;
+    const box = sobjectNamed('Box__c', ['Tag__c'], { childRelationships: [{ childSObject: 'Widget__c', field: 'Box__c', relationshipName: 'Widgets__r' }] });
+    const related = (input: string, rows: ReturnType<typeof record>[], started: ReturnType<typeof record>[], object: typeof widget) => {
+      const body = `<recordUpdates><name>Put</name><inputReference>${input}</inputReference><inputAssignments><field>Tag__c</field><value><elementReference>$Record.Name</elementReference></value></inputAssignments></recordUpdates>`;
+      const flows = fakeFlows([triggering(body, 'Put')], found(rows), [boxed, box]);
+      flows.save(started, { object });
+      return flows.saved.map((s) => s.rows.map((r) => read(r, 'Tag__c')));
+    };
+    const boxes = [record(box, { Id: 'b1' })];
+    const inBox = (name: string) => record(boxed, { Name: name, Box__c: 'b1' });
+    expect(related('$Record.Box__r', boxes, [inBox('a'), inBox('b'), inBox('a')], boxed)).toEqual([['a', 'b']]);
+    expect(related('$Record.Box__r', boxes, [record(boxed, { Name: 'none' })], boxed)).toEqual([]);
+    expect(related('$Record.Widgets__r', [record(boxed, { Id: 'w1' }), record(boxed, { Id: 'w2' })], [record(box, { Id: 'b1', Name: 'n' })], box)).toEqual([['n', 'n']]);
   },
 
   subflows() {

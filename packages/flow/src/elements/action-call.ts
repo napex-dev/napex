@@ -2,7 +2,7 @@
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
 import type { Value } from '@napex/apex-model';
-import type { Batch, Build, Element } from '../running/compiled.ts';
+import type { Batch, Build, Element, Frame } from '../running/compiled.ts';
 import { noteGivenItems } from '../resources/collections.ts';
 import { calledSlot, storeActionOutputs, storesAutomatically } from '../resources/automatic-output.ts';
 import { compileCustomNotification } from './custom-notification.ts';
@@ -11,7 +11,8 @@ import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.
 import { flowGap, gapElement } from '../running/gap.ts';
 import { hasRecordedScale } from '../resources/number-scale.ts';
 import { withoutText } from '../resources/number-text.ts';
-import { compileActionInput, compileWrite, isEmptyConstant } from '../resources/references.ts';
+import { compileActionInput, isEmptyConstant } from '../resources/constants.ts';
+import { compileWrite } from '../resources/references.ts';
 
 type Request = Map<string, Value>;
 
@@ -22,14 +23,15 @@ export function compileActionCall(b: Build, el: FlowElement): Element {
   const onEvent = b.def.start.triggerType === 'PlatformEvent';
   const neverRuns = model === 'NewTransaction' && childText(el.node, 'actionType') === 'apex';
   const reason = `an action of the transaction model ${model} in a flow a platform event triggers`;
-  const stop = onEvent && !neverRuns ? b.gap(el.name, reason) : undefined;
+  const stop = onEvent && !neverRuns ? b.gap(el.name, reason) : (fr: Frame): never => {
+    throw flowGap(fr, el.name, reason);
+  };
   return {
     name: el.name,
     run(fr) {
       if (!fr.onEvent) return action.run(fr);
       if (neverRuns && onEvent) return null;
-      if (stop) return stop(fr);
-      throw flowGap(fr, el.name, reason);
+      return stop(fr);
     },
   };
 }

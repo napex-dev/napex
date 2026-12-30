@@ -8,7 +8,9 @@ import type { Build, Frame } from '../running/compiled.ts';
 import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFailedCreatorName } from './created-id.ts';
-import { compileComparedValue, compileRead, compileValue } from './references.ts';
+import { compileRead, compileValue } from './references.ts';
+import { elementNamed } from './names.ts';
+import { compileComparedValue } from './constants.ts';
 
 export type Test = (fr: Frame) => boolean;
 
@@ -121,8 +123,7 @@ export function joined<E>(join: Join, tests: ((over: E) => boolean)[]): (over: E
 }
 
 function isFoundCollection(b: Build, reference: string): boolean {
-  const lower = reference.toLowerCase();
-  const el = [...b.def.elements.values()].find((e) => e.name.toLowerCase() === lower);
+  const el = elementNamed(b, reference);
   return el?.kind === 'recordLookups' && !childText(el.node, 'outputReference') && childText(el.node, 'getFirstRecordOnly') !== 'true';
 }
 

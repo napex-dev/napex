@@ -1,36 +1,13 @@
 // Flow runner: the email actions, Send Email (`emailSimple`) and Email Alert (`emailAlert`), whose alert and template come from source (spec #52, #119).
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
-import { ApexException, type LoggedEmail, type Value } from '@napex/apex-model';
+import { ApexException, addressKind, boolean, string, type LoggedEmail, type Value } from '@napex/apex-model';
 import type { Build, Element, Frame, Read, Step } from '../running/compiled.ts';
 import { faultPath, refusal } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileActionInput, compileValue } from '../resources/references.ts';
-
-const SEND_INPUTS = new Set([
-  'emailAddresses',
-  'recipientAddresses',
-  'ccRecipientAddressList',
-  'bccRecipientAddressList',
-  'emailSubject',
-  'emailBody',
-  'composeEmailContent',
-  'sendRichBody',
-  'useLineBreaks',
-  'senderType',
-  'senderAddress',
-  'useEmailTemplate',
-  'emailTemplateId',
-  'recipientId',
-  'relatedRecordId',
-  'logEmailOnSend',
-]);
-
-const THREADING = new Set(['addThreadingTokenToBody', 'addThreadingTokenToSubject']);
-const COPIES = ['ccRecipientAddressList', 'bccRecipientAddressList'];
-const SENDERS = new Set(['CurrentUser', 'OrgWideEmailAddress']);
-
-const isBlank = (v: Value | undefined): boolean => v === null || v === undefined || (v.t === 'String' && v.v.trim() === '');
+import { compileActionInput, compileTextConstant } from '../resources/constants.ts';
+import { compileValue } from '../resources/references.ts';
+import { COPIES, NO_TEXT, bccAlone, idOf, isBlank, isTrue, listedIn, noAddress, otherSender, templateWithoutUse, textOf, unbuiltInputs, unbuiltLogging, unbuiltOfDefinition, unbuiltTemplated, unbuiltWritten, type SendInputs, type Unbuilt } from './email-unbuilt.ts';
 
 function compileInput(b: Build, element: string, p: XmlNode): Input {
   const name = childText(p, 'name') ?? '';
@@ -42,16 +19,6 @@ function compileInput(b: Build, element: string, p: XmlNode): Input {
   }
   return { name, read: compileActionInput(b, element, value) };
 }
-
-const textOf = (v: Value | undefined): string => (v?.t === 'String' ? v.v : '');
-
-const isOff = (v: Value): boolean => v === null || (v.t === 'Boolean' && !v.v);
-
-const listedIn = (v: Value | undefined): string[] => textOf(v).split(',').map((entry) => entry.trim()).filter(Boolean);
-
-const isTrue = (v: Value | undefined): boolean => (v?.t === 'Boolean' && v.v) || (v?.t === 'String' && v.v === 'True');
-
-const idOf = (v: Value | undefined): string | null => (v?.t === 'String' && v.v !== '' ? v.v : null);
 
 const required = (parameter: string): Refusal => ({ code: 'REQUIRED_FIELD_MISSING', text: `Because you didn't specify an Email Template ID, the ${parameter} parameter is required.\n` });
 const NO_TEMPLATE = required('Subject');
@@ -81,35 +48,31 @@ interface Input {
   list?: (fr: Frame) => Value[];
 }
 
-function noteUnbuiltInputs(b: Build, el: FlowElement): void {
-  const given = new Map(childrenNamed(el.node, 'inputParameters').map((p) => [childText(p, 'name') ?? '', p.children.find((c) => c.name === 'value')?.children[0]]));
-  const on = (name: string) => given.get(name)?.text === (given.get(name)?.name === 'stringValue' ? 'True' : 'true');
-  const has = (...names: string[]) => names.some((name) => given.has(name));
-  for (const name of given.keys()) if (!SEND_INPUTS.has(name) && (!THREADING.has(name) || on(name))) b.gap(el.name, `Send Email with the input ${name}`);
-  for (const name of COPIES) if (given.get(name)?.name === 'collectionElements') b.gap(el.name, `Send Email with ${name} as a collection`);
-  const sender = given.get('senderType');
-  const otherSender = sender?.name === 'stringValue' && !SENDERS.has(sender.text) ? sender.text : undefined;
-  if (!on('logEmailOnSend')) {
-    if (has('emailTemplateId') && !has('useEmailTemplate')) b.gap(el.name, 'Send Email with a template without useEmailTemplate');
-    if (!has('useEmailTemplate', 'emailTemplateId', 'emailAddresses', 'recipientAddresses', 'recipientId', 'ccRecipientAddressList')) b.gap(el.name, 'Send Email without an address');
-    if (otherSender !== undefined) b.gap(el.name, `Send Email with the sender ${otherSender}`);
-    return;
-  }
-  const logs = (what: string) => b.gap(el.name, `Send Email that logs ${what}`);
-  if (otherSender !== undefined) logs('an email from another sender');
-  if (has('recipientAddresses') && given.get('recipientAddresses')?.name !== 'collectionElements') logs('an email to a collection of addresses');
-  if (has('useEmailTemplate', 'emailTemplateId')) {
-    if (given.get('useEmailTemplate')?.name === 'booleanValue' && !on('useEmailTemplate')) logs('a template with useEmailTemplate off');
-    if (has('emailSubject', 'emailBody')) logs('a template with a subject or a body of its own');
-    return;
-  }
-  if (!has('emailSubject') || !has('emailBody')) logs('an email without a subject or a body');
-  if (!has('emailAddresses', 'recipientAddresses', 'recipientId')) logs('an email without a recipient');
+function definedInputs(b: Build, el: FlowElement): SendInputs {
+  const given = new Map(childrenNamed(el.node, 'inputParameters').map((p) => [childText(p, 'name') ?? '', p.children.find((c) => c.name === 'value')]));
+  const literal = (name: string): Value | undefined => {
+    const node = given.get(name);
+    const lit = node?.children[0];
+    if (!lit) return null;
+    if (lit.name === 'booleanValue') return boolean(lit.text === 'true');
+    if (lit.name === 'stringValue') return string(lit.text);
+    return compileTextConstant(b, node)?.({} as Frame);
+  };
+  const isList = (name: string) => !!given.get(name)?.children.length && given.get(name)!.children.every((c) => c.name === 'collectionElements');
+  return {
+    gives: (name) => given.has(name),
+    knows: (name) => literal(name) !== undefined,
+    value: (name) => literal(name) ?? null,
+    isList,
+    listed: () => (given.has('recipientAddresses') ? undefined : []),
+  };
 }
 
 export function compileSendEmail(b: Build, el: FlowElement): Element {
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => compileInput(b, el.name, p));
-  noteUnbuiltInputs(b, el);
+  const names = inputs.map((i) => i.name);
+  const defined = definedInputs(b, el);
+  for (const reason of unbuiltOfDefinition(defined, names)) b.gap(el.name, reason);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const next = b.link(el.node);
   const refuse = (fr: Frame, { code, text }: Refusal, hidesCode?: true): Step => {
@@ -120,50 +83,54 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
   const named = (fr: Frame, name: string) => inputs.find((i) => i.name === name)?.read(fr);
   const gives = (name: string) => inputs.some((i) => i.name === name);
   const listed = (fr: Frame) => inputs.find((i) => i.name === 'recipientAddresses')?.list?.(fr) ?? [];
+  const given = (fr: Frame): SendInputs => ({
+    gives,
+    knows: () => true,
+    value: (name) => named(fr, name) ?? null,
+    isList: (name) => !!inputs.find((i) => i.name === name)?.list,
+    listed: () => listed(fr),
+  });
+  const stopAt = (fr: Frame, ...rules: Unbuilt[]): void => {
+    for (const rule of rules) {
+      const reason = rule(given(fr));
+      if (reason !== undefined) throw flowGap(fr, el.name, reason);
+    }
+  };
   const wrongCopy = (fr: Frame): boolean => {
     const entries = COPIES.flatMap((name) => listedIn(named(fr, name)));
-    const wrong = entries.filter((entry) => !entry.includes('@') || entry.includes(';'));
-    const unrecorded = entries.find((entry) => !wrong.includes(entry) && !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(entry));
+    const unrecorded = entries.find((entry) => addressKind(entry) === 'unrecorded');
     if (unrecorded !== undefined) throw flowGap(fr, el.name, `Send Email with the CC or BCC address ${unrecorded}`);
-    return wrong.length > 0;
+    return entries.some((entry) => addressKind(entry) === 'wrong');
   };
   const orgWideRefused = (fr: Frame): boolean => {
     const address = named(fr, 'senderAddress');
     return textOf(named(fr, 'senderType')) === 'OrgWideEmailAddress' && !(address?.t === 'String' && fr.host.hasOrgWideAddress(address.v));
   };
   type To = Pick<LoggedEmail, 'addresses' | 'recipientId' | 'relatedId' | 'orgWideAddress' | 'cc' | 'bcc'>;
-  type Gap = (what: string) => Error;
-  const written = (fr: Frame, to: To, gap: Gap): LoggedEmail | Refusal => {
-    const subject = named(fr, 'emailSubject');
+  const written = (fr: Frame, to: To): LoggedEmail | Refusal => {
+    stopAt(fr, ...unbuiltWritten);
+    const subject = textOf(named(fr, 'emailSubject'));
     const body = named(fr, 'emailBody');
-    const rich = isTrue(named(fr, 'sendRichBody'));
-    if (subject?.t !== 'String' || isBlank(subject)) throw gap('an email without a subject or a body');
     if (body?.t !== 'String' || isBlank(body)) {
-      if (!rich || !gives('emailBody') || !to.addresses.length || orgWideRefused(fr)) throw gap('an email without a subject or a body');
+      if (!to.addresses.length || orgWideRefused(fr)) throw flowGap(fr, el.name, NO_TEXT);
       return required('Body');
     }
-    if (!to.addresses.length && to.recipientId === null) throw gap('an email without a recipient');
-    return { ...to, subject: subject.v, body: body.v, ...(rich && { richText: { lineBreaks: isTrue(named(fr, 'useLineBreaks')) } }) };
+    return { ...to, subject, body: body.v, ...(isTrue(named(fr, 'sendRichBody')) && { richText: { lineBreaks: isTrue(named(fr, 'useLineBreaks')) } }) };
   };
-  const templated = (fr: Frame, to: To, gap: Gap): LoggedEmail | Refusal => {
-    if (gives('useEmailTemplate') && !isTrue(named(fr, 'useEmailTemplate'))) throw gap('a template with useEmailTemplate off');
-    if (gives('emailSubject') || gives('emailBody')) throw gap('a template with a subject or a body of its own');
+  const templated = (fr: Frame, to: To): LoggedEmail | Refusal => {
+    stopAt(fr, ...unbuiltTemplated);
     const templateId = idOf(named(fr, 'emailTemplateId'));
     return templateId === null ? NO_TEMPLATE : { ...to, templateId };
   };
   const log = (fr: Frame): Step => {
-    const gap = (what: string) => flowGap(fr, el.name, `Send Email that logs ${what}`);
-    const sender = named(fr, 'senderType');
-    const fromOrgWide = textOf(sender) === 'OrgWideEmailAddress';
-    if (sender !== undefined && !SENDERS.has(textOf(sender))) throw gap('an email from another sender');
-    const list = inputs.find((i) => i.name === 'recipientAddresses');
-    if (list && !list.list) throw gap('an email to a collection of addresses');
+    stopAt(fr, ...unbuiltLogging);
+    const fromOrgWide = textOf(named(fr, 'senderType')) === 'OrgWideEmailAddress';
     const addresses = [named(fr, 'emailAddresses'), ...listed(fr)].flatMap((a) => (a?.t === 'String' && !isBlank(a) ? [a.v] : []));
     const [cc, bcc] = COPIES.map((name) => textOf(named(fr, name)));
     const to = { addresses, recipientId: idOf(named(fr, 'recipientId')), relatedId: idOf(named(fr, 'relatedRecordId')), ...(fromOrgWide && { orgWideAddress: textOf(named(fr, 'senderAddress')) }), ...(cc && { cc }), ...(bcc && { bcc }) };
-    const mail = gives('emailTemplateId') || isTrue(named(fr, 'useEmailTemplate')) ? templated(fr, to, gap) : written(fr, to, gap);
+    const mail = gives('emailTemplateId') || isTrue(named(fr, 'useEmailTemplate')) ? templated(fr, to) : written(fr, to);
     if ('text' in mail) {
-      if (wrongCopy(fr)) throw gap('a CC or BCC address that is no address beside another refusal');
+      if (wrongCopy(fr)) throw flowGap(fr, el.name, 'Send Email that logs a CC or BCC address that is no address beside another refusal');
       return refuse(fr, mail);
     }
     const refused = fr.host.logEmail(mail);
@@ -173,21 +140,21 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
   };
   const hasRecipient = (fr: Frame): boolean => {
     if (listed(fr).some((a) => !isBlank(a)) || !isBlank(named(fr, 'emailAddresses')) || listedIn(named(fr, 'ccRecipientAddressList')).length) return true;
-    if (listedIn(named(fr, 'bccRecipientAddressList')).length) throw flowGap(fr, el.name, 'Send Email to a BCC address alone');
+    stopAt(fr, bccAlone);
     return false;
   };
   const refusalOfSending = (fr: Frame): Refusal | undefined => {
     if (isTrue(named(fr, 'useEmailTemplate'))) {
       const refused = renderTemplate(fr, el.name, named);
       if (refused) return refused;
+    } else {
+      stopAt(fr, templateWithoutUse);
+      if (!hasRecipient(fr)) {
+        stopAt(fr, noAddress);
+        return { code: 'EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR', text: '0 recipients\n' };
+      }
     }
-    else if (gives('emailTemplateId')) throw flowGap(fr, el.name, 'Send Email with a template without useEmailTemplate');
-    else if (!hasRecipient(fr)) {
-      if (!gives('recipientAddresses') && idOf(named(fr, 'recipientId')) === null) throw flowGap(fr, el.name, 'Send Email without an address');
-      return { code: 'EMAIL_NOT_PROCESSED_DUE_TO_PRIOR_ERROR', text: '0 recipients\n' };
-    }
-    const sender = named(fr, 'senderType');
-    if (sender !== undefined && !SENDERS.has(textOf(sender))) throw flowGap(fr, el.name, `Send Email with the sender ${sender?.t === 'String' ? sender.v : 'null'}`);
+    stopAt(fr, otherSender);
     return orgWideRefused(fr) ? { code: 'INVALID_ARGUMENT_TYPE', text: 'Org-Wide Email provided is not valid. Please fix and try again.\n' } : undefined;
   };
   const send = (fr: Frame): Step => {
@@ -202,10 +169,7 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
-      for (const i of inputs) {
-        if (!SEND_INPUTS.has(i.name) && !(THREADING.has(i.name) && isOff(i.read(fr)))) throw flowGap(fr, el.name, `Send Email with the input ${i.name}`);
-        if (COPIES.includes(i.name) && i.list) throw flowGap(fr, el.name, `Send Email with ${i.name} as a collection`);
-      }
+      stopAt(fr, ...unbuiltInputs(names));
       return isTrue(named(fr, 'logEmailOnSend')) ? log(fr) : send(fr);
     },
   };

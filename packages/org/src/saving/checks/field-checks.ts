@@ -47,7 +47,7 @@ export function fieldErrors(org: CheckedOrg, s: SObjectState, given?: SObjectSta
     if (v?.t !== 'String') continue;
     if (f.type === 'time') throw new NotImplementedError(`a save of the text '${v.v}' that a flow wrote to the Time field ${f.name}`, org.loc);
     if (f.length !== undefined && TEXT.has(f.type) && v.v.length > f.length && !UNBOUNDED.has(`${s.describe.name}.${f.name}`)) return tooLong(f, v.v);
-    if (f.type === 'reference' && !shapedAsId(v.v)) return { code: 'MALFORMED_ID', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
+    if (f.type === 'reference' && v.v !== '' && !shapedAsId(v.v)) return { code: 'MALFORMED_ID', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
     if (f.type === 'reference' && !pointsTo(org, f, v.v)) return { code: 'FIELD_INTEGRITY_EXCEPTION', message: `${f.label ?? f.name}: id value of incorrect type: ${v.v}`, fields: [f.name] };
     const missing = missingTarget(org, s, f, v.v, prior);
     if (missing) return missing;

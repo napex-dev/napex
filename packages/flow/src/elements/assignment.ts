@@ -7,7 +7,8 @@ import { compileCalculation } from '../resources/calculation.ts';
 import { withCopy } from '../resources/collections.ts';
 import { originOf } from '../resources/converted-text.ts';
 import { compileCount, compileRecordAdd, emptyWhenUnset, recordCollection } from '../resources/record-collections.ts';
-import { compileTextConstant, compileWrite, compileWrittenValue } from '../resources/references.ts';
+import { compileTextConstant } from '../resources/constants.ts';
+import { compileWrite, compileWrittenValue } from '../resources/references.ts';
 
 type Item = (fr: Frame) => void;
 

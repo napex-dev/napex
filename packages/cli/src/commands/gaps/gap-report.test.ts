@@ -21,4 +21,12 @@ describe('gapReport, flows', () => {
     const text = gapReport({ warnings: [], root: null, classes: 0, namespaces: {}, parseErrors: [], gaps: [], missing: [], automations: [], flows, nativeUses: { total: 0, unresolved: 0 } }, false);
     expect(text).toMatch(/Case, on insert[\s\S]*Route\.Do {2}element transforms[\s\S]*2 of 3 active flows[\s\S]*1 scheduled/);
   });
+
+  it('counts the blocked flows beside the features in its last line', () => {
+    const steps = [{ step: 'Do', reason: 'element transforms' }];
+    const flow = { flow: 'Route', steps };
+    const flows = { startable: 1, built: 0, blocked: [{ object: 'Case', event: 'insert' as const, flows: [flow] }, { object: 'Case', event: 'update' as const, flows: [flow] }], apart: { scheduled: [], screen: [], surveys: [] } };
+    const text = gapReport({ warnings: [], root: null, classes: 0, namespaces: {}, parseErrors: [], gaps: [], missing: [], automations: [], flows, nativeUses: { total: 0, unresolved: 0 } }, false);
+    expect(text).toContain('0 features missing · 1 flow with a step that is not built · 0 parse errors');
+  });
 });

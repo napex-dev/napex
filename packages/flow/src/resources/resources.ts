@@ -1,20 +1,18 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
 import { childText, type FlowElement, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
-import { Decimal, FLOW_FORMULA_GLOBALS, MS_PER_DAY, temporalOf, findField, getField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type RecordFlowRow, type SObjectDescribe } from '@napex/apex-model';
+import { Decimal, isGivenToFormula, MS_PER_DAY, temporalOf, findField, getField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type RecordFlowRow, type SObjectDescribe } from '@napex/apex-model';
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileCreatedId, compileFailedCreatorName } from './created-id.ts';
+import { elementNamed } from './names.ts';
 
 export function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
   return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
 }
 
-export function elementNamed(b: Build, name: string): FlowElement | undefined {
-  const lower = name.toLowerCase();
-  return [...b.def.elements.values()].find((e) => e.name.toLowerCase() === lower);
-}
+export const GROUPED_FROM = 1000;
 
 export const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
 
@@ -75,8 +73,8 @@ function compileVariableRead(b: Build, result: string, lower: string): HeldRead 
 }
 
 function compileItemRead(b: Build, element: string, formula: FlowFormula, lower: string): HeldRead | undefined {
-  const loop = [...b.def.elements.values()].find((e) => e.kind === 'loops' && e.name.toLowerCase() === lower);
-  const collection = loop && childText(loop.node, 'collectionReference');
+  const loop = elementNamed(b, lower);
+  const collection = loop?.kind === 'loops' ? childText(loop.node, 'collectionReference') : undefined;
   const items = collection ? named(b.def.variables, collection) : undefined;
   if (formula.dataType !== 'String' || !items?.isCollection || items.dataType !== 'String') return undefined;
   const read = textRead(b.slotOf(loop!.name));
@@ -115,7 +113,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
         if (!seen.includes(lower)) scan(other, [...seen, lower]);
       } else if (lower.startsWith('$record')) readsRecord = true;
       else if (lower.startsWith('$')) {
-        if (!FLOW_FORMULA_GLOBALS.has(lower) && !FLOW_FORMULA_GLOBALS.has(m[1]!.toLowerCase())) unread(m[1]!);
+        if (!isGivenToFormula(m[1]!, false)) unread(m[1]!);
       } else if (path.length) {
         if (getRecordsNamed(b, lower)) heads.add(lower);
         else unread(m[1]!);
@@ -139,7 +137,10 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
   return { lookups, variableReads, createdIdReads, readsRecord, hasCase, hasBegins };
 }
 
-export const getRecordsNamed = (b: Build, lower: string) => [...b.def.elements.values()].find((e) => e.kind === 'recordLookups' && e.name.toLowerCase() === lower);
+export function getRecordsNamed(b: Build, name: string): FlowElement | undefined {
+  const el = elementNamed(b, name);
+  return el?.kind === 'recordLookups' ? el : undefined;
+}
 
 const FIELD_RESULT_TYPE: Record<string, FlowFormulaType> = { boolean: 'boolean', double: 'number', int: 'number', long: 'number', currency: 'number', percent: 'number', date: 'date', datetime: 'datetime' };
 
@@ -251,7 +252,7 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
           if (p.variable && v?.t === 'Decimal') return variableText(fr, element, p.variable, v.v);
           if (v?.t === 'Decimal' && v.v.scale < 0) throw flowGap(fr, element, 'a number with a negative scale in a text template');
           if (v === null) return '';
-          if (p.ofParent && v.t === 'Decimal' && Math.abs(v.v.toNumber()) >= 1000) throw flowGap(fr, element, 'a number of a thousand or more of a parent record in a text template');
+          if (p.ofParent && v.t === 'Decimal' && Math.abs(v.v.toNumber()) >= GROUPED_FROM) throw flowGap(fr, element, 'a number of a thousand or more of a parent record in a text template');
           const t = temporalOf(v);
           if (t?.kind === 'Date') return dateText(fr, element, t.key);
           return v.t === 'Decimal' ? plain(v.v.toString()) : fr.host.textOf(v);

@@ -10,13 +10,13 @@ The runner implements FlowRunnerPort and reads the running program through FlowH
 
 ## Consequences
 
-The runtime and the save import no flow code, and the runner is tested with a fake host. A flow's DML is one statement under all or none, its queries count against limits, and a failed row is returned rather than thrown.
+The runtime and the save import no flow code, and the runner is tested with a fake host. A flow's DML is one partial statement, its queries count against limits, and a failed row is returned rather than thrown.
 
 ## In the code
 
 - `packages/apex/model/src/flows.ts`, `RecordFlowRow.record`: `$Record`: the trigger copy of the row. A before-save flow writes to it, and what it writes is what the save stores.
 - `packages/apex/model/src/flows.ts`, `RecordFlowFailure`: A row the flows failed: the save of that row fails with the errors of each flow in turn, the one of a fault no fault path handled (case dml/180) or the messages of the Custom Error elements its interview reached (cases dml/364, 366).
-- `packages/flow/src/running/host.ts`, `FlowSaving.save`: One DML statement under all or none; each row of an update or a delete has its Id.
+- `packages/flow/src/running/host.ts`, `FlowSaving.save`: One partial DML statement, which returns the rows that failed; each row of an update or a delete has its Id.
 - `packages/flow/src/running/host.ts`, `FlowQuerying.queryMany`: Queries of one object that differ in their filters only (the Get Records of interviews of one save): counted as the one query the org makes for all of them; each query's own rows.
 - `packages/flow/src/running/host.ts`, `FlowFormulas.clock`: `$Flow.CurrentDate` (a Date: today in the running user's time zone) and `$Flow.CurrentDateTime` (now).
 - `packages/flow/src/running/host.ts`, `FlowFormulas.userRoleField`: `$UserRole.<field>`: the field of the running user's role (the `runAs` user's inside a block), null when the user has no role.

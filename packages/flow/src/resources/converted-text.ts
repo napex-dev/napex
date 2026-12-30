@@ -2,13 +2,14 @@
 
 import { ApexException, MS_PER_DAY, string, temporalOf, type Value } from '@napex/apex-model';
 import { fieldsOf, formatNumber, formatPattern, formatScaled, offsetAt } from '@napex/apex-values';
-import { childText, childrenNamed, type FlowFormula, type FlowVariable, type XmlNode } from '@napex/schema';
+import { type FlowFormula, type FlowVariable, type XmlNode } from '@napex/schema';
 import type { Build, Frame, Origin } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { kindOf } from './collections.ts';
 import { exactly } from './number-text.ts';
 import { named } from './resources.ts';
 import { isText } from './variable-types.ts';
+import { elementNamed, constantNamed } from './names.ts';
 
 export interface Writing {
   frame: Frame;
@@ -31,11 +32,11 @@ export function originOf(b: Build, node: XmlNode | undefined): Origin | undefine
   if (value.name !== 'elementReference') return { from: 'literal' };
   const [head = '', field] = value.text.split('.');
   const lower = head.toLowerCase();
-  if (childrenNamed(b.def.node, 'constants').some((c) => childText(c, 'name')?.toLowerCase() === value.text.toLowerCase() && childText(c, 'dataType') === 'String')) return { from: 'constant' };
+  if (constantNamed(b, value.text, 'String')) return { from: 'constant' };
   if (lower === '$flow') return declared('variable', { dataType: GLOBAL_DATES[field?.toLowerCase() ?? ''] ?? '' });
   if (field === undefined) return declared('variable', named(b.def.variables, head)) ?? declared('formula', named(b.def.formulas, head));
   const holdsRecord = lower === '$record' || lower === '$record__prior' || named(b.def.variables, head)?.objectType !== undefined;
-  const element = [...b.def.elements.values()].find((e) => e.name.toLowerCase() === lower);
+  const element = elementNamed(b, head);
   return holdsRecord || element?.kind === 'recordLookups' || element?.kind === 'loops' ? { from: 'field' } : undefined;
 }
 

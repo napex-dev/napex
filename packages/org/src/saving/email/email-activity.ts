@@ -104,7 +104,7 @@ export function insertUnstamped(host: SaveHost, describe: SObjectDescribe, value
   return id;
 }
 
-export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[]; byFlow?: boolean }): string {
+export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[]; ofFlow?: boolean }): string {
   const records = host.run.store.records;
   const task = host.sobject('Task');
   const message = host.sobject('EmailMessage');
@@ -112,7 +112,7 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
   const subject = mail.subject ?? '';
   const body = mail.taskBody ?? mail.plain ?? mail.html;
   const now = nowMs();
-  const toCase = mail.byFlow === true && mail.whatId !== null && records.get(mail.whatId)?.describe.name === 'Case';
+  const toCase = mail.ofFlow === true && mail.whatId !== null && records.get(mail.whatId)?.describe.name === 'Case';
   const described = () => (toCase ? caseDescription(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body) : description(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body, mail.files ?? []));
   const today = Math.floor((now + offsetAt(runningTimeZone(host.run, host.loc), now)) / MS_PER_DAY);
   const taskId = mail.whoId === null && mail.whatId === null ? null : records.insert(
@@ -128,7 +128,7 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
       ['ActivityDate', dateValue(today)],
       ['OwnerId', string(runningUserId(host.run))],
       ['Description', described()],
-      ...(mail.byFlow ? accountOf(host, mail.whoId, mail.whatId) : []),
+      ...(mail.ofFlow ? accountOf(host, mail.whoId, mail.whatId) : []),
     ]),
   );
   return insertUnstamped(
@@ -138,7 +138,7 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
       ['Subject', string(subject)],
       ['ToAddress', string(lines(mail.to))],
       ...(toCase ? [['ParentId', unreadText(host, 'the ParentId of a logged email related to a Case')] as [string, Value]] : []),
-      ...(mail.byFlow ? copyFields([['CcAddress', lines(mail.cc)], ['BccAddress', lines(mail.bcc)]]) : []),
+      ...(mail.ofFlow ? copyFields([['CcAddress', lines(mail.cc)], ['BccAddress', lines(mail.bcc)]]) : []),
       ['FromAddress', senderOf(host, 'FromAddress', mail.orgWideId)],
       ['FromName', senderOf(host, 'FromName', mail.orgWideId)],
       ['ValidatedFromAddress', senderOf(host, 'ValidatedFromAddress', mail.orgWideId)],

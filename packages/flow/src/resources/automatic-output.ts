@@ -4,7 +4,8 @@ import { childText, type FlowElement, type FlowVariable, type XmlNode } from '@n
 import { boolean, sobjectOf, temporalOf, type InvocableParam, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { elementNamed, named } from './resources.ts';
+import { GROUPED_FROM, named } from './resources.ts';
+import { elementNamed } from './names.ts';
 
 const UNRECORDED = { t: 'String', v: 'unrecorded output' } as const satisfies Value;
 
@@ -39,8 +40,6 @@ export function compileAutomaticRead(b: Build, found: AutomaticOutput): Read {
 const mentions = (node: XmlNode, pattern: RegExp): number => (node.text.match(pattern)?.length ?? 0) + node.children.reduce((sum, child) => sum + mentions(child, pattern), 0);
 
 export const namedMoreThanOnce = (b: Build, reference: string): boolean => mentions(b.def.node, new RegExp(`(?<=^\\s*|\\{!\\s*)${reference.replaceAll('.', '\\.')}(?=\\.|\\s*\\}|\\s*$)`, 'gi')) > 1;
-
-const GROUPED_FROM = 1000;
 
 export function compileTemplateOutput(element: string, { element: owner, variable, output }: AutomaticOutput, read: Read, ofRecord: boolean): Read {
   const ofAction = owner.kind === 'actionCalls';

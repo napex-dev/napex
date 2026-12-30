@@ -1,6 +1,6 @@
 // Flow formulas: a flow's formula or entry condition written with merge fields (`{!$Record.Amount__c}`), evaluated by the formula engine over a record (docs/explanation/design/data.md). A merge field may also name another formula of the flow (inlined), a variable or loop item the flow holds, or read `$Flow.CurrentDate` / `CurrentDateTime`.
 
-import { findField, FLOW_FORMULA_GLOBALS, MS_PER_DAY, NotImplementedError, sobjectOf, string, type FieldDescribe, type FlowFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { findField, isGivenToFormula, MS_PER_DAY, NotImplementedError, sobjectOf, string, type FieldDescribe, type FlowFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
 import { ORGANIZATION_ID, runningTimeZone, type StoredFields } from '../records/index.ts';
 import { profileName, userId } from './flow-user.ts';
 import { flowClock } from './flow-clock.ts';
@@ -44,7 +44,7 @@ function engineFormula(host: FormulaHost, f: FlowFormula, expression = f.express
     const [head, ...path] = ref.split('.');
     const lower = head!.toLowerCase();
     const global = ref.toLowerCase();
-    if (lower.startsWith('$') && !FLOW_FORMULA_GLOBALS.has(lower) && (f.entry || !FLOW_FORMULA_GLOBALS.has(global))) throw new NotImplementedError(`${f.what}: ${ref}`, host.loc);
+    if (lower.startsWith('$') && !isGivenToFormula(ref, !!f.entry)) throw new NotImplementedError(`${f.what}: ${ref}`, host.loc);
     if (lower === '$flow' && path.length === 1) {
       const field = path[0]!.toLowerCase();
       const { ms, days } = flowClock({ timeZone: runningTimeZone(host.run, host.loc) });

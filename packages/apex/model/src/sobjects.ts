@@ -351,3 +351,14 @@ export function sharingReason(d: SObjectDescribe, name: string): string | undefi
   const wanted = name.toLowerCase();
   return values.find((v) => v.toLowerCase() === wanted) ?? (wanted.endsWith('__c') ? values.find((v) => v.toLowerCase().endsWith(`__${wanted}`)) : undefined);
 }
+
+export function recordId(row: ApexObject): string | null {
+  const s = sobjectOf(row)!;
+  const field = findField(s.describe, 'Id');
+  const id = field ? getField(s, field) : null;
+  return id === null ? null : String((id as { v: unknown }).v);
+}
+
+export const valuesOf = (row: ApexObject): string => JSON.stringify([...sobjectOf(row)!.fields.values()].map((slot) => [slot.name, slot.value]), (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
+
+export const repeatsAnId = (rows: readonly ApexObject[]): boolean => new Set(rows.map(recordId)).size < rows.length;

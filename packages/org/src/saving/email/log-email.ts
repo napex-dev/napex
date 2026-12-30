@@ -1,6 +1,6 @@
 // A single email a flow logs (Send Email with logEmailOnSend): what the org refuses of its recipient and related record, and the Task, EmailMessage and relations it leaves (cases dml/998, 999, 1000, 1161, 1165, and the flow answers of #203 and #315).
 
-import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value, addressKind } from '@napex/apex-model';
 import type { SaveHost } from '../save-host.ts';
 import { insertUnstamped, isId, orgWideIdOf, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
 import { asSaved, documentOf, richBody, textOfHtml, trackedHtml } from './html-body.ts';
@@ -104,9 +104,9 @@ function contentOf(host: SaveHost, templateId: string, whoId: string | null, wha
 const listed = (text: string): string[] => text.split(',').map((entry) => entry.trim()).filter(Boolean);
 
 function isAddress(host: SaveHost, entry: string): boolean {
-  if (!entry.includes('@') || entry.includes(';')) return false;
-  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(entry)) throw gap(host, `an email to the address ${entry}`);
-  return true;
+  const kind = addressKind(entry);
+  if (kind === 'unrecorded') throw gap(host, `an email to the address ${entry}`);
+  return kind === 'address';
 }
 
 function writtenAddresses(host: SaveHost, mail: LoggedEmail): string[] {
@@ -216,7 +216,7 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
   const { content, recipient, orgWideId } = found;
   const typed = besides(host, found.typed, recipient);
   const to = [...typed, ...(recipient ? [recipient.address] : [])];
-  const messageId = saveEmailActivity(host, { ...content, whoId: recipient?.id ?? null, whatId: mail.relatedId, to: [to.join('; ')], cc: cc.kept, bcc: bcc.kept, orgWideId, byFlow: true });
+  const messageId = saveEmailActivity(host, { ...content, whoId: recipient?.id ?? null, whatId: mail.relatedId, to: [to.join('; ')], cc: cc.kept, bcc: bcc.kept, orgWideId, ofFlow: true });
   saveRelations(host, messageId, { typed, recipient, cc: cc.kept, bcc: bcc.kept }, orgWideId);
   return null;
 }

@@ -1,7 +1,7 @@
 // Flow runner: what the DML elements share: the batch that saves the rows of every interview waiting at the element in one statement, and Update and Delete Records of a variable's records.
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { ApexException, findField, getField, sobjectOf, type ApexObject } from '@napex/apex-model';
+import { ApexException, recordId, repeatsAnId, valuesOf, type ApexObject } from '@napex/apex-model';
 import type { Statement } from './host.ts';
 import { itemsOf, recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
@@ -9,8 +9,6 @@ import { faultPath, faultRows, missingIdFault, noRecordsFault, refusal, repeated
 import { flowGap, gapElement } from './gap.ts';
 import { automaticOutput } from '../resources/automatic-output.ts';
 import { compileRead } from '../resources/references.ts';
-
-const valuesOf = (row: ApexObject): string => JSON.stringify([...sobjectOf(row)!.fields.values()].map((slot) => [slot.name, slot.value]), (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
 
 function eachOnce(statement: Statement, entries: Entry<ApexObject[]>[]): { rows: ApexObject[]; saved: number[][] } {
   const rows: ApexObject[] = [];
@@ -59,13 +57,13 @@ export function compileVariableDml(b: Build, el: FlowElement, spec: { statement:
         if (spec.statement === 'update') return next();
         if (fr.onEvent || itemsOf(given).length) throw flowGap(fr, el.name, `${spec.label} of no record`);
       }
-      if (rows.some((row) => idOf(row) === null)) {
+      if (rows.some((row) => recordId(row) === null)) {
         if (fr.record || fr.onEvent) throw flowGap(fr, el.name, `${spec.label} of a record without an Id`);
         const fault = missingIdFault(spec.statement);
         if (!onFault) throw new ApexException('System.FlowException', fault.unhandled);
         return { batch: refusal, request: fault, then: next(), ...faultPath(onFault) };
       }
-      if (hasRepeatedId(rows)) {
+      if (repeatsAnId(rows)) {
         if (spec.statement === 'delete' || fr.record || fr.onEvent) throw flowGap(fr, el.name, `${spec.label} of two records with one Id`);
         const fault = repeatedIdFault();
         if (!onFault) throw new ApexException('System.FlowException', fault.unhandled);
@@ -75,11 +73,3 @@ export function compileVariableDml(b: Build, el: FlowElement, spec: { statement:
     },
   };
 }
-
-function idOf(row: ApexObject): string | null {
-  const s = sobjectOf(row)!;
-  const id = getField(s, findField(s.describe, 'Id')!);
-  return id === null ? null : String((id as { v: unknown }).v);
-}
-
-const hasRepeatedId = (rows: ApexObject[]): boolean => new Set(rows.map(idOf)).size < rows.length;

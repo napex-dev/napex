@@ -21,7 +21,9 @@ const USAGE = `npm run hunt -- <command>
   score <topic> [--second]    where Napex differs, in groups; --second opens the held-out set
   score <topic> --text        only the refusals in another text, by the values of the slots they share
   rule <topic> [template]     what the org answers, as a rule for each template (first set until the second is open)
+  accepts <topic> [template]  only what the org accepts, as one table for each template
   show <topic> <group>        the questions of one group of the score
+  left <topic>                every difference, one on a line: the question, the org, Napex
   keep <topic>                writes a thin compile case of the questions that agree
   projects                    what napex check newly refuses in the public suites, against the base on origin/main
   check                       typecheck, checker tests, compile cases, every stored hunt and the projects, in one short report`;
@@ -187,6 +189,22 @@ function rule({ topic, probes, answers, keyOf, folder }: Hunt, only: string | un
   }
 }
 
+function accepts({ topic, probes, answers, keyOf, folder }: Hunt, only: string | undefined) {
+  const shown = probes.filter((p) => (p.set === 'first' || existsSync(join(folder, 'second-when-opened.txt'))) && (!only || p.template === only));
+  if (!shown.length) refuse(`no template ${only} in ${topic}`);
+  for (const [template, own] of groupedBy(shown, (p) => p.template)) {
+    const values = (slot: string) => new Set(own.map((p) => p.slots[slot])).size;
+    const [row, column] = Object.keys(own[0]!.slots).sort((a, b) => values(b) - values(a));
+    const accepted = own.filter((p) => !answers[keyOf(p.text)]!.refused);
+    const tables = [...groupedBy(accepted, (p) => Object.entries(p.slots).filter(([slot]) => slot !== row && slot !== column).map(([, value]) => value).join(' to '))].map(([rest, cells]) => ({
+      rest,
+      table: [...groupedBy(cells, (p) => p.slots[row!] ?? '')].map(([value, line]) => `  ${value} -> ${line.map((p) => p.slots[column!] ?? '').join(' | ')}`).join('\n'),
+    }));
+    console.log(`${template}:  ${own[0]!.text.length > 200 ? '' : own[0]!.text}`);
+    for (const [table, same] of groupedBy(tables, (t) => t.table)) console.log(`${same.map((t) => t.rest).filter(Boolean).join(', ')}\n${table}`);
+  }
+}
+
 async function keep(hunt: Hunt) {
   const { topic, helpers, needs, answers, keyOf } = hunt;
   const agreeing = (await compared(hunt, existsSync(openedFile(hunt)))).filter((p) => p.kind === 'agree');
@@ -333,6 +351,10 @@ else if (command === 'rule') {
   const hunt = open(topic);
   missing(hunt);
   rule(hunt, third);
+} else if (command === 'accepts') {
+  const hunt = open(topic);
+  missing(hunt);
+  accepts(hunt, third);
 } else if (command === 'score') {
   const hunt = open(topic);
   const all = await score(hunt, argv.includes('--second'));
@@ -345,6 +367,8 @@ else if (command === 'rule') {
   if (!group) refuse(`no group ${third}`);
   for (const p of group.probes.slice(0, SHOWN)) console.log(`${p.text}\n   org:   ${p.org ?? 'compiles'}\n   napex: ${p.napex ?? 'compiles'}`);
   if (group.probes.length > SHOWN) console.log(`… and ${group.probes.length - SHOWN} more`);
+} else if (command === 'left') {
+  for (const p of await score(open(topic), false)) if (p.kind !== 'agree') console.log([p.set, p.text, p.org ?? 'compiles', p.napex ?? 'compiles'].join('\t'));
 } else if (command === 'keep') await keep(open(topic));
 else if (command === 'projects') {
   const { ok, lines } = await projects();

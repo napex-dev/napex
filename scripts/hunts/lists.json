@@ -27,5 +27,27 @@
   "modifiers": {
     "first": ["", "public", "private", "global", "static", "final", "virtual", "abstract", "override"],
     "second": ["protected", "transient", "webservice", "testMethod", "public static", "public virtual", "public override", "private static final"]
+  },
+  "elements": {
+    "helpers": [
+      "public virtual class Sb_P {}",
+      "public virtual class Sb_C extends Sb_P implements Sb_I {}",
+      "public interface Sb_I {}",
+      "public class Sb_D extends Sb_C {}",
+      "public interface Sb_H extends Sb_I {}",
+      "public abstract class Sb_V {}",
+      "public enum Sb_E { A, B }",
+      "public virtual class Sb_XException extends Exception {}",
+      "public virtual class Sb_Q {}",
+      "public virtual class Sb_R extends Sb_Q implements Sb_J {}",
+      "public interface Sb_J {}",
+      "public class Sb_S extends Sb_R {}",
+      "public interface Sb_L extends Sb_J {}",
+      "public class Sb_W extends Sb_V implements Comparable { public Integer compareTo(Object o) { return 0; } }",
+      "public enum Sb_F { C, D }",
+      "public class Sb_YException extends Sb_XException {}"
+    ],
+    "first": ["Sb_P", "Sb_C", "Sb_D", "Sb_I", "Sb_H", "Sb_Q", "Sb_E", "Sb_XException", "Exception", "Object", "SObject", "Account", "String", "Id", "Integer", "Long", "HttpRequest", "List<Sb_C>", "List<Sb_P>", "List<String>"],
+    "second": ["Sb_Q", "Sb_R", "Sb_S", "Sb_J", "Sb_L", "Sb_V", "Sb_W", "Comparable", "Sb_F", "LoggingLevel", "Sb_XException", "Sb_YException", "DmlException", "Object", "SObject", "Contact", "Decimal", "Double", "Date", "Type", "Set<Sb_R>", "Set<Sb_Q>", "Map<String, Sb_R>", "Map<String, Sb_Q>"]
   }
 }

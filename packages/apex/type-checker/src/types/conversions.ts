@@ -1,16 +1,18 @@
 // Checker: conversions — what kind of type a value is, and whether the org ever takes one kind where another is wanted (cases compile/230-239, 244).
 
-import type { Checker } from '../checker.ts';
+import type { Checker, NativeTypeInfo } from '../checker.ts';
 import type { UserClass } from '../classes/classes.ts';
 import { exceptionBase } from '../classes/declarations.ts';
+import { platformInterface } from '../classes/platform-interfaces.ts';
 import { fullNativeName, genericFits, platformEnum } from './typing.ts';
 import { bareName, formatStatic, isCollectionOrMap, isNamed, isPrimitive, isScalar, sameStatic, takesChildRecords, type Named, type StaticType } from './static-type.ts';
 
-interface Parents {
-  readonly table: Checker['table'];
-}
+const namedNatives = (ck: Checker, cls: UserClass): (NativeTypeInfo | undefined)[] =>
+  [...ck.table.lineage(cls), ...ck.table.interfaces(cls)].flatMap((c) => c.decl.implements.filter((i) => !ck.table.lookup(i.name, c.outer ?? c)).map((i) => ck.natives.findClass(i.name)));
 
-const knowsEveryParent = (ck: Parents, cls: UserClass): boolean => !ck.table.foreignBase(cls) && ck.table.interfacesKnown(cls);
+const knowsEveryInterface = (ck: Checker, cls: UserClass): boolean => namedNatives(ck, cls).every(Boolean);
+
+export const knowsEveryParent = (ck: Checker, cls: UserClass): boolean => (!ck.table.foreignBase(cls) || !!exceptionBase(ck, cls)) && knowsEveryInterface(ck, cls);
 
 type Kind = 'object' | 'scalar' | 'enum' | 'sobject' | 'collection' | 'exception' | 'user' | 'platform' | 'native';
 
@@ -18,7 +20,7 @@ export function kindOfValue(ck: Checker, t: Named): Kind | undefined {
   if (t.user) return 'user';
   if (t.sobject || isNamed(t, 'SObject')) return 'sobject';
   if (isNamed(t, 'Object')) return 'object';
-  if (t.args.length) return isCollectionOrMap(t) ? 'collection' : /^(iterable|iterator|comparator)$/i.test(bareName(t)) ? 'native' : undefined;
+  if (t.args.length) return isCollectionOrMap(t) ? 'collection' : ck.natives.findClass(t.name) ? 'native' : undefined;
   if (platformEnum(ck, t)) return 'enum';
   const { name } = t;
   if (isScalar(t) || isPrimitive(t)) return 'scalar';
@@ -28,33 +30,33 @@ export function kindOfValue(ck: Checker, t: Named): Kind | undefined {
   return ck.natives.lineage(native).some((c) => c.name === 'Exception') ? 'exception' : 'native';
 }
 
-function mayImplement(ck: Checker, cls: UserClass, to: Named): boolean {
+export function mayImplement(ck: Checker, cls: UserClass, to: Named): boolean {
   if (ck.table.foreignBase(cls) && !exceptionBase(ck, cls)) return true;
-  return [...ck.table.lineage(cls), ...ck.table.interfaces(cls)].some((c) =>
-    c.decl.implements.some((i) => {
-      if (ck.table.lookup(i.name, c.outer ?? c)) return false;
-      const native = ck.natives.findClass(i.name);
-      return !native || native === ck.natives.findClass(to.name);
-    }),
-  );
+  const wanted = ck.natives.findClass(to.name)?.name.toLowerCase();
+  return namedNatives(ck, cls).some((native) => !native || (!!wanted && ck.natives.typeNames(native).has(wanted)));
+}
+
+export function isInterfaceValue(ck: Checker, t: Named): boolean {
+  if (kindOfValue(ck, t) !== 'native') return false;
+  return !!platformInterface({ name: fullNativeName(ck.natives.findClass(t.name)!) });
 }
 
 function refusedNative(ck: Checker, from: Named, to: Named): boolean {
   const wanted = ck.natives.findClass(to.name);
   if (from.args.length && to.args.length && bareName(from) === bareName(to)) return genericFits(ck, from, to) === false;
-  if (bareName(from) === 'Iterator' && bareName(to) === 'Iterable') return true;
+  if (isInterfaceValue(ck, from)) return !ck.natives.typeNames(ck.natives.findClass(from.name)).has(wanted!.name.toLowerCase());
   return !!wanted?.constructors?.length && !ck.natives.lineage(ck.natives.findClass(from.name)).includes(wanted);
 }
 
 export function refusedKind(ck: Checker, from: Named, to: Named): boolean {
   if (isNamed(to, 'Object') || sameStatic(from, to) || takesChildRecords(from, to)) return false;
   const [source, target] = [kindOfValue(ck, from), kindOfValue(ck, to)];
-  if (source === 'collection' && (target === 'collection' || isNamed(to, 'Iterable'))) return refusedCollection(ck, from, to);
+  if (source === 'collection' && (target === 'collection' || isNamed(to, 'Iterable'))) return genericFits(ck, from, to) === false;
   if (!source || !target) return false;
   if (source === 'user') {
-    if (target === 'native') return !mayImplement(ck, from.user!, to);
+    if (target === 'native') return !mayImplement(ck, from.user!, to) || genericFits(ck, from, to) === false;
     if (target === 'exception') return !exceptionBase(ck, from.user!) || bareName(to).toLowerCase() !== 'exception';
-    if (target === 'user') return !ck.table.isSubtype(from.user!, to.user!) && (knowsEveryParent(ck, from.user!) || (!!exceptionBase(ck, from.user!) && ck.table.interfacesKnown(from.user!)));
+    if (target === 'user') return !ck.table.isSubtype(from.user!, to.user!) && knowsEveryParent(ck, from.user!);
     return true;
   }
   if (source !== target) return true;
@@ -63,15 +65,6 @@ export function refusedKind(ck: Checker, from: Named, to: Named): boolean {
   if (source === 'platform') return fullNativeName(ck.natives.findClass(from.name)!) !== fullNativeName(ck.natives.findClass(to.name)!);
   if (source === 'sobject') return !!to.sobject && from.sobject?.name !== to.sobject.name;
   return source === 'enum' && from.name !== to.name;
-}
-
-function refusedCollection(ck: Checker, from: Named, to: Named): boolean {
-  if (genericFits(ck, from, to) === false) return true;
-  const [held, wanted] = [from.args, to.args];
-  if (held.length !== 1 || wanted.length !== 1) return false;
-  const [a, b] = [held[0]!, wanted[0]!];
-  if (a.kind !== 'named' || b.kind !== 'named') return false;
-  return a.args.length || b.args.length || (!isNamed(a, 'Object') && kindOfValue(ck, a) !== kindOfValue(ck, b)) ? refusedKind(ck, a, b) : false;
 }
 
 export function shownType(ck: Checker, t: StaticType): string {

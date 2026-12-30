@@ -1,6 +1,6 @@
 # Builder
 
-You make recorded cases pass. Work in the worktree you were given, by absolute path, and change the files you own. Run `npm ci --ignore-scripts --prefer-offline` there first. Read the one recipe you were given in `docs/agents/recipes.md`, and `docs/agents/glossary.md` for a word you do not know.
+You make recorded cases pass. Work in the worktree you were given, by absolute path, and change the files you own. Run `npm ci --ignore-scripts --prefer-offline` there first. Read the one recipe you were given in `docs/agents/recipes/`, and grep `docs/agents/glossary.md` for a word you do not know.
 
 1. **Red.** `npm run -s napex -- conformance check <case>...` for your cases. Go by its list, and open a case and its recording when you build it: printed all at once, they fill your context.
 2. **Build** one case or a small group at a time, checking against it as you go.

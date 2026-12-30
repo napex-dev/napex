@@ -19,7 +19,7 @@ Changing a rule changes both compile errors and dispatch.
 - `packages/apex/type-checker/src/walk/calls.ts`, `call`: A name some class declares but no overload fits is an error whatever the superclass; a name nobody declares may be inherited from a foreign base.
 - `packages/apex/type-checker/src/walk/calls.ts`, `call`: A method removed after version N still compiles in a class whose own apiVersion is N or lower.
 - `packages/apex/type-checker/src/walk/calls.ts`, `settingInstance`: `Setting__c.getInstance()`, `getOrgDefaults()`, `getValues(id)`: a record of the custom setting, so a field read off it has its field's type (dlrs casts one to Integer).
-- `packages/apex/type-checker/src/walk/calls.ts`, `comparatorMismatch`: `list.sort(comparator)` where the comparator compares another type than the list holds (cases stubs/016, 018-021): a compile error unless the comparator's type is Object. Reported only for primitive element types.
+- `packages/apex/type-checker/src/references/native-arguments.ts`, `refusesSort`: `list.sort(comparator)` is taken when the list's element fits the type the comparator compares, by the rule for the elements of a collection (`elementFits`). Otherwise it is a compile error with a text of its own (cases stubs/016, 018-021, compile/305).
 - `packages/apex/type-checker/src/walk/calls.ts`, `instanceCall.sobject`: A record has SObject's methods, whatever class shares its object's name (cases sobjects/188-190).
 - `packages/apex/type-checker/src/walk/calls.ts`, `instanceCall`: A record's `get` is SObject's, an Object, so a null it gives takes an Object overload (`Date.valueOf(c.get(field))`, case dates/073).
 - `packages/apex/type-checker/src/walk/calls.ts`, `instanceCall`: Java's Map.entrySet() is there and hidden (types/088).

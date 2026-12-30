@@ -337,6 +337,30 @@ describe('members out of reach (case compile/119)', () => {
   });
 });
 
+describe('unknown names before a dot (case compile/304)', () => {
+  const org = syntheticSchema({ mayBeType: (name) => /^(string|boolean|object|integer)$/i.test(name) });
+  const check = (statement: string) => problemsWith(org, '', `public class Own { public static Own one; void m() { ${statement} } }`);
+
+  it('names the whole qualifier that is no type, and only the member of a type', () => {
+    expect(check('Object v = nope.y;')).toEqual(['Variable does not exist: nope']);
+    expect(check('nope.a.b();')).toEqual(['Variable does not exist: nope.a']);
+    expect(check('Own.a.b = null;')).toEqual(['Variable does not exist: Own.a']);
+    expect(check('Object v = Own.y;')).toEqual(['Variable does not exist: y']);
+    expect(check('Own.y = null;')).toEqual(['Variable does not exist: y']);
+  });
+
+  it('takes a platform namespace for no variable, also when a type has its name', () => {
+    const platform = syntheticSchema({ mayBeType: (name) => /^(object|metadata|metadata\.metadata)$/i.test(name) });
+    const read = (statement: string) => problemsWith(platform, '', `public class Own { void m() { ${statement} } }`);
+    expect(read('Object v = Metadata.y;')).toEqual(['Variable does not exist: Metadata']);
+    expect(read('Metadata.go();')).toEqual(['Variable does not exist: Metadata']);
+  });
+
+  it('takes a variable, a class and its static field as known', () => {
+    expect(check('Own o = null; Object v = o.one; Own.one.m(); Object w = Own.one;')).toEqual([]);
+  });
+});
+
 describe('assignments and operators (cases compile/280 to 287)', () => {
   const classes = ['public virtual class Parent {}', 'public class Child extends Parent {}', 'public class Other {}', 'public class Sink { public static void take(Child c) {} }'];
   const check = (script: string) => problems(script, ...classes);
@@ -361,6 +385,55 @@ describe('assignments and operators (cases compile/280 to 287)', () => {
     expect(check(`Child c; Object o = c < c;`)).toEqual(['Inequality operator not allowed for this type: Child']);
     expect(check(`Object o; if (o) {}`)).toEqual(['Condition expression must be of type Boolean: Object']);
     expect(check(`Object o = 'a'++;`)).toEqual(['Expression cannot be assigned']);
+  });
+});
+
+describe('a collection where another is wanted (hunt collection-types)', () => {
+  const classes = ['public virtual class Parent {}', 'public class Child extends Parent {}'];
+  const check = (script: string) => problems(script, ...classes);
+
+  it('takes elements that fit', () => {
+    expect(check(`List<Child> a; List<Parent> b = a; Map<String, Child> c; Map<String, Parent> d = c;`)).toEqual([]);
+  });
+
+  it('refuses elements that do not fit, at any depth', () => {
+    expect(check(`List<Parent> a; List<Child> b = a;`)).toEqual(['Illegal assignment from List<Parent> to List<Child>']);
+    expect(check(`List<List<Parent>> a; List<List<Child>> b = a;`)).toEqual(['Illegal assignment from List<List<Parent>> to List<List<Child>>']);
+  });
+
+  it('takes a class that names a native interface only as what it names', () => {
+    const named = ['public class Call implements Callable { public Object call(String a, Map<String, Object> b) { return null; } }', 'public class Other {}'];
+    const callable = { ...list, name: 'Callable', typeParams: [] };
+    const natives: NativeTypes = { ...noNatives, findClass: (n) => (n.toLowerCase() === 'callable' ? callable : noNatives.findClass(n)) };
+    const checker = (script: string) => {
+      const classes = new Map(named.flatMap((src) => allClasses(buildClass(parseClass(src)))));
+      return new Checker(classes, natives).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
+    };
+    expect(checker(`Call a; Callable b = a; List<Call> c; List<Callable> d = c;`)).toEqual([]);
+    expect(checker(`List<Call> a; List<Other> b = a;`)).toEqual(['Illegal assignment from List<Call> to List<Other>']);
+  });
+
+  it('takes a value of a native interface only as that interface and Object', () => {
+    const info = (name: string) => ({ ...list, name, namespace: 'System', typeParams: [] });
+    const known = [info('Comparable'), info('Queueable')];
+    const natives: NativeTypes = { ...noNatives, findClass: (n) => known.find((k) => k.name.toLowerCase() === n.toLowerCase()) ?? noNatives.findClass(n), typeNames: (c) => new Set([c!.name.toLowerCase()]) };
+    const checker = (script: string) => new Checker(new Map(), natives).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
+    expect(checker(`Comparable a; Comparable b = a; Object c = a;`)).toEqual([]);
+    expect(checker(`Comparable a; Queueable b = a;`)).toEqual(['Illegal assignment from System.Comparable to System.Queueable']);
+  });
+
+  it('sorts a list by a Comparator of a type its elements fit', () => {
+    const comparator = { ...list, name: 'Comparator', namespace: 'System' };
+    const sort = { params: ['Comparator<T>'], returns: 'void', isStatic: false };
+    const known = [{ ...list, instance: new Map([['sort', [sort]]]), typeParams: ['T'] }, comparator];
+    const natives: NativeTypes = { ...noNatives, findClass: (n) => known.find((k) => k.name.toLowerCase() === n.toLowerCase()) ?? noNatives.findClass(n), lineage: (c) => (c ? [c] : []), typeNames: (c) => new Set([c!.name.toLowerCase()]) };
+    const checker = (script: string) => new Checker(new Map(), natives).checkAnonymous(parseAnonymous(script)).problems.map((p) => p.message);
+    expect(checker(`List<String> a; Comparator<Id> c; a.sort(c);`)).toEqual([]);
+    expect(checker(`List<Object> a; Comparator<String> c; a.sort(c);`)).toEqual(['Incompatible Comparator argument type: String, for collection: List<Object>']);
+  });
+
+  it('takes only the same key type from Map to Map', () => {
+    expect(check(`Map<Child, String> a; Map<Parent, String> b = a;`)).toEqual(['Illegal assignment from Map<Child,String> to Map<Parent,String>']);
   });
 });
 

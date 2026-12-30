@@ -1,0 +1,1248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN dec1000 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vN null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l3_vN dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vN null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vN null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vN null dec300 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vN null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vN null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vN null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN dec1000 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vN null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l30_vN dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vN null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vN null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vN null dec300 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vN null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vN null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vN null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN dec1000 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vN null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l300_vN dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vN null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vN null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vN null dec300 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vN null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vN null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vN null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN int10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN dec10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN dec100 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN dec1000 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN dec105 - -> 13.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN dbl10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vN null - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l325_vN dec105 - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vN null int3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vN null dec3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vN null dec300 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vN null dec125 -> 4.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vN null dbl3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vN null null -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l3_vN null - -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l325_vN null - -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur dec1000 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_vCur null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l3_vCur dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vCur null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vCur null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vCur null dec300 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vCur null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vCur null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_vCur null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur dec1000 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_vCur null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l30_vCur dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vCur null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vCur null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vCur null dec300 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vCur null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vCur null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_vCur null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur dec1000 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_vCur null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l300_vCur dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vCur null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vCur null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vCur null dec300 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vCur null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vCur null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_vCur null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur int10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur dec10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur dec100 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur dec1000 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur dec105 - -> 13.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur dbl10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_vCur null - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l325_vCur dec105 - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vCur null int3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vCur null dec3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vCur null dec300 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vCur null dec125 -> 4.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vCur null dbl3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_vCur null null -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l3_vCur null - -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l325_vCur null - -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money dec1000 - -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l3_money dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_money null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_money null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_money null dec300 -> 6.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_money null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_money null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_money null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money dec1000 - -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l30_money dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_money null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_money null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_money null dec300 -> 6.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_money null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_money null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_money null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money dec1000 - -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l300_money dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_money null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_money null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_money null dec300 -> 6.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_money null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_money null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_money null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money int10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money dec10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money dec100 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money dec1000 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money dec105 - -> 13.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money dbl10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money null - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l325_money dec105 - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_money null int3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_money null dec3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_money null dec300 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_money null dec125 -> 4.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_money null dbl3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_money null null -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l3_money null - -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l325_money null - -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount dec1000 - -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l3_amount dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_amount null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_amount null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_amount null dec300 -> 6.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_amount null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_amount null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_amount null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount dec1000 - -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l30_amount dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_amount null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_amount null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_amount null dec300 -> 6.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_amount null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_amount null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l30_add_amount null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount int10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount dec10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount dec100 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount dec1000 - -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount dec105 - -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount dbl10 - -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount null - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l300_amount dec105 - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_amount null int3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_amount null dec3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_amount null dec300 -> 6.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_amount null dec125 -> 4.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_amount null dbl3 -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l300_add_amount null null -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount int10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount dec10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount dec100 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount dec1000 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount dec105 - -> 13.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount dbl10 - -> 13.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount null - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l325_amount dec105 - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_amount null int3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_amount null dec3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_amount null dec300 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_amount null dec125 -> 4.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_amount null dbl3 -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l325_add_amount null null -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l3_amount null - -> 6.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "l3_add_l325_amount null - -> 6.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_money none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l3_money none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_money none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l30_money none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_money none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l300_money none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_money none - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l325_money none - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l3_amount none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l3_amount none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l30_amount none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l30_amount none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l300_amount none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l300_amount none - -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_l325_amount none - -> 3.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_l325_amount none - -> 3.25 s2"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,153 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_var [y] null -> [y] held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_var [] null -> [] held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_var null null -> null held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_lit_var [y] null -> [y] held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_lit_var [] null -> [] held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_lit_var null null -> null held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_lit null null -> [x] held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "note_empty null null -> [] held (Note__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_var [y] null -> [y] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_var [] null -> [] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_var null null -> null held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_lit_var [y] null -> [y] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_lit_var [] null -> [] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_lit_var null null -> null held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_lit null null -> [x] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "name_empty null null -> [] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_var [y] null -> [y] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_var [] null -> [] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_var null null -> null held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_lit_var [y] null -> [y] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_lit_var [] null -> [] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_lit_var null null -> null held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_lit null null -> [x] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account_empty null null -> [] held (Name)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "day_var null 2024-03-01 00:00:00 -> [2024-03-01 00:00:00] held (Day__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "day_var null null -> null held (Day__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "day_lit_var null 2024-03-01 00:00:00 -> [2024-03-01 00:00:00] held (Day__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "day_lit_var null null -> null held (Day__c)"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "day_lit null null -> [2024-02-28 00:00:00] held (Day__c)"
+    }
+  ],
+  "exception": null
+}

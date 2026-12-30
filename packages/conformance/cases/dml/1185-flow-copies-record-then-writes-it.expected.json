@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "b num insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b num insert saved amount 1.00 rate 1.00 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b num update saved amount 3.00 rate 3.00 note up day null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "b add insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b add insert saved amount 1.00 rate 1.00 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b add update saved amount 3.00 rate 3.00 note up day null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "b text insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b text insert saved amount 1.00 rate 1.00 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b text update saved amount 3.00 rate 3.00 note up day null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "b rev insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b rev insert saved amount 5.00 rate 1.00 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b rev update saved amount 5.00 rate 3.00 note up day null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "b revtext insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b revtext insert saved amount 1.00 rate 1.00 note via record day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "b revtext update saved amount 3.00 rate 3.00 note via record day null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a num insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a num insert saved amount 1.00 rate 2.00 note in day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a num insert seen num: $Record amount 1.00 note in, variable amount 99.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a num update saved amount 3.00 rate 4.00 note up day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a num update seen num: $Record amount 3.00 note up, variable amount 99.00"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a add insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a add insert saved amount 1.00 rate 2.00 note in day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a add insert seen add: $Record amount 1.00 note in, variable amount 11.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a add update saved amount 3.00 rate 4.00 note up day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a add update seen add: $Record amount 3.00 note up, variable amount 13.00"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a text insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a text insert saved amount 1.00 rate 2.00 note in day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a text insert seen text: $Record amount 1.00 note in, variable amount 1.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a text update saved amount 3.00 rate 4.00 note up day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a text update seen text: $Record amount 3.00 note up, variable amount 3.00"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a rev insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a rev insert saved amount 1.00 rate 2.00 note in day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a rev insert seen rev: $Record amount 5.00 note in, variable amount 1.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a rev update saved amount 3.00 rate 4.00 note up day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a rev update seen rev: $Record amount 5.00 note up, variable amount 3.00"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "a revtext insert apex amount 1 rate 2 note in day null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a revtext insert saved amount 1.00 rate 2.00 note in day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a revtext insert seen revtext: $Record amount 1.00 note via record, variable amount 1.00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "a revtext update saved amount 3.00 rate 4.00 note up day null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "a revtext update seen revtext: $Record amount 3.00 note via record, variable amount 3.00"
+    }
+  ],
+  "exception": null
+}

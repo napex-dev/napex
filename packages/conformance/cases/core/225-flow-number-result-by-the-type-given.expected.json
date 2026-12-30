@@ -1,0 +1,1798 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec1000 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 int3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dec3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dec30 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dec300 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dec15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dec125 -> 11.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dbl3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 dbl15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dec105 null -> 10.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN dbl10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dec300 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vN null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dec300 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vN dec105 null -> null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN int10 int3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN int10 dec3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN int10 dec300 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN int10 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN dec100 int3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN dec100 dec3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN dec100 dec300 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN dec100 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN null int3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN null dec3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN null dec300 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN null dbl3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vN null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec1000 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 int3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dec3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dec30 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dec300 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dec15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dec125 -> 11.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dbl3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 dbl15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dec105 null -> 10.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dec300 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur dbl10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dec300 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_vCur null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dec300 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_vCur dec105 null -> null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur int10 int3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur int10 dec3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur int10 dec300 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur int10 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur dec100 int3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur dec100 dec3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur dec100 dec300 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur dec100 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur null int3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur null dec3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur null dec300 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur null dbl3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_vCur null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 int3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dec3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 int3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dec3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 int3 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dec3 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dec30 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dec15 -> 11.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dbl3 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 dbl15 -> 11.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec1000 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 int3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dec3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dec30 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dec300 -> 13.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dec15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dec125 -> 11.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dbl3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 dbl15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dec105 null -> 10.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money dbl10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dec300 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 int3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dec3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dec300 -> 3.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money dec105 null -> null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money int10 int3 -> 7 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money int10 dec3 -> 7 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money int10 dec300 -> 7.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money int10 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money dec100 int3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money dec100 dec3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money dec100 dec300 -> 7.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money dec100 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money null int3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money null dec3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money null dec300 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money null dbl3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_money null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 int3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dec3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 int3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dec3 -> 13 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 int3 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dec3 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dec30 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dec15 -> 11.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dbl3 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 dbl15 -> 11.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec1000 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 int3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dec3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dec30 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dec300 -> 13.50 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dec15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dec125 -> 11.75 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dbl3 -> 13.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 dbl15 -> 12.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dec105 null -> 10.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 int3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dec3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dec30 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dec300 -> 13.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dec15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dec125 -> 11.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dbl3 -> 13.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 dbl15 -> 11.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount dbl10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dec300 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 int3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dec3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dec30 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dec300 -> 3.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dec15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dec125 -> 1.25 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dbl3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 dbl15 -> 1.5 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount dec105 null -> null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount int10 int3 -> 7 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount int10 dec3 -> 7 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount int10 dec300 -> 7.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount int10 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount int10 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount dec100 int3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount dec100 dec3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount dec100 dec300 -> 7.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount dec100 dbl3 -> 7.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount dec100 null -> 10.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount null int3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount null dec3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount null dec300 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount null dbl3 -> -3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "subtract_amount null null -> 0.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money none int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_money none dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money none int3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money none dec3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_money none dec300 -> 3.00 s2"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount none int3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "add_amount none dec3 -> 3.0 s1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount none int3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount none dec3 -> 3 s0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "assign_amount none dec300 -> 3.00 s2"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,1128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 int3 null -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 int3 0 -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out 3.0 s1, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 int3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain int3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 dec3 null -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 dec3 0 -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out 3.0 s1, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 dec3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 dec30 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 dec30 0 -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out 3.0 s1, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 dec30 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec30 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 dec300 null -> variable 3.0 s1, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 dec300 0 -> variable 3.0 s1, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out 3.0 s1, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 dec300 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec300 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 dec125 null -> variable 1.25 s2, mid null, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 dec125 0 -> variable 1.25 s2, mid null, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out 1.25 s2, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 dec125 0 -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec125 null -> variable 1.25 s2, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 dec1255 null -> variable 1.255 s3, mid null, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 dec1255 0 -> variable 1.26 s2, mid null, action saw 1.26 s2, returned 1.26 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw 1.255 s3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out 1.255 s3, child action saw 1.255 s3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 dec1255 null -> variable 1.255 s3, mid 1.26 s2, action saw 1.26 s2, returned 1.26 s2, child out null, child action saw 1.26 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 dec1255 0 -> variable 1.26 s2, mid 1.26 s2, action saw 1.26 s2, returned 1.26 s2, child out null, child action saw 1.26 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec1255 null -> variable 1.255 s3, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 long null -> variable 1.23456789 s8, mid null, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 long 0 -> variable 1.23 s2, mid null, action saw 1.23 s2, returned 1.23 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw 1.23456789 s8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out 1.23456789 s8, child action saw 1.23456789 s8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 long null -> variable 1.23456789 s8, mid 1.23 s2, action saw 1.23 s2, returned 1.23 s2, child out null, child action saw 1.23 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 long 0 -> variable 1.23 s2, mid 1.23 s2, action saw 1.23 s2, returned 1.23 s2, child out null, child action saw 1.23 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain long null -> variable 1.23456789 s8, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 dbl3 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 dbl3 0 -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out 3.0 s1, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 dbl3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dbl3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n2 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n2 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n2 null 0 -> variable 0.0 s1, mid null, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n2 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n2 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n2 null null -> variable null, mid 0.0 s1, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw 0.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n2 null 0 -> variable 0.0 s1, mid 0.0 s1, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw 0.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 int3 null -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 int3 0 -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out 3.0 s1, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 int3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain int3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 dec3 null -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 dec3 0 -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out 3.0 s1, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 dec3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 dec30 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 dec30 0 -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out 3.0 s1, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 dec30 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec30 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 dec300 null -> variable 3.0 s1, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 dec300 0 -> variable 3.0 s1, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out 3.0 s1, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 dec300 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec300 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 dec125 null -> variable 1.25 s2, mid null, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 dec125 0 -> variable 1.0 s1, mid null, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out 1.25 s2, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 dec125 null -> variable 1.25 s2, mid 1.0 s1, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw 1.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 dec125 0 -> variable 1.0 s1, mid 1.0 s1, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw 1.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec125 null -> variable 1.25 s2, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 dec1255 null -> variable 1.255 s3, mid null, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 dec1255 0 -> variable 1.0 s1, mid null, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw 1.255 s3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out 1.255 s3, child action saw 1.255 s3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 dec1255 null -> variable 1.255 s3, mid 1.0 s1, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw 1.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 dec1255 0 -> variable 1.0 s1, mid 1.0 s1, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw 1.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec1255 null -> variable 1.255 s3, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 long null -> variable 1.23456789 s8, mid null, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 long 0 -> variable 1.0 s1, mid null, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw 1.23456789 s8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out 1.23456789 s8, child action saw 1.23456789 s8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 long null -> variable 1.23456789 s8, mid 1.0 s1, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw 1.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 long 0 -> variable 1.0 s1, mid 1.0 s1, action saw 1.0 s1, returned 1.0 s1, child out null, child action saw 1.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain long null -> variable 1.23456789 s8, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 dbl3 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 dbl3 0 -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out 3.0 s1, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 dbl3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dbl3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_n0 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_n0 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_n0 null 0 -> variable 0.0 s1, mid null, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_n0 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_n0 null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_n0 null null -> variable null, mid 0.0 s1, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw 0.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_n0 null 0 -> variable 0.0 s1, mid 0.0 s1, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw 0.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur int3 null -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur int3 0 -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out 3.0 s1, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur int3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur int3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain int3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur dec3 null -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur dec3 0 -> variable 3.0 s1, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out 3.0 s1, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur dec3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur dec3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3 s0, returned 3.0 s1, child out null, child action saw 3 s0"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur dec30 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur dec30 0 -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out 3.0 s1, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur dec30 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur dec30 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec30 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur dec300 null -> variable 3.0 s1, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur dec300 0 -> variable 3.0 s1, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out 3.0 s1, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur dec300 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur dec300 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw 3.00 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec300 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur dec125 null -> variable 1.25 s2, mid null, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur dec125 0 -> variable 1.25 s2, mid null, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out 1.25 s2, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur dec125 null -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur dec125 0 -> variable 1.25 s2, mid 1.25 s2, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw 1.25 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec125 null -> variable 1.25 s2, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur dec1255 null -> variable 1.255 s3, mid null, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur dec1255 0 -> variable 1.26 s2, mid null, action saw 1.26 s2, returned 1.26 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw 1.255 s3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur dec1255 null -> variable 1.255 s3, mid 1.255 s3, action saw 1.255 s3, returned 1.255 s3, child out 1.255 s3, child action saw 1.255 s3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur dec1255 null -> variable 1.255 s3, mid 1.26 s2, action saw 1.26 s2, returned 1.26 s2, child out null, child action saw 1.26 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur dec1255 0 -> variable 1.26 s2, mid 1.26 s2, action saw 1.26 s2, returned 1.26 s2, child out null, child action saw 1.26 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dec1255 null -> variable 1.255 s3, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur long null -> variable 1.23456789 s8, mid null, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur long 0 -> variable 1.23 s2, mid null, action saw 1.23 s2, returned 1.23 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw 1.23456789 s8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur long null -> variable 1.23456789 s8, mid 1.23456789 s8, action saw 1.23456789 s8, returned 1.23456789 s8, child out 1.23456789 s8, child action saw 1.23456789 s8"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur long null -> variable 1.23456789 s8, mid 1.23 s2, action saw 1.23 s2, returned 1.23 s2, child out null, child action saw 1.23 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur long 0 -> variable 1.23 s2, mid 1.23 s2, action saw 1.23 s2, returned 1.23 s2, child out null, child action saw 1.23 s2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain long null -> variable 1.23456789 s8, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur dbl3 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur dbl3 0 -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out 3.0 s1, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur dbl3 null -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur dbl3 0 -> variable 3.0 s1, mid 3.0 s1, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw 3.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain dbl3 null -> variable 3.0 s1, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_cur null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "assign_see_cur null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_see_cur null 0 -> variable 0.0 s1, mid null, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_none_cur null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_assign_cur null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sub_add_cur null null -> variable null, mid 0.0 s1, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw 0.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "add_sub_cur null 0 -> variable 0.0 s1, mid 0.0 s1, action saw 0.0 s1, returned 0.0 s1, child out null, child action saw 0.0 s1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plain null null -> variable null, mid null, action saw null, returned null, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_field dec3 null -> variable 3 s0, mid null, action saw 3 s0, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_field dec30 null -> variable 3.0 s1, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_field dec300 null -> variable 3.00 s2, mid null, action saw 3.00 s2, returned 3.0 s1, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_field dec125 null -> variable 1.25 s2, mid null, action saw 1.25 s2, returned 1.25 s2, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_field dec1255 null -> variable 1.255 s3, mid null, action saw 1.255 s3, returned 1.255 s3, child out null, child action saw null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_field long null -> variable 1.23456789 s8, mid null, action saw 1.23456789 s8, returned 1.23456789 s8, child out null, child action saw null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "see_field null null -> System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "see_lit null null -> variable null, mid null, action saw 3.0 s1, returned 3.0 s1, child out null, child action saw null"
+    }
+  ],
+  "exception": null
+}

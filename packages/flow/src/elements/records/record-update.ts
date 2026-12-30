@@ -9,8 +9,8 @@ import { compileTriggeringUpdate } from './record-update-triggering.ts';
 
 export function compileRecordUpdate(b: Build, el: FlowElement): Element {
   const input = childText(el.node, 'inputReference');
-  if (hasChild(el.node, 'filters')) return compileFilteredUpdate(b, el);
   if (input?.toLowerCase() === '$record') return compileTriggeringUpdate(b, el);
   if (input?.toLowerCase().startsWith('$record.')) return compileRelatedUpdate(b, el);
+  if (hasChild(el.node, 'filters')) return compileFilteredUpdate(b, el);
   return compileVariableDml(b, el, { statement: 'update', label: 'Update Records', unbuilt: ['inputAssignments'] });
 }

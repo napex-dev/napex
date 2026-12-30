@@ -138,6 +138,21 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     query.save([record(widget)]);
     expect(query.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Tag__c'))])).toEqual([['update', ['set']]]);
 
+    const onlyIf = (input: string, operator: string, value: string) => `<recordUpdates><name>Put</name><inputReference>${input}</inputReference>${where('Name', operator, value)}${tagged}</recordUpdates>`;
+    const written = (name: string | undefined) => {
+      const flows = fakeFlows([triggering(onlyIf('$Record', 'NotEqualTo', literal('hit')), 'Put')]);
+      flows.save([record(widget, { Id: 'w1', ...(name !== undefined && { Name: name }) })]);
+      return flows.saved.map((s) => s.rows.map((r) => [read(r, 'Id'), read(r, 'Tag__c')]));
+    };
+    expect([written('miss'), written(undefined), written('HIT')]).toEqual([[[['w1', 'set']]], [[['w1', 'set']]], []]);
+
+    const then = (name: string, field: string, next?: string) => `<recordUpdates><name>${name}</name><inputReference>$Record</inputReference>${where(field, 'IsNull', '<booleanValue>true</booleanValue>')}<inputAssignments><field>${field}</field><value>${literal(name)}</value></inputAssignments>${to(next)}</recordUpdates>`;
+    const two = fakeFlows([triggering(`${then('A', 'Name', 'B')}${then('B', 'Tag__c')}`, 'A')]);
+    two.save([record(widget, { Id: 'w1' }), record(widget, { Id: 'w2', Name: 'kept' })]);
+    expect(two.saved.map((s) => s.rows.map((r) => read(r, 'Id')))).toEqual([['w1'], ['w1', 'w2']]);
+    const again = fakeFlows([triggering(`${then('A', 'Name', 'B')}${then('B', 'Name')}`, 'A')]);
+    expect(() => again.save([record(widget, { Id: 'w1' })])).toThrow('a filter on Name, a field of $Record that the flow updated before');
+
     const lookupTo = (name: string, referenceTo: string, relationshipName: string) => ({ ...widget.fields[1]!, name, type: 'reference', referenceTo: [referenceTo], relationshipName });
     const boxed = { ...widget, fields: [...widget.fields, lookupTo('Box__c', 'Box__c', 'Box__r')] } as typeof widget;
     const box = sobjectNamed('Box__c', ['Tag__c'], { childRelationships: [{ childSObject: 'Widget__c', field: 'Box__c', relationshipName: 'Widgets__r' }] });
@@ -152,6 +167,14 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     expect(related('$Record.Box__r', boxes, [inBox('a'), inBox('b'), inBox('a')], boxed)).toEqual([['a', 'b']]);
     expect(related('$Record.Box__r', boxes, [record(boxed, { Name: 'none' })], boxed)).toEqual([]);
     expect(related('$Record.Widgets__r', [record(boxed, { Id: 'w1' }), record(boxed, { Id: 'w2' })], [record(box, { Id: 'b1', Name: 'n' })], box)).toEqual([['n', 'n']]);
+
+    const removed = (rows: ReturnType<typeof record>[], started: ReturnType<typeof record>[]) => {
+      const gone = onlyIf('$Record.Box__r', 'EqualTo', '<booleanValue>true</booleanValue>');
+      const flows = fakeFlows([flow('Removed', `${gone}${recordStart('Put', 'RecordBeforeDelete')}`)], found(rows), [boxed, box]);
+      flows.save(started, { object: boxed, phase: 'before' });
+      return flows.saved.map((s) => s.rows.map((r) => read(r, 'Tag__c')));
+    };
+    expect([removed(boxes, [inBox('a'), inBox('b')]), removed([], [inBox('a')]), removed(boxes, [record(boxed, { Name: 'none' })])]).toEqual([[['set']], [], []]);
   },
 
   subflows() {

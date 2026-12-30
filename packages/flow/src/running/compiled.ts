@@ -13,6 +13,7 @@ export interface Frame {
   savedBeside?: readonly RecordFlowRow[];
   recordWritable: boolean;
   recordIsCopy: boolean;
+  recordWritten?: Set<string>;
   onEvent?: true;
   faultMessage?: string;
   customErrors?: Map<string, RecordFlowError>;

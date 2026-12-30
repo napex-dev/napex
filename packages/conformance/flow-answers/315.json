@@ -1,0 +1,368 @@
+{
+  "open": {
+    "prove_template/wrongCc": "gap",
+    "prove_body_kept/markup": "gap"
+  },
+  "answers": {
+    "rich_address/untabbed": {
+      "key": "6009defee42f8a47",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"untabbed\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"null\",\"untabbed\",\"null\"]"
+    },
+    "rich_address/parent": {
+      "key": "51d5225ebc98b251",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"parent\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"null\",\"parent\",\"null\"]"
+    },
+    "rich_address/case": {
+      "key": "80b31434b7e010bd",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"case\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"Additional To: mira@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: Havn\\nBody:\\nento\",\"null\",\"case\",\"null\"]"
+    },
+    "rich_address/asset": {
+      "key": "c3c3c276b7ffd73d",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"asset\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"null\",\"asset\",\"null\"]"
+    },
+    "rich_address/place": {
+      "key": "4063eabfbf31e48e",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_address/deleted": {
+      "key": "9150de0141bc000c",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = entity is deleted\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_address/missing": {
+      "key": "d2b03e46e59b0618",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = invalid cross reference id\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_address/user": {
+      "key": "f4676ae9919c5726",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_address/bad": {
+      "key": "e8b5cbdfb0d0db91",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = bad id nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "plain_address/untabbed": {
+      "key": "ff8a4a50cf8ec78c",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"<p>en</p>\\nto\",\"null\",\"untabbed\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\n<p>en</p>\\nto\",\"null\",\"untabbed\",\"null\"]"
+    },
+    "plain_address/case": {
+      "key": "82d0e26f78fea00d",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"<p>en</p>\\nto\",\"null\",\"case\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"Additional To: mira@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: Havn\\nBody:\\n<p>en</p>\\nto\",\"null\",\"case\",\"null\"]"
+    },
+    "plain_address/place": {
+      "key": "b71126a3d9172b50",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/untabbed": {
+      "key": "9f64e5841e99d874",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to<img></html>\",\"untabbed\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"contact\",\"untabbed\",\"account\"]"
+    },
+    "rich_recipient/parent": {
+      "key": "2a7b827e48c733c8",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to<img></html>\",\"parent\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"contact\",\"parent\",\"account\"]"
+    },
+    "rich_recipient/case": {
+      "key": "79a7439a3c0dca64",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"case\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"Additional To: otter@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: Havn\\nBody:\\nento\",\"contact\",\"case\",\"account\"]"
+    },
+    "rich_recipient/asset": {
+      "key": "8c91c6a4d02346a6",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to<img></html>\",\"asset\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"contact\",\"asset\",\"account\"]"
+    },
+    "rich_recipient/place": {
+      "key": "092c4029e1fa36f2",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/deleted": {
+      "key": "4179889f2597f287",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = entity is deleted\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/missing": {
+      "key": "80bf6bcf41a0aa5a",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = invalid cross reference id\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/user": {
+      "key": "8a5eefb3cbbe0702",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/alone": {
+      "key": "f093c41072e501f8",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to<img></html>\",\"null\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"contact\",\"null\",\"account\"]"
+    },
+    "rich_recipient/leadAlone": {
+      "key": "6e53a655b4c3de78",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"stoat@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to<img></html>\",\"null\",\"null\"] / relation ToAddress|stoat@example.net|Lead|lead\n[\"Email: Havn\",\"To: stoat@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"lead\",\"null\",\"null\"]"
+    },
+    "rich_recipient/leadUntabbed": {
+      "key": "2439b236d88c8e5a",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = WhatId is not available with saveAsActivity for sending emails to Leads.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/leadPlace": {
+      "key": "d4308569a6a8f307",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = WhatId is not available with saveAsActivity for sending emails to Leads.\nSaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rich_recipient/leadCase": {
+      "key": "b9e096943b471742",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = WhatId is not available with saveAsActivity for sending emails to Leads.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "plain_recipient/untabbed": {
+      "key": "f493ae3511969dd3",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"<p>en</p>\\nto\",\"null\",\"untabbed\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\n<p>en</p>\\nto\",\"contact\",\"untabbed\",\"account\"]"
+    },
+    "plain_recipient/place": {
+      "key": "6be61087949b4187",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "plain_recipient/case": {
+      "key": "98ef70350267e4ff",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Havn\",\"otter@example.net\",null,null,\"<p>en</p>\\nto\",\"null\",\"case\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Havn\",\"Additional To: otter@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: Havn\\nBody:\\n<p>en</p>\\nto\",\"contact\",\"case\",\"account\"]"
+    },
+    "template_address/untabbed": {
+      "key": "01a73703f448daee",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Note otterotter\",\"mira@example.net; otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"untabbed\",\"template\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"untabbed\",\"account\"]"
+    },
+    "template_address/parent": {
+      "key": "04c72b20855de172",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Note otterotter\",\"mira@example.net; otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"parent\",\"template\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"parent\",\"account\"]"
+    },
+    "template_address/case": {
+      "key": "4be03b9f610babe1",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Note otterotter\",\"mira@example.net; otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"case\",\"null\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"Additional To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"case\",\"account\"]"
+    },
+    "template_address/asset": {
+      "key": "1a27cd23e43d9cdd",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Note otterotter\",\"mira@example.net; otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"asset\",\"template\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"asset\",\"account\"]"
+    },
+    "template_address/place": {
+      "key": "d437c627fc428602",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = Invalid entity type for whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address/deleted": {
+      "key": "9ea9e771f695b14d",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = entity is deleted\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address/missing": {
+      "key": "37aa1e4ea9b055f9",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = invalid cross reference id\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address/user": {
+      "key": "8f856b87b2d1714a",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = Invalid entity type for whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address/bad": {
+      "key": "0e3b9cf40d313a3e",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = null\nvMsg = bad id nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address/named": {
+      "key": "75b758ac48a67fb9",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"On quay\",\"mira@example.net; otter@example.net\",null,null,\"About quay for otter\",\"null\",\"untabbed\",\"template\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: On quay\",\"To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: On quay\\nBody:\\nAbout quay for otter\",\"contact\",\"untabbed\",\"account\"]"
+    },
+    "template_address/namedCase": {
+      "key": "4a2af34708d84f24",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"On leak\",\"mira@example.net; otter@example.net\",null,null,\"About leak for otter\",\"null\",\"case\",\"null\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: On leak\",\"Additional To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: On leak\\nBody:\\nAbout leak for otter\",\"contact\",\"case\",\"account\"]"
+    },
+    "template_address/html": {
+      "key": "3f969e60b5cc2fc6",
+      "asked": "2026-12-30T21:56:39.908Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Side tarnotter\",\"mira@example.net; otter@example.net\",null,null,\"flat otterotter\",\"<html><div>Deep otterotter</div><img></html>\",\"parent\",\"template\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Side tarnotter\",\"To: mira@example.net; otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Side tarnotter\\nBody:\\nDeep otterotter\",\"contact\",\"parent\",\"account\"]"
+    },
+    "template_address/leadUntabbed": {
+      "key": "c8574c10af93a401",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = WhatId is not available with saveAsActivity for sending emails to Leads.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address/leadPlace": {
+      "key": "14c963b8ac598f26",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = WhatId is not available with saveAsActivity for sending emails to Leads.\nInvalid entity type for whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_recipient/untabbed": {
+      "key": "e5d7298af169138b",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Note otterotter\",\"otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"untabbed\",\"template\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"untabbed\",\"account\"]"
+    },
+    "template_recipient/case": {
+      "key": "d5cd69180d2e1f24",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Side tarnotter\",\"otter@example.net\",null,null,\"flat otterotter\",\"<html><div>Deep otterotter</div></html>\",\"case\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Side tarnotter\",\"Additional To: otter@example.net\\nCC: \\nBCC: \\nAttachment: \\n\\nSubject: Side tarnotter\\nBody:\\nDeep otterotter\",\"contact\",\"case\",\"account\"]"
+    },
+    "template_recipient/place": {
+      "key": "af9a0b316a2c14ac",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = Invalid entity type for whatId.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "rows_rich/two": {
+      "key": "f882fc7a80d3d6a6",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "saved 2\nemails 0\n[\"Havn\",\"mira@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"row\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Havn\",\"mira@example.net\",null,null,\"ento\",\"<html><p>en</p><br/>to</html>\",\"row\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Havn\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"null\",\"row\",\"null\"]\n[\"Email: Havn\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Havn\\nBody:\\nento\",\"null\",\"row\",\"null\"]"
+    },
+    "rows_template/two": {
+      "key": "833c029e98933485",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "saved 2\nemails 0\n[\"Note otterotter\",\"otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"row\",\"template\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Note otterotter\",\"otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"row\",\"template\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"row\",\"account\"]\n[\"Email: Note otterotter\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"row\",\"account\"]"
+    },
+    "rows_refused/two": {
+      "key": "9b25e831c8f5589f",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Hq 315 rows refused” process failed. Give your Salesforce admin these details. SaveAsActivity is not allowed with whatId that is not supported as a task whatId.\n: [] [CANNOT_EXECUTE_FLOW_TRIGGER ()]"
+    },
+    "prove_copies/right": {
+      "key": "c4e56229f87d34f4",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_copies/noAt": {
+      "key": "bec6509753b56127",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_copies/semicolon": {
+      "key": "552d51f04d482e68",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_copies/onlyCc": {
+      "key": "4e39c7c6cb4cb8ce",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_copies/nothing": {
+      "key": "977d2b0d0221bc1a",
+      "asked": "2026-12-30T21:55:43.511Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_copies_logged/contact": {
+      "key": "9477e33a595b0e91",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kaj\",\"otter@example.net\",null,\"ole@example.net\",\"linje\\nto\",\"null\",\"case\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact / relation BccAddress|ole@example.net|null|null\n[\"Email: Kaj\",\"Additional To: otter@example.net\\nCC: \\nBCC: ole@example.net\\nAttachment: \\n\\nSubject: Kaj\\nBody:\\nlinje\\nto\",\"contact\",\"case\",\"account\"]"
+    },
+    "prove_copies_logged/lead": {
+      "key": "14e796353e2d6c5c",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kaj\",\"stoat@example.net\",\"kim@example.org\",\"ole@example.net\",\"linje\\nto\",\"null\",\"null\",\"null\"] / relation ToAddress|stoat@example.net|Lead|lead / relation CcAddress|kim@example.org|null|null / relation BccAddress|ole@example.net|null|null\n[\"Email: Kaj\",\"To: stoat@example.net\\nCC: kim@example.org\\nBCC: ole@example.net\\nAttachment: --none--\\n\\nSubject: Kaj\\nBody:\\nlinje\\nto\",\"lead\",\"null\",\"null\"]"
+    },
+    "prove_copies_logged/wrong": {
+      "key": "9a59c2aa58f17ee7",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = Email address is invalid: ole\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_copies_logged/same": {
+      "key": "004acb31bdf2e2d5",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Kaj\",\"otter@example.net\",\"otter@example.net\",null,\"linje\\nto\",\"null\",\"case\",\"null\"] / relation ToAddress|otter@example.net|Contact|contact / relation CcAddress|otter@example.net|null|null\n[\"Email: Kaj\",\"Additional To: otter@example.net\\nCC: otter@example.net\\nBCC: \\nAttachment: \\n\\nSubject: Kaj\\nBody:\\nlinje\\nto\",\"contact\",\"case\",\"account\"]"
+    },
+    "prove_template/lead": {
+      "key": "5d147de4a257989f",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = WhatId is not available with saveAsActivity for sending emails to Leads.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_template/contact": {
+      "key": "205a5f85c1352055",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Side tarnotter\",\"mira@example.net; otter@example.net\",null,\"ole@example.net\",\"flat otterotter\",\"<html><div>Deep otterotter</div><img></html>\",\"untabbed\",\"template\"] / relation ToAddress|mira@example.net|null|null / relation ToAddress|otter@example.net|Contact|contact / relation BccAddress|ole@example.net|null|null\n[\"Email: Side tarnotter\",\"To: mira@example.net; otter@example.net\\nCC: \\nBCC: ole@example.net\\nAttachment: --none--\\n\\nSubject: Side tarnotter\\nBody:\\nDeep otterotter\",\"contact\",\"untabbed\",\"account\"]"
+    },
+    "prove_template/dropped": {
+      "key": "922d29ac68af69ff",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Note otterotter\",\"otter@example.net\",null,null,\"To IbIb at tarn\",\"null\",\"account\",\"template\"] / relation ToAddress|otter@example.net|Contact|contact\n[\"Email: Note otterotter\",\"To: otter@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Note otterotter\\nBody:\\nTo IbIb at tarn\",\"contact\",\"account\",\"account\"]"
+    },
+    "prove_template/mute": {
+      "key": "df481b4da82116f5",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = The target object's email address \"null\" is not valid\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_template/noWho": {
+      "key": "bbab3007c96ae1ff",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_template/noTemplate": {
+      "key": "922b3da05ebd0c69",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_template/wrongCc": {
+      "key": "8eb6927984ac2084",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = ID is invalid or you do not have access to the record.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_body_lines/markup": {
+      "key": "924ee142ad43ac89",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Krop\",\"mira@example.net\",null,null,\"Ta bxc > de\",\"<html><h1>T</h1><br/><p>a  b</p><br/><ul><br/><li>x</li><br/></ul><span style=\\\"font-size: 10px\\\">c</span>&nbsp;&gt; d<br />e</html>\",\"account\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Krop\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Krop\\nBody:\\nTa bxc > de\",\"null\",\"account\",\"account\"]"
+    },
+    "prove_body_lines/padded": {
+      "key": "d935e6809dfa2a5c",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Krop\",\"mira@example.net\",null,null,\"midt i\",\"<html>midt   i</html>\",\"account\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Krop\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Krop\\nBody:\\nmidt i\",\"null\",\"account\",\"account\"]"
+    },
+    "prove_body_lines/table": {
+      "key": "ce7d7c27449f9312",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Krop\",\"mira@example.net\",null,null,\"1\",\"<html><table><br/><tr><td>1</td></tr><br/></table></html>\",\"account\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Krop\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Krop\\nBody:\\n1\",\"null\",\"account\",\"account\"]"
+    },
+    "prove_body_lines/whole": {
+      "key": "cb6a835ad13db454",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Krop\",\"mira@example.net\",null,null,\"w\",\"<html><body><br/><div>w</div><br/></body></html>\",\"account\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Krop\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Krop\\nBody:\\nw\",\"null\",\"account\",\"account\"]"
+    },
+    "prove_body_lines/blank": {
+      "key": "9947b8491dc8d11f",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_body_lines/unset": {
+      "key": "89605d407efe634c",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "prove_body_kept/markup": {
+      "key": "78859ec5f79938c3",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Krop\",\"mira@example.net\",null,null,\"T\\na b\\r\\n\\nx\\nc > de\",\"<html><h1>T</h1>\\n<p>a  b</p>\\r\\n<ul>\\n<li>x</li>\\n</ul><span style=\\\"font-size: 10px\\\">c</span>&nbsp;&gt; d<br />e</html>\",\"account\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Krop\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Krop\\nBody:\\nT\\na b\\r\\n\\nx\\nc > de\",\"null\",\"account\",\"account\"]"
+    },
+    "prove_body_kept/words": {
+      "key": "28e30bb294d1ed0a",
+      "asked": "2026-12-30T21:57:23.077Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\n[\"Krop\",\"mira@example.net\",null,null,\"en to\\ntre\",\"<html>en to\\ntre</html>\",\"account\",\"null\"] / relation ToAddress|mira@example.net|null|null\n[\"Email: Krop\",\"To: mira@example.net\\nCC: \\nBCC: \\nAttachment: --none--\\n\\nSubject: Krop\\nBody:\\nen to\\ntre\",\"null\",\"account\",\"account\"]"
+    }
+  }
+}

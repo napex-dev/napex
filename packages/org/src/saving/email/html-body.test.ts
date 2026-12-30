@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { richBody, textOfHtml } from './html-body.ts';
+import { documentOf, richBody, textOfHtml } from './html-body.ts';
 
 describe('textOfHtml', () => {
   it('drops the tags of tables and styled spans, and a closed line break', () => {
@@ -15,15 +15,22 @@ describe('textOfHtml', () => {
 
 describe('richBody', () => {
   it('cuts the spaces around the body and writes its line breaks as tags, which the text leaves out', () => {
-    expect(richBody('  a\r\nb<br>\nc  ', true)).toEqual({ html: '<html>a<br/>b<br><br/>c</html>', text: 'ab\nc' });
+    expect(richBody('  a\r\nb<br>\nc  ', true)).toEqual({ body: 'a<br/>b<br><br/>c', text: 'ab\nc' });
   });
 
-  it('keeps the line breaks when they are off, and a whole document as it is', () => {
-    expect(richBody('a\nb', false)).toEqual({ html: '<html>a\nb</html>', text: 'a\nb' });
-    expect(richBody('<html><body><p>w</p></body></html>', false)).toEqual({ html: '<html><body><p>w</p></body></html>', text: 'w' });
+  it('keeps the line breaks when they are off', () => {
+    expect(richBody('a\nb', false)).toEqual({ body: 'a\nb', text: 'a\nb' });
   });
 
   it('leaves unread a body that ends with a line break', () => {
-    expect(richBody('a\n', true).html).toHaveProperty('unread');
+    expect(richBody('a\n', true).body).toHaveProperty('unread');
+  });
+});
+
+describe('documentOf', () => {
+  it('wraps what is no document, and puts the image before the end of the body of one', () => {
+    expect(documentOf('<p>w</p>', '<img>')).toBe('<html><p>w</p><img></html>');
+    expect(documentOf('<html><body>w</body></html>')).toBe('<html><body>w</body></html>');
+    expect(documentOf('<html><body>w</body></html>', '<img>')).toBe('<html><body>w<img></body></html>');
   });
 });

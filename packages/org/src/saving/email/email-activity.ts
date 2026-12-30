@@ -73,6 +73,25 @@ function description(host: SaveHost, to: string, cc: string, bcc: string, subjec
   return string(`To: ${to}\nCC: ${cc}\nBCC: ${bcc}\nAttachment: ${files.join(', ') || '--none--'}\n\nSubject: ${subject}\nBody:\n${body ?? ''}`);
 }
 
+function caseDescription(host: SaveHost, to: string, cc: string, bcc: string, subject: string, body: Body): Value {
+  if (body !== null && typeof body !== 'string') return unreadText(host, body.unread);
+  return string(`Additional To: ${to}\nCC: ${cc}\nBCC: ${bcc}\nAttachment: \n\nSubject: ${subject}\nBody:\n${body ?? ''}`);
+}
+
+function accountOf(host: SaveHost, whoId: string | null, whatId: string | null): [string, Value][] {
+  const what = whatId === null ? undefined : host.run.store.records.get(whatId)?.describe.name;
+  if (what === 'Account') return [['AccountId', string(whatId!)]];
+  if (what === 'Opportunity') return heldAccount(host, whatId!);
+  const own = whoId === null ? undefined : heldText(host, whoId, 'accountid');
+  if (own !== undefined && what === 'Case' && heldText(host, whatId!, 'accountid') !== own) return [['AccountId', unreadText(host, 'the AccountId of the task of an email to a contact of another account than its case')]];
+  return own === undefined ? [] : [['AccountId', string(own)]];
+}
+
+function heldAccount(host: SaveHost, id: string): [string, Value][] {
+  const account = heldText(host, id, 'accountid');
+  return account === undefined ? [] : [['AccountId', string(account)]];
+}
+
 const fieldsOf = (values: [string, Value][]): StoredFields => new Map(values.map(([n, v]) => [n.toLowerCase(), { name: n, value: v }]));
 const lines = (list: (string | null)[] | null) => (list ?? []).filter((x): x is string => x !== null).join(', ');
 
@@ -85,7 +104,7 @@ export function insertUnstamped(host: SaveHost, describe: SObjectDescribe, value
   return id;
 }
 
-export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[]; holdsCopies?: boolean }): string {
+export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; whatId: string | null; subject: string | null; to: (string | null)[] | null; cc: (string | null)[] | null; bcc: (string | null)[] | null; plain: Body; html: Body; taskBody?: Body; templateId?: string; orgWideId: string | null; files?: readonly string[]; byFlow?: boolean }): string {
   const records = host.run.store.records;
   const task = host.sobject('Task');
   const message = host.sobject('EmailMessage');
@@ -93,6 +112,8 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
   const subject = mail.subject ?? '';
   const body = mail.taskBody ?? mail.plain ?? mail.html;
   const now = nowMs();
+  const toCase = mail.byFlow === true && mail.whatId !== null && records.get(mail.whatId)?.describe.name === 'Case';
+  const described = () => (toCase ? caseDescription(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body) : description(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body, mail.files ?? []));
   const today = Math.floor((now + offsetAt(runningTimeZone(host.run, host.loc), now)) / MS_PER_DAY);
   const taskId = mail.whoId === null && mail.whatId === null ? null : records.insert(
     task,
@@ -106,7 +127,8 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
       ['WhatId', mail.whatId === null ? null : string(mail.whatId)],
       ['ActivityDate', dateValue(today)],
       ['OwnerId', string(runningUserId(host.run))],
-      ['Description', description(host, lines(mail.to), lines(mail.cc), lines(mail.bcc), subject, body, mail.files ?? [])],
+      ['Description', described()],
+      ...(mail.byFlow ? accountOf(host, mail.whoId, mail.whatId) : []),
     ]),
   );
   return insertUnstamped(
@@ -115,7 +137,8 @@ export function saveEmailActivity(host: SaveHost, mail: { whoId: string | null; 
     [
       ['Subject', string(subject)],
       ['ToAddress', string(lines(mail.to))],
-      ...(mail.holdsCopies ? copyFields([['CcAddress', lines(mail.cc)], ['BccAddress', lines(mail.bcc)]]) : []),
+      ...(toCase ? [['ParentId', unreadText(host, 'the ParentId of a logged email related to a Case')] as [string, Value]] : []),
+      ...(mail.byFlow ? copyFields([['CcAddress', lines(mail.cc)], ['BccAddress', lines(mail.bcc)]]) : []),
       ['FromAddress', senderOf(host, 'FromAddress', mail.orgWideId)],
       ['FromName', senderOf(host, 'FromName', mail.orgWideId)],
       ['ValidatedFromAddress', senderOf(host, 'ValidatedFromAddress', mail.orgWideId)],

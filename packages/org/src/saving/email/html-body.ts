@@ -1,4 +1,4 @@
-// The bodies of a logged email from an HTML template: the text the org reads out of the HTML, and the HTML with its tracking image (cases dml/1161, 1165).
+// The bodies of a logged email with HTML, from a template or a rich text body: the text the org reads out of the HTML, and the HTML as a document, with a tracking image or without (cases dml/1161, 1165, flow answers of #203 and #315).
 
 import { ORGANIZATION_ID } from '../../records/index.ts';
 import type { SaveHost } from '../save-host.ts';
@@ -23,22 +23,23 @@ export function textOfHtml(html: string): Body {
     .replace(/&(amp|lt|gt|nbsp);/g, (entity) => ENTITIES[entity]!);
 }
 
-export function richBody(written: string, lineBreaks: boolean): { html: Body; text: Body } {
+export function richBody(written: string, lineBreaks: boolean): { body: Body; text: Body } {
   const cut = written.replace(/^ +| +$/g, '');
   const unread = (what: string) => ({ unread: `the ${what} of a logged email whose rich text body is of a form not recorded` });
-  if (/^[\r\n]|[\r\n]$/.test(cut)) return { html: unread('HtmlBody'), text: unread('text') };
+  if (/^[\r\n]|[\r\n]$/.test(cut)) return { body: unread('HtmlBody'), text: unread('text') };
   const body = lineBreaks ? cut.replace(/\r?\n/g, '<br/>') : cut;
-  const isDocument = /<\/?(html|body)\b/i.test(body);
-  if (isDocument && !(body.startsWith('<html>') && body.endsWith('</html>'))) return { html: unread('HtmlBody'), text: unread('text') };
-  return { html: isDocument ? body : `<html>${body}</html>`, text: textOfHtml(body) };
+  return { body, text: textOfHtml(body) };
+}
+
+export function documentOf(html: string, image = ''): Body {
+  if (!/<\/?(html|body)\b/i.test(html)) return `<html>${html}${image}</html>`;
+  if (!html.startsWith('<html>') || html.split('</body>').length !== 2) return { unread: 'the HtmlBody of a logged email whose HTML is a document of a form not recorded' };
+  return html.replace('</body>', () => `${image}</body>`);
 }
 
 export function trackedHtml(host: SaveHost, html: string): Body {
   const domain = host.formulas.program.orgDomain();
-  if (!domain) return { unread: 'the HtmlBody of a logged email from a template, in a schema that holds no org domain' };
+  if (!domain) return { unread: 'the HtmlBody of a logged email with a tracking image, in a schema that holds no org domain' };
   const id = ORGANIZATION_ID.slice(3, 15);
-  const image = `<img alt="" src="https://${domain}/servlet/servlet.ImageServer?oid=00D${id}&esid=018${id}&from=int">`;
-  if (!/<\/?(html|body)\b/i.test(html)) return `<html>${html}${image}</html>`;
-  if (!html.startsWith('<html>') || html.split('</body>').length !== 2) return { unread: 'the HtmlBody of a logged email whose template HTML is a document of a form not recorded' };
-  return html.replace('</body>', () => `${image}</body>`);
+  return documentOf(html, `<img alt="" src="https://${domain}/servlet/servlet.ImageServer?oid=00D${id}&esid=018${id}&from=int">`);
 }

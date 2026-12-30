@@ -26,7 +26,6 @@ const UNBUILT: [string, string, string][] = [
   ['an action type', action('quickAction'), 'action type quickAction'],
   ['an input of Send Email', email('madeUpInput'), 'Send Email with the input madeUpInput'],
   ['an input of Send Custom Notification', element('actionCalls', 'Do', `<actionType>customNotificationAction</actionType><inputParameters><name>targetPageRef</name><value>${literal('x')}</value></inputParameters>`), 'Send Custom Notification with the input targetPageRef'],
-  ['a logged email with a rich text body to a recipient', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True'], ['emailSubject', 's'], ['emailBody', 'b'], ['recipientId', 'x']), 'Send Email that logs a rich text body to a recipient'],
   ['a logged email without a body', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailAddresses', 'a@b.example']), 'Send Email that logs an email without a subject or a body'],
   ['a logged email without a recipient', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailBody', 'b']), 'Send Email that logs an email without a recipient'],
   ['a logged template with a subject of its own', sends(['logEmailOnSend', 'True'], ['emailTemplateId', 'x'], ['emailSubject', 's']), 'Send Email that logs a template with a subject or a body of its own'],

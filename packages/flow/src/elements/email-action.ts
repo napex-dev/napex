@@ -105,7 +105,6 @@ function noteUnbuiltInputs(b: Build, el: FlowElement): void {
   }
   if (!has('emailSubject') || !has('emailBody')) logs('an email without a subject or a body');
   if (!has('emailAddresses', 'recipientAddresses', 'recipientId')) logs('an email without a recipient');
-  if (on('sendRichBody') && has('recipientId')) logs('a rich text body to a recipient');
 }
 
 export function compileSendEmail(b: Build, el: FlowElement): Element {
@@ -139,7 +138,6 @@ export function compileSendEmail(b: Build, el: FlowElement): Element {
     const body = named(fr, 'emailBody');
     const rich = isTrue(named(fr, 'sendRichBody'));
     if (subject?.t !== 'String' || isBlank(subject)) throw gap('an email without a subject or a body');
-    if (rich && to.recipientId !== null) throw gap('a rich text body to a recipient');
     if (body?.t !== 'String' || isBlank(body)) {
       if (!rich || !gives('emailBody') || !to.addresses.length || orgWideRefused(fr)) throw gap('an email without a subject or a body');
       return required('Body');

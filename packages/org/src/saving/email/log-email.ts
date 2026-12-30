@@ -1,9 +1,9 @@
-// A single email a flow logs (Send Email with logEmailOnSend): what the org refuses of its recipient and related record, and the Task, EmailMessage and relations it leaves (cases dml/998, 999, 1000, 1161, 1165).
+// A single email a flow logs (Send Email with logEmailOnSend): what the org refuses of its recipient and related record, and the Task, EmailMessage and relations it leaves (cases dml/998, 999, 1000, 1161, 1165, and the flow answers of #203 and #315).
 
 import { ApexException, NotImplementedError, string, type LoggedEmail, type LogRefusal, type Value } from '@napex/apex-model';
 import type { SaveHost } from '../save-host.ts';
 import { insertUnstamped, isId, orgWideIdOf, saveEmailActivity, senderOf, whatProblem, type Body } from './email-activity.ts';
-import { richBody, textOfHtml, trackedHtml } from './html-body.ts';
+import { documentOf, richBody, textOfHtml, trackedHtml } from './html-body.ts';
 import { isTemplateId, renderStoredTemplate, templateOf } from './stored-template.ts';
 
 interface Recipient {
@@ -15,6 +15,8 @@ interface Recipient {
 const codeHidden = (code: string, text: string): LogRefusal => ({ code, text: `${text}\n`, hidesCode: true });
 
 const malformed = (id: string): LogRefusal => ({ code: 'MALFORMED_ID', text: `bad id ${id}\n` });
+
+const UNSUPPORTED_WHAT = 'SaveAsActivity is not allowed with whatId that is not supported as a task whatId.';
 
 const gap = (host: SaveHost, what: string) => new NotImplementedError(`Send Email that logs ${what}`, host.loc);
 
@@ -32,20 +34,33 @@ function recipientOf(host: SaveHost, id: string): Recipient | LogRefusal {
   return codeHidden('INVALID_EMAIL_ADDRESS', `The target object's email address "null" is not valid`);
 }
 
-function relatedProblem(host: SaveHost, id: string, recipient: Recipient | null): LogRefusal | null {
+function allowsActivities(host: SaveHost, object: string): boolean {
+  const what = host.sobject('Task')?.fields.find((f) => f.name === 'WhatId');
+  if (!what?.referenceTo) throw new NotImplementedError('the objects that allow activities, in a schema without Task.WhatId', host.loc, 'project-data');
+  return what.referenceTo.some((name) => name.toLowerCase() === object.toLowerCase());
+}
+
+function relatedProblem(host: SaveHost, id: string, recipient: Recipient | null, templated: boolean): LogRefusal | null {
   if (!isId(id)) return malformed(id);
   const row = host.run.store.records.get(id);
-  if (row?.deleted) throw gap(host, 'an email related to a deleted record');
   if (!row) {
     const missing = whatProblem(host, id, true);
     return missing && { code: missing.code, text: `${missing.message}\n` };
   }
   const kind = row.describe.name;
-  if (kind === 'Contact' && !recipient) return codeHidden('INVALID_ID_FIELD', 'SaveAsActivity is not allowed with whatId that is not supported as a task whatId.');
-  if (kind !== 'Account' && kind !== 'Opportunity') throw gap(host, `an email related to a ${kind}`);
-  if (recipient?.object !== 'Lead') return null;
-  if (kind !== 'Account') throw gap(host, `an email to a Lead related to an ${kind}`);
-  return codeHidden('INVALID_ID_FIELD', 'WhatId is not available with saveAsActivity for sending emails to Leads.');
+  const toLead = recipient?.object === 'Lead';
+  if (row.deleted) {
+    if (toLead || !allowsActivities(host, kind)) throw gap(host, 'an email related to a deleted record, to a Lead or of an object without activities');
+    return { text: 'entity is deleted\n' };
+  }
+  if (kind === 'Contact') {
+    if (recipient) throw gap(host, 'an email to a recipient related to a Contact');
+    return codeHidden('INVALID_ID_FIELD', UNSUPPORTED_WHAT);
+  }
+  const unsupported = allowsActivities(host, kind) ? null : templated ? { text: 'Invalid entity type for whatId.\n' } : codeHidden('INVALID_ID_FIELD', UNSUPPORTED_WHAT);
+  if (!toLead) return unsupported;
+  const refused = codeHidden('INVALID_ID_FIELD', 'WhatId is not available with saveAsActivity for sending emails to Leads.');
+  return { ...refused, text: refused.text + (unsupported?.text ?? '') };
 }
 
 interface Content {
@@ -59,7 +74,7 @@ interface Content {
 function gapUnlessRecordedTemplateRefusal(host: SaveHost, mail: LoggedEmail & { templateId: string }, found: LogRefusal): void {
   const recorded = found.code === 'INVALID_EMAIL_ADDRESS' || (found.code === 'INVALID_TYPE_FOR_OPERATION' && mail.relatedId === null);
   if (!recorded) throw gap(host, `an email from a template whose recipient is refused (${found.code})`);
-  if ('text' in contentOf(host, mail.templateId, mail.recipientId, mail.relatedId)) throw gap(host, 'an email whose template fails to render and whose recipient is refused');
+  if ('text' in contentOf(host, mail.templateId, mail.recipientId, mail.relatedId, false)) throw gap(host, 'an email whose template fails to render and whose recipient is refused');
 }
 
 const templateNotFound = (templateId: string): LogRefusal => ({ code: 'INVALID_INPUT', text: `email template id not found: ${templateId}\n` });
@@ -68,7 +83,7 @@ const trimmed = (subject: string): string => subject.replace(/ +$/, '');
 
 const cut = (body: string | null): string | null => body?.replace(/\s+$/, '') ?? null;
 
-function contentOf(host: SaveHost, templateId: string, whoId: string | null, whatId: string | null): Content | LogRefusal {
+function contentOf(host: SaveHost, templateId: string, whoId: string | null, whatId: string | null, tracked: boolean): Content | LogRefusal {
   let rendered;
   try {
     rendered = renderStoredTemplate(host, templateId, whoId, whatId, 'send');
@@ -83,7 +98,7 @@ function contentOf(host: SaveHost, templateId: string, whoId: string | null, wha
   if (subject === null) throw gap(host, 'an email from a template without a subject');
   if (html === null) return { subject: trimmed(subject), plain: cut(plain), html: null, templateId };
   const derived = textOfHtml(html);
-  return { subject: trimmed(subject), plain: cut(plain) || derived, html: trackedHtml(host, html), taskBody: derived, templateId };
+  return { subject: trimmed(subject), plain: cut(plain) || derived, html: tracked ? trackedHtml(host, html) : documentOf(html), taskBody: derived, templateId };
 }
 
 const listed = (text: string): string[] => text.split(',').map((entry) => entry.trim()).filter(Boolean);
@@ -115,7 +130,10 @@ function copiesOf(host: SaveHost, text = ''): { kept: string[]; wrong: string[] 
   const entries = listed(text);
   const kept = entries.filter((entry) => isAddress(host, entry));
   if (kept.length > 1) throw gap(host, 'several CC or BCC addresses');
-  return { kept, wrong: entries.filter((entry) => !kept.includes(entry)) };
+  const wrong = entries.filter((entry) => !kept.includes(entry));
+  const unrecorded = wrong.find((entry) => !entry.includes('@') && /[\s.]/.test(entry));
+  if (unrecorded !== undefined) throw gap(host, `an email with the CC or BCC address ${unrecorded}`);
+  return { kept, wrong };
 }
 
 interface Checked {
@@ -140,9 +158,10 @@ function noRecipientRefusal(host: SaveHost, templateId: string): LogRefusal {
   return { code: 'REQUIRED_FIELD_MISSING', text: 'Recipient ID is required when using templates\n' };
 }
 
-function writtenContent(mail: LoggedEmail & { templateId?: undefined }): Content {
+function writtenContent(host: SaveHost, mail: LoggedEmail & { templateId?: undefined }, tracked: boolean): Content {
   if (!mail.richText) return { subject: mail.subject, plain: mail.body, html: null };
-  const { html, text } = richBody(mail.body, mail.richText.lineBreaks);
+  const { body, text } = richBody(mail.body, mail.richText.lineBreaks);
+  const html = typeof body !== 'string' ? body : tracked ? trackedHtml(host, body) : documentOf(body);
   return { subject: mail.subject, plain: text, html };
 }
 
@@ -159,16 +178,19 @@ function checked(host: SaveHost, mail: LoggedEmail): Checked | LogRefusal {
     return found;
   }
   if (found && typed.length && mail.templateId === undefined) throw gap(host, 'an email to a recipient and an address');
-  const refused = mail.relatedId === null ? null : relatedProblem(host, mail.relatedId, found);
+  const refused = mail.relatedId === null ? null : relatedProblem(host, mail.relatedId, found, mail.templateId !== undefined);
+  const related = mail.relatedId === null ? undefined : host.run.store.records.get(mail.relatedId);
+  const toCase = related?.describe.name === 'Case';
+  const tracked = found !== null && !toCase;
   let content: Content;
-  if (mail.templateId === undefined) content = writtenContent(mail);
+  if (mail.templateId === undefined) content = writtenContent(host, mail, tracked);
   else {
-    const rendered = contentOf(host, mail.templateId, mail.recipientId, mail.relatedId !== null && host.run.store.records.get(mail.relatedId) ? mail.relatedId : null);
+    const rendered = contentOf(host, mail.templateId, mail.recipientId, related && !related.deleted ? mail.relatedId : null, tracked);
     if ('text' in rendered) {
-      if (refused) throw gap(host, `an email whose template fails to render with a related record that is refused (${refused.code})`);
+      if (refused) throw gap(host, `an email whose template fails to render with a related record that is refused (${refused.text.trim()})`);
       return rendered;
     }
-    content = rendered;
+    content = toCase ? { ...rendered, templateId: undefined } : rendered;
   }
   return refused ?? { content, recipient: found, typed, orgWideId };
 }
@@ -195,7 +217,7 @@ export function logEmail(host: SaveHost, mail: LoggedEmail): LogRefusal | null {
   const { content, recipient, orgWideId } = found;
   const typed = besides(host, found.typed, recipient);
   const to = [...typed, ...(recipient ? [recipient.address] : [])];
-  const messageId = saveEmailActivity(host, { ...content, whoId: recipient?.id ?? null, whatId: mail.relatedId, to: [to.join('; ')], cc: cc.kept, bcc: bcc.kept, orgWideId, holdsCopies: true });
+  const messageId = saveEmailActivity(host, { ...content, whoId: recipient?.id ?? null, whatId: mail.relatedId, to: [to.join('; ')], cc: cc.kept, bcc: bcc.kept, orgWideId, byFlow: true });
   saveRelations(host, messageId, { typed, recipient, cc: cc.kept, bcc: bcc.kept }, orgWideId);
   return null;
 }

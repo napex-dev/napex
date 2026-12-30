@@ -1,0 +1,517 @@
+{
+  "open": {
+    "Number_0_text/half": "gap",
+    "Number_0_text/negative": "gap",
+    "Number_0_default_ten/read": "gap",
+    "Number_0_default_ten/row": "gap",
+    "Number_2_text/eighth": "gap",
+    "Number_2_default_ten/read": "gap",
+    "Number_2_default_ten/row": "gap",
+    "Currency_0_text/eighth": "gap",
+    "Currency_0_text/half": "gap",
+    "Currency_0_text/whole": "gap",
+    "Currency_0_text/big": "gap",
+    "Currency_0_text/negative": "gap",
+    "Currency_0_text/thousand": "gap",
+    "Currency_0_text/long_": "gap",
+    "Currency_0_default_ten/read": "gap",
+    "Currency_0_default_ten/row": "gap",
+    "Currency_0_default_zeros/read": "gap",
+    "Currency_0_default_zeros/row": "gap",
+    "Currency_2_text/eighth": "gap",
+    "Currency_2_text/half": "gap",
+    "Currency_2_text/whole": "gap",
+    "Currency_2_text/big": "gap",
+    "Currency_2_text/negative": "gap",
+    "Currency_2_text/thousand": "gap",
+    "Currency_2_text/long_": "gap",
+    "Currency_2_default_ten/read": "gap",
+    "Currency_2_default_ten/row": "gap",
+    "Currency_2_default_big/read": "gap",
+    "Currency_2_default_big/row": "gap",
+    "Currency_2_default_zeros/read": "gap",
+    "Currency_2_default_zeros/row": "gap"
+  },
+  "answers": {
+    "Number_none_text/eighth": {
+      "key": "c3b2ccf62f771f46",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/half": {
+      "key": "86cbab3931ae5064",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/whole": {
+      "key": "d80bce425cf79efe",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/big": {
+      "key": "7cc10533b08165ae",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/negative": {
+      "key": "272b8421e388486b",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/thousand": {
+      "key": "2bab0a58aa90c9bb",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/nothing": {
+      "key": "d57ccdc0a0b6fa59",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_text/long_": {
+      "key": "112fc9a72d413175",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_ten/read": {
+      "key": "37223f281374d06f",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_ten/row": {
+      "key": "6ae297290510e93d",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_big/read": {
+      "key": "74dff1f332239af0",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_big/row": {
+      "key": "420f1b4cb4d1824f",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_small/read": {
+      "key": "05a7601b91989f90",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_small/row": {
+      "key": "fd9391f2df683da8",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_zeros/read": {
+      "key": "320f1e13e02802b4",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_none_default_zeros/row": {
+      "key": "e18a7923ec4f0f1a",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Number_0_text/eighth": {
+      "key": "151f9063801f2c76",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [0]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/half": {
+      "key": "5092337584e1a36a",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [3]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/whole": {
+      "key": "cfad8df4addd5d5f",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/big": {
+      "key": "8b8633c48ff16f02",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [12,345,679]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/negative": {
+      "key": "157f77667f1afd5a",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [-1,235]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/thousand": {
+      "key": "4ae7bdd29423ec45",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [1,000]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/nothing": {
+      "key": "9741f56b56395ffb",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_text/long_": {
+      "key": "d92d39f697beea8d",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_default_ten/read": {
+      "key": "e4b304e684b92e27",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [10] [10]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_default_ten/row": {
+      "key": "528ebcf75daf463f",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = [10] [10]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_default_big/read": {
+      "key": "e459fbcd231829e4",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Number_0_default_big/row": {
+      "key": "b4399e9108b7dcae",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Number_0_default_small/read": {
+      "key": "2bfcde0346ec936e",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Number_0_default_small/row": {
+      "key": "ba5fc08da9515042",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Number_0_default_zeros/read": {
+      "key": "6a08c92edea657f9",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [3] [3]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_0_default_zeros/row": {
+      "key": "47f5682316218a6b",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [3] [3]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/eighth": {
+      "key": "21c00e4e5c1da239",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [0.13]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/half": {
+      "key": "6a2519efec91b864",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [2.50]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/whole": {
+      "key": "f027d846fdbf25fb",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [5.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/big": {
+      "key": "3619b94f02a362bc",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [12,345,678.90]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/negative": {
+      "key": "1cf93b46e4da748c",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [-1,234.50]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/thousand": {
+      "key": "2dd5764bfbdb642f",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [1,000.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/nothing": {
+      "key": "a7e1fda0f3eac200",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_text/long_": {
+      "key": "df7204684740c8cd",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [5.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_default_ten/read": {
+      "key": "7e830a27912c95f6",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [10.00] [10.00]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_default_ten/row": {
+      "key": "432ea427003d659b",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [10.00] [10.00]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_default_big/read": {
+      "key": "8c1831e9ff6184ab",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [12,345,678.90] [12,345,678.90]\nvNum = 12345678.9\nvCopy = 12345678.9\nvRow = {\"Score__c\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_default_big/row": {
+      "key": "9c9b28269faf7466",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [12,345,678.90] [12,345,678.90]\nvNum = 12345678.9\nvCopy = 12345678.9\nvRow = {\"Score__c\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_default_small/read": {
+      "key": "5212c6e6cc15a6b2",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Number_2_default_small/row": {
+      "key": "6d72aeb0a11cbeca",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Number_2_default_zeros/read": {
+      "key": "b1eaf06f0974e8e5",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [3.00] [3.00]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_2_default_zeros/row": {
+      "key": "bf1ddcfd76c726b1",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [3.00] [3.00]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_none_text/eighth": {
+      "key": "f3e5bab9150b50bc",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/half": {
+      "key": "1004e4242dd5af73",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/whole": {
+      "key": "b81700fac9b9154f",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/big": {
+      "key": "a168736910f2cf19",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/negative": {
+      "key": "0955599996ec461b",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/thousand": {
+      "key": "acf8d54f7ebec169",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/nothing": {
+      "key": "605942df4d0551c6",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_text/long_": {
+      "key": "c0547267c3881b82",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_ten/read": {
+      "key": "27d58512d81ff2be",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_ten/row": {
+      "key": "eaf238f3d9cd601a",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_big/read": {
+      "key": "fe7c828a738c5b2e",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_big/row": {
+      "key": "baadc0029afddd7c",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_small/read": {
+      "key": "106b429d61bf8f06",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_small/row": {
+      "key": "b1d6634e9db1d5f4",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_zeros/read": {
+      "key": "1125a32a3998df0f",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_none_default_zeros/row": {
+      "key": "243b33b451a617b0",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The scale of \"vNum\" can't be null.)"
+    },
+    "Currency_0_text/eighth": {
+      "key": "73979f1bdfdf479e",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [$0]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/half": {
+      "key": "4ebd78cdae1343be",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "said": "vOut = [$3]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/whole": {
+      "key": "8d477aca65c314bb",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/big": {
+      "key": "1abe9c0d1e39f07e",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$12,345,679]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/negative": {
+      "key": "45a6332f3cb33200",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [-$1,235]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/thousand": {
+      "key": "ef625c7919f7ea6a",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$1,000]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/nothing": {
+      "key": "951dac66a0fe3d99",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_text/long_": {
+      "key": "4575ff56671c8486",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_default_ten/read": {
+      "key": "04bdf5d716c34957",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$10] [$10]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_default_ten/row": {
+      "key": "4023b5de6bebd6e2",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$10] [$10]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_default_big/read": {
+      "key": "28f28ef603cb63e8",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Currency_0_default_big/row": {
+      "key": "18bdb780347a3d5b",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Currency_0_default_small/read": {
+      "key": "c1d61919068ae103",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Currency_0_default_small/row": {
+      "key": "d7281fc6b4aa0e0f",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Currency_0_default_zeros/read": {
+      "key": "8f5940716f66e161",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$3] [$3]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_0_default_zeros/row": {
+      "key": "0fd51f1087e44cfb",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$3] [$3]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/eighth": {
+      "key": "f5642619b64c749d",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$0.13]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/half": {
+      "key": "ca1d1252e5103575",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$2.50]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/whole": {
+      "key": "d869372711246a4e",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$5.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/big": {
+      "key": "68b30ddb8a4a1595",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$12,345,678.90]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/negative": {
+      "key": "6a0af0d260691362",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [-$1,234.50]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/thousand": {
+      "key": "fb83a23d30354a8b",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$1,000.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/nothing": {
+      "key": "68565c20de1144b3",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_text/long_": {
+      "key": "91e491d535619a1e",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$5.00]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_default_ten/read": {
+      "key": "1834301ee2e4c76a",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$10.00] [$10.00]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_default_ten/row": {
+      "key": "d07a580c1afde88e",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$10.00] [$10.00]\nvNum = 10.0\nvCopy = 10.0\nvRow = {\"Score__c\":10.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_default_big/read": {
+      "key": "726dce5ff18dd950",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$12,345,678.90] [$12,345,678.90]\nvNum = 12345678.9\nvCopy = 12345678.9\nvRow = {\"Score__c\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_default_big/row": {
+      "key": "b308a69f6a1c8c08",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$12,345,678.90] [$12,345,678.90]\nvNum = 12345678.9\nvCopy = 12345678.9\nvRow = {\"Score__c\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_default_small/read": {
+      "key": "98f1e2371cbb30df",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Currency_2_default_small/row": {
+      "key": "6f1e3fab759f12cc",
+      "asked": "2026-12-30T17:39:10.980Z",
+      "refused": "field integrity exception: unknown (The default value for \"vNum\" isn't compatible with its allowed decimal places. Increase the decimal places or update the default value.)"
+    },
+    "Currency_2_default_zeros/read": {
+      "key": "1be1778af42dea77",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$3.00] [$3.00]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_2_default_zeros/row": {
+      "key": "e5bce887f0ab4d01",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = [$3.00] [$3.00]\nvNum = 3.0\nvCopy = 3.0\nvRow = {\"Score__c\":3.0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

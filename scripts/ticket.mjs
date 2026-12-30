@@ -109,6 +109,11 @@ function designNotes(files) {
   return git("grep", "-n", "-F", ...sources.flatMap((file) => ["-e", file]), "--", "docs/explanation/design", "docs/agents/adr").slice(0, 8).map(short);
 }
 
+function flowQuestions(number) {
+  const { ok, out } = run("npm", ["run", "-s", "flow-hunt", "--", "compare", number]);
+  return ok ? out.trim() : `None yet. Write them by docs/agents/recipes/flow.md, "Ask in bulk".`;
+}
+
 function brief(number) {
   const issue = issueOf(number);
   const labels = issue.labels.map((label) => label.name);
@@ -123,6 +128,7 @@ function brief(number) {
   if (notes.length) out.push("", "## Design notes that name them", ...notes.map((note) => `- ${note}`));
   const asking = casesAsking(namedTerms(issue.body));
   if (asking.length) out.push("", "## Cases that already ask about it", ...asking.map(([file, terms]) => `- ${file} (${terms.join(", ")})`));
+  if (labels.includes("area:flow")) out.push("", "## Flow questions already asked", flowQuestions(number));
   console.log(out.join("\n"));
 }
 

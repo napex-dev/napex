@@ -2,7 +2,19 @@
 
 1. An element is a file in `packages/flow/src/elements/` (record elements in `elements/records/`) and a line in `elements/index.ts` that names it for its tag, with its entry in `elements/elements.test.ts`. What it needs from the program around it is in `running/host.ts`. Operators and the join of conditions live in `resources/conditions.ts`; Decisions and `running/entry.ts` (entry conditions) build on them.
 2. A flow compiles once into closures (docs/explanation/design/language.md). Run state arrives through the `Frame`, never through captured variables.
-3. The case's flow is written by the flow generator below. Put it on its own object, or gate it on a field value, so that other cases never start it. Deploy it, then record.
+3. What the org does is asked [in bulk](#ask-in-bulk), and those answers are the recording. A flow that has to stay in the org, such as one that suites or script cases start, is written by the flow generator below: put it on its own object, or gate it on a field value, so that other cases never start it. Deploy it, then record.
+
+## Ask in bulk
+
+`npm run -s flow-hunt` asks the orgs of the pool hundreds of questions at once, runs the same questions through Napex and shows where the two differ. A question is one small flow and one piece of Apex that runs it. The org keeps nothing.
+
+1. **See what is known**: `npm run -s flow-hunt -- compare <ticket>` groups the differences by cause. `show <ticket> <question>` prints one question whole.
+2. **Write what is missing** in `packages/conformance/src/flow-hunt/questions/`, one file for each subject, on the model of `loops.ts`. `ask` names a flow, its parts and its runs; `on` makes it one that a save starts, gated on a field value that holds the flow's own name; `child` is a flow another one calls; `needs` names Apex classes and metadata. List every combination with loops: each value, null, empty, the wrong type, caught and not. One question to a flow, because one error hides the next.
+3. **Ask**: `npm run -s flow-hunt -- ask <ticket>`, as a background command. It asks only what no org has answered, and an answer is kept from the moment it arrives. `the org refuses` under the table is either an answer, such as an operator a type does not take, or a malformed question: fix the malformed ones and ask again.
+4. **Build** the rule for the largest group, and compare again: it needs no org and takes seconds.
+5. **Keep**: `npm run -s flow-hunt -- keep <ticket>` writes the answers to `packages/conformance/flow-answers/`, with the questions still open. The tests hold Napex to both. After a fix, `npm run -s flow-hunt -- settle` takes off what got better, in every ticket, and names what got worse.
+
+An answer in `flow-answers/` is never edited by hand. A run that was stopped leaves flows in the pool: `npm run -s flow-hunt -- clean`.
 
 ## Write a flow
 
@@ -40,8 +52,6 @@ export default flow(
 1. **Look up** what you need: `npm run -s flow -- about` lists the elements, and `about recordLookups`, `about FlowRecordFilter`, `about StartsWith` explain one: its fields, their values, how many of 434 real flows use each, and flows here that show it. `npm run -s flow -- read <flow>` prints an existing flow as a spec.
 2. **Check**: `npm run -s flow -- check .flows/<name>.ts --org`. Types, names and references are checked here first; then a scratch org answers for every flow of the spec in one check-only deploy.
 3. **Deploy**: `npm run -s flow -- deploy .flows/<name>.ts` writes the flow file and deploys it to every org of the pool. It refuses to change a flow that is on main. New objects and fields go first, by [scratch-org.md](scratch-org.md).
-
-For a question no case keeps, set `status: 'Draft'`: `Flow.Interview` runs a Draft in the org, and a Draft can be deleted afterwards, which an active flow cannot.
 
 What a spec leaves to the generator: the order of fields and elements, the layout, a `label` like the name, the label of a default outcome, API version 62.0, `AutoLaunchedFlow` and `Active`. A value is a literal (`'text'`, `3`, `true`) or `ref('Name')`; `{ numberValue: '3.00' }` keeps its zeros and `{ dateValue: '2026-01-31' }` is a date. A connector is the next element's name.
 

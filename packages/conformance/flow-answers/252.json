@@ -1,0 +1,96 @@
+{
+  "open": {
+    "Asc/two": "gap",
+    "Asc/empty": "gap",
+    "Asc/nothing": "gap",
+    "Asc_write/two": "gap",
+    "Asc_write/empty": "gap",
+    "Asc_write/nothing": "gap",
+    "Desc/two": "gap",
+    "Desc/empty": "gap",
+    "Desc/nothing": "gap",
+    "Desc_write/two": "gap",
+    "Desc_write/empty": "gap",
+    "Desc_write/nothing": "gap",
+    "Texts/two": "gap",
+    "Texts/empty": "gap",
+    "Texts/withNull": "gap"
+  },
+  "answers": {
+    "Asc/two": {
+      "key": "8ea382ef4698e8c3",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = ab|\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Asc/empty": {
+      "key": "026b8429466cd02d",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vRows = []\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Asc/nothing": {
+      "key": "11bf9cb81a945b39",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vRows = null\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Asc_write/two": {
+      "key": "f1fe7bf9ac29fe5a",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = ab|\nvCur = {\"Name\":\"w\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Asc_write/empty": {
+      "key": "665c26eb71879d3c",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vRows = []\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Asc_write/nothing": {
+      "key": "47cb226d90b3f01f",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vRows = null\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Desc/two": {
+      "key": "9261b7ce296caf34",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = ba|\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Desc/empty": {
+      "key": "870769883f65d94c",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vRows = []\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Desc/nothing": {
+      "key": "df4a8d1e78f06841",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vRows = null\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Desc_write/two": {
+      "key": "891cdbe70e46fdb8",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = ba|\nvCur = {\"Name\":\"w\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Desc_write/empty": {
+      "key": "8a1c3abcc90ebb4b",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vRows = []\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Desc_write/nothing": {
+      "key": "790c655582745df0",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vRows = null\nvOut = |\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Texts/two": {
+      "key": "17e8b54472a9d091",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vOut = ab\nvText = start\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Texts/empty": {
+      "key": "1ddb204c8f71217d",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vOut = null\nvText = start\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Texts/withNull": {
+      "key": "a14985c53449730a",
+      "asked": "2026-12-30T17:33:09.722Z",
+      "said": "vOut = a\nvText = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

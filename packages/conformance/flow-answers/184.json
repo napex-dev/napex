@@ -1,0 +1,122 @@
+{
+  "open": {
+    "Update_filter_caught/fine": "gap",
+    "Update_filter_caught/tooLong": "gap",
+    "Update_filter_caught/noMatch": "gap",
+    "Update_var_caught/fine": "gap",
+    "Update_var_caught/oneFails": "gap",
+    "Update_var_caught/allFail": "gap",
+    "Update_var_caught/noId": "gap",
+    "Delete_var_caught/fine": "gap",
+    "Delete_var_caught/oneFails": "gap",
+    "Delete_var_caught/gone": "gap",
+    "Update_filter_bare/tooLong": "gap",
+    "Update_var_bare/oneFails": "gap",
+    "Update_var_bare/allFail": "gap",
+    "Update_var_bare/noId": "gap",
+    "Delete_var_bare/oneFails": "gap",
+    "Delete_var_bare/gone": "gap"
+  },
+  "answers": {
+    "Update_filter_caught/fine": {
+      "key": "00e405b8e3fcdc0c",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 new null\nhq2 new null\nhq3 other null"
+    },
+    "Update_filter_caught/tooLong": {
+      "key": "d9e21eeb8b8f88b1",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: 0019X00002dBQVPQA4. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to update these records: 0019X00002dBQVQQA4. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 1, query rows 2, dml 2, dml rows 3\nhq1 hq null\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Update_filter_caught/noMatch": {
+      "key": "710feeec9b33b47b",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Update_var_caught/fine": {
+      "key": "37044e3d9b41d7b3",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq1 hq d\nhq2 hq d\nhq3 other null"
+    },
+    "Update_var_caught/oneFails": {
+      "key": "3f165c1eb552bd24",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: 0019X00002dBQUOQA4. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 2, dml rows 3\nhq1 hq d\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Update_var_caught/allFail": {
+      "key": "3a4e431b14fac2fa",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: 0019X00002dBQURQA4. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to update these records: 0019X00002dBQUSQA4. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 2, dml rows 3\nhq1 hq null\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Update_var_caught/noId": {
+      "key": "4dcfca4b47462e0f",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Delete_var_caught/fine": {
+      "key": "286cf8587079685a",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq3 other null"
+    },
+    "Delete_var_caught/oneFails": {
+      "key": "6ba57dd542734585",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = The flow tried to delete these records: 0019X00002dBQUaQAO. This error occurred: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 2, dml rows 3\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Delete_var_caught/gone": {
+      "key": "d636138995eada62",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = The flow tried to delete these records: 0019X00002dBQUeQAO. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.---The flow tried to delete these records: 0019X00002dBQUdQAO. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 2, dml rows 3\nhq3 other null\nhq9 later null null"
+    },
+    "Update_filter_bare/fine": {
+      "key": "8fda6c0af032e5a3",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 new null\nhq2 new null\nhq3 other null"
+    },
+    "Update_filter_bare/tooLong": {
+      "key": "b1abe81185cf7760",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Update_filter_bare/noMatch": {
+      "key": "d0d215c127c0d6e9",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Update_var_bare/fine": {
+      "key": "f74adb80633ac75c",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq1 hq d\nhq2 hq d\nhq3 other null"
+    },
+    "Update_var_bare/oneFails": {
+      "key": "3b2ea06281c8fc67",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq1 hq d\nhq2 hq null\nhq3 other null"
+    },
+    "Update_var_bare/allFail": {
+      "key": "92aa3640bf8a2267",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Update_var_bare/noId": {
+      "key": "7283d43726377149",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Delete_var_bare/fine": {
+      "key": "6db149a6770c8bdc",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq3 other null"
+    },
+    "Delete_var_bare/oneFails": {
+      "key": "329d2e1a222d650a",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101029\n. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq2 hq null\nhq3 other null"
+    },
+    "Delete_var_bare/gone": {
+      "key": "90e6bbb7da4d423a",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to delete records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq3 other null"
+    }
+  }
+}

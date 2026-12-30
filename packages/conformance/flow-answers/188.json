@@ -1,0 +1,319 @@
+{
+  "open": {
+    "Alpha_Note_value/read": "gap",
+    "Alpha_Note_text/read": "gap",
+    "Alpha_Note_formula/read": "gap",
+    "Alpha_Note_formulaBlank/read": "gap",
+    "Alpha_Note_isNull/read": "gap",
+    "Alpha_Note_equals/read": "gap",
+    "Gamma_Note_value/read": "gap",
+    "Gamma_Note_text/read": "gap",
+    "Gamma_Note_formula/read": "gap",
+    "Gamma_Note_formulaBlank/read": "gap",
+    "Gamma_Note_isNull/read": "gap",
+    "Gamma_Note_equals/read": "gap",
+    "Alpha_Count_value/read": "gap",
+    "Alpha_Count_text/read": "gap",
+    "Alpha_Count_formula/read": "gap",
+    "Alpha_Count_formulaBlank/read": "gap",
+    "Alpha_Count_isNull/read": "gap",
+    "Alpha_Count_equals/read": "gap",
+    "Gamma_Count_value/read": "gap",
+    "Gamma_Count_text/read": "gap",
+    "Gamma_Count_formula/read": "gap",
+    "Gamma_Count_formulaBlank/read": "gap",
+    "Gamma_Count_isNull/read": "gap",
+    "Gamma_Count_equals/read": "gap",
+    "Alpha_Flag_value/read": "gap",
+    "Alpha_Flag_text/read": "gap",
+    "Alpha_Flag_formula/read": "gap",
+    "Alpha_Flag_isNull/read": "gap",
+    "Alpha_Flag_equals/read": "gap",
+    "Gamma_Flag_value/read": "gap",
+    "Gamma_Flag_text/read": "gap",
+    "Gamma_Flag_formula/read": "gap",
+    "Gamma_Flag_isNull/read": "gap",
+    "Gamma_Flag_equals/read": "gap",
+    "Alpha_Ratio_value/read": "gap",
+    "Alpha_Ratio_text/read": "gap",
+    "Alpha_Ratio_formula/read": "gap",
+    "Alpha_Ratio_formulaBlank/read": "gap",
+    "Alpha_Ratio_isNull/read": "gap",
+    "Alpha_Ratio_equals/read": "gap",
+    "Gamma_Ratio_value/read": "gap",
+    "Gamma_Ratio_text/read": "gap",
+    "Gamma_Ratio_formula/read": "gap",
+    "Gamma_Ratio_formulaBlank/read": "gap",
+    "Gamma_Ratio_isNull/read": "gap",
+    "Gamma_Ratio_equals/read": "gap",
+    "label/read": "gap",
+    "devname/read": "gap"
+  },
+  "answers": {
+    "Alpha_Note_value/read": {
+      "key": "159a4cb7270fadb3",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = first\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Note_text/read": {
+      "key": "3e2f5f137496dac7",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = [first]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Note_formula/read": {
+      "key": "95a02a49f84732fe",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = first\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Note_formulaBlank/read": {
+      "key": "348839a598f05b04",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Note_isNull/read": {
+      "key": "27e19d6456a2a9ce",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Note_equals/read": {
+      "key": "d71ac9b8661441f8",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Note_value/read": {
+      "key": "bcfbf8106c5b7733",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Note_text/read": {
+      "key": "3db4c33693975737",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Note_formula/read": {
+      "key": "ae38affcab7cae4e",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Note_formulaBlank/read": {
+      "key": "749842dd4d8b62e0",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Note_isNull/read": {
+      "key": "344c357222035ad2",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Note_equals/read": {
+      "key": "e7036c4fe987b84d",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Count_value/read": {
+      "key": "10113de32f9779dd",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = 42.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Count_text/read": {
+      "key": "d5262dbb291e6490",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = [42]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Count_formula/read": {
+      "key": "deb6f3bd5c634d77",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = 42.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Count_formulaBlank/read": {
+      "key": "d13609a1d6aec0f4",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Count_isNull/read": {
+      "key": "47774ba890173f55",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Count_equals/read": {
+      "key": "6385fbdae2558bb6",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Count_value/read": {
+      "key": "67bf21fe2fef6cff",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Count_text/read": {
+      "key": "fce8a3727fb5b591",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Count_formula/read": {
+      "key": "5258b638aea72be0",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Count_formulaBlank/read": {
+      "key": "ee8ec03b4710bdce",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Count_isNull/read": {
+      "key": "7a7d3b75f067c054",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Count_equals/read": {
+      "key": "f18c74503be5167b",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Flag_value/read": {
+      "key": "1d0524d0447d3954",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Flag_text/read": {
+      "key": "1a26772facd19942",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = [false]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Flag_formula/read": {
+      "key": "9f6ae33524b5bddc",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Flag_formulaBlank/read": {
+      "key": "a42246edacbe2f19",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Incorrect argument type for function 'ISBLANK()'. )"
+    },
+    "Alpha_Flag_isNull/read": {
+      "key": "0b3b009eebc49d2f",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Flag_equals/read": {
+      "key": "011f3dc6d6a81b19",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Flag_value/read": {
+      "key": "022d43282a6c64c7",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Flag_text/read": {
+      "key": "1c5b7b5e09e88d6c",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = [true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Flag_formula/read": {
+      "key": "980f50c2e173476a",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Flag_formulaBlank/read": {
+      "key": "3d84696f275c6461",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Incorrect argument type for function 'ISBLANK()'. )"
+    },
+    "Gamma_Flag_isNull/read": {
+      "key": "f92ef522b8bceeec",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Flag_equals/read": {
+      "key": "ad68f571e676d8fd",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Ratio_value/read": {
+      "key": "41e8391e10a5c48e",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = 2.25\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Ratio_text/read": {
+      "key": "54c31d03e1637e4f",
+      "asked": "2026-12-30T17:38:18.895Z",
+      "said": "vOut = [2.25]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Ratio_formula/read": {
+      "key": "fe02fddd3646f09f",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = 2.25\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Ratio_formulaBlank/read": {
+      "key": "e1a66a6a95ca6c06",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Ratio_isNull/read": {
+      "key": "2011a708c8c97a1e",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alpha_Ratio_equals/read": {
+      "key": "b1f37292eceeee8a",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Ratio_value/read": {
+      "key": "59e904cf36965446",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Ratio_text/read": {
+      "key": "5bd350240321b52e",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Ratio_formula/read": {
+      "key": "57b5acf99433029a",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Ratio_formulaBlank/read": {
+      "key": "c9d88bc5aedcf188",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Ratio_isNull/read": {
+      "key": "e9e2191bbd1e1eaa",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Gamma_Ratio_equals/read": {
+      "key": "e1d5277565610201",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "no_record/read": {
+      "key": "08c876995e685625",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "refused": "field integrity exception: unknown (The assignment using the Equals operator uses a reference to \"$CustomMetadata.Sb_Setting__mdt.Nope.Note__c\", which doesn't exist.)"
+    },
+    "no_field/read": {
+      "key": "dab4035243b6beac",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "refused": "field integrity exception: unknown (The assignment using the Equals operator uses a reference to \"$CustomMetadata.Sb_Setting__mdt.Alpha.Nope__c\", which doesn't exist.)"
+    },
+    "label/read": {
+      "key": "c7560708fc2c827f",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = Alpha label\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "devname/read": {
+      "key": "6bb6d469f989ffc5",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "said": "vOut = Alpha\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "lower/read": {
+      "key": "a68146b15678149b",
+      "asked": "2026-12-30T17:38:10.114Z",
+      "refused": "field integrity exception: unknown (The assignment using the Equals operator uses a reference to \"$custommetadata.sb_setting__mdt.alpha.note__c\", which doesn't exist.)"
+    }
+  }
+}

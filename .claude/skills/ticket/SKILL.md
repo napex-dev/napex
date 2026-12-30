@@ -24,9 +24,11 @@ Done when the brief is printed and its first line says `claimed`.
 
 ## 2. Probe
 
+A flow issue whose brief shows every question asked, none of them unasked or malformed, needs no probe: read the rule from `npm run -s flow-hunt -- compare <number>` and go to step 3.
+
 Dispatch one agent on the model `sonnet`, with a prompt of three things: the absolute path of [probe.md](probe.md), the absolute path of the worktree, and the issue number.
 
-Done when its report gives the rule and the count of red cases. With no red case, Napex already matches: go to step 4 with the recordings alone.
+Done when its report gives the rule and the count of red cases. With no red case and no open question, Napex already matches: go to step 4 with the recordings alone.
 
 ## 3. Build
 

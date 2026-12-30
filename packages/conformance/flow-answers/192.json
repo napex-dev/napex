@@ -1,0 +1,97 @@
+{
+  "open": {
+    "Custom_text/read": "gap",
+    "Custom_number/read": "gap",
+    "Resource_text/read": "gap",
+    "Resource_number/read": "gap",
+    "In_condition/same": "gap",
+    "In_condition/other": "gap"
+  },
+  "answers": {
+    "Custom_text/read": {
+      "key": "ef029141259d41d8",
+      "asked": "2026-12-30T17:39:17.084Z",
+      "said": "vOut = x\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Custom_number/read": {
+      "key": "99fe6ffe96064d5a",
+      "asked": "2026-12-30T17:39:17.084Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Custom_yes/read": {
+      "key": "4dcd1e97352adf67",
+      "asked": "2026-12-30T17:39:17.084Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Custom_ref/read": {
+      "key": "02a3d9be73ef9cb7",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = given\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Custom_none/read": {
+      "key": "b3fed10b964005b9",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "A (Assignment) - The value in \"A\" is either missing or contains multiple fields. Enter a single value."
+    },
+    "Resource_text/read": {
+      "key": "74e95cc4f351a13a",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = x\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Resource_number/read": {
+      "key": "42e50042889a15cb",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = 3.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Resource_yes/read": {
+      "key": "b1a3091b983c65be",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Resource_ref/read": {
+      "key": "9f33edd60ed1e172",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = given\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Resource_none/read": {
+      "key": "aa77107d8b5af2b4",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "A (Assignment) - The value in \"A\" is either missing or contains multiple fields. Enter a single value."
+    },
+    "Formula_text/read": {
+      "key": "aa14ca97ecfffcf0",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The value stored in null is invalid for the \"Formula\" input mode.)"
+    },
+    "Formula_number/read": {
+      "key": "7a52696afed79b47",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The value stored in null is invalid for the \"Formula\" input mode.)"
+    },
+    "Formula_yes/read": {
+      "key": "a47cb73112b2d41d",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The value stored in null is invalid for the \"Formula\" input mode.)"
+    },
+    "Formula_ref/read": {
+      "key": "226392cb5f508114",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "field integrity exception: unknown (The value stored in null is invalid for the \"Formula\" input mode.)"
+    },
+    "Formula_none/read": {
+      "key": "fc5ff30878f5f7fc",
+      "asked": "2026-12-30T17:38:44.018Z",
+      "refused": "A (Assignment) - The value in \"A\" is either missing or contains multiple fields. Enter a single value."
+    },
+    "In_condition/same": {
+      "key": "bfd23a52c3025231",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_condition/other": {
+      "key": "7faa4b2386515659",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

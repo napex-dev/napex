@@ -1,0 +1,468 @@
+{
+  "open": {
+    "Read_word/filled": "gap",
+    "Read_word/blank": "gap",
+    "Write_word/filled": "gap",
+    "Write_word/blank": "gap",
+    "Write_word/nothing": "gap",
+    "Loop_word/filled": "gap",
+    "Read_amount/filled": "gap",
+    "Read_amount/blank": "gap",
+    "Write_amount/filled": "gap",
+    "Write_amount/blank": "gap",
+    "Write_amount/nothing": "gap",
+    "Read_whole/filled": "gap",
+    "Read_whole/blank": "gap",
+    "Write_whole/filled": "gap",
+    "Write_whole/blank": "gap",
+    "Write_whole/nothing": "gap",
+    "Read_yes/filled": "gap",
+    "Read_yes/blank": "gap",
+    "Write_yes/filled": "gap",
+    "Write_yes/blank": "gap",
+    "Write_yes/nothing": "gap",
+    "Read_day/filled": "gap",
+    "Read_day/blank": "gap",
+    "Write_day/filled": "gap",
+    "Write_day/blank": "gap",
+    "Write_day/nothing": "gap",
+    "Read_deep/filled": "gap",
+    "Read_deep/blank": "gap",
+    "Read_deep_word/filled": "gap",
+    "Read_deep_word/blank": "gap",
+    "Read_deep_word/nothing": "gap",
+    "Write_deep_word/filled": "gap",
+    "Write_deep_word/blank": "gap",
+    "Write_deep_word/nothing": "gap",
+    "Loop_deep_word/filled": "gap",
+    "Read_words/filled": "gap",
+    "Read_words/blank": "gap",
+    "Read_words/nothing": "differs",
+    "Read_deeps/filled": "gap",
+    "Read_deeps/blank": "gap",
+    "Read_deeps/nothing": "differs",
+    "Read_row_Name/filled": "gap",
+    "Read_row_Name/blank": "gap",
+    "Read_row_Name/nothing": "gap",
+    "Write_row_Name/filled": "gap",
+    "Write_row_Name/blank": "gap",
+    "Write_row_Name/nothing": "gap",
+    "Loop_row_Name/filled": "gap",
+    "Is_null/filled": "gap",
+    "Is_null/blank": "gap",
+    "Var_is_null/filled": "differs",
+    "Add_to_list/filled": "gap",
+    "Add_to_list/blank": "gap",
+    "Add_to_list/nothing": "gap",
+    "In_formula/filled": "gap",
+    "In_formula/blank": "gap",
+    "In_formula/nothing": "gap"
+  },
+  "answers": {
+    "Read_word/filled": {
+      "key": "62241ea382b3e736",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = w\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_word/blank": {
+      "key": "92d24b8f3003b609",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_word/nothing": {
+      "key": "121ecc7d4b21d677",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_word/filled": {
+      "key": "357e5d954153cec0",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=new, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_word/blank": {
+      "key": "0d9328d67a691d27",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=new, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_word/nothing": {
+      "key": "c2d21e07213d6cae",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=new, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_word/filled": {
+      "key": "84bfcf9fe413cf92",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = w1w2\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_word/blank": {
+      "key": "e0da964a5d23efb8",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_word/nothing": {
+      "key": "f285462f1fe8664b",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_amount/filled": {
+      "key": "8db1b8a8a1a5a5ae",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = 1.5\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_amount/blank": {
+      "key": "ab5e3fceccc3d7bf",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_amount/nothing": {
+      "key": "5e1b883544cf14b3",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_amount/filled": {
+      "key": "7459982bbd1f5955",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=2.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_amount/blank": {
+      "key": "c30e439daaac0d81",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=2.5, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_amount/nothing": {
+      "key": "2a0cb11b77ef3235",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=2.5, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_whole/filled": {
+      "key": "d82c736a303dedae",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = 3.0\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_whole/blank": {
+      "key": "5d0dd9067f88bd45",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_whole/nothing": {
+      "key": "8f4f4181b9077351",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_whole/filled": {
+      "key": "441736384b6b7a64",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=2, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_whole/blank": {
+      "key": "08334052df5a0bdc",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=2, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_whole/nothing": {
+      "key": "aa6eb70115ee6212",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=2, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_yes/filled": {
+      "key": "4b1a870bf6b5168a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = true\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_yes/blank": {
+      "key": "6c823b32772bc54e",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_yes/nothing": {
+      "key": "4fad4185fed35398",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_yes/filled": {
+      "key": "fc1163c13ba91a02",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=false]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_yes/blank": {
+      "key": "4d6abd1ae532833a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=false]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_yes/nothing": {
+      "key": "999d4134f5fc5bb4",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=false]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_day/filled": {
+      "key": "21f5dc2c40596a0a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = 2026-03-10 00:00:00Z\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_day/blank": {
+      "key": "31a0a4ecfeaefb85",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_day/nothing": {
+      "key": "9ebefcc08265286a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_day/filled": {
+      "key": "60ec4ae6c0ee3eb4",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=1.5, day=2026-01-01 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_day/blank": {
+      "key": "5d5e02d1a929d499",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=2026-01-01 00:00:00, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_day/nothing": {
+      "key": "9b63f0fe509286e5",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=2026-01-01 00:00:00, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deep/filled": {
+      "key": "80d057dbd1b25a36",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = Hq_Inner:[word=deep, words=null]\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deep/blank": {
+      "key": "b3be91fb0cedc520",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deep/nothing": {
+      "key": "0f318415a23d16c8",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deep_word/filled": {
+      "key": "5e015c6288c5499a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "said": "vOut = deep\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deep_word/blank": {
+      "key": "d8a467d83ebd3434",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deep_word/nothing": {
+      "key": "1304a089ad34a3fa",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_deep_word/filled": {
+      "key": "abf21c4ca4d9e347",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=new, words=null], deeps=(Hq_Inner:[word=deep, words=null]), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_deep_word/blank": {
+      "key": "6b2d35facb0bfbe4",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=Hq_Inner:[word=new, words=null], deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_deep_word/nothing": {
+      "key": "88b4fa45d0aa5e04",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=Hq_Inner:[word=new, words=null], deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_deep_word/filled": {
+      "key": "996a53406a3b4ca6",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = deepdeep\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_deep_word/blank": {
+      "key": "07b5c4e778bfa0f6",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_deep_word/nothing": {
+      "key": "8c78fd9c06ad30d0",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_words/filled": {
+      "key": "d8f22c78814ebe66",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = (p, q)\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_words/blank": {
+      "key": "64b60004b32f38bd",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_words/nothing": {
+      "key": "eaba89c11868ed89",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = ()\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deeps/filled": {
+      "key": "369054ccf97396e2",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = (Hq_Inner:[word=deep, words=null])\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deeps/blank": {
+      "key": "797364cfac56e4ca",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = ()\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_deeps/nothing": {
+      "key": "813d9e921c5a6e45",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = ()\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_row_Name/filled": {
+      "key": "fd0bbef42997ad1d",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = boxed\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_row_Name/blank": {
+      "key": "f5c3ef091f7d501f",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_row_Name/nothing": {
+      "key": "78861f4358025141",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_row_Name/filled": {
+      "key": "067bd948aa5474ab",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=new}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_row_Name/blank": {
+      "key": "43581c1040d46913",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=Account:{Name=new}, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_row_Name/nothing": {
+      "key": "36b30f522ff11303",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=Account:{Name=new}, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_row_Name/filled": {
+      "key": "25d3dd4d050a909b",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = boxedboxed\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_row_Name/blank": {
+      "key": "1e8c354d497c149a",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_row_Name/nothing": {
+      "key": "47308c1d722b29ed",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = null\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Read_hidden/filled": {
+      "key": "52c3b069e16e7f50",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"vBox.hidden\".)"
+    },
+    "Read_hidden/blank": {
+      "key": "d830fa188339ab99",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"vBox.hidden\".)"
+    },
+    "Read_hidden/nothing": {
+      "key": "9fcfce11758a62db",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"vBox.hidden\".)"
+    },
+    "Write_hidden/filled": {
+      "key": "60efbeed0170f839",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"vBox.hidden\".)"
+    },
+    "Write_hidden/blank": {
+      "key": "6ec6dcab33fea45a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"vBox.hidden\".)"
+    },
+    "Write_hidden/nothing": {
+      "key": "d25a660d5360a08a",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"vBox.hidden\".)"
+    },
+    "Loop_hidden/filled": {
+      "key": "c30da7fd609f7fea",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"L.hidden\".)"
+    },
+    "Loop_hidden/blank": {
+      "key": "b748cd3cadca2863",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"L.hidden\".)"
+    },
+    "Loop_hidden/nothing": {
+      "key": "47c9ab43dfc48765",
+      "asked": "2026-12-30T17:36:14.274Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"L.hidden\".)"
+    },
+    "Is_null/filled": {
+      "key": "df3b45ae8818ed7a",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = false\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Is_null/blank": {
+      "key": "ab89378f582ff0db",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = true\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Is_null/nothing": {
+      "key": "5cccf6acc1cb4b17",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = true\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_is_null/filled": {
+      "key": "c709cd538dca986f",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = false\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_is_null/blank": {
+      "key": "f3d9d90460e5ca4f",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = false\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_is_null/nothing": {
+      "key": "94d36d1e582c2160",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = true\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Add_to_list/filled": {
+      "key": "1d845489680e9769",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = 3.0\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Add_to_list/blank": {
+      "key": "7bcfb29718c7b829",
+      "asked": "2026-12-30T17:36:23.640Z",
+      "said": "vOut = 1.0\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Add_to_list/nothing": {
+      "key": "a53f2a77c528c548",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 1.0\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_formula/filled": {
+      "key": "1aeced4ee309f35a",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = w!\nvBox = Hq_Box:[amount=1.5, day=2026-03-10 00:00:00, deep=Hq_Inner:[word=deep, words=null], deeps=((already output)), hidden=null, row=Account:{Name=boxed}, whole=3, word=w, words=(p, q), yes=true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_formula/blank": {
+      "key": "23de907a875fb6f4",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = !\nvBox = Hq_Box:[amount=null, day=null, deep=null, deeps=null, hidden=null, row=null, whole=null, word=null, words=null, yes=null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_formula/nothing": {
+      "key": "7864588621bb239b",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = !\nvBox = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

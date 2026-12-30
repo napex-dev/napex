@@ -1,0 +1,378 @@
+{
+  "open": {
+    "Equal_Link_caught/text": "differs",
+    "Equal_Link_bare/text": "differs"
+  },
+  "answers": {
+    "In_Area_caught/text": {
+      "key": "b2def368feb51e83",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Area_caught/nothing": {
+      "key": "04183d300814bc4d",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Area_caught/empty": {
+      "key": "008531dc34b3f203",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Link_caught/text": {
+      "key": "5bafdadde5924fb1",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c IN ('abc')))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Link_caught/nothing": {
+      "key": "78a2d5723237e9ea",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Link_caught/empty": {
+      "key": "6b4d9c6ba45c3daa",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Area_bare/text": {
+      "key": "7ca9c9180e380b48",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Area_bare/nothing": {
+      "key": "5f1bad83f5447972",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Area_bare/empty": {
+      "key": "41f57ba64af0427d",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Link_bare/text": {
+      "key": "587c65531af0d5c4",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c IN ('abc')))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Link_bare/nothing": {
+      "key": "ba5bb327363e994a",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "In_Link_bare/empty": {
+      "key": "e87943c5205a2917",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Area_caught/text": {
+      "key": "c3eb4e59bf0fa6d2",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Area_caught/nothing": {
+      "key": "ae08a8c841301974",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Area_caught/empty": {
+      "key": "d6f18030a167950a",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Link_caught/text": {
+      "key": "5795b584e6da34e5",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c NOT IN ('abc')))  LIMIT\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Link_caught/nothing": {
+      "key": "19afc9c78808a2a7",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Link_caught/empty": {
+      "key": "7791484cc6c7a958",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Area_bare/text": {
+      "key": "c4b2e4e1e9f91c34",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Area_bare/nothing": {
+      "key": "677a3341a1e31e7f",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Area_bare/empty": {
+      "key": "c03723ebad3703f0",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Link_bare/text": {
+      "key": "901cbbb2bcc10a36",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c NOT IN ('abc')))  LIMIT\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Link_bare/nothing": {
+      "key": "b1772c56fd46d005",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "NotIn_Link_bare/empty": {
+      "key": "503e6868bd706a8e",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Area_caught/text": {
+      "key": "4c4c85a9fedb6c95",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Area_caught/nothing": {
+      "key": "642c1bdafe416ab1",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Area_caught/blank": {
+      "key": "44d2e9cc85135c83",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Link_caught/text": {
+      "key": "d477ae8cd3d865a2",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%abc%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Link_caught/nothing": {
+      "key": "3244cbd6f7c28749",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Link_caught/blank": {
+      "key": "3f6bec4cd6c4016a",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Area_bare/text": {
+      "key": "05e9af422dc6f985",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Area_bare/nothing": {
+      "key": "b82ce51163e8c0ab",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Area_bare/blank": {
+      "key": "8739af6dd409b350",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Link_bare/text": {
+      "key": "9f10eb8842d1251d",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%abc%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Link_bare/nothing": {
+      "key": "ffd08e5e97898afe",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contains_Link_bare/blank": {
+      "key": "85002784896134a5",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Area_caught/text": {
+      "key": "056e54ee6fd2203a",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Area_caught/nothing": {
+      "key": "e7703120ff9e854d",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Area_caught/blank": {
+      "key": "16c946d215a04337",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Link_caught/text": {
+      "key": "16ee943df552078c",
+      "asked": "2026-12-30T17:33:00.206Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE 'abc%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Link_caught/nothing": {
+      "key": "078ce9b08ddceb35",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Link_caught/blank": {
+      "key": "c988d01ddbbccb99",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Area_bare/text": {
+      "key": "67877c252f68f8ef",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Area_bare/nothing": {
+      "key": "fdfd946d42d5b0e1",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Area_bare/blank": {
+      "key": "7eac03eaf9f23d04",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Link_bare/text": {
+      "key": "ee1f43c48414469c",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE 'abc%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Link_bare/nothing": {
+      "key": "698ac0f68c23f80e",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Starts_Link_bare/blank": {
+      "key": "7304301142739401",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Area_caught/text": {
+      "key": "4ec141b59696ea9f",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Area_caught/nothing": {
+      "key": "bf712d1841023bc9",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Area_caught/blank": {
+      "key": "b2c54140254128e0",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Link_caught/text": {
+      "key": "49fe2a07b679196a",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%abc'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Link_caught/nothing": {
+      "key": "38552cdae0005d78",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Link_caught/blank": {
+      "key": "8fcc66803ae8a347",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Area_bare/text": {
+      "key": "bc3e99988feec944",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Area_bare/nothing": {
+      "key": "9463f8d5c3d45cea",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Area_bare/blank": {
+      "key": "baa5471d810482b0",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Link_bare/text": {
+      "key": "69ee35fdca59731c",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%abc'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Link_bare/nothing": {
+      "key": "32169fc547581c9e",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Ends_Link_bare/blank": {
+      "key": "1be3e9393a4a8221",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Area_caught/text": {
+      "key": "bceeb249789b7c55",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Area_caught/nothing": {
+      "key": "9394a9cc9e36cb6e",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Area_caught/blank": {
+      "key": "ceb28e6ffab66a18",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Link_caught/text": {
+      "key": "9035fbc51edfa5d6",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c = 'abc'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Link_caught/nothing": {
+      "key": "81750beaccf11c73",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Link_caught/blank": {
+      "key": "e706d9f7ecdf6136",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Area_bare/text": {
+      "key": "361197c86ed7c3b2",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Area_bare/nothing": {
+      "key": "be9affe84cd1ca30",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Area_bare/blank": {
+      "key": "a16546294601d66d",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Link_bare/text": {
+      "key": "6e3e76f086de859c",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c = 'abc'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Link_bare/nothing": {
+      "key": "930f18b42cacfddd",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Link_bare/blank": {
+      "key": "4492319e82590b2a",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Two_faults/both": {
+      "key": "92de733d0c63f488",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Two_faults/neither": {
+      "key": "8e5447f5101934fd",
+      "asked": "2026-12-30T17:33:05.740Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to look up records: \nLink__c FROM Sb_FiltType__c WHERE ((Link__c LIKE '%a%'))  LIMIT 1\n                                    ^\nERROR at Row:1:Column:48\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

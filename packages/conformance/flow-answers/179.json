@@ -1,0 +1,510 @@
+{
+  "open": {
+    "Row_Add/filled": "gap",
+    "Row_Add/emptyList": "gap",
+    "Row_Add/nothing": "gap",
+    "Row_AddAtStart/filled": "gap",
+    "Row_AddAtStart/emptyList": "gap",
+    "Row_AddAtStart/nothing": "gap",
+    "Row_RemoveFirst/filled": "gap",
+    "Row_RemoveFirst/emptyList": "gap",
+    "Row_RemoveFirst/nothing": "gap",
+    "Row_RemoveAll/filled": "gap",
+    "Row_RemoveAll/emptyList": "gap",
+    "Row_RemoveAll/nothing": "gap",
+    "Row_RemoveBeforeFirst/filled": "gap",
+    "Row_RemoveBeforeFirst/emptyList": "gap",
+    "Row_RemoveBeforeFirst/nothing": "gap",
+    "Row_RemoveAfterFirst/filled": "gap",
+    "Row_RemoveAfterFirst/emptyList": "gap",
+    "Row_RemoveAfterFirst/nothing": "gap",
+    "Rows_Add/filled": "gap",
+    "Rows_Add/emptyList": "gap",
+    "Rows_Add/nothing": "gap",
+    "Rows_AddAtStart/filled": "gap",
+    "Rows_AddAtStart/emptyList": "gap",
+    "Rows_AddAtStart/nothing": "gap",
+    "Rows_RemoveAll/filled": "gap",
+    "Rows_RemoveAll/emptyList": "gap",
+    "Rows_RemoveAll/nothing": "gap",
+    "Rows_RemoveUncommon/filled": "gap",
+    "Rows_RemoveUncommon/emptyList": "gap",
+    "Rows_RemoveUncommon/nothing": "gap",
+    "Rows_Assign/nothing": "differs",
+    "Text_AddAtStart/there": "gap",
+    "Text_AddAtStart/otherCase": "gap",
+    "Text_AddAtStart/absent": "gap",
+    "Text_AddAtStart/nothing": "gap",
+    "Text_AddAtStart/noList": "gap",
+    "Text_RemoveFirst/there": "gap",
+    "Text_RemoveFirst/otherCase": "gap",
+    "Text_RemoveFirst/absent": "gap",
+    "Text_RemoveFirst/nothing": "gap",
+    "Text_RemoveFirst/noList": "gap",
+    "Text_RemoveAll/there": "gap",
+    "Text_RemoveAll/otherCase": "gap",
+    "Text_RemoveAll/absent": "gap",
+    "Text_RemoveAll/nothing": "gap",
+    "Text_RemoveAll/noList": "gap",
+    "Text_RemoveBeforeFirst/there": "gap",
+    "Text_RemoveBeforeFirst/otherCase": "gap",
+    "Text_RemoveBeforeFirst/absent": "gap",
+    "Text_RemoveBeforeFirst/nothing": "gap",
+    "Text_RemoveBeforeFirst/noList": "gap",
+    "Text_RemoveAfterFirst/there": "gap",
+    "Text_RemoveAfterFirst/otherCase": "gap",
+    "Text_RemoveAfterFirst/absent": "gap",
+    "Text_RemoveAfterFirst/nothing": "gap",
+    "Text_RemoveAfterFirst/noList": "gap",
+    "AssignCount/filled": "gap",
+    "AssignCount/emptyList": "gap",
+    "AssignCount/nothing": "gap",
+    "Twice_then_change/filled": "gap",
+    "Twice_then_change/emptyList": "gap",
+    "Twice_then_change/nothing": "gap",
+    "Change_then_add_again/filled": "gap",
+    "Change_then_add_again/emptyList": "gap",
+    "Change_then_add_again/nothing": "gap",
+    "Add_itself/filled": "gap",
+    "Add_itself/emptyList": "gap",
+    "Add_itself/nothing": "gap",
+    "Caller_list/kept": "gap"
+  },
+  "answers": {
+    "Row_Add/filled": {
+      "key": "ef8c5542a0fe3bd6",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"},{\"Name\":\"one\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_Add/emptyList": {
+      "key": "14c61ae26acc23ca",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [{\"Name\":\"one\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_Add/nothing": {
+      "key": "912bb5eb3cf9e3ad",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [null]\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_AddAtStart/filled": {
+      "key": "548eb6318cea922b",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [{\"Name\":\"one\"},{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_AddAtStart/emptyList": {
+      "key": "d7da726d6031d2a7",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [{\"Name\":\"one\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_AddAtStart/nothing": {
+      "key": "60601832a1c76164",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [null]\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_AddItem/filled": {
+      "key": "e61e14b3a00b17b7",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Add item” operator can’t be used with the “vRows” variable.)"
+    },
+    "Row_AddItem/emptyList": {
+      "key": "92c2fcc3dd3685cf",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Add item” operator can’t be used with the “vRows” variable.)"
+    },
+    "Row_AddItem/nothing": {
+      "key": "0ba1bd1016249092",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Add item” operator can’t be used with the “vRows” variable.)"
+    },
+    "Row_RemoveFirst/filled": {
+      "key": "8bc23f393d1c5e36",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveFirst/emptyList": {
+      "key": "6fb64092d04f5586",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveFirst/nothing": {
+      "key": "a14597ea4eaeca73",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = null\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveAll/filled": {
+      "key": "c61f0a3148002733",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveAll/emptyList": {
+      "key": "39920cca1ffe0599",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveAll/nothing": {
+      "key": "6368d9a485b99c44",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = null\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveBeforeFirst/filled": {
+      "key": "4362f432ed0a949f",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveBeforeFirst/emptyList": {
+      "key": "1f7aefbb35fa27db",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveBeforeFirst/nothing": {
+      "key": "dbcc163fbaf2f78a",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = null\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveAfterFirst/filled": {
+      "key": "785042cd53dd17ec",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveAfterFirst/emptyList": {
+      "key": "ac9e1ea0faef1ec9",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_RemoveAfterFirst/nothing": {
+      "key": "5102d5285740f5bd",
+      "asked": "2026-12-30T17:35:12.485Z",
+      "said": "vRows = null\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Row_Subtract/filled": {
+      "key": "259d4f0a8cb2b8ea",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “vRows” variable.)"
+    },
+    "Row_Subtract/emptyList": {
+      "key": "fd2760bd25cb305e",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “vRows” variable.)"
+    },
+    "Row_Subtract/nothing": {
+      "key": "165986461da3e717",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “vRows” variable.)"
+    },
+    "Rows_Add/filled": {
+      "key": "eda1a23e2f925553",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"},{\"Name\":\"c\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_Add/emptyList": {
+      "key": "87529bfd5518710c",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_Add/nothing": {
+      "key": "2abf9fc3954b1b89",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = [null]\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_AddAtStart/filled": {
+      "key": "041f7aa9af2569ab",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = [{\"Name\":\"c\"},{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_AddAtStart/emptyList": {
+      "key": "e0e3bb7c09006727",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_AddAtStart/nothing": {
+      "key": "1d1cbf668da340ca",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_RemoveAll/filled": {
+      "key": "b8a8780b7829ff1d",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_RemoveAll/emptyList": {
+      "key": "3d0d30b41a6eb499",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_RemoveAll/nothing": {
+      "key": "304a3ef1114c9632",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = null\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_RemoveUncommon/filled": {
+      "key": "198c0f7083f6967a",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_RemoveUncommon/emptyList": {
+      "key": "dad9305fcc617cbc",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_RemoveUncommon/nothing": {
+      "key": "c758460095f261a9",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = null\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_Assign/filled": {
+      "key": "064560ab424f1bae",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = [{\"Name\":\"c\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_Assign/emptyList": {
+      "key": "a745371eae6d9422",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_Assign/nothing": {
+      "key": "820771456454ab86",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vRows = []\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_Add/there": {
+      "key": "0b52476a5dce924b",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, b, c, b, b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_Add/otherCase": {
+      "key": "df28d1608ee69743",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, b, c, B)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_Add/absent": {
+      "key": "b6a3f1a4f06d3cdb",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, z)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_Add/nothing": {
+      "key": "65aa3d9beecaea83",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, null)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_Add/noList": {
+      "key": "4140a96d2700f75a",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_AddAtStart/there": {
+      "key": "7e2709ff3dcca945",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (b, a, b, c, b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_AddAtStart/otherCase": {
+      "key": "a1c6cbff3b489a0d",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (B, a, b, c)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_AddAtStart/absent": {
+      "key": "768090bb2de1e2b9",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (z, a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_AddAtStart/nothing": {
+      "key": "95ad3074f66e6982",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (null, a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_AddAtStart/noList": {
+      "key": "c0ef423fa6cec418",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveFirst/there": {
+      "key": "c36a75c9b9de0d68",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, c, b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveFirst/otherCase": {
+      "key": "861d4017ec7f2d42",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, b, c)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveFirst/absent": {
+      "key": "be91e18c36632449",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveFirst/nothing": {
+      "key": "99506e7dd6e4ff0f",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveFirst/noList": {
+      "key": "94353a0587cb5220",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAll/there": {
+      "key": "e698e11ec901884f",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, c)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAll/otherCase": {
+      "key": "63be0c03dae53f73",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a, b, c)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAll/absent": {
+      "key": "06537037417273f5",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAll/nothing": {
+      "key": "c7497f952a9b9083",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAll/noList": {
+      "key": "2ce7c29ea9033946",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "said": "vTexts = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveUncommon/there": {
+      "key": "6725451ff2f16956",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vText” isn’t a valid reference for the value when the “vTexts” variable is set with the Remove Uncommon operator.)"
+    },
+    "Text_RemoveUncommon/otherCase": {
+      "key": "fca77ad8d71af248",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vText” isn’t a valid reference for the value when the “vTexts” variable is set with the Remove Uncommon operator.)"
+    },
+    "Text_RemoveUncommon/absent": {
+      "key": "de853a4c93311515",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vText” isn’t a valid reference for the value when the “vTexts” variable is set with the Remove Uncommon operator.)"
+    },
+    "Text_RemoveUncommon/nothing": {
+      "key": "3d64b68ee84a8a75",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vText” isn’t a valid reference for the value when the “vTexts” variable is set with the Remove Uncommon operator.)"
+    },
+    "Text_RemoveUncommon/noList": {
+      "key": "b591fcb383330ca3",
+      "asked": "2026-12-30T17:35:14.755Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vText” isn’t a valid reference for the value when the “vTexts” variable is set with the Remove Uncommon operator.)"
+    },
+    "Text_RemoveBeforeFirst/there": {
+      "key": "9349e79ac0dcc3b7",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (b, c, b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveBeforeFirst/otherCase": {
+      "key": "203e8b7db16be2e9",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a, b, c)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveBeforeFirst/absent": {
+      "key": "b6be7a443d9c7ddd",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveBeforeFirst/nothing": {
+      "key": "62032185a5b72c22",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveBeforeFirst/noList": {
+      "key": "d763dcb8419f4e9b",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAfterFirst/there": {
+      "key": "98f76b50a2eeff10",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a, b)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAfterFirst/otherCase": {
+      "key": "10bbe190819abd1a",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a, b, c)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAfterFirst/absent": {
+      "key": "ed2968b904d28f2d",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAfterFirst/nothing": {
+      "key": "25fdd724e3eeaaca",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = (a)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_RemoveAfterFirst/noList": {
+      "key": "afcfe57747d38450",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vTexts = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "AssignCount/filled": {
+      "key": "31f7f9c332903f81",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = 2.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "AssignCount/emptyList": {
+      "key": "c3a7b166651fa290",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "AssignCount/nothing": {
+      "key": "e8b063b1f74e2ffb",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = null\nvOne = null\nvCount = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Twice_then_change/filled": {
+      "key": "7a5d60f53d19e2bb",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"},{\"Name\":\"one\"},{\"Name\":\"one\"}]\nvOne = {\"Name\":\"changed\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Twice_then_change/emptyList": {
+      "key": "20052409cacb7cf7",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"one\"},{\"Name\":\"one\"}]\nvOne = {\"Name\":\"changed\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Twice_then_change/nothing": {
+      "key": "a6aa9b4056f93549",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [null,null]\nvOne = {\"Name\":\"changed\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Change_then_add_again/filled": {
+      "key": "70b680f75241f70a",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"},{\"Name\":\"one\"},{\"Name\":\"changed\"}]\nvOne = {\"Name\":\"changed\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Change_then_add_again/emptyList": {
+      "key": "e1d3599323b54abd",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"one\"},{\"Name\":\"changed\"}]\nvOne = {\"Name\":\"changed\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Change_then_add_again/nothing": {
+      "key": "8dd9d56029ab091f",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [null,{\"Name\":\"changed\"}]\nvOne = {\"Name\":\"changed\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Add_itself/filled": {
+      "key": "6a27b5fa3a60d690",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"},{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Add_itself/emptyList": {
+      "key": "a54e4e59231a344e",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = []\nvOne = {\"Name\":\"one\"}\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Add_itself/nothing": {
+      "key": "5837abff6ee9a7c6",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [null]\nvOne = null\nvCount = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Caller_list/kept": {
+      "key": "bc45968478beb865",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"one\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller list size = 1\nsame list = false\nsame first = true\nsame added = false"
+    }
+  }
+}

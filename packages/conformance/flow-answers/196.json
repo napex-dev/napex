@@ -1,0 +1,271 @@
+{
+  "open": {
+    "Const_String_value/read": "gap",
+    "Const_String_text/read": "gap",
+    "Const_String_condition/read": "gap",
+    "Const_Number_value/read": "gap",
+    "Const_Number_text/read": "gap",
+    "Const_Number_condition/read": "gap",
+    "Const_Boolean_value/read": "gap",
+    "Const_Boolean_text/read": "gap",
+    "Const_Boolean_condition/read": "gap",
+    "Const_Date_value/read": "gap",
+    "Const_Date_text/read": "gap",
+    "Const_Date_condition/read": "gap",
+    "Const_Currency_value/read": "gap",
+    "Const_Currency_text/read": "gap",
+    "Const_Currency_condition/read": "gap",
+    "Outcome_value/a": "gap",
+    "Outcome_value/b": "gap",
+    "Outcome_value/other": "gap",
+    "Outcome_value/unreached": "gap",
+    "Outcome_text/a": "gap",
+    "Outcome_text/b": "gap",
+    "Outcome_text/other": "gap",
+    "Outcome_text/unreached": "gap",
+    "Outcome_formula/a": "gap",
+    "Outcome_formula/b": "gap",
+    "Outcome_formula/other": "gap",
+    "Outcome_formula/unreached": "gap",
+    "Outcome_EqualTo/a": "gap",
+    "Outcome_EqualTo/b": "gap",
+    "Outcome_EqualTo/other": "gap",
+    "Outcome_EqualTo/unreached": "gap",
+    "Outcome_IsNull/a": "gap",
+    "Outcome_IsNull/b": "gap",
+    "Outcome_IsNull/other": "gap",
+    "Outcome_IsNull/unreached": "gap"
+  },
+  "answers": {
+    "Const_String_value/read": {
+      "key": "b1f04a32f05f72d3",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = text\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_String_text/read": {
+      "key": "7086f0dabf0a668b",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = [text]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_String_condition/read": {
+      "key": "a0a3c6985c85d173",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Number_value/read": {
+      "key": "6949d9740deb00b3",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = 2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Number_text/read": {
+      "key": "153f1e2dc63a45f7",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = [2.5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Number_condition/read": {
+      "key": "d8c85c1ce383c572",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Boolean_value/read": {
+      "key": "8b5da989b8a041d3",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Boolean_text/read": {
+      "key": "0818c5debb126830",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = [true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Boolean_condition/read": {
+      "key": "383b53a6065c8bdb",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Date_value/read": {
+      "key": "a50e76adb0ad1c2c",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = 2026-03-10 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Date_text/read": {
+      "key": "0f98497885dba887",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = [March 10, 2026]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Date_condition/read": {
+      "key": "05cc401b12c803c6",
+      "asked": "2026-12-30T17:35:18.948Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_DateTime_value/read": {
+      "key": "e9d3206588ff292d",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "cIt (Constant) - The data type of \"cIt\" can't be \"DateTime\"."
+    },
+    "Const_DateTime_text/read": {
+      "key": "611254506a4be7a2",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "cIt (Constant) - The data type of \"cIt\" can't be \"DateTime\"."
+    },
+    "Const_DateTime_condition/read": {
+      "key": "3d9b980daf6520a2",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "cIt (Constant) - The data type of \"cIt\" can't be \"DateTime\"."
+    },
+    "Const_Currency_value/read": {
+      "key": "276511bebab40622",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = 2.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Currency_text/read": {
+      "key": "1f703b67b9e31177",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = [$2.50]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Const_Currency_condition/read": {
+      "key": "ad3bb3fc94deebf6",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_value/a": {
+      "key": "fb028b52bc13da8b",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_value/b": {
+      "key": "bc5d7b553ced6789",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_value/other": {
+      "key": "d5291a51d951d1bc",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_value/unreached": {
+      "key": "e680d29659991a1b",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_text/a": {
+      "key": "81007b132a524b37",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = true//false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_text/b": {
+      "key": "4ad9b5da28695019",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = false/true/false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_text/other": {
+      "key": "525fc9ccc8716cdf",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = false/false/false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_text/unreached": {
+      "key": "9d7f9e2b5ab73c22",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = //true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_formula/a": {
+      "key": "7dd28b77c3400a33",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = a\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_formula/b": {
+      "key": "5db0e64e70c0f67f",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = b\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_formula/other": {
+      "key": "f97acb24ef5b81fd",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = none\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_formula/unreached": {
+      "key": "e7ee25cce417dc94",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = none\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_EqualTo/a": {
+      "key": "edc7ff77cfa94a39",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_EqualTo/b": {
+      "key": "2507f4ceba469924",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_EqualTo/other": {
+      "key": "ba10be7bc6153a5d",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_EqualTo/unreached": {
+      "key": "76485bb13ce77a30",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_WasVisited/a": {
+      "key": "91df2583f84caa90",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was visited. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasVisited/b": {
+      "key": "a1c76d98145c45a8",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was visited. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasVisited/other": {
+      "key": "17478862b0c5ff5f",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was visited. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasVisited/unreached": {
+      "key": "a6705f02f529719e",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was visited. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasSelected/a": {
+      "key": "46e4d4cc4c80ae88",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was selected. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasSelected/b": {
+      "key": "ff99d5037501dd23",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was selected. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasSelected/other": {
+      "key": "d633f940a01984e8",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was selected. Remove the condition or change the resource.)"
+    },
+    "Outcome_WasSelected/unreached": {
+      "key": "71f936e72322998d",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"IsA\" Was selected. Remove the condition or change the resource.)"
+    },
+    "Outcome_IsNull/a": {
+      "key": "7717fff5398ab720",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_IsNull/b": {
+      "key": "8991e67d8dd31ab3",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_IsNull/other": {
+      "key": "6ee87bca012c60d0",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Outcome_IsNull/unreached": {
+      "key": "4ca4e73e7654c919",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

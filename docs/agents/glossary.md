@@ -48,7 +48,7 @@ A small anonymous Apex script whose outcome in a real scratch org is recorded an
 _Avoid_: fixture, golden test
 
 **Recording**:
-The outcome a scratch org produced for a conformance case: whether it compiled, the debug lines, and the uncaught exception.
+The outcome a scratch org produced for a conformance case: whether it compiled, the debug lines, and the uncaught exception. The answers in `packages/conformance/flow-answers/` are the recordings of the flow hunt, one for each question.
 _Avoid_: snapshot, expected output
 
 **Hunt**:

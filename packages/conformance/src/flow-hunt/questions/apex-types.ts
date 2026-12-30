@@ -1,0 +1,54 @@
+// Apex-defined variables (#200), what an action stores (#201) and the text of a number (#242).
+import { ask, assign, child, cond, formula, item, list, needs, on, rec, ref, set, start, template, test, v } from '../ask.ts';
+import { go, clean } from '../fixtures.ts';
+
+const Hq_Inner = `public class Hq_Inner { @AuraEnabled public String word; @AuraEnabled public List<String> words; }`;
+const Hq_Box = `public class Hq_Box { @AuraEnabled public String word; @AuraEnabled public Decimal amount; @AuraEnabled public Integer whole; @AuraEnabled public Boolean yes; @AuraEnabled public Date day; @AuraEnabled public Hq_Inner deep; @AuraEnabled public List<Hq_Inner> deeps; @AuraEnabled public List<String> words; @AuraEnabled public Account row; public String hidden; }`;
+const Hq_Act = `public class Hq_Act {
+ public class Req { @InvocableVariable public String mode; }
+ public class Out { @InvocableVariable public String text; @InvocableVariable public Decimal amount; @InvocableVariable public Double dbl; @InvocableVariable public Integer whole; @InvocableVariable public Boolean yes; @InvocableVariable public Date day; @InvocableVariable public Datetime moment; @InvocableVariable public Account row; @InvocableVariable public List<Account> rows; @InvocableVariable public List<String> words; @InvocableVariable public Hq_Box box; @InvocableVariable public List<Hq_Box> boxes; }
+ public static Hq_Box boxOf(String w) { Hq_Box b = new Hq_Box(); b.word = w; b.amount = 1.5; b.whole = 3; b.yes = true; b.day = Date.newInstance(2026, 3, 10); b.words = new List<String>{'p', 'q'}; b.deep = new Hq_Inner(); b.deep.word = 'deep'; b.deeps = new List<Hq_Inner>{b.deep}; b.row = new Account(Name = 'boxed'); return b; }
+ @InvocableMethod public static List<Out> act(List<Req> ins) { List<Out> outs = new List<Out>(); for (Req i : ins) { Out o = new Out(); if (i.mode == 'set') { o.text = 't'; o.amount = 1.50; o.dbl = 1.5; o.whole = 3; o.yes = true; o.day = Date.newInstance(2026, 3, 10); o.moment = Datetime.newInstanceGmt(2026, 3, 10, 5, 6, 7); o.row = new Account(Name = 'acted', Industry = 'Banking'); o.rows = new List<Account>{o.row, new Account(Name = 'second')}; o.words = new List<String>{'p', 'q'}; o.box = boxOf('w'); o.boxes = new List<Hq_Box>{o.box, boxOf('w2')}; } if (i.mode == 'empty') { o.rows = new List<Account>(); o.words = new List<String>(); o.boxes = new List<Hq_Box>(); o.box = new Hq_Box(); o.row = new Account(); } if (i.mode == 'big') { o.amount = 10000000; o.dbl = 10000000; } if (i.mode == 'whole') { o.amount = 5; o.dbl = 5; } outs.add(o); } return outs; }
+}`;
+needs({ classes: { Hq_Inner, Hq_Box, Hq_Act } });
+
+const act = (x = {}) => ({ actionCalls: [{ name: 'Act', actionName: 'Hq_Act', actionType: 'apex', storeOutputAutomatically: true, inputParameters: [{ name: 'mode', value: ref('vMode') }], connector: 'A', ...x }] });
+const actRuns = (outs = 'vOut') => ({ set: go("'vMode' => 'set'", outs), empty: go("'vMode' => 'empty'", outs), unset: go("'vMode' => 'no'", outs) });
+const boxVar = { apexClass: 'Hq_Box' }, innerVar = { apexClass: 'Hq_Inner' };
+for (const [path, type, x] of [['text', 'String', {}], ['amount', 'Number', { scale: 2 }], ['dbl', 'Number', { scale: 2 }], ['whole', 'Number', { scale: 0 }], ['yes', 'Boolean', {}], ['day', 'Date', {}], ['moment', 'DateTime', {}], ['row', 'SObject', { objectType: 'Account' }], ['row.Name', 'String', {}], ['row.Phone', 'String', {}], ['rows', 'SObject', { objectType: 'Account', isCollection: true }], ['words', 'String', { isCollection: true }], ['box', 'Apex', boxVar], ['box.word', 'String', {}], ['box.deep.word', 'String', {}], ['box.words', 'String', { isCollection: true }], ['box.row.Name', 'String', {}], ['boxes', 'Apex', { ...boxVar, isCollection: true }]] as const) {
+  ask(201, `Read_${clean(path)}`, [v('vMode', 'String'), v('vOut', type, x), start('Act'), act(), assign('A', [item('vOut', ref(`Act.${path}`))])], actRuns());
+  if (type !== 'SObject' && type !== 'Apex' && !('isCollection' in x)) ask(201, `Text_${clean(path)}`, [v('vMode', 'String'), v('vOut', 'String'), template('T', `[{!Act.${path}}]`), start('Act'), act(), assign('A', [item('vOut', ref('T'))])], actRuns());
+}
+ask(201, 'Loop_rows', [v('vMode', 'String'), v('vOut', 'String'), start('Act'), act({ connector: 'L' }), { loops: [{ name: 'L', collectionReference: 'Act.rows', iterationOrder: 'Asc', nextValueConnector: 'In' }] }, assign('In', [item('vOut', ref('L.Name'), 'Add')], 'L')], actRuns());
+const boxed = { filled: go("'vBox' => Hq_Act.boxOf('w'), 'vBoxes' => new List<Hq_Box>{Hq_Act.boxOf('w1'), Hq_Act.boxOf('w2')}", 'vOut,vBox'), blank: go("'vBox' => new Hq_Box(), 'vBoxes' => new List<Hq_Box>()", 'vOut,vBox'), nothing: go('', 'vOut,vBox') };
+const boxVars = [v('vBox', 'Apex', boxVar), v('vBoxes', 'Apex', { ...boxVar, isCollection: true })];
+for (const [path, type, x, value] of [['word', 'String', {}, 'new'], ['amount', 'Number', { scale: 2 }, 2.5], ['whole', 'Number', { scale: 0 }, 2.5], ['yes', 'Boolean', {}, false], ['day', 'Date', {}, { dateValue: '2026-01-01' }], ['deep', 'Apex', innerVar, undefined], ['deep.word', 'String', {}, 'new'], ['words', 'String', { isCollection: true }, undefined], ['deeps', 'Apex', { ...innerVar, isCollection: true }, undefined], ['row.Name', 'String', {}, 'new'], ['hidden', 'String', {}, 'new']] as const) {
+  ask(200, `Read_${clean(path)}`, [...boxVars, ...set(type, ref(`vBox.${path}`), x)], boxed);
+  if (value !== undefined) ask(200, `Write_${clean(path)}`, [...boxVars, v('vOut', 'String'), start('A'), assign('A', [item(`vBox.${path}`, value)])], boxed);
+  if (type === 'String' && !('isCollection' in x)) ask(200, `Loop_${clean(path)}`, [...boxVars, v('vOut', 'String'), start('L'), { loops: [{ name: 'L', collectionReference: 'vBoxes', iterationOrder: 'Asc', nextValueConnector: 'In' }] }, assign('In', [item('vOut', ref(`L.${path}`), 'Add')], 'L')], boxed);
+}
+ask(200, 'Is_null', [...boxVars, ...test([cond('vBox.word', 'IsNull', true)])], boxed);
+ask(200, 'Var_is_null', [...boxVars, ...test([cond('vBox', 'IsNull', true)])], boxed);
+ask(200, 'Add_to_list', [...boxVars, v('vOut', 'Number', { scale: 0 }), start('A'), assign('A', [item('vBoxes', ref('vBox'), 'Add'), item('vOut', ref('vBoxes'), 'AssignCount')])], boxed);
+ask(200, 'In_formula', [...boxVars, formula('Fx', 'String', '{!vBox.word} & "!"'), ...set('String', ref('Fx'))], boxed);
+
+const texts = ['5', '5.0', '5.00', '5.0000', '1.5', '1.50', '1.5000', '10000000', '1.0E7', '1E7', '1E+7', '10000000.0', '10000000.00', '10,000,000', '0.0005', '0.00050', '5.0E-4', '5E-4', '$5.00', '$1.50'];
+const textList = `'vTexts' => new List<String>{${texts.map((x) => `'${x}'`).join(', ')}}`;
+const asText = (right: string): object[] => [list('vTexts', 'String'), v('vOut', 'String'), { loops: [{ name: 'L', collectionReference: 'vTexts', iterationOrder: 'Asc', nextValueConnector: 'D' }], decisions: [{ name: 'D', defaultConnector: 'L', defaultConnectorLabel: 'n', rules: [{ name: 'R', conditionLogic: 'and', conditions: [cond('L', 'StartsWith', ref(right))], connector: 'Hit' }] }] }, assign('Hit', [item('vOut', ref('L'), 'Add'), item('vOut', '; ', 'Add')], 'L')];
+const values = { five: '5', half: '1.5', big: '10000000', small: '0.0005', nothing: 'null' };
+const over = (one: (x: string) => string) => Object.fromEntries(Object.entries(values).map(([k, x]) => [k, one(x)]));
+for (const [n, object, field] of [['Currency', 'Account', 'AnnualRevenue'], ['Int', 'Account', 'NumberOfEmployees'], ['Number', 'Sb_Flow__c', 'Score__c'], ['Percent', 'Opportunity', 'Probability']] as const) {
+  ask(242, `RecVar_${n}`, [rec('vRow', object), start('L'), ...asText(`vRow.${field}`)], over((x) => go(`${textList}, 'vRow' => new ${object}(${field} = ${field === 'NumberOfEmployees' && x === '1.5' ? '15' : field === 'NumberOfEmployees' && x === '0.0005' ? '0' : x})`)));
+  ask(242, `Written_${n}`, [rec('vRow', object), v('vNum', 'Number', { scale: 4 }), start('W'), assign('W', [item(`vRow.${field}`, ref('vNum'))], 'L'), ...asText(`vRow.${field}`)], over((x) => go(`${textList}, 'vNum' => ${x}, 'vRow' => new ${object}()`)));
+}
+for (const [n, type] of [['Number', 'Number'], ['CurrencyVar', 'Currency']]) for (const scale of [0, 2, 4]) ask(242, `Var_${n}_${scale}`, [v('vNum', type!, { scale }), start('L'), ...asText('vNum')], { ...over((x) => go(`${textList}, 'vNum' => ${x}`)), dbl: go(`${textList}, 'vNum' => Double.valueOf('1.5')`), dblBig: go(`${textList}, 'vNum' => Double.valueOf('10000000')`), long_: go(`${textList}, 'vNum' => 5L`) });
+for (const out of ['amount', 'dbl', 'whole']) ask(242, `Action_${out}`, [v('vMode', 'String'), start('Act'), act({ connector: 'L' }), ...asText(`Act.${out}`)], { set: go(`${textList}, 'vMode' => 'set'`), big: go(`${textList}, 'vMode' => 'big'`), whole: go(`${textList}, 'vMode' => 'whole'`), nothing: go(`${textList}, 'vMode' => 'no'`) });
+const numKid = child(242, 'Kid', [v('vNum', 'Number', { scale: 4 }), v('oNum', 'Number', { scale: 4 }), start('A'), assign('A', [item('oNum', ref('vNum'))])]);
+ask(242, 'Subflow', [v('vNum', 'Number', { scale: 4 }), v('vBack', 'Number', { scale: 4 }), start('K'), { subflows: [{ name: 'K', flowName: numKid, inputAssignments: [{ name: 'vNum', value: ref('vNum') }], outputAssignments: [{ name: 'oNum', assignToReference: 'vBack' }], connector: 'L' }] }, ...asText('vBack')], over((x) => go(`${textList}, 'vNum' => ${x}`)));
+for (const [when, trigger, source] of [['Before', 'RecordBeforeSave', '$Record'], ['After', 'RecordAfterSave', '$Record'], ['Prior', 'RecordBeforeSave', '$Record__Prior']] as const) {
+  const n = `Trig_${when}`;
+  const hits = texts.map((x, i) => ({ name: `D${i}`, defaultConnectorLabel: 'n', defaultConnector: i + 1 < texts.length ? `D${i + 1}` : 'End', rules: [{ name: `R${i}`, conditionLogic: 'and', conditions: [cond(`c${i}`, 'StartsWith', ref(`${source}.Score__c`))], connector: `H${i}` }] }));
+  ask(242, n, [on('Sb_Flow__c', trigger, ['Mode__c', `Hq_242_${n}`], 'D0', when === 'Prior' ? { recordTriggerType: 'Update' } : {}), v('vOut', 'String'), { variables: texts.map((x, i) => ({ name: `c${i}`, dataType: 'String', value: x })), decisions: hits, assignments: texts.map((x, i) => ({ name: `H${i}`, assignmentItems: [item('vOut', `${x}; `, 'Add')], connector: i + 1 < texts.length ? `D${i + 1}` : 'End' })) },
+    ...(when === 'After' ? [{ recordCreates: [{ name: 'End', object: 'Account', inputAssignments: [{ field: 'Name', value: 'hq' }, { field: 'Description', value: ref('vOut') }] }] }] : [assign('End', [item('$Record.Note__c', ref('vOut'))])])],
+    over((x) => `Sb_Flow__c r = new Sb_Flow__c(Mode__c = F, Score__c = ${x}); insert r; ${when === 'Prior' ? 'r.Score__c = 77; update r;' : ''} Hq_T.say(${when === 'After' ? "[SELECT Description FROM Account WHERE Name = 'hq'].Description" : '[SELECT Note__c FROM Sb_Flow__c WHERE Id = :r.Id].Note__c'});`));
+}

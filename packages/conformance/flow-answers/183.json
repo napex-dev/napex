@@ -1,0 +1,2051 @@
+{
+  "open": {
+    "Number_Description/half": "differs",
+    "Number_Description/whole": "differs",
+    "Number_Description/big": "differs",
+    "Number_Description/small": "differs",
+    "Number_Description/negative": "differs",
+    "Number_LastName/half": "differs",
+    "Number_LastName/whole": "differs",
+    "Number_LastName/big": "differs",
+    "Number_LastName/small": "differs",
+    "Number_LastName/negative": "differs",
+    "Number_Email/half": "differs",
+    "Number_Email/whole": "differs",
+    "Number_Email/big": "differs",
+    "Number_Email/small": "differs",
+    "Number_Email/negative": "differs",
+    "Number_AccountId/half": "differs",
+    "Number_AccountId/whole": "differs",
+    "Number_AccountId/big": "differs",
+    "Number_AccountId/small": "differs",
+    "Number_AccountId/negative": "differs",
+    "Number_NumberOfEmployees/half": "gap",
+    "Number_NumberOfEmployees/big": "gap",
+    "Number_NumberOfEmployees/small": "gap",
+    "Number_NumberOfEmployees/negative": "gap",
+    "Number_Industry/half": "differs",
+    "Number_Industry/whole": "differs",
+    "Number_Industry/big": "differs",
+    "Number_Industry/small": "differs",
+    "Number_Industry/negative": "differs",
+    "Number_Phone/half": "differs",
+    "Number_Phone/whole": "differs",
+    "Number_Phone/big": "differs",
+    "Number_Phone/small": "differs",
+    "Number_Phone/negative": "differs",
+    "Number_Website/half": "differs",
+    "Number_Website/whole": "differs",
+    "Number_Website/big": "differs",
+    "Number_Website/small": "differs",
+    "Number_Website/negative": "differs",
+    "Number_Tags/half": "differs",
+    "Number_Tags/whole": "differs",
+    "Number_Tags/big": "differs",
+    "Number_Tags/small": "differs",
+    "Number_Tags/negative": "differs",
+    "Currency_Description/half": "differs",
+    "Currency_Description/whole": "differs",
+    "Currency_LastName/half": "differs",
+    "Currency_LastName/whole": "differs",
+    "Currency_Email/half": "differs",
+    "Currency_Email/whole": "differs",
+    "Currency_AccountId/half": "differs",
+    "Currency_AccountId/whole": "differs",
+    "Currency_NumberOfEmployees/half": "gap",
+    "Currency_Industry/half": "differs",
+    "Currency_Industry/whole": "differs",
+    "Currency_Phone/half": "differs",
+    "Currency_Phone/whole": "differs",
+    "Currency_Website/half": "differs",
+    "Currency_Website/whole": "differs",
+    "Currency_Tags/half": "differs",
+    "Currency_Tags/whole": "differs",
+    "Date_Description/day": "differs",
+    "Date_LastName/day": "differs",
+    "Date_Email/day": "differs",
+    "Date_AccountId/day": "differs",
+    "Date_Industry/day": "differs",
+    "Date_Phone/day": "differs",
+    "Date_Website/day": "differs",
+    "Date_Stamp/day": "differs",
+    "Date_Tags/day": "differs",
+    "DateTime_Description/moment": "differs",
+    "DateTime_LastName/moment": "differs",
+    "DateTime_Email/moment": "differs",
+    "DateTime_AccountId/moment": "differs",
+    "DateTime_Industry/moment": "differs",
+    "DateTime_Phone/moment": "differs",
+    "DateTime_Website/moment": "differs",
+    "DateTime_Stamp/moment": "differs",
+    "DateTime_Tags/moment": "differs",
+    "Boolean_Description/yes": "differs",
+    "Boolean_Description/no": "differs",
+    "Boolean_LastName/yes": "differs",
+    "Boolean_LastName/no": "differs",
+    "Boolean_Email/yes": "differs",
+    "Boolean_Email/no": "differs",
+    "Boolean_AccountId/yes": "differs",
+    "Boolean_AccountId/no": "differs",
+    "Boolean_Industry/yes": "differs",
+    "Boolean_Industry/no": "differs",
+    "Boolean_Phone/yes": "differs",
+    "Boolean_Phone/no": "differs",
+    "Boolean_Website/yes": "differs",
+    "Boolean_Website/no": "differs",
+    "Boolean_Tags/yes": "differs",
+    "Boolean_Tags/no": "differs"
+  },
+  "answers": {
+    "String_Description/word": {
+      "key": "b7a2e81266a5e3cc",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vRow = {\"Description\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Description/number": {
+      "key": "6fdcbf3c05145404",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vRow = {\"Description\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Description/whole": {
+      "key": "be29c0b4c5dd5d9e",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vRow = {\"Description\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Description/date": {
+      "key": "981ce0f82e66486e",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vRow = {\"Description\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Description/yes": {
+      "key": "dcbb36fa0e4a64a1",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vRow = {\"Description\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Description/nothing": {
+      "key": "ae54782d699161d9",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_LastName/word": {
+      "key": "042e102591570542",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"LastName\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_LastName/number": {
+      "key": "b67c5cfc89204ac5",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"LastName\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_LastName/whole": {
+      "key": "8a3d3c73c6f8098b",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"LastName\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_LastName/date": {
+      "key": "4e8ea2272de700a7",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"LastName\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_LastName/yes": {
+      "key": "4ddd274474de4a8e",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"LastName\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_LastName/nothing": {
+      "key": "46ac592db0e77d53",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Birthdate/word": {
+      "key": "88f9818ce7b3b2ed",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "String_Birthdate/number": {
+      "key": "87148cc6f4eb0f63",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "String_Birthdate/whole": {
+      "key": "be7a0f8ec891a57a",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "String_Birthdate/date": {
+      "key": "70f2df227c8bb540",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "String_Birthdate/yes": {
+      "key": "b003cc7ec9c96016",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "String_Birthdate/nothing": {
+      "key": "e299362184f5917e",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "String_DoNotCall/word": {
+      "key": "6cf85f393d8be954",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "String_DoNotCall/number": {
+      "key": "a7caceb5b9b879bb",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "String_DoNotCall/whole": {
+      "key": "1824058b54763680",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "String_DoNotCall/date": {
+      "key": "deb6d1d0161ab075",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "String_DoNotCall/yes": {
+      "key": "d1ec0ce914bddd90",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "String_DoNotCall/nothing": {
+      "key": "9e6ed4816ff1352f",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "String_Email/word": {
+      "key": "7c85285a0385a335",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"Email\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Email/number": {
+      "key": "0507f5e736e4b08f",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"Email\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Email/whole": {
+      "key": "2fd7933f08e6b454",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"Email\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Email/date": {
+      "key": "b63329f6ce2284db",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"Email\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Email/yes": {
+      "key": "f34a6470041a021f",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"Email\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Email/nothing": {
+      "key": "257d2102fd03259d",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_AccountId/word": {
+      "key": "6a7325b343c97246",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"AccountId\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_AccountId/number": {
+      "key": "d67ed7d5c8651acd",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"AccountId\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_AccountId/whole": {
+      "key": "64aef30d2bb94104",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"AccountId\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_AccountId/date": {
+      "key": "39490095c65473ec",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"AccountId\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_AccountId/yes": {
+      "key": "b0eb656533d16d1f",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"AccountId\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_AccountId/nothing": {
+      "key": "207d34f3048d911d",
+      "asked": "2026-12-30T17:35:43.014Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_NumberOfEmployees/word": {
+      "key": "3e0ef9fece910968",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "String_NumberOfEmployees/number": {
+      "key": "ae9c33e4606987a0",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "String_NumberOfEmployees/whole": {
+      "key": "e81a4c80d879d46b",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "String_NumberOfEmployees/date": {
+      "key": "04df8398075b6673",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "String_NumberOfEmployees/yes": {
+      "key": "0058c451b17280fc",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "String_NumberOfEmployees/nothing": {
+      "key": "15730ed919f09dde",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "String_AnnualRevenue/word": {
+      "key": "cd0be33d5e32be2c",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "String_AnnualRevenue/number": {
+      "key": "3dfc6c886c8b3c46",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "String_AnnualRevenue/whole": {
+      "key": "cf3be7eac856cc5f",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "String_AnnualRevenue/date": {
+      "key": "728f481664a46939",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "String_AnnualRevenue/yes": {
+      "key": "144b650915826d02",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "String_AnnualRevenue/nothing": {
+      "key": "b4a04ea39337eb55",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "String_Industry/word": {
+      "key": "15de433a6a5ab15f",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Industry\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Industry/number": {
+      "key": "4022bb90514609fd",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Industry\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Industry/whole": {
+      "key": "f799b70fb10f4545",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Industry\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Industry/date": {
+      "key": "83d1b2458bfc605d",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Industry\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Industry/yes": {
+      "key": "57e544ad0c495594",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Industry\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Industry/nothing": {
+      "key": "f6d091a5c22e5843",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Phone/word": {
+      "key": "22ab64b9499b4887",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Phone\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Phone/number": {
+      "key": "352a80c98e09e945",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Phone\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Phone/whole": {
+      "key": "c6ac9b7db8741c90",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Phone\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Phone/date": {
+      "key": "ffd6c58dba538f7c",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Phone\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Phone/yes": {
+      "key": "3526caaf14cdd018",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Phone\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Phone/nothing": {
+      "key": "ead8349de0248a7f",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Website/word": {
+      "key": "7aa66e502df28e7d",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Website\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Website/number": {
+      "key": "8025ef14d61efc64",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Website\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Website/whole": {
+      "key": "437fe8b342e52bce",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Website\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Website/date": {
+      "key": "54c60bf1f803f97b",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Website\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Website/yes": {
+      "key": "3cdefe9cbe112695",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Website\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Website/nothing": {
+      "key": "51a8077fdc647f6a",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Probability/word": {
+      "key": "b68b60130c9867ca",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "String_Probability/number": {
+      "key": "df95736e27eebc2a",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "String_Probability/whole": {
+      "key": "b0c6ef19e08a84ba",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "String_Probability/date": {
+      "key": "1641f0e21cd55ba5",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "String_Probability/yes": {
+      "key": "c2c28000ce5b7004",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "String_Probability/nothing": {
+      "key": "170ebeb934ed0428",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "String_Stamp/word": {
+      "key": "81866b09664b7147",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "String_Stamp/number": {
+      "key": "b17bfad06d2f8bea",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "String_Stamp/whole": {
+      "key": "ee77a28f4811ce71",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "String_Stamp/date": {
+      "key": "2441804651298d1c",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "String_Stamp/yes": {
+      "key": "d11f13c29ba13cc5",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "String_Stamp/nothing": {
+      "key": "74aefb05cd346a96",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "String_Tags/word": {
+      "key": "1db5191c017aa54a",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Tags__c\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Tags/number": {
+      "key": "0b8224f76dc028e2",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Tags__c\":\"12.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Tags/whole": {
+      "key": "6628f0494013c4d3",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Tags__c\":\"12\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Tags/date": {
+      "key": "13f13850f0c7a0ff",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Tags__c\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Tags/yes": {
+      "key": "e0ed3fc12a19c491",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Tags__c\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Tags/nothing": {
+      "key": "6c2ad4255482ac84",
+      "asked": "2026-12-30T17:35:44.649Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "String_Ratio/word": {
+      "key": "a609489f14253118",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "String_Ratio/number": {
+      "key": "f9ca2423babc5e91",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "String_Ratio/whole": {
+      "key": "2b780e16bb4f1bbc",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "String_Ratio/date": {
+      "key": "dbd663424ffd3e2d",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "String_Ratio/yes": {
+      "key": "42af728e33c1593c",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "String_Ratio/nothing": {
+      "key": "98db9d17fa06217d",
+      "asked": "2026-12-30T17:35:38.609Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Number_Description/half": {
+      "key": "dd7799b27aeaa053",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"Description\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Description/whole": {
+      "key": "5383b00fbd2fbdb4",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"Description\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Description/big": {
+      "key": "a2fc3871fc758b63",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"Description\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Description/small": {
+      "key": "4fa77b77a5ccde13",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"Description\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Description/negative": {
+      "key": "26ec1b70502dca51",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"Description\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Description/nothing": {
+      "key": "6179fc2ba06c5105",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_LastName/half": {
+      "key": "01a8cf1ba289493f",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"LastName\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_LastName/whole": {
+      "key": "6436b6b201e8f8b1",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"LastName\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_LastName/big": {
+      "key": "af35d67e466deaf0",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"LastName\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_LastName/small": {
+      "key": "e1da511186973d54",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"LastName\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_LastName/negative": {
+      "key": "4e35a5979be46d34",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"LastName\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_LastName/nothing": {
+      "key": "e896b3d0fbf37349",
+      "asked": "2026-12-30T17:35:49.036Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Birthdate/half": {
+      "key": "6d32e1651043b429",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Number_Birthdate/whole": {
+      "key": "27b6e8cdd324b622",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Number_Birthdate/big": {
+      "key": "0f1bab3a54e14b14",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Number_Birthdate/small": {
+      "key": "6c6776d699b7bcd0",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Number_Birthdate/negative": {
+      "key": "bcc6b82833582ded",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Number_Birthdate/nothing": {
+      "key": "b9fefb04e7a539a8",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Number_DoNotCall/half": {
+      "key": "560651aefecb33cf",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Number_DoNotCall/whole": {
+      "key": "cd18cc76155823b8",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Number_DoNotCall/big": {
+      "key": "c3a5d08d792b6ae9",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Number_DoNotCall/small": {
+      "key": "987646f62dfa0075",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Number_DoNotCall/negative": {
+      "key": "e415306d73bae707",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Number_DoNotCall/nothing": {
+      "key": "063a79470c18648d",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Number_Email/half": {
+      "key": "2fe3c801de8d4524",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Email\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Email/whole": {
+      "key": "a4126de704d63e36",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Email\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Email/big": {
+      "key": "034572ba038babd6",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Email\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Email/small": {
+      "key": "a97f071dd515bc84",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Email\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Email/negative": {
+      "key": "75de2fefa29e74f6",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Email\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Email/nothing": {
+      "key": "15bdbf1849348d1d",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AccountId/half": {
+      "key": "812b2fd1c5b4f257",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AccountId\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AccountId/whole": {
+      "key": "3bfaa3c194691d44",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AccountId\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AccountId/big": {
+      "key": "4401a9467d89df43",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AccountId\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AccountId/small": {
+      "key": "90725adf49ddd0c2",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AccountId\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AccountId/negative": {
+      "key": "60275241e5370872",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AccountId\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AccountId/nothing": {
+      "key": "badabe9b77b2b345",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_NumberOfEmployees/half": {
+      "key": "464bff82dc75a0a9",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"NumberOfEmployees\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_NumberOfEmployees/whole": {
+      "key": "17fab013f151ab36",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"NumberOfEmployees\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_NumberOfEmployees/big": {
+      "key": "ad3806e82cb00a3d",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"NumberOfEmployees\":12345678}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_NumberOfEmployees/small": {
+      "key": "866a4edb9c48daa9",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_NumberOfEmployees/negative": {
+      "key": "c89f7c6f34c056ba",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"NumberOfEmployees\":-2}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_NumberOfEmployees/nothing": {
+      "key": "454e18f42445f673",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"NumberOfEmployees\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AnnualRevenue/half": {
+      "key": "1af19ecf00d6f8be",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AnnualRevenue\":12.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AnnualRevenue/whole": {
+      "key": "8f1ea13c478bd788",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AnnualRevenue\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AnnualRevenue/big": {
+      "key": "52868d478143c82b",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AnnualRevenue\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AnnualRevenue/small": {
+      "key": "13b05006aeb901b4",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AnnualRevenue\":0.004}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AnnualRevenue/negative": {
+      "key": "d3ff0036297b2d3a",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AnnualRevenue\":-2.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_AnnualRevenue/nothing": {
+      "key": "ddf32ef8a697fed3",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"AnnualRevenue\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Industry/half": {
+      "key": "dee7810a142b85ee",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Industry\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Industry/whole": {
+      "key": "26d842240ac3094b",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Industry\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Industry/big": {
+      "key": "e225ac9d58edf9d2",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Industry\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Industry/small": {
+      "key": "24cb13c08a7caf92",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "said": "vRow = {\"Industry\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Industry/negative": {
+      "key": "aaa80bb0f6ac34c3",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Industry\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Industry/nothing": {
+      "key": "85dd600db0435921",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Phone/half": {
+      "key": "23b1af209d06090b",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Phone\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Phone/whole": {
+      "key": "e07f3c0cb3aed528",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Phone\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Phone/big": {
+      "key": "f54d1b0c467dc145",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Phone\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Phone/small": {
+      "key": "c243c4a2895e9b0a",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Phone\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Phone/negative": {
+      "key": "e28e6dab3140d6ff",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Phone\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Phone/nothing": {
+      "key": "93c5f94913065334",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Website/half": {
+      "key": "92f591b5ed7c9848",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Website\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Website/whole": {
+      "key": "2ac869c0988a57de",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Website\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Website/big": {
+      "key": "cc73aede2f5e64ed",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Website\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Website/small": {
+      "key": "c05237aa85c470a0",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Website\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Website/negative": {
+      "key": "102c5f0b556fee9f",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Website\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Website/nothing": {
+      "key": "fc2ce7fcd6375e26",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Probability/half": {
+      "key": "c4b9174e529be73a",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Probability\":12.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Probability/whole": {
+      "key": "31b154b02ec35499",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Probability\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Probability/big": {
+      "key": "0c9d6a8ed2058552",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Probability\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Probability/small": {
+      "key": "c574a51d1e7fa3a9",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Probability\":0.004}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Probability/negative": {
+      "key": "9f37f8bab4526ee7",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Probability\":-2.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Probability/nothing": {
+      "key": "9865768954ab4188",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Probability\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Stamp/half": {
+      "key": "373695bd5e0625f3",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Number_Stamp/whole": {
+      "key": "99592475b93a7136",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Number_Stamp/big": {
+      "key": "8a0e8711223644fa",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Number_Stamp/small": {
+      "key": "8e479b4e87692f68",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Number_Stamp/negative": {
+      "key": "d22025d634eb6082",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Number_Stamp/nothing": {
+      "key": "c4b90c444429c678",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Number_Tags/half": {
+      "key": "e6eb2778a64ec686",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Tags__c\":\"12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Tags/whole": {
+      "key": "fcf870d214468553",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Tags__c\":\"12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Tags/big": {
+      "key": "29b91ce0e50e013d",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Tags__c\":\"12,345,678.900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Tags/small": {
+      "key": "8e499a7615fe993d",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Tags__c\":\"0.004\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Tags/negative": {
+      "key": "e551330137ea086d",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Tags__c\":\"-2.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Tags/nothing": {
+      "key": "d143e95812442b39",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Ratio/half": {
+      "key": "b5bdca8991b59ef3",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Ratio__c\":12.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Ratio/whole": {
+      "key": "58726733cbf1be63",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Ratio__c\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Ratio/big": {
+      "key": "a4587320801e9e01",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Ratio__c\":12345678.9}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Ratio/small": {
+      "key": "50c811825a377ab6",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Ratio__c\":0.004}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Ratio/negative": {
+      "key": "f2bca801b6548296",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Ratio__c\":-2.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Number_Ratio/nothing": {
+      "key": "1c42ecf778414337",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Ratio__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Description/half": {
+      "key": "c87634c19ff4c889",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Description\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Description/whole": {
+      "key": "6173d3217a774b8e",
+      "asked": "2026-12-30T17:36:16.569Z",
+      "said": "vRow = {\"Description\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Description/nothing": {
+      "key": "4267703f0296c908",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_LastName/half": {
+      "key": "c5a26275f1f9b348",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"LastName\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_LastName/whole": {
+      "key": "bfe50ef7fe4dd9c9",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"LastName\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_LastName/nothing": {
+      "key": "bff8742d432f54fc",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Birthdate/half": {
+      "key": "651207d60fba5809",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Currency_Birthdate/whole": {
+      "key": "422ee16161288644",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Currency_Birthdate/nothing": {
+      "key": "6506e544cc04f923",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Currency_DoNotCall/half": {
+      "key": "bbd4453b58602e11",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Currency_DoNotCall/whole": {
+      "key": "37e247f72d419f4f",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Currency_DoNotCall/nothing": {
+      "key": "8ddda7a62949654c",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Currency_Email/half": {
+      "key": "7eb3cc0d5058b446",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Email\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Email/whole": {
+      "key": "871f8506f161dd3f",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Email\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Email/nothing": {
+      "key": "1652748889071056",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_AccountId/half": {
+      "key": "6f4e092e7e1d8ee2",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"AccountId\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_AccountId/whole": {
+      "key": "e06cae7b50829432",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"AccountId\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_AccountId/nothing": {
+      "key": "5a79c2e4e32a8b5e",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_NumberOfEmployees/half": {
+      "key": "c1e125c1c15abfb0",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"NumberOfEmployees\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_NumberOfEmployees/whole": {
+      "key": "ca93f6fcfd6fbbe1",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"NumberOfEmployees\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_NumberOfEmployees/nothing": {
+      "key": "381b7565d152dd4d",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"NumberOfEmployees\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_AnnualRevenue/half": {
+      "key": "23922982aa3aecdb",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"AnnualRevenue\":12.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_AnnualRevenue/whole": {
+      "key": "6cd4249ec50e2a68",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"AnnualRevenue\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_AnnualRevenue/nothing": {
+      "key": "abdb7ca5616e754f",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"AnnualRevenue\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Industry/half": {
+      "key": "a0cb3656021812d9",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Industry\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Industry/whole": {
+      "key": "281aafa02ceefbf2",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Industry\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Industry/nothing": {
+      "key": "44bf4326f1c396f1",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Phone/half": {
+      "key": "7b5dbe951d6c8864",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Phone\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Phone/whole": {
+      "key": "3ffd9d62bee2d257",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Phone\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Phone/nothing": {
+      "key": "beeaca2760290e3c",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Website/half": {
+      "key": "b4c7f2693d2efa3b",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Website\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Website/whole": {
+      "key": "4676e27e98e47272",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Website\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Website/nothing": {
+      "key": "cc31b9a58723f9d7",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Probability/half": {
+      "key": "b8a822aee75f7a47",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Probability\":12.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Probability/whole": {
+      "key": "e9979bb704dfcfde",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Probability\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Probability/nothing": {
+      "key": "49fba3fd58c46519",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Probability\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Stamp/half": {
+      "key": "e3176a161ddd151d",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Currency_Stamp/whole": {
+      "key": "c36732419ace5f06",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Currency_Stamp/nothing": {
+      "key": "add94fa291b44380",
+      "asked": "2026-12-30T17:36:14.051Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Currency_Tags/half": {
+      "key": "5eaef9f047904728",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Tags__c\":\"$12.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Tags/whole": {
+      "key": "b01e0371c73a3b3e",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Tags__c\":\"$12.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Tags/nothing": {
+      "key": "e41ad5d697b5ab5c",
+      "asked": "2026-12-30T17:36:19.042Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Ratio/half": {
+      "key": "4c1b96a1484864e0",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"Ratio__c\":12.5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Ratio/whole": {
+      "key": "13d155f665915734",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"Ratio__c\":12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Currency_Ratio/nothing": {
+      "key": "9153220dc3dbd197",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"Ratio__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Description/day": {
+      "key": "2af4d05694dcadbc",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"Description\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Description/nothing": {
+      "key": "d0633b2302f03a44",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_LastName/day": {
+      "key": "61735087cccb2d3e",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"LastName\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_LastName/nothing": {
+      "key": "beb4e8361bd986c2",
+      "asked": "2026-12-30T17:36:21.609Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Birthdate/day": {
+      "key": "8854400559256b97",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Birthdate\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Birthdate/nothing": {
+      "key": "b90a217b6aabe530",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Birthdate\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_DoNotCall/day": {
+      "key": "92a4ca78617fa6c2",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Date_DoNotCall/nothing": {
+      "key": "0e3f7cbc06f2f160",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Date_Email/day": {
+      "key": "e6e514fb404a3d4f",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Email\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Email/nothing": {
+      "key": "42c30c476cc2d9f6",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_AccountId/day": {
+      "key": "ab00e24eee5d23fe",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"AccountId\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_AccountId/nothing": {
+      "key": "80d783029c8f6608",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_NumberOfEmployees/day": {
+      "key": "43461c4c9dd656e4",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Date_NumberOfEmployees/nothing": {
+      "key": "ef5827baefd55d65",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Date_AnnualRevenue/day": {
+      "key": "af3865d20f6e67d0",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Date_AnnualRevenue/nothing": {
+      "key": "01ea8a8930642f42",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Date_Industry/day": {
+      "key": "55958e33ae01f172",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Industry\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Industry/nothing": {
+      "key": "8f531645f79dd745",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Phone/day": {
+      "key": "30d0802467f7ccbb",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Phone\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Phone/nothing": {
+      "key": "7ac281b81b5ad85c",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Website/day": {
+      "key": "d9c7c81afa151256",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Website\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Website/nothing": {
+      "key": "9f3643ed3bb6c66f",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Probability/day": {
+      "key": "11e1f216124e5992",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Date_Probability/nothing": {
+      "key": "c4b8c84af38a920c",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Date_Stamp/day": {
+      "key": "14578d8eeeb815a9",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Stamp__c\":\"2026-03-10T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Stamp/nothing": {
+      "key": "68805b495a88af14",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Stamp__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Tags/day": {
+      "key": "301d2699681dab78",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Tags__c\":\"March 10, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Tags/nothing": {
+      "key": "2055fe8bcd812aba",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Date_Ratio/day": {
+      "key": "9c0b137e3e7942e4",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Date_Ratio/nothing": {
+      "key": "4c8fecc0e77abc07",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "DateTime_Description/moment": {
+      "key": "c0774533ea4f1245",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Description\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Description/nothing": {
+      "key": "4266973b43bf1ebe",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_LastName/moment": {
+      "key": "c0863459be5d0b07",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"LastName\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_LastName/nothing": {
+      "key": "415ddd93137df91b",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Birthdate/moment": {
+      "key": "234a9996ce59eec7",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Birthdate\":\"2026-03-10\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Birthdate/nothing": {
+      "key": "75973bb78beba5bd",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Birthdate\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_DoNotCall/moment": {
+      "key": "9baa183519dc34f1",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "DateTime_DoNotCall/nothing": {
+      "key": "e0a23f0f83c63335",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "DateTime_Email/moment": {
+      "key": "c5690079d06f081e",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Email\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Email/nothing": {
+      "key": "d6f84ab23a4bc256",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_AccountId/moment": {
+      "key": "52d6d10d71b6a3d2",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"AccountId\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_AccountId/nothing": {
+      "key": "d63fb3fce33fd6d2",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_NumberOfEmployees/moment": {
+      "key": "dbfef8616d6bf4cd",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "DateTime_NumberOfEmployees/nothing": {
+      "key": "c40e248b71456c9b",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "DateTime_AnnualRevenue/moment": {
+      "key": "867ba15b74034f0d",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "DateTime_AnnualRevenue/nothing": {
+      "key": "99597c20d5814e8c",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "DateTime_Industry/moment": {
+      "key": "cad07c12809d6858",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Industry\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Industry/nothing": {
+      "key": "0cb6f29fbbde06f6",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Phone/moment": {
+      "key": "0d6b9a42f8707152",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Phone\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Phone/nothing": {
+      "key": "b2dd305211b25b05",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Website/moment": {
+      "key": "ae59de33a9f58d24",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Website\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Website/nothing": {
+      "key": "75039bb79a84e117",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Probability/moment": {
+      "key": "29740f898d4dfebe",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "DateTime_Probability/nothing": {
+      "key": "8f3f4ec3cc059533",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "DateTime_Stamp/moment": {
+      "key": "9e15283200b27dc5",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Stamp__c\":\"2026-03-10T05:06:07.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Stamp/nothing": {
+      "key": "650a12d7ae4d48db",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Stamp__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Tags/moment": {
+      "key": "14df0cc0a8f25f92",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Tags__c\":\"3/9/2026, 10:06 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Tags/nothing": {
+      "key": "cf17e0008ebc7cba",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "DateTime_Ratio/moment": {
+      "key": "a2070bdb8c5542c1",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "DateTime_Ratio/nothing": {
+      "key": "1629a89c404673a7",
+      "asked": "2026-12-30T17:36:21.593Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Boolean_Description/yes": {
+      "key": "c240c586ea9b761f",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Description\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Description/no": {
+      "key": "910f5991ed4226af",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Description/nothing": {
+      "key": "2d98a4999ba4e90b",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_LastName/yes": {
+      "key": "50ec74a60d4fa26a",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"LastName\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_LastName/no": {
+      "key": "722a67df5b3df1f2",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"LastName\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_LastName/nothing": {
+      "key": "201fc0439a410faa",
+      "asked": "2026-12-30T17:36:25.744Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Birthdate/yes": {
+      "key": "df841bea1d60fe22",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Boolean_Birthdate/no": {
+      "key": "dc0b1eb5bc2b07cf",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Boolean_Birthdate/nothing": {
+      "key": "3deaba85e1295357",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Boolean_DoNotCall/yes": {
+      "key": "9f131d464d0c9c00",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"DoNotCall\":true}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_DoNotCall/no": {
+      "key": "47456cfcfc54fd90",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"DoNotCall\":false}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_DoNotCall/nothing": {
+      "key": "e336643fe687f626",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"DoNotCall\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Email/yes": {
+      "key": "60b95adb337fbaa2",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Email\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Email/no": {
+      "key": "c7ce5f35577d9cb1",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Email\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Email/nothing": {
+      "key": "0958345127046298",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_AccountId/yes": {
+      "key": "015f699ab1c0d8f9",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"AccountId\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_AccountId/no": {
+      "key": "b744ec028580a39a",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"AccountId\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_AccountId/nothing": {
+      "key": "f3986ef94ab34f9f",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_NumberOfEmployees/yes": {
+      "key": "b4e83cb7e225381c",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Boolean_NumberOfEmployees/no": {
+      "key": "c9c10e17e6566e6a",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Boolean_NumberOfEmployees/nothing": {
+      "key": "ab05234ebbe3dee0",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Boolean_AnnualRevenue/yes": {
+      "key": "968610230f7f2356",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Boolean_AnnualRevenue/no": {
+      "key": "59b662a491237d14",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Boolean_AnnualRevenue/nothing": {
+      "key": "babd19f40347bc91",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Boolean_Industry/yes": {
+      "key": "d6c9b0de6e67dd22",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Industry\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Industry/no": {
+      "key": "74ff6b6cfc37945c",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Industry\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Industry/nothing": {
+      "key": "3aa8ad36339cf59a",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Phone/yes": {
+      "key": "3d1497eb4122a630",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Phone\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Phone/no": {
+      "key": "c0d46ee69c4f6103",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Phone\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Phone/nothing": {
+      "key": "fa51d2e6626e9446",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Website/yes": {
+      "key": "224287b123c2c37b",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Website\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Website/no": {
+      "key": "ad8f4bbb61ec92cf",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Website\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Website/nothing": {
+      "key": "1b71bb2ef6cfdcaf",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Probability/yes": {
+      "key": "24e60d070de268ce",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Boolean_Probability/no": {
+      "key": "4b2248cf85109a4d",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Boolean_Probability/nothing": {
+      "key": "63e8f88938201c90",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Boolean_Stamp/yes": {
+      "key": "12c6f1e5d8e7741c",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Boolean_Stamp/no": {
+      "key": "ca9ce88c8579aab7",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Boolean_Stamp/nothing": {
+      "key": "b352245b0329f06d",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Boolean_Tags/yes": {
+      "key": "34dafd5c1e748b07",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Tags__c\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Tags/no": {
+      "key": "c3df6e6e1e5aa773",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Tags__c\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Tags/nothing": {
+      "key": "3811079b97d31466",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Boolean_Ratio/yes": {
+      "key": "fced7d11fbbf214b",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Boolean_Ratio/no": {
+      "key": "f617ef92bb85cf17",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Boolean_Ratio/nothing": {
+      "key": "81b9d06930f41099",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Picklist_Description/value": {
+      "key": "4dd2eda4cded81d3",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "said": "vRow = {\"Description\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Description/nothing": {
+      "key": "41018ef532bd1aec",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_LastName/value": {
+      "key": "888a6a1c22759835",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"LastName\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_LastName/nothing": {
+      "key": "b317f50aefe337ce",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Birthdate/value": {
+      "key": "9a7f636c53b08997",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Picklist_Birthdate/nothing": {
+      "key": "90ba0ced872b5903",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Picklist_DoNotCall/value": {
+      "key": "17053eea9a71671e",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Picklist_DoNotCall/nothing": {
+      "key": "36eed904d374c3d9",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Picklist_Email/value": {
+      "key": "cb6677501474603d",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Email\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Email/nothing": {
+      "key": "24fc9b3d408d6e94",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_AccountId/value": {
+      "key": "b939535a1e5fa3e2",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"AccountId\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_AccountId/nothing": {
+      "key": "d96a2fc2cd35fd67",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_NumberOfEmployees/value": {
+      "key": "89ec100791e7e1c6",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Picklist_NumberOfEmployees/nothing": {
+      "key": "439d09857219d338",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Picklist_AnnualRevenue/value": {
+      "key": "f014bf6bf734c454",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Picklist_AnnualRevenue/nothing": {
+      "key": "0d36cb2b1984cb69",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Picklist_Industry/value": {
+      "key": "5f4df77e9f7fe86c",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Industry\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Industry/nothing": {
+      "key": "b69083a1fce2a2e3",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Phone/value": {
+      "key": "5d0ff19583365472",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Phone\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Phone/nothing": {
+      "key": "0f2aeed9757d2223",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Website/value": {
+      "key": "8aed5cfec35df444",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Website\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Website/nothing": {
+      "key": "ca53d1fe49cfbdf3",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Probability/value": {
+      "key": "958188770059d51b",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Picklist_Probability/nothing": {
+      "key": "35bb0032519847e9",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Picklist_Stamp/value": {
+      "key": "4b72e04bb48021e3",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Picklist_Stamp/nothing": {
+      "key": "6627fc06bf668631",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Picklist_Tags/value": {
+      "key": "3f2a675dd3c22ea3",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Tags__c\":\"Banking\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Tags/nothing": {
+      "key": "34e133a96d669e31",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Picklist_Ratio/value": {
+      "key": "dd97d251a2b062bd",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Picklist_Ratio/nothing": {
+      "key": "6e877de1982b53a6",
+      "asked": "2026-12-30T17:36:47.774Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Description/value": {
+      "key": "b6778ddce028e066",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Description\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Description/nothing": {
+      "key": "2013b9a2af10367e",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_LastName/value": {
+      "key": "b40cc153d62d419f",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"LastName\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_LastName/nothing": {
+      "key": "ae9699ac8299d47e",
+      "asked": "2026-12-30T17:36:50.388Z",
+      "said": "vRow = {\"LastName\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Birthdate/value": {
+      "key": "a454f79dd242396a",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Birthdate/nothing": {
+      "key": "59bf84232204f30f",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Birthdate” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_DoNotCall/value": {
+      "key": "6bc73bde62f432a2",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_DoNotCall/nothing": {
+      "key": "b0103a207da242e3",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.DoNotCall” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Email/value": {
+      "key": "ed4f3467a29da13e",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Email\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Email/nothing": {
+      "key": "ec66acf8f8989def",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Email\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_AccountId/value": {
+      "key": "b3ee53b2aed54840",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"AccountId\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_AccountId/nothing": {
+      "key": "8e928f503a7f7af7",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"AccountId\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_NumberOfEmployees/value": {
+      "key": "7483996c9f5c49eb",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_NumberOfEmployees/nothing": {
+      "key": "0977826d9d67436a",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_AnnualRevenue/value": {
+      "key": "e8c4aa6712f2ecf1",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_AnnualRevenue/nothing": {
+      "key": "1461c69d103d003f",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.AnnualRevenue” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Industry/value": {
+      "key": "98bc1eb3977676af",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Industry\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Industry/nothing": {
+      "key": "188d602875971cd8",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Industry\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Phone/value": {
+      "key": "175e6ddd13239de7",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Phone\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Phone/nothing": {
+      "key": "cb171c4c46ff444e",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Phone\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Website/value": {
+      "key": "76d68b90ba2df440",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Website\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Website/nothing": {
+      "key": "29262bb0faafa895",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vRow = {\"Website\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Probability/value": {
+      "key": "221900b876373d9f",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Probability/nothing": {
+      "key": "2187b633571ebac0",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Probability” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Stamp/value": {
+      "key": "63370b940435d7a5",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Stamp/nothing": {
+      "key": "47a200696a2e8c4a",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Tags/value": {
+      "key": "7ef630ccbcab2865",
+      "asked": "2026-12-30T17:37:55.911Z",
+      "said": "vRow = {\"Tags__c\":\"a;b\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Tags/nothing": {
+      "key": "9e00cc928564cae9",
+      "asked": "2026-12-30T17:37:55.911Z",
+      "said": "vRow = {\"Tags__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Multipicklist_Ratio/value": {
+      "key": "f60c9f4ff3ec65d5",
+      "asked": "2026-12-30T17:37:55.911Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "Multipicklist_Ratio/nothing": {
+      "key": "b503bb397dc17760",
+      "asked": "2026-12-30T17:37:55.911Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    }
+  }
+}

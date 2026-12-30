@@ -15,21 +15,34 @@ import { zipOf } from './zip.ts';
 const POLL_MS = 300;
 const DEPLOY_TIMEOUT_MS = 10 * 60_000;
 
-interface Package {
+export interface Package {
   members: Record<string, string[]>;
   files: Map<string, string>;
 }
 
-async function deployStatus(org: ScratchOrg, { members, files }: Package, checkOnly = false): Promise<string> {
+interface DeployOptions {
+  checkOnly?: boolean;
+  keepAccepted?: boolean;
+  mostPendingMs?: number;
+}
+
+export class PendingDeployError extends Error {}
+
+async function deployStatus(org: ScratchOrg, { members, files }: Package, { checkOnly = false, keepAccepted = false, mostPendingMs = Infinity }: DeployOptions = {}): Promise<string> {
   const types = Object.entries(members).map(([type, names]) => `<types>${names.map((n) => `<members>${n}</members>`).join('')}<name>${type}</name></types>`);
   const manifest = `<?xml version="1.0" encoding="UTF-8"?>\n<Package xmlns="http://soap.sforce.com/2006/04/metadata">${types.join('')}<version>${org.apiVersion}</version></Package>\n`;
   const zip = zipOf(new Map([['package.xml', manifest], ...files])).toString('base64');
-  const started = await org.soap('metadata', `<deploy><ZipFile>${zip}</ZipFile><DeployOptions>${checkOnly ? '<checkOnly>true</checkOnly>' : ''}<rollbackOnError>true</rollbackOnError><singlePackage>true</singlePackage></DeployOptions></deploy>`);
+  const started = await org.soap('metadata', `<deploy><ZipFile>${zip}</ZipFile><DeployOptions>${checkOnly ? '<checkOnly>true</checkOnly>' : ''}<rollbackOnError>${!keepAccepted}</rollbackOnError><singlePackage>true</singlePackage></DeployOptions></deploy>`);
   const id = xmlText(started, 'id');
   if (!id) throw new Error('the org did not start the deploy');
-  for (const deadline = Date.now() + DEPLOY_TIMEOUT_MS; ; ) {
+  const began = Date.now();
+  for (const deadline = began + DEPLOY_TIMEOUT_MS; ; ) {
     const status = await org.soap('metadata', `<checkDeployStatus><asyncProcessId>${id}</asyncProcessId><includeDetails>true</includeDetails></checkDeployStatus>`);
+    const at = xmlText(status, 'status') ?? '';
+    if (at.startsWith('Cancel')) throw new PendingDeployError(`${org.targetOrg} left a deploy pending for ${mostPendingMs} ms`);
     if (xmlText(status, 'done') === 'true') return status;
+    if (at === 'Pending' && Date.now() - began > mostPendingMs)
+      await org.soap('metadata', `<cancelDeploy><String>${id}</String></cancelDeploy>`).catch((err: Error) => console.log(`${org.targetOrg} did not cancel deploy ${id}: ${err.message}`));
     if (Date.now() > deadline) throw new Error(`deploy ${id} is not done after 10 minutes`);
     await delay(POLL_MS);
   }
@@ -45,7 +58,7 @@ async function deployPackage(org: ScratchOrg, pkg: Package): Promise<void> {
   if (xmlText(status, 'status') !== 'Succeeded') throw failureOf(status);
 }
 
-interface ApexSource {
+export interface ApexSource {
   type: 'ApexClass' | 'ApexTrigger';
   name: string;
   body: string;
@@ -77,7 +90,7 @@ async function holds(org: ScratchOrg, sources: ApexSource[]): Promise<boolean> {
   return matches.every(Boolean);
 }
 
-function packageOf(sources: ApexSource[]): Package {
+export function packageOf(sources: ApexSource[]): Package {
   const pkg: Package = { members: {}, files: new Map() };
   for (const s of sources) {
     const path = s.type === 'ApexTrigger' ? `triggers/${s.name}.trigger` : `classes/${s.name}.cls`;
@@ -93,13 +106,23 @@ function packageOf(sources: ApexSource[]): Package {
 
 export async function compileProblemsIn(org: ScratchOrg, classes: { name: string; body: string; apiVersion: number | null; trigger?: true }[]): Promise<Map<string, CompileProblem[]>> {
   const sources = classes.map(({ name, body, apiVersion, trigger }): ApexSource => ({ type: trigger ? 'ApexTrigger' : 'ApexClass', name, body, apiVersion: apiVersion ?? Number(org.apiVersion) }));
-  return problemsByName(await deployStatus(org, packageOf(sources), true));
+  return problemsByName(await deployStatus(org, packageOf(sources), { checkOnly: true }));
 }
 
 export async function flowProblemsIn(org: ScratchOrg, flows: readonly { name: string; xml: string }[], { keep }: { keep: boolean }): Promise<Map<string, CompileProblem[]>> {
   const pkg: Package = { members: { Flow: flows.map((f) => f.name) }, files: new Map(flows.map((f) => [`flows/${f.name}.flow`, f.xml])) };
-  return problemsByName(await deployStatus(org, pkg, !keep));
+  return problemsByName(await deployStatus(org, pkg, { checkOnly: !keep }));
 }
+
+export const deployAccepted = async (org: ScratchOrg, pkg: Package, mostPendingMs?: number): Promise<Map<string, CompileProblem[]>> => problemsByName(await deployStatus(org, pkg, { keepAccepted: true, mostPendingMs }));
+
+const destructive = (members: Record<string, string[]>): string =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<Package xmlns="http://soap.sforce.com/2006/04/metadata">${Object.entries(members)
+    .filter(([, names]) => names.length)
+    .map(([type, names]) => `<types>${names.map((n) => `<members>${n}</members>`).join('')}<name>${type}</name></types>`)
+    .join('')}</Package>\n`;
+
+export const removeMembers = (org: ScratchOrg, members: Record<string, string[]>): Promise<Map<string, CompileProblem[]>> => deployAccepted(org, { members: {}, files: new Map([['destructiveChanges.xml', destructive(members)]]) });
 
 function problemsByName(status: string): Map<string, CompileProblem[]> {
   const out = new Map<string, CompileProblem[]>();
@@ -131,8 +154,8 @@ export async function deployClasses(classesDir: string, org: ScratchOrg): Promis
 
 export async function removeClasses(classesDir: string, org: ScratchOrg): Promise<void> {
   const pkg: Package = { members: {}, files: new Map() };
-  const names = (type: string, files: string[]) => (files.length ? `<types>${files.map((f) => `<members>${basename(f).replace(/\.\w+$/, '')}</members>`).join('')}<name>${type}</name></types>` : '');
-  pkg.files.set('destructiveChanges.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<Package xmlns="http://soap.sforce.com/2006/04/metadata">${names('ApexClass', classFiles(classesDir))}${names('ApexTrigger', triggerFiles(classesDir))}</Package>\n`);
+  const names = (files: string[]) => files.map((f) => basename(f).replace(/\.\w+$/, ''));
+  pkg.files.set('destructiveChanges.xml', destructive({ ApexClass: names(classFiles(classesDir)), ApexTrigger: names(triggerFiles(classesDir)) }));
   await deployPackage(org, pkg).catch((err: Error) => {
     throw new Error(`removing ${classesDir} from the org failed: ${err.message}`);
   });

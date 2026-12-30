@@ -1,0 +1,174 @@
+{
+  "open": {
+    "Notify/right": "gap",
+    "Notify/noTarget": "gap",
+    "Notify/noTitle": "gap",
+    "Notify/wrongRecipient": "gap",
+    "Notify/accountRecipient": "gap",
+    "Notify/noRecipients": "gap",
+    "Notify/wrongType": "gap",
+    "Notify/noType": "gap",
+    "Chatter/record": "gap",
+    "Chatter/me": "gap",
+    "Chatter/wrong": "gap",
+    "Chatter/nobody": "gap",
+    "Chatter/noText": "gap",
+    "Chatter/mention": "gap",
+    "Notify_caught/right": "gap",
+    "Notify_caught/noTarget": "gap",
+    "Notify_caught/noTitle": "gap",
+    "Notify_caught/wrongRecipient": "gap",
+    "Notify_caught/accountRecipient": "gap",
+    "Notify_caught/noRecipients": "gap",
+    "Notify_caught/wrongType": "gap",
+    "Notify_caught/noType": "gap",
+    "Chatter_caught/record": "gap",
+    "Chatter_caught/me": "gap",
+    "Chatter_caught/wrong": "gap",
+    "Chatter_caught/nobody": "gap",
+    "Chatter_caught/noText": "gap",
+    "Chatter_caught/mention": "gap"
+  },
+  "answers": {
+    "Notify/right": {
+      "key": "27a883a1f5466459",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/noTarget": {
+      "key": "586ac060e63fd61e",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action.\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/noTitle": {
+      "key": "9ad3caf891a5a38e",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Missing required input parameter: title\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/wrongRecipient": {
+      "key": "6f7cb041739d72b1",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Invalid parameter value for: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/accountRecipient": {
+      "key": "a67d236dad61df85",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Enable Account Team Selling to send notifications to account team\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/noRecipients": {
+      "key": "805008e088d9c176",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Missing parameter: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/wrongType": {
+      "key": "11f23045dbf3b948",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Invalid parameter value for: customNotifTypeId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify/noType": {
+      "key": "0996b02ddb4084df",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Missing required input parameter: customNotifTypeId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Chatter/record": {
+      "key": "db760009a29679a5",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hello\",\"ParentId\":\"ACCOUNT\",\"Id\":\"0D59M00001MdQLfSAN\",\"IsRichText\":false}]"
+    },
+    "Chatter/me": {
+      "key": "1365673c5f1b039f",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hello\",\"ParentId\":\"ME\",\"Id\":\"0D59M00001MdQLgSAN\",\"IsRichText\":false}]"
+    },
+    "Chatter/wrong": {
+      "key": "b46f173384ed3974",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Verify the combination of your \"Target Name Or ID\" and \"Target Type\" fields to make sure you provide a valid user, Chatter group, or record to post to.\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed []"
+    },
+    "Chatter/nobody": {
+      "key": "d3a07a44d5107af7",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Missing required input parameter: subjectNameOrId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed []"
+    },
+    "Chatter/noText": {
+      "key": "ba4209aa990047d4",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "threw System.FlowException: Missing required input parameter: text\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed []"
+    },
+    "Chatter/mention": {
+      "key": "58017e7200d6bf3a",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hi @User User\",\"ParentId\":\"ACCOUNT\",\"Id\":\"0D59M00001MdQLhSAN\",\"IsRichText\":false}]"
+    },
+    "Notify_caught/right": {
+      "key": "f2401b1c0220da68",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/noTarget": {
+      "key": "d883a2411eeb5f0e",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/noTitle": {
+      "key": "a47bd077c694ed1e",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: title\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/wrongRecipient": {
+      "key": "9fa6dd787de15a4e",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/accountRecipient": {
+      "key": "595a62589f829302",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Enable Account Team Selling to send notifications to account team\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/noRecipients": {
+      "key": "1929210cefc71b57",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Missing parameter: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/wrongType": {
+      "key": "8a0ea9f1ab6ff1ff",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Notify_caught/noType": {
+      "key": "9c0a036052b3294d",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Chatter_caught/record": {
+      "key": "a953930ec15b1d49",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hello\",\"ParentId\":\"ACCOUNT\",\"Id\":\"0D59M00001MdQLiSAN\",\"IsRichText\":false}]"
+    },
+    "Chatter_caught/me": {
+      "key": "416b2c305dea97fb",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hello\",\"ParentId\":\"ME\",\"Id\":\"0D59M00001MdQLjSAN\",\"IsRichText\":false}]"
+    },
+    "Chatter_caught/wrong": {
+      "key": "9a90202e01472bfe",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Verify the combination of your \"Target Name Or ID\" and \"Target Type\" fields to make sure you provide a valid user, Chatter group, or record to post to.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed []"
+    },
+    "Chatter_caught/nobody": {
+      "key": "78528d8d0a80b4a7",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: subjectNameOrId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed []"
+    },
+    "Chatter_caught/noText": {
+      "key": "e27eb6fdbf7f155b",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: text\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed []"
+    },
+    "Chatter_caught/mention": {
+      "key": "6792d30a001da062",
+      "asked": "2026-12-30T17:38:55.785Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hi @User User\",\"ParentId\":\"ACCOUNT\",\"Id\":\"0D59M00001MceFRSAZ\",\"IsRichText\":false}]"
+    }
+  }
+}

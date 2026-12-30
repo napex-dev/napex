@@ -1,0 +1,94 @@
+{
+  "open": {
+    "Filter_caught/two": "gap",
+    "Filter_caught/none": "gap",
+    "Filter_caught/nothing": "gap",
+    "Filter_caught/oneFails": "gap",
+    "Logic_caught/one": "gap",
+    "Logic_caught/both": "gap",
+    "Filter_bare/two": "gap",
+    "Filter_bare/none": "gap",
+    "Filter_bare/nothing": "gap",
+    "Filter_bare/oneFails": "gap",
+    "Logic_bare/one": "gap",
+    "Logic_bare/both": "gap",
+    "Record_AfterSave/insert": "gap"
+  },
+  "answers": {
+    "Filter_caught/two": {
+      "key": "7d9406afbeedec49",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq3 other null"
+    },
+    "Filter_caught/none": {
+      "key": "2a1c3199e50c293d",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = No records in Salesforce match your delete criteria.\nlimits: queries 1, query rows 0, dml 1, dml rows 1\nhq1 hq null\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Filter_caught/nothing": {
+      "key": "14d5a3af5c3f4f31",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = No records in Salesforce match your delete criteria.\nlimits: queries 1, query rows 0, dml 1, dml rows 1\nhq1 hq null\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Filter_caught/oneFails": {
+      "key": "db54ff1f0bd9a36b",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = null\nvMsg = The flow tried to delete these records: 0019X00002dBQUtQAO. This error occurred: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 1, query rows 2, dml 2, dml rows 3\nhq2 hq null\nhq3 other null\nhq9 later null null"
+    },
+    "Logic_caught/one": {
+      "key": "251d47d873d6b330",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq2 hq null\nhq3 other null"
+    },
+    "Logic_caught/both": {
+      "key": "3e429b961b8af809",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq3 other null"
+    },
+    "Filter_bare/two": {
+      "key": "8be23ad6cd05e8d0",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq3 other null"
+    },
+    "Filter_bare/none": {
+      "key": "549e96679639ced8",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Filter_bare/nothing": {
+      "key": "af99cda9c5cc03f8",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Filter_bare/oneFails": {
+      "key": "d4cc1d1d06a084ff",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101029\n. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq2 hq null\nhq3 other null"
+    },
+    "Logic_bare/one": {
+      "key": "c171800642b34f7f",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq2 hq null\nhq3 other null"
+    },
+    "Logic_bare/both": {
+      "key": "d73123a815b81b22",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq3 other null"
+    },
+    "No_filters/all": {
+      "key": "3449650088c73f26",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "refused": "field integrity exception: unknown (Because the object field is set, you also need to set the following fields: filters.)"
+    },
+    "Record_AfterSave/insert": {
+      "key": "7ed9be0a8862a435",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "left = []"
+    },
+    "Record_BeforeSave/insert": {
+      "key": "217f08b8ccc5b3c1",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "refused": "Do (Delete Records) - A flow can’t include Delete Records elements when TriggerType is set to Record—Run Before Save."
+    }
+  }
+}

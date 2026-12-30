@@ -33,7 +33,8 @@
     "packages/conformance": {
       "entry": [
         "org/**/lwc/**/*.js",
-        "src/record/probe-record.ts"
+        "src/record/probe-record.ts",
+        "src/flow-hunt/questions/*.ts"
       ],
       "ignoreDependencies": [
         "lwc",

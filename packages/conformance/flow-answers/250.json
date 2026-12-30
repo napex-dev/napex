@@ -1,0 +1,56 @@
+{
+  "open": {
+    "Write_item/two": "differs",
+    "Write_item_and_read/two": "differs",
+    "Write_item_add_back/two": "gap",
+    "Write_item_add_back/empty": "differs",
+    "Write_item_add_back/nothing": "differs"
+  },
+  "answers": {
+    "Write_item/two": {
+      "key": "cb1c4385a8087730",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Write_item/empty": {
+      "key": "6bfd89b1d44cab68",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Write_item/nothing": {
+      "key": "2f56017903302e2b",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = null\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_item_and_read/two": {
+      "key": "9dec12b6a30193a7",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = changedchanged\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Write_item_and_read/empty": {
+      "key": "c772c6e0af3341ac",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Write_item_and_read/nothing": {
+      "key": "e11eb2b72731a950",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = null\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Write_item_add_back/two": {
+      "key": "f2ecce79073f2d5e",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = [{\"Name\":\"changed\"},{\"Name\":\"changed\"}]\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first false"
+    },
+    "Write_item_add_back/empty": {
+      "key": "b07d8fccfaef3c8b",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Write_item_add_back/nothing": {
+      "key": "ccde882bdcd3b6d4",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

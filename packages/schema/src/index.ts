@@ -27,6 +27,7 @@ export {
   type FlowTextTemplate,
   type FlowVariable,
 } from './automation/flow-definitions.ts';
+export { eventProcessesOf, processesOf, recordFlowsOf } from './automation/flows.ts';
 export {
   layerFolders,
   layerOnStandard,

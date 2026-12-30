@@ -1,0 +1,40 @@
+{
+  "open": {
+    "Create/one": "gap",
+    "Create/two": "gap",
+    "UpdateSelf/one": "gap",
+    "UpdateSelf/two": "gap"
+  },
+  "answers": {
+    "Create/one": {
+      "key": "fdfe500528889c0a",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "after insert [{\"Code__c\":\"HQC\",\"Id\":\"a0l9X00000VZAnRQAX\"}] tasks 1\nafter update [{\"Id\":\"a0l9X00000VZAnRQAX\"}] tasks 2"
+    },
+    "Create/two": {
+      "key": "972a09d988b7fe90",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[{\"Name\":\"a\",\"Id\":\"a0l9X00000VZAnSQAX\"},{\"Name\":\"b\",\"Id\":\"a0l9X00000VZAnTQAX\"}] tasks 2 dml 2"
+    },
+    "UpdateSelf/one": {
+      "key": "7b288fd2ce2a95b1",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "after insert [{\"Note__c\":\"by process\",\"Code__c\":\"HQU\",\"Id\":\"a0l9X00000VZAnUQAX\"}] tasks 0\nafter update [{\"Note__c\":\"by process\",\"Id\":\"a0l9X00000VZAnUQAX\"}] tasks 0"
+    },
+    "UpdateSelf/two": {
+      "key": "aa5d217372a22920",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[{\"Name\":\"a\",\"Note__c\":\"by process\",\"Id\":\"a0l9X00000VZAnVQAX\"},{\"Name\":\"b\",\"Note__c\":\"by process\",\"Id\":\"a0l9X00000VZAnWQAX\"}] tasks 0 dml 2"
+    },
+    "Changed/one": {
+      "key": "2bbbfa67cf0f6f3c",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "myRule_1 (Decision Outcome) - You can use the Is changed operator only in a flow that’s triggered to run when a record is updated."
+    },
+    "Changed/two": {
+      "key": "de751d15b5351a3a",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "myRule_1 (Decision Outcome) - You can use the Is changed operator only in a flow that’s triggered to run when a record is updated."
+    }
+  }
+}

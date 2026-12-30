@@ -1,0 +1,242 @@
+{
+  "open": {
+    "Number_Add_before/filled": "gap",
+    "Number_Add_before/nothing": "gap",
+    "Whole_Add_before/filled": "gap",
+    "Whole_Add_before/nothing": "gap",
+    "Money_Add_before/filled": "gap",
+    "Money_Add_before/nothing": "gap",
+    "Day_Add_before/filled": "gap",
+    "Day_Add_before/nothing": "gap",
+    "Text_Add_before/filled": "gap",
+    "Text_Add_before/nothing": "gap",
+    "Number_Subtract_before/filled": "gap",
+    "Number_Subtract_before/nothing": "gap",
+    "Whole_Subtract_before/filled": "gap",
+    "Whole_Subtract_before/nothing": "gap",
+    "Money_Subtract_before/filled": "gap",
+    "Money_Subtract_before/nothing": "gap",
+    "Day_Subtract_before/filled": "gap",
+    "Day_Subtract_before/nothing": "gap",
+    "Number_Add_after/filled": "gap",
+    "Number_Add_after/nothing": "gap",
+    "Whole_Add_after/filled": "gap",
+    "Whole_Add_after/nothing": "gap",
+    "Money_Add_after/filled": "gap",
+    "Money_Add_after/nothing": "gap",
+    "Day_Add_after/filled": "gap",
+    "Day_Add_after/nothing": "gap",
+    "Text_Add_after/filled": "gap",
+    "Text_Add_after/nothing": "gap",
+    "Number_Subtract_after/filled": "gap",
+    "Number_Subtract_after/nothing": "gap",
+    "Whole_Subtract_after/filled": "gap",
+    "Whole_Subtract_after/nothing": "gap",
+    "Money_Subtract_after/filled": "gap",
+    "Money_Subtract_after/nothing": "gap",
+    "Day_Subtract_after/filled": "gap",
+    "Day_Subtract_after/nothing": "gap"
+  },
+  "answers": {
+    "Number_Add_before/filled": {
+      "key": "a585517938d99eb7",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "11.26"
+    },
+    "Number_Add_before/nothing": {
+      "key": "9957cf868c4c7213",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "1.26"
+    },
+    "Whole_Add_before/filled": {
+      "key": "75ebd565952e2f3a",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "12"
+    },
+    "Whole_Add_before/nothing": {
+      "key": "d2464d4fe8ea2916",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "2"
+    },
+    "Money_Add_before/filled": {
+      "key": "8d2c4fc5d8e14ac3",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "11"
+    },
+    "Money_Add_before/nothing": {
+      "key": "66853f47a22c80f4",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "1"
+    },
+    "Day_Add_before/filled": {
+      "key": "0e1c4af51a254eff",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "2026-03-13 00:00:00Z"
+    },
+    "Day_Add_before/nothing": {
+      "key": "2e70855275c49d40",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "2027-01-02 00:00:00Z"
+    },
+    "Text_Add_before/filled": {
+      "key": "87006fbc34ddca42",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "az"
+    },
+    "Text_Add_before/nothing": {
+      "key": "cf7f63c7cb2f2326",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "z"
+    },
+    "Number_Subtract_before/filled": {
+      "key": "4003b0869d657fce",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "8.75"
+    },
+    "Number_Subtract_before/nothing": {
+      "key": "b2e107eebb6c3282",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "-1.26"
+    },
+    "Whole_Subtract_before/filled": {
+      "key": "4e5492456e851cea",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "8"
+    },
+    "Whole_Subtract_before/nothing": {
+      "key": "ebe6e2646e98852d",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "-2"
+    },
+    "Money_Subtract_before/filled": {
+      "key": "c037e015529b0723",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "9"
+    },
+    "Money_Subtract_before/nothing": {
+      "key": "b5ab28e5bae6f090",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "-1"
+    },
+    "Day_Subtract_before/filled": {
+      "key": "d97c0c5c8c22cd52",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2026-03-07 00:00:00Z"
+    },
+    "Day_Subtract_before/nothing": {
+      "key": "bf790d03c437a043",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2026-12-27 00:00:00Z"
+    },
+    "Text_Subtract_before/filled": {
+      "key": "fee9c62f05b2ada8",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “$Record.Department” variable.)"
+    },
+    "Text_Subtract_before/nothing": {
+      "key": "81110746fdbfea5b",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “$Record.Department” variable.)"
+    },
+    "Number_Add_after/filled": {
+      "key": "2ba2175249bd147a",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "11.26"
+    },
+    "Number_Add_after/nothing": {
+      "key": "fcc149ff53a18e6d",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "1.26"
+    },
+    "Whole_Add_after/filled": {
+      "key": "30644dd9f4135536",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "12"
+    },
+    "Whole_Add_after/nothing": {
+      "key": "a8bfecb274242703",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2"
+    },
+    "Money_Add_after/filled": {
+      "key": "f7b8a25da346804e",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "11"
+    },
+    "Money_Add_after/nothing": {
+      "key": "7847fc7514b66617",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "1"
+    },
+    "Day_Add_after/filled": {
+      "key": "6fb1ca8a549e4a45",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2026-03-13 00:00:00Z"
+    },
+    "Day_Add_after/nothing": {
+      "key": "75d4bace9807a8cd",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2027-01-02 00:00:00Z"
+    },
+    "Text_Add_after/filled": {
+      "key": "de7be768907d757d",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "az"
+    },
+    "Text_Add_after/nothing": {
+      "key": "a48d552547857664",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "z"
+    },
+    "Number_Subtract_after/filled": {
+      "key": "e1620d1b9709e81f",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "8.75"
+    },
+    "Number_Subtract_after/nothing": {
+      "key": "3e2eb628de07bb9b",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "-1.26"
+    },
+    "Whole_Subtract_after/filled": {
+      "key": "49be676b517b04e1",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "8"
+    },
+    "Whole_Subtract_after/nothing": {
+      "key": "0b85c504f4d256e0",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "-2"
+    },
+    "Money_Subtract_after/filled": {
+      "key": "543093dac382a18e",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "9"
+    },
+    "Money_Subtract_after/nothing": {
+      "key": "31c15ebc0871cd9c",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "-1"
+    },
+    "Day_Subtract_after/filled": {
+      "key": "bed5c8c694d8e932",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2026-03-07 00:00:00Z"
+    },
+    "Day_Subtract_after/nothing": {
+      "key": "d04c387c0b4efae1",
+      "asked": "2026-12-30T17:39:37.510Z",
+      "said": "2026-12-27 00:00:00Z"
+    },
+    "Text_Subtract_after/filled": {
+      "key": "fe6217ac2a9b1d21",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “$Record.Department” variable.)"
+    },
+    "Text_Subtract_after/nothing": {
+      "key": "68fa2d7adf49550d",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, the “Subtract” operator can’t be used with the “$Record.Department” variable.)"
+    }
+  }
+}

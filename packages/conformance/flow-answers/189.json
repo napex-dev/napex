@@ -1,0 +1,362 @@
+{
+  "open": {
+    "Var_Account_Industry/idOnly": "gap",
+    "Var_Account_Industry/queriedParent": "gap",
+    "Var_Account_Industry/queriedBare": "gap",
+    "Var_Account_Industry/unsaved": "gap",
+    "Var_Account_Industry/emptyLookup": "gap",
+    "Var_Account_Industry/nothing": "gap",
+    "Loop_Account_Industry/idOnly": "gap",
+    "Loop_Account_Industry/queriedParent": "gap",
+    "Loop_Account_Industry/queriedBare": "gap",
+    "Loop_Account_Industry/unsaved": "gap",
+    "Loop_Account_Industry/emptyLookup": "gap",
+    "Prior_Account_Industry/moved": "gap",
+    "Prior_Account_Industry/cleared": "gap",
+    "Prior_Account_Industry/given": "gap",
+    "Var_Account_Name/idOnly": "gap",
+    "Var_Account_Name/queriedParent": "gap",
+    "Var_Account_Name/queriedBare": "gap",
+    "Var_Account_Name/unsaved": "gap",
+    "Var_Account_Name/emptyLookup": "gap",
+    "Var_Account_Name/nothing": "gap",
+    "Loop_Account_Name/idOnly": "gap",
+    "Loop_Account_Name/queriedParent": "gap",
+    "Loop_Account_Name/queriedBare": "gap",
+    "Loop_Account_Name/unsaved": "gap",
+    "Loop_Account_Name/emptyLookup": "gap",
+    "Prior_Account_Name/moved": "gap",
+    "Prior_Account_Name/cleared": "gap",
+    "Prior_Account_Name/given": "gap",
+    "Var_Account_Owner_IsActive/idOnly": "gap",
+    "Var_Account_Owner_IsActive/queriedParent": "gap",
+    "Var_Account_Owner_IsActive/queriedBare": "gap",
+    "Var_Account_Owner_IsActive/unsaved": "gap",
+    "Var_Account_Owner_IsActive/emptyLookup": "gap",
+    "Var_Account_Owner_IsActive/nothing": "gap",
+    "Loop_Account_Owner_IsActive/idOnly": "gap",
+    "Loop_Account_Owner_IsActive/queriedParent": "gap",
+    "Loop_Account_Owner_IsActive/queriedBare": "gap",
+    "Loop_Account_Owner_IsActive/unsaved": "gap",
+    "Loop_Account_Owner_IsActive/emptyLookup": "gap",
+    "Prior_Account_Owner_IsActive/moved": "gap",
+    "Prior_Account_Owner_IsActive/cleared": "gap",
+    "Prior_Account_Owner_IsActive/given": "gap",
+    "Var_Account_Parent_Name/idOnly": "gap",
+    "Var_Account_Parent_Name/queriedParent": "gap",
+    "Var_Account_Parent_Name/queriedBare": "gap",
+    "Var_Account_Parent_Name/unsaved": "gap",
+    "Var_Account_Parent_Name/emptyLookup": "gap",
+    "Var_Account_Parent_Name/nothing": "gap",
+    "Loop_Account_Parent_Name/idOnly": "gap",
+    "Loop_Account_Parent_Name/queriedParent": "gap",
+    "Loop_Account_Parent_Name/queriedBare": "gap",
+    "Loop_Account_Parent_Name/unsaved": "gap",
+    "Loop_Account_Parent_Name/emptyLookup": "gap",
+    "Prior_Account_Parent_Name/moved": "gap",
+    "Prior_Account_Parent_Name/cleared": "gap",
+    "Prior_Account_Parent_Name/given": "gap"
+  },
+  "answers": {
+    "Var_Account_Industry/idOnly": {
+      "key": "d1bd26117a35a71b",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = Banking\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Industry/queriedParent": {
+      "key": "ad52e4226f8023b7",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = Banking\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Industry/queriedBare": {
+      "key": "67df0eaf7e81904c",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = Banking\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Industry/unsaved": {
+      "key": "999c79e9949e4a8c",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = Banking\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Industry/emptyLookup": {
+      "key": "3f279895b0e0c99c",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vRow.Account.Industry because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Industry/nothing": {
+      "key": "e95f33aa12cdcd91",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Industry/idOnly": {
+      "key": "9ddf84ecbb4db871",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Industry because it hasn't been set or assigned.\nvOut = (Banking)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Industry/queriedParent": {
+      "key": "4ed3714e9f059ef7",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = (Banking)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Industry/queriedBare": {
+      "key": "c33dc5606bf4976b",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = (Banking)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Industry/unsaved": {
+      "key": "87f8a2b1503ec6ab",
+      "asked": "2026-12-30T17:39:19.438Z",
+      "said": "vOut = (Banking)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Industry/emptyLookup": {
+      "key": "84aa97fb686d8a4a",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Industry because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Industry/nothing": {
+      "key": "2872fd5e2def322b",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prior_Account_Industry/moved": {
+      "key": "b0beeb392055bb48",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "[Banking] now [Energy]"
+    },
+    "Prior_Account_Industry/cleared": {
+      "key": "cc53febb57fb2913",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "[Banking] now []"
+    },
+    "Prior_Account_Industry/given": {
+      "key": "54fe59adcf205034",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "[] now [Banking]"
+    },
+    "Var_Account_Name/idOnly": {
+      "key": "cc81f7d87749a628",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = acme\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Name/queriedParent": {
+      "key": "e56824716e4d66bd",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = acme\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Name/queriedBare": {
+      "key": "c0924473dab3e5d8",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = acme\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Name/unsaved": {
+      "key": "26a32a3a399dedfc",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = acme\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Name/emptyLookup": {
+      "key": "73a79d3f1d2ddfe4",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vRow.Account.Name because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Name/nothing": {
+      "key": "5d61fd9d80b12fbb",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Name/idOnly": {
+      "key": "77ccbf4947ca64c1",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Name because it hasn't been set or assigned.\nvOut = (acme)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Name/queriedParent": {
+      "key": "9ef7f7ca97477d8c",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = (acme)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Name/queriedBare": {
+      "key": "99bf300766c76695",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = (acme)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Name/unsaved": {
+      "key": "d9bdb2e08f540672",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = (acme)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Name/emptyLookup": {
+      "key": "8cb167ee7568391a",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Name because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Name/nothing": {
+      "key": "1d0f6796b9b19232",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prior_Account_Name/moved": {
+      "key": "2e1d4d9df960b9de",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "[acme] now [beta]"
+    },
+    "Prior_Account_Name/cleared": {
+      "key": "f4cc1c2eaf7d4d49",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "[acme] now []"
+    },
+    "Prior_Account_Name/given": {
+      "key": "63ff3f59edbb947e",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "[] now [acme]"
+    },
+    "Var_Account_Owner_IsActive/idOnly": {
+      "key": "bc49bf464cebc7f0",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Owner_IsActive/queriedParent": {
+      "key": "d03dc0290d97152c",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vRow.Account.Owner.IsActive because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Owner_IsActive/queriedBare": {
+      "key": "582a192cd9406ee0",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Owner_IsActive/unsaved": {
+      "key": "fc2138eefc2bcce8",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Owner_IsActive/emptyLookup": {
+      "key": "b78fa906cbb9d114",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vRow.Account.Owner.IsActive because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Owner_IsActive/nothing": {
+      "key": "30b0edf408d31d74",
+      "asked": "2026-12-30T17:39:27.236Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Owner_IsActive/idOnly": {
+      "key": "8e3d69fabad03be5",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Owner.IsActive because it hasn't been set or assigned.\nvOut = (true)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Owner_IsActive/queriedParent": {
+      "key": "6166d8b91c02a400",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Owner.IsActive because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Owner_IsActive/queriedBare": {
+      "key": "f90c1b8d9d91ab48",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = (true)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Owner_IsActive/unsaved": {
+      "key": "80c60191491c36cc",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = (true)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Owner_IsActive/emptyLookup": {
+      "key": "bce77fde74541f73",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Owner.IsActive because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Owner_IsActive/nothing": {
+      "key": "b5bea0d4f4e6fe40",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prior_Account_Owner_IsActive/moved": {
+      "key": "f1705bcc28a504d6",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[true] now [true]"
+    },
+    "Prior_Account_Owner_IsActive/cleared": {
+      "key": "f173db158364a05b",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[true] now []"
+    },
+    "Prior_Account_Owner_IsActive/given": {
+      "key": "dbd6cedc469e0bdf",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[] now [true]"
+    },
+    "Var_Account_Parent_Name/idOnly": {
+      "key": "99dea40d425e7878",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Parent_Name/queriedParent": {
+      "key": "45c48cfd641708c4",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vRow.Account.Parent.Name because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Parent_Name/queriedBare": {
+      "key": "f38059c5c4548fe7",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Parent_Name/unsaved": {
+      "key": "707d4e2890cc5ec0",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Parent_Name/emptyLookup": {
+      "key": "5c5b4ad97be1789c",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vRow.Account.Parent.Name because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Account_Parent_Name/nothing": {
+      "key": "5b79ead24284a5a2",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Parent_Name/idOnly": {
+      "key": "9b467a600a9b8e83",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Parent.Name because it hasn't been set or assigned.\nvOut = (null)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Parent_Name/queriedParent": {
+      "key": "354a7686bc495656",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Parent.Name because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Parent_Name/queriedBare": {
+      "key": "e3a7fc3f39e965c4",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = (null)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Parent_Name/unsaved": {
+      "key": "f5192d5a05682c05",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = (null)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Parent_Name/emptyLookup": {
+      "key": "39160f4d8f126bfd",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "threw System.FlowException: The flow failed to access the value for L.Account.Parent.Name because it hasn't been set or assigned.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Account_Parent_Name/nothing": {
+      "key": "3c09dd1eb4b095fe",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prior_Account_Parent_Name/moved": {
+      "key": "2c73f8ab1f08c7af",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[] now []"
+    },
+    "Prior_Account_Parent_Name/cleared": {
+      "key": "d43b5e1889d93f74",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[] now []"
+    },
+    "Prior_Account_Parent_Name/given": {
+      "key": "a95c460e8ccefee1",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "said": "[] now []"
+    }
+  }
+}

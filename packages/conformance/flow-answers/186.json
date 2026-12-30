@@ -1,0 +1,51 @@
+{
+  "open": {
+    "Parent_KidBare/fails": "gap",
+    "Save_KidBare/save": "gap",
+    "Save_KidBare/thrown": "gap",
+    "Save_KidCaught/save": "gap",
+    "Save_KidCaught/thrown": "gap"
+  },
+  "answers": {
+    "Parent_KidBare/fails": {
+      "key": "93eb628e373be20e",
+      "asked": "2026-12-30T17:39:46.948Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 2, dml rows 2\nhq first null null"
+    },
+    "Parent_KidBare/fine": {
+      "key": "85dd739fa3785207",
+      "asked": "2026-12-30T17:39:46.948Z",
+      "said": "vOut = parent after\nvMsg = null\nlimits: queries 0, query rows 0, dml 2, dml rows 2\nhq bad x null\nhq first null null"
+    },
+    "Save_KidBare/save": {
+      "key": "9fa730285c9220ea",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "false (Database.Error[getFields=();getMessage=We can't save this record because the “Hq 186 Save KidBare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Account Site: data value too large: xyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.;getStatusCode=STRING_TOO_LONG;])"
+    },
+    "Save_KidBare/thrown": {
+      "key": "750e6a8dd518e94b",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: STRING_TOO_LONG, We can't save this record because the “Hq 186 Save KidBare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: STRING_TOO_LONG: Account Site: data value too large: xyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.: [] [STRING_TOO_LONG ()]"
+    },
+    "Parent_KidCaught/fails": {
+      "key": "77718baf1fc4511d",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = parent after\nvMsg = This error occurred when the flow tried to create records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 2, dml rows 2\nhq first null null"
+    },
+    "Parent_KidCaught/fine": {
+      "key": "fefa527ca1095196",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "vOut = parent after\nvMsg = null\nlimits: queries 0, query rows 0, dml 2, dml rows 2\nhq bad x null\nhq first null null"
+    },
+    "Save_KidCaught/save": {
+      "key": "3add7ed0838ecb77",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": "true ()\nhq first null null"
+    },
+    "Save_KidCaught/thrown": {
+      "key": "9560e56faaa74cbc",
+      "asked": "2026-12-30T17:39:50.502Z",
+      "said": ""
+    }
+  }
+}

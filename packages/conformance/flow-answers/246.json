@@ -1,0 +1,174 @@
+{
+  "open": {
+    "Whole_In/match": "gap",
+    "Whole_In/empty": "gap",
+    "Whole_In/onlyNull": "gap",
+    "Whole_In/nothing": "gap",
+    "Whole_In/fraction": "gap",
+    "Whole_NotIn/match": "gap",
+    "Whole_NotIn/empty": "gap",
+    "Whole_NotIn/onlyNull": "gap",
+    "Whole_NotIn/nothing": "gap",
+    "Whole_NotIn/fraction": "gap",
+    "Percent_In/match": "gap",
+    "Percent_In/empty": "gap",
+    "Percent_In/onlyNull": "gap",
+    "Percent_In/nothing": "gap",
+    "Percent_In/fraction": "gap",
+    "Percent_NotIn/match": "gap",
+    "Percent_NotIn/empty": "gap",
+    "Percent_NotIn/onlyNull": "gap",
+    "Percent_NotIn/nothing": "gap",
+    "Percent_NotIn/fraction": "gap",
+    "Time_In/match": "gap",
+    "Time_In/empty": "gap",
+    "Time_In/onlyNull": "gap",
+    "Time_In/nothing": "gap",
+    "Time_NotIn/match": "gap",
+    "Time_NotIn/empty": "gap",
+    "Time_NotIn/onlyNull": "gap",
+    "Time_NotIn/nothing": "gap"
+  },
+  "answers": {
+    "Whole_In/match": {
+      "key": "46146e8a4bd4bbce",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq1\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Whole_In/empty": {
+      "key": "9b7f2699b57b27d2",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Whole_In/onlyNull": {
+      "key": "a7aeb144f348e41c",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Whole_In/nothing": {
+      "key": "58c87db307109686",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Whole_In/fraction": {
+      "key": "be00eb313cd1df6a",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq2\nvMsg = null\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Whole_NotIn/match": {
+      "key": "d48aebf588f222a8",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq2hq3\nvMsg = null\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Whole_NotIn/empty": {
+      "key": "385706a3103817ff",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Whole_NotIn/onlyNull": {
+      "key": "20f8f2113bf202a5",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Whole_NotIn/nothing": {
+      "key": "f9002d4680bce6ce",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Whole_NotIn/fraction": {
+      "key": "43286039adc518e0",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq3\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Percent_In/match": {
+      "key": "d49094197fc73183",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq1\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Percent_In/empty": {
+      "key": "7ac051942dfd2e58",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Percent_In/onlyNull": {
+      "key": "f92eb2f6f67bc907",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Percent_In/nothing": {
+      "key": "d932113a1adda4b8",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Percent_In/fraction": {
+      "key": "dd880671930f5fbc",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq2\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Percent_NotIn/match": {
+      "key": "b8eb30aa2046e436",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq2hq3\nvMsg = null\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Percent_NotIn/empty": {
+      "key": "e586eac950d15a20",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Percent_NotIn/onlyNull": {
+      "key": "7be4d167c88773b2",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Percent_NotIn/nothing": {
+      "key": "afa0aea7eb07d111",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Percent_NotIn/fraction": {
+      "key": "1b16716146a33973",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1hq3\nvMsg = null\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Time_In/match": {
+      "key": "086a6d0dde4db993",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Time_In/empty": {
+      "key": "5cfa4fbed11b5f4e",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Time_In/onlyNull": {
+      "key": "8cb5f8b34f7ddb31",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Time_In/nothing": {
+      "key": "18c2181a4a089b29",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Time_NotIn/match": {
+      "key": "bc04e51418d0db5d",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq2hq3\nvMsg = null\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Time_NotIn/empty": {
+      "key": "88f67d31a55531d4",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Time_NotIn/onlyNull": {
+      "key": "faa344c376b94ff4",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    },
+    "Time_NotIn/nothing": {
+      "key": "4f379fc09bdfae19",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = hq1hq2hq3\nvMsg = null\nlimits: queries 1, query rows 3, dml 0, dml rows 0"
+    }
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "open": {
+    "text/emptyRow": "gap",
+    "text/nothing": "gap",
+    "text_blank/emptyRow": "gap",
+    "text_blank/nothing": "gap",
+    "text_len/emptyRow": "gap",
+    "text_len/nothing": "gap",
+    "text_null/emptyRow": "gap",
+    "text_null/nothing": "gap",
+    "text_eq/emptyRow": "gap",
+    "text_eq/nothing": "gap",
+    "text_upper/emptyRow": "gap",
+    "text_upper/nothing": "gap",
+    "num_plus/filled": "gap",
+    "num_plus/emptyRow": "gap",
+    "num_plus/nothing": "gap",
+    "num_text/filled": "gap",
+    "num_text/emptyRow": "gap",
+    "num_text/nothing": "gap",
+    "num_blank/filled": "gap",
+    "num_blank/emptyRow": "gap",
+    "num_blank/nothing": "gap",
+    "num_eq0/filled": "gap",
+    "num_eq0/emptyRow": "gap",
+    "num_eq0/nothing": "gap",
+    "num_value/filled": "gap",
+    "num_value/emptyRow": "gap",
+    "num_value/nothing": "gap",
+    "money_text/filled": "gap",
+    "money_text/emptyRow": "gap",
+    "money_text/nothing": "gap",
+    "money_times/filled": "gap",
+    "money_times/emptyRow": "gap",
+    "money_times/nothing": "gap",
+    "money_blank/filled": "gap",
+    "money_blank/emptyRow": "gap",
+    "money_blank/nothing": "gap",
+    "day_plus/filled": "gap",
+    "day_plus/emptyRow": "gap",
+    "day_plus/nothing": "gap",
+    "day_text/filled": "gap",
+    "day_text/emptyRow": "gap",
+    "day_text/nothing": "gap",
+    "day_year/filled": "gap",
+    "day_year/emptyRow": "gap",
+    "day_year/nothing": "gap",
+    "day_blank/filled": "gap",
+    "day_blank/emptyRow": "gap",
+    "day_blank/nothing": "gap",
+    "day_less/filled": "gap",
+    "day_less/emptyRow": "gap",
+    "day_less/nothing": "gap",
+    "at_text/filled": "gap",
+    "at_text/emptyRow": "gap",
+    "at_text/nothing": "gap",
+    "at_day/filled": "gap",
+    "at_day/emptyRow": "gap",
+    "at_day/nothing": "gap",
+    "at_plus/filled": "gap",
+    "at_plus/emptyRow": "gap",
+    "at_plus/nothing": "gap",
+    "at_blank/filled": "gap",
+    "at_blank/emptyRow": "gap",
+    "at_blank/nothing": "gap",
+    "yes_if/filled": "gap",
+    "yes_if/emptyRow": "gap",
+    "yes_if/nothing": "gap",
+    "yes_not/filled": "gap",
+    "yes_not/emptyRow": "gap",
+    "yes_not/nothing": "gap",
+    "yes_eq/filled": "gap",
+    "yes_eq/emptyRow": "gap",
+    "yes_eq/nothing": "gap",
+    "row_name/filled": "gap",
+    "row_name/emptyRow": "gap",
+    "row_name/nothing": "gap",
+    "row_num/filled": "gap",
+    "row_num/emptyRow": "gap",
+    "row_num/nothing": "gap",
+    "row_pick/filled": "gap",
+    "row_pick/emptyRow": "gap",
+    "row_pick/nothing": "gap",
+    "row_pick_is/filled": "gap",
+    "row_pick_is/emptyRow": "gap",
+    "row_pick_is/nothing": "gap",
+    "row_parent/filled": "gap",
+    "row_parent/emptyRow": "gap",
+    "row_parent/nothing": "gap",
+    "row_blank/filled": "gap",
+    "row_blank/emptyRow": "gap",
+    "row_blank/nothing": "gap",
+    "const_text/filled": "gap",
+    "const_text/emptyRow": "gap",
+    "const_text/nothing": "gap",
+    "const_num/filled": "gap",
+    "const_num/emptyRow": "gap",
+    "const_num/nothing": "gap",
+    "mixed/filled": "gap",
+    "mixed/emptyRow": "gap",
+    "mixed/nothing": "gap",
+    "other_case/emptyRow": "gap",
+    "other_case/nothing": "gap",
+    "loop_name/two": "gap",
+    "loop_num/two": "gap",
+    "loop_blank/two": "gap",
+    "loop_pick/two": "gap"
+  },
+  "answers": {
+    "text/filled": {
+      "key": "b39f449bb3ebc51c",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = [ab]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text/emptyRow": {
+      "key": "de3497f94efcc774",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text/nothing": {
+      "key": "a193491e6c172741",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_blank/filled": {
+      "key": "001fa816b258abfc",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_blank/emptyRow": {
+      "key": "05d14966383e15e1",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_blank/nothing": {
+      "key": "368dca477b1b1e9b",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_len/filled": {
+      "key": "91157fd6fae97a47",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = 2.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_len/emptyRow": {
+      "key": "ecf58dbb0861a97b",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_len/nothing": {
+      "key": "bf1d150defe76c2a",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_null/filled": {
+      "key": "75156021ef96ea23",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_null/emptyRow": {
+      "key": "343f222fd2a1463c",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_null/nothing": {
+      "key": "164122590bba1dd9",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_eq/filled": {
+      "key": "8bd9b8ae631d8ebd",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_eq/emptyRow": {
+      "key": "39542124cf37fc81",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_eq/nothing": {
+      "key": "57cebab923ae4722",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_upper/filled": {
+      "key": "5406db0280e52ecd",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = AB\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_upper/emptyRow": {
+      "key": "ff9d4107961cb2a5",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "text_upper/nothing": {
+      "key": "bb02c572d28bd3de",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_plus/filled": {
+      "key": "272441852b1caf6a",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = 13.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_plus/emptyRow": {
+      "key": "7137a61c7cde2ad6",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_plus/nothing": {
+      "key": "32d2b4dccbfc153d",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_text/filled": {
+      "key": "4e0bf4dd42d446ab",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = 12.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_text/emptyRow": {
+      "key": "c6f1f346e93031e7",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_text/nothing": {
+      "key": "fb8dee08a0188b01",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_blank/filled": {
+      "key": "581fad7da550a74b",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_blank/emptyRow": {
+      "key": "c1490bde5f7666e8",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_blank/nothing": {
+      "key": "5c920c409a22eb2a",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_eq0/filled": {
+      "key": "cf570fc2c5dc5c7b",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_eq0/emptyRow": {
+      "key": "069b9db136820830",
+      "asked": "2026-12-30T17:38:46.663Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_eq0/nothing": {
+      "key": "fe87f48471481feb",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_value/filled": {
+      "key": "4e8fe4e4ca550233",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 12.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_value/emptyRow": {
+      "key": "6677a48c022aeb1a",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 7.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "num_value/nothing": {
+      "key": "72e2f162e8d00586",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 7.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_text/filled": {
+      "key": "33619d59ff546199",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 12.5\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_text/emptyRow": {
+      "key": "2858a6ce406462a9",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_text/nothing": {
+      "key": "d78635f7bdaad94b",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_times/filled": {
+      "key": "848d5474fb868d23",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 25.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_times/emptyRow": {
+      "key": "691330c00b103f0c",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "System.UnexpectedException: Salesforce System Error: 660277752-542446 (1986198985) (1986198985)"
+    },
+    "money_times/nothing": {
+      "key": "323c9f05fa652818",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "System.UnexpectedException: Salesforce System Error: 660277752-542447 (1986198985) (1986198985)"
+    },
+    "money_blank/filled": {
+      "key": "d6495f153af12702",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_blank/emptyRow": {
+      "key": "697d2a4bb4584fcc",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "money_blank/nothing": {
+      "key": "054a9d3398bd598b",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_plus/filled": {
+      "key": "756b07559ca3a4e4",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 2026-03-11 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_plus/emptyRow": {
+      "key": "826b43e3d16530fb",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_plus/nothing": {
+      "key": "3a7bf8a14bb781d3",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_text/filled": {
+      "key": "2a538d20f3c97d87",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 2026-03-10\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_text/emptyRow": {
+      "key": "c380daa8042195aa",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_text/nothing": {
+      "key": "6337a22cf504941d",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_year/filled": {
+      "key": "71f455cf18176ec7",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = 2026.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_year/emptyRow": {
+      "key": "89c728c04ae65410",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_year/nothing": {
+      "key": "348c6949effba67d",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_blank/filled": {
+      "key": "a89e02bf0b94ddca",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_blank/emptyRow": {
+      "key": "ff94e447979ae743",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_blank/nothing": {
+      "key": "8b6d47612798b95d",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_less/filled": {
+      "key": "379d11a46363e5af",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_less/emptyRow": {
+      "key": "430c821cf0dd1458",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "day_less/nothing": {
+      "key": "61b166c3c5c2eec1",
+      "asked": "2026-12-30T17:38:49.682Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_text/filled": {
+      "key": "1b73b7fefc64d0d0",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = 2026-03-10 05:06:07Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_text/emptyRow": {
+      "key": "90aab94e79a7ad76",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_text/nothing": {
+      "key": "9bb21b8bd06116c8",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_day/filled": {
+      "key": "e20777ae89308eb5",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = 2026-03-09 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_day/emptyRow": {
+      "key": "d55a77deb3c47e93",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_day/nothing": {
+      "key": "3c9d3aae7b589adc",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_plus/filled": {
+      "key": "90bbb554c8ee4385",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = 2026-03-11 05:06:07Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_plus/emptyRow": {
+      "key": "5754bd1f2d03dcd2",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_plus/nothing": {
+      "key": "7464d9483cfbdb08",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_blank/filled": {
+      "key": "93ef035004653f22",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_blank/emptyRow": {
+      "key": "4d306ad1acfa9778",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "at_blank/nothing": {
+      "key": "060d27bbfad9068f",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_if/filled": {
+      "key": "dee181cdb324c873",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = y\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_if/emptyRow": {
+      "key": "90c5978b55422d9c",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_if/nothing": {
+      "key": "2f5e9af243cb5471",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_not/filled": {
+      "key": "3abbd46af30f9f05",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_not/emptyRow": {
+      "key": "ea298cdf59cbfd07",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_not/nothing": {
+      "key": "42fcd42a236bf125",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_text/filled": {
+      "key": "b5a8f89fd65303a4",
+      "asked": "2026-12-30T17:38:41.162Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Incorrect parameter type for function 'TEXT()'. Expected Number, Date, Date/Time, Picklist, received Boolean)"
+    },
+    "yes_text/emptyRow": {
+      "key": "d7965f5a829c5677",
+      "asked": "2026-12-30T17:38:41.162Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Incorrect parameter type for function 'TEXT()'. Expected Number, Date, Date/Time, Picklist, received Boolean)"
+    },
+    "yes_text/nothing": {
+      "key": "c643e8bafa8bc65a",
+      "asked": "2026-12-30T17:38:41.162Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Incorrect parameter type for function 'TEXT()'. Expected Number, Date, Date/Time, Picklist, received Boolean)"
+    },
+    "yes_eq/filled": {
+      "key": "160f64f2da1393b8",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_eq/emptyRow": {
+      "key": "68cb9a63ff04084d",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "yes_eq/nothing": {
+      "key": "78d68109503ae9f2",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_name/filled": {
+      "key": "f2358822dcbd4765",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = [acme]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_name/emptyRow": {
+      "key": "834762a2c1ea7c01",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_name/nothing": {
+      "key": "b2ad6331c361f470",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_num/filled": {
+      "key": "d3aca5c3b5ed3156",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = 6.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_num/emptyRow": {
+      "key": "ffae19c8a9b3089a",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_num/nothing": {
+      "key": "c6be061fd7fa2a15",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_pick/filled": {
+      "key": "52459ebd65baf4fc",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = Banking\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_pick/emptyRow": {
+      "key": "a04e7d7f6dbc758a",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_pick/nothing": {
+      "key": "11a0d1fcae49b332",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_pick_is/filled": {
+      "key": "b200b504ebfa8c50",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_pick_is/emptyRow": {
+      "key": "39bff03e6acbbbe0",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_pick_is/nothing": {
+      "key": "0f31674d1edae880",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_parent/filled": {
+      "key": "79d29b823966c5c2",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_parent/emptyRow": {
+      "key": "98cebb653bc98b72",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_parent/nothing": {
+      "key": "faa51197dd16c7bb",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_blank/filled": {
+      "key": "25b799911c408c23",
+      "asked": "2026-12-30T17:38:41.163Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_blank/emptyRow": {
+      "key": "2f4b981d7082a9a9",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "row_blank/nothing": {
+      "key": "9b0cb0b0ad8de92c",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "const_text/filled": {
+      "key": "db394d8ca2ab013a",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = const!\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "const_text/emptyRow": {
+      "key": "43ef1055168bdcc0",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = const!\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "const_text/nothing": {
+      "key": "81f33589fbf68a09",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = const!\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "const_num/filled": {
+      "key": "94d9626f672a7b5c",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = 5.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "const_num/emptyRow": {
+      "key": "3dad362d04dd168c",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = 5.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "const_num/nothing": {
+      "key": "b805bc56948a0fdf",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = 5.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "mixed/filled": {
+      "key": "1f2b64eef4f33e01",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = ab12.52026-03-10\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "mixed/emptyRow": {
+      "key": "37780ee20a598b48",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "mixed/nothing": {
+      "key": "5565d8dd679079f9",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "other_case/filled": {
+      "key": "fdd4832158d58e71",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = abx\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "other_case/emptyRow": {
+      "key": "87294d144c288e60",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = x\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "other_case/nothing": {
+      "key": "8535c27376392682",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = x\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_name/two": {
+      "key": "2fed52a877aa2d69",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = a/b/\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_name/nothing": {
+      "key": "9428bfbf4e4ec1b4",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_num/two": {
+      "key": "0f6bb99e8cf23635",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = 2//\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_num/nothing": {
+      "key": "693cc45ffcac9d26",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_blank/two": {
+      "key": "d3be88fc3789cecd",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = fb\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_blank/nothing": {
+      "key": "e8ae7366663d5e5a",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_pick/two": {
+      "key": "3a3e9ff4f20dc43b",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = Banking//\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "loop_pick/nothing": {
+      "key": "8fd583573b6385a8",
+      "asked": "2026-12-30T17:39:00.734Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

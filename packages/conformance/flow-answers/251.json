@@ -1,0 +1,30 @@
+{
+  "open": {
+    "Create_list/two": "differs",
+    "Create_list/empty": "gap",
+    "Create_list/nothing": "gap",
+    "Create_one/one": "differs"
+  },
+  "answers": {
+    "Create_list/two": {
+      "key": "da1400eec1212ee5",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = [{\"Id\":\"0019M000028N6bRQAS\",\"Name\":\"a\"},{\"Id\":\"0019M000028N6bSQAS\",\"Name\":\"b\"}]\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first false"
+    },
+    "Create_list/empty": {
+      "key": "778d8fbc3343f557",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nsize 0"
+    },
+    "Create_list/nothing": {
+      "key": "532670a1a6d2f8d5",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRows = null\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Create_one/one": {
+      "key": "52e1167282f774b0",
+      "asked": "2026-12-30T17:38:47.047Z",
+      "said": "vRow = {\"Name\":\"a\",\"Id\":\"0019M000028N6azQAC\"}\nlimits: queries 0, query rows 0, dml 1, dml rows 1\ncaller Id is null true"
+    }
+  }
+}

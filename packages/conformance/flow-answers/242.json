@@ -1,0 +1,676 @@
+{
+  "open": {
+    "RecVar_Currency/five": "gap",
+    "RecVar_Currency/half": "gap",
+    "RecVar_Currency/big": "gap",
+    "RecVar_Currency/small": "gap",
+    "Written_Currency/five": "gap",
+    "Written_Currency/half": "gap",
+    "Written_Currency/big": "gap",
+    "Written_Currency/small": "gap",
+    "RecVar_Int/five": "gap",
+    "RecVar_Int/half": "gap",
+    "RecVar_Int/big": "gap",
+    "RecVar_Int/small": "gap",
+    "Written_Int/five": "gap",
+    "Written_Int/half": "gap",
+    "Written_Int/big": "gap",
+    "Written_Int/small": "gap",
+    "RecVar_Number/five": "gap",
+    "RecVar_Number/half": "gap",
+    "RecVar_Number/big": "gap",
+    "RecVar_Number/small": "gap",
+    "Written_Number/five": "gap",
+    "Written_Number/half": "gap",
+    "Written_Number/big": "gap",
+    "Written_Number/small": "gap",
+    "RecVar_Percent/five": "gap",
+    "RecVar_Percent/half": "gap",
+    "RecVar_Percent/big": "gap",
+    "RecVar_Percent/small": "gap",
+    "Written_Percent/five": "gap",
+    "Written_Percent/half": "gap",
+    "Written_Percent/big": "gap",
+    "Written_Percent/small": "gap",
+    "Var_Number_0/half": "gap",
+    "Var_Number_0/small": "gap",
+    "Var_Number_0/dbl": "gap",
+    "Var_Number_0/dblBig": "gap",
+    "Var_Number_2/small": "gap",
+    "Var_Number_2/dbl": "gap",
+    "Var_Number_2/dblBig": "gap",
+    "Var_Number_4/dbl": "gap",
+    "Var_Number_4/dblBig": "gap",
+    "Var_CurrencyVar_0/half": "gap",
+    "Var_CurrencyVar_0/small": "gap",
+    "Var_CurrencyVar_0/dbl": "gap",
+    "Var_CurrencyVar_0/dblBig": "gap",
+    "Var_CurrencyVar_2/small": "gap",
+    "Var_CurrencyVar_2/dbl": "gap",
+    "Var_CurrencyVar_2/dblBig": "gap",
+    "Var_CurrencyVar_4/dbl": "gap",
+    "Var_CurrencyVar_4/dblBig": "gap",
+    "Action_amount/set": "gap",
+    "Action_amount/big": "gap",
+    "Action_amount/whole": "gap",
+    "Action_dbl/set": "gap",
+    "Action_dbl/big": "gap",
+    "Action_dbl/whole": "gap",
+    "Action_whole/set": "gap",
+    "Subflow/five": "gap",
+    "Subflow/half": "gap",
+    "Subflow/big": "gap",
+    "Subflow/small": "gap",
+    "Trig_Before/five": "gap",
+    "Trig_Before/half": "gap",
+    "Trig_Before/big": "gap",
+    "Trig_Before/small": "gap",
+    "Trig_After/small": "gap",
+    "Trig_Prior/five": "gap",
+    "Trig_Prior/half": "gap",
+    "Trig_Prior/big": "gap",
+    "Trig_Prior/small": "gap"
+  },
+  "answers": {
+    "RecVar_Currency/five": {
+      "key": "d325f8108fdf3db4",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Currency/half": {
+      "key": "5122922c8bc83d57",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Currency/big": {
+      "key": "d41ac53257ba5253",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Currency/small": {
+      "key": "c34b327c7c402238",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Currency/nothing": {
+      "key": "19ef263c627d6757",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Currency/five": {
+      "key": "359b60e027cd1e07",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Currency/half": {
+      "key": "15aeecdbe5620be9",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Currency/big": {
+      "key": "c1fb2f76da9ba2ad",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Currency/small": {
+      "key": "1520c103f141f1d1",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Currency/nothing": {
+      "key": "08ab1e73b7fa7559",
+      "asked": "2026-12-30T17:36:29.156Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Int/five": {
+      "key": "222dce886c1ec7b0",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Int/half": {
+      "key": "a9b8b81cb1c08b00",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Int/big": {
+      "key": "ba1a463710ff137f",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Int/small": {
+      "key": "56107e6355b27d2a",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Int/nothing": {
+      "key": "785eb225854a4911",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Int/five": {
+      "key": "db62d5d2c4f96ae5",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Int/half": {
+      "key": "190aac270eade57b",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; 10000000; 1.0E7; 1E7; 1E+7; 10000000.0; 10000000.00; 10,000,000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Int/big": {
+      "key": "cfb3ad57d75a6e10",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Int/small": {
+      "key": "21886ddb27562976",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Int/nothing": {
+      "key": "12276d25df932bf7",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Number/five": {
+      "key": "dd6fe77e706fcd10",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Number/half": {
+      "key": "ef3f0631230b117b",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Number/big": {
+      "key": "c2647f2d6cdbeabd",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Number/small": {
+      "key": "16f5cd4e7067b437",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Number/nothing": {
+      "key": "e8403c72adffabbf",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Number/five": {
+      "key": "903c6523f74fea5c",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Number/half": {
+      "key": "cdb409a4336b5d01",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Number/big": {
+      "key": "fe7b1e7a1322b0f9",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Number/small": {
+      "key": "7680a0b5250d1f4f",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Number/nothing": {
+      "key": "475517e1c4a28fe4",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Percent/five": {
+      "key": "157d5a3741d52632",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Percent/half": {
+      "key": "6f9efd6ef13118af",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Percent/big": {
+      "key": "5cb4e671c68e3a0b",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Percent/small": {
+      "key": "b7470bf8ff7e24b5",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "RecVar_Percent/nothing": {
+      "key": "a75388285f724680",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Percent/five": {
+      "key": "9cce8e139f3dc8ee",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Percent/half": {
+      "key": "6ab561622c69e0f7",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Percent/big": {
+      "key": "f32e62ea4ac9476d",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Percent/small": {
+      "key": "ccbea34002fc4030",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Written_Percent/nothing": {
+      "key": "ca9073e155a1dc80",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/five": {
+      "key": "b5d4f0c87f261a1a",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/half": {
+      "key": "a7da1cfab9488352",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/big": {
+      "key": "ea910abe71a6530a",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/small": {
+      "key": "94f0c7465a18393f",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/nothing": {
+      "key": "36a1770ccc39e444",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/dbl": {
+      "key": "ffb2ebd1e3b2f4e2",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/dblBig": {
+      "key": "bc8a4d3409a03179",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_0/long_": {
+      "key": "0b867018373a6663",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/five": {
+      "key": "9a6abb5ea07f18dc",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/half": {
+      "key": "d19c4001ffed7310",
+      "asked": "2026-12-30T17:36:04.297Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/big": {
+      "key": "adb19fab937ec682",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/small": {
+      "key": "e6956b7bd23c9276",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/nothing": {
+      "key": "9e68eaa4bb59d0d6",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/dbl": {
+      "key": "9f721490332418d8",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/dblBig": {
+      "key": "dc22f9ba5177387e",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_2/long_": {
+      "key": "5e7a8b20d7a11411",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/five": {
+      "key": "3c659804074a0d60",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/half": {
+      "key": "6918e41063b424f6",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/big": {
+      "key": "f00b924e382e4328",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/small": {
+      "key": "db26027172593ce0",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/nothing": {
+      "key": "e6b4dbff1f13f74f",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/dbl": {
+      "key": "11a11f18e54c0bd0",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/dblBig": {
+      "key": "8cf28fa8143033e4",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_Number_4/long_": {
+      "key": "d77ef76ab044950f",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/five": {
+      "key": "a66a63048ea5b537",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/half": {
+      "key": "dbb4b23d48d784f6",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/big": {
+      "key": "7bb959d9afbe423b",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/small": {
+      "key": "9fa6620b416ab65a",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/nothing": {
+      "key": "1eba4bf4b7584835",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/dbl": {
+      "key": "7eb07b0110ad7297",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/dblBig": {
+      "key": "f2a3aff4e86bceb5",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_0/long_": {
+      "key": "c45dd861865ba1ce",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/five": {
+      "key": "c22c4282836d6434",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/half": {
+      "key": "53f9b655d811270c",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/big": {
+      "key": "3609c1e1a03ada9c",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/small": {
+      "key": "cb588c7d8ee13905",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/nothing": {
+      "key": "a4fc0c5e35f067f6",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/dbl": {
+      "key": "83dbc19b5ef3bd1f",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/dblBig": {
+      "key": "e2cb2fa5f2087b08",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_2/long_": {
+      "key": "b3b145d8d8aec148",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/five": {
+      "key": "b9b4bf288675b26e",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/half": {
+      "key": "70766aa6ee271f30",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/big": {
+      "key": "7fbef88b0a27e7d5",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/small": {
+      "key": "292945e7d0b7f19e",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/nothing": {
+      "key": "54104363fc145710",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/dbl": {
+      "key": "87e04908c4ed5ac7",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/dblBig": {
+      "key": "8cbf8a57cb899df5",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Var_CurrencyVar_4/long_": {
+      "key": "f0e6cebcbe1d9771",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_amount/set": {
+      "key": "597274ef5be333a3",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_amount/big": {
+      "key": "843eab777fbd3bca",
+      "asked": "2026-12-30T17:36:09.262Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_amount/whole": {
+      "key": "5adcf592e85c3d5f",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_amount/nothing": {
+      "key": "f72bed20a81e497e",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_dbl/set": {
+      "key": "bd617791ca43fb12",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_dbl/big": {
+      "key": "2cf1ac10c9b644d2",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_dbl/whole": {
+      "key": "08b2a165a2bc48a4",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_dbl/nothing": {
+      "key": "cf035a53a9411d26",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_whole/set": {
+      "key": "0e2a453c8a2118ea",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_whole/big": {
+      "key": "e69ab2240478a64a",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_whole/whole": {
+      "key": "9d29342a4c059459",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_whole/nothing": {
+      "key": "5b47c98bdab7a336",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Subflow/five": {
+      "key": "feb5839d72ed6f82",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 5; 5.0; 5.00; 5.0000; 5.0E-4; 5E-4; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Subflow/half": {
+      "key": "72a03c3380a8902d",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 1.5; 1.50; 1.5000; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Subflow/big": {
+      "key": "c3d51fbcbb71ea81",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 10000000; 10000000.0; 10000000.00; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Subflow/small": {
+      "key": "e1780d4db6920e92",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = 0.0005; 0.00050; \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Subflow/nothing": {
+      "key": "5153d35c8f9b2767",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Trig_Before/five": {
+      "key": "1cfc3101ea827de7",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "5.00; 5.0000;"
+    },
+    "Trig_Before/half": {
+      "key": "e150006e575f486a",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "1.50; 1.5000;"
+    },
+    "Trig_Before/big": {
+      "key": "3af3928292d6f6a9",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "10000000.00;"
+    },
+    "Trig_Before/small": {
+      "key": "3b7c9a301e38692d",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "0.0005; 0.00050;"
+    },
+    "Trig_Before/nothing": {
+      "key": "f66328caf0356996",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": ""
+    },
+    "Trig_After/five": {
+      "key": "0b5a33979a817670",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "5.00; 5.0000;"
+    },
+    "Trig_After/half": {
+      "key": "9c6f63d194584e0a",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "1.50; 1.5000;"
+    },
+    "Trig_After/big": {
+      "key": "125c81cd7263eae6",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "10000000.00;"
+    },
+    "Trig_After/small": {
+      "key": "ef0d05129fdfaee6",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "0.0005; 0.00050;"
+    },
+    "Trig_After/nothing": {
+      "key": "b6332a96e7606c0e",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": ""
+    },
+    "Trig_Prior/five": {
+      "key": "eeed71ec8441f941",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "5.00; 5.0000;"
+    },
+    "Trig_Prior/half": {
+      "key": "8b18f800c39e8998",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "1.50; 1.5000;"
+    },
+    "Trig_Prior/big": {
+      "key": "fcdc4ec56592db7d",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "10000000.00;"
+    },
+    "Trig_Prior/small": {
+      "key": "23eebd5d3bb970f2",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "0.0005; 0.00050;"
+    },
+    "Trig_Prior/nothing": {
+      "key": "92c028aa552d0132",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": ""
+    }
+  }
+}

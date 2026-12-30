@@ -2,7 +2,7 @@
 
 ## Every change
 
-1. **List what to record.** `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say: it tells what to ask, and is not evidence. (No index yet: `npm run -s napex -- docs build`.) For a compile rule whose inputs can be listed, use the skill `hunt` instead of steps 1 to 3. Done when you have every value, error, null and order the change depends on.
+1. **List what to record.** `npm run -s napex -- docs <Class.member | topic>` prints what Salesforce's guides say: it tells what to ask, and is not evidence. (No index yet: `npm run -s napex -- docs build`.) For a compile rule whose inputs can be listed, use the skill `hunt` instead of steps 1 to 3. How a flow behaves is asked in bulk instead: [flow.md](recipes/flow.md#ask-in-bulk). Done when you have every value, error, null and order the change depends on.
 2. **Record.** Write the [cases](recipes/cases.md) and record them all in one run: `npm run -s ticket -- record`. It records every case this worktree adds or changes and prints the ones that differ. Done when every case has its `*.expected.json`, and what cannot be recorded raises a [Gap](#gaps).
 3. **Red.** `npm run -s ticket -- red` lists the cases that differ. Open one case with its recording, build it, then open the next.
 4. **Build** by the one recipe below that fits.

@@ -1,0 +1,162 @@
+{
+  "open": {
+    "Take/listString": "differs",
+    "Take/setString": "gap",
+    "Take/setId": "differs",
+    "Take/listId": "differs",
+    "Take/mapString": "gap",
+    "Take/mapId": "differs",
+    "Take/listObject": "gap",
+    "Take/listInteger": "gap",
+    "Take/emptyList": "differs",
+    "Take/emptySet": "gap",
+    "Take/nullTexts": "gap",
+    "Take/oneText": "gap",
+    "Take/rowsAccount": "gap",
+    "Take/rowsSObject": "gap",
+    "Take/rowsEmpty": "gap",
+    "Take/rowsObject": "gap",
+    "Take/rowsSet": "gap",
+    "Take/rowsContact": "gap",
+    "Take/rowsNull": "gap",
+    "Take/rowsOne": "gap",
+    "Take/row": "gap",
+    "Take/rowContact": "gap",
+    "Take/nums": "gap",
+    "Take/numsDecimal": "gap",
+    "Take/textNumber": "gap",
+    "Take/unknown": "gap"
+  },
+  "answers": {
+    "Take/listString": {
+      "key": "1e05beba3f779a34",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 2 rows 0"
+    },
+    "Take/setString": {
+      "key": "ca561d5edcce89c4",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vTexts\" can't accept values of type SetValue."
+    },
+    "Take/setId": {
+      "key": "2831616049355c36",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vTexts\" can't accept values of type SetValue."
+    },
+    "Take/listId": {
+      "key": "f5bcb048c541ff48",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 1 rows 0"
+    },
+    "Take/mapString": {
+      "key": "39520b64cfe2ae44",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vTexts\" can't accept values of type LinkedHashMap."
+    },
+    "Take/mapId": {
+      "key": "e085b7c3e26cd013",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vTexts\" can't accept values of type LinkedHashMap."
+    },
+    "Take/listObject": {
+      "key": "cad93197d1fd65f6",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 2 rows 0"
+    },
+    "Take/listInteger": {
+      "key": "43ded91e9368f3bd",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 1 rows 0"
+    },
+    "Take/emptyList": {
+      "key": "7dc3bba3d922219e",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/emptySet": {
+      "key": "bb2aff7adf65fa86",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vTexts\" can't accept values of type SetValue."
+    },
+    "Take/nullTexts": {
+      "key": "1bf1f8000d4592c6",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/oneText": {
+      "key": "20b48c842f7581b0",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vTexts\" can't accept values of type String."
+    },
+    "Take/rowsAccount": {
+      "key": "59eeb6212e957ba1",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 1"
+    },
+    "Take/rowsSObject": {
+      "key": "bbf449d65934c153",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 1"
+    },
+    "Take/rowsEmpty": {
+      "key": "116af43090520435",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/rowsObject": {
+      "key": "f07a0445a6762231",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 1"
+    },
+    "Take/rowsSet": {
+      "key": "706c13cdb9eb4535",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nFIELD_INTEGRITY_EXCEPTION Malformed SObject specified for parameter: vRows"
+    },
+    "Take/rowsContact": {
+      "key": "c3efed9a57c3ff0d",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vRows\" can't accept values of type ArrayList."
+    },
+    "Take/rowsNull": {
+      "key": "bd446a045f80a608",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/rowsOne": {
+      "key": "1d1a44804b45ac92",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vRows\" can't accept values of type SObjectScriptRow."
+    },
+    "Take/row": {
+      "key": "82f1f3d066153e8b",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/rowContact": {
+      "key": "85520a19c3965a49",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vRow\" can't accept values of type SObjectScriptRow."
+    },
+    "Take/nums": {
+      "key": "a57fa4610fe53d03",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/numsDecimal": {
+      "key": "cad759c0b967b376",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success true\ntexts 0 rows 0"
+    },
+    "Take/textNumber": {
+      "key": "321d3f559e62c416",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The input parameter \"vText\" can't accept values of type Integer."
+    },
+    "Take/unknown": {
+      "key": "ac2243c749eeec6c",
+      "asked": "2026-12-30T17:38:44.019Z",
+      "said": "success false\nINVALID_INPUT The flow doesn't have a variable with the name \"vNope\", or the variable isn't available for input."
+    }
+  }
+}

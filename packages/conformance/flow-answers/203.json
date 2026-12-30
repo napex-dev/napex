@@ -1,0 +1,492 @@
+{
+  "open": {
+    "ccRecipientAddressList_text_1/right": "gap",
+    "ccRecipientAddressList_text_1/wrong": "gap",
+    "ccRecipientAddressList_text_1/nothing": "gap",
+    "ccRecipientAddressList_text_3/right": "gap",
+    "ccRecipientAddressList_text_3/wrong": "gap",
+    "ccRecipientAddressList_text_3/nothing": "gap",
+    "ccRecipientAddressCollection_list_1/right": "gap",
+    "ccRecipientAddressCollection_list_1/wrong": "gap",
+    "ccRecipientAddressCollection_list_1/nothing": "gap",
+    "ccRecipientAddressCollection_list_3/right": "gap",
+    "ccRecipientAddressCollection_list_3/wrong": "gap",
+    "ccRecipientAddressCollection_list_3/nothing": "gap",
+    "bccRecipientAddressList_text_1/right": "gap",
+    "bccRecipientAddressList_text_1/wrong": "gap",
+    "bccRecipientAddressList_text_1/nothing": "gap",
+    "bccRecipientAddressList_text_3/right": "gap",
+    "bccRecipientAddressList_text_3/wrong": "gap",
+    "bccRecipientAddressList_text_3/nothing": "gap",
+    "bccRecipientAddressCollection_list_1/right": "gap",
+    "bccRecipientAddressCollection_list_1/wrong": "gap",
+    "bccRecipientAddressCollection_list_1/nothing": "gap",
+    "bccRecipientAddressCollection_list_3/right": "gap",
+    "bccRecipientAddressCollection_list_3/wrong": "gap",
+    "bccRecipientAddressCollection_list_3/nothing": "gap",
+    "emailAddressesArray_list_1/right": "gap",
+    "emailAddressesArray_list_1/wrong": "gap",
+    "emailAddressesArray_list_1/nothing": "gap",
+    "emailAddressesArray_list_3/right": "gap",
+    "emailAddressesArray_list_3/wrong": "gap",
+    "emailAddressesArray_list_3/nothing": "gap",
+    "useLineBreaks_yes_1/right": "gap",
+    "useLineBreaks_yes_1/wrong": "gap",
+    "useLineBreaks_yes_1/nothing": "gap",
+    "useLineBreaks_yes_3/right": "gap",
+    "useLineBreaks_yes_3/wrong": "gap",
+    "useLineBreaks_yes_3/nothing": "gap",
+    "addThreadingTokenToBody_yes_1/right": "gap",
+    "addThreadingTokenToBody_yes_3/right": "gap",
+    "addThreadingTokenToSubject_yes_1/right": "gap",
+    "addThreadingTokenToSubject_yes_1/wrong": "gap",
+    "addThreadingTokenToSubject_yes_1/nothing": "gap",
+    "addThreadingTokenToSubject_yes_3/right": "gap",
+    "addThreadingTokenToSubject_yes_3/wrong": "gap",
+    "addThreadingTokenToSubject_yes_3/nothing": "gap",
+    "senderType_text_1/wrong": "gap",
+    "senderType_text_1/nothing": "gap",
+    "senderType_text_3/wrong": "gap",
+    "senderType_text_3/nothing": "gap",
+    "attachmentId_text_1/right": "gap",
+    "attachmentId_text_1/wrong": "gap",
+    "attachmentId_text_1/nothing": "gap",
+    "attachmentId_text_3/right": "gap",
+    "attachmentId_text_3/wrong": "gap",
+    "attachmentId_text_3/nothing": "gap",
+    "ccRecipientAddresses_list_1/right": "gap",
+    "ccRecipientAddresses_list_1/wrong": "gap",
+    "ccRecipientAddresses_list_1/nothing": "gap",
+    "ccRecipientAddresses_list_3/right": "gap",
+    "ccRecipientAddresses_list_3/wrong": "gap",
+    "ccRecipientAddresses_list_3/nothing": "gap",
+    "replyToEmail_text_1/right": "gap",
+    "replyToEmail_text_1/wrong": "gap",
+    "replyToEmail_text_1/nothing": "gap",
+    "replyToEmail_text_3/right": "gap",
+    "replyToEmail_text_3/wrong": "gap",
+    "replyToEmail_text_3/nothing": "gap"
+  },
+  "answers": {
+    "ccRecipientAddressList_text_1/right": {
+      "key": "7765a7af7e0a9751",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressList_text_1/wrong": {
+      "key": "821ec3c092509a16",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressList_text_1/nothing": {
+      "key": "31a85b020f138796",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressList_text_3/right": {
+      "key": "d89820e1eb962f8a",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressList_text_3/wrong": {
+      "key": "0fe8d42d57b8f146",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressList_text_3/nothing": {
+      "key": "0662624c1a9656c3",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_list_1/right": {
+      "key": "9e48807ba91f81f5",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_list_1/wrong": {
+      "key": "4e9071f35da658df",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_list_1/nothing": {
+      "key": "448bdb21b9e742a6",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_list_3/right": {
+      "key": "196a50c37d1bfd1b",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_list_3/wrong": {
+      "key": "cc99f48899d750ce",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_list_3/nothing": {
+      "key": "4c4277576cfe2fc2",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_text_1/right": {
+      "key": "20e580f6e43cb73c",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_text_1/wrong": {
+      "key": "4307855a89dcdeed",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_text_1/nothing": {
+      "key": "0a225d9e60ce1fb2",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_text_3/right": {
+      "key": "1bb334b87438d4f4",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_text_3/wrong": {
+      "key": "ab9316eb2ecb9d67",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_text_3/nothing": {
+      "key": "a6c4596e2e6822a9",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_list_1/right": {
+      "key": "653b2580aab036e9",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_list_1/wrong": {
+      "key": "4c36f77cd2032b46",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_list_1/nothing": {
+      "key": "ae83e3b2eb182429",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_list_3/right": {
+      "key": "5813659985cc786d",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_list_3/wrong": {
+      "key": "770bc37a01cdeb45",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_list_3/nothing": {
+      "key": "ce4e3a1215a5d9c6",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "emailAddressesArray_list_1/right": {
+      "key": "a329d1a42ced4dbf",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "emailAddressesArray_list_1/wrong": {
+      "key": "47a94a7c71ed125c",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "emailAddressesArray_list_1/nothing": {
+      "key": "7a3d219c923777c2",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "emailAddressesArray_list_3/right": {
+      "key": "377bbae6211622a5",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "emailAddressesArray_list_3/wrong": {
+      "key": "03b4178d9056ca8c",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "emailAddressesArray_list_3/nothing": {
+      "key": "b63f59eb5cd55d4c",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_yes_1/right": {
+      "key": "dbbab59d67c5e8a1",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_yes_1/wrong": {
+      "key": "b3b992819148fbe6",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_yes_1/nothing": {
+      "key": "08546c60ab615d51",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_yes_3/right": {
+      "key": "d832901cd63ce24a",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_yes_3/wrong": {
+      "key": "5f57fe174fe921f6",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_yes_3/nothing": {
+      "key": "4bb98e472c808085",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sendRichBody_yes_1/right": {
+      "key": "f338c4df87f92ed9",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sendRichBody_yes_1/wrong": {
+      "key": "2b27fbcbf95ad0db",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sendRichBody_yes_1/nothing": {
+      "key": "efc53954a2cade4b",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sendRichBody_yes_3/right": {
+      "key": "997d16353c2c0bac",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sendRichBody_yes_3/wrong": {
+      "key": "29b3b976e2d278d1",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "sendRichBody_yes_3/nothing": {
+      "key": "e156fdcb9e4b15bd",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_yes_1/right": {
+      "key": "354a7c787b076c3e",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = null\nvMsg = Because the addThreadingTokenToBody parameter is set to true, you must specify a value for the relatedRecordId parameter.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_yes_1/wrong": {
+      "key": "eb19a3bdbe7e7928",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_yes_1/nothing": {
+      "key": "7e492e73c234acd9",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_yes_3/right": {
+      "key": "c8fa3f646582193c",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = Because the addThreadingTokenToBody parameter is set to true, you must specify a value for the relatedRecordId parameter.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_yes_3/wrong": {
+      "key": "6899d11ff20329f6",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_yes_3/nothing": {
+      "key": "30b266d0c2b1fffb",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_yes_1/right": {
+      "key": "43ce6665566dabed",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = null\nvMsg = Because the addThreadingTokenToSubject parameter is set to true, you must specify a value for the relatedRecordId parameter.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_yes_1/wrong": {
+      "key": "9df8e218c835f8f5",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_yes_1/nothing": {
+      "key": "37e132954234282f",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_yes_3/right": {
+      "key": "02a269d36210edf4",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = Because the addThreadingTokenToSubject parameter is set to true, you must specify a value for the relatedRecordId parameter.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_yes_3/wrong": {
+      "key": "798fd778c503eea6",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_yes_3/nothing": {
+      "key": "9758f97beb848787",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "relatedRecordId_text_1/right": {
+      "key": "a6b46afa72a6271b",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "relatedRecordId_text_1/wrong": {
+      "key": "593a7fff8591535b",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "relatedRecordId_text_1/nothing": {
+      "key": "f1ce7ba364a84823",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "relatedRecordId_text_3/right": {
+      "key": "9d930c95119b951e",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "relatedRecordId_text_3/wrong": {
+      "key": "f8f9877733c44490",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "relatedRecordId_text_3/nothing": {
+      "key": "24be76aa8a0af213",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "senderType_text_1/right": {
+      "key": "3b96d312836d2a96",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "senderType_text_1/wrong": {
+      "key": "afa79773453eea0a",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = null\nvMsg = Invalid sender type: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "senderType_text_1/nothing": {
+      "key": "089cfb254f294fce",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "senderType_text_3/right": {
+      "key": "0ecb98a6ea588318",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "senderType_text_3/wrong": {
+      "key": "39ac377c6a2033c0",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = Invalid sender type: nope\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "senderType_text_3/nothing": {
+      "key": "bdbded12d60ef58e",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "attachmentId_text_1/right": {
+      "key": "18746e3ddd0e116f",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "attachmentId_text_1/wrong": {
+      "key": "299b534a6ec3c3f6",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = null\nvMsg = Invalid ID.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "attachmentId_text_1/nothing": {
+      "key": "1d9b3db60503d01e",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "attachmentId_text_3/right": {
+      "key": "8893b69ea913dd23",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "attachmentId_text_3/wrong": {
+      "key": "133ab00472abfa4d",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = null\nvMsg = Invalid ID.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "attachmentId_text_3/nothing": {
+      "key": "95a782f97868755d",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddresses_list_1/right": {
+      "key": "e677155c429d3825",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddresses_list_1/wrong": {
+      "key": "2996391ee7b05e71",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddresses_list_1/nothing": {
+      "key": "a935933470201c9d",
+      "asked": "2026-12-30T17:40:00.237Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddresses_list_3/right": {
+      "key": "4399daf5b1550416",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddresses_list_3/wrong": {
+      "key": "e076433fa9fa5964",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddresses_list_3/nothing": {
+      "key": "42e6e319e8b67abb",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "replyToEmail_text_1/right": {
+      "key": "e988de9d8b278726",
+      "asked": "2026-12-30T17:40:04.744Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "replyToEmail_text_1/wrong": {
+      "key": "2160d054cd9cf6c1",
+      "asked": "2026-12-30T17:40:04.744Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "replyToEmail_text_1/nothing": {
+      "key": "ef5e505910139781",
+      "asked": "2026-12-30T17:40:04.744Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "replyToEmail_text_3/right": {
+      "key": "6cb3f76b5035a4f3",
+      "asked": "2026-12-30T17:44:41.687Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "replyToEmail_text_3/wrong": {
+      "key": "1cf40ad3518dc209",
+      "asked": "2026-12-30T17:44:47.585Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "replyToEmail_text_3/nothing": {
+      "key": "f74d62f716329f6c",
+      "asked": "2026-12-30T17:44:47.585Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    }
+  }
+}

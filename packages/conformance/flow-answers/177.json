@@ -1,0 +1,93 @@
+{
+  "open": {
+    "Account/there": "gap",
+    "Account/emptyLookup": "gap",
+    "Account/samePerent": "gap",
+    "ReportsTo/there": "gap",
+    "ReportsTo/emptyLookup": "gap",
+    "ReportsTo/samePerent": "gap",
+    "Account_caught/there": "gap",
+    "Account_caught/emptyLookup": "gap",
+    "Account_caught/samePerent": "gap",
+    "ReportsTo_caught/there": "gap",
+    "ReportsTo_caught/emptyLookup": "gap",
+    "ReportsTo_caught/samePerent": "gap"
+  },
+  "answers": {
+    "Account/there": {
+      "key": "8b4d337ed2bc04e4",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "d null"
+    },
+    "Account/emptyLookup": {
+      "key": "2cde24b855319e4f",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "saved, dml 1"
+    },
+    "Account/samePerent": {
+      "key": "4f288acd81ddf47d",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "d2 null rows 4"
+    },
+    "ReportsTo/there": {
+      "key": "7d2c5237d769485c",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "null d"
+    },
+    "ReportsTo/emptyLookup": {
+      "key": "30b7bc2284b34463",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "saved, dml 1"
+    },
+    "ReportsTo/samePerent": {
+      "key": "63accff40627eaf4",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "null d2 rows 4"
+    },
+    "Account_caught/there": {
+      "key": "09ec33a7be936ce4",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "d null"
+    },
+    "Account_caught/emptyLookup": {
+      "key": "4e6335e88be9e723",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "saved, dml 1"
+    },
+    "Account_caught/samePerent": {
+      "key": "b2f1ba11ec939ac5",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "d2 null rows 4"
+    },
+    "ReportsTo_caught/there": {
+      "key": "951012b7500bbd37",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "null d"
+    },
+    "ReportsTo_caught/emptyLookup": {
+      "key": "96ff43121aad39f1",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "saved, dml 1"
+    },
+    "ReportsTo_caught/samePerent": {
+      "key": "5028da9377c4e764",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "said": "null d2 rows 4"
+    },
+    "Variable/saved": {
+      "key": "bae3fbc6b8ee3f3c",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "refused": "Do (Update Records) - You can't use the sObjectInputReference field with the inputAssignments field. Remove the value for the sObjectInputReference field and try again."
+    },
+    "Variable/nothing": {
+      "key": "1b6e0565f7a59c3b",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "refused": "Do (Update Records) - You can't use the sObjectInputReference field with the inputAssignments field. Remove the value for the sObjectInputReference field and try again."
+    },
+    "Variable/unsaved": {
+      "key": "32fc1120e203afad",
+      "asked": "2026-12-30T17:39:28.728Z",
+      "refused": "Do (Update Records) - You can't use the sObjectInputReference field with the inputAssignments field. Remove the value for the sObjectInputReference field and try again."
+    }
+  }
+}

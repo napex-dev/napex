@@ -1,0 +1,78 @@
+{
+  "open": {
+    "Get_nulls/match": "gap",
+    "Get_nulls/none": "gap",
+    "Get_nulls/nothing": "gap",
+    "Get_nulls_sorted/match": "gap",
+    "Get_nulls_sorted/none": "gap",
+    "Get_nulls_sorted/nothing": "gap",
+    "Get_keep/match": "gap",
+    "Get_keep/none": "gap",
+    "Get_keep/nothing": "gap",
+    "Get_keep_sorted/match": "gap",
+    "Get_keep_sorted/none": "gap",
+    "Get_keep_sorted/nothing": "gap"
+  },
+  "answers": {
+    "Get_nulls/match": {
+      "key": "95cedd70154dcfc5",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vName = hq1\nvNum = null\nvYes = false\nvId = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Get_nulls/none": {
+      "key": "c1c4805a510a1974",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vName = null\nvNum = null\nvYes = null\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_nulls/nothing": {
+      "key": "24bf2c424aac27a2",
+      "asked": "2026-12-30T17:38:00.743Z",
+      "said": "vName = null\nvNum = null\nvYes = null\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_nulls_sorted/match": {
+      "key": "82114ca0012c1902",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = hq2\nvNum = null\nvYes = false\nvId = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Get_nulls_sorted/none": {
+      "key": "73dfadc144df7d4c",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = null\nvNum = null\nvYes = null\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_nulls_sorted/nothing": {
+      "key": "879e50c2ed0dc50c",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = null\nvNum = null\nvYes = null\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_keep/match": {
+      "key": "aa4be35888794a5b",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = hq1\nvNum = null\nvYes = false\nvId = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Get_keep/none": {
+      "key": "3a5c5e92076b9ac7",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = before\nvNum = 7.0\nvYes = true\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_keep/nothing": {
+      "key": "9080ccf9e2032eaa",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = before\nvNum = 7.0\nvYes = true\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_keep_sorted/match": {
+      "key": "11aa6b09a74c6133",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = hq2\nvNum = null\nvYes = false\nvId = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Get_keep_sorted/none": {
+      "key": "549cbc626ecf92b4",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = before\nvNum = 7.0\nvYes = true\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Get_keep_sorted/nothing": {
+      "key": "4af764b891134f85",
+      "asked": "2026-12-30T17:38:41.456Z",
+      "said": "vName = before\nvNum = 7.0\nvYes = true\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

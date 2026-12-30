@@ -1,0 +1,171 @@
+{
+  "open": {
+    "Map_field/four": "gap",
+    "Map_field/empty": "gap",
+    "Map_field/nothing": "gap",
+    "Map_fixed/four": "gap",
+    "Map_fixed/empty": "gap",
+    "Map_fixed/nothing": "gap",
+    "Map_formula/four": "gap",
+    "Map_formula/empty": "gap",
+    "Map_formula/nothing": "gap",
+    "Count_params/four": "gap",
+    "Count_params/empty": "gap",
+    "Count_params/nothing": "gap",
+    "Sum_rows_and_field/four": "gap",
+    "Sum_rows_and_field/empty": "gap",
+    "Sum_rows_and_field/nothing": "gap"
+  },
+  "answers": {
+    "Map_field/four": {
+      "key": "fd2ad0a2cd705b0d",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = [{\"LastName\":\"b\"},{\"LastName\":\"A\"},{\"LastName\":\"c\"},{\"LastName\":\"a\"}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_field/empty": {
+      "key": "d1ef61fd1ce18505",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_field/nothing": {
+      "key": "895d4a7fba66fd2e",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_fixed/four": {
+      "key": "210e684174deeddf",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = [{\"Title\":\"fixed\",\"LastName\":\"b\"},{\"Title\":\"fixed\",\"LastName\":\"A\"},{\"Title\":\"fixed\",\"LastName\":\"c\"},{\"Title\":\"fixed\",\"LastName\":\"a\"}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_fixed/empty": {
+      "key": "7550bcce9fe406c2",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_fixed/nothing": {
+      "key": "05de45835d3778ae",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_formula/four": {
+      "key": "0027a49de2439f9c",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = [{\"LastName\":\"b!\"},{\"LastName\":\"A!\"},{\"LastName\":\"c!\"},{\"LastName\":\"a!\"}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_formula/empty": {
+      "key": "22809db1e501fff3",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_formula/nothing": {
+      "key": "1a54df010c859400",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Map_only_fixed/four": {
+      "key": "7f82e5bf25cd474c",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (A field in the “Contact” target collection is missing a mapping from a field in a source collection at the same hierarchical level.)"
+    },
+    "Map_only_fixed/empty": {
+      "key": "3684adddb5bd70bc",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (A field in the “Contact” target collection is missing a mapping from a field in a source collection at the same hierarchical level.)"
+    },
+    "Map_only_fixed/nothing": {
+      "key": "30425cc76f1c6bb4",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (A field in the “Contact” target collection is missing a mapping from a field in a source collection at the same hierarchical level.)"
+    },
+    "Count/four": {
+      "key": "c71c26cb65c964fd",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The aggregationValues input parameter is required for the “null” outputFieldApiName and Count transformType.)"
+    },
+    "Count/empty": {
+      "key": "6c78973f03b31f3a",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The aggregationValues input parameter is required for the “null” outputFieldApiName and Count transformType.)"
+    },
+    "Count/nothing": {
+      "key": "9355ed56da4d5148",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The aggregationValues input parameter is required for the “null” outputFieldApiName and Count transformType.)"
+    },
+    "Sum/four": {
+      "key": "a1b22e51fb0e8011",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The aggregationValues input parameter is required for the “null” outputFieldApiName and Sum transformType.)"
+    },
+    "Sum/empty": {
+      "key": "db0fe81a445e8de3",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The aggregationValues input parameter is required for the “null” outputFieldApiName and Sum transformType.)"
+    },
+    "Sum/nothing": {
+      "key": "59eafcbd7c2a577a",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The aggregationValues input parameter is required for the “null” outputFieldApiName and Sum transformType.)"
+    },
+    "Count_params/four": {
+      "key": "b6a5aa0a0fe28229",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = 4.0\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Count_params/empty": {
+      "key": "e24b406595f03b24",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = 0.0\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Count_params/nothing": {
+      "key": "04fdbee691aaf5d1",
+      "asked": "2026-12-30T17:35:10.067Z",
+      "said": "vOut = 0.0\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sum_params/four": {
+      "key": "390728671c757bbf",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The “vRows[$EachItem].NumberOfEmployees” source field is invalid for the Sum transformType because it isn’t a collection. Select a source collection.)"
+    },
+    "Sum_params/empty": {
+      "key": "2236f378c7047308",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The “vRows[$EachItem].NumberOfEmployees” source field is invalid for the Sum transformType because it isn’t a collection. Select a source collection.)"
+    },
+    "Sum_params/nothing": {
+      "key": "d4e6ccad42e9667a",
+      "asked": "2026-12-30T17:35:06.980Z",
+      "refused": "field integrity exception: unknown (The “vRows[$EachItem].NumberOfEmployees” source field is invalid for the Sum transformType because it isn’t a collection. Select a source collection.)"
+    },
+    "Sum_rows/four": {
+      "key": "a71af49b059e19db",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (To use the Sum aggregate type for the “null” target field, edit the transformation to select a field in the source collection that's one of these data types: Number, Currency)"
+    },
+    "Sum_rows/empty": {
+      "key": "0bf55838b041dcdd",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (To use the Sum aggregate type for the “null” target field, edit the transformation to select a field in the source collection that's one of these data types: Number, Currency)"
+    },
+    "Sum_rows/nothing": {
+      "key": "f4947fff49b08186",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "refused": "field integrity exception: unknown (To use the Sum aggregate type for the “null” target field, edit the transformation to select a field in the source collection that's one of these data types: Number, Currency)"
+    },
+    "Sum_rows_and_field/four": {
+      "key": "dede159ff8b229d6",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = 14.0\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sum_rows_and_field/empty": {
+      "key": "ce96e597ee39a9ef",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = 0.0\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sum_rows_and_field/nothing": {
+      "key": "bdbc8386e505d495",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = 0.0\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

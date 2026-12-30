@@ -10,7 +10,7 @@ A pass that rests on a guess is worse than a stop. So each platform behaviour (a
 
 ## Hunt for the rule
 
-One wrong example shows that a rule is wrong, not what the rule is. So when a rule's inputs can be listed (types, arguments, operators, clauses, states), **hunt**: ask the org every combination at once and compare its answers with Napex's. The skill `hunt` has the steps for compile rules; runtime questions go in script cases (`docs/agents/recipes/cases.md`).
+One wrong example shows that a rule is wrong, not what the rule is. So when a rule's inputs can be listed (types, arguments, operators, clauses, states), **hunt**: ask the org every combination at once and compare its answers with Napex's. The skill `hunt` has the steps for compile rules; how flows behave is asked by `npm run -s flow-hunt` (`docs/agents/recipes/flow.md`, "Ask in bulk"), and other runtime questions go in script cases (`docs/agents/recipes/cases.md`).
 
 - **Fix the rule, not the case.** The fix explains every answer of its kind, not only the reported one.
 - **Prove it on held-out questions**: a second set, first opened when the rule is written.

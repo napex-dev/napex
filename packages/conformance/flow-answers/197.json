@@ -1,0 +1,474 @@
+{
+  "open": {
+    "Filter_eq/four": "gap",
+    "Filter_eq/empty": "gap",
+    "Filter_eq/nothing": "gap",
+    "Filter_ne/four": "gap",
+    "Filter_ne/empty": "gap",
+    "Filter_ne/nothing": "gap",
+    "Filter_gt/four": "gap",
+    "Filter_gt/empty": "gap",
+    "Filter_gt/nothing": "gap",
+    "Filter_le/four": "gap",
+    "Filter_le/empty": "gap",
+    "Filter_le/nothing": "gap",
+    "Filter_starts/four": "gap",
+    "Filter_starts/empty": "gap",
+    "Filter_starts/nothing": "gap",
+    "Filter_contains/four": "gap",
+    "Filter_contains/empty": "gap",
+    "Filter_contains/nothing": "gap",
+    "Filter_isnull/four": "gap",
+    "Filter_isnull/empty": "gap",
+    "Filter_isnull/nothing": "gap",
+    "Filter_or/four": "gap",
+    "Filter_or/empty": "gap",
+    "Filter_or/nothing": "gap",
+    "Filter_formula/four": "gap",
+    "Filter_formula/empty": "gap",
+    "Filter_formula/nothing": "gap",
+    "Sort_Name_Asc_first/four": "gap",
+    "Sort_Name_Asc_first/empty": "gap",
+    "Sort_Name_Asc_first/nothing": "gap",
+    "Sort_Name_Asc_last/four": "gap",
+    "Sort_Name_Asc_last/empty": "gap",
+    "Sort_Name_Asc_last/nothing": "gap",
+    "Sort_Name_Desc_first/four": "gap",
+    "Sort_Name_Desc_first/empty": "gap",
+    "Sort_Name_Desc_first/nothing": "gap",
+    "Sort_Name_Desc_last/four": "gap",
+    "Sort_Name_Desc_last/empty": "gap",
+    "Sort_Name_Desc_last/nothing": "gap",
+    "Sort_NumberOfEmployees_Asc_first/four": "gap",
+    "Sort_NumberOfEmployees_Asc_first/empty": "gap",
+    "Sort_NumberOfEmployees_Asc_first/nothing": "gap",
+    "Sort_NumberOfEmployees_Asc_last/four": "gap",
+    "Sort_NumberOfEmployees_Asc_last/empty": "gap",
+    "Sort_NumberOfEmployees_Asc_last/nothing": "gap",
+    "Sort_NumberOfEmployees_Desc_first/four": "gap",
+    "Sort_NumberOfEmployees_Desc_first/empty": "gap",
+    "Sort_NumberOfEmployees_Desc_first/nothing": "gap",
+    "Sort_NumberOfEmployees_Desc_last/four": "gap",
+    "Sort_NumberOfEmployees_Desc_last/empty": "gap",
+    "Sort_NumberOfEmployees_Desc_last/nothing": "gap",
+    "Sort_Industry_Asc_first/four": "gap",
+    "Sort_Industry_Asc_first/empty": "gap",
+    "Sort_Industry_Asc_first/nothing": "gap",
+    "Sort_Industry_Asc_last/four": "gap",
+    "Sort_Industry_Asc_last/empty": "gap",
+    "Sort_Industry_Asc_last/nothing": "gap",
+    "Sort_Industry_Desc_first/four": "gap",
+    "Sort_Industry_Desc_first/empty": "gap",
+    "Sort_Industry_Desc_first/nothing": "gap",
+    "Sort_Industry_Desc_last/four": "gap",
+    "Sort_Industry_Desc_last/empty": "gap",
+    "Sort_Industry_Desc_last/nothing": "gap",
+    "Sort_two/four": "gap",
+    "Sort_two/empty": "gap",
+    "Sort_two/nothing": "gap",
+    "Sort_limit_0/four": "gap",
+    "Sort_limit_0/empty": "gap",
+    "Sort_limit_0/nothing": "gap",
+    "Sort_limit_1/four": "gap",
+    "Sort_limit_1/empty": "gap",
+    "Sort_limit_1/nothing": "gap",
+    "Sort_limit_2/four": "gap",
+    "Sort_limit_2/empty": "gap",
+    "Sort_limit_2/nothing": "gap",
+    "Sort_limit_9/four": "gap",
+    "Sort_limit_9/empty": "gap",
+    "Sort_limit_9/nothing": "gap"
+  },
+  "answers": {
+    "Filter_eq/four": {
+      "key": "e8d785f01b80bd20",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_eq/empty": {
+      "key": "572579a894056748",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_eq/nothing": {
+      "key": "9ad4fe17705cdee6",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_ne/four": {
+      "key": "d11672979f32a454",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_ne/empty": {
+      "key": "369f9999dd50e911",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_ne/nothing": {
+      "key": "03c28be5c705ac04",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_gt/four": {
+      "key": "a4b7af975bc780a9",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_gt/empty": {
+      "key": "24710e3002b949a6",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_gt/nothing": {
+      "key": "2c9d45afb8e11b8b",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_le/four": {
+      "key": "c3c861127aea17a7",
+      "asked": "2026-12-30T17:36:11.139Z",
+      "said": "vOut = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_le/empty": {
+      "key": "c37c7317b779295c",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_le/nothing": {
+      "key": "b42f0f0f0ce0c806",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_starts/four": {
+      "key": "0774edeebbf869a1",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_starts/empty": {
+      "key": "642d9c6b55e955c6",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_starts/nothing": {
+      "key": "2f26d8da39106954",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_contains/four": {
+      "key": "4a717d56ab560441",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_contains/empty": {
+      "key": "b0621742a79e9f9b",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_contains/nothing": {
+      "key": "3dbed38fde95db24",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_isnull/four": {
+      "key": "b6bc24b782054180",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_isnull/empty": {
+      "key": "75fd8ccc67e105f3",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_isnull/nothing": {
+      "key": "b269e6439db8d260",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_or/four": {
+      "key": "98579d91bbaef810",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_or/empty": {
+      "key": "0fd96942cfbc6c58",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_or/nothing": {
+      "key": "5e8fc164df548631",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_formula/four": {
+      "key": "7cac0c201d7ad10f",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_formula/empty": {
+      "key": "c32bec1b9578fdee",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Filter_formula/nothing": {
+      "key": "128fcc521a2d45b0",
+      "asked": "2026-12-30T17:36:22.339Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Asc_first/four": {
+      "key": "8c9fcf70e937e822",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Asc_first/empty": {
+      "key": "931be8177ad35019",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Asc_first/nothing": {
+      "key": "f6c3025bfe9335c6",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Asc_last/four": {
+      "key": "cae43ff12b6805c8",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Asc_last/empty": {
+      "key": "b6707faef7afa06a",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Asc_last/nothing": {
+      "key": "1678a8d2eca6b358",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Desc_first/four": {
+      "key": "804f2cc1f9ff39c2",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Desc_first/empty": {
+      "key": "7b75a9e2456583da",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Desc_first/nothing": {
+      "key": "c9e37402e4b50b19",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Desc_last/four": {
+      "key": "636999ac37231b28",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Desc_last/empty": {
+      "key": "0454a9ca532f0c54",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Name_Desc_last/nothing": {
+      "key": "cddcb0c0a4168e1d",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Asc_first/four": {
+      "key": "edc54d351e5fe807",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Asc_first/empty": {
+      "key": "0eeed61f93954054",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Asc_first/nothing": {
+      "key": "eef3a6304e5b301b",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Asc_last/four": {
+      "key": "aaa507bb76e8c813",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Asc_last/empty": {
+      "key": "3d8e3443f590cb0a",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Asc_last/nothing": {
+      "key": "2a523801f8b34bc5",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Desc_first/four": {
+      "key": "e34908c01d4fef35",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Desc_first/empty": {
+      "key": "bbe337dfb3d5a05b",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Desc_first/nothing": {
+      "key": "bb67093bec0fc377",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Desc_last/four": {
+      "key": "7ce323294b4b66e3",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Desc_last/empty": {
+      "key": "0dfd24c6d1fecac2",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_NumberOfEmployees_Desc_last/nothing": {
+      "key": "62192d6bf985f556",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Asc_first/four": {
+      "key": "8d435224a0514d39",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Asc_first/empty": {
+      "key": "1b037bc63aa2b7a1",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Asc_first/nothing": {
+      "key": "2cd784bb67f22860",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Asc_last/four": {
+      "key": "2b830b6b32f097bf",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Asc_last/empty": {
+      "key": "029d5ca5157385f1",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Asc_last/nothing": {
+      "key": "67fb9a6588a5f590",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Desc_first/four": {
+      "key": "640fe2ae2db6d2d0",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Desc_first/empty": {
+      "key": "1ebd70f15bd32cd5",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Desc_first/nothing": {
+      "key": "ec749627282bc2b7",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Desc_last/four": {
+      "key": "426a4cfb47a93b23",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Desc_last/empty": {
+      "key": "7ebc925f47a93e24",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_Industry_Desc_last/nothing": {
+      "key": "4702dd350826a38e",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_two/four": {
+      "key": "ac3f0c0d83d11fed",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_two/empty": {
+      "key": "080c5cf505c206b5",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_two/nothing": {
+      "key": "b9054c2ee90b9265",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_0/four": {
+      "key": "139d365c4368c0dd",
+      "asked": "2026-12-30T17:38:16.932Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_0/empty": {
+      "key": "31cee5ed5b8a6da0",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_0/nothing": {
+      "key": "de62548aef917646",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_1/four": {
+      "key": "e2c2990b915f02dc",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_1/empty": {
+      "key": "027284f3bc85e682",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_1/nothing": {
+      "key": "679b63b75ce89ea7",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_2/four": {
+      "key": "64db2b3950fd3b30",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_2/empty": {
+      "key": "1b8644497c580f3d",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_2/nothing": {
+      "key": "2463aed443c56b60",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_9/four": {
+      "key": "06297ce2ac8a05e2",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nvRows = [{\"Name\":\"A\",\"NumberOfEmployees\":null},{\"Name\":\"a\",\"NumberOfEmployees\":2},{\"Name\":\"b\",\"NumberOfEmployees\":2,\"Industry\":\"Banking\"},{\"Name\":\"c\",\"NumberOfEmployees\":10,\"Industry\":\"Energy\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_9/empty": {
+      "key": "aa9f146b8e4eb4b8",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Sort_limit_9/nothing": {
+      "key": "c8585e07ebef4c9e",
+      "asked": "2026-12-30T17:38:27.454Z",
+      "said": "vOut = []\nvRows = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

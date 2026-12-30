@@ -1,0 +1,179 @@
+{
+  "open": {
+    "create_list/empty": "gap",
+    "create_list/nothing": "gap",
+    "create_one/nothing": "gap",
+    "create_list_caught/empty": "gap",
+    "create_list_caught/nothing": "gap",
+    "create_one_caught/nothing": "gap",
+    "delete_list/empty": "gap",
+    "delete_list/nothing": "gap",
+    "delete_list/blankRow": "differs",
+    "delete_one/nothing": "gap",
+    "delete_one/blankRow": "differs",
+    "delete_list_caught/empty": "gap",
+    "delete_list_caught/nothing": "gap",
+    "delete_list_caught/blankRow": "gap",
+    "delete_one_caught/nothing": "gap",
+    "delete_one_caught/blankRow": "gap",
+    "update_list/blankRow": "gap",
+    "update_one/blankRow": "gap",
+    "update_list_caught/empty": "gap",
+    "update_list_caught/nothing": "gap",
+    "update_list_caught/blankRow": "gap",
+    "update_one_caught/nothing": "gap",
+    "update_one_caught/blankRow": "gap"
+  },
+  "answers": {
+    "create_list/empty": {
+      "key": "724734b2a9de5cb0",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_list/nothing": {
+      "key": "cb4b34c79c9de7bf",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_list/blankRow": {
+      "key": "7255f4522bc2ef21",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_one/nothing": {
+      "key": "2a8db301b4f46933",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_one/blankRow": {
+      "key": "a7072dd9852f9bcb",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_list_caught/empty": {
+      "key": "7f0056613b247109",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_list_caught/nothing": {
+      "key": "9ee491c652a666a9",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_list_caught/blankRow": {
+      "key": "ad12b78a205e44a4",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_one_caught/nothing": {
+      "key": "b7b16768f122d308",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_one_caught/blankRow": {
+      "key": "9d32e3f82e5bcd00",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Name]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "delete_list/empty": {
+      "key": "366469a68b02ea86",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_list/nothing": {
+      "key": "741f60004679e5d1",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_list/blankRow": {
+      "key": "2e86bf50b0f64c6a",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_one/nothing": {
+      "key": "217669ee90de3182",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_one/blankRow": {
+      "key": "6aa6ee03318d9540",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_list_caught/empty": {
+      "key": "842959271e50cca7",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = No records in Salesforce match your delete criteria.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_list_caught/nothing": {
+      "key": "321033df1f831fb4",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = No records in Salesforce match your delete criteria.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_list_caught/blankRow": {
+      "key": "b594b4c170837f3d",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_one_caught/nothing": {
+      "key": "d45837023a84a534",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = No records in Salesforce match your delete criteria.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_one_caught/blankRow": {
+      "key": "e2574f2325a1a1dd",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_list/empty": {
+      "key": "6b7a47d761e2cdc9",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_list/nothing": {
+      "key": "a7e555a259c31d89",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_list/blankRow": {
+      "key": "0e4759cd181bfe94",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_one/nothing": {
+      "key": "8f5e56bca9193d94",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_one/blankRow": {
+      "key": "5367dc55b59fe2d1",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_list_caught/empty": {
+      "key": "0d0b04331f6b2cd1",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_list_caught/nothing": {
+      "key": "355fb4510d125c75",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_list_caught/blankRow": {
+      "key": "dbabba9e74e4604b",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_one_caught/nothing": {
+      "key": "5ca90c52196e7365",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_one_caught/blankRow": {
+      "key": "71fabeee102f5c04",
+      "asked": "2026-12-30T17:37:56.751Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

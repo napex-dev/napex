@@ -1,0 +1,45 @@
+{
+  "open": {},
+  "answers": {
+    "AutoLaunchedFlow/run": {
+      "key": "0fcc31f54c83ac2a",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "Undo (Roll Back Records) - Flows of type \"Autolaunched Flow\" can't include Roll Back Records elements."
+    },
+    "AutoLaunchedFlow/empty": {
+      "key": "5ef0c965b48489b0",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "Undo (Roll Back Records) - Flows of type \"Autolaunched Flow\" can't include Roll Back Records elements."
+    },
+    "AutoLaunchedFlow_goes_on/run": {
+      "key": "6baba1e40ed09011",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "Undo (Roll Back Records) - Flows of type \"Autolaunched Flow\" can't include Roll Back Records elements."
+    },
+    "AutoLaunchedFlow_goes_on/empty": {
+      "key": "d683d5e8b0fcb340",
+      "asked": "2026-12-30T17:39:25.964Z",
+      "refused": "Undo (Roll Back Records) - Flows of type \"Autolaunched Flow\" can't include Roll Back Records elements."
+    },
+    "Flow/run": {
+      "key": "f4fc14fefec4241a",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "threw System.FlowException: Start can't be called on a flow with the process type Screen Flow.\nvOut unreadable: Interview not started\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq0 null null"
+    },
+    "Flow/empty": {
+      "key": "6231082f35a11ba1",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "threw System.FlowException: Start can't be called on a flow with the process type Screen Flow.\nvOut unreadable: Interview not started\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flow_goes_on/run": {
+      "key": "00b6edd994f7aa11",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "threw System.FlowException: Start can't be called on a flow with the process type Screen Flow.\nvOut unreadable: Interview not started\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq0 null null"
+    },
+    "Flow_goes_on/empty": {
+      "key": "756bdab3d8e70466",
+      "asked": "2026-12-30T17:39:54.513Z",
+      "said": "threw System.FlowException: Start can't be called on a flow with the process type Screen Flow.\nvOut unreadable: Interview not started\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

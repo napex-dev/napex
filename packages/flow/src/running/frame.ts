@@ -45,7 +45,7 @@ const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(doubleFo
 
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
   if (v.dataType !== 'String') return withoutText(value);
-  return v.isCollection && value !== null ? frame.host.scalarList('String', itemsOf(value).map(asString)) : asString(value);
+  return v.isCollection && value !== null ? frame.host.typedList('String', itemsOf(value).map(asString)) : asString(value);
 }
 
 export const declaredOutputs = (frame: Frame): Map<string, Value> => outputsBy(frame, (v) => v.name, asReadByApex);

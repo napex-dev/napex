@@ -77,13 +77,14 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     logEmail: () => null,
     renderEmailTemplate: () => ({ subject: null, plainTextBody: null, htmlBody: null }),
     listOf: (_object, rows) => listValue(rows.map(ref)),
-    scalarList: (_type, items) => listValue(items),
+    typedList: (_type, items) => listValue(items),
     entriesOf: (map) => (map as { v: { native: [Value, Value][] } }).v.native,
     textOf,
     equals: (a, b) => textOf(a) === textOf(b),
     undoneIfItFails: (work) => work(),
     warn: (message) => void warnings.push(message),
     runningTest: () => false,
+    countDml: () => {},
     ...stated,
   };
   const runner = new FlowRunner(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), () => host);

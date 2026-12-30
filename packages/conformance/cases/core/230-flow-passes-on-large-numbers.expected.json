@@ -1,0 +1,503 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set_L9999999 literal -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_add_L9999999 literal -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one_L9999999 literal -> variable 1.0E+7 s-6, action 10000000.0 s1, returned 1.0E+7 s-6, subflow 10000000.0 s1, back 1.0E+7 s-6, currency2 10000000.0 s1, number2 10000000.0 s1, number10 10000000.0 s1, currency8 10000000.0 s1, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null_L9999999 literal -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_frac_L9999999 literal -> variable 9999999.56 s2, action 9999999.56 s2, returned 9999999.56 s2, subflow 9999999.56 s2, back 9999999.56 s2, currency2 9999999.56 s2, number2 9999999.56 s2, number10 9999999.56 s2, currency8 9999999.56 s2, text 9,999,999.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "lit_L9999999 direct -> variable null, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none integer 9999999 -> variable 9999999.0 s1, action 9999999 s0, returned 9999999.0 s1, subflow 9999999 s0, back 9999999.0 s1, currency2 9999999 s0, number2 9999999 s0, number10 9999999 s0, currency8 9999999 s0, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set integer 9999999 -> variable 9999999.0 s1, action 9999999 s0, returned 9999999.0 s1, subflow 9999999 s0, back 9999999.0 s1, currency2 9999999 s0, number2 9999999 s0, number10 9999999 s0, currency8 9999999 s0, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by integer 9999999 to null -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one integer 9999999 to 1 -> variable 1.0E+7 s-6, action 10000000.0 s1, returned 1.0E+7 s-6, subflow 10000000.0 s1, back 1.0E+7 s-6, currency2 10000000.0 s1, number2 10000000.0 s1, number10 10000000.0 s1, currency8 10000000.0 s1, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null integer 9999999 -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none decimal 9999999 -> variable 9999999.0 s1, action 9999999 s0, returned 9999999.0 s1, subflow 9999999 s0, back 9999999.0 s1, currency2 9999999 s0, number2 9999999 s0, number10 9999999 s0, currency8 9999999 s0, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set decimal 9999999 -> variable 9999999.0 s1, action 9999999 s0, returned 9999999.0 s1, subflow 9999999 s0, back 9999999.0 s1, currency2 9999999 s0, number2 9999999 s0, number10 9999999 s0, currency8 9999999 s0, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 9999999 to null -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one decimal 9999999 to 1 -> variable 1.0E+7 s-6, action 10000000.0 s1, returned 1.0E+7 s-6, subflow 10000000.0 s1, back 1.0E+7 s-6, currency2 10000000.0 s1, number2 10000000.0 s1, number10 10000000.0 s1, currency8 10000000.0 s1, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null decimal 9999999 -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none double 9999999 -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set double 9999999 -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 9999999 to null -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one double 9999999 to 1 -> variable 1.0E+7 s-6, action 10000000.0 s1, returned 1.0E+7 s-6, subflow 10000000.0 s1, back 1.0E+7 s-6, currency2 10000000.0 s1, number2 10000000.0 s1, number10 10000000.0 s1, currency8 10000000.0 s1, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null double 9999999 -> variable 9999999.0 s1, action 9999999.0 s1, returned 9999999.0 s1, subflow 9999999.0 s1, back 9999999.0 s1, currency2 9999999.0 s1, number2 9999999.0 s1, number10 9999999.0 s1, currency8 9999999.0 s1, text 9,999,999.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set_L10000000 literal -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_add_L10000000 literal -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one_L10000000 literal -> variable 10000001 s0, action 10000001.0 s1, returned 10000001 s0, subflow 10000001.0 s1, back 10000001 s0, currency2 10000001.0 s1, number2 10000001.0 s1, number10 10000001.0 s1, currency8 10000001.0 s1, text 10,000,001.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null_L10000000 literal -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_frac_L10000000 literal -> variable 10000000.56 s2, action 10000000.56 s2, returned 10000000.56 s2, subflow 10000000.56 s2, back 10000000.56 s2, currency2 10000000.56 s2, number2 10000000.56 s2, number10 10000000.56 s2, currency8 10000000.56 s2, text 10,000,000.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "lit_L10000000 direct -> variable null, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none integer 10000000 -> variable 1.0E+7 s-6, action 10000000 s0, returned 1.0E+7 s-6, subflow 10000000 s0, back 1.0E+7 s-6, currency2 10000000 s0, number2 10000000 s0, number10 10000000 s0, currency8 10000000 s0, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set integer 10000000 -> variable 1.0E+7 s-6, action 10000000 s0, returned 1.0E+7 s-6, subflow 10000000 s0, back 1.0E+7 s-6, currency2 10000000 s0, number2 10000000 s0, number10 10000000 s0, currency8 10000000 s0, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by integer 10000000 to null -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one integer 10000000 to 1 -> variable 10000001 s0, action 10000001.0 s1, returned 10000001 s0, subflow 10000001.0 s1, back 10000001 s0, currency2 10000001.0 s1, number2 10000001.0 s1, number10 10000001.0 s1, currency8 10000001.0 s1, text 10,000,001.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null integer 10000000 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none decimal 10000000 -> variable 1.0E+7 s-6, action 10000000 s0, returned 1.0E+7 s-6, subflow 10000000 s0, back 1.0E+7 s-6, currency2 10000000 s0, number2 10000000 s0, number10 10000000 s0, currency8 10000000 s0, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set decimal 10000000 -> variable 1.0E+7 s-6, action 10000000 s0, returned 1.0E+7 s-6, subflow 10000000 s0, back 1.0E+7 s-6, currency2 10000000 s0, number2 10000000 s0, number10 10000000 s0, currency8 10000000 s0, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 10000000 to null -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one decimal 10000000 to 1 -> variable 10000001 s0, action 10000001.0 s1, returned 10000001 s0, subflow 10000001.0 s1, back 10000001 s0, currency2 10000001.0 s1, number2 10000001.0 s1, number10 10000001.0 s1, currency8 10000001.0 s1, text 10,000,001.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null decimal 10000000 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none double 10000000 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set double 10000000 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 10000000 to null -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one double 10000000 to 1 -> variable 10000001 s0, action 10000001.0 s1, returned 10000001 s0, subflow 10000001.0 s1, back 10000001 s0, currency2 10000001.0 s1, number2 10000001.0 s1, number10 10000001.0 s1, currency8 10000001.0 s1, text 10,000,001.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null double 10000000 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set_L123456789 literal -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_add_L123456789 literal -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one_L123456789 literal -> variable 1.2345679E+8 s-1, action 123456790.0 s1, returned 1.2345679E+8 s-1, subflow 123456790.0 s1, back 1.2345679E+8 s-1, currency2 123456790.0 s1, number2 123456790.0 s1, number10 123456790.0 s1, currency8 123456790.0 s1, text 123,456,790.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null_L123456789 literal -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_frac_L123456789 literal -> variable 123456789.56 s2, action 123456789.56 s2, returned 123456789.56 s2, subflow 123456789.56 s2, back 123456789.56 s2, currency2 123456789.56 s2, number2 123456789.56 s2, number10 123456789.56 s2, currency8 123456789.56 s2, text 123,456,789.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "lit_L123456789 direct -> variable null, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none integer 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set integer 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by integer 123456789 to null -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one integer 123456789 to 1 -> variable 1.2345679E+8 s-1, action 123456790.0 s1, returned 1.2345679E+8 s-1, subflow 123456790.0 s1, back 1.2345679E+8 s-1, currency2 123456790.0 s1, number2 123456790.0 s1, number10 123456790.0 s1, currency8 123456790.0 s1, text 123,456,790.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null integer 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none decimal 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set decimal 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 123456789 to null -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one decimal 123456789 to 1 -> variable 1.2345679E+8 s-1, action 123456790.0 s1, returned 1.2345679E+8 s-1, subflow 123456790.0 s1, back 1.2345679E+8 s-1, currency2 123456790.0 s1, number2 123456790.0 s1, number10 123456790.0 s1, currency8 123456790.0 s1, text 123,456,790.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null decimal 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none double 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set double 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 123456789 to null -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_one double 123456789 to 1 -> variable 1.2345679E+8 s-1, action 123456790.0 s1, returned 1.2345679E+8 s-1, subflow 123456790.0 s1, back 1.2345679E+8 s-1, currency2 123456790.0 s1, number2 123456790.0 s1, number10 123456790.0 s1, currency8 123456790.0 s1, text 123,456,790.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_null double 123456789 -> variable 123456789 s0, action 123456789 s0, returned 123456789 s0, subflow 123456789 s0, back 123456789 s0, currency2 123456789 s0, number2 123456789 s0, number10 123456789 s0, currency8 123456789 s0, text 123,456,789.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 9999999 0.995 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 9999999 0.995 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 9999999 0.994 -> variable 9999999.99 s2, action 9999999.99 s2, returned 9999999.99 s2, subflow 9999999.99 s2, back 9999999.99 s2, currency2 9999999.99 s2, number2 9999999.99 s2, number10 9999999.99 s2, currency8 9999999.99 s2, text 9,999,999.99"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 9999999 0.994 -> variable 9999999.99 s2, action 9999999.99 s2, returned 9999999.99 s2, subflow 9999999.99 s2, back 9999999.99 s2, currency2 9999999.99 s2, number2 9999999.99 s2, number10 9999999.99 s2, currency8 9999999.99 s2, text 9,999,999.99"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 10000000 0.555 -> variable 10000000.56 s2, action 10000000.56 s2, returned 10000000.56 s2, subflow 10000000.56 s2, back 10000000.56 s2, currency2 10000000.56 s2, number2 10000000.56 s2, number10 10000000.56 s2, currency8 10000000.56 s2, text 10,000,000.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 10000000 0.555 -> variable 10000000.56 s2, action 10000000.56 s2, returned 10000000.56 s2, subflow 10000000.56 s2, back 10000000.56 s2, currency2 10000000.56 s2, number2 10000000.56 s2, number10 10000000.56 s2, currency8 10000000.56 s2, text 10,000,000.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 10000000 0.004 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 10000000 0.004 -> variable 1.0E+7 s-6, action 1.0E+7 s-6, returned 1.0E+7 s-6, subflow 1.0E+7 s-6, back 1.0E+7 s-6, currency2 1.0E+7 s-6, number2 1.0E+7 s-6, number10 1.0E+7 s-6, currency8 1.0E+7 s-6, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 123456789 0.555 -> variable 123456789.56 s2, action 123456789.56 s2, returned 123456789.56 s2, subflow 123456789.56 s2, back 123456789.56 s2, currency2 123456789.56 s2, number2 123456789.56 s2, number10 123456789.56 s2, currency8 123456789.56 s2, text 123,456,789.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 123456789 0.555 -> variable 123456789.56 s2, action 123456789.56 s2, returned 123456789.56 s2, subflow 123456789.56 s2, back 123456789.56 s2, currency2 123456789.56 s2, number2 123456789.56 s2, number10 123456789.56 s2, currency8 123456789.56 s2, text 123,456,789.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 12345678 0.125 -> variable 12345678.13 s2, action 12345678.13 s2, returned 12345678.13 s2, subflow 12345678.13 s2, back 12345678.13 s2, currency2 12345678.13 s2, number2 12345678.13 s2, number10 12345678.13 s2, currency8 12345678.13 s2, text 12,345,678.13"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 12345678 0.125 -> variable 12345678.13 s2, action 12345678.13 s2, returned 12345678.13 s2, subflow 12345678.13 s2, back 12345678.13 s2, currency2 12345678.13 s2, number2 12345678.13 s2, number10 12345678.13 s2, currency8 12345678.13 s2, text 12,345,678.13"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 9999999 1 -> variable 1.0E+7 s-6, action 10000000 s0, returned 1.0E+7 s-6, subflow 10000000 s0, back 1.0E+7 s-6, currency2 10000000 s0, number2 10000000 s0, number10 10000000 s0, currency8 10000000 s0, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 9999999 1 -> variable 1.0E+7 s-6, action 10000000.0 s1, returned 1.0E+7 s-6, subflow 10000000.0 s1, back 1.0E+7 s-6, currency2 10000000.0 s1, number2 10000000.0 s1, number10 10000000.0 s1, currency8 10000000.0 s1, text 10,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 1234567 0.555 -> variable 1234567.56 s2, action 1234567.56 s2, returned 1234567.56 s2, subflow 1234567.56 s2, back 1234567.56 s2, currency2 1234567.56 s2, number2 1234567.56 s2, number10 1234567.56 s2, currency8 1234567.56 s2, text 1,234,567.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 1234567 0.555 -> variable 1234567.56 s2, action 1234567.56 s2, returned 1234567.56 s2, subflow 1234567.56 s2, back 1234567.56 s2, currency2 1234567.56 s2, number2 1234567.56 s2, number10 1234567.56 s2, currency8 1234567.56 s2, text 1,234,567.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 999999 0.995 -> variable 1000000.0 s1, action 1000000.0 s1, returned 1000000.0 s1, subflow 1000000.0 s1, back 1000000.0 s1, currency2 1000000.0 s1, number2 1000000.0 s1, number10 1000000.0 s1, currency8 1000000.0 s1, text 1,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by double 999999 0.995 -> variable 1000000.0 s1, action 1000000.0 s1, returned 1000000.0 s1, subflow 1000000.0 s1, back 1000000.0 s1, currency2 1000000.0 s1, number2 1000000.0 s1, number10 1000000.0 s1, currency8 1000000.0 s1, text 1,000,000.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none decimal 10000000.555 -> variable 10000000.555 s3, action 10000000.555 s3, returned 10000000.555 s3, subflow 10000000.555 s3, back 10000000.555 s3, currency2 10000000.555 s3, number2 10000000.555 s3, number10 10000000.555 s3, currency8 10000000.555 s3, text 10,000,000.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set decimal 10000000.555 -> variable 10000000.555 s3, action 10000000.555 s3, returned 10000000.555 s3, subflow 10000000.555 s3, back 10000000.555 s3, currency2 10000000.555 s3, number2 10000000.555 s3, number10 10000000.555 s3, currency8 10000000.555 s3, text 10,000,000.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 10000000.555 to null -> variable 10000000.56 s2, action 10000000.56 s2, returned 10000000.56 s2, subflow 10000000.56 s2, back 10000000.56 s2, currency2 10000000.56 s2, number2 10000000.56 s2, number10 10000000.56 s2, currency8 10000000.56 s2, text 10,000,000.56"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_none decimal 10000000.555 -> variable 10000000.555 s3, action 10000000.555 s3, returned 10000000.555 s3, subflow 10000000.555 s3, back 10000000.555 s3, currency2 10000000.555 s3, number2 10000000.555 s3, number10 10000000.555 s3, currency8 10000000.555 s3, text 10,000,000.5550000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_set decimal 10000000.555 -> variable 10000000.555 s3, action 10000000.555 s3, returned 10000000.555 s3, subflow 10000000.555 s3, back 10000000.555 s3, currency2 10000000.555 s3, number2 10000000.555 s3, number10 10000000.555 s3, currency8 10000000.555 s3, text 10,000,000.5550000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_by decimal 10000000.555 to null -> variable 10000000.555 s3, action 10000000.555 s3, returned 10000000.555 s3, subflow 10000000.555 s3, back 10000000.555 s3, currency2 10000000.555 s3, number2 10000000.555 s3, number10 10000000.555 s3, currency8 10000000.555 s3, text 10,000,000.5550000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none decimal 12345678901234567.89 -> variable 12345678901234568 s0, action 12345678901234567.89 s2, returned 12345678901234568 s0, subflow 12345678901234567.89 s2, back 12345678901234568 s0, currency2 12345678901234567.89 s2, number2 12345678901234567.89 s2, number10 12345678901234567.89 s2, currency8 12345678901234567.89 s2, text 12,345,678,901,234,567.89"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set decimal 12345678901234567.89 -> variable 12345678901234568 s0, action 12345678901234567.89 s2, returned 12345678901234568 s0, subflow 12345678901234567.89 s2, back 12345678901234568 s0, currency2 12345678901234567.89 s2, number2 12345678901234567.89 s2, number10 12345678901234567.89 s2, currency8 12345678901234567.89 s2, text 12,345,678,901,234,567.89"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 12345678901234567.89 to null -> variable 12345678901234568 s0, action 12345678901234568 s0, returned 12345678901234568 s0, subflow 12345678901234568 s0, back 12345678901234568 s0, currency2 12345678901234568 s0, number2 12345678901234568 s0, number10 12345678901234568 s0, currency8 12345678901234568 s0, text 12,345,678,901,234,568.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_none decimal 12345678901234567.89 -> variable 12345678901234568 s0, action 12345678901234567.89 s2, returned 12345678901234568 s0, subflow 12345678901234567.89 s2, back 12345678901234568 s0, currency2 12345678901234567.89 s2, number2 12345678901234567.89 s2, number10 12345678901234567.89 s2, currency8 12345678901234567.89 s2, text 12,345,678,901,234,567.8900000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_set decimal 12345678901234567.89 -> variable 12345678901234568 s0, action 12345678901234567.89 s2, returned 12345678901234568 s0, subflow 12345678901234567.89 s2, back 12345678901234568 s0, currency2 12345678901234567.89 s2, number2 12345678901234567.89 s2, number10 12345678901234567.89 s2, currency8 12345678901234567.89 s2, text 12,345,678,901,234,567.8900000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_by decimal 12345678901234567.89 to null -> variable 12345678901234568 s0, action 12345678901234568 s0, returned 12345678901234568 s0, subflow 12345678901234568 s0, back 12345678901234568 s0, currency2 12345678901234568 s0, number2 12345678901234568 s0, number10 12345678901234568 s0, currency8 12345678901234568 s0, text 12,345,678,901,234,568.0000000000"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none decimal 0.12345678901234567891 -> variable 0.12345678901234568 s17, action 0.12345678901234567891 s20, returned 0.12345678901234568 s17, subflow 0.12345678901234567891 s20, back 0.12345678901234568 s17, currency2 0.12345678901234567891 s20, number2 0.12345678901234567891 s20, number10 0.12345678901234567891 s20, currency8 0.12345678901234567891 s20, text 0.12"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_set decimal 0.12345678901234567891 -> variable 0.12345678901234568 s17, action 0.12345678901234567891 s20, returned 0.12345678901234568 s17, subflow 0.12345678901234567891 s20, back 0.12345678901234568 s17, currency2 0.12345678901234567891 s20, number2 0.12345678901234567891 s20, number10 0.12345678901234567891 s20, currency8 0.12345678901234567891 s20, text 0.12"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by decimal 0.12345678901234567891 to null -> variable 0.12 s2, action 0.12 s2, returned 0.12 s2, subflow 0.12 s2, back 0.12 s2, currency2 0.12 s2, number2 0.12 s2, number10 0.12 s2, currency8 0.12 s2, text 0.12"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_none decimal 0.12345678901234567891 -> variable 0.12345678901234568 s17, action 0.12345678901234567891 s20, returned 0.12345678901234568 s17, subflow 0.12345678901234567891 s20, back 0.12345678901234568 s17, currency2 0.12345678901234567891 s20, number2 0.12345678901234567891 s20, number10 0.12345678901234567891 s20, currency8 0.12345678901234567891 s20, text 0.1234567890"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_set decimal 0.12345678901234567891 -> variable 0.12345678901234568 s17, action 0.12345678901234567891 s20, returned 0.12345678901234568 s17, subflow 0.12345678901234567891 s20, back 0.12345678901234568 s17, currency2 0.12345678901234567891 s20, number2 0.12345678901234567891 s20, number10 0.12345678901234567891 s20, currency8 0.12345678901234567891 s20, text 0.1234567890"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "s_by decimal 0.12345678901234567891 to null -> variable 0.123456789 s9, action 0.123456789 s9, returned 0.123456789 s9, subflow 0.123456789 s9, back 0.123456789 s9, currency2 0.123456789 s9, number2 0.123456789 s9, number10 0.123456789 s9, currency8 0.123456789 s9, text 0.1234567890"
+    }
+  ],
+  "exception": null
+}

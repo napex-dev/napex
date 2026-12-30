@@ -1,4 +1,4 @@
-// What a flow's writes to a record, a list of records and a subflow's inputs do to the records Apex passed in, for each way Apex starts a flow.
+// What a flow's loops, Adds to a list, Create Records and subflows do to the records and lists of records Apex passed in, for each way Apex starts a flow.
 Integer made = 0;
 String one(Object o) {
     if (o == null) return 'null';
@@ -57,38 +57,23 @@ void run(String way, String mode) {
         System.debug(head + 'after the exception ' + one(row) + ' list ' + many(rows));
     }
 }
-List<String> modes = new List<String>{ 'none', 'rec_set', 'rec_set_num', 'rec_add', 'rec_replace', 'rec_create', 'sub_rec', 'list_loop', 'list_add', 'list_add_set', 'list_create', 'sub_list' };
+List<String> modes = new List<String>{ 'none', 'rec_create', 'list_loop', 'list_add', 'list_add_set', 'list_create', 'sub_list' };
 for (String way : new List<String>{ 'create', 'class', 'parameter', 'invocations' }) {
     for (String mode : modes) run(way, mode);
 }
-for (String mode : new List<String>{ 'rec_set', 'list_loop' }) run('namespace', mode);
+run('namespace', 'list_loop');
 
-// Does the flow see what Apex changes between handing a record over and starting the flow?
+// Does the flow see what Apex changes in a list between handing it over and starting the flow?
 for (String way : new List<String>{ 'create', 'class' }) {
-    Account row = new Account(Site = 'start');
     List<Account> rows = new List<Account>{ new Account(Site = 'a') };
-    Map<String, Object> inputs = new Map<String, Object>{ 'vMode' => 'none', 'vRec' => row, 'vList' => rows };
+    Map<String, Object> inputs = new Map<String, Object>{ 'vMode' => 'none', 'vList' => rows };
     Flow.Interview f = way == 'create' ? Flow.Interview.createInterview('Sb_Share', inputs) : new Flow.Interview.Sb_Share(inputs);
-    row.Site = 'changed';
     rows.add(new Account(Site = 'late'));
     f.start();
-    System.debug('before start ' + way + ' ' + one(f.getVariableValue('vRec')) + ' list ' + many(f.getVariableValue('vList')));
-    row.Site = 'changed again';
+    System.debug('before start ' + way + ' list ' + many(f.getVariableValue('vList')));
     rows[0].Site = 'item again';
-    System.debug('after start ' + way + ' ' + one(f.getVariableValue('vRec')) + ' list ' + many(f.getVariableValue('vList')));
-    Account got = (Account) f.getVariableValue('vRec');
-    got.Site = 'through the output';
-    System.debug('output written ' + way + ' caller ' + one(row) + ' again ' + one(f.getVariableValue('vRec')) + ' same ' + (got === f.getVariableValue('vRec')));
+    System.debug('after start ' + way + ' list ' + many(f.getVariableValue('vList')));
 }
-Account row = new Account(Site = 'start');
-Invocable.Action act = Invocable.Action.createCustomAction('flow', 'Sb_Share');
-act.setInvocationParameter('vMode', 'none').setInvocationParameter('vRec', row);
-row.Site = 'changed';
-Invocable.Action.Result result = act.invoke()[0];
-Account got = (Account) result.getOutputParameters().get('vRec');
-System.debug('before invoke ' + result.isSuccess() + ' ' + one(got) + ' is caller ' + (got === row));
-row.Site = 'changed again';
-System.debug('after invoke ' + one(got));
 
 // The lists an Invocable.Action of a flow takes for a record collection input.
 Map<String, Object> lists = new Map<String, Object>{
@@ -107,16 +92,6 @@ for (String kind : new List<String>{ 'accounts', 'sobjects', 'objects', 'empty',
         System.debug('list input ' + kind + ' ' + e.getTypeName() + ' ' + e.getMessage());
     }
 }
-
-// Two invocations of one call that hold the same record.
-Account shared = new Account(Site = 'start', NumberOfEmployees = 1);
-Map<String, Object> inputs = new Map<String, Object>{ 'vMode' => 'rec_add', 'vRec' => shared };
-Invocable.Action two = Invocable.Action.createCustomAction('flow', 'Sb_Share');
-two.setInvocations(new List<Map<String, Object>>{ inputs, inputs });
-for (Invocable.Action.Result r : two.invoke()) {
-    System.debug('two ' + r.isSuccess() + ' ' + one(r.getOutputParameters().get('vRec')));
-}
-System.debug('two caller ' + one(shared));
 
 // The loop's own variable, in place of the loop's name.
 run('create', 'list_loop_var');

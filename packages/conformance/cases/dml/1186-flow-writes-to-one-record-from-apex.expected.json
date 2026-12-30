@@ -1,0 +1,973 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create none caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create none flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_set caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_set flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_set_num caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_set_num flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_replace caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_replace flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create sub_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create sub_rec flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_share_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_share_twin flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_share_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_copy caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_copy flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_copy flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_copy_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_copy_add flow record twin/3 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_copy_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create own_then_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create own_then_rec flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create own_then_rec flow twin own/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create own_then_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create own_then_twin flow record own/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create own_then_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class none caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class none flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_set caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_set flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_set_num caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_set_num flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_replace caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_replace flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class sub_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class sub_rec flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_share_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_share_twin flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_share_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_copy caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_copy flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_copy flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class rec_copy_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class rec_copy_add flow record twin/3 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class rec_copy_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class own_then_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class own_then_rec flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class own_then_rec flow twin own/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "class own_then_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "class own_then_twin flow record own/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "class own_then_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace none caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace none flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_set caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_set flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_set_num caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_set_num flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_replace caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_replace flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace sub_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace sub_rec flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_share_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_share_twin flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_share_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_copy caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_copy flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_copy flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace rec_copy_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace rec_copy_add flow record twin/3 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace rec_copy_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace own_then_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace own_then_rec flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace own_then_rec flow twin own/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "namespace own_then_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "namespace own_then_twin flow record own/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "namespace own_then_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter none caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter none flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_set caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_set flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_replace caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_replace flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter sub_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter sub_rec flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_share_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_share_twin flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_share_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_copy caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_copy flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_copy flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter rec_copy_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter rec_copy_add flow record twin/3 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter rec_copy_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter own_then_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter own_then_rec flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter own_then_rec flow twin own/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "parameter own_then_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parameter own_then_twin flow record own/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parameter own_then_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations none caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations none flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_set caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_set flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_replace caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_replace flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations sub_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations sub_rec flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_share_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_share_twin flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_share_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_copy caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_copy flow record twin/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_copy flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations rec_copy_add caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations rec_copy_add flow record twin/3 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations rec_copy_add flow twin twin/2 is caller twin true is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations own_then_rec caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations own_then_rec flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations own_then_rec flow twin own/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "invocations own_then_twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "invocations own_then_twin flow record own/2 is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "invocations own_then_twin flow twin later/2 is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_replace no twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_replace no twin flow record written/null is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_replace no twin flow twin null is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create rec_share_twin no twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create rec_share_twin no twin flow record null is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create rec_share_twin no twin flow twin later/null is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create own_then_rec no twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create own_then_rec no twin flow record written/null is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create own_then_rec no twin flow twin own/null is caller twin false is flow record false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "create own_then_twin no twin caller record start/1 twin twin/2 in map true"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "create own_then_twin no twin flow record own/null is caller false is twin false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "create own_then_twin no twin flow twin later/null is caller twin false is flow record false"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "before start create changed/null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "after start create changed again/null"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "output written create caller through the output/null again through the output/null same true"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "before start class changed/null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "after start class changed again/null"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "output written class caller through the output/null again through the output/null same true"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "before start namespace changed/null"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "after start namespace changed again/null"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "output written namespace caller through the output/null again through the output/null same true"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "before invoke parameter true changed/null is caller true"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "after invoke parameter changed again/null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "before invoke invocations true changed/null is caller true"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "after invoke invocations changed again/null"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "two true start/2"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "two true start/2"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "two caller start/1"
+    }
+  ],
+  "exception": null
+}

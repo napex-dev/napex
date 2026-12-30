@@ -1,0 +1,293 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD0 default -> variable 0.0 s1, action 0 s0, returned 0.0 s1, subflow 0 s0, back 0.0 s1, currency2 0 s0, number2 0 s0, number10 0 s0, currency8 0 s0, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD0_by int3 -> variable 3.0 s1, action 3 s0, returned 3.0 s1, subflow 3 s0, back 3.0 s1, currency2 3 s0, number2 3 s0, number10 3 s0, currency8 3 s0, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD0_by dec300 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD0_by int0 -> variable 0.0 s1, action 0 s0, returned 0.0 s1, subflow 0 s0, back 0.0 s1, currency2 0 s0, number2 0 s0, number10 0 s0, currency8 0 s0, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD0_by dec000 -> variable 0.0 s1, action 0.00 s2, returned 0.0 s1, subflow 0.00 s2, back 0.0 s1, currency2 0.00 s2, number2 0.00 s2, number10 0.00 s2, currency8 0.00 s2, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD1 default -> variable 1.0 s1, action 1 s0, returned 1.0 s1, subflow 1 s0, back 1.0 s1, currency2 1 s0, number2 1 s0, number10 1 s0, currency8 1 s0, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD1_by int3 -> variable 4.0 s1, action 4 s0, returned 4.0 s1, subflow 4 s0, back 4.0 s1, currency2 4 s0, number2 4 s0, number10 4 s0, currency8 4 s0, text 4.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD1_by dec300 -> variable 4.0 s1, action 4.00 s2, returned 4.0 s1, subflow 4.00 s2, back 4.0 s1, currency2 4.00 s2, number2 4.00 s2, number10 4.00 s2, currency8 4.00 s2, text 4.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD1_by int0 -> variable 1.0 s1, action 1 s0, returned 1.0 s1, subflow 1 s0, back 1.0 s1, currency2 1 s0, number2 1 s0, number10 1 s0, currency8 1 s0, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD1_by dec000 -> variable 1.0 s1, action 1.00 s2, returned 1.0 s1, subflow 1.00 s2, back 1.0 s1, currency2 1.00 s2, number2 1.00 s2, number10 1.00 s2, currency8 1.00 s2, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD300 default -> variable 3.0 s1, action 3 s0, returned 3.0 s1, subflow 3 s0, back 3.0 s1, currency2 3 s0, number2 3 s0, number10 3 s0, currency8 3 s0, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD300_by int3 -> variable 6.0 s1, action 6 s0, returned 6.0 s1, subflow 6 s0, back 6.0 s1, currency2 6 s0, number2 6 s0, number10 6 s0, currency8 6 s0, text 6.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD300_by dec300 -> variable 6.0 s1, action 6.00 s2, returned 6.0 s1, subflow 6.00 s2, back 6.0 s1, currency2 6.00 s2, number2 6.00 s2, number10 6.00 s2, currency8 6.00 s2, text 6.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD300_by int0 -> variable 3.0 s1, action 3 s0, returned 3.0 s1, subflow 3 s0, back 3.0 s1, currency2 3 s0, number2 3 s0, number10 3 s0, currency8 3 s0, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD300_by dec000 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD325 default -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD325_by int3 -> variable 6.25 s2, action 6.25 s2, returned 6.25 s2, subflow 6.25 s2, back 6.25 s2, currency2 6.25 s2, number2 6.25 s2, number10 6.25 s2, currency8 6.25 s2, text 6.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD325_by dec300 -> variable 6.25 s2, action 6.25 s2, returned 6.25 s2, subflow 6.25 s2, back 6.25 s2, currency2 6.25 s2, number2 6.25 s2, number10 6.25 s2, currency8 6.25 s2, text 6.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD325_by int0 -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "q_vD325_by dec000 -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none int3 -> variable 3.0 s1, action 3 s0, returned 3.0 s1, subflow 3 s0, back 3.0 s1, currency2 3 s0, number2 3 s0, number10 3 s0, currency8 3 s0, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l0 int3 -> variable 3.0 s1, action 3.0 s1, returned 3.0 s1, subflow 3.0 s1, back 3.0 s1, currency2 3.0 s1, number2 3.0 s1, number10 3.0 s1, currency8 3.0 s1, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l1 int3 -> variable 4.0 s1, action 4.0 s1, returned 4.0 s1, subflow 4.0 s1, back 4.0 s1, currency2 4.0 s1, number2 4.0 s1, number10 4.0 s1, currency8 4.0 s1, text 4.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int3 int3 -> variable 6.0 s1, action 6 s0, returned 6.0 s1, subflow 6 s0, back 6.0 s1, currency2 6 s0, number2 6 s0, number10 6 s0, currency8 6 s0, text 6.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int3 dec300 -> variable 6.0 s1, action 6.00 s2, returned 6.0 s1, subflow 6.00 s2, back 6.0 s1, currency2 6.00 s2, number2 6.00 s2, number10 6.00 s2, currency8 6.00 s2, text 6.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int3 int0 -> variable 3.0 s1, action 3 s0, returned 3.0 s1, subflow 3 s0, back 3.0 s1, currency2 3 s0, number2 3 s0, number10 3 s0, currency8 3 s0, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int3 dec000 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none dec300 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l0 dec300 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l1 dec300 -> variable 4.0 s1, action 4.00 s2, returned 4.0 s1, subflow 4.00 s2, back 4.0 s1, currency2 4.00 s2, number2 4.00 s2, number10 4.00 s2, currency8 4.00 s2, text 4.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec300 int3 -> variable 6.0 s1, action 6.00 s2, returned 6.0 s1, subflow 6.00 s2, back 6.0 s1, currency2 6.00 s2, number2 6.00 s2, number10 6.00 s2, currency8 6.00 s2, text 6.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec300 dec300 -> variable 6.0 s1, action 6.00 s2, returned 6.0 s1, subflow 6.00 s2, back 6.0 s1, currency2 6.00 s2, number2 6.00 s2, number10 6.00 s2, currency8 6.00 s2, text 6.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec300 int0 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec300 dec000 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none dec325 -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l0 dec325 -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l1 dec325 -> variable 4.25 s2, action 4.25 s2, returned 4.25 s2, subflow 4.25 s2, back 4.25 s2, currency2 4.25 s2, number2 4.25 s2, number10 4.25 s2, currency8 4.25 s2, text 4.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec325 int3 -> variable 6.25 s2, action 6.25 s2, returned 6.25 s2, subflow 6.25 s2, back 6.25 s2, currency2 6.25 s2, number2 6.25 s2, number10 6.25 s2, currency8 6.25 s2, text 6.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec325 dec300 -> variable 6.25 s2, action 6.25 s2, returned 6.25 s2, subflow 6.25 s2, back 6.25 s2, currency2 6.25 s2, number2 6.25 s2, number10 6.25 s2, currency8 6.25 s2, text 6.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec325 int0 -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by dec325 dec000 -> variable 3.25 s2, action 3.25 s2, returned 3.25 s2, subflow 3.25 s2, back 3.25 s2, currency2 3.25 s2, number2 3.25 s2, number10 3.25 s2, currency8 3.25 s2, text 3.25"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none int0 -> variable 0.0 s1, action 0 s0, returned 0.0 s1, subflow 0 s0, back 0.0 s1, currency2 0 s0, number2 0 s0, number10 0 s0, currency8 0 s0, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l0 int0 -> variable 0.0 s1, action 0.0 s1, returned 0.0 s1, subflow 0.0 s1, back 0.0 s1, currency2 0.0 s1, number2 0.0 s1, number10 0.0 s1, currency8 0.0 s1, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l1 int0 -> variable 1.0 s1, action 1.0 s1, returned 1.0 s1, subflow 1.0 s1, back 1.0 s1, currency2 1.0 s1, number2 1.0 s1, number10 1.0 s1, currency8 1.0 s1, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int0 int3 -> variable 3.0 s1, action 3 s0, returned 3.0 s1, subflow 3 s0, back 3.0 s1, currency2 3 s0, number2 3 s0, number10 3 s0, currency8 3 s0, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int0 dec300 -> variable 3.0 s1, action 3.00 s2, returned 3.0 s1, subflow 3.00 s2, back 3.0 s1, currency2 3.00 s2, number2 3.00 s2, number10 3.00 s2, currency8 3.00 s2, text 3.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int0 int0 -> variable 0.0 s1, action 0 s0, returned 0.0 s1, subflow 0 s0, back 0.0 s1, currency2 0 s0, number2 0 s0, number10 0 s0, currency8 0 s0, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int0 dec000 -> variable 0.0 s1, action 0.00 s2, returned 0.0 s1, subflow 0.00 s2, back 0.0 s1, currency2 0.00 s2, number2 0.00 s2, number10 0.00 s2, currency8 0.00 s2, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_none int1 -> variable 1.0 s1, action 1 s0, returned 1.0 s1, subflow 1 s0, back 1.0 s1, currency2 1 s0, number2 1 s0, number10 1 s0, currency8 1 s0, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l0 int1 -> variable 1.0 s1, action 1.0 s1, returned 1.0 s1, subflow 1.0 s1, back 1.0 s1, currency2 1.0 s1, number2 1.0 s1, number10 1.0 s1, currency8 1.0 s1, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l1 int1 -> variable 2.0 s1, action 2.0 s1, returned 2.0 s1, subflow 2.0 s1, back 2.0 s1, currency2 2.0 s1, number2 2.0 s1, number10 2.0 s1, currency8 2.0 s1, text 2.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int1 int3 -> variable 4.0 s1, action 4 s0, returned 4.0 s1, subflow 4 s0, back 4.0 s1, currency2 4 s0, number2 4 s0, number10 4 s0, currency8 4 s0, text 4.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int1 dec300 -> variable 4.0 s1, action 4.00 s2, returned 4.0 s1, subflow 4.00 s2, back 4.0 s1, currency2 4.00 s2, number2 4.00 s2, number10 4.00 s2, currency8 4.00 s2, text 4.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int1 int0 -> variable 1.0 s1, action 1 s0, returned 1.0 s1, subflow 1 s0, back 1.0 s1, currency2 1 s0, number2 1 s0, number10 1 s0, currency8 1 s0, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_by int1 dec000 -> variable 1.0 s1, action 1.00 s2, returned 1.0 s1, subflow 1.00 s2, back 1.0 s1, currency2 1.00 s2, number2 1.00 s2, number10 1.00 s2, currency8 1.00 s2, text 1.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l0 null -> variable 0.0 s1, action 0.0 s1, returned 0.0 s1, subflow 0.0 s1, back 0.0 s1, currency2 0.0 s1, number2 0.0 s1, number10 0.0 s1, currency8 0.0 s1, text 0.00"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "x_l1 null -> variable 1.0 s1, action 1.0 s1, returned 1.0 s1, subflow 1.0 s1, back 1.0 s1, currency2 1.0 s1, number2 1.0 s1, number10 1.0 s1, currency8 1.0 s1, text 1.00"
+    }
+  ],
+  "exception": null
+}

@@ -36,6 +36,7 @@ delete [SELECT Id FROM Sb_Flow__c];
 delete [SELECT Id FROM Sb_Async__c];
 delete [SELECT Id FROM Sb_Entry__c];
 delete [SELECT Id FROM Sb_Prior__c];
+delete [SELECT Id FROM Sb_Fine__c];
 delete [SELECT Id FROM Sb_Sub__c];
 delete [SELECT Id FROM Sb_Rec__c];
 delete [SELECT Id FROM Sb_Auto__c];

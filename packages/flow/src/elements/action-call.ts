@@ -4,7 +4,7 @@ import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/sch
 import type { Value } from '@napex/apex-model';
 import type { Batch, Build, Element } from '../running/compiled.ts';
 import { noteGivenItems } from '../resources/collections.ts';
-import { storeActionOutputs, storesAutomatically } from '../resources/automatic-output.ts';
+import { calledSlot, storeActionOutputs, storesAutomatically } from '../resources/automatic-output.ts';
 import { compileCustomNotification } from './custom-notification.ts';
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
@@ -49,6 +49,7 @@ function compileAction(b: Build, el: FlowElement): Element {
   const emptied = new Set(inputs.filter((i) => i.empty).map((i) => i.name));
   const outputs = childrenNamed(el.node, 'outputParameters').map((p) => ({ name: childText(p, 'name') ?? '', write: compileWrite(b, el.name, childText(p, 'assignToReference') ?? '') }));
   const automatic = storesAutomatically(el);
+  if (automatic) b.slotOf(calledSlot(el.name));
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const next = b.link(el.node);
 
@@ -76,7 +77,7 @@ function compileAction(b: Build, el: FlowElement): Element {
       entries.forEach(({ frame }, i) => {
         noteGivenItems(results[i]!.values());
         for (const o of outputs) o.write(frame, results[i]!.get(o.name) ?? null);
-        if (automatic) storeActionOutputs(b, el.name, frame, results[i]!);
+        if (automatic) storeActionOutputs(b, el.name, frame, results[i]!, action.outputs);
       });
     },
   };

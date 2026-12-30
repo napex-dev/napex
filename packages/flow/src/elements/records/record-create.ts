@@ -1,4 +1,4 @@
-// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement, where one that holds no record counts as one row (cases dml/170, 171, flow questions of #193). The records of a variable are inserted as copies, so only the variable the element names holds their Ids (flow questions of #251).
+// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement, where one that holds no record counts as one row (cases dml/170, 171, flow questions of #193). The records of a variable are inserted as copies, so only the variable or the Apex action output the element names holds their Ids (flow questions of #251 and #201).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
@@ -20,8 +20,9 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const assignFields = compileAssignedFields(b, el);
   const input = childText(el.node, 'inputReference');
   const readInput = input ? compileRead(b, el.name, input) : undefined;
-  const holder = input ? b.slotNamed(input.toLowerCase()) : undefined;
-  const stored = input !== undefined && automaticOutput(b, input) !== undefined;
+  const output = input ? automaticOutput(b, input) : undefined;
+  const stored = output?.element.kind === 'subflows';
+  const holder = output?.element.kind === 'actionCalls' ? output.slot : input ? b.slotNamed(input.toLowerCase()) : undefined;
   if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, `Create Records of ${input}, an output stored under an element's name that the flow names elsewhere too`);
   const idTo = childText(el.node, 'assignRecordIdToReference');
   const writeId: Write | undefined = idTo ? compileWrite(b, el.name, idTo) : undefined;

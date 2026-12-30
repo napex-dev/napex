@@ -1,7 +1,7 @@
 // Flow runner: the record filters that look inside a text (Contains, StartsWith, EndsWith) and in a list (In, NotIn), as conditions of a query, by the type of the field (cases dml/1184-1213).
 
-import { string, temporalOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
-import { holdsGivenItem, itemsOf } from '../../resources/collections.ts';
+import { idSuffix, isIdText, string, temporalOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
+import { holdsGivenItem, itemsOf, kindOf } from '../../resources/collections.ts';
 import { likeText, negatable, type Compared } from './compared.ts';
 import { containsInMultiSelect } from './multi-select-contains.ts';
 
@@ -12,10 +12,13 @@ export interface Refused {
   written?: () => string;
 }
 
+export const isRefused = (c: Compared | Refused): c is Refused => 'problem' in c;
+
 export interface Comparing {
   field: FieldDescribe;
   value: Value;
   source: Source;
+  isKeyPrefix(prefix: string): boolean;
   gap(detail: string): Error;
 }
 
@@ -24,11 +27,10 @@ const ITEM_KINDS: Readonly<Record<string, string>> = { id: 'String', reference: 
 const LEAVES_OUT_BLANK_FIELDS: ReadonlySet<string> = new Set([...TEXTS, 'reference', 'multipicklist']);
 const LONGEST_SHORT_TEXT = 255;
 
-const isId = (f: FieldDescribe): boolean => f.type === 'id' || f.type === 'reference';
+const holdsId = (f: FieldDescribe): boolean => f.type === 'id' || f.type === 'reference';
 const isLongText = (f: FieldDescribe): boolean => f.type === 'textarea' && !(f.length !== undefined && f.length <= LONGEST_SHORT_TEXT);
 const isDay = (f: FieldDescribe): boolean => f.type === 'date' || f.type === 'datetime';
 const itemKind = (f: FieldDescribe): string | undefined => (TEXTS.has(f.type) ? 'String' : ITEM_KINDS[f.type]);
-const kindOf = (v: Value): string => temporalOf(v)?.kind ?? v?.t ?? 'null';
 
 export function asWritten(text: string, gap: Comparing['gap']): string {
   if (!/^[\w ]*$/.test(text)) throw gap(`in a query that faults, with the text ${text}`);
@@ -57,7 +59,7 @@ function multiSelectContains(c: Comparing): Compared {
 
 const textFilter = (before: '%' | '', after: '%' | '') => (c: Comparing): Compared | Refused => {
   const { field, gap } = c;
-  if (isId(field)) {
+  if (holdsId(field)) {
     return {
       problem: 'invalid operator on id field',
       written: () => `${field.name} LIKE '${before}${asWritten(soughtText(c), gap)}${after}'`,
@@ -73,7 +75,15 @@ const textFilter = (before: '%' | '', after: '%' | '') => (c: Comparing): Compar
 
 const isBlank = (v: Value): boolean => v === null || (v.t === 'String' && v.v === '');
 
-const hasIdShape = (v: Value): boolean => v?.t === 'String' && /^[0-9A-Za-z]{15}(?:[0-9A-Za-z]{3})?$/.test(v.v);
+const isLowered = (id: string, suffix: string): boolean => id === id.toLowerCase() && suffix !== 'aaa';
+
+function isId({ isKeyPrefix, gap }: Comparing, v: Value): boolean {
+  if (v?.t !== 'String' || !/^[0-9A-Za-z]{15}(?:[0-9A-Za-z]{3})?$/.test(v.v)) return false;
+  if (!isIdText(v.v) || !isKeyPrefix(v.v.slice(0, 3))) throw gap(`with ${v.v}, which has the length of an Id but is the Id of no known object`);
+  const suffix = v.v.slice(15);
+  if (suffix && suffix !== idSuffix(v.v.slice(0, 15)) && !isLowered(v.v, suffix)) throw gap(`with ${v.v}, an Id whose last three characters do not fit the others`);
+  return true;
+}
 
 function inPicklistOrder({ field, gap }: Comparing, v: Value): Value {
   if (v?.t !== 'String' || !v.v.includes(';')) return v;
@@ -89,11 +99,11 @@ const askedPath = (f: FieldDescribe): string[] => [isLongText(f) ? 'Id' : f.name
 const inList = (field: FieldDescribe, value: Value[]): QueryCondition => ({ kind: 'compare', path: askedPath(field), op: 'in', value });
 const notInList = (field: FieldDescribe, value: Value[]): QueryCondition => ({ kind: 'compare', path: askedPath(field), op: 'not in', value });
 
-function by(operator: ListOperator, among: () => QueryCondition, outside: () => QueryCondition): Compared {
+function inOrNotIn(operator: ListOperator, among: () => QueryCondition, outside: () => QueryCondition): Compared {
   return operator === 'IN' ? { met: among, unmet: outside } : { met: outside, unmet: among };
 }
 
-function listed(c: Comparing, items: Value[], operator: ListOperator): Compared | Refused {
+function comparedToList(c: Comparing, items: Value[], operator: ListOperator): Compared | Refused {
   const { field, source, gap } = c;
   const kind = itemKind(field);
   if (!kind) throw gap(`on a field of the type ${field.type}`);
@@ -102,7 +112,7 @@ function listed(c: Comparing, items: Value[], operator: ListOperator): Compared 
   if (isLongText(field) && items.length) return { problem: 'a list on a long text' };
   const given = items.filter((v) => !isBlank(v));
   const blanks = given.length < items.length;
-  const stranger = isId(field) ? given.find((v) => !hasIdShape(v)) : undefined;
+  const stranger = holdsId(field) ? given.find((v) => !isId(c, v)) : undefined;
   if (stranger?.t === 'String') {
     const written = () => {
       if (items.length > 1) throw gap('that faults, with several values');
@@ -115,7 +125,7 @@ function listed(c: Comparing, items: Value[], operator: ListOperator): Compared 
   const multi = field.type === 'multipicklist';
   const sought = multi ? given.map((v) => inPicklistOrder(c, v)) : given;
   const crash = (what: string) => gap(`with ${what} on a field of the type multipicklist, which crashes the org`);
-  return by(
+  return inOrNotIn(
     operator,
     () => {
       if (multi && blanks) throw crash('a blank');
@@ -136,7 +146,7 @@ function collectionOf({ value, source, gap }: Comparing): Value[] | undefined {
   return itemsOf(value);
 }
 
-function single(c: Comparing, operator: ListOperator): Compared | Refused {
+function comparedToSingle(c: Comparing, operator: ListOperator): Compared | Refused {
   const { field, value, gap } = c;
   const unrecorded = (detail: string) => (): never => { throw gap(`with a single value ${detail}`); };
   const none = () => inList(field, []);
@@ -150,8 +160,8 @@ function single(c: Comparing, operator: ListOperator): Compared | Refused {
       return operator === 'IN' ? { met: none, unmet: underNot } : { met: () => notInList(field, isBlank(text) ? [null] : [text]), unmet: underNot };
     }
     case 'reference':
-      if (isBlank(value)) return by(operator, none, unrecorded('that is blank on a lookup, which crashes the org'));
-      if (hasIdShape(value)) throw gap('with a single Id on a lookup, which crashes the org');
+      if (isBlank(value)) return inOrNotIn(operator, none, unrecorded('that is blank on a lookup, which crashes the org'));
+      if (isId(c, value)) throw gap('with a single Id on a lookup, which crashes the org');
       return { problem: 'a single text that is no Id' };
     case 'date':
     case 'boolean':
@@ -166,7 +176,7 @@ function single(c: Comparing, operator: ListOperator): Compared | Refused {
 
 const listFilter = (operator: ListOperator) => (c: Comparing): Compared | Refused => {
   const items = collectionOf(c);
-  return items ? listed(c, items, operator) : single(c, operator);
+  return items ? comparedToList(c, items, operator) : comparedToSingle(c, operator);
 };
 
 export const LIST_AND_TEXT_FILTERS: Record<string, (c: Comparing) => Compared | Refused> = {

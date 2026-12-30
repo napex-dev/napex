@@ -25,6 +25,7 @@ export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   readonly loc: SourceLoc;
   readonly census: Census | undefined;
   sobject(name: string): SObjectDescribe | undefined;
+  sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;
   customLabel(name: string): string | undefined;
   invocable(className: string): InvocableAction | undefined;
   logEmail(mail: LoggedEmail): LogRefusal | null;

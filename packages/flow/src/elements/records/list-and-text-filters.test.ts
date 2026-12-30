@@ -24,6 +24,7 @@ const compare = (field: string, op: string, value: unknown) => ({ kind: 'compare
 const texts = (...items: (string | null)[]) => ({ vList: listValue(items.map((t) => (t === null ? null : string(t)))) });
 const numbers = (...items: (string | null)[]) => ({ vNums: listValue(items.map((n) => (n === null ? null : decimal(Decimal.parse(n))))) });
 const ID = 'a01000000000001';
+const MIXED_ID = 'a0100000000Ab1c';
 
 describe('a filter that looks inside a text', () => {
   it.each([
@@ -67,6 +68,14 @@ describe('a filter that looks in a list', () => {
   it('leaves blanks out of a list of numbers or Ids', () => {
     expect(whereOf('Score__c', 'NotIn', reference('vNums'), numbers(null))).toEqual(compare('Score__c', 'not in', []));
     expect(whereOf('Id', 'NotIn', reference('vList'), texts(null, ID))).toEqual(compare('Id', 'not in', [string(ID)]));
+  });
+
+  it.each([
+    ['of 15 characters', MIXED_ID],
+    ['of 18 characters', `${MIXED_ID}AAC`],
+    ['of 18 characters in lower case', `${MIXED_ID}AAC`.toLowerCase()],
+  ])('takes an Id %s', (_, id) => {
+    expect(whereOf('Id', 'In', reference('vList'), texts(id))).toEqual(compare('Id', 'in', [string(id)]));
   });
 
   it('takes a single text as a list of one for NotIn, and never meets In', () => {
@@ -226,6 +235,11 @@ describe('a filter the org fails', () => {
 
 describe('a filter nobody recorded or that crashes the org', () => {
   it.each<[string, () => unknown, string]>([
+    ['a text as long as an Id', () => whereOf('Id', 'In', reference('vList'), texts('abcdefghijklmno')), 'In with abcdefghijklmno, which has the length of an Id'],
+    ['an Id with the key prefix of no object', () => whereOf('Parent__c', 'NotIn', reference('vList'), texts('zzz000000000001')), 'NotIn with zzz000000000001, which has the length of an Id'],
+    ['an Id with a wrong end', () => whereOf('Id', 'In', reference('vList'), texts(`${ID}AAB`)), 'In with a01000000000001AAB, an Id whose last three characters do not fit'],
+    ['an Id with its end alone in lower case', () => whereOf('Id', 'In', reference('vList'), texts(`${ID}aaa`)), 'In with a01000000000001aaa, an Id whose last three characters do not fit'],
+    ['a single text as long as an Id', () => whereOf('Parent__c', 'In', reference('vText'), { vText: string('abcdefghijklmno') }), 'In with abcdefghijklmno, which has the length of an Id'],
     ['a null among numbers', () => whereOf('Score__c', 'In', reference('vNums'), numbers(null, '1')), 'In with a null among several values'],
     ['a single value under NOT', () => whereOf('Tag__c', 'In', reference('vText'), {}, 'NOT 1'), 'In with a single value under NOT'],
     ['a single value on a number', () => whereOf('Score__c', 'NotIn', '<numberValue>1</numberValue>'), 'NotIn with a single'],

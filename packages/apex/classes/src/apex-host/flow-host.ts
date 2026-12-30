@@ -32,6 +32,7 @@ export const flowHost = (ctx: NativeContext) => ({
   userLocale: () => ({ locale: runningLocale(orgRun(ctx), ctx.loc), language: runningLanguage(orgRun(ctx), ctx.loc) }),
   userRoleField: (field: string) => userRoleField(formulaHostOf(ctx), field),
   sobject: (name: string) => ctx.sobject(name),
+  sobjectByKeyPrefix: (prefix: string) => ctx.sobjectByKeyPrefix(prefix),
   customLabel: (name: string) => programOf(ctx).customLabel(name),
   invocable: (className: string) => programOf(ctx).invocable(className),
   renderEmailTemplate: (templateId: string, whoId: string | null, whatId: string | null) => programOf(ctx).renderEmailTemplate(templateId, whoId, whatId),

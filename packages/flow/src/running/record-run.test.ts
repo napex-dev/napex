@@ -75,6 +75,7 @@ describe('entry conditions', () => {
   it.each<[string, ReturnType<typeof before>, string]>([
     ['a comparison not built', filtered('A', 'EndsWith', text), 'flow A, its entry conditions: condition 1, operator EndsWith'],
     ['StartsWith on texts that differ in case', filtered('A', 'StartsWith', literal('Y')), 'flow A, its entry conditions: condition 1, operator StartsWith on texts that differ in case'],
+    ['StartsWith on a text with white space at its end', filtered('A', 'StartsWith', literal('yes ')), 'flow A, its entry conditions: condition 1, operator StartsWith on a text with white space at its start or end'],
     ['an IsChanged whose value is text', filtered('B', 'IsChanged', literal('true')), 'flow B, its entry conditions: condition 1, operator IsChanged with a value of stringValue'],
     ['an IsNull whose value is a reference', filtered('C', 'IsNull', reference('vCopy')), 'flow C, its entry conditions: condition 1, operator IsNull with a value of elementReference'],
     ['GreaterThan on text', filtered('D', 'GreaterThan', '<numberValue>1</numberValue>'), 'flow D, its entry conditions: condition 1, operator GreaterThan on a String'],

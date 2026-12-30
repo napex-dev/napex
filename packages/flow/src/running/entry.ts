@@ -45,6 +45,7 @@ const LITERALS: Record<string, readonly string[]> = {
 
 const startsWith: Operator = (l, r, gap) => {
   if (l?.t !== 'String' || r?.t !== 'String' || !l.v || !r.v) throw gap(`on a ${l === null || l.t === 'String' ? 'blank' : l.t}`);
+  if (/^\s|\s$/.test(r.v) || /^\s/.test(l.v)) throw gap('on a text with white space at its start or end');
   const starts = l.v.startsWith(r.v);
   if (starts !== l.v.toLowerCase().startsWith(r.v.toLowerCase())) throw gap('on texts that differ in case');
   return starts;

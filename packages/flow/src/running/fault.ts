@@ -38,9 +38,11 @@ export const UPDATE = { update: true } as const;
 
 const digits = (count: number): string => String(Math.floor(Math.random() * 10 ** count));
 
+const errorId = (inTest: boolean): string => (inTest ? '' : ` Error ID: ${digits(9)}-${digits(5)} (-${digits(9)})`);
+
 export function apexFault(e: ApexException, inTest: boolean): Fault {
   const message = `An Apex error occurred: ${e.type}: ${e.message}\n`;
-  return { code: 'APEX_FAILED', message, unhandled: inTest ? message : `${message} Error ID: ${digits(9)}-${digits(5)} (-${digits(9)})` };
+  return { code: 'APEX_FAILED', message, unhandled: message + errorId(inTest) };
 }
 
 export const REFUSED_QUERY = 'REFUSED_QUERY';
@@ -49,7 +51,7 @@ const UNHANDLED_IN_SAVE = '<b>An unhandled fault has occurred in this flow</b><b
 
 export interface RefusedQuery {
   doing: 'look up records' | 'update records';
-  recorded: boolean;
+  hasText: boolean;
   problem: string;
   written(): { text: string; at: number; ends: boolean };
 }
@@ -58,7 +60,7 @@ export function queryFault(fr: Frame, element: string, refused: RefusedQuery): F
   const gap = (where: string) => flowGap(fr, element, `the fault of a record filter (${refused.problem}) ${where}`);
   if (fr.onEvent) throw gap('in a platform event flow');
   const detailed = (guide: string): string => {
-    if (!refused.recorded) throw gap('as a text');
+    if (!refused.hasText) throw gap('as a text');
     const { text, at, ends } = refused.written();
     if (!ends && at + SHOWN_AROUND > text.length) throw gap('at the end of a query');
     const start = windowStart(text, at);
@@ -72,8 +74,8 @@ export function queryFault(fr: Frame, element: string, refused: RefusedQuery): F
     },
     get unhandled() {
       if (!fr.record) return detailed(GUIDE_LINK.replace('</a>', ' '));
-      if (!refused.recorded || refused.doing !== 'look up records') throw gap('in a record-triggered flow');
-      return fr.host.runningTest() ? UNHANDLED_IN_SAVE : `${UNHANDLED_IN_SAVE} Error ID: ${digits(9)}-${digits(5)} (-${digits(9)})`;
+      if (!refused.hasText || refused.doing !== 'look up records') throw gap('in a record-triggered flow');
+      return UNHANDLED_IN_SAVE + errorId(fr.host.runningTest());
     },
   };
 }

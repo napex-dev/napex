@@ -1,6 +1,8 @@
-// Flow runner: the collections and records a flow's variables hold, as Apex values: the records and the items of a record or a collection, and which items came in a collection from Apex.
+// Flow runner: the collections and records a flow's variables hold, as Apex values: the kind of a value, the records and the items of a record or a collection, and which items came in a collection from Apex.
 
-import { sobjectOf, type ApexObject, type Value } from '@napex/apex-model';
+import { sobjectOf, temporalOf, type ApexObject, type Value } from '@napex/apex-model';
+
+export const kindOf = (v: Value): string => temporalOf(v)?.kind ?? v?.t ?? 'null';
 
 export function recordsIn(v: Value): ApexObject[] {
   if (v?.t !== 'Ref') return [];

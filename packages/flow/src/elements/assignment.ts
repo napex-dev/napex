@@ -1,16 +1,14 @@
 // Flow runner: the Assignment element, which writes values to variables and to fields of `$Record`.
 
 import { childText, childrenNamed, type FlowElement } from '@napex/schema';
-import { string, temporalOf, type Value } from '@napex/apex-model';
+import { string } from '@napex/apex-model';
 import type { Build, Element, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { itemsOf } from '../resources/collections.ts';
+import { itemsOf, kindOf } from '../resources/collections.ts';
 import { compileRead, compileValue, compileWrite } from '../resources/references.ts';
 
 const ITEMS = { String: 'String', Date: 'Date', DateTime: 'Datetime', Boolean: 'Boolean' } as const;
 const ADDED: Readonly<Record<string, readonly string[]>> = { String: ['String', 'null'], Date: ['Date', 'null'], DateTime: ['Datetime', 'null'], Boolean: ['null'] };
-
-const kindOf = (v: Value): string => temporalOf(v)?.kind ?? v?.t ?? 'null';
 
 function added(b: Build, element: string, target: string, more: Read): Read {
   const current = compileRead(b, element, target);

@@ -68,6 +68,7 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     userLocale: () => ({ locale: 'en_US', language: 'en_US' }),
     userRoleField: () => null,
     sobject: (name) => objects.find((d) => d.name.toLowerCase() === name.toLowerCase()),
+    sobjectByKeyPrefix: (prefix) => objects.find((d) => d.keyPrefix === prefix),
     customLabel: () => undefined,
     invocable: () => undefined,
     logEmail: () => null,

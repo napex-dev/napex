@@ -76,10 +76,10 @@ o.say('datetime list', new List<Datetime>{ at });
 o.say('field read from the record', built.At__c);
 o.say('populated fields map', built.getPopulatedFieldsAsMap());
 
-Savepoint before = Database.setSavepoint();
 delete [SELECT Id FROM Sb_Parent__c WHERE Name = 'sbj156'];
 delete [SELECT Id FROM Sb_Hist__c WHERE Name IN ('sbj156 mum', 'sbj156 kid')];
 delete [SELECT Id FROM Task WHERE Subject = 'sbj156'];
+Savepoint before = Database.setSavepoint();
 Sb_Parent__c top = new Sb_Parent__c(Name = 'sbj156');
 insert top;
 insert new Sb_Child__c(Parent__c = top.Id, At__c = at, Kind__c = 'sbj156');

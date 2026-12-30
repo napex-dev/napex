@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { findField, setField, sobjectOf, string, type ApexObject } from '@napex/apex-model';
 import type { FlowHost } from '../running/host.ts';
-import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
+import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, startAt, sobjectNamed, textsGiven, to, variable, widget } from '../running/fake-flow-host.ts';
 
 const ID = 'a01000000000001AAA';
 const WAS_FALSE = 'Value of class java.lang.Boolean is not a ValueType: STRING';
@@ -70,5 +70,24 @@ describe('the element that created a record, read by its name', () => {
   it('is a Gap after the fault path in a flow that runs for a record', () => {
     const triggered = flow('Makes', make + vOut + assign('Use', 'vOut', reference('Make')) + recordStart('Make'));
     expect(() => fakeFlows([triggered], fails).save([record(widget)])).toThrow('flow Makes.Use: the record that Make failed to create, in a flow that runs for a record');
+  });
+});
+
+describe('the element that published a platform event, which holds no Id', () => {
+  const event = { ...sobjectNamed('Ping__e'), fields: sobjectNamed('Ping__e').fields.slice(1) };
+  const publish = (extra: string) => `<recordCreates><name>Make</name><object>Ping__e</object>${extra}${to('Use')}</recordCreates>`;
+  const published = (body: string, extra = '<storeOutputAutomatically>true</storeOutputAutomatically>') =>
+    fakeFlows([flow('Pings', publish(extra) + vOut + body + startAt('Make'))], {}, [event]);
+
+  it('runs when nothing reads it', () => {
+    expect(published(assign('Use', 'vOut', literal('sent'))).invoke()).toEqual({ vOut: 'sent' });
+  });
+
+  it('is a Gap where the flow reads it', () => {
+    expect(() => published(assign('Use', 'vOut', reference('Make'))).invoke()).toThrow('flow Pings.Use: the record that Make published as a platform event');
+  });
+
+  it('is a Gap where the flow assigns its Id', () => {
+    expect(() => published(assign('Use', 'vOut', literal('sent')), '<assignRecordIdToReference>vOut</assignRecordIdToReference>').invoke()).toThrow('flow Pings.Make: the Id of a published platform event');
   });
 });

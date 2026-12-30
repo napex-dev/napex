@@ -7,7 +7,7 @@ import type { Build, Element, Write } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
-import { NOT_CREATED, storesCreatedId } from '../../resources/created-id.ts';
+import { NOT_CREATED, publishesEvent, storesCreatedId } from '../../resources/created-id.ts';
 import { automaticOutput, namedMoreThanOnce } from '../../resources/automatic-output.ts';
 import { compileRead, compileWrite } from '../../resources/references.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
@@ -30,12 +30,14 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const holder = output?.element.kind === 'actionCalls' ? output.slot : input ? b.slotNamed(input.toLowerCase()) : undefined;
   if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, `Create Records of ${input}, an output stored under an element's name that the flow names elsewhere too`);
   const idTo = childText(el.node, 'assignRecordIdToReference');
+  if (idTo && !input && publishesEvent(el)) return gapElement(b, el.name, 'the Id of a published platform event');
   const writeId: Write | undefined = idTo ? compileWrite(b, el.name, idTo) : undefined;
   const store = storesCreatedId(el) ? b.slotOf(el.name) : undefined;
   const next = b.link(el.node);
   const idOf = (row: ApexObject) => {
     const s = sobjectOf(row)!;
-    const id = getField(s, findField(s.describe, 'Id')!);
+    const field = findField(s.describe, 'Id');
+    const id = field ? getField(s, field) : null;
     return id === null ? null : string(String((id as { v: unknown }).v));
   };
   const batch = dmlBatch('insert', (settled) => {

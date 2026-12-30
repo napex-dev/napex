@@ -1,19 +1,20 @@
 // The filters that look inside a text or in a list, as the query a Get Records hands its host.
 
 import { describe, expect, it } from 'vitest';
-import { Decimal, decimal, string, type FieldDescribe, type Value } from '@napex/apex-model';
-import { fakeFlows, flow, listValue, literal, record, recordStart, reference, sobjectNamed, startAt, variable, widget } from '../../running/fake-flow-host.ts';
+import { Decimal, boolean, dateValue, decimal, string, type FieldDescribe, type Value } from '@napex/apex-model';
+import { assign, fakeFlows, flow, listValue, literal, mapValue, record, recordStart, reference, sobjectNamed, startAt, to, variable, widget } from '../../running/fake-flow-host.ts';
 
-const typed = (name: string, type: string) => ({ name, type }) as unknown as FieldDescribe;
+const typed = (name: string, type: string, extra: Partial<FieldDescribe> = {}): FieldDescribe => ({ name, type, ...extra });
+const options = ['Red', 'Green', 'Blue'].map((value) => ({ value, label: value }));
 const base = sobjectNamed('Widget__c', ['Tag__c']);
-const object = { ...base, fields: [...base.fields, typed('Score__c', 'double'), typed('Parent__c', 'reference')] };
+const object = { ...base, fields: [...base.fields, typed('Score__c', 'double'), typed('Parent__c', 'reference'), typed('Pick__c', 'picklist'), typed('Multi__c', 'multipicklist', { picklist: options }), typed('Short__c', 'textarea', { length: 255 }), typed('Long__c', 'textarea', { length: 32768 }), typed('Day__c', 'date'), typed('Money__c', 'currency'), typed('Flag__c', 'boolean'), typed('Share__c', 'percent')] };
 
-const inputs = variable('vText', 'String', 'input') + variable('vList', 'String', 'input', true) + variable('vNums', 'Number', 'input', true);
+const inputs = variable('vText', 'String', 'input') + variable('vList', 'String', 'input', true) + variable('vNums', 'Number', 'input', true) + variable('vDay', 'Date', 'input') + variable('vDays', 'Date', 'input', true) + variable('vOwnDays', 'Date', 'own', true) + variable('vFlag', 'Boolean', 'input') + variable('vFlags', 'Boolean', 'input', true);
 const get = (field: string, operator: string, value: string, logic: string) =>
   `<recordLookups><name>Get</name><object>Widget__c</object><storeOutputAutomatically>true</storeOutputAutomatically><filterLogic>${logic}</filterLogic><filters><field>${field}</field><operator>${operator}</operator><value>${value}</value></filters></recordLookups>`;
 
-function whereOf(field: string, operator: string, value: string, given: Record<string, Value> = {}, logic = 'and', stated = {}) {
-  const flows = fakeFlows([flow('Finds', inputs + get(field, operator, value, logic) + startAt('Get'))], stated, [object]);
+function whereOf(field: string, operator: string, value: string, given: Record<string, Value> = {}, logic = 'and') {
+  const flows = fakeFlows([flow('Finds', inputs + get(field, operator, value, logic) + startAt('Get'))], {}, [object]);
   flows.invoke(given);
   const where = flows.queried[0]![0]!.where!;
   return where.kind === 'and' && where.items.length === 1 ? where.items[0]! : where;
@@ -76,26 +77,102 @@ describe('a filter that looks in a list', () => {
   });
 });
 
-describe('a filter the org fails or nobody recorded', () => {
-  const fault = 'An unhandled fault has occurred in this flow';
-
-  it('faults on a text that is no Id, and on a search inside an Id', () => {
-    expect(() => whereOf('Id', 'In', reference('vList'), texts('abc', ID))).toThrow(fault);
-    expect(() => whereOf('Id', 'Contains', reference('vText'))).toThrow(fault);
+describe('a filter on a field of another type', () => {
+  it('looks inside a picklist, a short text area and their like as in a text', () => {
+    expect([whereOf('Pick__c', 'Contains', literal('a')), whereOf('Short__c', 'EndsWith', literal('a'))]).toEqual([compare('Pick__c', 'like', string('%a%')), compare('Short__c', 'like', string('%a'))]);
   });
 
-  it('is a gap for that fault in a test and in a record-triggered flow', () => {
-    const message = 'that faults on an Id field, in a test or a record-triggered flow';
-    expect(() => whereOf('Id', 'Contains', reference('vText'), {}, 'and', { runningTest: () => true })).toThrow(message);
-    const triggered = fakeFlows([flow('Finds', get('Id', 'Contains', literal('a'), 'and') + recordStart('Get'))], {}, [object]);
-    expect(() => triggered.save([record(widget)])).toThrow(message);
+  it('leaves an empty lookup out when a list holds a blank, and an empty date or currency in', () => {
+    expect(whereOf('Parent__c', 'NotIn', reference('vList'), texts(null, ID))).toEqual(compare('Parent__c', 'not in', [string(ID), null]));
+    expect(whereOf('Money__c', 'NotIn', reference('vNums'), numbers(null))).toEqual(compare('Money__c', 'not in', []));
+    expect(whereOf('Day__c', 'NotIn', reference('vDays'), { vDays: listValue([null]) })).toEqual(compare('Day__c', 'not in', []));
   });
 
+  it('takes the dates a flow collects itself', () => {
+    const day = dateValue(20455);
+    const collect = assign('Collect', 'vOwnDays', reference('vDay'), 'Get').replace('Assign<', 'Add<');
+    const flows = fakeFlows([flow('Finds', inputs + collect + get('Day__c', 'In', reference('vOwnDays'), 'or') + startAt('Collect'))], {}, [object]);
+    flows.invoke({ vDay: day });
+    expect(flows.queried[0]![0]!.where).toEqual({ kind: 'or', items: [compare('Day__c', 'in', [day])] });
+  });
+
+  it('puts a multi-select value in the order of the picklist', () => {
+    expect(whereOf('Multi__c', 'In', reference('vList'), texts('blue;Red', 'Green'))).toEqual(compare('Multi__c', 'in', [string('Red;Blue'), string('Green')]));
+  });
+
+  it('asks nothing of a long text when the list is empty', () => {
+    expect([whereOf('Long__c', 'In', reference('vList')), whereOf('Long__c', 'NotIn', reference('vList'), texts())]).toEqual([compare('Id', 'in', []), compare('Id', 'not in', [])]);
+  });
+
+  it('takes a single null for nothing in In and for every row in NotIn', () => {
+    expect([whereOf('Day__c', 'In', reference('vDay')), whereOf('Flag__c', 'NotIn', reference('vFlag'))]).toEqual([compare('Day__c', 'in', []), compare('Flag__c', 'not in', [])]);
+    expect(whereOf('Parent__c', 'NotIn', reference('vText'), {}, 'NOT 1')).toEqual(compare('Parent__c', 'in', []));
+  });
+});
+
+describe('a filter the org fails', () => {
+  const GENERIC = 'An unhandled fault has occurred in this flow';
+  const starting = (field: string, operator: string, value: string, given: Record<string, Value>, inTest = false) => {
+    const flows = fakeFlows([flow('Finds', inputs + get(field, operator, value, 'and').replace('<storeOutput', '<getFirstRecordOnly>true</getFirstRecordOnly><storeOutput') + startAt('Get'))], { runningTest: () => inTest }, [object]);
+    const interview = flows.runner.newInterview({} as never, 'Finds', mapValue(given))!;
+    return () => flows.runner.startInterview({} as never, interview);
+  };
+
+  it.each<[string, string, string, Record<string, Value>]>([
+    ['a text that is no Id beside one', 'Id', 'In', texts('abc', ID)],
+    ['a lookup and a text that is no Id', 'Parent__c', 'NotIn', texts('abc')],
+    ['a long text and a list', 'Long__c', 'In', texts(null)],
+  ])('faults on %s', (_, field, operator, given) => {
+    expect(starting(field, operator, reference('vList'), given)).toThrow(GENERIC);
+  });
+
+  it.each<[string, string, string, string, Record<string, Value>]>([
+    ['a search inside an Id', 'Id', 'Contains', 'vText', {}],
+    ['a search at the start of a multi-select', 'Multi__c', 'StartsWith', 'vText', {}],
+    ['a single date', 'Day__c', 'In', 'vDay', { vDay: dateValue(1) }],
+    ['a single checkbox', 'Flag__c', 'NotIn', 'vFlag', { vFlag: boolean(true) }],
+  ])('faults on %s', (_, field, operator, name, given) => {
+    expect(starting(field, operator, reference(name), given)).toThrow(GENERIC);
+  });
+
+  it('shows the query and the place in a test', () => {
+    const shown = "look up records: \nSELECT Id FROM Widget__c WHERE ((Id IN ('abc')))  LIMIT 1\n                                 ^\nERROR at Row:1:Column:34\ninvalid ID field: abc.";
+    expect(starting('Id', 'In', reference('vList'), texts('abc'), true)).toThrow(shown);
+  });
+
+  it('is a gap in a test when nobody recorded the text', () => {
+    expect(starting('Long__c', 'In', reference('vList'), texts('a'), true)).toThrow('flow Finds.Get: the fault of a record filter (a list on a long text) as a text');
+    expect(starting('Id', 'In', reference('vList'), texts('abc', ID), true)).toThrow('In that faults, with several values');
+  });
+
+  const triggered = (extra: string) => fakeFlows([flow('Finds', get('Id', 'Contains', literal('a'), 'and').replace('</recordLookups>', `<getFirstRecordOnly>true</getFirstRecordOnly>${extra}</recordLookups>`) + `<assignments><name>Note</name><assignmentItems><assignToReference>$Record.Tag__c</assignToReference><operator>Assign</operator><value>${reference('$Flow.FaultMessage')}</value></assignmentItems></assignments>` + recordStart('Get'))], {}, [object]);
+
+  it('fails the save of a record-triggered flow with a general text', () => {
+    const [failure] = triggered('').save([record(widget)]);
+    expect(failure!.errors[0]).toMatchObject({ code: 'CANNOT_EXECUTE_FLOW_TRIGGER', message: expect.stringContaining(`<b>${GENERIC}</b>`) });
+  });
+
+  it('takes the fault path of a record-triggered flow', () => {
+    expect(triggered(to('Note', 'faultConnector')).save([record(widget)])).toEqual([]);
+  });
+
+  it('is a gap for one of several records', () => {
+    expect(() => triggered('').save([record(widget), record(widget)])).toThrow('a record filter that faults for one of several records');
+  });
+});
+
+describe('a filter nobody recorded or that crashes the org', () => {
   it.each<[string, () => unknown, string]>([
-    ['a lookup field', () => whereOf('Parent__c', 'In', reference('vList'), texts(ID)), 'In on a field of the type reference'],
-    ['a null among numbers', () => whereOf('Score__c', 'In', reference('vNums'), numbers(null, '1')), 'In with a null among several numbers'],
+    ['a null among numbers', () => whereOf('Score__c', 'In', reference('vNums'), numbers(null, '1')), 'In with a null among several values'],
     ['a single value under NOT', () => whereOf('Tag__c', 'In', reference('vText'), {}, 'NOT 1'), 'In with a single value under NOT'],
-    ['a single value on a number', () => whereOf('Score__c', 'NotIn', literal('1')), 'NotIn with a single value on a field of the type double'],
+    ['a single value on a number', () => whereOf('Score__c', 'NotIn', '<numberValue>1</numberValue>'), 'NotIn with a single'],
+    ['a single Id on a lookup', () => whereOf('Parent__c', 'In', reference('vText'), { vText: string(ID) }), 'In with a single Id on a lookup'],
+    ['a single null on a lookup', () => whereOf('Parent__c', 'NotIn', reference('vText')), 'NotIn with a single value that is blank on a lookup'],
+    ['dates given to the flow', () => whereOf('Day__c', 'In', reference('vDays'), { vDays: listValue([dateValue(1)]) }), 'In with a collection of date values given to the flow'],
+    ['a search inside a multi-select', () => whereOf('Multi__c', 'Contains', literal('Red')), 'Contains on a field of the type multipicklist'],
+    ['a multi-select outside a list', () => whereOf('Multi__c', 'NotIn', reference('vList'), texts('Red')), 'NotIn with a value outside the list'],
+    ['a multi-select in a list with a blank', () => whereOf('Multi__c', 'In', reference('vList'), texts(null)), 'In with a blank'],
+    ['a percent', () => whereOf('Share__c', 'In', reference('vNums'), numbers('1')), 'In on a field of the type percent'],
     ['a number with decimals in a text', () => whereOf('Tag__c', 'Contains', '<numberValue>1.5</numberValue>'), 'Contains with a number that has decimals'],
     ['other white space at an end', () => whereOf('Tag__c', 'Contains', reference('vText'), { vText: string('a\r') }), 'Contains with a text that starts or ends in white space'],
     ['a field the object lacks', () => whereOf('Gone__c', 'In', reference('vList')), 'In on Gone__c, a field Widget__c does not have'],

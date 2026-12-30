@@ -2,7 +2,7 @@
 
 import { childText, type FlowDefinition, type XmlNode } from '@napex/schema';
 import { boolean, double, findField, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
-import { isChanged, joined, joinOf, OPERATORS } from '../resources/conditions.ts';
+import { isChanged, joined, joinOf, OPERATORS, type Operator } from '../resources/conditions.ts';
 import { flowFieldValue } from '../resources/references.ts';
 import type { EntryConditions } from './compiled.ts';
 import type { FlowHost } from './host.ts';
@@ -34,6 +34,7 @@ const LITERALS: Record<string, readonly string[]> = {
   EqualTo: ['stringValue', 'numberValue', 'booleanValue'],
   NotEqualTo: ['stringValue', 'numberValue', 'booleanValue'],
   Contains: ['stringValue'],
+  StartsWith: ['stringValue'],
   GreaterThan: ['numberValue'],
   GreaterThanOrEqualTo: ['numberValue'],
   LessThan: ['numberValue'],
@@ -41,6 +42,15 @@ const LITERALS: Record<string, readonly string[]> = {
   IsChanged: ['booleanValue'],
   IsNull: ['booleanValue'],
 };
+
+const startsWith: Operator = (l, r, gap) => {
+  if (l?.t !== 'String' || r?.t !== 'String' || !l.v || !r.v) throw gap(`on a ${l === null || l.t === 'String' ? 'blank' : l.t}`);
+  const starts = l.v.startsWith(r.v);
+  if (starts !== l.v.toLowerCase().startsWith(r.v.toLowerCase())) throw gap('on texts that differ in case');
+  return starts;
+};
+
+const ENTRY_OPERATORS: Record<string, Operator> = { ...OPERATORS, StartsWith: startsWith };
 
 function compileFilter(filter: XmlNode, n: number): Test | { gap: string } {
   const name = childText(filter, 'field') ?? '';
@@ -55,7 +65,7 @@ function compileFilter(filter: XmlNode, n: number): Test | { gap: string } {
     const read = (of: ApexObject) => flowFieldValue(sobjectOf(of)!, f);
     const now = read(record);
     if (operator === 'IsChanged') return isChanged(host, !!prior, now, () => read(prior!), (right as { v: boolean }).v);
-    return OPERATORS[operator]!(now, right, (detail) => new NotImplementedError(`${what}: condition ${n}, operator ${operator} ${detail}`, host.loc));
+    return ENTRY_OPERATORS[operator]!(now, right, (detail) => new NotImplementedError(`${what}: condition ${n}, operator ${operator} ${detail}`, host.loc));
   };
 }
 

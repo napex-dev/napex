@@ -35,7 +35,7 @@ export function declaredOutputs(frame: Frame): Map<string, Value> {
 
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
   if (v.dataType !== 'String') return value;
-  return v.isCollection && value !== null ? frame.host.textList(itemsOf(value).map(asString)) : asString(value);
+  return v.isCollection && value !== null ? frame.host.scalarList('String', itemsOf(value).map(asString)) : asString(value);
 }
 
 export function outputsOf(frame: Frame): Map<string, Value> {

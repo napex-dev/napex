@@ -63,13 +63,18 @@ describe('entry conditions', () => {
     expect(save(filtered('By_Name', 'EqualTo', literal('yes')))).toEqual(['By_Name', null]);
   });
 
+  it('start the flow for the rows whose text starts so', () => {
+    expect(save(filtered('By_Start', 'StartsWith', literal('ye')))).toEqual(['By_Start', null]);
+  });
+
   it('start the flow for the rows the formula admits', () => {
     const formula = before('By_Formula', undefined, '<filterFormula>{!$Record.Name} = "yes"</filterFormula>');
     expect(save(formula, { evaluateFormula: (f: { record: Parameters<typeof read>[0] }) => ({ t: 'Boolean', v: read(f.record, 'Name') === 'yes' }) })).toEqual(['By_Formula', null]);
   });
 
   it.each<[string, ReturnType<typeof before>, string]>([
-    ['a comparison not built', filtered('A', 'StartsWith', text), 'flow A, its entry conditions: condition 1, operator StartsWith'],
+    ['a comparison not built', filtered('A', 'EndsWith', text), 'flow A, its entry conditions: condition 1, operator EndsWith'],
+    ['StartsWith on texts that differ in case', filtered('A', 'StartsWith', literal('Y')), 'flow A, its entry conditions: condition 1, operator StartsWith on texts that differ in case'],
     ['an IsChanged whose value is text', filtered('B', 'IsChanged', literal('true')), 'flow B, its entry conditions: condition 1, operator IsChanged with a value of stringValue'],
     ['an IsNull whose value is a reference', filtered('C', 'IsNull', reference('vCopy')), 'flow C, its entry conditions: condition 1, operator IsNull with a value of elementReference'],
     ['GreaterThan on text', filtered('D', 'GreaterThan', '<numberValue>1</numberValue>'), 'flow D, its entry conditions: condition 1, operator GreaterThan on a String'],

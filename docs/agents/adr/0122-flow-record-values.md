@@ -15,7 +15,7 @@ Simplifying these to plain Apex value handling changes recorded outcomes.
 ## In the code
 
 - `packages/flow/src/running/compiled.ts`, `Frame.recordIsCopy`: Whether `$Record` is the flow's own copy of the stored record (an after-save flow): writes to it save nothing until an Update Records of `$Record`.
-- `packages/flow/src/elements/records/record-lookup.ts`, `queryOf.fields`: A record stored into a variable the flow named, with no queriedFields, holds its Id only: reading another field faults in the org (case dml/232, 233).
+- `packages/flow/src/elements/records/record-lookup.ts`, `requestOf.fields`: A record stored into a variable the flow named, with no queriedFields, holds its Id only: reading another field faults in the org (case dml/232, 233).
 - `packages/flow/src/running/record-run.ts`, `runRecordFlows.copy`: An after-save flow holds a copy of the stored record: its assignments to `$Record` are its own until an Update Records saves them (case dml/258). A flow for a delete may not write.
 - `packages/flow/src/elements/records/record-update-triggering.ts`, `compileTriggeringUpdate.run`: A before-save flow has no save of its own: the fields are set on the record about to be saved (case dml/255).
 - `packages/flow/src/elements/records/record-update-triggering.ts`, `compileTriggeringUpdate.run`: With no fields assigned the element saves `$Record` as the flow holds it: the writable fields of its copy, with the flow's own assignments to it (case dml/258).

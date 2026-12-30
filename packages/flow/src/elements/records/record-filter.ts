@@ -1,12 +1,13 @@
-// Flow runner: the `<filters>` of a record element (Get Records, Update Records) as the WHERE condition of a query, with the values read from the interview when it runs (cases dml/170, 171, 239, 1184-1189).
+// Flow runner: the `<filters>` of a record element (Get Records, Update Records) as the WHERE condition of a query, with the values read from the interview when it runs (cases dml/170, 171, 239, 1184-1211).
 
 import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
-import { findField, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
+import { findField, windowStart, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../../running/compiled.ts';
+import type { RefusedQuery } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import type { Join } from '../../resources/conditions.ts';
 import { compileValue } from '../../resources/references.ts';
-import { LIST_AND_TEXT_FILTERS, negatable, type Compared, type Source } from './list-and-text-filters.ts';
+import { LIST_AND_TEXT_FILTERS, asWritten, negatable, type Compared, type Refused, type Source } from './list-and-text-filters.ts';
 
 const OPERATORS: Record<string, QueryOp> = { EqualTo: '=', NotEqualTo: '!=', GreaterThan: '>', GreaterThanOrEqualTo: '>=', LessThan: '<', LessThanOrEqualTo: '<=' };
 
@@ -23,7 +24,8 @@ function sourceOf(b: Build, value: XmlNode | undefined): Source {
   if (given.name !== 'elementReference') return 'single';
   const variable = [...b.def.variables.values()].find((v) => v.name.toLowerCase() === given.text.toLowerCase());
   if (!variable) return 'unknown';
-  return variable.isCollection ? 'collection' : 'single';
+  if (!variable.isCollection) return 'single';
+  return variable.isInput ? 'input collection' : 'collection';
 }
 
 export function compileFilters(b: Build, el: FlowElement): Filter[] {
@@ -35,7 +37,7 @@ export function compileFilters(b: Build, el: FlowElement): Filter[] {
 
 export const filterLogicOf = (el: FlowElement): string => (childText(el.node, 'filterLogic') ?? 'and').trim();
 
-function comparedBy(fr: Frame, element: string, object: SObjectDescribe, f: Filter): Compared {
+function comparedBy(fr: Frame, element: string, object: SObjectDescribe, f: Filter): Compared | Refused {
   const value = f.read(fr);
   if (f.operator === 'IsNull') return negatable({ kind: 'compare', path: [f.field], op: value?.t === 'Boolean' && !value.v ? '!=' : '=', value: null });
   const op = OPERATORS[f.operator];
@@ -45,7 +47,7 @@ function comparedBy(fr: Frame, element: string, object: SObjectDescribe, f: Filt
   const gap = (detail: string) => flowGap(fr, element, `filter operator ${f.operator} ${detail}`);
   const field = findField(object, f.field);
   if (!field) throw gap(`on ${f.field}, a field ${object.name} does not have`);
-  return filter({ fr, field, value, source: f.source, gap });
+  return filter({ field, value, source: f.source, gap });
 }
 
 const joinedBy = (kind: 'and' | 'or', items: Compared[]): Compared => ({
@@ -53,14 +55,69 @@ const joinedBy = (kind: 'and' | 'or', items: Compared[]): Compared => ({
   unmet: () => ({ kind: kind === 'and' ? 'or' : 'and', items: items.map((c) => c.unmet()) }),
 });
 
-export function conditionOf(fr: Frame, element: string, object: SObjectDescribe, filters: Filter[], join: Join): QueryCondition | undefined {
-  const items = filters.map((f) => comparedBy(fr, element, object, f));
-  if (!items.length) return undefined;
-  if (typeof join === 'string') return joinedBy(join, items).met();
-  return join<Compared>({
+export interface Refusal {
+  problem: string;
+  recorded: boolean;
+  written(): { condition: string; at: number; fields: string[] };
+}
+
+export type Condition = { where?: QueryCondition } | { refusal: Refusal };
+
+function writtenBy(fr: Frame, element: string, f: Filter, compared: Compared | Refused): string {
+  if ('problem' in compared && compared.written) return compared.written();
+  const value = f.read(fr);
+  const gap = (detail: string) => flowGap(fr, element, `filter operator ${f.operator} ${detail}`);
+  if (f.operator === 'EqualTo' && value?.t === 'String' && value.v) return `${f.field} = '${asWritten(value.v, gap)}'`;
+  if (f.operator === 'IsNull' && value?.t === 'Boolean' && !value.v) return ` NOT (${f.field} = NULL )`;
+  throw gap('beside a filter that faults');
+}
+
+function refusalOf(fr: Frame, element: string, filters: Filter[], compared: (Compared | Refused)[], join: Join): Refusal | undefined {
+  const refused = compared.find((c) => 'problem' in c);
+  if (!refused) return undefined;
+  const written = () => {
+    if (join !== 'and' || compared.length > 2 || compared.filter((c) => 'problem' in c).length > 1) throw flowGap(fr, element, 'the fault of a record filter beside others, but for one joined by AND');
+    const texts = compared.map((c, i) => writtenBy(fr, element, filters[i]!, c));
+    const before = compared.indexOf(refused) ? `(${texts[0]}) AND (` : '';
+    const inner = texts.length === 1 ? texts[0]! : texts.map((text) => `(${text})`).join(' AND ');
+    const at = '(('.length + (before.length || (texts.length > 1 ? 1 : 0));
+    return { condition: `((${inner}))`, at, fields: filters.map((f) => f.field) };
+  };
+  return { problem: refused.problem, recorded: !!refused.written, written };
+}
+
+export function conditionOf(fr: Frame, element: string, object: SObjectDescribe, filters: Filter[], join: Join): Condition {
+  const compared = filters.map((f) => comparedBy(fr, element, object, f));
+  const refusal = refusalOf(fr, element, filters, compared, join);
+  if (refusal) return { refusal };
+  const items = compared.filter((c): c is Compared => !('problem' in c));
+  if (!items.length) return {};
+  if (typeof join === 'string') return { where: joinedBy(join, items).met() };
+  const met = join<Compared>({
     item: (i) => items[i]!,
     not: (c) => ({ met: c.unmet, unmet: c.met }),
     and: (a, b) => joinedBy('and', [a, b]),
     or: (a, b) => joinedBy('or', [a, b]),
   }).met();
+  return { where: met };
+}
+
+export interface WrittenQuery {
+  doing: RefusedQuery['doing'];
+  object: string;
+  selected(): string[];
+  tail(): { text: string; ends: boolean };
+}
+
+export function refusedQuery(fr: Frame, element: string, refusal: Refusal, { doing, object, selected, tail }: WrittenQuery): RefusedQuery {
+  const written = () => {
+    const { condition, at, fields } = refusal.written();
+    const listed = selected();
+    const select = `SELECT ${[...new Set(['Id', ...listed, ...fields])].join(', ')}`;
+    const lead = `${select} FROM ${object} WHERE `;
+    const { text, ends } = tail();
+    if (listed.length && windowStart(lead, lead.length + at) < select.length) throw flowGap(fr, element, 'the fault of a record filter that shows the fields of the query');
+    return { text: `${lead}${condition}  ${text}`, at: lead.length + at, ends };
+  };
+  return { doing, recorded: refusal.recorded, problem: refusal.problem, written };
 }

@@ -1,7 +1,7 @@
 // Order of execution: the one save entry. A caller passes the verb, the rows, all or none and the options; the module runs the standard plan on them and returns each row's result as plain data (docs/explanation/design/saves.md).
 
 import type { SaveHost } from '../save-host.ts';
-import { ApexException, NotImplementedError, datetimeValue, nowMs, type ApexObject } from '@napex/apex-model';
+import { ApexException, NotImplementedError, datetimeValue, nowMs, valuesOf, type ApexObject } from '@napex/apex-model';
 import { undoPoint } from '../../records/index.ts';
 import { saveAttempts } from './attempts.ts';
 import { planFor } from './choose-plan.ts';
@@ -24,7 +24,7 @@ function writesOneTwice(rows: readonly ApexObject[]): boolean {
   return rows.some((r) => {
     const id = idOf(r);
     if (id === null) return false;
-    const values = JSON.stringify([...sobject(r).fields.values()].map((slot) => [slot.name, slot.value]), (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
+    const values = valuesOf(r);
     const before = written.get(id);
     written.set(id, values);
     return before !== undefined && before !== values;

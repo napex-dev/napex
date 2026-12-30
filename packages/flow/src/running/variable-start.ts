@@ -41,7 +41,7 @@ function savedRecord({ flow, record }: Frame): ApexObject | undefined {
   return saves ? record : undefined;
 }
 
-const isNumber = (v: FlowVariable): boolean => !v.isCollection && (v.dataType === 'Number' || v.dataType === 'Currency');
+export const isNumber = (v: FlowVariable): boolean => !v.isCollection && (v.dataType === 'Number' || v.dataType === 'Currency');
 
 export const isDate = (v: FlowVariable): boolean => !v.isCollection && v.dataType === 'Date';
 

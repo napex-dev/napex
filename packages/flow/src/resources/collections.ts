@@ -11,3 +11,5 @@ export function recordsIn(v: Value): ApexObject[] {
 export function itemsOf(v: Value): Value[] {
   return v?.t === 'Ref' ? ((v.v.native as { items?: Value[] } | undefined)?.items ?? []) : [];
 }
+
+export const isCollection = (v: Value): boolean => v?.t === 'Ref' && Array.isArray((v.v.native as { items?: Value[] } | undefined)?.items);

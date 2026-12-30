@@ -63,13 +63,23 @@ describe('entry conditions', () => {
     expect(save(filtered('By_Name', 'EqualTo', literal('yes')))).toEqual(['By_Name', null]);
   });
 
+  it.each([
+    ['StartsWith', 'YE', [true, false]],
+    ['EndsWith', 'O', [false, true]],
+    ['In', 'yes', [false, false]],
+    ['NotIn', 'yes', [true, true]],
+  ])('start the flow for the rows %s %s admits', (operator, value, admitted) => {
+    expect(save(filtered('By_Text', operator, literal(value))).map((tag) => tag !== null)).toEqual(admitted);
+  });
+
   it('start the flow for the rows the formula admits', () => {
     const formula = before('By_Formula', undefined, '<filterFormula>{!$Record.Name} = "yes"</filterFormula>');
     expect(save(formula, { evaluateFormula: (f: { record: Parameters<typeof read>[0] }) => ({ t: 'Boolean', v: read(f.record, 'Name') === 'yes' }) })).toEqual(['By_Formula', null]);
   });
 
   it.each<[string, ReturnType<typeof before>, string]>([
-    ['a comparison not built', filtered('A', 'StartsWith', text), 'flow A, its entry conditions: condition 1, operator StartsWith'],
+    ['a comparison not built', filtered('A', 'IsEmpty', yes), 'flow A, its entry conditions: condition 1, operator IsEmpty'],
+    ['an In on a field that is no text or picklist', filtered('I', 'In', text, '', 'Id'), 'flow I, its entry conditions: condition 1, operator In on a field of the type id'],
     ['an IsChanged whose value is text', filtered('B', 'IsChanged', literal('true')), 'flow B, its entry conditions: condition 1, operator IsChanged with a value of stringValue'],
     ['an IsNull whose value is a reference', filtered('C', 'IsNull', reference('vCopy')), 'flow C, its entry conditions: condition 1, operator IsNull with a value of elementReference'],
     ['GreaterThan on text', filtered('D', 'GreaterThan', '<numberValue>1</numberValue>'), 'flow D, its entry conditions: condition 1, operator GreaterThan on a String'],

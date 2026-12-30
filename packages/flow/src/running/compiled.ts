@@ -13,6 +13,7 @@ export interface Frame {
   recordWritable: boolean;
   recordIsCopy: boolean;
   onEvent?: true;
+  givenNumbers?: ReadonlyMap<number, { held: Value; written: string }>;
   faultMessage?: string;
   customErrors?: Map<string, RecordFlowError>;
 }

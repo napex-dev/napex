@@ -11,8 +11,10 @@
 1. **See what is known**: `npm run -s flow-hunt -- compare <ticket>` groups the differences by cause. `show <ticket> <question>` prints one question whole.
 2. **Write what is missing** in `packages/conformance/src/flow-hunt/questions/`, one file for each subject, on the model of `loops.ts`. `ask` names a flow, its parts and its runs; `on` makes it one that a save starts, gated on a field value that holds the flow's own name; `child` is a flow another one calls; `needs` names Apex classes and metadata. List every combination with loops: each value, null, empty, the wrong type, caught and not. One question to a flow, because one error hides the next.
 3. **Ask**: `npm run -s flow-hunt -- ask <ticket>`, as a background command. It asks only what no org has answered, and an answer is kept from the moment it arrives. `the org refuses` under the table is either an answer, such as an operator a type does not take, or a malformed question: fix the malformed ones and ask again.
-4. **Build** the rule for the largest group, and compare again: it needs no org and takes seconds.
-5. **Keep**: `npm run -s flow-hunt -- keep <ticket>` writes the answers to `packages/conformance/flow-answers/`, with the questions still open. The tests hold Napex to both. After a fix, `npm run -s flow-hunt -- settle` takes off what got better, in every ticket, and names what got worse.
+4. **State the rule** in one to five sentences that explain every answer of the ticket, those that already match and the refusals too. `show` gives the answers whole. An answer it does not explain is a question you have not asked: back to step 2.
+5. **Build** that rule, not its cases, and compare again: it needs no org and takes seconds. A condition that names one value or one question of the hunt is a case.
+6. **Prove it** on questions nobody has seen: when the build is done, add runs and flows with other values, types, fields and objects, `ask`, and read the first score before you change any code. A new difference means the rule was too narrow: restate it, build, and prove it again with other new questions.
+7. **Keep**: `npm run -s flow-hunt -- keep <ticket>` writes the answers to `packages/conformance/flow-answers/`, with the questions still open. The tests hold Napex to both. After a fix, `npm run -s flow-hunt -- settle` takes off what got better, in every ticket, and names what got worse.
 
 An answer in `flow-answers/` is never edited by hand. A run that was stopped leaves flows in the pool: `npm run -s flow-hunt -- clean`.
 

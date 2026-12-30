@@ -4,11 +4,16 @@ import { ORGANIZATION_ID } from '../../records/index.ts';
 import type { SaveHost } from '../save-host.ts';
 import type { Body } from './email-activity.ts';
 
-const HIDDEN = /<style\b[^<>]*>[\s\S]*?<\/style>/gi;
+const HIDDEN = /(<style(?: [^<>]*)?>)[^<]*<\/style>/g;
 const LINE_BREAK = /<br>/gi;
 const DOCUMENT = /^\s*<(!doctype|html)\b/i;
 const MARKUP = /<[^<>]*>/g;
-const UNRECORDED = /<script\b|<br\s+>|<html\b[^<>]*\sxmlns\s*=|<[A-Za-z][^<>]*=\s*(?:"[^"]*[<>][^"]*"|'[^']*[<>][^']*')/i;
+const COMMENTED_TAG = /<!--(?= ?<)|(?<=> ?)-->/g;
+const ELEMENT = 'a|abbr|b|big|blockquote|body|center|code|div|em|font|h[123]|head|html|i|label|li|ol|p|s|small|span|strike|strong|style|sub|sup|table|tbody|td|tfoot|th|thead|title|tr|u|ul|DIV|P|STRONG|Span|TABLE|TD|TR';
+const EMPTY_ELEMENT = 'br|BR|hr|img|meta';
+const ATTRIBUTE = ` (?:align|alt|bgcolor|border|cellpadding|cellspacing|charset|class|color|colspan|content|face|href|http-equiv|id|lang|locked|name|role|size|src|style|target|title|type|valign|width)=(?:"[^"<>]*"|'[^'<>]*')`;
+const CONDITIONAL = '!--\\[if !?mso\\]|!\\[if !mso\\]|!\\[endif\\](?:--)?';
+const RECORDED = new RegExp(`^<(?:/(?:${ELEMENT})|(?:${ELEMENT})(?:${ATTRIBUTE})*|(?:${EMPTY_ELEMENT})(?:${ATTRIBUTE})*(?: ?/)?|!(?:DOCTYPE|doctype) html|!--(?:[^<>]*--)?|${CONDITIONAL}| [^<>]* )>$`);
 const ENTITY = /&(#x[0-9A-Fa-f]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);/g;
 const NAMED = new Map(Object.entries({ amp: '&', lt: '<', gt: '>', quot: '"', nbsp: '\u00a0', copy: '©', reg: '®', euro: '€', ndash: '–', mdash: '—', hellip: '…', lsquo: '‘', rsquo: '’', aelig: 'æ', oslash: 'ø', aring: 'å', apos: '&apos;' }));
 
@@ -23,8 +28,14 @@ function decoded(name: string): string | undefined {
 
 export const asSaved = (html: string): string => (DOCUMENT.test(html) ? html.replace(LINE_BREAK, '<br />') : html);
 
+function isRecorded(html: string): boolean {
+  const shown = html.replace(HIDDEN, '$1</style>');
+  if (/<style[^<>]*>(?!<\/style>)/.test(shown)) return false;
+  return (shown.match(MARKUP) ?? []).every((form) => RECORDED.test(form)) && !/[<>]/.test(shown.replace(COMMENTED_TAG, '').replace(MARKUP, ''));
+}
+
 export function textOfHtml(html: string): Body {
-  if (UNRECORDED.test(html)) return unreadText;
+  if (!isRecorded(html)) return unreadText;
   const stripped = html
     .replace(HIDDEN, '\n')
     .replace(LINE_BREAK, '\n')

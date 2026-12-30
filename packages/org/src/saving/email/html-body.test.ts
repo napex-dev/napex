@@ -25,6 +25,14 @@ describe('textOfHtml', () => {
     expect(textOfHtml('&quot;&#39;&#x41; &amp;quot; &apos; &copy;')).toBe('"\'A &quot; &apos; ©');
   });
 
+  it('leaves unread the text of markup no recording shows', () => {
+    const comments = ['a<!-- x > y -->b', 'a<!-- note <p>x</p> -->', 'a<![CDATA[x>y]]>', '<!--[if gte mso 9]>x<![endif]-->', '<!DOCTYPE svg>a', '<?xml version="1.0"?>a'];
+    const tags = ['<noscript>a</noscript>', '<video>a</video>', '<EM>a</EM>', 'a</br>b', 'a<span/>b', '<p data-x="1">a</p>', '<p CLASS="c">a</p>', '<p hidden>a</p>', '<p class=c>a</p>', '<p  class="c">a</p>'];
+    for (const html of [...comments, ...tags, 'a<b', 'a > b', 'a <= b >= c', '<style><p></style>a']) {
+      expect(textOfHtml(html), html).toHaveProperty('unread');
+    }
+  });
+
   it('leaves unread the text of HTML forms no recording shows', () => {
     for (const html of ['<script>a</script>', '<html xmlns="x">a</html>', 'a<br >b', '<span title="x > y">a</span>', '&frac12;', '&#150;', '\ta']) {
       expect(textOfHtml(html), html).toHaveProperty('unread');

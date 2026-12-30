@@ -1,23 +1,7 @@
 {
   "open": {
-    "create_list/empty": "gap",
-    "create_list/nothing": "gap",
-    "create_one/nothing": "gap",
-    "create_list_caught/empty": "gap",
-    "create_list_caught/nothing": "gap",
-    "create_one_caught/nothing": "gap",
-    "delete_list/empty": "gap",
-    "delete_list/nothing": "gap",
-    "delete_one/nothing": "gap",
-    "delete_list_caught/empty": "gap",
-    "delete_list_caught/nothing": "gap",
-    "delete_one_caught/nothing": "gap",
     "create_emptied_contacts/two": "gap",
-    "create_found_none/run": "gap",
-    "create_saved/twoTwice": "gap",
     "delete_emptied_contacts/two": "gap",
-    "delete_found_none/run": "gap",
-    "delete_saved/twoTwice": "gap",
     "update_emptied_contacts/two": "gap"
   },
   "answers": {
@@ -215,6 +199,91 @@
       "key": "6b46430a7def7783",
       "asked": "2026-12-30T20:27:49.428Z",
       "said": "dml 2, rows 3"
+    },
+    "Prove_create_both/nothing": {
+      "key": "806ad1411f8e105d",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "vOut = after\nvMsg = null\nvRows = null\nvOne = null\nlimits: queries 0, query rows 0, dml 2, dml rows 2"
+    },
+    "Prove_create_both/emptyList": {
+      "key": "e7123db9bf68fdfd",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "vOut = after\nvMsg = null\nvRows = []\nvOne = null\nlimits: queries 0, query rows 0, dml 2, dml rows 2"
+    },
+    "Prove_delete_both_caught/nothing": {
+      "key": "b588e7af045d46eb",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "vOut = after\nvMsg = No records in Salesforce match your delete criteria.\nvRows = null\nvOne = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_delete_both_caught/emptyList": {
+      "key": "ffa3c523e5bcde18",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "vOut = after\nvMsg = No records in Salesforce match your delete criteria.\nvRows = []\nvOne = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_create_in_loop/three": {
+      "key": "68102a4da0b78288",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "vOut = after\nlimits: queries 0, query rows 0, dml 3, dml rows 3"
+    },
+    "Prove_create_unfound/run": {
+      "key": "b95f57fab1a620e2",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "vOut = after\nlimits: queries 1, query rows 0, dml 1, dml rows 1"
+    },
+    "Prove_delete_unfound/run": {
+      "key": "c79f03594690adf1",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_create_mixed/oneOfThree": {
+      "key": "f4ec0c1e039e59eb",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\nsaved\ndml 2, rows 7\nfull | null\nfull | null"
+    },
+    "Prove_create_mixed/twoOfThree": {
+      "key": "b10290689f8a6843",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\nsaved\ndml 2, rows 8\nfull one | null\nfull one | null\nfull two | null\nfull two | null"
+    },
+    "Prove_delete_mixed/oneOfTwo": {
+      "key": "ad376737112b034a",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "CANNOT_EXECUTE_FLOW_TRIGGER We can't save this record because the “Hq 193 Prove delete mixed” process failed. Give your Salesforce admin these details. No records in Salesforce match your delete criteria.\nCANNOT_EXECUTE_FLOW_TRIGGER We can't save this record because the “Hq 193 Prove delete mixed” process failed. Give your Salesforce admin these details. No records in Salesforce match your delete criteria.\ndml 1, rows 2\nfull | null"
+    },
+    "Prove_delete_mixed/noneOfTwo": {
+      "key": "c145c116fe24edb3",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "CANNOT_EXECUTE_FLOW_TRIGGER We can't save this record because the “Hq 193 Prove delete mixed” process failed. Give your Salesforce admin these details. No records in Salesforce match your delete criteria.\nCANNOT_EXECUTE_FLOW_TRIGGER We can't save this record because the “Hq 193 Prove delete mixed” process failed. Give your Salesforce admin these details. No records in Salesforce match your delete criteria.\ndml 1, rows 2"
+    },
+    "Prove_delete_mixed/both": {
+      "key": "7671456d08277272",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\ndml 2, rows 4"
+    },
+    "Prove_create_mixed_caught/oneOfThree": {
+      "key": "6487d0989ecef06a",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\nsaved\ndml 2, rows 7\nfull | null\nfull | null"
+    },
+    "Prove_create_mixed_caught/twoOfThree": {
+      "key": "4ce82332f0a685df",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\nsaved\ndml 2, rows 8\nfull one | null\nfull one | null\nfull two | null\nfull two | null"
+    },
+    "Prove_delete_mixed_caught/oneOfTwo": {
+      "key": "c4c802838f61dece",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\ndml 2, rows 4\ncaught | No records in Salesforce match your delete criteria.\ncaught | No records in Salesforce match your delete criteria.\nfull | null"
+    },
+    "Prove_delete_mixed_caught/noneOfTwo": {
+      "key": "76e220c79fae1ba9",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\ndml 2, rows 4\ncaught | No records in Salesforce match your delete criteria.\ncaught | No records in Salesforce match your delete criteria."
+    },
+    "Prove_delete_mixed_caught/both": {
+      "key": "03725e73f13cfaf4",
+      "asked": "2026-12-30T21:29:41.843Z",
+      "said": "saved\nsaved\ndml 2, rows 4"
     }
   }
 }

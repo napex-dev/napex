@@ -1,4 +1,4 @@
-// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement (cases dml/170, 171). The records of a variable are inserted as copies, so only the variable the element names holds their Ids (flow questions of #251).
+// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement, where one that holds no record counts as one row (cases dml/170, 171, flow questions of #193). The records of a variable are inserted as copies, so only the variable the element names holds their Ids (flow questions of #251).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
@@ -35,6 +35,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const batch = dmlBatch('insert', (settled) => {
     for (const { frame, request, fault } of settled) {
       const [row] = request;
+      if (!row) continue;
       if (fault && onFault && request.length > 1) throw flowGap(frame, el.name, 'Create Records of a list the org refuses, with a fault path');
       if (holder !== undefined && !fault && holdsRecord(frame.slots[holder]!)) frame.slots[holder] = ref(row!);
       if (store !== undefined) frame.slots[store] = fault ? NOT_CREATED : idOf(row!);
@@ -48,10 +49,8 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
         const given = readInput(fr);
         let rows = recordsIn(given);
         if (!rows.length) {
-          const items = itemsOf(given);
-          if (!items.length || items.some((item) => item !== null) || fr.record) throw flowGap(fr, el.name, 'Create Records of no record');
-          fr.host.countDml(1);
-          return next();
+          if (fr.onEvent || (fr.record && itemsOf(given).length)) throw flowGap(fr, el.name, 'Create Records of no record');
+          return { batch, request: rows, then: next(), ...faultPath(onFault) };
         }
         if (stored) rows = rows.map(withCopy);
         else if (holder !== undefined && holdsRecord(given)) rows = recordsIn(copyToCollect(given));

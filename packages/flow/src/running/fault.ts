@@ -30,6 +30,10 @@ const beforeSaving = (statement: Statement, problem: string, message: string): F
 
 export const missingIdFault = (statement: Statement): Fault => beforeSaving(statement, NO_ID, NO_ID);
 
+const NO_RECORDS = 'No records in Salesforce match your delete criteria.';
+
+export const noRecordsFault = (): Fault => ({ code: 'NO_RECORDS_TO_DELETE', message: NO_RECORDS, unhandled: NO_RECORDS, hidesCode: true });
+
 export const repeatedIdFault = (): Fault => beforeSaving('update', REPEATED_ID, REPEATED_ID);
 
 function idOf(statement: Statement, code: string, row: ApexObject): string {

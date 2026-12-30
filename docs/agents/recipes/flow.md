@@ -6,17 +6,17 @@
 
 ## Ask in bulk
 
-`npm run -s flow-hunt` asks the orgs of the pool hundreds of questions at once, runs the same questions through Napex and shows where the two differ. A question is one small flow and one piece of Apex that runs it. The org keeps nothing.
+`npm run -s flow-hunt` asks the pool's orgs hundreds of questions at once and compares their answers with Napex's; run it bare for its commands. A question is one small flow and one piece of Apex that runs it. You **hunt for the rule**: the differences lead to it, and the answers prove it.
 
-1. **See what is known**: `npm run -s flow-hunt -- compare <ticket>` groups the differences by cause. `show <ticket> <question>` prints one question whole.
-2. **Write what is missing** in `packages/conformance/src/flow-hunt/questions/`, one file for each subject, on the model of `loops.ts`. `ask` names a flow, its parts and its runs; `on` makes it one that a save starts, gated on a field value that holds the flow's own name; `child` is a flow another one calls; `needs` names Apex classes and metadata. List every combination with loops: each value, null, empty, the wrong type, caught and not. One question to a flow, because one error hides the next.
-3. **Ask**: `npm run -s flow-hunt -- ask <ticket>`, as a background command. It asks only what no org has answered, and an answer is kept from the moment it arrives. `the org refuses` under the table is either an answer, such as an operator a type does not take, or a malformed question: fix the malformed ones and ask again.
-4. **State the rule** in one to five sentences that explain every answer of the ticket, those that already match and the refusals too. `show` gives the answers whole. An answer it does not explain is a question you have not asked: back to step 2.
-5. **Build** that rule, not its cases, and compare again: it needs no org and takes seconds. A condition that names one value or one question of the hunt is a case.
-6. **Prove it** on questions nobody has seen: when the build is done, add runs and flows with other values, types, fields and objects, `ask`, and read the first score before you change any code. A new difference means the rule was too narrow: restate it, build, and prove it again with other new questions.
-7. **Keep**: `npm run -s flow-hunt -- keep <ticket>` writes the answers to `packages/conformance/flow-answers/`, with the questions still open. The tests hold Napex to both. After a fix, `npm run -s flow-hunt -- settle` takes off what got better, in every ticket, and names what got worse.
+1. **Compare** the ticket to see what is known. Done when you know which lines under "Done when" of the issue have no question yet.
+2. **Write the missing questions** in `packages/conformance/src/flow-hunt/questions/`, one file for each subject, on the model of `loops.ts`. The helpers are in `ask.ts` beside it. Fill every combination with loops: each value, null, empty, the wrong type, caught and not. One question to a flow, because one error hides the next. A flow that a save starts is gated on a field value that holds its own name, so that it starts for no other question. Done when each input of the rule is a loop.
+3. **Ask**, as a background command. A refusal is an answer when the org refuses the thing you asked about, and a malformed question when it refuses anything else. Done when nothing is unasked or malformed.
+4. **State the rule** in one to five sentences. Done when it explains every answer: the differences, the matches and the refusals. An answer it leaves out is an input you have not mapped: back to step 2.
+5. **Build the rule.** Its conditions speak of types, operators and states; one that names a value of the questions is a case. Compare after each change, which needs no org. Done when each difference left has a named cause.
+6. **Prove it on held-out questions**, written after the build with values, types, fields and objects the ticket has not used. The first score is the honest one. A wrong answer means the rule was too narrow: back to step 4, then prove it on other held-out questions. Done when a first score has no wrong answer and each Gap in it is named.
+7. **Keep** the ticket's answers, then **settle** the others. Done when `settle` names nothing that got worse.
 
-An answer in `flow-answers/` is never edited by hand. A run that was stopped leaves flows in the pool: `npm run -s flow-hunt -- clean`.
+`packages/conformance/flow-answers/` holds the recordings, and changes only through `keep` and `settle`.
 
 ## Write a flow
 

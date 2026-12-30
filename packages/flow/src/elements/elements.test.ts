@@ -95,6 +95,13 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const flows = fakeFlows([flow('Remove', `${get('Delete')}${remove}${startAt('Get')}`)], found([record(widget, { Id: 'w1', Name: 'gone' })]));
     flows.invoke();
     expect(flows.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Name'))])).toEqual([['delete', ['gone']]]);
+
+    const own = triggering(`<recordDeletes><name>Delete</name><inputReference>$Record</inputReference></recordDeletes>`, 'Delete');
+    const after = fakeFlows([own]);
+    after.save([record(widget, { Id: 'w1' }), record(widget, { Id: 'w2' })]);
+    expect(after.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Id'))])).toEqual([['delete', ['w1', 'w2']]]);
+    const refused = fakeFlows([own], { save: () => [{ index: 0, code: 'CODE', message: 'no' }] });
+    expect(refused.save([record(widget, { Id: 'w1' }), record(widget, { Id: 'w2' })]).map((f) => [f.row, f.errors[0]!.code])).toEqual([[0, 'CODE']]);
   },
 
   recordLookups() {

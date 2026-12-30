@@ -142,6 +142,13 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const calls = `<subflows><name>Call</name><flowName>Child</flowName><inputAssignments><name>vIn</name><value>${reference('vNote')}</value></inputAssignments><outputAssignments><assignToReference>vOut</assignToReference><name>vOut</name></outputAssignments></subflows>`;
     const outer = flow('Outer', `${variable('vNote', 'String', 'input')}${out}${calls}${startAt('Call')}`);
     expect(fakeFlows([outer, child]).invoke({ vNote: string('hi') })).toEqual({ vOut: 'hi' });
+
+    const own = calls.replace(/<outputAssignments>.*<\/outputAssignments>/, `<storeOutputAutomatically>true</storeOutputAutomatically>${to('Put')}`);
+    const reads = flow('Reads', `${variable('vNote', 'String', 'input')}${out}${own}${assign('Put', 'vOut', reference('Call.vOut'))}${startAt('Call')}`);
+    expect([fakeFlows([reads, child]).invoke({ vNote: string('own') }), fakeFlows([reads, child]).invoke()]).toEqual([{ vOut: 'own' }, { vOut: null }]);
+    const amount = flow('Amount', `${variable('oSum', 'Currency', 'output').replace('</variables>', `<value><numberValue>5</numberValue></value></variables>`)}`);
+    const shows = flow('Shows', `${out}<subflows><name>Call</name><flowName>Amount</flowName><storeOutputAutomatically>true</storeOutputAutomatically>${to('Put')}</subflows><textTemplates><name>T</name><text>{!Call.oSum}</text></textTemplates>${assign('Put', 'vOut', reference('T'))}${startAt('Call')}`);
+    expect(() => fakeFlows([shows, amount]).invoke()).toThrow('flow Shows.Put: oSum, a Currency, in a text template');
   },
 };
 

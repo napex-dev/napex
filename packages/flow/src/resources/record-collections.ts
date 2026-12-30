@@ -4,6 +4,7 @@ import { childText, type XmlNode } from '@napex/schema';
 import { decimal, Decimal, sobjectOf, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
+import { automaticOutput } from './automatic-output.ts';
 import { copyToCollect, isCollection, itemsOf } from './collections.ts';
 import { doubleForm } from './number-scale.ts';
 import { compileRead, compileWrite } from './references.ts';
@@ -68,9 +69,15 @@ export function compileCount(b: Build, element: string, target: string, value: R
   };
 }
 
+function holdsRecords(b: Build, reference: string): boolean {
+  if (recordCollection(b, reference)) return true;
+  const stored = automaticOutput(b, reference)?.variable;
+  return !!stored?.isCollection && !!stored.objectType;
+}
+
 export function emptyWhenUnset(b: Build, target: string, value: Read, node: XmlNode | undefined): Read {
   const object = recordCollection(b, target);
   const from = node?.children[0];
-  if (!object || from?.name !== 'elementReference' || !recordCollection(b, from.text)) return value;
+  if (!object || from?.name !== 'elementReference' || !holdsRecords(b, from.text)) return value;
   return (fr) => value(fr) ?? fr.host.typedList(object, []);
 }

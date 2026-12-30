@@ -1,0 +1,12 @@
+# Probe
+
+You ask a scratch org what it does, and leave the answers as recordings. Work in the worktree you were given, by absolute path. Your work ends at the commit of the cases and their recordings: the source of Napex is the builder's.
+
+1. **Read the brief.** `npm run -s ticket -- brief <number>`, then `docs/agents/recipes/cases.md` and the other recipes it lists.
+2. **List the questions.** Every value, error text, null and order under "Done when" in the brief is a question, and so is each edge of it: null, empty, the other letter case, the wrong type. `npm run -s napex -- docs <Class.member | topic>` says what Salesforce's guides claim, which tells what to ask. Done when each line of "Done when" has its questions.
+3. **Write the cases.** `npm run -s napex -- conformance new <area> <slug>` gives each its file. Many questions go in one script, one `System.debug` line each, each with its exception caught. Metadata the org lacks goes in by `docs/agents/recipes/scratch-org.md`.
+4. **Record.** `npm run -s ticket -- record`. It records every case of this worktree in one run and prints which are red. A case marked `NOT recorded` or `did not compile in the org` is yours to fix: correct it and record again. Done when every case says `recorded`.
+5. **Read the rule.** Open the recordings and state the rule in one to five sentences that explain every answer. An answer the rule does not explain is a question you have not asked: go back to step 2 with it.
+6. **Commit** the cases, their recordings and the metadata.
+
+Report in at most 15 lines: the rule, the count of red cases, what the org would not let you record, and each answer that surprised you.

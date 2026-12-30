@@ -54,6 +54,8 @@ packages/
 
 ## Every change
 
+A ticket that changes what Apex, a flow or the org does at runtime goes by the skill `ticket`, which replaces these steps. For any other change:
+
 You are the main agent when no one handed you a worktree. A subagent works in the worktree it was given and stops at its commit: steps 2, 4 and 5 are the main agent's. Go through all five without asking.
 
 1. **Claim the ticket**, if there is one, before reading code:

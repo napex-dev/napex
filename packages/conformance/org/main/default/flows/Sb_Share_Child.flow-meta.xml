@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<apiVersion>62.0</apiVersion>
+<assignments><name>Rec_Set</name><label>Rec_Set</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>vRec.Site</assignToReference><operator>Assign</operator><value><stringValue>child</stringValue></value></assignmentItems></assignments>
+<assignments><name>Item_Set</name><label>Item_Set</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>Each.Site</assignToReference><operator>Assign</operator><value><stringValue>child</stringValue></value></assignmentItems><connector><targetReference>Each</targetReference></connector></assignments>
+<assignments><name>List_Add</name><label>List_Add</label><locationX>0</locationX><locationY>0</locationY><assignmentItems><assignToReference>vList</assignToReference><operator>Add</operator><value><elementReference>vRec</elementReference></value></assignmentItems></assignments>
+<loops><name>Each</name><label>Each</label><locationX>0</locationX><locationY>0</locationY><collectionReference>vList</collectionReference><iterationOrder>Asc</iterationOrder><nextValueConnector><targetReference>Item_Set</targetReference></nextValueConnector><noMoreValuesConnector><targetReference>List_Add</targetReference></noMoreValuesConnector></loops>
+<decisions><name>Which</name><label>Which</label><locationX>0</locationX><locationY>0</locationY><defaultConnectorLabel>Other</defaultConnectorLabel><rules><name>R_sub_rec</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>sub_rec</stringValue></rightValue></conditions><connector><targetReference>Rec_Set</targetReference></connector><label>sub_rec</label></rules><rules><name>R_sub_list</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vMode</leftValueReference><operator>EqualTo</operator><rightValue><stringValue>sub_list</stringValue></rightValue></conditions><connector><targetReference>Each</targetReference></connector><label>sub_list</label></rules></decisions>
+<interviewLabel>Sb Share Child</interviewLabel>
+<label>Sb Share Child</label>
+<processType>AutoLaunchedFlow</processType>
+<start><locationX>0</locationX><locationY>0</locationY><connector><targetReference>Which</targetReference></connector></start>
+<status>Active</status>
+<variables><name>vMode</name><dataType>String</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+<variables><name>vRec</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput><objectType>Account</objectType></variables>
+<variables><name>vList</name><dataType>SObject</dataType><isCollection>true</isCollection><isInput>true</isInput><isOutput>false</isOutput><objectType>Account</objectType></variables>
+</Flow>

@@ -1,0 +1,663 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1 add_money 10 3 -> 13 s0 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2 add_money null 3 -> 3.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3 add_money null 3 -> 3.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4 add_money 10 null -> 10.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5 add_money null null -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 0.5 -> 0.5 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 0.005 -> 0.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 0.015 -> 0.02 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 0.025 -> 0.03 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 -0.005 -> -0.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 0.0049999999 -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_money 0 -0.015 -> -0.02 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7 add_money 1.23456789 0 -> 1.23 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8 add_money 1.23456789 null -> 1.23 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9 add_money 99999999.99 0.01 -> 100000000.00 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10 add_money_cur 10 1.255 -> 11.26 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11 add_money_twice 0 0.004 -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12 add_money_twice 0 0.005 -> 0.02 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13 add_money_lit 1 null -> 1.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1 add_rev 10 3 -> 13 s0 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2 add_rev null 3 -> 3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3 add_rev null 3 -> 3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4 add_rev 10 null -> 10.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5 add_rev null null -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 0.5 -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 1.5 -> 2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 2.5 -> 3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 -0.5 -> -1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 -1.5 -> -2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 0.4999999999 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 add_rev 0 0.005 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7 add_rev 1.23456789 0 -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8 add_rev 1.23456789 null -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10 add_rev_cur 10 1.5 -> 12.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11 add_rev_twice 0 0.4 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12 add_rev_twice 0 0.5 -> 2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13 add_rev_lit 1 null -> 2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1 sub_money 10 3 -> 7 s0 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2 sub_money null 3 -> -3.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3 sub_money null 3 -> -3.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4 sub_money 10 null -> 10.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5 sub_money null null -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 0.5 -> -0.5 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 0.005 -> -0.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 0.015 -> -0.02 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 0.025 -> -0.03 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 -0.005 -> 0.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 0.0049999999 -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_money 0 -0.015 -> 0.02 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7 sub_money 1.23456789 0 -> 1.23 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8 sub_money 1.23456789 null -> 1.23 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9 sub_money 99999999.99 0.01 -> 99999999.98 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10 sub_money_cur 10 1.255 -> 8.75 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11 sub_money_twice 0 0.004 -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12 sub_money_twice 0 0.005 -> -0.02 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13 sub_money_lit 1 null -> 1.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1 sub_rev 10 3 -> 7 s0 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2 sub_rev null 3 -> -3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3 sub_rev null 3 -> -3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4 sub_rev 10 null -> 10.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5 sub_rev null null -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 0.5 -> -1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 1.5 -> -2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 2.5 -> -3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 -0.5 -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 -1.5 -> 2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 0.4999999999 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6 sub_rev 0 0.005 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7 sub_rev 1.23456789 0 -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8 sub_rev 1.23456789 null -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10 sub_rev_cur 10 1.5 -> 9.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11 sub_rev_twice 0 0.4 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12 sub_rev_twice 0 0.5 -> -2.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13 sub_rev_lit 1 null -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_money 0 0.005 -> 0.005 s3 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_rev 0 0.005 -> 0.005 s3 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_money 0 2.5 -> 2.5 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_rev 0 2.5 -> 2.5 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_money 0 1.23456789 -> 1.23456789 s8 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_rev 0 1.23456789 -> 1.23456789 s8 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14 assign_money 5 null -> null held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 add_amount no record 3 -> 3.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16 add_day no record 3 -> today3 held (Day__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 add_emp no record 3 -> 3 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 add_money no record 3 -> 3.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 add_rev no record 3 -> 3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 add_amount no record 1.005 -> 1.01 s2 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16 add_day no record 1.005 -> today1 held (Day__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 add_emp no record 1.005 -> 1 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 add_money no record 1.005 -> 1.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 add_rev no record 1.005 -> 1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 add_amount no record 0 -> 0.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16 add_day no record 0 -> today0 held (Day__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 add_emp no record 0 -> 0 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 add_money no record 0 -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 add_rev no record 0 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 add_amount no record null -> 0.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "16 add_day no record null -> null record"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 add_emp no record null -> 0 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 add_money no record null -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 add_rev no record null -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20 add_amount null null -> 0.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "21 add_day null null -> null held ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "22 add_emp null null -> 0 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 sub_amount no record 3 -> -3.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16 sub_day no record 3 -> today-3 held (Day__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 sub_emp no record 3 -> -3 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 sub_money no record 3 -> -3.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 sub_rev no record 3 -> -3.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 sub_amount no record 1.005 -> -1.01 s2 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16 sub_day no record 1.005 -> today-1 held (Day__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 sub_emp no record 1.005 -> -1 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 sub_money no record 1.005 -> -1.01 s2 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 sub_rev no record 1.005 -> -1.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 sub_amount no record 0 -> 0.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16 sub_day no record 0 -> today0 held (Day__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 sub_emp no record 0 -> 0 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 sub_money no record 0 -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 sub_rev no record 0 -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15 sub_amount no record null -> 0.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "16 sub_day no record null -> null record"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17 sub_emp no record null -> 0 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18 sub_money no record null -> 0.0 s1 held (Money__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19 sub_rev no record null -> 0.0 s1 held (AnnualRevenue)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20 sub_amount null null -> 0.0 s1 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "21 sub_day null null -> null held ()"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "22 sub_emp null null -> 0 s0 held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "23 assign_amount no record null -> null held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "23 assign_amount no record 3 -> 3 s0 held (Amount__c)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "23 assign_emp no record null -> null held (NumberOfEmployees)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "23 assign_money no record null -> null held (Money__c)"
+    }
+  ],
+  "exception": null
+}

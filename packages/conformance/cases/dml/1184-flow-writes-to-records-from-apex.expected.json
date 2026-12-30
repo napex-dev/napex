@@ -1,0 +1,1028 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create none caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create none caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create none flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create rec_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create rec_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create rec_set flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create rec_set_num caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create rec_set_num caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create rec_set_num flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create rec_add caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create rec_add caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create rec_add flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create rec_replace caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create rec_replace caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create rec_replace flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create rec_create caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create rec_create caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create rec_create flow record start/1/saved is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create rec_create flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create sub_rec caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create sub_rec caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create sub_rec flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create list_loop caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create list_loop caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create list_loop flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create list_loop flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create list_add caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create list_add caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create list_add flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create list_add flow list a/null, b/null, start/1 is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create list_add_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create list_add_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create list_add_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create list_add_set flow list a/null, b/null, start/1 is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create list_create caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create list_create caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create list_create flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create list_create flow list a/null/saved, b/null/saved is caller false first is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create sub_list caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create sub_list caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create sub_list flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create sub_list flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class none caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class none caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class none flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class rec_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class rec_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class rec_set flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class rec_set_num caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class rec_set_num caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class rec_set_num flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class rec_add caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class rec_add caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class rec_add flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class rec_replace caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class rec_replace caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class rec_replace flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class rec_create caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class rec_create caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class rec_create flow record start/1/saved is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class rec_create flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class sub_rec caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class sub_rec caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class sub_rec flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class list_loop caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class list_loop caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class list_loop flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class list_loop flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class list_add caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class list_add caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class list_add flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class list_add flow list a/null, b/null, start/1 is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class list_add_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class list_add_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class list_add_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class list_add_set flow list a/null, b/null, start/1 is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class list_create caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class list_create caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class list_create flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class list_create flow list a/null/saved, b/null/saved is caller false first is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class sub_list caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class sub_list caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class sub_list flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class sub_list flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter none caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter none caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter none flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter rec_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter rec_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter rec_set flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter rec_set_num flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter rec_add caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter rec_add caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter rec_add flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter rec_replace caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter rec_replace caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter rec_replace flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter rec_create caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter rec_create caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter rec_create flow record start/1/saved is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter rec_create flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "parameter sub_rec caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "parameter sub_rec caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "parameter sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parameter sub_rec flow list null is caller false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "parameter list_loop failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parameter list_loop after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "parameter list_add failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parameter list_add after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "parameter list_add_set failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parameter list_add_set after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "parameter list_create failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parameter list_create after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "parameter sub_list failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parameter sub_list after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations none caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations none caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations none flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations none flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations rec_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations rec_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations rec_set flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num flow record start/7 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations rec_set_num flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations rec_add caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations rec_add caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations rec_add flow record start/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations rec_add flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations rec_replace caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations rec_replace caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations rec_replace flow record written/2 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations rec_replace flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations rec_create caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations rec_create caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations rec_create flow record start/1/saved is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations rec_create flow list null is caller false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "invocations sub_rec caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "invocations sub_rec caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "invocations sub_rec flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "invocations sub_rec flow list null is caller false"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "invocations list_loop failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "invocations list_loop after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "invocations list_add failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "invocations list_add after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "invocations list_add_set failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "invocations list_add_set after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "invocations list_create failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "invocations list_create after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "invocations sub_list failed INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "invocations sub_list after the failure start/1 list a/null, b/null"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "namespace rec_set caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "namespace rec_set caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "namespace rec_set flow record written/1 is caller false is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "namespace rec_set flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "namespace list_loop caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "namespace list_loop caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "namespace list_loop flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "namespace list_loop flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "before start create changed/null list a/null, late/null"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "after start create changed again/null list item again/null, late/null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "output written create caller through the output/null again through the output/null same true"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "before start class changed/null list a/null, late/null"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "after start class changed again/null list item again/null, late/null"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "output written class caller through the output/null again through the output/null same true"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "before invoke true changed/null is caller true"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "after invoke changed again/null"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "list input accounts INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "list input sobjects INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "list input objects INVALID_INPUT The input parameter \"vList\" can't accept values of type ScalarList."
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "list input empty INVALID_INPUT The input parameter \"vList\" can't accept values of type SObjectList."
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "list input nothing null"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "two true start/2"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "two true start/2"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "two caller start/1"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "create list_loop_var caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "create list_loop_var caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "create list_loop_var flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "create list_loop_var flow list a/null, b/null is caller false first is caller true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "class list_loop_var caller record start/1 twin twin/2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "class list_loop_var caller list a/null, b/null first a/null in map true"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "class list_loop_var flow record start/1 is caller true is twin false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "class list_loop_var flow list a/null, b/null is caller false first is caller true"
+    }
+  ],
+  "exception": null
+}

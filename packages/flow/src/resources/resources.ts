@@ -1,7 +1,7 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
 import { childText, type FlowElement, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
-import { Decimal, FLOW_FORMULA_GLOBALS, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { Decimal, FLOW_FORMULA_GLOBALS, MS_PER_DAY, temporalOf, findField, getField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type RecordFlowRow, type SObjectDescribe } from '@napex/apex-model';
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
@@ -173,9 +173,33 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
     if (!record) return null;
     const what = `flow ${fr.flow.def.name}.${element}, ${path}`;
     const reached = () => fr.host.evaluateFormula({ object, expression: `{!$Record.${[...parts.slice(0, -1), 'Id'].join('.')}}`, type: 'string', record, what });
-    if (type === 'boolean' && parts.length === 3 && reached() === null) return null;
+    if (type === 'boolean' && parts.length > 1 && reached() === null) return null;
     return fr.host.evaluateFormula({ object, expression, type, record, what });
   };
+}
+
+export function compilePriorRelationshipRead(b: Build, element: string, path: string): Read {
+  const { object } = b.def.start;
+  if (!object || path.includes(':')) return b.gap(element, `a relationship of $Record__Prior (${path})`);
+  const record = (fr: Frame) => {
+    const gap = (detail: string) => flowGap(fr, element, `a relationship of $Record__Prior (${path}) ${detail}`);
+    if (!fr.prior) throw gap('in a save that makes the record');
+    if (fr.savedBeside && parentAmong(fr, object, fr.prior, path, fr.savedBeside)) throw gap('after a save that saves that parent too');
+    return fr.prior;
+  };
+  return compileRelationshipRead(element, path, { object, record });
+}
+
+function parentAmong(fr: Frame, name: string, record: ApexObject, path: string, rows: readonly RecordFlowRow[]): boolean {
+  const object = fr.host.sobject(name);
+  if (!object) return false;
+  const own = findField(object, 'Id')!;
+  const saved = new Set(rows.map((r) => (getField(sobjectOf(r.record)!, own) as { v: string } | null)?.v));
+  const lookups = path.split('.').slice(1, -1);
+  return lookups.some((_, i) => {
+    const id = fr.host.evaluateFormula({ object, expression: `{!$Record.${[...lookups.slice(0, i + 1), 'Id'].join('.')}}`, type: 'string', record, what: `flow ${fr.flow.def.name}, ${path}` });
+    return id !== null && saved.has((id as { v: string }).v);
+  });
 }
 
 export const isNumberFormula = (f: FlowFormula): boolean => f.dataType === 'Number' || f.dataType === 'Currency';
@@ -210,11 +234,11 @@ function variableText(fr: Frame, element: string, v: FlowVariable, d: Decimal): 
 }
 
 export function compileTemplate(b: Build, element: string, template: FlowTextTemplate, readRef: (b: Build, element: string, name: string) => Read): Read {
-  const parts: (string | { read: Read; variable: FlowVariable | undefined })[] = [];
+  const parts: (string | { read: Read; variable: FlowVariable | undefined; ofParent: boolean })[] = [];
   let at = 0;
   for (const m of template.text.matchAll(MERGE_FIELD)) {
     parts.push(template.text.slice(at, m.index));
-    parts.push({ read: readRef(b, element, m[1]!), variable: named(b.def.variables, m[1]!) });
+    parts.push({ read: readRef(b, element, m[1]!), variable: named(b.def.variables, m[1]!), ofParent: m[1]!.split('.').length > 2 });
     at = m.index + m[0].length;
   }
   parts.push(template.text.slice(at));
@@ -227,6 +251,7 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
           if (p.variable && v?.t === 'Decimal') return variableText(fr, element, p.variable, v.v);
           if (v?.t === 'Decimal' && v.v.scale < 0) throw flowGap(fr, element, 'a number with a negative scale in a text template');
           if (v === null) return '';
+          if (p.ofParent && v.t === 'Decimal' && Math.abs(v.v.toNumber()) >= 1000) throw flowGap(fr, element, 'a number of a thousand or more of a parent record in a text template');
           const t = temporalOf(v);
           if (t?.kind === 'Date') return dateText(fr, element, t.key);
           return v.t === 'Decimal' ? plain(v.v.toString()) : fr.host.textOf(v);

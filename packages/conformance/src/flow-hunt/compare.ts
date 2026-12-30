@@ -22,7 +22,8 @@ const GAP_WIDTH = 150;
 
 const masked = (text: string): string =>
   maskIds({ debug: [{ line: 1, level: 'DEBUG', message: text }], exception: null })
-    .debug[0]!.message.replace(/Error ID: [0-9-]+ \(-?\d+\)/g, 'Error ID: <number>')
+    .debug[0]!.message.replace(/\b005(?=[A-Za-z]*\d)[0-9A-Za-z]{12}\b/g, '<Id15 005>')
+      .replace(/Error ID: [0-9-]+ \(-?\d+\)/g, 'Error ID: <number>')
     .trimEnd();
 
 const withoutLimits = (text: string): string => text.split('\n').filter((line) => !line.startsWith('limits: ')).join('\n');

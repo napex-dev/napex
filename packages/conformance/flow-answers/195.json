@@ -1,25 +1,5 @@
 {
-  "open": {
-    "Get_nulls/match": "gap",
-    "Get_nulls/none": "gap",
-    "Get_nulls/nothing": "gap",
-    "Get_nulls_sorted/match": "gap",
-    "Get_nulls_sorted/none": "gap",
-    "Get_nulls_sorted/nothing": "gap",
-    "Get_keep/match": "gap",
-    "Get_keep/none": "gap",
-    "Get_keep/nothing": "gap",
-    "Get_keep_sorted/match": "gap",
-    "Get_keep_sorted/none": "gap",
-    "Get_keep_sorted/nothing": "gap",
-    "Contact_nulls/kit": "gap",
-    "Contact_nulls/sam": "gap",
-    "Contact_nulls/nobody": "gap",
-    "Contact_keep/kit": "gap",
-    "Contact_keep/sam": "gap",
-    "Contact_keep/nobody": "gap",
-    "In_save/three": "gap"
-  },
+  "open": {},
   "answers": {
     "Get_nulls/match": {
       "key": "95cedd70154dcfc5",
@@ -115,6 +95,66 @@
       "key": "049665a688128f45",
       "asked": "2026-12-30T20:27:49.428Z",
       "said": "queries 1\nkit null\nnobody null\nsam sales"
+    },
+    "Prove_texts/oak": {
+      "key": "97107ebd228759e4",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vMail = vik@example.com\nvPhone = 12 34\nvWeb = example.com/a\nvNote = two words\nvSource = Web\nlimits: queries 1, query rows 1, dml 0, dml rows 0\ntrue 18 true"
+    },
+    "Prove_numbers/sum": {
+      "key": "f157ca2b925e7c81",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vMoney = 1234.5\nvWhole = 1234.5\nvCount = 40.0\nvCur = 1234.5\ntMoney = 1,234.50\ntWhole = 1,235\ntCount = 40\ntCur = $1,234.50\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_numbers/round": {
+      "key": "658e1218d52b3797",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vMoney = 700.0\nvWhole = 700.0\nvCount = 0.0\nvCur = 700.0\ntMoney = 700.00\ntWhole = 700\ntCount = 0\ntCur = $700.00\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_numbers/bare": {
+      "key": "2b63be3e3dd9a669",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vMoney = null\nvWhole = null\nvCount = null\nvCur = null\ntMoney = null\ntWhole = null\ntCount = null\ntCur = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_flags/won": {
+      "key": "2e6871b4e1d82e8b",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vWon = true\nvClosed = true\nvAmount = 99.25\nvStage = Closed Won\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_flags/open": {
+      "key": "c4ff6eb43640b2d2",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vWon = false\nvClosed = false\nvAmount = null\nvStage = Prospecting\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_flags/gone": {
+      "key": "d080105619349016",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vWon = null\nvClosed = true\nvAmount = 5.0\nvStage = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_first_sorted/two": {
+      "key": "497ec629bbd3dfd1",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vName = hq1\nvRating = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_first/two": {
+      "key": "0c41abb1e53d0196",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vName = hq1\nvRating = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_plain/two": {
+      "key": "748de99c0e815b8b",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "vName = hq1\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_save_nulls/three": {
+      "key": "30fcc9cb243e6b08",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "queries 1, rows 2\nkit null\nnobody null\nsam sales"
+    },
+    "Prove_save_keep/three": {
+      "key": "319d05918877ce97",
+      "asked": "2026-12-30T20:50:29.978Z",
+      "said": "queries 1, rows 2\nkit null\nnobody before\nsam sales"
     }
   }
 }

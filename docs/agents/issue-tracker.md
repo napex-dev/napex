@@ -6,7 +6,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
 - **Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels.
-- **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
+- **List issues**: `gh issue list --state open --json number,title,labels --jq '.[] | "\(.number) \(.title) [\([.labels[].name] | join(", "))]"'` with appropriate `--label` and `--state` filters. Read the body of the one you take.
 - **Comment on an issue**: `gh issue comment <number> --body "..."`
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
@@ -37,7 +37,7 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 The GitHub Project [Napex](https://github.com/orgs/napex-dev/projects/1) holds the open issues with these fields:
 
-- **Status**: `Todo`, `In Progress` or `Done`. Set `In Progress` and assign the issue before the first change.
+- **Status**: `Todo`, `In Progress` or `Done`. "Every change" in `CLAUDE.md` has the commands that claim a ticket.
 - **Lane**: `Factory` has a recipe, can be recorded in a pool org and stays in one class or element. `Workshop` is everything else. `Needs you` waits for a person: a login, a purchase or a private org.
 - **Size**: `S`, `M` or `L`.
 - **Importance**: `High`, `Medium` or `Low`. `npm run rank-gaps -- <folder of project clones>` ranks missing classes by how many test classes use them directly, then by how many reach them. Rank public projects only: figures from a private org stay out of the board.

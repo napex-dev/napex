@@ -1,0 +1,288 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in unset = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in null = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in empty = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['alpha'] = 1: r02"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['ALPHA','axb'] = 2: r02 r06"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['%'] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['a%'] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['a%b'] = 1: r04"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['a_b'] = 1: r05"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['a\\b'] = 1: r07"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['*'] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in [null] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in [null,'alpha'] = 1: r02"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in [''] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['','alpha'] = 1: r02"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in [' '] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['alpha','alpha'] = 1: r02"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['alpha '] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['o'k'] = 1: r10"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in ['zzz'] = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin unset = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin null = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin empty = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['alpha'] = 11: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['ALPHA','axb'] = 10: r01 r03 r04 r05 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['%'] = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['a%'] = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['a%b'] = 11: r01 r02 r03 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['a_b'] = 11: r01 r02 r03 r04 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['a\\b'] = 11: r01 r02 r03 r04 r05 r06 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['*'] = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin [null] = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin [null,'alpha'] = 10: r01 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin [''] = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['','alpha'] = 10: r01 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin [' '] = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['alpha','alpha'] = 11: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['alpha '] = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['o'k'] = 11: r01 r02 r03 r04 r05 r06 r07 r08 r09 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin ['zzz'] = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_or null = 1: r01"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_or empty = 1: r01"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_or ['alpha'] = 2: r01 r02"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_or [null] = 1: r01"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_or null = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_or empty = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_or ['alpha'] = 11: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_or [null] = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_not null = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_not empty = 12: r01 r02 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_not ['alpha'] = 11: r01 r03 r04 r05 r06 r07 r08 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "in_not [null] = 11: r01 r02 r03 r04 r05 r06 r07 r09 r10 r11 r12"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_not null = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_not empty = null"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_not ['alpha'] = 1: r02"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "notin_not [null] = null"
+    }
+  ],
+  "exception": null
+}

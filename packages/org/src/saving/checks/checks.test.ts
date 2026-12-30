@@ -149,13 +149,14 @@ describe('a check is a function of the row and the schema', () => {
     expect(recordTypeRefusal(d, rowOf(d, {}), view)).toBeNull();
   });
 
-  it('record types: an Id that is no record type', () => {
+  it('record types: an Id that is no record type, in a flow', () => {
     const d = schemaOf('Typed__c', 'a08', [field('RecordTypeId', 'reference')], { recordTypes: [{ developerName: 'Own', name: 'Own', id: '012000000000001AAA', active: true }] });
     const view = (described: SObjectDescribe) => described;
-    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '005000000000001AAA' }), view)?.code).toBe('INVALID_CROSS_REFERENCE_KEY');
-    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000002AAA' }), view)?.code).toBe('INVALID_CROSS_REFERENCE_KEY');
-    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000001AAA' }), view)).toBeNull();
-    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: 'nope' }), view)?.code).toBe('MALFORMED_ID');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '005000000000001AAA' }), view, true)?.code).toBe('INVALID_CROSS_REFERENCE_KEY');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000002AAA' }), view, true)?.code).toBe('INVALID_CROSS_REFERENCE_KEY');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000001AAA' }), view, true)).toBeNull();
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: 'nope' }), view, true)?.code).toBe('MALFORMED_ID');
+    expect(recordTypeRefusal(d, rowOf(d, { RecordTypeId: '012000000000002AAA' }), view)).toBeNull();
   });
 
   it('lookups: a text that is no Id', () => {

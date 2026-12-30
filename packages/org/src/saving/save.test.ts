@@ -61,10 +61,10 @@ const stored = (host: SaveHost, d: SObjectDescribe) => host.run.store.records.ro
 const run = (host: SaveHost, request: Partial<SaveRequest> & Pick<SaveRequest, 'verb' | 'rows'>) => save(host, { allOrNone: true, ...request });
 
 describe('an empty lookup', () => {
-  it('is saved as null on a new record, which keeps the empty text in memory', () => {
+  it('is saved as null on a record a flow inserts, which keeps the empty text in memory', () => {
     const { host } = fakeHost([item, box]);
     const given = row(item, { Name: 'a', Box__c: '' });
-    run(host, { verb: 'insert', rows: [given] });
+    run(host, { verb: 'insert', rows: [given], ofFlow: true });
     expect(stored(host, item)[0]!.fields.get('box__c')?.value).toBeNull();
     expect(text(given, 'Box__c')).toBe('');
   });

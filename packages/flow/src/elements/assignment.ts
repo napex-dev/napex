@@ -1,11 +1,12 @@
 // Flow runner: the Assignment element, which writes values to variables, to fields of a record variable and to fields of `$Record`.
 
 import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
-import { dateValue } from '@napex/apex-model';
+import { dateValue, ref, sobjectOf, type Value } from '@napex/apex-model';
 import { parseIsoDate } from '@napex/apex-values';
 import type { Build, Element, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileCalculation } from '../resources/calculation.ts';
+import { withCopy } from '../resources/collections.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
 
 type Item = (fr: Frame) => void;
@@ -20,11 +21,13 @@ function compileAssigned(b: Build, element: string, node: XmlNode | undefined): 
   return () => v;
 }
 
+const ownCopy = (v: Value): Value => (v?.t === 'Ref' && sobjectOf(v.v) ? ref(withCopy(v.v)) : v);
+
 function compileItem(b: Build, element: string, operator: string, target: string, value: Read): Item {
   if (operator === 'Add' || operator === 'Subtract') return compileCalculation(b, element, target, operator, value);
   if (operator !== 'Assign') return (fr) => { throw flowGap(fr, element, `assignment operator ${operator}`); };
   const write = compileWrite(b, element, target, ASSIGNED_INTO_NOTHING);
-  return (fr) => write(fr, value(fr));
+  return (fr) => write(fr, ownCopy(value(fr)));
 }
 
 export function compileAssignment(b: Build, el: FlowElement): Element {

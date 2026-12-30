@@ -1,10 +1,14 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
-import { childText, type FlowFormula, type FlowTextTemplate } from '@napex/schema';
-import { MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
-import { formatPattern } from '@napex/apex-values';
+import { childText, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
+import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
+import { formatPattern, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
+
+export function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
+  return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
+}
 
 const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;
 
@@ -39,7 +43,7 @@ function lookupsRead(b: Build, formula: FlowFormula): { lookups: { name: string;
     for (const m of expression.matchAll(MERGE_FIELD)) {
       const [head, ...path] = m[1]!.split('.');
       const lower = head!.toLowerCase();
-      const other = path.length === 0 ? [...b.def.formulas.values()].find((f) => f.name.toLowerCase() === lower) : undefined;
+      const other = path.length === 0 ? named(b.def.formulas, head!) : undefined;
       if (other) {
         if (!seen.includes(lower)) scan(other.expression, [...seen, lower]);
       } else if (lower.startsWith('$record')) readsRecord = true;
@@ -110,12 +114,28 @@ function dateText(fr: Frame, element: string, days: number): string {
 
 const plain = (text: string): string => (text.includes('.') ? text.replace(/\.?0+$/, '') : text);
 
+const THOUSANDS = /\B(?=(\d{3})+$)/g;
+
+function variableText(fr: Frame, element: string, v: FlowVariable, d: Decimal): string {
+  const gap = (detail: string) => flowGap(fr, element, `the variable ${v.name} in a text template, ${detail}`);
+  if (v.dataType !== 'Number') throw gap(`a ${v.dataType}`);
+  if (v.scale === undefined) throw gap('a number with no scale');
+  const { unscaled } = setScale(d, v.scale, 'HALF_UP');
+  if (unscaled !== setScale(d, v.scale, 'HALF_EVEN').unscaled) throw gap('a number halfway between two of its scale');
+  const digits = (unscaled < 0n ? -unscaled : unscaled).toString().padStart(v.scale + 1, '0');
+  const whole = digits.length - v.scale;
+  const text = `${d.unscaled < 0n ? '-' : ''}${digits.slice(0, whole).replace(THOUSANDS, ',')}${v.scale ? `.${digits.slice(whole)}` : ''}`;
+  const { locale } = fr.host.userLocale();
+  if (locale !== 'en_US' && /[.,]/.test(text)) throw gap(`for a user of the locale ${locale}`);
+  return text;
+}
+
 export function compileTemplate(b: Build, element: string, template: FlowTextTemplate, readRef: (b: Build, element: string, name: string) => Read): Read {
-  const parts: (string | Read)[] = [];
+  const parts: (string | { read: Read; variable: FlowVariable | undefined })[] = [];
   let at = 0;
   for (const m of template.text.matchAll(MERGE_FIELD)) {
     parts.push(template.text.slice(at, m.index));
-    parts.push(readRef(b, element, m[1]!));
+    parts.push({ read: readRef(b, element, m[1]!), variable: named(b.def.variables, m[1]!) });
     at = m.index + m[0].length;
   }
   parts.push(template.text.slice(at));
@@ -124,7 +144,8 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
       parts
         .map((p) => {
           if (typeof p === 'string') return p;
-          const v = p(fr);
+          const v = p.read(fr);
+          if (p.variable && v?.t === 'Decimal') return variableText(fr, element, p.variable, v.v);
           if (v?.t === 'Decimal' && v.v.scale < 0) throw flowGap(fr, element, 'a number with a negative scale in a text template');
           if (v === null) return '';
           const t = temporalOf(v);

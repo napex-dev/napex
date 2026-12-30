@@ -35,9 +35,8 @@ describe('Add and Subtract on a number (case core/223)', () => {
     expect(String(run('vSum', operator, holds('vSum', 'Number', scaled(scale)), given({ vSum: before, vBy: more })).vSum)).toBe(result);
   });
 
-  it('stops with a Gap for a variable with no scale, and for more digits than a Double holds', () => {
+  it('stops with a Gap for a variable with no scale', () => {
     expect(() => run('vSum', 'Add', holds('vSum', 'Number'), { vBy: number('1') })).toThrow('flow Calc.Put: assignment operator Add on vSum, a number with no scale');
-    expect(() => run('vSum', 'Add', holds('vSum', 'Number', scaled(2)), { vSum: number('9007199254740993.11'), vBy: number('1') })).toThrow('more digits than a Double holds');
   });
 });
 
@@ -66,7 +65,7 @@ const rowWith = (name: string, value: Value) => {
   return made;
 };
 
-describe('Add and Subtract on a field of a record variable (cases core/223-226)', () => {
+describe('Add and Subtract on a field of a record variable (cases core/223-226, 230)', () => {
   it('rounds to the scale of the field', () => {
     expect(fieldOf(run('vRow.Count__c', 'Add', row, { vRow: ref(rowWith('Count__c', integer(10))), vBy: number('1.5') }).vRow, 'Count__c')).toEqual(integer(12));
   });
@@ -77,13 +76,11 @@ describe('Add and Subtract on a field of a record variable (cases core/223-226)'
     ['a sum with the larger scale of the two', '10.0', '3.00', '13.00'],
     ['what it holds with no zeros at the end when nothing is added', '10.00', null, '10.0'],
     ['a rounded sum as a Double is written', '0', '0.0049999999', '0.0'],
+    ['a large rounded sum as a Double is written', '9999999', '0.995', '1.0E+7'],
+    ['a large number with nothing added as a Double is written', '10000000', null, '1.0E+7'],
   ])('writes to a currency field %s', (_, before, more, result) => {
     const out = run('vRow.Price__c', 'Add', row, given({ vRow: ref(rowWith('Price__c', number(before))), vBy: more === null ? null : number(more) })).vRow;
     expect(textOf(out, 'Price__c')).toBe(result);
-  });
-
-  it('stops with a Gap where a Double and a Decimal print a large result differently', () => {
-    expect(() => run('vRow.Price__c', 'Add', row, { vRow: ref(rowWith('Price__c', number('10000000'))) })).toThrow('assignment operator Add on vRow.Price__c, with the result 10000000');
   });
 
   it('writes nothing when nothing is added to a date', () => {
@@ -133,7 +130,7 @@ describe('a record variable that holds no record (case core/224)', () => {
   });
 });
 
-describe('a record that Apex passes in (case dml/1184)', () => {
+describe('a record that Apex passes in (case dml/1186)', () => {
   it.each(['Assign', 'Add', 'Subtract'])('is left alone by %s, which writes to a copy', (operator) => {
     const passed = rowWith('Count__c', integer(10));
     const out = run('vRow.Count__c', operator, row, { vRow: ref(passed), vBy: number('1') }).vRow;

@@ -5,7 +5,7 @@ import type { QueryCondition, QueryOp } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../../running/compiled.ts';
 import { flowGap } from '../../running/gap.ts';
 import type { Join } from '../../resources/conditions.ts';
-import { compileOperand } from '../../resources/references.ts';
+import { compileValue } from '../../resources/references.ts';
 
 const OPERATORS: Record<string, QueryOp> = { EqualTo: '=', NotEqualTo: '!=', GreaterThan: '>', GreaterThanOrEqualTo: '>=', LessThan: '<', LessThanOrEqualTo: '<=' };
 
@@ -19,7 +19,7 @@ export function compileFilters(b: Build, el: FlowElement): Filter[] {
   return childrenNamed(el.node, 'filters').map((f) => ({
     field: childText(f, 'field') ?? '',
     operator: childText(f, 'operator') ?? '',
-    read: compileOperand(b, el.name, f.children.find((c) => c.name === 'value')),
+    read: compileValue(b, el.name, f.children.find((c) => c.name === 'value')),
   }));
 }
 

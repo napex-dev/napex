@@ -4,7 +4,7 @@ import type { FlowVariable } from '@napex/schema';
 import { asString, decimal, type ApexObject, type Value } from '@napex/apex-model';
 import { itemsOf } from '../resources/collections.ts';
 import { dayOf } from '../resources/field-write.ts';
-import { readBack } from '../resources/number-scale.ts';
+import { doubleForm } from '../resources/number-scale.ts';
 import type { CompiledFlow, Frame } from './compiled.ts';
 import type { FlowHost } from './host.ts';
 import { isDate, isNumber, startVariables } from './variable-start.ts';
@@ -39,7 +39,7 @@ function outputsBy(frame: Frame, nameOf: (v: FlowVariable) => string, number: (v
 }
 
 const inLowerCase = (v: FlowVariable): string => v.name.toLowerCase();
-const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(readBack(v.v)) : v);
+const asReadByApex = (v: Value): Value => (v?.t === 'Decimal' ? decimal(doubleForm(v.v)) : v);
 
 function handedOut(frame: Frame, v: FlowVariable, value: Value): Value {
   if (v.dataType !== 'String') return value;

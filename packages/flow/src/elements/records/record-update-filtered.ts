@@ -8,7 +8,7 @@ import { flowGap } from '../../running/gap.ts';
 import { compileFilters, conditionOf, filterLogicOf } from './record-filter.ts';
 import { joinOf } from '../../resources/conditions.ts';
 import { compileValue } from '../../resources/references.ts';
-import { writeField } from '../../resources/field-write.ts';
+import { writeSavedField } from '../../resources/field-write.ts';
 
 export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
@@ -49,7 +49,7 @@ function updateOf(fr: Frame,element: string, match: ApexObject, fields: { field:
   for (const { field, read } of fields) {
     const f = findField(describe, field);
     if (!f) throw flowGap(fr, element, `field ${field} of ${describe.name}`);
-    writeField(s, f, read(fr));
+    writeSavedField(s, f, read(fr));
   }
   return row;
 }

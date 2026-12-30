@@ -7,10 +7,10 @@ import { compileAutomaticRead } from './automatic-output.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed } from './resources.ts';
+import { compileFormula, compileRelationshipRead, compileTemplate, getRecordsNamed, named } from './resources.ts';
 import { withCopy } from './collections.ts';
-import { dayOf, writeField } from './field-write.ts';
-import { isSettled, shortest, storedNumber } from './number-scale.ts';
+import { dayOf, writeField, writeSavedField } from './field-write.ts';
+import { doubleForm, heldForm } from './number-scale.ts';
 
 function pathOf(name: string): { head: string; field?: string; deep: boolean } {
   const parts = name.split('.');
@@ -80,10 +80,6 @@ export function compileRead(b: Build, element: string, name: string): Read {
   };
 }
 
-function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
-  return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
-}
-
 const NONE: ReadonlySet<string> = new Set();
 
 export function recordVariable(b: Build, name: string): string | undefined {
@@ -100,16 +96,16 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
       const s = sobjectOf(fr.record!)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
-      writeField(s, f, v);
+      writeSavedField(s, f, v);
     };
   }
   const slot = b.slotNamed(lower);
   if (slot !== undefined && !field) {
     const variable = named(b.def.variables, head);
     const type = variable?.isCollection ? undefined : variable?.dataType;
-    if (type === 'Number' || type === 'Currency') return (fr, v) => { fr.slots[slot] = storedNumber(v); };
+    if (type === 'Number' || type === 'Currency') return (fr, v) => { fr.slots[slot] = heldForm(v); };
     if (type === 'Date') return (fr, v) => { fr.slots[slot] = dayOf(v); };
-    return (fr, v) => { fr.slots[slot] = v?.t === 'Ref' && v.v === fr.record ? ref(withCopy(v.v)) : v; };
+    return (fr, v) => { fr.slots[slot] = v; };
   }
   if (slot !== undefined && !deep) {
     const object = recordVariable(b, head);
@@ -128,7 +124,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   return (fr) => { throw flowGap(fr, element, `assignment to ${name}`); };
 }
 
-export function compileOperand(b: Build, element: string, node: XmlNode | undefined): Read {
+export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
   const lit = node?.children[0];
   if (!lit) return () => null;
   switch (lit.name) {
@@ -141,7 +137,7 @@ export function compileOperand(b: Build, element: string, node: XmlNode | undefi
       return () => v;
     }
     case 'numberValue': {
-      const v = decimal(Decimal.parse(lit.text));
+      const v = decimal(doubleForm(Decimal.parse(lit.text)));
       return () => v;
     }
     case 'elementReference':
@@ -149,12 +145,4 @@ export function compileOperand(b: Build, element: string, node: XmlNode | undefi
     default:
       return (fr) => { throw flowGap(fr, element, `${lit.name} as a value`); };
   }
-}
-
-export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
-  const lit = node?.children[0];
-  if (lit?.name !== 'numberValue') return compileOperand(b, element, node);
-  const written = Decimal.parse(lit.text);
-  const v = decimal(shortest(written));
-  return isSettled(written) ? () => v : (fr) => { throw flowGap(fr, element, `the number ${lit.text} as a value`); };
 }

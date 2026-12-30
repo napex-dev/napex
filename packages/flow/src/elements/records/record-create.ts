@@ -8,7 +8,7 @@ import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileRead, compileValue, compileWrite } from '../../resources/references.ts';
-import { writeField } from '../../resources/field-write.ts';
+import { writeSavedField } from '../../resources/field-write.ts';
 
 export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
@@ -47,7 +47,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
       for (const { field, read } of fields) {
         const f = findField(describe, field);
         if (!f) throw flowGap(fr, el.name, `field ${field} of ${object}`);
-        writeField(s, f, read(fr));
+        writeSavedField(s, f, read(fr));
       }
       return { batch, request: [row], then: next(), ...faultPath(onFault) };
     },

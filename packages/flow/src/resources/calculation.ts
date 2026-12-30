@@ -1,4 +1,4 @@
-// Flow runner: Add and Subtract on what a variable or a field of a record holds, by the type of the target (cases core/191, 223-227, tests/Tst_FlowNullDate).
+// Flow runner: Add and Subtract on what a variable or a field of a record holds, by the type of the target (cases core/191, 223-232, tests/Tst_FlowNullDate).
 
 import type { FlowVariable } from '@napex/schema';
 import { Decimal, dateValue, decimal, fieldApexType, findField, sobjectOf, string, temporalOf, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/apex-model';
@@ -6,14 +6,15 @@ import { setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { itemsOf } from './collections.ts';
-import { isSettled, sameNumber, shortest } from './number-scale.ts';
+import { doubleForm, heldForm, roundedTo, sum } from './number-scale.ts';
 import { compileRead, compileWrite, recordVariable } from './references.ts';
+import { named } from './resources.ts';
 
 export type Operator = 'Add' | 'Subtract';
 
 type Kind = { holds: 'number'; scale: number | undefined } | { holds: 'date' | 'text' | 'texts' };
 
-const ZERO = Decimal.parse('0.0');
+const ZERO = Decimal.fromInt(0);
 const CALCULATED_FROM_NOTHING = new Set(['double', 'currency', 'int', 'date']);
 
 function kindOfField(f: FieldDescribe | undefined): Kind | undefined {
@@ -32,14 +33,8 @@ function kindOfVariable(v: FlowVariable | undefined): Kind | undefined {
 
 function decimalOf(v: Value): Decimal | undefined {
   if (v === null) return ZERO;
-  if (v.t === 'Decimal') return v.v;
-  if (v.t === 'Double') return Decimal.fromDouble(v.v);
-  return v.t === 'Integer' || v.t === 'Long' ? Decimal.fromInt(v.v) : undefined;
-}
-
-function sum(before: Decimal, more: Decimal, operator: Operator): Decimal {
-  const [a, b, scale] = Decimal.align(before, more);
-  return new Decimal(operator === 'Add' ? a + b : a - b, scale);
+  const held = heldForm(v);
+  return held?.t === 'Decimal' ? held.v : undefined;
 }
 
 export function compileCalculation(b: Build, element: string, target: string, operator: Operator, more: Read): (fr: Frame) => void {
@@ -47,7 +42,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
   const lower = head.toLowerCase();
   const slot = b.slotNamed(lower);
   const object = recordVariable(b, head);
-  const declared = kindOfVariable([...b.def.variables.values()].find((v) => v.name.toLowerCase() === lower));
+  const declared = kindOfVariable(named(b.def.variables, head));
   const current = compileRead(b, element, target);
   const write = compileWrite(b, element, target, CALCULATED_FROM_NOTHING);
   const gap = (fr: Frame, detail = '') => flowGap(fr, element, `assignment operator ${operator} on ${target}${detail}`);
@@ -69,12 +64,8 @@ export function compileCalculation(b: Build, element: string, target: string, op
 
   const numberFrom = (fr: Frame, kind: Extract<Kind, { holds: 'number' }>, start: Decimal, amount: Decimal, ofNothing: boolean): Value => {
     if (kind.scale === undefined) throw gap(fr, ', a number with no scale');
-    const total = sum(start, amount, operator);
-    const exact = setScale(total, kind.scale, 'HALF_UP');
-    if (!sameNumber(exact, Decimal.fromDouble(exact.toNumber()))) throw gap(fr, ', with a result of more digits than a Double holds');
-    if (!ofNothing && sameNumber(total, exact)) return decimal(total);
-    if (field && !isSettled(exact)) throw gap(fr, `, with the result ${exact.toString()}`);
-    return decimal(shortest(exact));
+    const total = roundedTo(sum(start, amount, operator), kind.scale);
+    return decimal(ofNothing ? doubleForm(total) : total);
   };
 
   return (fr) => {

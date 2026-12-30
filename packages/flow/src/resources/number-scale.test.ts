@@ -1,4 +1,4 @@
-import { Decimal, decimal, double, integer, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { Decimal, decimal, double, integer, long, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import { assign, fakeFlows, flow, literal, read, record, recordStart, reference, sobjectNamed, startAt, to } from '../running/fake-flow-host.ts';
 
@@ -14,7 +14,7 @@ function seen(definitions: Parameters<typeof fakeFlows>[0], inputs: Record<strin
   return { values, out };
 }
 
-describe('the scale of a number (case core/227)', () => {
+describe('the scale of a number (cases core/227, 229-232)', () => {
   it.each<[string, Value, string, string]>([
     ['an Integer', integer(3), '3', '3.0'],
     ['a Double', double(3), '3.0', '3.0'],
@@ -32,13 +32,82 @@ describe('the scale of a number (case core/227)', () => {
     expect(seen([parent, child], { vIn: number('3.00') }).values).toEqual(['3.00', '3.00']);
   });
 
-  it.each([['3', '3.0'], ['3.00', '3.0'], ['3.250', '3.25']])('of the literal %s is %s', (written, stored) => {
+  it.each([['3', '3.0'], ['3.00', '3.0'], ['3.250', '3.25'], ['10000000', '1.0E+7'], ['123456789', '123456789'], ['0.0005', '0.00050']])('of the literal %s is %s', (written, stored) => {
     expect(seen([flow('Pass', see(`<numberValue>${written}</numberValue>`) + startAt('See'))], {}).values).toEqual([stored]);
   });
 
-  it('stops with a Gap for a literal whose printed form no recording holds', () => {
-    expect(() => seen([flow('Pass', see('<numberValue>10000000</numberValue>') + startAt('See'))], {})).toThrow('flow Pass.See: the number 10000000 as a value');
+  const starts = (written: string, value = `<numberValue>${written}</numberValue>`) => `<variables><name>vStart</name><dataType>Number</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput><scale>4</scale><value>${value}</value></variables>`;
+
+  it.each([['0', '0', '0.0'], ['3.00', '3', '3.0'], ['3.250', '3.25', '3.25']])('of the default %s has no zeros at the end: %s', (written, held, apex) => {
+    const { values, out } = seen([flow('Pass', starts(written) + see(reference('vStart')) + startAt('See'))], {});
+    expect([values, String(out.vStart)]).toEqual([[held], apex]);
   });
+
+  it.each([['10', '10.0'], ['10000000', '1.0E+7'], ['0.0005', '0.00050']])('of the default %s is unrecorded: Apex reads it, and an action that would see it stops', (written, apex) => {
+    expect(String(seen([flow('Pass', starts(written))], {}).out.vStart)).toBe(apex);
+    expect(() => seen([flow('Pass', starts(written) + see(reference('vStart')) + startAt('See'))], {})).toThrow('flow Pass.See: the scale of the number passed to value');
+  });
+
+  it('of a sum with an unrecorded one is unrecorded too, unless the other number has more decimals', () => {
+    const add = (more: string) => holds('vIn') + starts('10') + `<assignments><name>Put</name><assignmentItems><assignToReference>vIn</assignToReference><operator>Add</operator><value>${reference('vStart')}</value></assignmentItems>${to('See')}</assignments>` + see(reference(more)) + startAt('Put');
+    expect(seen([flow('Pass', add('vIn'))], { vIn: number('3.00') }).values).toEqual(['13.00']);
+    expect(() => seen([flow('Pass', add('vIn'))], { vIn: integer(3) })).toThrow('the scale of the number passed to value');
+  });
+
+  it('of an unrecorded one stops in a field of a record variable, and in a saved field with fewer decimals than it may have (case dml/1160)', () => {
+    const object = sobjectNamed('Widget__c', [], { fields: [{ name: 'Id', type: 'id' }, { name: 'Whole__c', type: 'double', scale: 0 }, { name: 'Fine__c', type: 'double', scale: 2 }] }) as SObjectDescribe;
+    const save = (target: string, more = '') => {
+      const saved = record(object);
+      fakeFlows([flow('Writes', starts('10') + more + assign('Put', target, reference('vStart')) + recordStart('Put', 'RecordBeforeSave'))], {}, [object]).save([saved], { phase: 'before', object });
+      return textOf(read(saved, 'Fine__c') === null ? null : { t: 'Decimal', v: read(saved, 'Fine__c') as Decimal });
+    };
+    const row = '<variables><name>vRow</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput><objectType>Widget__c</objectType></variables>';
+    expect(save('$Record.Fine__c')).toBe('10');
+    expect(() => save('$Record.Whole__c')).toThrow('the scale of the number a flow writes to the field Whole__c');
+    expect(() => save('vRow.Fine__c', row)).toThrow('the scale of the number a flow writes to the field Fine__c');
+  });
+
+  it.each<[string, Value, string]>([
+    ['a Long', long(5n), holds('vIn') + see(reference('vIn'))],
+    ['a default that names a variable', integer(3), holds('vIn') + starts('', reference('vIn')) + see(reference('vStart'))],
+  ])('of %s stops where it would be seen', (_, given, body) => {
+    expect(() => seen([flow('Pass', body + startAt('See'))], { vIn: given })).toThrow('the scale of the number passed to value');
+  });
+});
+
+describe('a number variable in a text template (cases core/229-232)', () => {
+  const said = (given: Value, scale: number | undefined, dataType = 'Number', locale = 'en_US') => {
+    const variable = `<variables><name>vIn</name><dataType>${dataType}</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput>${scale === undefined ? '' : `<scale>${scale}</scale>`}</variables>`;
+    const text = '<variables><name>vText</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>true</isOutput></variables><textTemplates><name>T</name><text>[{!vIn}]</text></textTemplates>';
+    return fakeFlows([flow('Says', variable + text + assign('Put', 'vText', reference('T')) + startAt('Put'))], { userLocale: () => ({ locale, language: 'en_US' }) }).invoke(given === null ? {} : { vIn: given }).vText;
+  };
+
+  it.each<[Value, number, string]>([
+    [integer(10000000), 2, '[10,000,000.00]'],
+    [double(0.0005), 10, '[0.0005000000]'],
+    [number('-0.0005'), 2, '[-0.00]'],
+    [number('0'), 10, '[0.0000000000]'],
+    [number('0.555'), 2, '[0.56]'],
+    [null, 2, '[]'],
+  ])('is written at the scale of the variable, with commas: %o', (given, scale, text) => {
+    expect(said(given, scale)).toBe(text);
+  });
+
+  it('stops with a Gap for what no recording holds', () => {
+    expect(() => said(number('0.125'), 2)).toThrow('halfway between two of its scale');
+    expect(() => said(integer(3), undefined)).toThrow('a number with no scale');
+    expect(() => said(integer(3), 2, 'Currency')).toThrow('a Currency');
+    expect(() => said(integer(3), 2, 'Number', 'da_DK')).toThrow('for a user of the locale da_DK');
+    expect(said(integer(3), 0, 'Number', 'da_DK')).toBe('[3]');
+  });
+});
+
+it('a record variable given another holds a copy, which a write to either leaves alone (case dml/1186)', () => {
+  const object = sobjectNamed('Widget__c', ['Tag__c']) as SObjectDescribe;
+  const row = (name: string) => `<variables><name>${name}</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>true</isOutput><objectType>Widget__c</objectType></variables>`;
+  const twin = record(object, { Tag__c: 'twin' });
+  const out = fakeFlows([flow('Copies', row('vRow') + row('vTwin') + assign('Copy', 'vRow', reference('vTwin')) + startAt('Copy'))], {}, [object]).invoke({ vTwin: { t: 'Ref', v: twin } });
+  expect([out.vTwin === twin, out.vRow === twin, read(out.vRow as typeof twin, 'Tag__c')]).toEqual([true, false, 'twin']);
 });
 
 it('a record variable given $Record holds a copy, which a later write to $Record leaves alone (case dml/1185)', () => {

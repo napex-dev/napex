@@ -115,7 +115,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
         if (!seen.includes(lower)) scan(other, [...seen, lower]);
       } else if (lower.startsWith('$record')) readsRecord = true;
       else if (lower.startsWith('$')) {
-        if (!FLOW_FORMULA_GLOBALS.has(lower)) unread(m[1]!);
+        if (!FLOW_FORMULA_GLOBALS.has(lower) && !FLOW_FORMULA_GLOBALS.has(m[1]!.toLowerCase())) unread(m[1]!);
       } else if (path.length) {
         if (getRecordsNamed(b, lower)) heads.add(lower);
         else unread(m[1]!);

@@ -1,9 +1,9 @@
 // The Flow runner's host as a running Apex program fills it: what an interview saves, queries, evaluates and reads through it.
 
-import { ApexException, NotImplementedError, nullPointer } from '@napex/apex-model';
+import { ApexException, NotImplementedError, nullPointer, string } from '@napex/apex-model';
 import { programOf } from '@napex/apex-model/host';
 import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
-import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
+import { evaluateFlowFormula, flowClock, userId, userRoleField } from '@napex/org/formulas';
 import { countDml, rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
@@ -35,6 +35,7 @@ export const flowHost = (ctx: NativeContext) => ({
     if (ctx.orgSettings().multiCurrency) throw new NotImplementedError('the text of a currency in a flow of a multi-currency org', ctx.loc);
     return ctx.user().currency ?? 'USD';
   },
+  userId: () => string(userId(formulaHostOf(ctx))),
   userRoleField: (field: string) => userRoleField(formulaHostOf(ctx), field),
   sobject: (name: string) => ctx.sobject(name),
   sobjectByKeyPrefix: (prefix: string) => ctx.sobjectByKeyPrefix(prefix),

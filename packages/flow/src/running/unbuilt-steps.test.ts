@@ -33,7 +33,7 @@ const UNBUILT: [string, string, string][] = [
   ['an assignment operator', element('assignments', 'Do', '<assignmentItems><assignToReference>v</assignToReference><operator>RemoveAll</operator></assignmentItems>'), 'assignment operator RemoveAll'],
   ['a Subtract from a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Subtract</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Subtract on rows'],
   ['an Add of a text to a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Add</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Add on rows of anything but a record variable, a loop item or what Get Records found'],
-  ['a value that names nothing Napex reads', assign('Do', 'v', reference('$User.Id')), 'reference to $User.Id'],
+  ['a value that names nothing Napex reads', assign('Do', 'v', reference('$User.Title')), 'reference to $User.Title'],
   ['a kind of value', assign('Do', 'v', '<apexValue>x</apexValue>'), 'apexValue as a value'],
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
@@ -66,6 +66,11 @@ describe('the steps of a flow that are not built', () => {
     expect(listed(def)).toEqual([{ step: 'entry conditions', reason: 'the formula reading $Permission.Skip' }]);
   });
 
+  it('lists an entry formula that reads the running user, which only a formula of the flow is given', () => {
+    const def = flow('F', recordStart('Do', 'RecordAfterSave', '<filterFormula>{!$Profile.Name} = {!$User.Id}</filterFormula>') + assign('Do', 'v', literal('x')) + variable('v'));
+    expect(listed(def).map((s) => s.reason)).toEqual(['the formula reading $Profile.Name', 'the formula reading $User.Id']);
+  });
+
   it('lists nothing for a flow Napex runs', () => {
     expect(listed(flow('F', `${startAt('Do')}${variable('v')}${assign('Do', 'v', literal('x'))}`))).toEqual([]);
   });
@@ -85,9 +90,9 @@ describe('the steps of a flow that are not built', () => {
   it('lists a flow formula that reads what a formula is not given', () => {
     const formula = (expression: string) => flow('F', `${startAt('Do')}${variable('v')}${variable('n', 'Currency')}<formulas><name>f</name><dataType>String</dataType><expression>${expression}</expression></formulas>${assign('Do', 'v', reference('f'))}`);
     expect(listed(formula('{!v}'))).toEqual([]);
-    expect(listed(formula('TEXT({!n}) + {!$Profile.Name}'))).toEqual([
+    expect(listed(formula('TEXT({!n}) + {!$Profile.Id}'))).toEqual([
       { step: 'Do', reason: 'formula f reading n' },
-      { step: 'Do', reason: 'formula f reading $Profile.Name' },
+      { step: 'Do', reason: 'formula f reading $Profile.Id' },
     ]);
   });
 });

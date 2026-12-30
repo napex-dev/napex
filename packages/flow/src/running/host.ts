@@ -20,6 +20,7 @@ interface FlowFormulas {
   timeZone(): string;
   userLocale(): { locale: string; language: string };
   companyCurrency(): string;
+  userId(): Value;
   userRoleField(field: string): Value;
 }
 

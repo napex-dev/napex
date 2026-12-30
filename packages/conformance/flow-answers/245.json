@@ -1,19 +1,8 @@
 {
   "open": {
-    "Contains/heldNow": "gap",
-    "Contains/neverHeld": "gap",
-    "Contains/heldThenDeleted": "gap",
-    "Contains/hardDeleted": "gap",
-    "Contains/rolledBack": "gap",
-    "Contains/twoOneUnknown": "gap",
-    "Contains/nothing": "gap",
-    "EqualTo/heldNow": "gap",
-    "EqualTo/neverHeld": "gap",
-    "EqualTo/heldThenDeleted": "gap",
-    "EqualTo/hardDeleted": "gap",
-    "EqualTo/rolledBack": "gap",
-    "EqualTo/twoOneUnknown": "gap",
-    "EqualTo/nothing": "gap"
+    "Contains/twoOneUnknown": "limits",
+    "Contains/nothing": "limits",
+    "EqualTo/twoOneUnknown": "limits"
   },
   "answers": {
     "Contains/heldNow": {

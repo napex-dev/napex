@@ -1,6 +1,6 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
-import { childText, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
+import { childText, type FlowElement, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
 import { Decimal, MS_PER_DAY, temporalOf, findField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
@@ -9,6 +9,11 @@ import { compileCreatedId, compileFailedCreatorName } from './created-id.ts';
 
 export function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
   return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
+}
+
+export function elementNamed(b: Build, name: string): FlowElement | undefined {
+  const lower = name.toLowerCase();
+  return [...b.def.elements.values()].find((e) => e.name.toLowerCase() === lower);
 }
 
 const MERGE_FIELD = /\{!\s*([^}]*?)\s*\}/g;

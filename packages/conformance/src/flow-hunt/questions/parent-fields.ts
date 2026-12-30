@@ -39,3 +39,40 @@ for (const [n, operator, right] of [['equals', 'EqualTo', 'Banking'], ['not_equa
     ask(189, name, [on('Contact', when, ['Title', `Hq_189_${name}`], 'D', { recordTriggerType: 'Update' }), { decisions: [{ name: 'D', defaultConnector: 'No', defaultConnectorLabel: 'n', rules: [{ name: 'R', conditionLogic: 'and', conditions: [{ leftValueReference: prior, operator, rightValue: right }], connector: 'Yes' }] }] },
       ...(when === 'RecordBeforeSave' ? parts : [{ recordUpdates: parts.flatMap((part) => (part as { recordUpdates: object[] }).recordUpdates) }])], decided);
   }
+
+const said = (query: string) => `for (SObject k : ${query}) Hq_T.say((String) k.get('Description'));`;
+const tried = (dml: string) => `try { ${dml} } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); }`;
+const bosses = "Contact x = new Contact(LastName = 'Moss', Birthdate = Date.newInstance(1970, 4, 2), HasOptedOutOfEmail = true); Contact y = new Contact(LastName = 'Reed'); insert new List<Contact>{x, y}; Contact z = new Contact(LastName = 'Vale', ReportsToId = x.Id); insert z;";
+const reporting = (first: string, edit: string, then = '') => `${bosses} Contact c = new Contact(LastName = 'k'${first}); insert c; ${then} c.Title = F; ${edit} ${tried('update c;')} ${said('[SELECT Description FROM Contact WHERE Id = :c.Id]')}`;
+const reports = {
+  swapped: reporting(', ReportsToId = x.Id', 'c.ReportsToId = y.Id;'), other: reporting(', ReportsToId = y.Id', 'c.ReportsToId = x.Id;'), dropped: reporting(', ReportsToId = z.Id', 'c.ReportsToId = null;'),
+  added: reporting('', 'c.ReportsToId = x.Id;'), never: reporting('', ''), bossChanged: reporting(', ReportsToId = y.Id', '', "y.LastName = 'Moss2'; y.HasOptedOutOfEmail = true; y.Birthdate = Date.newInstance(1999, 1, 1); update y;"),
+  together: `${bosses} Contact c = new Contact(LastName = 'k', ReportsToId = y.Id); insert c; y.Title = F; y.LastName = 'Reed2'; c.Title = F; ${tried('update new List<Contact>{y, c};')} ${said('[SELECT Description FROM Contact WHERE Title = :F ORDER BY LastName]')}`,
+};
+const reportsTo = '$Record__Prior.ReportsTo';
+const titled = (name: string, when: 'RecordBeforeSave' | 'RecordAfterSave' = 'RecordBeforeSave') => on('Contact', when, ['Title', `Hq_189_${name}`], 'D', { recordTriggerType: 'Update' });
+const branch = (condition: readonly [string, string, unknown]) => ({ decisions: [{ name: 'D', defaultConnector: 'No', defaultConnectorLabel: 'n', rules: [{ name: 'R', conditionLogic: 'and', conditions: [{ leftValueReference: condition[0], operator: condition[1], rightValue: condition[2] }], connector: 'Yes' }] }] });
+const described = (value: string, at: string) => assign(at, [item('$Record.Description', value)]);
+for (const [n, field, operator, right] of [['opted', 'HasOptedOutOfEmail', 'EqualTo', true], ['opted_null', 'HasOptedOutOfEmail', 'IsNull', true], ['not_opted', 'HasOptedOutOfEmail', 'EqualTo', false], ['born_before', 'Birthdate', 'LessThan', { dateValue: '1980-01-01' }], ['born_null', 'Birthdate', 'IsNull', true], ['boss_named', 'LastName', 'Contains', 'os'], ['two_up', 'ReportsTo.LastName', 'EqualTo', 'Moss']] as const)
+  ask(189, `Boss_${n}`, [titled(`Boss_${n}`), branch([`${reportsTo}.${field}`, operator, right]), described('yes', 'Yes'), described('no', 'No')], reports);
+for (const [n, path] of [['name', 'LastName'], ['born', 'Birthdate'], ['opted', 'HasOptedOutOfEmail'], ['two_up', 'ReportsTo.LastName']] as const)
+  for (const when of ['RecordBeforeSave', 'RecordAfterSave'] as const) {
+    const name = `Boss_text_${n}_${when.slice(6)}`;
+    const write = when === 'RecordBeforeSave' ? described(ref('T') as never, 'A') : { recordUpdates: [{ name: 'A', inputReference: '$Record', inputAssignments: [{ field: 'Description', value: ref('T') }] }] };
+    ask(189, name, [on('Contact', when, ['Title', `Hq_189_${name}`], 'A', { recordTriggerType: 'Update' }), template('T', `<{!${reportsTo}.${path}}>`), write], reports);
+  }
+
+const firms = "Account p = new Account(Name = 'north', Rating = 'Hot', NumberOfEmployees = 40, AnnualRevenue = 1250.5); Account q = new Account(Name = 'south'); insert new List<Account>{p, q};";
+const dealt = (first: string, edit: string, then = '') => `${firms} Opportunity o = new Opportunity(Name = 'd', StageName = 'Prospecting', CloseDate = D10${first}); insert o; ${then} o.NextStep = F; ${edit} ${tried('update o;')} ${said('[SELECT Description FROM Opportunity WHERE Id = :o.Id]')}`.replace('D10', 'Date.newInstance(2026, 3, 10)');
+const deals = {
+  swapped: dealt(', AccountId = p.Id', 'o.AccountId = q.Id;'), other: dealt(', AccountId = q.Id', 'o.AccountId = p.Id;'), dropped: dealt(', AccountId = p.Id', 'o.AccountId = null;'), added: dealt('', 'o.AccountId = p.Id;'), never: dealt('', ''),
+  firmChanged: dealt(', AccountId = q.Id', '', "q.NumberOfEmployees = 99; q.Rating = 'Hot'; update q;"),
+};
+for (const [n, field, operator, right] of [['staff_over', 'NumberOfEmployees', 'GreaterThan', { numberValue: 10 }], ['staff_null', 'NumberOfEmployees', 'IsNull', true], ['revenue', 'AnnualRevenue', 'EqualTo', { numberValue: 1250.5 }], ['rating', 'Rating', 'EqualTo', 'Hot'], ['rating_not', 'Rating', 'NotEqualTo', 'Hot'], ['deleted', 'IsDeleted', 'EqualTo', false], ['owner_null', 'Owner.LastName', 'IsNull', true]] as const) {
+  const name = `Deal_${n}`;
+  ask(189, name, [on('Opportunity', 'RecordBeforeSave', ['NextStep', `Hq_189_${name}`], 'D', { recordTriggerType: 'Update' }), branch([`$Record__Prior.Account.${field}`, operator, right]), described('yes', 'Yes'), described('no', 'No')], deals);
+}
+for (const path of ['NumberOfEmployees', 'AnnualRevenue', 'Rating', 'IsDeleted', 'Owner.ProfileId']) {
+  const name = `Deal_text_${clean(path)}`;
+  ask(189, name, [on('Opportunity', 'RecordBeforeSave', ['NextStep', `Hq_189_${name}`], 'A', { recordTriggerType: 'Update' }), template('T', `<{!$Record__Prior.Account.${path}}> now <{!$Record.Account.${path}}>`), described(ref('T') as never, 'A')], deals);
+}

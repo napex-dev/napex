@@ -61,4 +61,19 @@ describe('logEmail', () => {
     const { host } = fakeHost([]);
     expect(() => logEmail(host, mail({ cc: 'a@example.com,b@example.com' }))).toThrow('several CC or BCC addresses');
   });
+
+  it('refuses a related record of an object whose records take no activities', () => {
+    const text = 'SaveAsActivity is not allowed with whatId that is not supported as a task whatId.';
+    const plain: SObjectDescribe = { name: 'Plain__c', keyPrefix: 'a00', fields: [{ name: 'Id', type: 'id' }] };
+    const task: SObjectDescribe = { name: 'Task', keyPrefix: '00T', fields: [{ name: 'WhatId', type: 'reference', referenceTo: ['Account'] }] };
+    const { host } = fakeHost([plain, task]);
+    const relatedId = host.run.store.records.insert(plain, new Map());
+    expect(logEmail(host, mail({ relatedId }))).toEqual({ code: 'INVALID_ID_FIELD', text: `${text}\n`, hidesCode: true });
+  });
+
+  it('stops at a CC entry with a space that is no address', () => {
+    const { host } = fakeHost([]);
+    expect(() => logEmail(host, mail({ cc: 'kim at example.org' }))).toThrow('the CC or BCC address kim at example.org');
+  });
 });
+

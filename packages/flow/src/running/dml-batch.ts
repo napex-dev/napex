@@ -7,6 +7,7 @@ import { itemsOf, recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
 import { faultPath, faultRows, missingIdFault, noRecordsFault, refusal, repeatedIdFault } from './fault.ts';
 import { flowGap, gapElement } from './gap.ts';
+import { automaticOutput } from '../resources/automatic-output.ts';
 import { compileRead } from '../resources/references.ts';
 
 const valuesOf = (row: ApexObject): string => JSON.stringify([...sobjectOf(row)!.fields.values()].map((slot) => [slot.name, slot.value]), (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
@@ -43,7 +44,7 @@ export function dmlBatch(statement: Statement, settled?: (entries: Entry<ApexObj
 
 export function compileVariableDml(b: Build, el: FlowElement, spec: { statement: 'update' | 'delete'; label: string; unbuilt: string[] }): Element {
   const input = childText(el.node, 'inputReference');
-  const unbuilt = spec.unbuilt.find((tag) => hasChild(el.node, tag)) ?? (/^\$record/i.test(input ?? '$record') ? 'inputReference ' + (input ?? 'none') : undefined);
+  const unbuilt = spec.unbuilt.find((tag) => hasChild(el.node, tag)) ?? (/^\$record/i.test(input ?? '$record') ? 'inputReference ' + (input ?? 'none') : undefined) ?? (automaticOutput(b, input!) ? `inputReference ${input}, an output stored under an element's name` : undefined);
   const read = input && !unbuilt ? compileRead(b, el.name, input) : undefined;
   const next = b.link(el.node);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;

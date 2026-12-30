@@ -1,48 +1,35 @@
 {
   "open": {
-    "Read_oText/set": "gap",
-    "Read_oText/unset": "gap",
-    "Text_oText/set": "gap",
-    "Text_oText/unset": "gap",
-    "Null_oText/set": "gap",
-    "Null_oText/unset": "gap",
-    "Read_oNum/set": "gap",
-    "Read_oNum/unset": "gap",
-    "Text_oNum/set": "gap",
-    "Text_oNum/unset": "gap",
-    "Null_oNum/set": "gap",
-    "Null_oNum/unset": "gap",
-    "Read_oYes/set": "gap",
-    "Read_oYes/unset": "gap",
-    "Text_oYes/set": "gap",
-    "Text_oYes/unset": "gap",
-    "Null_oYes/set": "gap",
-    "Null_oYes/unset": "gap",
-    "Read_oDay/set": "gap",
-    "Read_oDay/unset": "gap",
-    "Text_oDay/set": "gap",
-    "Text_oDay/unset": "gap",
-    "Null_oDay/set": "gap",
-    "Null_oDay/unset": "gap",
-    "Read_oRow/set": "gap",
-    "Read_oRow/unset": "gap",
-    "Null_oRow/set": "gap",
-    "Null_oRow/unset": "gap",
-    "Read_oRows/set": "gap",
-    "Read_oRows/unset": "gap",
-    "Null_oRows/set": "gap",
-    "Null_oRows/unset": "gap",
-    "Read_oTexts/set": "gap",
-    "Read_oTexts/unset": "gap",
-    "Null_oTexts/set": "gap",
-    "Null_oTexts/unset": "gap",
-    "Read_row_field/set": "gap",
-    "Read_row_field/unset": "gap",
-    "In_loop/skipLast": "gap",
     "In_loop/two": "gap",
-    "Then_created/set": "gap",
-    "Never_called/called": "gap",
-    "Never_called/skipped": "gap"
+    "P_currency/full": "gap",
+    "P_whole/full": "gap",
+    "P_moment/full": "gap",
+    "P_title/full": "gap",
+    "P_email/full": "gap",
+    "P_dates/full": "gap",
+    "P_numbers/full": "gap",
+    "P_cases/full": "gap",
+    "P_show_amt/full": "gap",
+    "P_show_big/full": "gap",
+    "P_show_flag/full": "gap",
+    "P_show_at/full": "gap",
+    "P_show_field/full": "gap",
+    "P_word_equal/full": "gap",
+    "P_big_over/full": "gap",
+    "P_flag_false/full": "gap",
+    "P_record_there/full": "gap",
+    "P_field_equal/full": "gap",
+    "P_flag_blank/full": "gap",
+    "P_cases_empty/full": "gap",
+    "P_loop_words/full": "gap",
+    "P_loop_cases/full": "gap",
+    "P_create_id/full": "gap",
+    "P_create_twice/full": "gap",
+    "P_create_update/full": "gap",
+    "P_create_delete/full": "gap",
+    "P_create_cases/full": "gap",
+    "P_again/three": "gap",
+    "P_passed_on/full": "gap"
   },
   "answers": {
     "Read_oText/set": {
@@ -264,6 +251,281 @@
       "key": "beaec9fd2b066222",
       "asked": "2026-12-30T20:29:05.998Z",
       "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_currency/full": {
+      "key": "cf20ce303e6be66f",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = 1250.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_currency/idle": {
+      "key": "60a185f81b4368dc",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_whole/full": {
+      "key": "5ec3b8ac4a9fd724",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = 4200000.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_whole/idle": {
+      "key": "f10eb1821d1b2c08",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_moment/full": {
+      "key": "81f05db22330a5b4",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = 2026-11-02 23:30:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_moment/idle": {
+      "key": "3cbd07482145705a",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_title/full": {
+      "key": "46e6102ac3690a5f",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = chief\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_title/idle": {
+      "key": "d9706f9761284827",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_email/full": {
+      "key": "7182599af519bcfa",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_email/idle": {
+      "key": "3bdf8ef542eea380",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_dates/full": {
+      "key": "222307bae7d21ef8",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = (2026-01-31 00:00:00)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_dates/idle": {
+      "key": "5d8e7f2033a5901e",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_numbers/full": {
+      "key": "6539b89daa6ffcf9",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = (2.5, 40.0)\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_numbers/idle": {
+      "key": "cbc0bef1fb56ebac",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_cases/full": {
+      "key": "b22df7816415cdf6",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = [{\"Subject\":\"first case\"},{\"Subject\":\"second case\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_cases/idle": {
+      "key": "37e6b8ee05853d61",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_amt/full": {
+      "key": "7d353f460e633065",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <$1,250.00>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_amt/idle": {
+      "key": "c25f899c719c2886",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_big/full": {
+      "key": "1de79dd3b267cecf",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <4,200,000>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_big/idle": {
+      "key": "33e4be797288b5bc",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_flag/full": {
+      "key": "5aeefd924422adb9",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <false>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_flag/idle": {
+      "key": "c3d1c23b3ecf862b",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_at/full": {
+      "key": "eef0940f6b54fd5d",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <11/2/2026, 3:30 PM>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_at/idle": {
+      "key": "d0c544912a2fa24d",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_field/full": {
+      "key": "99960fe19890eb1d",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <chief>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_show_field/idle": {
+      "key": "24dc6e85ef1bfeda",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = <>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_word_equal/full": {
+      "key": "4ebb2350b9a60b37",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_word_equal/idle": {
+      "key": "f747aa1ef987f153",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_big_over/full": {
+      "key": "4094620220d63939",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_big_over/idle": {
+      "key": "c6c6da8f7523728a",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_flag_false/full": {
+      "key": "a46f35237de62744",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_flag_false/idle": {
+      "key": "733a86245bc217e5",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_record_there/full": {
+      "key": "42ac0cee42cfbbca",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_record_there/idle": {
+      "key": "84f10ed1a734b294",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_field_equal/full": {
+      "key": "39deb3c73df7d40a",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_field_equal/idle": {
+      "key": "9327245038b671d0",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_flag_blank/full": {
+      "key": "1717486b5faff119",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_flag_blank/idle": {
+      "key": "ddf3a126c37f8e1a",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_cases_empty/full": {
+      "key": "f525a10e1fe01983",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_cases_empty/idle": {
+      "key": "1b7eb0ba7d950d0b",
+      "asked": "2026-12-30T21:16:06.741Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_loop_words/full": {
+      "key": "63407380eadf071a",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = bluered\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_loop_words/idle": {
+      "key": "976ea26a7377d898",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_loop_cases/full": {
+      "key": "a181c9dd626bfd85",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = first casesecond case\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_loop_cases/idle": {
+      "key": "6bcc0626b0fdad7e",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_create_id/full": {
+      "key": "119d715fcbdf0870",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = has id\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nfull chief"
+    },
+    "P_create_twice/full": {
+      "key": "8bd49e1287e373d2",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = twice\nlimits: queries 0, query rows 0, dml 2, dml rows 2\nfull chief\nfull chief"
+    },
+    "P_create_update/full": {
+      "key": "0acafb1c3545b64c",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nfull chief"
+    },
+    "P_create_delete/full": {
+      "key": "e680237f0aee032c",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to delete records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nfull chief"
+    },
+    "P_create_cases/full": {
+      "key": "4a38eec61e44fc87",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = id;id;\nlimits: queries 0, query rows 0, dml 1, dml rows 2\n2"
+    },
+    "P_never_word/skipped": {
+      "key": "83738a1cf6338724",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_never_cases/skipped": {
+      "key": "eb80e32b4d3a4fe3",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_never_number_null/skipped": {
+      "key": "57e0ff03767419a8",
+      "asked": "2026-12-30T21:16:14.238Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_again/three": {
+      "key": "74bcd71fb1a57f0b",
+      "asked": "2026-12-30T21:15:25.438Z",
+      "said": "vOut = full,,last\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_passed_on/full": {
+      "key": "205e4149ecf1b00c",
+      "asked": "2026-12-30T21:15:25.438Z",
+      "said": "vOut = fullfull\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_passed_on/idle": {
+      "key": "9258dda47c83d628",
+      "asked": "2026-12-30T21:15:25.438Z",
+      "said": "vOut = \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }
 }

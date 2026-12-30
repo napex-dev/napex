@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { string } from '@napex/apex-model';
+import { sobjectOf, string, type ApexObject } from '@napex/apex-model';
 import { assign, fakeFlows, flow, reference, sobjectNamed, startAt, to, variable } from '../running/fake-flow-host.ts';
 
 const owned = sobjectNamed('Owned__c', [], { fields: [{ name: 'Id', type: 'id' }, { name: 'OwnerId', type: 'reference', referenceTo: ['Group', 'User'], relationshipName: 'Owner' }] });
@@ -23,5 +23,26 @@ describe('$User', () => {
     expect(reads('$User.Id')).toEqual({ vOut: '005000000000001' });
     expect(() => reads('$User.Title')).toThrow('reference to $User.Title');
     expect(() => reads('$Profile.Name')).toThrow('reference to $Profile.Name');
+  });
+});
+
+describe('a lookup assigned on a record variable that holds no record', () => {
+  const assigned = (given: string, value = 'vId') => {
+    const body = startAt('Set') + assign('Set', 'vRow.OwnerId', reference(value)) + variable('vId', 'String', 'input') + '<constants><name>Empty</name><dataType>String</dataType><value><stringValue></stringValue></value></constants><variables><name>vRow</name><dataType>SObject</dataType><objectType>Owned__c</objectType><isOutput>true</isOutput></variables>';
+    const out = fakeFlows([flow('Starts', body)], {}, [owned, user]).invoke({ vId: string(given) }).vRow!;
+    return sobjectOf(out as ApexObject)!.fields.get('ownerid')?.value;
+  };
+
+  it('starts a record that holds exactly what was assigned', () => {
+    expect(assigned('')).toEqual(string(''));
+    expect(assigned('nope')).toEqual(string('nope'));
+    expect(assigned('', 'Empty')).toEqual(string(''));
+  });
+});
+
+describe('Create Records of a record variable', () => {
+  it('stops at an empty OwnerId', () => {
+    const body = startAt('Set') + assign('Set', 'vRow.OwnerId', reference('vId'), 'Make') + variable('vId', 'String', 'input') + '<recordCreates><name>Make</name><inputReference>vRow</inputReference></recordCreates><variables><name>vRow</name><dataType>SObject</dataType><objectType>Owned__c</objectType></variables>';
+    expect(() => fakeFlows([flow('Makes', body)], {}, [owned, user]).invoke({ vId: string('') })).toThrow('Create Records of a record whose OwnerId is empty');
   });
 });

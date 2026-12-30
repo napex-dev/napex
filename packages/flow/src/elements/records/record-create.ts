@@ -14,6 +14,11 @@ import { compileAssignedFields } from './assigned-fields.ts';
 
 const holdsRecord = (v: Value): boolean => v?.t === 'Ref' && !!sobjectOf(v.v);
 
+function emptyOwner(row: ApexObject): boolean {
+  const owner = sobjectOf(row)!.fields.get('ownerid');
+  return !!owner && (owner.value === null || (owner.value.t === 'String' && owner.value.v === ''));
+}
+
 export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
@@ -53,6 +58,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
           fr.host.countDml(1);
           return next();
         }
+        if (rows.some(emptyOwner)) throw flowGap(fr, el.name, 'Create Records of a record whose OwnerId is empty');
         if (stored) rows = rows.map(withCopy);
         else if (holder !== undefined && holdsRecord(given)) rows = recordsIn(copyToCollect(given));
         else if (holder !== undefined) {

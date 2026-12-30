@@ -1,6 +1,6 @@
 // The Flow runner's host as a running Apex program fills it: what an interview saves, queries, evaluates and reads through it.
 
-import { ApexException, NotImplementedError, nullPointer } from '@napex/apex-model';
+import { ApexException, NotImplementedError, nullPointer, passTime } from '@napex/apex-model';
 import { programOf } from '@napex/apex-model/host';
 import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
@@ -28,7 +28,10 @@ export const flowHost = (ctx: NativeContext) => ({
   hasOrgWideAddress: (address: string) => orgWideIdOf(saveHost(ctx), address) !== null,
   idsOf: (object: string) => rowsNamed(orgRun(ctx), object).flatMap((row) => (row.deleted ? [] : [row.id])),
   evaluateFormula: (formula: FlowFormula) => evaluateFlowFormula(formulaHostOf(ctx), formula),
-  clock: () => flowClock({ timeZone: runningTimeZone(orgRun(ctx), ctx.loc) }),
+  clock: () => {
+    passTime(1);
+    return flowClock({ timeZone: runningTimeZone(orgRun(ctx), ctx.loc) });
+  },
   timeZone: () => runningTimeZone(orgRun(ctx), ctx.loc),
   userLocale: () => ({ locale: runningLocale(orgRun(ctx), ctx.loc), language: runningLanguage(orgRun(ctx), ctx.loc) }),
   companyCurrency: () => {

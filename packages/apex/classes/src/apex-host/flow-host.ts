@@ -4,7 +4,7 @@ import { ApexException, NotImplementedError, nullPointer, passTime } from '@nape
 import { programOf } from '@napex/apex-model/host';
 import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
-import { countDml, rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
+import { countDml, countDmlRows, rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
 import { logEmail, orgWideIdOf, save, type Verb } from '@napex/org/saving';
@@ -64,4 +64,5 @@ export const flowHost = (ctx: NativeContext) => ({
   warn: (message: string) => ctx.warn(message),
   runningTest: () => ctx.runningTest(),
   countDml: (rows: number) => countDml(orgRun(ctx), rows, ctx.loc),
+  countDmlRows: (rows: number) => countDmlRows(orgRun(ctx), rows, ctx.loc),
 });

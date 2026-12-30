@@ -38,6 +38,11 @@ export function countDml(run: OrgRun, rows: number, loc: SourceLoc, always = fal
   c.dmlStatements++;
   if (run.limits.readOnly) throw new NotImplementedError('DML in a cacheable=true method', loc);
   if (c.dmlStatements > LIMIT_DML_STATEMENTS) exceeded(run, 'DML statements', c.dmlStatements, LIMIT_DML_STATEMENTS, loc);
+  countDmlRows(run, rows, loc);
+}
+
+export function countDmlRows(run: OrgRun, rows: number, loc: SourceLoc): void {
+  const c = current(run);
   c.dmlRows += rows;
   if (c.dmlRows > LIMIT_DML_ROWS) exceeded(run, 'DML rows', c.dmlRows, LIMIT_DML_ROWS, loc);
 }

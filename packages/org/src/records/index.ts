@@ -14,6 +14,7 @@ export {
   countCursor,
   countCursorFetch,
   countDml,
+  countDmlRows,
   countPublishImmediate,
   countQuery,
   countSosl,

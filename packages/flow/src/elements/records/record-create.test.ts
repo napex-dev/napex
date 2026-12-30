@@ -44,3 +44,24 @@ describe('Create Records of what Apex passed in', () => {
     expect(out.v.native.items.map(idOf)).toEqual(['a00', 'a01']);
   });
 });
+
+describe('Create and Delete Records of no record', () => {
+  const run = (element: 'recordCreates' | 'recordDeletes') => {
+    const counted: number[] = [];
+    const xml = `${variable('vIn', 'SObject', 'input', true)}<${element}><name>C</name><inputReference>vIn</inputReference></${element}>${startAt('C')}`;
+    const { start } = fakeFlows([flow('Empty', xml)], { countDml: (rows: number) => void counted.push(rows), runningTest: () => true });
+    return { counted, start };
+  };
+
+  it('counts one DML row for the create', () => {
+    const { counted, start } = run('recordCreates');
+    start({ vIn: listValue([]) });
+    expect(counted).toEqual([1]);
+  });
+
+  it('fails the delete and counts nothing', () => {
+    const { counted, start } = run('recordDeletes');
+    expect(() => start({})).toThrow('No records in Salesforce match your delete criteria.');
+    expect(counted).toEqual([]);
+  });
+});

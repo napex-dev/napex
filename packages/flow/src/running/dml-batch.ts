@@ -3,9 +3,9 @@
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { ApexException, findField, getField, sobjectOf, type ApexObject } from '@napex/apex-model';
 import type { Statement } from './host.ts';
-import { recordsIn } from '../resources/collections.ts';
+import { itemsOf, recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
-import { faultPath, faultRows, missingIdFault, refusal, repeatedIdFault } from './fault.ts';
+import { faultPath, faultRows, missingIdFault, noRecordsFault, refusal, repeatedIdFault } from './fault.ts';
 import { flowGap, gapElement } from './gap.ts';
 import { compileRead } from '../resources/references.ts';
 
@@ -27,8 +27,15 @@ function eachOnce(statement: Statement, entries: Entry<ApexObject[]>[]): { rows:
 export function dmlBatch(statement: Statement, settled?: (entries: Entry<ApexObject[]>[]) => void): Batch<ApexObject[]> {
   return {
     perform(entries) {
+      const empty = entries.filter((entry) => !entry.request.length).length;
+      if (statement === 'delete' && empty) {
+        for (const entry of entries) entry.fault = noRecordsFault();
+        return;
+      }
       const { rows, saved } = eachOnce(statement, entries);
-      faultRows(entries, statement, saved, entries[0]!.frame.host.save(statement, rows));
+      const { host } = entries[0]!.frame;
+      if (statement === 'insert' && empty) rows.length ? host.countDmlRows(empty) : host.countDml(empty);
+      if (rows.length) faultRows(entries, statement, saved, host.save(statement, rows));
       settled?.(entries);
     },
   };
@@ -45,10 +52,11 @@ export function compileVariableDml(b: Build, el: FlowElement, spec: { statement:
   return {
     name: el.name,
     run(fr) {
-      const rows = recordsIn(read(fr));
+      const given = read(fr);
+      const rows = recordsIn(given);
       if (!rows.length) {
         if (spec.statement === 'update') return next();
-        throw flowGap(fr, el.name, `${spec.label} of no record`);
+        if (fr.onEvent || itemsOf(given).length) throw flowGap(fr, el.name, `${spec.label} of no record`);
       }
       if (rows.some((row) => idOf(row) === null)) {
         if (fr.record || fr.onEvent) throw flowGap(fr, el.name, `${spec.label} of a record without an Id`);

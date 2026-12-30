@@ -53,11 +53,12 @@ describe('one statement that writes one record twice', () => {
   const flows = fakeFlows([flow('Sees', assign('Put', '$Record.Tag__c', literal('ran')) + recordStart('Put', 'RecordAfterSave', gated))]);
 
   it('is a gap where a record-triggered flow starts for it', () => {
-    expect(() => flows.save(twice('mine'), { event: 'update' })).toThrow('flow Sees: a statement that writes one record twice');
+    expect(() => flows.save(twice('mine'), { event: 'update', writesOneTwice: true })).toThrow('flow Sees: a statement that writes one record twice');
   });
 
-  it('runs where none does', () => {
-    expect(flows.save(twice('other'), { event: 'update' })).toEqual([]);
+  it('runs where none does, and for a statement that writes each record one way', () => {
+    expect(flows.save(twice('other'), { event: 'update', writesOneTwice: true })).toEqual([]);
+    expect(flows.save(twice('mine'), { event: 'update' })).toEqual([]);
   });
 });
 

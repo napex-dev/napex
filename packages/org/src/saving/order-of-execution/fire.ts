@@ -2,7 +2,7 @@
 
 import type { OrgRun } from '../../records/index.ts';
 import type { SaveHost } from '../save-host.ts';
-import { NotImplementedError, type ApexObject, type SObjectDescribe } from '@napex/apex-model';
+import { type ApexObject, type SObjectDescribe } from '@napex/apex-model';
 import { fillFormulas } from '../../formulas/index.ts';
 import { idOf, sobject } from './rows.ts';
 import { runTriggerEvent } from './trigger-event.ts';
@@ -17,8 +17,6 @@ export function fire(host: SaveHost, d: SObjectDescribe, op: TriggerOp, before: 
   if (tooDeep) return tooDeep;
   for (const rec of [...(news ?? []), ...(olds ?? [])]) fillFormulas(host.formulas, sobject(rec), true);
   const ids = (records: ApexObject[] | null) => records && records.map((r) => idOf(r)!);
-  const written = op === 'update' ? ids(news) : null;
-  if (written && new Set(written).size < written.length) throw new NotImplementedError(`triggers of a statement that writes one ${d.name} twice`, host.loc);
   const fired = { object: d.name, op, before, news, olds, newIds: before && op === 'insert' ? null : ids(news), oldIds: ids(olds) };
   const failure = runTriggerEvent(host.run, triggers, fired, 'stop');
   if (!failure) return null;

@@ -1,6 +1,6 @@
 // Faults of Update and Delete Records and what stays (#184), Delete Records with filters (#194).
 import { FAULT, ask, assign, item, on, rec, ref, start, v } from '../ask.ts';
-import { go, three, left, locked } from '../fixtures.ts';
+import { D10, go, three, left, locked } from '../fixtures.ts';
 
 for (const caught of [true, false]) {
   const x = caught ? { faultConnector: 'Fault' } : {};
@@ -66,3 +66,39 @@ for (const caught of [false, true]) {
     oneHeld: `List<Account> rs = new List<Account>{new Account(Name = 'hq1'), new Account(Name = 'hq2')}; insert rs; insert new Case(AccountId = rs[1].Id); for (Account a : rs) a.Site = F; for (Database.SaveResult s : Database.update(rs, false)) Hq_T.say(s.isSuccess() + ' ' + s.getErrors()); ${left}`,
   });
 }
+
+const flags = (object: string, where: string) => `for (${object} k : [SELECT IsDeleted, Description FROM ${object} WHERE ${where} ORDER BY CreatedDate, Id ALL ROWS]) Hq_T.say('deleted ' + k.IsDeleted + ' ' + k.Description);`;
+const measured = (body: string) => `Integer d = Limits.getDmlStatements(), w = Limits.getDmlRows(); ${body} Hq_T.say('dml ' + (Limits.getDmlStatements() - d) + ', rows ' + (Limits.getDmlRows() - w));`;
+const GATE: Record<string, string> = { Lead: 'Title', Task: 'Subject', Opportunity: 'NextStep', Contact: 'Department', Account: 'Fax' };
+const gone = (name: string, object: string, parts: readonly object[], runs: Record<string, string>, trigger = 'Create') => ask(194, `Prove_${name}`, [on(object, 'RecordAfterSave', [GATE[object]!, `Hq_194_Prove_${name}`], 'Do', { recordTriggerType: trigger }), ...parts], runs);
+const removeOwn = (x = {}) => ({ recordDeletes: [{ name: 'Do', inputReference: '$Record', ...x }] });
+
+gone('lead', 'Lead', [removeOwn()], {
+  several: `${measured(`List<Lead> ls = new List<Lead>{new Lead(LastName = 'a', Company = 'c', Title = F), new Lead(LastName = 'b', Company = 'c', Title = F), new Lead(LastName = 'c', Company = 'c', Title = 'keep')}; insert ls;`)} for (Lead l : ls) Hq_T.say('has Id ' + (l.Id != null)); ${flags('Lead', "Company = 'c'")} Hq_T.say('left ' + [SELECT COUNT() FROM Lead WHERE Company = 'c']);`,
+  again: `Lead l = new Lead(LastName = 'a', Company = 'c', Title = F); insert l; try { delete l; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); }`,
+  upserted: `Lead l = new Lead(LastName = 'a', Company = 'c', Title = F); insert l; try { upsert l; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); }`,
+});
+gone('task', 'Task', [removeOwn()], {
+  updated: `List<Task> ts = new List<Task>{new Task(Subject = 'x'), new Task(Subject = 'y')}; insert ts; ${measured(`for (Task t : ts) t.Subject = F; update ts;`)} for (Task k : [SELECT IsDeleted FROM Task WHERE Subject = :F ALL ROWS]) Hq_T.say('deleted ' + k.IsDeleted); Hq_T.say('left ' + [SELECT COUNT() FROM Task WHERE Subject = :F]);`,
+}, 'Update');
+const opp = (name: string, description: string) => `new Opportunity(Name = '${name}', StageName = 'Prospecting', CloseDate = ${D10}, NextStep = ${description})`;
+gone('reads', 'Opportunity', [v('vMsg', 'String'), removeOwn({ connector: 'Find' }), { recordLookups: [{ name: 'Find', object: 'Opportunity', getFirstRecordOnly: true, storeOutputAutomatically: true, filterLogic: 'and', filters: [{ field: 'Id', operator: 'EqualTo', value: ref('$Record.Id') }], connector: 'Log' }] }, { recordCreates: [{ name: 'Log', object: 'Account', inputAssignments: [{ field: 'Name', value: 'hq log' }, { field: 'Site', value: ref('$Record.Name') }, { field: 'Description', value: ref('Find.Name') }] }] }], {
+  one: `Opportunity o = ${opp('hq opp', 'F')}; ${measured('insert o;')} ${left}`,
+});
+for (const [name, second] of [['thenUpdate', { recordUpdates: [{ name: 'Then', inputReference: '$Record', inputAssignments: [{ field: 'Description', value: 'after' }], faultConnector: 'Fault' }] }], ['twice', { recordDeletes: [{ name: 'Then', inputReference: '$Record', faultConnector: 'Fault' }] }]] as const) {
+  gone(name, 'Opportunity', [v('vMsg', 'String'), removeOwn({ connector: 'Then' }), second, FAULT('Log'), { recordCreates: [{ name: 'Log', object: 'Account', inputAssignments: [{ field: 'Name', value: 'hq log' }, { field: 'Description', value: ref('vMsg') }] }] }], {
+    one: `Opportunity o = ${opp('hq opp', 'F')}; try { insert o; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); } ${left} ${flags('Opportunity', "Name = 'hq opp'")}`,
+  });
+}
+const caseHeld = `List<Contact> cs = new List<Contact>{new Contact(LastName = 'hq1'), new Contact(LastName = 'hq2'), new Contact(LastName = 'hq3')}; insert cs; insert new Case(ContactId = cs[1].Id); for (Contact c : cs) c.Department = F;`;
+const contacts = "for (Contact k : [SELECT LastName, IsDeleted, Title FROM Contact WHERE LastName LIKE 'hq%' ORDER BY LastName ALL ROWS]) Hq_T.say(k.LastName + ' deleted ' + k.IsDeleted + ' ' + k.Title);";
+const unnumbered = (text: string) => `String.valueOf(${text}).replaceAll('[0-9]{8}', 'N')`;
+gone('heldContact', 'Contact', [v('vMsg', 'String'), removeOwn({ faultConnector: 'Fault' }), FAULT('Mark'), { recordUpdates: [{ name: 'Mark', inputReference: '$Record', inputAssignments: [{ field: 'Title', value: ref('vMsg') }] }] }], {
+  partial: `${caseHeld} ${measured('for (Database.SaveResult s : Database.update(cs, false)) Hq_T.say(String.valueOf(s.isSuccess()));')} for (Contact k : [SELECT LastName, IsDeleted, Title FROM Contact WHERE LastName LIKE 'hq%' ORDER BY LastName ALL ROWS]) Hq_T.say(k.LastName + ' deleted ' + k.IsDeleted + ' ' + ${unnumbered('k.Title')}?.replaceAll('003[A-Za-z0-9]{15}', 'I'));`,
+}, 'Update');
+gone('heldContactBare', 'Contact', [removeOwn()], {
+  all: `${caseHeld} try { update cs; } catch (DmlException e) { Hq_T.say(e.getNumDml() + ' ' + e.getDmlIndex(0) + ' ' + e.getDmlType(0) + ' ' + ${unnumbered('e.getDmlMessage(0)')}); } ${contacts}`,
+}, 'Update');
+gone('cascade', 'Account', [removeOwn()], {
+  children: `Account a = new Account(Name = 'hq1'); insert a; insert new List<Contact>{new Contact(LastName = 'hq1', AccountId = a.Id), new Contact(LastName = 'hq2', AccountId = a.Id)}; a.Fax = F; ${measured('update a;')} ${contacts} ${left}`,
+}, 'Update');

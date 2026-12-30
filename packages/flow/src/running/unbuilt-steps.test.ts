@@ -39,6 +39,7 @@ const UNBUILT: [string, string, string][] = [
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
   ['Delete Records with filters', element('recordDeletes', 'Do', '<object>Widget__c</object><filters/>'), 'Delete Records with filters'],
+  ['Delete Records of $Record outside an after-save flow', element('recordDeletes', 'Do', '<inputReference>$Record</inputReference>'), 'Delete Records with inputReference $Record outside an after-save flow'],
   ['Update Records of a parent of $Record without field values', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference>'), 'Update Records with no inputAssignments'],
   ['Update Records of a parent of $Record outside an after-save flow', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference><inputAssignments><field>Name</field></inputAssignments>'), 'Update Records with inputReference $Record.Box__r outside an after-save flow'],
   ['Get Records without an output', element('recordLookups', 'Do', '<object>Widget__c</object>'), 'Get Records without an output variable'],

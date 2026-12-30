@@ -36,6 +36,15 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const saving = triggering(call('apex', 'Shout', input('names', reference('$Record.Name'))), 'Call');
     fakeFlows([saving], { invocable: () => shout(requests) }).save([record(widget, { Name: 'b' }), record(widget, { Name: 'c' })]);
     expect(requests.map((r) => r.map((v) => (v as { v: string }).v))).toEqual([['a'], ['b', 'c']]);
+
+    const row = record(widget, { Name: 'w' });
+    const made = (type: string, value: Value): InvocableAction => ({ inputs: [], outputs: [{ name: 'made', type: { name: type, args: [] }, required: false }], call: (all) => all.map(() => new Map([['made', value]])) });
+    const stored = (read: string, then = assign('Put', 'vOut', reference(read))) => flow('Store', `${out}${call('apex', 'Make', '<storeOutputAutomatically>true</storeOutputAutomatically>', 'Put')}${then}${startAt('Call')}`);
+    const gives = (read: string, action: InvocableAction) => fakeFlows([stored(read)], { invocable: () => action }).invoke();
+    expect(gives('Call.made.Name', made('Widget__c', ref(row)))).toEqual({ vOut: 'w' });
+    expect(() => gives('Call.made', made('Box', listValue([])))).toThrow('reading made, an output');
+    const template = `<textTemplates><name>T</name><text>{!Call.made}</text></textTemplates>${assign('Put', 'vOut', reference('T'))}`;
+    expect(() => fakeFlows([stored('', template)], { invocable: () => made('Widget__c', ref(row)) }).invoke()).toThrow('a record or a collection an Apex action stored, in a text template');
   },
 
   assignments() {
@@ -95,6 +104,13 @@ const TESTS: Record<keyof typeof elements, () => void> = {
     const flows = fakeFlows([flow('Remove', `${get('Delete')}${remove}${startAt('Get')}`)], found([record(widget, { Id: 'w1', Name: 'gone' })]));
     flows.invoke();
     expect(flows.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Name'))])).toEqual([['delete', ['gone']]]);
+
+    const own = triggering(`<recordDeletes><name>Delete</name><inputReference>$Record</inputReference></recordDeletes>`, 'Delete');
+    const after = fakeFlows([own]);
+    after.save([record(widget, { Id: 'w1' }), record(widget, { Id: 'w2' })]);
+    expect(after.saved.map((s) => [s.statement, s.rows.map((r) => read(r, 'Id'))])).toEqual([['delete', ['w1', 'w2']]]);
+    const refused = fakeFlows([own], { save: () => [{ index: 0, code: 'CODE', message: 'no' }] });
+    expect(refused.save([record(widget, { Id: 'w1' }), record(widget, { Id: 'w2' })]).map((f) => [f.row, f.errors[0]!.code])).toEqual([[0, 'CODE']]);
   },
 
   recordLookups() {

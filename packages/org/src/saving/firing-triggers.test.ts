@@ -51,7 +51,7 @@ describe('the trigger context', () => {
     const { host } = fakeHost([widget], { Widget__c: () => {} });
     const Id = inserted(host);
     const twice = [row(widget, { Id, Name: 'b' }), row(widget, { Id, Name: 'c' })];
-    expect(() => save(host, { verb: 'update', rows: twice, allOrNone: true, refusalStops: true })).toThrow('triggers of a statement of a flow that writes one Widget__c twice');
+    expect(() => save(host, { verb: 'update', rows: twice, allOrNone: true, ofFlow: true })).toThrow('triggers of a statement of a flow that writes one Widget__c twice');
   });
 
   it('is shared by the triggers of an event: a later before trigger sees an earlier one\'s changes', () => {

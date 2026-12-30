@@ -1,4 +1,4 @@
-// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement, where one that holds no record counts as one row (cases dml/170, 171, flow questions of #193). The records of a variable are inserted as copies, so only the variable the element names holds their Ids (flow questions of #251).
+// Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement, where one that holds no record counts as one row (cases dml/170, 171, flow questions of #193). The records of a variable are inserted as copies, so only the variable or the Apex action output the element names holds their Ids (flow questions of #251 and #201).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
@@ -14,14 +14,20 @@ import { compileAssignedFields } from './assigned-fields.ts';
 
 const holdsRecord = (v: Value): boolean => v?.t === 'Ref' && !!sobjectOf(v.v);
 
+function emptyOwner(row: ApexObject): boolean {
+  const owner = sobjectOf(row)!.fields.get('ownerid');
+  return !!owner && (owner.value === null || (owner.value.t === 'String' && owner.value.v === ''));
+}
+
 export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const object = childText(el.node, 'object') ?? '';
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const assignFields = compileAssignedFields(b, el);
   const input = childText(el.node, 'inputReference');
   const readInput = input ? compileRead(b, el.name, input) : undefined;
-  const holder = input ? b.slotNamed(input.toLowerCase()) : undefined;
-  const stored = input !== undefined && automaticOutput(b, input) !== undefined;
+  const output = input ? automaticOutput(b, input) : undefined;
+  const stored = output?.element.kind === 'subflows';
+  const holder = output?.element.kind === 'actionCalls' ? output.slot : input ? b.slotNamed(input.toLowerCase()) : undefined;
   if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, `Create Records of ${input}, an output stored under an element's name that the flow names elsewhere too`);
   const idTo = childText(el.node, 'assignRecordIdToReference');
   const writeId: Write | undefined = idTo ? compileWrite(b, el.name, idTo) : undefined;
@@ -52,6 +58,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
           if (fr.onEvent || (fr.record && itemsOf(given).length)) throw flowGap(fr, el.name, 'Create Records of no record');
           return { batch, request: rows, then: next(), ...faultPath(onFault) };
         }
+        if (rows.some(emptyOwner)) throw flowGap(fr, el.name, 'Create Records of a record whose OwnerId is empty');
         if (stored) rows = rows.map(withCopy);
         else if (holder !== undefined && holdsRecord(given)) rows = recordsIn(copyToCollect(given));
         else if (holder !== undefined) {

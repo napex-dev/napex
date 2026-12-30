@@ -11,7 +11,9 @@ export interface RecordFlowRow {
 
 export type FlowFormulaType = 'boolean' | 'string' | 'number' | 'date' | 'datetime';
 
-export const FLOW_FORMULA_GLOBALS: ReadonlySet<string> = new Set(['$record', '$record__prior', '$flow', '$label', '$api', '$setup', '$user.id', '$profile.name']);
+const FORMULA_GLOBALS: ReadonlySet<string> = new Set(['$record', '$record__prior', '$flow', '$label', '$api', '$setup', '$user.id', '$profile.name']);
+
+export const isGivenToFormula = (ref: string, entry: boolean): boolean => FORMULA_GLOBALS.has(ref.split('.')[0]!.toLowerCase()) || (!entry && FORMULA_GLOBALS.has(ref.toLowerCase()));
 
 export interface FlowFormula {
   object?: SObjectDescribe;

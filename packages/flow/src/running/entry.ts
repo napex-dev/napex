@@ -1,7 +1,7 @@
 // Flow runner: entry conditions, the rows a record-triggered flow starts for: its conditions or its formula, evaluated on `$Record`, and whether the record must have changed to meet them.
 
 import { childText, type XmlNode } from '@napex/schema';
-import { boolean, double, findField, FLOW_FORMULA_GLOBALS, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { boolean, double, findField, isGivenToFormula, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { isChanged, joined, joinOf, OPERATORS } from '../resources/conditions.ts';
 import { flowFieldValue } from '../resources/references.ts';
 import { MERGE_FIELD, named } from '../resources/resources.ts';
@@ -92,7 +92,7 @@ function noteUnreadGlobals(b: Build, expression: string, seen: readonly string[]
     const lower = ref.split('.')[0]!.toLowerCase();
     const other = named(b.def.formulas, ref);
     if (other && !seen.includes(lower)) noteUnreadGlobals(b, other.expression, [...seen, lower]);
-    else if (lower.startsWith('$') && !FLOW_FORMULA_GLOBALS.has(lower)) b.gap(ENTRY, `the formula reading ${ref}`);
+    else if (lower.startsWith('$') && !isGivenToFormula(ref, true)) b.gap(ENTRY, `the formula reading ${ref}`);
   }
 }
 

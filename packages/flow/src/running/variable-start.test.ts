@@ -61,3 +61,17 @@ describe('a default of ten million or more', () => {
     expect(() => run(own('Number') + variable('vOut', 'Number', 'output') + assign('Put', 'vOut', reference('vBig')) + startAt('Put'))).toThrow('flow Starts.Put: reading vBig');
   });
 });
+
+describe('a number constant', () => {
+  const five = '<constants><name>FIVE</name><dataType>Number</dataType><value><numberValue>5.00</numberValue></value></constants>';
+  const decide = `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vIn</leftValueReference><operator>StartsWith</operator><rightValue>${reference('FIVE')}</rightValue></conditions>${to('Then')}</rules></decisions>`;
+
+  it('is compared as text (case dml/1188)', () => {
+    const body = five + variable('vIn', 'String', 'input') + variable('vOut', 'String', 'output') + decide + assign('Then', 'vOut', literal('met')) + startAt('Which');
+    expect(run(body, { vIn: string('5x') }).vOut).toBe('met');
+  });
+
+  it('stops with a Gap when it is assigned to an output', () => {
+    expect(() => run(five + variable('vOut', 'Number', 'output') + assign('Put', 'vOut', reference('FIVE')) + startAt('Put'))).toThrow('flow Starts.Put: reference to FIVE');
+  });
+});

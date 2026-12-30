@@ -77,8 +77,6 @@ export function compileRead(b: Build, element: string, name: string): Read {
   }
   const template = !field ? named(b.def.textTemplates, head) : undefined;
   if (template) return compileTemplate(b, element, template, compileRead);
-  const constant = !field ? numberConstant(b, lower) : undefined;
-  if (constant) return () => constant;
   const automatic = field ? compileAutomaticRead(b, head, field) : undefined;
   if (automatic) return automatic;
   const slot = b.slotNamed(lower);
@@ -178,6 +176,8 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
 export function compileComparedValue(b: Build, element: string, node: XmlNode | undefined): Read {
   const lit = node?.children[0];
   const lower = lit?.name === 'elementReference' ? lit.text.toLowerCase() : undefined;
+  const constant = lower === undefined ? undefined : numberConstant(b, lower);
+  if (constant) return () => constant;
   const slot = [...b.def.variables.values()].some((v) => v.name.toLowerCase() === lower) ? b.slotNamed(lower!) : undefined;
   return slot === undefined ? compileValue(b, element, node) : (fr) => fr.slots[slot]!;
 }

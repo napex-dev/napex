@@ -12,7 +12,23 @@
     "Filter_bare/oneFails": "gap",
     "Logic_bare/one": "gap",
     "Logic_bare/both": "gap",
-    "Record_AfterSave/insert": "gap"
+    "Record_AfterSave/insert": "gap",
+    "Own_bare/insertOne": "gap",
+    "Own_bare/insertSeveral": "gap",
+    "Own_bare/updateOne": "gap",
+    "Own_bare/updateSeveral": "gap",
+    "Own_bare/updateAfterwards": "gap",
+    "Held_bare/free": "gap",
+    "Held_bare/held": "gap",
+    "Held_bare/oneHeld": "gap",
+    "Own_caught/insertOne": "gap",
+    "Own_caught/insertSeveral": "gap",
+    "Own_caught/updateOne": "gap",
+    "Own_caught/updateSeveral": "gap",
+    "Own_caught/updateAfterwards": "gap",
+    "Held_caught/free": "gap",
+    "Held_caught/held": "gap",
+    "Held_caught/oneHeld": "gap"
   },
   "answers": {
     "Filter_caught/two": {
@@ -89,6 +105,86 @@
       "key": "217f08b8ccc5b3c1",
       "asked": "2026-12-30T17:39:28.728Z",
       "refused": "Do (Delete Records) - A flow can’t include Delete Records elements when TriggerType is set to Record—Run Before Save."
+    },
+    "Own_bare/insertOne": {
+      "key": "b4c3b7c7401fbf0b",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 2\nhas Id true\nx deleted true\nleft 0"
+    },
+    "Own_bare/insertSeveral": {
+      "key": "d5f45712714180cc",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 5\ntrue true ()\ntrue true ()\ntrue true ()\nx deleted true\ny deleted false\nz deleted true\nleft 0"
+    },
+    "Own_bare/updateOne": {
+      "key": "a9b29b9e65c6aebf",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 2\nx deleted true\nleft 0"
+    },
+    "Own_bare/updateSeveral": {
+      "key": "36e18109ff23cbfc",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 5\ntrue true ()\ntrue true ()\ntrue true ()\nx deleted true\ny deleted false\nz deleted true\nleft 0"
+    },
+    "Own_bare/updateAfterwards": {
+      "key": "d5f3541c7064957a",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "threw System.DmlException: Update failed. First exception on row 0 with id 0039X00002M6B3FQAV; first error: ENTITY_IS_DELETED, entity is deleted: [] [ENTITY_IS_DELETED ()]"
+    },
+    "Held_bare/free": {
+      "key": "81b9200a49158e84",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "accounts 0"
+    },
+    "Held_bare/held": {
+      "key": "ed0adba982104841",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "threw System.DmlException: Update failed. First exception on row 0 with id 0019X00002dBxHfQAK; first error: DELETE_FAILED, We can't save this record because the “Hq 194 Held bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to delete records: DELETE_FAILED: Your attempt to delete hq1 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the SOAP API Developer Guide.: [] [DELETE_FAILED ()]\nhq1 null null"
+    },
+    "Held_bare/oneHeld": {
+      "key": "f978e6e79dfc1d3b",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "true ()\nfalse (Database.Error[getFields=();getMessage=We can't save this record because the “Hq 194 Held bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to delete records: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the SOAP API Developer Guide.;getStatusCode=DELETE_FAILED;])\nhq2 null null"
+    },
+    "Own_caught/insertOne": {
+      "key": "5d479ac8610aa219",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 2\nhas Id true\nx deleted true\nleft 0"
+    },
+    "Own_caught/insertSeveral": {
+      "key": "9f3c08a0a6484e54",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 5\ntrue true ()\ntrue true ()\ntrue true ()\nx deleted true\ny deleted false\nz deleted true\nleft 0"
+    },
+    "Own_caught/updateOne": {
+      "key": "682784c5b3622113",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 2\nx deleted true\nleft 0"
+    },
+    "Own_caught/updateSeveral": {
+      "key": "d4f5ff88d4e869a8",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "dml 2, rows 5\ntrue true ()\ntrue true ()\ntrue true ()\nx deleted true\ny deleted false\nz deleted true\nleft 0"
+    },
+    "Own_caught/updateAfterwards": {
+      "key": "0ffa1f210bb3fdc3",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "threw System.DmlException: Update failed. First exception on row 0 with id 0039X00002M6B3OQAV; first error: ENTITY_IS_DELETED, entity is deleted: [] [ENTITY_IS_DELETED ()]"
+    },
+    "Held_caught/free": {
+      "key": "7d09212833abd498",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "accounts 0"
+    },
+    "Held_caught/held": {
+      "key": "1247a9eeacb1d636",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "hq fault null The flow tried to delete these records: 0019X00002dBxHmQAK. This error occurred: DELETE_FAILED: Your attempt to delete hq1 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq1 Hq_194_Held_caught null"
+    },
+    "Held_caught/oneHeld": {
+      "key": "767726930c63a3df",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "true ()\ntrue ()\nhq fault null The flow tried to delete these records: 0019X00002dBxHpQAK. This error occurred: DELETE_FAILED: Your attempt to delete hq2 could not be completed because it is associated with the following cases.: 00101028\n. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq2 Hq_194_Held_caught null"
     }
   }
 }

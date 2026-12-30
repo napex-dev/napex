@@ -28,3 +28,28 @@ for (const op of [...compare, 'IsNull'])
     on('Contact', 'RecordBeforeSave', ['Title', `Hq_178_Entry_${op}`], 'A', { filters: [{ field: 'Title', operator: 'EqualTo', value: `Hq_178_Entry_${op}` }, { field: 'Birthdate', operator: op, value: op === 'IsNull' ? true : { dateValue: '2026-03-10' } }] }),
     assign('A', [item('$Record.Department', 'yes')]),
   ], { before: entryRow(`${D10}.addDays(-1)`), same: entryRow(D10), after: entryRow(`${D10}.addDays(1)`), nothing: entryRow('null') });
+
+const answered = (name: string, object: string, field: string, left: string, operator: string, right: string, kind: string) => [
+  on(object, 'RecordBeforeSave', [field, `Hq_178_${name}`], 'D', { recordTriggerType: kind }),
+  { decisions: [{ name: 'D', defaultConnector: 'No', defaultConnectorLabel: 'n', rules: [{ name: 'R', conditionLogic: 'and', conditions: [cond(left, operator, ref(right))], connector: 'Yes' }] }] },
+  assign('Yes', [item('$Record.Description', 'yes')]), assign('No', [item('$Record.Description', 'no')]),
+];
+const changed = (first: string, second: string) => `Contact c = new Contact(LastName = 'x', Title = F, Birthdate = ${first}); insert c; c.Birthdate = ${second}; update c; Hq_T.say([SELECT Description FROM Contact WHERE Id = :c.Id].Description);`;
+const priorRuns = {
+  later: changed(D10, `${D10}.addDays(1)`), earlier: changed(D10, `${D10}.addDays(-1)`), same: changed(D10, D10), toNull: changed(D10, 'null'), fromNull: changed('null', D10), bothNull: changed('null', 'null'),
+  inserted: `Contact c = new Contact(LastName = 'x', Title = F, Birthdate = ${D10}); insert c; Hq_T.say([SELECT Description FROM Contact WHERE Id = :c.Id].Description); Contact e = new Contact(LastName = 'y', Title = F); insert e; Hq_T.say([SELECT Description FROM Contact WHERE Id = :e.Id].Description);`,
+  several: `List<Contact> cs = new List<Contact>{new Contact(LastName = 'a', Title = F, Birthdate = ${D10}), new Contact(LastName = 'b', Title = F, Birthdate = ${D10}), new Contact(LastName = 'c', Title = F)}; insert cs; cs[0].Birthdate = ${D10}.addDays(1); update cs; for (Contact k : [SELECT Description FROM Contact WHERE Title = :F ORDER BY LastName]) Hq_T.say(k.Description);`,
+};
+for (const op of ['NotEqualTo', 'EqualTo', 'GreaterThan', 'LessThanOrEqualTo'])
+  for (const [side, left, right] of [['now_left', '$Record.Birthdate', '$Record__Prior.Birthdate'], ['prior_left', '$Record__Prior.Birthdate', '$Record.Birthdate']])
+    for (const kind of op === 'NotEqualTo' ? ['Update', 'CreateAndUpdate'] : ['Update'])
+      ask(178, `Prior_${op}_${side}_${kind}`, answered(`Prior_${op}_${side}_${kind}`, 'Contact', 'Title', left!, op, right!, kind), priorRuns);
+const bounced = (when: string) => `Contact c = new Contact(LastName = 'x', Title = F, EmailBouncedDate = ${when}); insert c; Hq_T.say([SELECT Description FROM Contact WHERE Id = :c.Id].Description);`;
+const nowRuns = { past: bounced('System.now().addDays(-2)'), aMinuteAgo: bounced('System.now().addMinutes(-1)'), now: bounced('System.now()'), inAMinute: bounced('System.now().addMinutes(1)'), future: bounced('System.now().addDays(2)'), nothing: bounced('null') };
+for (const op of ['GreaterThanOrEqualTo', 'LessThan', 'NotEqualTo', 'EqualTo']) {
+  ask(178, `Field_${op}_now`, answered(`Field_${op}_now`, 'Contact', 'Title', '$Record.EmailBouncedDate', op, '$Flow.CurrentDateTime', 'Create'), nowRuns);
+  ask(178, `Now_${op}_field`, answered(`Now_${op}_field`, 'Contact', 'Title', '$Flow.CurrentDateTime', op, '$Record.EmailBouncedDate', 'Create'), nowRuns);
+}
+const closing = (first: string, second: string) => `Opportunity o = new Opportunity(Name = 'o', StageName = 'Prospecting', CloseDate = ${first}, NextStep = F); insert o; o.CloseDate = ${second}; update o; Hq_T.say([SELECT Description FROM Opportunity WHERE Id = :o.Id].Description);`;
+for (const [n, right] of [['prior', '$Record__Prior.CloseDate'], ['today', '$Flow.CurrentDate']])
+  ask(178, `Opportunity_${n}`, answered(`Opportunity_${n}`, 'Opportunity', 'NextStep', '$Record.CloseDate', 'NotEqualTo', right!, 'Update'), { changed: closing(D10, `${D10}.addDays(1)`), same: closing(D10, D10), toToday: closing(D10, 'System.today()') });

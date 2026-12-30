@@ -50,7 +50,16 @@
     "Read_boxes/empty": "gap",
     "Read_boxes/unset": "differs",
     "Loop_rows/set": "gap",
-    "Loop_rows/empty": "gap"
+    "Loop_rows/empty": "gap",
+    "Rows_counted_and_created/set": "gap",
+    "Rows_counted_and_created/empty": "gap",
+    "Row_updated_after_create/set": "gap",
+    "Words_loop/set": "gap",
+    "Words_loop/empty": "gap",
+    "Day_decided/set": "gap",
+    "Day_decided/empty": "gap",
+    "Day_decided/unset": "gap",
+    "In_save/two": "gap"
   },
   "answers": {
     "Read_text/set": {
@@ -517,6 +526,56 @@
       "key": "be0df11c58846391",
       "asked": "2026-12-30T17:36:14.274Z",
       "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Rows_counted_and_created/set": {
+      "key": "bdbd7b1d434ea3ba",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = 2.0\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nacted Banking\nsecond null"
+    },
+    "Rows_counted_and_created/empty": {
+      "key": "fda6ae9ad3ab7c7a",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = 0.0\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Row_updated_after_create/set": {
+      "key": "2df5ba89b21281f7",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\ntrue"
+    },
+    "Words_loop/set": {
+      "key": "de17862f67aba163",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = qp\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Words_loop/empty": {
+      "key": "75d205256045400e",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Words_loop/unset": {
+      "key": "738e9c63971c5c87",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Day_decided/set": {
+      "key": "d1e806b6865ac465",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Day_decided/empty": {
+      "key": "fe35990511465bde",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Day_decided/unset": {
+      "key": "e6e520f9c541a339",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vOut = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_save/two": {
+      "key": "85cff809fc085e5f",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "2026-03-10 00:00:00 acted\n2026-03-10 00:00:00 acted"
     }
   }
 }

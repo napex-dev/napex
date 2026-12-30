@@ -1,5 +1,5 @@
 // Formulas over variables, loop items and constants (#181).
-import { ask, assign, formula, item, rec, ref, set, start, v } from '../ask.ts';
+import { ask, assign, formula, item, list, rec, ref, set, start, v } from '../ask.ts';
 import { go, D10, loopOver } from '../fixtures.ts';
 
 const kinds: Record<string, [string, string]> = { vText: ['String', "'ab'"], vNum: ['Number', '12.5'], vMoney: ['Currency', '12.5'], vDay: ['Date', D10], vAt: ['DateTime', 'Datetime.newInstanceGmt(2026, 3, 10, 5, 6, 7)'], vYes: ['Boolean', 'true'] };
@@ -25,3 +25,15 @@ for (const [n, expression] of [['name', '{!L.Name} & "/"'], ['num', 'TEXT({!L.Nu
   ask(181, `loop_${n}`, [rec('vRows', 'Account', { isCollection: true }), v('vOut', 'String'), start('L'), formula('Fx', 'String', expression!), ...loopOver([assign('In', [item('vOut', ref('Fx'), 'Add')], 'L')])], {
     two: go(`'vRows' => new List<Account>{new Account(Name = 'a', NumberOfEmployees = 1, Phone = '1', Industry = 'Banking'), new Account(Name = 'b')}`), nothing: go(),
   });
+
+const dayRuns = { filled: go(`'vDay' => ${D10}`), nothing: go() };
+for (const [n, expression] of [['plain', '{!vDay}'], ['plus', '{!vDay} + 1'], ['half', '{!vDay} + 0.5'], ['value', 'DATETIMEVALUE({!vDay})'], ['value_plus', 'DATETIMEVALUE({!vDay}) + 1'], ['if_blank', 'IF(ISBLANK({!vDay}), NOW(), DATETIMEVALUE({!vDay}))'], ['blank_value', 'DATETIMEVALUE(BLANKVALUE({!vDay}, DATE(2000, 1, 1)))'], ['text', 'DATETIMEVALUE(TEXT({!vDay}) & " 05:06:07")']])
+  ask(181, `at_of_day_${n}`, [v('vDay', 'Date'), formula('Fx', 'DateTime', expression!), ...set('DateTime', ref('Fx'))], dayRuns);
+const texts = { three: go("'vTexts' => new List<String>{'a', '', null}", 'vOut'), two: go("'vTexts' => new List<String>{'Bc', 'd e'}", 'vOut'), empty: go("'vTexts' => new List<String>()", 'vOut'), nothing: go('', 'vOut') };
+for (const [n, expression] of [['plain', '"[" & {!NAME} & "]"'], ['bare', '{!NAME}'], ['upper', 'UPPER({!NAME}) & "/"'], ['blank', 'IF(ISBLANK({!NAME}), "b", "f") & TEXT(LEN({!NAME})) & "/"'], ['equals', 'IF({!NAME} = "a", "yes", "no") & "/"']])
+  for (const by of ['loop', 'var'])
+    ask(181, `over_texts_${n}_${by}`, [list('vTexts', 'String'), v('vText', 'String'), v('vOut', 'String'), start('L'), formula('Fx', 'String', expression!.replaceAll('NAME', by === 'loop' ? 'L' : 'vText')),
+      { loops: [{ name: 'L', collectionReference: 'vTexts', ...(by === 'var' && { assignNextValueToReference: 'vText' }), iterationOrder: 'Asc', nextValueConnector: 'In' }] }, assign('In', [item('vOut', ref('Fx'), 'Add')], 'L')], texts);
+const numbers = { minus: go("'vNum' => -0.5"), round: go("'vNum' => 7"), big: go("'vNum' => 1234567.891"), nothing: go() };
+for (const scale of [0, 2]) for (const [n, type, expression] of [['number', 'Number', '{!vNum} * 3'], ['text', 'String', '"n=" & TEXT({!vNum})']])
+  ask(181, `scale_${scale}_${n}`, [v('vNum', 'Number', { scale }), formula('Fx', type!, expression!), ...set(type!, ref('Fx'), type === 'Number' ? { scale: 4 } : {})], numbers);

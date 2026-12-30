@@ -5,7 +5,14 @@
     "Resource_text/read": "gap",
     "Resource_number/read": "gap",
     "In_condition/same": "gap",
-    "In_condition/other": "gap"
+    "In_condition/other": "gap",
+    "Field_text/read": "differs",
+    "Filter_text/read": "gap",
+    "Action_text/read": "gap",
+    "Subflow_text/read": "gap",
+    "Filter_ref/read": "limits",
+    "Action_ref/read": "gap",
+    "Custom_empty_text/read": "gap"
   },
   "answers": {
     "Custom_text/read": {
@@ -92,6 +99,61 @@
       "key": "7faa4b2386515659",
       "asked": "2026-12-30T17:38:44.019Z",
       "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Field_text/read": {
+      "key": "44197e4fff36c6a9",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nhq made hq made null\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Filter_text/read": {
+      "key": "adc72de1094f9684",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = hq1\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Action_text/read": {
+      "key": "d33c25c85e1b965b",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq made"
+    },
+    "Subflow_text/read": {
+      "key": "69e7ba3004d46ea7",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "vOut = hq made\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Field_ref/read": {
+      "key": "a0a062a4663439ff",
+      "asked": "2026-12-30T20:27:56.061Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nhq given hq given null\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Filter_ref/read": {
+      "key": "eded794e966bd8e3",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = hq1\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Action_ref/read": {
+      "key": "05e2f8797ffe3202",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq given"
+    },
+    "Subflow_ref/read": {
+      "key": "2729845e2b05ca08",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "vOut = hq given\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Custom_date/read": {
+      "key": "e579381f8d13b199",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "vOut = 2026-03-10 00:00:00Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Custom_datetime/read": {
+      "key": "6e10f3e2d01566ac",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "vOut = 2026-03-10 05:06:07Z\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Custom_empty_text/read": {
+      "key": "881cff34f2f5b418",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "vOut = \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }
 }

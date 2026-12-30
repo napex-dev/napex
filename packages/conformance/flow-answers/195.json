@@ -11,7 +11,14 @@
     "Get_keep/nothing": "gap",
     "Get_keep_sorted/match": "gap",
     "Get_keep_sorted/none": "gap",
-    "Get_keep_sorted/nothing": "gap"
+    "Get_keep_sorted/nothing": "gap",
+    "Contact_nulls/kit": "gap",
+    "Contact_nulls/sam": "gap",
+    "Contact_nulls/nobody": "gap",
+    "Contact_keep/kit": "gap",
+    "Contact_keep/sam": "gap",
+    "Contact_keep/nobody": "gap",
+    "In_save/three": "gap"
   },
   "answers": {
     "Get_nulls/match": {
@@ -73,6 +80,41 @@
       "key": "4af764b891134f85",
       "asked": "2026-12-30T17:38:41.456Z",
       "said": "vName = before\nvNum = 7.0\nvYes = true\nvId = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Contact_nulls/kit": {
+      "key": "fec609cee1db7331",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vLast = kit\nvDept = null\nvTitle = chief\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nan id"
+    },
+    "Contact_nulls/sam": {
+      "key": "bf0d64e36b67851d",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vLast = sam\nvDept = sales\nvTitle = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nnull"
+    },
+    "Contact_nulls/nobody": {
+      "key": "48fcca0aadf644d4",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vLast = null\nvDept = null\nvTitle = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nnull"
+    },
+    "Contact_keep/kit": {
+      "key": "c39035bdbf1472d4",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vLast = kit\nvDept = null\nvTitle = chief\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nan id"
+    },
+    "Contact_keep/sam": {
+      "key": "b8972809a446ca19",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vLast = sam\nvDept = sales\nvTitle = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nnull"
+    },
+    "Contact_keep/nobody": {
+      "key": "8adfd1bec677909e",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vLast = null\nvDept = before\nvTitle = given\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nnull"
+    },
+    "In_save/three": {
+      "key": "049665a688128f45",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "queries 1\nkit null\nnobody null\nsam sales"
     }
   }
 }

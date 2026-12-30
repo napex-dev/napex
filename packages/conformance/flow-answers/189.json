@@ -43,7 +43,103 @@
     "Loop_Account_Parent_Name/emptyLookup": "gap",
     "Prior_Account_Parent_Name/moved": "gap",
     "Prior_Account_Parent_Name/cleared": "gap",
-    "Prior_Account_Parent_Name/given": "gap"
+    "Prior_Account_Parent_Name/given": "gap",
+    "Decision_equals_BeforeSave/moved": "gap",
+    "Decision_equals_BeforeSave/back": "gap",
+    "Decision_equals_BeforeSave/unchanged": "gap",
+    "Decision_equals_BeforeSave/unchangedEmpty": "gap",
+    "Decision_equals_BeforeSave/cleared": "gap",
+    "Decision_equals_BeforeSave/given": "gap",
+    "Decision_equals_BeforeSave/parentChanged": "gap",
+    "Decision_equals_BeforeSave/several": "gap",
+    "Decision_equals_AfterSave/moved": "gap",
+    "Decision_equals_AfterSave/back": "gap",
+    "Decision_equals_AfterSave/unchanged": "gap",
+    "Decision_equals_AfterSave/unchangedEmpty": "gap",
+    "Decision_equals_AfterSave/cleared": "gap",
+    "Decision_equals_AfterSave/given": "gap",
+    "Decision_equals_AfterSave/parentChanged": "gap",
+    "Decision_equals_AfterSave/several": "gap",
+    "Decision_not_equals_BeforeSave/moved": "gap",
+    "Decision_not_equals_BeforeSave/back": "gap",
+    "Decision_not_equals_BeforeSave/unchanged": "gap",
+    "Decision_not_equals_BeforeSave/unchangedEmpty": "gap",
+    "Decision_not_equals_BeforeSave/cleared": "gap",
+    "Decision_not_equals_BeforeSave/given": "gap",
+    "Decision_not_equals_BeforeSave/parentChanged": "gap",
+    "Decision_not_equals_BeforeSave/several": "gap",
+    "Decision_not_equals_AfterSave/moved": "gap",
+    "Decision_not_equals_AfterSave/back": "gap",
+    "Decision_not_equals_AfterSave/unchanged": "gap",
+    "Decision_not_equals_AfterSave/unchangedEmpty": "gap",
+    "Decision_not_equals_AfterSave/cleared": "gap",
+    "Decision_not_equals_AfterSave/given": "gap",
+    "Decision_not_equals_AfterSave/parentChanged": "gap",
+    "Decision_not_equals_AfterSave/several": "gap",
+    "Decision_now_BeforeSave/moved": "gap",
+    "Decision_now_BeforeSave/back": "gap",
+    "Decision_now_BeforeSave/unchanged": "gap",
+    "Decision_now_BeforeSave/unchangedEmpty": "gap",
+    "Decision_now_BeforeSave/cleared": "gap",
+    "Decision_now_BeforeSave/given": "gap",
+    "Decision_now_BeforeSave/parentChanged": "gap",
+    "Decision_now_BeforeSave/several": "gap",
+    "Decision_now_AfterSave/moved": "gap",
+    "Decision_now_AfterSave/back": "gap",
+    "Decision_now_AfterSave/unchanged": "gap",
+    "Decision_now_AfterSave/unchangedEmpty": "gap",
+    "Decision_now_AfterSave/cleared": "gap",
+    "Decision_now_AfterSave/given": "gap",
+    "Decision_now_AfterSave/parentChanged": "gap",
+    "Decision_now_AfterSave/several": "gap",
+    "Decision_is_null_BeforeSave/moved": "gap",
+    "Decision_is_null_BeforeSave/back": "gap",
+    "Decision_is_null_BeforeSave/unchanged": "gap",
+    "Decision_is_null_BeforeSave/unchangedEmpty": "gap",
+    "Decision_is_null_BeforeSave/cleared": "gap",
+    "Decision_is_null_BeforeSave/given": "gap",
+    "Decision_is_null_BeforeSave/parentChanged": "gap",
+    "Decision_is_null_BeforeSave/several": "gap",
+    "Decision_is_null_AfterSave/moved": "gap",
+    "Decision_is_null_AfterSave/back": "gap",
+    "Decision_is_null_AfterSave/unchanged": "gap",
+    "Decision_is_null_AfterSave/unchangedEmpty": "gap",
+    "Decision_is_null_AfterSave/cleared": "gap",
+    "Decision_is_null_AfterSave/given": "gap",
+    "Decision_is_null_AfterSave/parentChanged": "gap",
+    "Decision_is_null_AfterSave/several": "gap",
+    "Decision_not_null_BeforeSave/moved": "gap",
+    "Decision_not_null_BeforeSave/back": "gap",
+    "Decision_not_null_BeforeSave/unchanged": "gap",
+    "Decision_not_null_BeforeSave/unchangedEmpty": "gap",
+    "Decision_not_null_BeforeSave/cleared": "gap",
+    "Decision_not_null_BeforeSave/given": "gap",
+    "Decision_not_null_BeforeSave/parentChanged": "gap",
+    "Decision_not_null_BeforeSave/several": "gap",
+    "Decision_not_null_AfterSave/moved": "gap",
+    "Decision_not_null_AfterSave/back": "gap",
+    "Decision_not_null_AfterSave/unchanged": "gap",
+    "Decision_not_null_AfterSave/unchangedEmpty": "gap",
+    "Decision_not_null_AfterSave/cleared": "gap",
+    "Decision_not_null_AfterSave/given": "gap",
+    "Decision_not_null_AfterSave/parentChanged": "gap",
+    "Decision_not_null_AfterSave/several": "gap",
+    "Decision_starts_BeforeSave/moved": "gap",
+    "Decision_starts_BeforeSave/back": "gap",
+    "Decision_starts_BeforeSave/unchanged": "gap",
+    "Decision_starts_BeforeSave/unchangedEmpty": "gap",
+    "Decision_starts_BeforeSave/cleared": "gap",
+    "Decision_starts_BeforeSave/given": "gap",
+    "Decision_starts_BeforeSave/parentChanged": "gap",
+    "Decision_starts_BeforeSave/several": "gap",
+    "Decision_starts_AfterSave/moved": "gap",
+    "Decision_starts_AfterSave/back": "gap",
+    "Decision_starts_AfterSave/unchanged": "gap",
+    "Decision_starts_AfterSave/unchangedEmpty": "gap",
+    "Decision_starts_AfterSave/cleared": "gap",
+    "Decision_starts_AfterSave/given": "gap",
+    "Decision_starts_AfterSave/parentChanged": "gap",
+    "Decision_starts_AfterSave/several": "gap"
   },
   "answers": {
     "Var_Account_Industry/idOnly": {
@@ -345,6 +441,486 @@
       "key": "a95c460e8ccefee1",
       "asked": "2026-12-30T17:39:25.964Z",
       "said": "[] now []"
+    },
+    "Decision_equals_BeforeSave/moved": {
+      "key": "c0c5fada8cbff90e",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_equals_BeforeSave/back": {
+      "key": "87f212a86af7f06f",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_BeforeSave/unchanged": {
+      "key": "f61a8d6c80b14d5b",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_equals_BeforeSave/unchangedEmpty": {
+      "key": "730a7b201743cdb0",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_BeforeSave/cleared": {
+      "key": "b627b5a03b9a3ea0",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_equals_BeforeSave/given": {
+      "key": "93ad325286d4a5aa",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_BeforeSave/parentChanged": {
+      "key": "59b1cafee42436df",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_BeforeSave/several": {
+      "key": "86be98cc92f09f55",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes\nno\nno"
+    },
+    "Decision_equals_AfterSave/moved": {
+      "key": "6e7b3db62c7e3da9",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_equals_AfterSave/back": {
+      "key": "b874c99c9074ac39",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_AfterSave/unchanged": {
+      "key": "6bc72127dca37f37",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_equals_AfterSave/unchangedEmpty": {
+      "key": "1c20b444ac9b583e",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_AfterSave/cleared": {
+      "key": "1e0c4ad64114a18a",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_equals_AfterSave/given": {
+      "key": "90005aaeeb05d3a6",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_AfterSave/parentChanged": {
+      "key": "362edb6306dee3e2",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_equals_AfterSave/several": {
+      "key": "591112c3b2cafbb7",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes\nno\nno"
+    },
+    "Decision_not_equals_BeforeSave/moved": {
+      "key": "711d45957d0c6a4a",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_not_equals_BeforeSave/back": {
+      "key": "12ae8b4ac3533c05",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_BeforeSave/unchanged": {
+      "key": "9404f8a06ac51125",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_not_equals_BeforeSave/unchangedEmpty": {
+      "key": "c6f7bb92e787987a",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_BeforeSave/cleared": {
+      "key": "db277df2db1fd0fa",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_not_equals_BeforeSave/given": {
+      "key": "b531c820d5adc842",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_BeforeSave/parentChanged": {
+      "key": "ea0a1b7eb125745e",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_BeforeSave/several": {
+      "key": "002fbc91d6866f80",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no\nyes\nyes"
+    },
+    "Decision_not_equals_AfterSave/moved": {
+      "key": "5364891273434e34",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_not_equals_AfterSave/back": {
+      "key": "ec7eb1a5efbe83aa",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_AfterSave/unchanged": {
+      "key": "8ca17a39b61631d5",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_not_equals_AfterSave/unchangedEmpty": {
+      "key": "b83c941a25ac9d82",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_AfterSave/cleared": {
+      "key": "e905a39271c9f36e",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_not_equals_AfterSave/given": {
+      "key": "6ec485a8e6ec4025",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_AfterSave/parentChanged": {
+      "key": "75cf10afda3395ec",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_not_equals_AfterSave/several": {
+      "key": "a808a71d815844bb",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no\nyes\nyes"
+    },
+    "Decision_now_BeforeSave/moved": {
+      "key": "28649a54c3dcb01f",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_now_BeforeSave/back": {
+      "key": "2ee4ec6a4c18e0db",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_now_BeforeSave/unchanged": {
+      "key": "b9c80350091c1420",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_now_BeforeSave/unchangedEmpty": {
+      "key": "1f561bc40a9e9768",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "no"
+    },
+    "Decision_now_BeforeSave/cleared": {
+      "key": "ddc393e7c6fa9f3e",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_now_BeforeSave/given": {
+      "key": "d069bc7fc9b24ca7",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "yes"
+    },
+    "Decision_now_BeforeSave/parentChanged": {
+      "key": "f9a0964bab1ecfbc",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_now_BeforeSave/several": {
+      "key": "d584969ff56c10d9",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes\nyes\nno"
+    },
+    "Decision_now_AfterSave/moved": {
+      "key": "7adf8f6a9b655205",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_now_AfterSave/back": {
+      "key": "f43a4768621d3161",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_now_AfterSave/unchanged": {
+      "key": "c96fbde4fbe7c373",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_now_AfterSave/unchangedEmpty": {
+      "key": "c5c79cc866ba2c64",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_now_AfterSave/cleared": {
+      "key": "980f4aef9f9712b6",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_now_AfterSave/given": {
+      "key": "d95cabe1dd6a487c",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_now_AfterSave/parentChanged": {
+      "key": "852982afa96f2274",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_now_AfterSave/several": {
+      "key": "5e6e714fae840dc6",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes\nyes\nno"
+    },
+    "Decision_is_null_BeforeSave/moved": {
+      "key": "6458dc3c26d4f9ed",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_BeforeSave/back": {
+      "key": "1587407169b34e65",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_is_null_BeforeSave/unchanged": {
+      "key": "74b7c6d7a71fb4df",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_BeforeSave/unchangedEmpty": {
+      "key": "66c30b747cbb73f7",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_is_null_BeforeSave/cleared": {
+      "key": "5e1e9876eb7edc42",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_BeforeSave/given": {
+      "key": "af1c282f3de1a46d",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_is_null_BeforeSave/parentChanged": {
+      "key": "6e868836aa3616a4",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_BeforeSave/several": {
+      "key": "0796f2fe61b87e4d",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no\nyes\nyes"
+    },
+    "Decision_is_null_AfterSave/moved": {
+      "key": "3d7223c4d801c4da",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_AfterSave/back": {
+      "key": "f14db8ab81f5536a",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_is_null_AfterSave/unchanged": {
+      "key": "18c9c76b18897074",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_AfterSave/unchangedEmpty": {
+      "key": "fa7b7012e47f9985",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_is_null_AfterSave/cleared": {
+      "key": "1ff05d226c624f25",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_AfterSave/given": {
+      "key": "7201c8cbc20b4bfe",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_is_null_AfterSave/parentChanged": {
+      "key": "7ba36ba07e5cf28a",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_is_null_AfterSave/several": {
+      "key": "df9c372b666d8a4b",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no\nyes\nyes"
+    },
+    "Decision_not_null_BeforeSave/moved": {
+      "key": "82b3a569a4b2af62",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_BeforeSave/back": {
+      "key": "cd06f4658e26e2df",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_not_null_BeforeSave/unchanged": {
+      "key": "cce977a33b570c2b",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_BeforeSave/unchangedEmpty": {
+      "key": "93bcdcc8962cead6",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_not_null_BeforeSave/cleared": {
+      "key": "082cca2083027f99",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_BeforeSave/given": {
+      "key": "b78176618a7c41be",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_not_null_BeforeSave/parentChanged": {
+      "key": "2fa9b393300b1b37",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_BeforeSave/several": {
+      "key": "83b1eaf11d89bb20",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes\nno\nno"
+    },
+    "Decision_not_null_AfterSave/moved": {
+      "key": "2ae133527e68c5d3",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_AfterSave/back": {
+      "key": "33b0b284613dfcde",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_not_null_AfterSave/unchanged": {
+      "key": "0f9a82467dfae286",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_AfterSave/unchangedEmpty": {
+      "key": "3728948bb77d10fa",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_not_null_AfterSave/cleared": {
+      "key": "5253b7f44b5f1e39",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "yes"
+    },
+    "Decision_not_null_AfterSave/given": {
+      "key": "bea51b4eb040f4b0",
+      "asked": "2026-12-30T20:28:55.254Z",
+      "said": "no"
+    },
+    "Decision_not_null_AfterSave/parentChanged": {
+      "key": "601ef12ebfa0abb6",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_not_null_AfterSave/several": {
+      "key": "8c88bb0c7b4560cc",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes\nno\nno"
+    },
+    "Decision_starts_BeforeSave/moved": {
+      "key": "b47225d73ecd6533",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_starts_BeforeSave/back": {
+      "key": "61f823934e332c5c",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_BeforeSave/unchanged": {
+      "key": "749af22f4dcd5974",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_starts_BeforeSave/unchangedEmpty": {
+      "key": "6a26b898661e29bb",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_BeforeSave/cleared": {
+      "key": "139dc363ff4c5d0c",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_starts_BeforeSave/given": {
+      "key": "c3ce5770d4ef17f0",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_BeforeSave/parentChanged": {
+      "key": "f89f462ef73dc46e",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_BeforeSave/several": {
+      "key": "9c12571c1cddc814",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes\nno\nno"
+    },
+    "Decision_starts_AfterSave/moved": {
+      "key": "fc049ada0f2e7ed5",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_starts_AfterSave/back": {
+      "key": "390b17a9b87741ab",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_AfterSave/unchanged": {
+      "key": "a08dca63c29f3c64",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_starts_AfterSave/unchangedEmpty": {
+      "key": "27b03dfb4bfc927b",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_AfterSave/cleared": {
+      "key": "6774de9b71f001c4",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes"
+    },
+    "Decision_starts_AfterSave/given": {
+      "key": "ea0a962a8d543168",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_AfterSave/parentChanged": {
+      "key": "ff060df55bf6e937",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "no"
+    },
+    "Decision_starts_AfterSave/several": {
+      "key": "5803dd7be78e1dd4",
+      "asked": "2026-12-30T20:29:09.558Z",
+      "said": "yes\nno\nno"
     }
   }
 }

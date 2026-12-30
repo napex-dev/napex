@@ -22,3 +22,20 @@ for (const path of ['Account.Industry', 'Account.Name', 'Account.Owner.IsActive'
     given: `${parented} lone.Title = F; lone.AccountId = a.Id; update lone; Hq_T.say([SELECT Department FROM Contact WHERE Id = :lone.Id].Department);`,
   });
 }
+
+const family = "Account a = new Account(Name = 'acme', Industry = 'Banking'); Account b = new Account(Name = 'beta'); insert new List<Account>{a, b};";
+const after = (first: string, edit: string, then = '') => `${family} Contact c = new Contact(LastName = 'k'${first}); insert c; ${then} c.Title = F; ${edit} try { update c; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); } Hq_T.say([SELECT Department FROM Contact WHERE Id = :c.Id].Department);`;
+const decided = {
+  moved: after(', AccountId = a.Id', 'c.AccountId = b.Id;'), back: after(', AccountId = b.Id', 'c.AccountId = a.Id;'), unchanged: after(', AccountId = a.Id', ''), unchangedEmpty: after('', ''),
+  cleared: after(', AccountId = a.Id', 'c.AccountId = null;'), given: after('', 'c.AccountId = a.Id;'), parentChanged: after(', AccountId = a.Id', '', "a.Industry = 'Energy'; update a;"),
+  several: `${family} List<Contact> cs = new List<Contact>{new Contact(LastName = 'a', AccountId = a.Id), new Contact(LastName = 'b', AccountId = b.Id), new Contact(LastName = 'c')}; insert cs; for (Contact c : cs) c.Title = F; cs[0].AccountId = b.Id; cs[1].AccountId = a.Id; try { update cs; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); } for (Contact k : [SELECT Department FROM Contact WHERE Title = :F ORDER BY LastName]) Hq_T.say(k.Department);`,
+};
+const prior = '$Record__Prior.Account.Industry';
+for (const [n, operator, right] of [['equals', 'EqualTo', 'Banking'], ['not_equals', 'NotEqualTo', 'Banking'], ['now', 'NotEqualTo', ref('$Record.Account.Industry')], ['is_null', 'IsNull', true], ['not_null', 'IsNull', false], ['starts', 'StartsWith', 'Bank']] as const)
+  for (const when of ['RecordBeforeSave', 'RecordAfterSave'] as const) {
+    const name = `Decision_${n}_${when.slice(6)}`;
+    const answer = (value: string, at: string) => (when === 'RecordBeforeSave' ? assign(at, [item('$Record.Department', value)]) : { recordUpdates: [{ name: at, inputReference: '$Record', inputAssignments: [{ field: 'Department', value }] }] });
+    const parts = [answer('yes', 'Yes'), answer('no', 'No')];
+    ask(189, name, [on('Contact', when, ['Title', `Hq_189_${name}`], 'D', { recordTriggerType: 'Update' }), { decisions: [{ name: 'D', defaultConnector: 'No', defaultConnectorLabel: 'n', rules: [{ name: 'R', conditionLogic: 'and', conditions: [{ leftValueReference: prior, operator, rightValue: right }], connector: 'Yes' }] }] },
+      ...(when === 'RecordBeforeSave' ? parts : [{ recordUpdates: parts.flatMap((part) => (part as { recordUpdates: object[] }).recordUpdates) }])], decided);
+  }

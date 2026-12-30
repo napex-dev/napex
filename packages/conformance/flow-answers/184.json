@@ -15,7 +15,36 @@
     "Update_var_bare/allFail": "gap",
     "Update_var_bare/noId": "gap",
     "Delete_var_bare/oneFails": "gap",
-    "Delete_var_bare/gone": "gap"
+    "Delete_var_bare/gone": "gap",
+    "Found_caught/fine": "gap",
+    "Found_caught/tooLong": "gap",
+    "Found_caught/noMatch": "gap",
+    "Found_gone_caught/gone": "gap",
+    "Found_unchanged_caught/match": "gap",
+    "Found_unchanged_caught/noMatch": "gap",
+    "Found_all_caught/match": "gap",
+    "Found_all_caught/noMatch": "gap",
+    "Found_bare/fine": "limits",
+    "Found_bare/tooLong": "gap",
+    "Found_bare/noMatch": "gap",
+    "Found_gone_bare/gone": "gap",
+    "Found_unchanged_bare/match": "limits",
+    "Parent_values_bare/fine": "gap",
+    "Parent_values_bare/tooLong": "gap",
+    "Parent_values_bare/thrown": "gap",
+    "Parent_values_bare/oneOfTwoSame": "gap",
+    "Parent_values_bare/longFirstSame": "gap",
+    "Parent_values_bare/oneOfTwoParents": "gap",
+    "Parent_values_bare/allOrNone": "gap",
+    "Parent_values_bare/emptyLookup": "gap",
+    "Parent_values_caught/fine": "gap",
+    "Parent_values_caught/tooLong": "gap",
+    "Parent_values_caught/thrown": "gap",
+    "Parent_values_caught/oneOfTwoSame": "gap",
+    "Parent_values_caught/longFirstSame": "gap",
+    "Parent_values_caught/oneOfTwoParents": "gap",
+    "Parent_values_caught/allOrNone": "gap",
+    "Parent_values_caught/emptyLookup": "gap"
   },
   "answers": {
     "Update_filter_caught/fine": {
@@ -117,6 +146,246 @@
       "key": "90e6bbb7da4d423a",
       "asked": "2026-12-30T17:39:28.728Z",
       "said": "threw System.FlowException: This error occurred when the flow tried to delete records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.---This error occurred when the flow tried to delete records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq3 other null"
+    },
+    "Found_caught/fine": {
+      "key": "7159ce33fbe79061",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq1 new new\nhq2 hq null\nhq3 other null"
+    },
+    "Found_caught/tooLong": {
+      "key": "66ee20dce97a8390",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: 0019X00002dBxHzQAK. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_caught/noMatch": {
+      "key": "c4aaff98afd09446",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_gone_caught/gone": {
+      "key": "f4a0146c07420a62",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = null\nvMsg = The flow tried to update these records: null. This error occurred: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 2, query rows 3, dml 2, dml rows 3\nhq3 other null"
+    },
+    "Found_unchanged_caught/match": {
+      "key": "abdc33b23b135fa2",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_unchanged_caught/noMatch": {
+      "key": "9fbfeda4e40988a3",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_all_caught/match": {
+      "key": "e5b54a9048cc311e",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_all_caught/noMatch": {
+      "key": "7c97142f1882ae29",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_bare/fine": {
+      "key": "686afd759492095f",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq1 new new\nhq2 hq null\nhq3 other null"
+    },
+    "Found_bare/tooLong": {
+      "key": "eef75b41a2bab874",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_bare/noMatch": {
+      "key": "21881a9a72d068e8",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: If you use a record variable to update or delete records, the ID value in the variable must be populated.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_gone_bare/gone": {
+      "key": "05cffa968b772e6b",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: ENTITY_IS_DELETED: entity is deleted. You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nvMsg = null\nlimits: queries 2, query rows 3, dml 2, dml rows 3\nhq3 other null"
+    },
+    "Found_unchanged_bare/match": {
+      "key": "fe03bed25ad46c2c",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_unchanged_bare/noMatch": {
+      "key": "f126fe7fdaa497a7",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_all_bare/match": {
+      "key": "8d650b0fb1e9f288",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_all_bare/noMatch": {
+      "key": "c46aff379f503117",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Parent_values_bare/fine": {
+      "key": "474ca8cdd23c4e9d",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 3, rows 3\ntrue \nhq a fits null\nhq b old null\nhq first null null\ncontacts 1"
+    },
+    "Parent_values_bare/tooLong": {
+      "key": "d799e3b2fdfcbebd",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 1, rows 1\nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Parent values bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide. ()\nhq a old null\nhq b old null\ncontacts 0"
+    },
+    "Parent_values_bare/thrown": {
+      "key": "2c690e950b5ded7f",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: STRING_TOO_LONG, We can't save this record because the “Hq 184 Parent values bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.: [] [STRING_TOO_LONG ()]"
+    },
+    "Parent_values_bare/oneOfTwoSame": {
+      "key": "4786c8b28409b07e",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 3, rows 4\ntrue \nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Parent values bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide. ()\nhq a fits null\nhq b old null\nhq first null null\ncontacts 1"
+    },
+    "Parent_values_bare/longFirstSame": {
+      "key": "7edd6ea9b6e6b83f",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 3, rows 4\nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Parent values bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide. ()\ntrue \nhq a fits null\nhq b old null\nhq first null null\ncontacts 1"
+    },
+    "Parent_values_bare/oneOfTwoParents": {
+      "key": "74aa46b2c40ad45d",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 3, rows 4\ntrue \nfalse STRING_TOO_LONG We can't save this record because the “Hq 184 Parent values bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide. ()\nhq a fits null\nhq b old null\nhq first null null\ncontacts 1"
+    },
+    "Parent_values_bare/allOrNone": {
+      "key": "a831aed748189032",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 1; first error: STRING_TOO_LONG, We can't save this record because the “Hq 184 Parent values bare” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to update records: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.: [] [STRING_TOO_LONG ()]\nhq a old null\nhq b old null\ncontacts 0"
+    },
+    "Parent_values_bare/emptyLookup": {
+      "key": "da20c9e6c1603fce",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 2, rows 2\nhq first null null\ncontacts 1"
+    },
+    "Parent_assigned_bare/fine": {
+      "key": "5705f542562ef40e",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/tooLong": {
+      "key": "0560b749ef820b6e",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/thrown": {
+      "key": "99e120ca2f07b232",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/oneOfTwoSame": {
+      "key": "b9861cae86f505b8",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/longFirstSame": {
+      "key": "872179bd649a8795",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/oneOfTwoParents": {
+      "key": "bd50b02079a162c7",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/allOrNone": {
+      "key": "a32133625810a925",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_bare/emptyLookup": {
+      "key": "61b5a024f845cdc5",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_values_caught/fine": {
+      "key": "ba6130a428df91b2",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 3, rows 3\ntrue \nhq a fits null\nhq b old null\nhq first null null\ncontacts 1"
+    },
+    "Parent_values_caught/tooLong": {
+      "key": "1baa2349385a75fa",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 4, rows 4\ntrue \nhq a old null\nhq b old null\nhq fault null The flow tried to update these records: 0019M000028OACdQAO. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq first null null\ncontacts 1"
+    },
+    "Parent_values_caught/thrown": {
+      "key": "641f21331f5264d8",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": ""
+    },
+    "Parent_values_caught/oneOfTwoSame": {
+      "key": "6f27fb733709f76d",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 4, rows 7\ntrue \ntrue \nhq a fits null\nhq b old null\nhq fault null The flow tried to update these records: 0019M000028OAClQAO. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq first null null\nhq first null null\ncontacts 2"
+    },
+    "Parent_values_caught/longFirstSame": {
+      "key": "941841b6d9b2feb2",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 4, rows 7\ntrue \ntrue \nhq a fits null\nhq b old null\nhq fault null The flow tried to update these records: 0019M000028OACqQAO. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq first null null\nhq first null null\ncontacts 2"
+    },
+    "Parent_values_caught/oneOfTwoParents": {
+      "key": "7c638a49e4799503",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 4, rows 7\ntrue \ntrue \nhq a fits null\nhq b old null\nhq fault null The flow tried to update these records: 0019M000028OACwQAO. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq first null null\nhq first null null\ncontacts 2"
+    },
+    "Parent_values_caught/allOrNone": {
+      "key": "423d3efbb0401e66",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "hq a fits null\nhq b old null\nhq fault null The flow tried to update these records: 0019M000028OAD1QAO. This error occurred: STRING_TOO_LONG: Account Site: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nhq first null null\nhq first null null\ncontacts 2"
+    },
+    "Parent_values_caught/emptyLookup": {
+      "key": "b6b49f478542c023",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "said": "dml 2, rows 2\nhq first null null\ncontacts 1"
+    },
+    "Parent_assigned_caught/fine": {
+      "key": "1ac724063c691684",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/tooLong": {
+      "key": "57a919693c21b9d0",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/thrown": {
+      "key": "4c1969eb9c489649",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/oneOfTwoSame": {
+      "key": "a18dec2d3986b6ed",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/longFirstSame": {
+      "key": "f5bc4500f724a05d",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/oneOfTwoParents": {
+      "key": "2db94e43edc66080",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/allOrNone": {
+      "key": "1e17ff5b4e051ea8",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
+    },
+    "Parent_assigned_caught/emptyLookup": {
+      "key": "0236ff222e83e497",
+      "asked": "2026-12-30T20:29:00.737Z",
+      "refused": "Do (Update Records) - Set a value for at least 1 field."
     }
   }
 }

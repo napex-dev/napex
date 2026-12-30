@@ -65,7 +65,92 @@
     "replyToEmail_text_1/nothing": "gap",
     "replyToEmail_text_3/right": "gap",
     "replyToEmail_text_3/wrong": "gap",
-    "replyToEmail_text_3/nothing": "gap"
+    "replyToEmail_text_3/nothing": "gap",
+    "ccRecipientAddressList_bare_1/run": "gap",
+    "ccRecipientAddressCollection_bare_1/run": "gap",
+    "bccRecipientAddressList_bare_1/run": "gap",
+    "bccRecipientAddressCollection_bare_1/run": "gap",
+    "addThreadingTokenToSubject_bare_1/run": "gap",
+    "useLineBreaks_bare_1/run": "gap",
+    "all_bare_1/run": "gap",
+    "cc_and_bcc_1/right": "gap",
+    "cc_and_bcc_1/emptyText": "gap",
+    "cc_and_bcc_1/semicolons": "gap",
+    "cc_and_bcc_1/spaced": "gap",
+    "cc_and_bcc_1/sixteen": "gap",
+    "lines_1/on": "gap",
+    "lines_1/off": "gap",
+    "ccRecipientAddressList_bare_3/run": "gap",
+    "ccRecipientAddressCollection_bare_3/run": "gap",
+    "bccRecipientAddressList_bare_3/run": "gap",
+    "bccRecipientAddressCollection_bare_3/run": "gap",
+    "addThreadingTokenToSubject_bare_3/run": "gap",
+    "useLineBreaks_bare_3/run": "gap",
+    "all_bare_3/run": "gap",
+    "cc_and_bcc_3/right": "gap",
+    "cc_and_bcc_3/emptyText": "gap",
+    "cc_and_bcc_3/semicolons": "gap",
+    "cc_and_bcc_3/spaced": "gap",
+    "cc_and_bcc_3/sixteen": "gap",
+    "lines_3/on": "gap",
+    "lines_3/off": "gap",
+    "template_address_1/right": "gap",
+    "template_address_1/wrong": "gap",
+    "template_address_1/none": "gap",
+    "template_address_1/emptyText": "gap",
+    "template_address_1/two": "gap",
+    "template_address_1/wrongTemplate": "gap",
+    "template_address_1/noTemplate": "gap",
+    "template_address_related_1/right": "gap",
+    "template_address_related_1/wrong": "gap",
+    "template_address_related_1/none": "gap",
+    "template_address_related_1/emptyText": "gap",
+    "template_address_related_1/two": "gap",
+    "template_address_related_1/wrongTemplate": "gap",
+    "template_address_related_1/noTemplate": "gap",
+    "template_address_recipient_1/right": "gap",
+    "template_address_recipient_1/wrong": "gap",
+    "template_address_recipient_1/none": "differs",
+    "template_address_recipient_1/emptyText": "differs",
+    "template_address_recipient_1/two": "gap",
+    "template_address_recipient_1/wrongTemplate": "gap",
+    "template_address_recipient_1/noTemplate": "gap",
+    "template_address_both_1/right": "gap",
+    "template_address_both_1/wrong": "gap",
+    "template_address_both_1/none": "differs",
+    "template_address_both_1/emptyText": "differs",
+    "template_address_both_1/two": "gap",
+    "template_address_both_1/wrongTemplate": "gap",
+    "template_address_both_1/noTemplate": "gap",
+    "template_address_3/right": "gap",
+    "template_address_3/wrong": "gap",
+    "template_address_3/none": "gap",
+    "template_address_3/emptyText": "gap",
+    "template_address_3/two": "gap",
+    "template_address_3/wrongTemplate": "gap",
+    "template_address_3/noTemplate": "gap",
+    "template_address_related_3/right": "gap",
+    "template_address_related_3/wrong": "gap",
+    "template_address_related_3/none": "gap",
+    "template_address_related_3/emptyText": "gap",
+    "template_address_related_3/two": "gap",
+    "template_address_related_3/wrongTemplate": "gap",
+    "template_address_related_3/noTemplate": "gap",
+    "template_address_recipient_3/right": "gap",
+    "template_address_recipient_3/wrong": "gap",
+    "template_address_recipient_3/none": "differs",
+    "template_address_recipient_3/emptyText": "differs",
+    "template_address_recipient_3/two": "gap",
+    "template_address_recipient_3/wrongTemplate": "gap",
+    "template_address_recipient_3/noTemplate": "gap",
+    "template_address_both_3/right": "gap",
+    "template_address_both_3/wrong": "gap",
+    "template_address_both_3/none": "differs",
+    "template_address_both_3/emptyText": "differs",
+    "template_address_both_3/two": "gap",
+    "template_address_both_3/wrongTemplate": "gap",
+    "template_address_both_3/noTemplate": "gap",
+    "template_no_address_input/right": "differs"
   },
   "answers": {
     "ccRecipientAddressList_text_1/right": {
@@ -487,6 +572,441 @@
       "key": "f74d62f716329f6c",
       "asked": "2026-12-30T17:44:47.585Z",
       "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressList_bare_1/run": {
+      "key": "6d22d7c47f091abd",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_bare_1/run": {
+      "key": "8d2deb6c7b2c049c",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_bare_1/run": {
+      "key": "3d0ccec0aa63390d",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_bare_1/run": {
+      "key": "c90dc04e719613ff",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_bare_1/run": {
+      "key": "2fda191a04f8acc3",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_bare_1/run": {
+      "key": "b61ed023ab5929ea",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_bare_1/run": {
+      "key": "109dad7eef304171",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "all_bare_1/run": {
+      "key": "78ef42f67a8ec34f",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_1/right": {
+      "key": "e0e73eef99c3bd19",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_1/emptyText": {
+      "key": "ee44420b4a889011",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_1/semicolons": {
+      "key": "80ceb000106847d7",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_1/spaced": {
+      "key": "f8c29a8d35715922",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_1/sixteen": {
+      "key": "3304190979a17dff",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "lines_1/on": {
+      "key": "eeba5f1d6c0b370e",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nto@example.com|cc@example.com|one\ntwo <b>|null"
+    },
+    "lines_1/off": {
+      "key": "d6882b7adc47d6c1",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nto@example.com|cc@example.com|one\ntwo <b>|null"
+    },
+    "ccRecipientAddressList_bare_3/run": {
+      "key": "fb07c4f280ecbaf7",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "ccRecipientAddressCollection_bare_3/run": {
+      "key": "c8794921c5b69ac6",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressList_bare_3/run": {
+      "key": "f6fd94a0f7019712",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "bccRecipientAddressCollection_bare_3/run": {
+      "key": "8f3ef88d9ff15e77",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToBody_bare_3/run": {
+      "key": "afcdc3a21a837e96",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "addThreadingTokenToSubject_bare_3/run": {
+      "key": "f2677101f3f5f6be",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "useLineBreaks_bare_3/run": {
+      "key": "e11fc706a63e1487",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "all_bare_3/run": {
+      "key": "46a7a5e06f6e1909",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_3/right": {
+      "key": "b6d09e05f2a61ec7",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_3/emptyText": {
+      "key": "14b7fb70a4d66def",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_3/semicolons": {
+      "key": "350b33c32749f9c4",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = null\nvMsg = One or more email addresses failed validation\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_3/spaced": {
+      "key": "0689484701da4318",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "cc_and_bcc_3/sixteen": {
+      "key": "be4321a251ae9251",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "lines_3/on": {
+      "key": "90538ea1aff65cf8",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nto@example.com|cc@example.com|one\ntwo <b>|null"
+    },
+    "lines_3/off": {
+      "key": "e960fd8ebe60437e",
+      "asked": "2026-12-30T20:28:10.399Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nto@example.com|cc@example.com|one\ntwo <b>|null"
+    },
+    "template_address_1/right": {
+      "key": "363aa257cf55611a",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_1/wrong": {
+      "key": "4f1e109fe3529c4a",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_1/none": {
+      "key": "5178f2136d0db9ff",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_1/emptyText": {
+      "key": "00926ae555d67224",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_1/two": {
+      "key": "24de8194e81ba736",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_1/wrongTemplate": {
+      "key": "0fd53bcd7bab5206",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_1/noTemplate": {
+      "key": "c558cd3ea9a4221e",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/right": {
+      "key": "0406f0997b52392c",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/wrong": {
+      "key": "24b89b99fb8b1c7d",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/none": {
+      "key": "592e9b931baf7f7a",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/emptyText": {
+      "key": "b40a9297914960a3",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/two": {
+      "key": "d894a594f6334ccd",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/wrongTemplate": {
+      "key": "554d6b3a94350356",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_1/noTemplate": {
+      "key": "d82dfefabcc19e71",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_recipient_1/right": {
+      "key": "a59b1a9c8b9a3fdc",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_1/wrong": {
+      "key": "075e5316b3f0ddb3",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_1/none": {
+      "key": "b9fc05eb2c7bc3cf",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_1/emptyText": {
+      "key": "cec07526b017ac95",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_1/two": {
+      "key": "7eb4e61ce7e05b9c",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; to2@example.com; kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_1/wrongTemplate": {
+      "key": "4a3c9dab53b163fd",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_recipient_1/noTemplate": {
+      "key": "7a5975227237b2d9",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_both_1/right": {
+      "key": "394dc455081cfc88",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_1/wrong": {
+      "key": "4af04e331b89ccfb",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_1/none": {
+      "key": "4086995fb5f22dfa",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_1/emptyText": {
+      "key": "0f94bc4fcf8b1c6f",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_1/two": {
+      "key": "0283956034fc9460",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; to2@example.com; kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_1/wrongTemplate": {
+      "key": "096769a157b60080",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_both_1/noTemplate": {
+      "key": "b320282b0ce5add0",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/right": {
+      "key": "ae3674f79f4b8734",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/wrong": {
+      "key": "fe83f7207b9b4d4b",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/none": {
+      "key": "2bccca4222dfc1bb",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/emptyText": {
+      "key": "39ba13a2e44ea0b0",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/two": {
+      "key": "82ad473d156b7abe",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/wrongTemplate": {
+      "key": "c955483b39f4e768",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_3/noTemplate": {
+      "key": "f2e3394f8593999e",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/right": {
+      "key": "936384d1f1baba05",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/wrong": {
+      "key": "da520e5593008a15",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/none": {
+      "key": "bf96aa3fefc15f9a",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/emptyText": {
+      "key": "3f331bed36e3d02a",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/two": {
+      "key": "5ab34c54204d4a70",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Recipient ID is required when using templates\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/wrongTemplate": {
+      "key": "acb1588b729bfd35",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_related_3/noTemplate": {
+      "key": "cb7514516cf33329",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_recipient_3/right": {
+      "key": "17610e7c456f6ffe",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_3/wrong": {
+      "key": "d4c849b1d6a53c58",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_3/none": {
+      "key": "7164378f15170cec",
+      "asked": "2026-12-30T20:33:09.774Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_3/emptyText": {
+      "key": "92f4c32816f18786",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_3/two": {
+      "key": "c136ee0332480556",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; to2@example.com; kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
+    },
+    "template_address_recipient_3/wrongTemplate": {
+      "key": "abe641a2d2cc9564",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_recipient_3/noTemplate": {
+      "key": "ba34a0c1a1a063cb",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_both_3/right": {
+      "key": "968b79b466cae4d5",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_3/wrong": {
+      "key": "c1094a93e61d62ab",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_3/none": {
+      "key": "7c23453ed74bb684",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_3/emptyText": {
+      "key": "1dfb926f631dc752",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_3/two": {
+      "key": "930b4302ebb47255",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|to@example.com; to2@example.com; kit@example.com|B acme|account|true\ntask Email: S acmekit who true what true"
+    },
+    "template_address_both_3/wrongTemplate": {
+      "key": "3713ce3e06ce523f",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = null\nvMsg = email template id not found: 00X000000000001AAA\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_address_both_3/noTemplate": {
+      "key": "f0c8d47bb170ce1f",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = null\nvMsg = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "template_no_address_input/right": {
+      "key": "189c4d74b118138e",
+      "asked": "2026-12-30T20:33:31.829Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nS acmekit|kit@example.com|B acme|null|true\ntask Email: S acmekit who true what false"
     }
   }
 }

@@ -28,3 +28,41 @@ for (const caught of [true, false]) {
 ask(194, 'No_filters', [start('Do'), v('vOut', 'String'), { recordDeletes: [{ name: 'Do', object: 'Account', filterLogic: 'and', connector: 'After' }] }, assign('After', [item('vOut', 'after')])], { all: go('', 'vOut', three, left) });
 const inserted = (more = '') => `Contact c = new Contact(LastName = 'x', Title = F${more}); try { insert c; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); } Hq_T.say('left = ' + Hq_T.show([SELECT LastName, Department FROM Contact WHERE Title = :F]));`;
 for (const when of ['RecordAfterSave', 'RecordBeforeSave'] as const) ask(194, `Record_${when.slice(6)}`, [on('Contact', when, ['Title', `Hq_194_Record_${when.slice(6)}`], 'Do'), { recordDeletes: [{ name: 'Do', inputReference: '$Record' }] }], { insert: inserted() });
+
+const found = (all: boolean, then: string) => ({ recordLookups: [{ name: 'G', object: 'Account', getFirstRecordOnly: !all, storeOutputAutomatically: true, filterLogic: 'and', filters: [{ field: 'Site', operator: 'EqualTo', value: ref('vSite') }], connector: then }] });
+for (const caught of [true, false]) {
+  const x = caught ? { faultConnector: 'Fault' } : {}, n = caught ? 'caught' : 'bare';
+  const tail = [v('vSite', 'String'), v('vText', 'String'), v('vOut', 'String'), v('vMsg', 'String'), assign('After', [item('vOut', 'after')]), ...(caught ? [FAULT()] : [])];
+  const update = { recordUpdates: [{ name: 'Do', inputReference: 'G', connector: 'After', ...x }] };
+  ask(184, `Found_${n}`, [start('G'), found(false, 'Set'), assign('Set', [item('G.Description', ref('vText')), item('G.Site', ref('vText'))], 'Do'), update, ...tail], {
+    fine: go("'vSite' => 'hq', 'vText' => 'new'", 'vOut,vMsg', three, left), tooLong: go("'vSite' => 'hq', 'vText' => 'x'.repeat(200)", 'vOut,vMsg', three, left), noMatch: go("'vSite' => 'nope', 'vText' => 'new'", 'vOut,vMsg', three, left),
+  });
+  ask(184, `Found_gone_${n}`, [start('G'), found(false, 'Kill'), { recordDeletes: [{ name: 'Kill', object: 'Account', filterLogic: 'and', filters: [{ field: 'Site', operator: 'EqualTo', value: ref('vSite') }], connector: 'Do' }] }, update, ...tail], { gone: go("'vSite' => 'hq'", 'vOut,vMsg', three, left) });
+  ask(184, `Found_unchanged_${n}`, [start('G'), found(false, 'Do'), update, ...tail], { match: go("'vSite' => 'hq'", 'vOut,vMsg', three, left), noMatch: go("'vSite' => 'nope'", 'vOut,vMsg', three, left) });
+  ask(184, `Found_all_${n}`, [start('G'), found(true, 'Do'), update, ...tail], { match: go("'vSite' => 'hq'", 'vOut,vMsg', three, left), noMatch: go("'vSite' => 'nope'", 'vOut,vMsg', three, left) });
+}
+
+const deletedRuns = (() => {
+  const row = (extra = '') => `new Contact(LastName = 'x', Title = F${extra})`;
+  const state = "for (Contact k : [SELECT LastName, IsDeleted FROM Contact WHERE LastName IN ('x', 'y', 'z') ORDER BY LastName ALL ROWS]) Hq_T.say(k.LastName + ' deleted ' + k.IsDeleted); Hq_T.say('left ' + [SELECT COUNT() FROM Contact WHERE Title = :F]);";
+  const dml = "Integer d = Limits.getDmlStatements(), w = Limits.getDmlRows();";
+  const counted = "Hq_T.say('dml ' + (Limits.getDmlStatements() - d) + ', rows ' + (Limits.getDmlRows() - w));";
+  const say = "for (Database.SaveResult s : rs) Hq_T.say(s.isSuccess() + ' ' + (s.getId() != null) + ' ' + s.getErrors());";
+  return {
+    insertOne: `Contact c = ${row()}; ${dml} insert c; ${counted} Hq_T.say('has Id ' + (c.Id != null)); ${state}`,
+    insertSeveral: `${dml} List<Database.SaveResult> rs = Database.insert(new List<Contact>{${row()}, new Contact(LastName = 'y', Title = 'other'), new Contact(LastName = 'z', Title = F)}, false); ${counted} ${say} ${state}`,
+    updateOne: `Contact c = new Contact(LastName = 'x'); insert c; c.Title = F; ${dml} update c; ${counted} ${state}`,
+    updateSeveral: `List<Contact> cs = new List<Contact>{new Contact(LastName = 'x'), new Contact(LastName = 'y'), new Contact(LastName = 'z')}; insert cs; cs[0].Title = F; cs[1].Title = 'other'; cs[2].Title = F; ${dml} List<Database.SaveResult> rs = Database.update(cs, false); ${counted} ${say} ${state}`,
+    updateAfterwards: `Contact c = ${row()}; insert c; c.Department = 'again'; update c;`,
+  };
+})();
+for (const caught of [false, true]) {
+  const n = `Own_${caught ? 'caught' : 'bare'}`;
+  ask(194, n, [on('Contact', 'RecordAfterSave', ['Title', `Hq_194_${n}`], 'Do', { recordTriggerType: 'CreateAndUpdate' }), v('vMsg', 'String'), { recordDeletes: [{ name: 'Do', inputReference: '$Record', ...(caught && { faultConnector: 'Fault' }) }] }, ...(caught ? [FAULT()] : [])], deletedRuns);
+  const held = `Held_${caught ? 'caught' : 'bare'}`;
+  ask(194, held, [on('Account', 'RecordAfterSave', ['Site', `Hq_194_${held}`], 'Do', { recordTriggerType: 'Update' }), { recordDeletes: [{ name: 'Do', inputReference: '$Record', ...(caught && { faultConnector: 'Log' }) }] }, ...(caught ? [{ recordCreates: [{ name: 'Log', object: 'Account', inputAssignments: [{ field: 'Name', value: 'hq fault' }, { field: 'Description', value: ref('$Flow.FaultMessage') }] }] }] : [])], {
+    free: `Account a = new Account(Name = 'hq1'); insert a; a.Site = F; update a; ${left} Hq_T.say('accounts ' + [SELECT COUNT() FROM Account WHERE Name = 'hq1']);`,
+    held: `Account a = new Account(Name = 'hq1'); insert a; insert new Case(AccountId = a.Id); a.Site = F; try { update a; } catch (Exception e) { Hq_T.say('threw ' + Hq_T.err(e)); } ${left}`,
+    oneHeld: `List<Account> rs = new List<Account>{new Account(Name = 'hq1'), new Account(Name = 'hq2')}; insert rs; insert new Case(AccountId = rs[1].Id); for (Account a : rs) a.Site = F; for (Database.SaveResult s : Database.update(rs, false)) Hq_T.say(s.isSuccess() + ' ' + s.getErrors()); ${left}`,
+  });
+}

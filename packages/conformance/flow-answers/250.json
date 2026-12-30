@@ -4,7 +4,12 @@
     "Write_item_and_read/two": "differs",
     "Write_item_add_back/two": "gap",
     "Write_item_add_back/empty": "differs",
-    "Write_item_add_back/nothing": "differs"
+    "Write_item_add_back/nothing": "differs",
+    "Found_write_then_update/two": "differs",
+    "Found_write_add_then_update/two": "gap",
+    "Write_read_again/two": "differs",
+    "Contact_write/given": "differs",
+    "Contact_write/lateAdd": "differs"
   },
   "answers": {
     "Write_item/two": {
@@ -51,6 +56,41 @@
       "key": "ccde882bdcd3b6d4",
       "asked": "2026-12-30T17:38:47.047Z",
       "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_write_then_update/two": {
+      "key": "f07911b7afca7919",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOut = \nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Found_write_add_then_update/two": {
+      "key": "9a4d706e9745b3b1",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq looped\nhq2 hq looped\nhq3 other null"
+    },
+    "Write_read_again/two": {
+      "key": "17b5adb5237fb1fd",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvOut = changedchangedba\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nsame list false, same first true"
+    },
+    "Write_read_again/empty": {
+      "key": "ca34c95a94bb4586",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = []\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nsize 0"
+    },
+    "Write_read_again/nothing": {
+      "key": "31636961e4454e65",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = null\nvOut = null\nvCur = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contact_write/given": {
+      "key": "bbbf2e7b4aedc5a8",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vRows = [{\"LastName\":\"a\",\"Department\":\"old\"},{\"LastName\":\"b\"}]\nvOut = setset\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller [{\"LastName\":\"a\",\"Department\":\"old\"},{\"LastName\":\"b\"}]"
+    },
+    "Contact_write/lateAdd": {
+      "key": "03d90361e5b6d996",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "[{\"LastName\":\"edited\"},{\"LastName\":\"late\"}]\nsetset\ncaller [{\"LastName\":\"edited\"},{\"LastName\":\"late\"}]"
     }
   }
 }

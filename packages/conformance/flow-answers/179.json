@@ -68,7 +68,61 @@
     "Add_itself/filled": "gap",
     "Add_itself/emptyList": "gap",
     "Add_itself/nothing": "gap",
-    "Caller_list/kept": "gap"
+    "Caller_list/kept": "gap",
+    "Loop_Item/two": "gap",
+    "Loop_Item/same": "gap",
+    "Loop_Item_change/two": "gap",
+    "Loop_Item_change/same": "gap",
+    "Loop_Item_twice/two": "gap",
+    "Loop_Item_twice/same": "gap",
+    "Loop_Item_change_between/two": "gap",
+    "Loop_Item_change_between/same": "gap",
+    "Loop_Item_start/two": "gap",
+    "Loop_Item_start/same": "gap",
+    "Found_one_add/found": "gap",
+    "Found_one_add/one": "gap",
+    "Found_one_add/none": "gap",
+    "Found_one_add/noneNoList": "gap",
+    "Found_one_twice/found": "gap",
+    "Found_one_twice/one": "gap",
+    "Found_one_twice/none": "gap",
+    "Found_one_twice/noneNoList": "gap",
+    "Found_one_start/found": "gap",
+    "Found_one_start/one": "gap",
+    "Found_one_start/none": "gap",
+    "Found_one_start/noneNoList": "gap",
+    "Found_one_change/found": "gap",
+    "Found_one_change/one": "gap",
+    "Found_one_change/none": "gap",
+    "Found_one_change/noneNoList": "gap",
+    "Found_all_add/found": "gap",
+    "Found_all_add/one": "gap",
+    "Found_all_add/none": "gap",
+    "Found_all_add/noneNoList": "gap",
+    "Found_all_twice/found": "gap",
+    "Found_all_twice/one": "gap",
+    "Found_all_twice/none": "gap",
+    "Found_all_twice/noneNoList": "gap",
+    "Found_all_start/found": "gap",
+    "Found_all_start/one": "gap",
+    "Found_all_start/none": "gap",
+    "Found_all_start/noneNoList": "gap",
+    "Update_collected/two": "gap",
+    "Update_twice/found": "gap",
+    "Create_twice/run": "gap",
+    "Create_collected/two": "gap",
+    "Create_collected/empty": "gap",
+    "Creates_nothing_added/run": "gap",
+    "Updates_nothing_added/run": "gap",
+    "Update_collected_caught/two": "gap",
+    "Update_collected_caught/none": "gap",
+    "Update_twice_caught/found": "gap",
+    "Create_twice_caught/run": "gap",
+    "Create_collected_caught/two": "gap",
+    "Create_collected_caught/empty": "gap",
+    "Creates_nothing_added_caught/run": "gap",
+    "Updates_nothing_added_caught/run": "gap",
+    "Contacts/two": "gap"
   },
   "answers": {
     "Row_Add/filled": {
@@ -505,6 +559,331 @@
       "key": "bc45968478beb865",
       "asked": "2026-12-30T17:35:18.948Z",
       "said": "vRows = [{\"Name\":\"a\"},{\"Name\":\"one\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0\ncaller list size = 1\nsame list = false\nsame first = true\nsame added = false"
+    },
+    "Loop_Item/two": {
+      "key": "1f0dce2f8651b1e4",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item/same": {
+      "key": "31e1e4c430972445",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"a\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item/empty": {
+      "key": "8a00b488fc9c0150",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item/nothing": {
+      "key": "314a306a40b072fa",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change/two": {
+      "key": "c9c0ac2b1018ef91",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nvRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change/same": {
+      "key": "d32b04dae613936d",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"a\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change/empty": {
+      "key": "5978e8f71e169eda",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change/nothing": {
+      "key": "e56076771d9d0737",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_twice/two": {
+      "key": "7766cbb5ec24fafb",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"a\"},{\"Name\":\"b\"},{\"Name\":\"b\"}]\nvRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_twice/same": {
+      "key": "33cd17abf93ba24d",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"a\"},{\"Name\":\"a\"},{\"Name\":\"a\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_twice/empty": {
+      "key": "cb6349fe7c99aa72",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_twice/nothing": {
+      "key": "70b8eb40ecbd25cb",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change_between/two": {
+      "key": "3d906f3ad242e8a1",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"late\"},{\"Name\":\"b\"},{\"Name\":\"late\"}]\nvRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change_between/same": {
+      "key": "6088aeae982734b4",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"late\"},{\"Name\":\"a\"},{\"Name\":\"late\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change_between/empty": {
+      "key": "892cfd0884afc86f",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_change_between/nothing": {
+      "key": "80bfcf6d795f3b2b",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_start/two": {
+      "key": "fd59104ce22d4170",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"b\"},{\"Name\":\"a\"}]\nvRows = [{\"Name\":\"a\"},{\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_start/same": {
+      "key": "fb7e99ae30436db9",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = [{\"Name\":\"a\"},{\"Name\":\"a\"}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_start/empty": {
+      "key": "6b4fd795855b762f",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Loop_Item_start/nothing": {
+      "key": "b852760cca2c2524",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vNew = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_add/found": {
+      "key": "90cb42071fe3f3ac",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:46.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiGjYAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:46.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:46.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:46.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiGjYAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:46.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 1.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_add/one": {
+      "key": "d07cf5e1f7834406",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"Name\":\"z\"},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiGoYAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiGoYAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_add/none": {
+      "key": "2c0ceac534316cff",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"Name\":\"z\"},null]\nvCount = 2.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_add/noneNoList": {
+      "key": "266b46e771c8ad90",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [null]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_twice/found": {
+      "key": "1841129819466252",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiGvYAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiGvYAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiGvYAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiGvYAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_twice/one": {
+      "key": "5aece1bba885b7d9",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"Name\":\"z\"},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiH0YAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiH0YAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiH0YAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiH0YAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 3.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_twice/none": {
+      "key": "180e0e716c31c503",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"Name\":\"z\"},null,null]\nvCount = 3.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_twice/noneNoList": {
+      "key": "3bd78c34a459f1db",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [null,null]\nvCount = 2.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_start/found": {
+      "key": "a124d014d2d1caf1",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiH7YAJ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiH7YAJ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 1.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_start/one": {
+      "key": "e3b3f7f9a3c84477",
+      "asked": "2026-12-30T20:28:44.072Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:47.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjiHCYAZ\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:47.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:47.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjiHCYAZ\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:47.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"Name\":\"z\"}]\nvCount = 2.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_start/none": {
+      "key": "ad0731c3f493b5be",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [null,{\"Name\":\"z\"}]\nvCount = 2.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_start/noneNoList": {
+      "key": "787ab65fa8988f3a",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [null]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_change/found": {
+      "key": "1abb36a7036b8f2d",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:50.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFC9YAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:50.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:50.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:50.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFC9YAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:50.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:50.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFC9YAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:50.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:50.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:50.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"late\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFC9YAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:50.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_change/one": {
+      "key": "bc4e0de62a1685db",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFCWYA3\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFCWYA3\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFCWYA3\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"late\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFCWYA3\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 3.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_one_change/none": {
+      "key": "204094565541b70a",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"},null,{\"Name\":\"late\"}]\nvCount = 3.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_one_change/noneNoList": {
+      "key": "95861b9af4156ba3",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [null,{\"Name\":\"late\"}]\nvCount = 2.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_all_add/found": {
+      "key": "e57ca014d72dfd6e",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFCfYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFCfYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFCgYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq2\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFCgYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Found_all_add/one": {
+      "key": "21804d1ea428d792",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFCkYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFCkYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_all_add/none": {
+      "key": "a2b2cbda7a391f03",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"}]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_all_add/noneNoList": {
+      "key": "c3d3c7bf9a7f421e",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [null]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_all_twice/found": {
+      "key": "caaf25b7c51f6e27",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBfYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBfYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBgYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq2\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBgYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBfYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBfYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddre"
+    },
+    "Found_all_twice/one": {
+      "key": "9f3761b9ad70289d",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBkYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBkYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBkYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBkYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 3.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_all_twice/none": {
+      "key": "2c84f0a2813daeb3",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"}]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_all_twice/noneNoList": {
+      "key": "c11bf3b7e0594e37",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [null]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_all_start/found": {
+      "key": "3b50321270e28e63",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBrYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBrYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBsYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq2\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBsYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
+    },
+    "Found_all_start/one": {
+      "key": "dc81c4df537c6294",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:49.000+0000\",\"DandbCompanyId\":null,\"Description\":null,\"DunsNumber\":null,\"Fax\":null,\"Id\":\"001HF00000RjFBwYAN\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:28:49.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:49.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq3\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/001HF00000RjFBwYAN\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"other\",\"SystemModstamp\":\"2026-12-30T20:28:49.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"Name\":\"z\"}]\nvCount = 2.0\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Found_all_start/none": {
+      "key": "e0bfaf253bb78932",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"Name\":\"z\"}]\nvCount = 1.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Found_all_start/noneNoList": {
+      "key": "6f020ae3dd3252ea",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = []\nvCount = 0.0\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Update_collected/two": {
+      "key": "641b4dee63d29da3",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq collected\nhq2 hq collected\nhq3 other null"
+    },
+    "Update_collected/none": {
+      "key": "13650d14a019f0f2",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Update_twice/found": {
+      "key": "46bff1185ee88276",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to update records: Two or more items in this collection have the same ID value. Make sure each ID only appears once.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = null\nvMsg = null\nvNew = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"0059V00001O72hNQAR\",\"CreatedDate\":\"2026-12-30T20:33:05.000+0000\",\"DandbCompanyId\":null,\"Description\":\"first\",\"DunsNumber\":null,\"Fax\":null,\"Id\":\"0019V00002DHPl5QAH\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"0059V00001O72hNQAR\",\"LastModifiedDate\":\"2026-12-30T20:33:05.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:33:05.000+0000\",\"LastViewedDate\":\"2026-12-30T20:33:05.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"0059V00001O72hNQAR\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/0019V00002DHPl5QAH\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:33:05.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"0059V00001O72hNQAR\",\"CreatedDate\":\"2026-12-30T20:33:05.000+0000\",\"DandbCompanyId\":null,\"Description\":\"second\",\"DunsNumber\":null,\"Fax\":null,\"Id\":\"0019V00002DHPl5QAH\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"0059V00001O72hNQAR\",\"LastModifiedDate\":\"2026-12-30T20:33:05.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:33:05.000+0000\",\"LastViewedDate\":\"2026-12-30T20:33:05.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"0059V00001O72hNQAR\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/0019V00002DHPl5QAH\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:33:05.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Create_twice/run": {
+      "key": "ff9e2997b7b4844d",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [{\"Id\":\"0019V00002DHPlKQAX\",\"Name\":\"hq new\"},{\"Id\":\"0019V00002DHPlLQAX\",\"Name\":\"hq new\"}]\nvOne = {\"Name\":\"hq new\"}\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq new null null\nhq new null null"
+    },
+    "Create_collected/two": {
+      "key": "d9f0419ff542267f",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [{\"Id\":\"0019V00002DHPlMQAX\",\"Name\":\"a\"},{\"Id\":\"0019V00002DHPlNQAX\",\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 1, dml rows 2\na null null\nb null null"
+    },
+    "Create_collected/empty": {
+      "key": "5f1153069eba8bec",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Creates_nothing_added/run": {
+      "key": "b6c8da1a226e86df",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [null]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Updates_nothing_added/run": {
+      "key": "d9cb6f9774995b6a",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Update_collected_caught/two": {
+      "key": "32a6daae5e2cc36f",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq collected\nhq2 hq collected\nhq3 other null"
+    },
+    "Update_collected_caught/none": {
+      "key": "50ddf4aa250693ff",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Update_twice_caught/found": {
+      "key": "52e4e766f3e84c50",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = Two or more items in this collection have the same ID value. Make sure each ID only appears once.\nvNew = [{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"0059V00001O72hNQAR\",\"CreatedDate\":\"2026-12-30T20:33:02.000+0000\",\"DandbCompanyId\":null,\"Description\":\"first\",\"DunsNumber\":null,\"Fax\":null,\"Id\":\"0019V00002DHPkpQAH\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"0059V00001O72hNQAR\",\"LastModifiedDate\":\"2026-12-30T20:33:02.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:33:02.000+0000\",\"LastViewedDate\":\"2026-12-30T20:33:02.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"0059V00001O72hNQAR\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/0019V00002DHPkpQAH\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:33:02.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null},{\"AccountNumber\":null,\"AccountSource\":null,\"AnnualRevenue\":null,\"BillingAddress\":null,\"BillingCity\":null,\"BillingCountry\":null,\"BillingGeocodeAccuracy\":null,\"BillingLatitude\":null,\"BillingLongitude\":null,\"BillingPostalCode\":null,\"BillingState\":null,\"BillingStreet\":null,\"CleanStatus\":\"Pending\",\"CreatedById\":\"0059V00001O72hNQAR\",\"CreatedDate\":\"2026-12-30T20:33:02.000+0000\",\"DandbCompanyId\":null,\"Description\":\"second\",\"DunsNumber\":null,\"Fax\":null,\"Id\":\"0019V00002DHPkpQAH\",\"Industry\":null,\"IsDeleted\":false,\"Jigsaw\":null,\"JigsawCompanyId\":null,\"LastActivityDate\":null,\"LastModifiedById\":\"0059V00001O72hNQAR\",\"LastModifiedDate\":\"2026-12-30T20:33:02.000+0000\",\"LastReferencedDate\":\"2026-12-30T20:33:02.000+0000\",\"LastViewedDate\":\"2026-12-30T20:33:02.000+0000\",\"MasterRecordId\":null,\"NaicsCode\":null,\"NaicsDesc\":null,\"Name\":\"hq1\",\"NumberOfEmployees\":null,\"OperatingHoursId\":null,\"OwnerId\":\"0059V00001O72hNQAR\",\"Ownership\":null,\"ParentId\":null,\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/0019V00002DHPkpQAH\",\"Rating\":null,\"Sb_Dst__c\":null,\"Sb_Num__c\":null,\"ShippingAddress\":null,\"ShippingCity\":null,\"ShippingCountry\":null,\"ShippingGeocodeAccuracy\":null,\"ShippingLatitude\":null,\"ShippingLongitude\":null,\"ShippingPostalCode\":null,\"ShippingState\":null,\"ShippingStreet\":null,\"Sic\":null,\"SicDesc\":null,\"Site\":\"hq\",\"SystemModstamp\":\"2026-12-30T20:33:02.000+0000\",\"TickerSymbol\":null,\"Tier\":null,\"Tradestyle\":null,\"Type\":null,\"Website\":null,\"YearStarted\":null}]\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nhq1 hq null\nhq2 hq null\nhq3 other null"
+    },
+    "Create_twice_caught/run": {
+      "key": "8358f407c33b6ea8",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [{\"Id\":\"0019V00002DHPksQAH\",\"Name\":\"hq new\"},{\"Id\":\"0019V00002DHPktQAH\",\"Name\":\"hq new\"}]\nvOne = {\"Name\":\"hq new\"}\nlimits: queries 0, query rows 0, dml 1, dml rows 2\nhq new null null\nhq new null null"
+    },
+    "Create_collected_caught/two": {
+      "key": "68caa7b6334798e9",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [{\"Id\":\"0019V00002DHPkuQAH\",\"Name\":\"a\"},{\"Id\":\"0019V00002DHPkvQAH\",\"Name\":\"b\"}]\nlimits: queries 0, query rows 0, dml 1, dml rows 2\na null null\nb null null"
+    },
+    "Create_collected_caught/empty": {
+      "key": "8040e8a7691540d8",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Creates_nothing_added_caught/run": {
+      "key": "baa65bf04ebb4da4",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [null]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Updates_nothing_added_caught/run": {
+      "key": "3c697ad7accd066b",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nvNew = [null]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Contacts/two": {
+      "key": "ee318f39a062f232",
+      "asked": "2026-12-30T20:28:48.510Z",
+      "said": "vRows = [{\"AccountId\":null,\"AssistantName\":null,\"AssistantPhone\":null,\"Birthdate\":null,\"BuyerAttributes\":null,\"CleanStatus\":\"Pending\",\"ContactSource\":null,\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"Department\":\"d\",\"Description\":null,\"DoNotCall\":false,\"Email\":null,\"EmailBouncedDate\":null,\"EmailBouncedReason\":null,\"Fax\":null,\"FirstName\":null,\"GenderIdentity\":null,\"HasOptedOutOfEmail\":false,\"HasOptedOutOfFax\":false,\"HomePhone\":null,\"Id\":\"003HF00000Lys9YYAR\",\"IndividualId\":null,\"IsDeleted\":false,\"IsEmailBounced\":false,\"Jigsaw\":null,\"JigsawContactId\":null,\"LastActivityDate\":null,\"LastCURequestDate\":null,\"LastCUUpdateDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastName\":\"b\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"LeadSource\":null,\"MailingAddress\":null,\"MailingCity\":null,\"MailingCountry\":null,\"MailingGeocodeAccuracy\":null,\"MailingLatitude\":null,\"MailingLongitude\":null,\"MailingPostalCode\":null,\"MailingState\":null,\"MailingStreet\":null,\"MasterRecordId\":null,\"MobilePhone\":null,\"Name\":\"b\",\"OtherAddress\":null,\"OtherCity\":null,\"OtherCountry\":null,\"OtherGeocodeAccuracy\":null,\"OtherLatitude\":null,\"OtherLongitude\":null,\"OtherPhone\":null,\"OtherPostalCode\":null,\"OtherState\":null,\"OtherStreet\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/003HF00000Lys9YYAR\",\"Pronouns\":null,\"ReportsToId\":null,\"Salutation\":null,\"Sb_Dst__c\":null,\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"Title\":null},{\"AccountId\":null,\"AssistantName\":null,\"AssistantPhone\":null,\"Birthdate\":null,\"BuyerAttributes\":null,\"CleanStatus\":\"Pending\",\"ContactSource\":null,\"CreatedById\":\"005HF000006Z2LFYA0\",\"CreatedDate\":\"2026-12-30T20:28:51.000+0000\",\"Department\":\"d\",\"Description\":null,\"DoNotCall\":false,\"Email\":null,\"EmailBouncedDate\":null,\"EmailBouncedReason\":null,\"Fax\":null,\"FirstName\":null,\"GenderIdentity\":null,\"HasOptedOutOfEmail\":false,\"HasOptedOutOfFax\":false,\"HomePhone\":null,\"Id\":\"003HF00000Lys9XYAR\",\"IndividualId\":null,\"IsDeleted\":false,\"IsEmailBounced\":false,\"Jigsaw\":null,\"JigsawContactId\":null,\"LastActivityDate\":null,\"LastCURequestDate\":null,\"LastCUUpdateDate\":null,\"LastModifiedById\":\"005HF000006Z2LFYA0\",\"LastModifiedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastName\":\"a\",\"LastReferencedDate\":\"2026-12-30T20:28:51.000+0000\",\"LastViewedDate\":\"2026-12-30T20:28:51.000+0000\",\"LeadSource\":null,\"MailingAddress\":null,\"MailingCity\":null,\"MailingCountry\":null,\"MailingGeocodeAccuracy\":null,\"MailingLatitude\":null,\"MailingLongitude\":null,\"MailingPostalCode\":null,\"MailingState\":null,\"MailingStreet\":null,\"MasterRecordId\":null,\"MobilePhone\":null,\"Name\":\"a\",\"OtherAddress\":null,\"OtherCity\":null,\"OtherCountry\":null,\"OtherGeocodeAccuracy\":null,\"OtherLatitude\":null,\"OtherLongitude\":null,\"OtherPhone\":null,\"OtherPostalCode\":null,\"OtherState\":null,\"OtherStreet\":null,\"OwnerId\":\"005HF000006Z2LFYA0\",\"Phone\":null,\"PhotoUrl\":\"/services/images/photo/003HF00000Lys9XYAR\",\"Pronouns\":null,\"ReportsToId\":null,\"Salutation\":null,\"Sb_Dst__c\":null,\"SystemModstamp\":\"2026-12-30T20:28:51.000+0000\",\"Title\":null}]\nvCount = 2.0\nlimits: queries 1, query rows 2, dml 0, dml rows 0"
     }
   }
 }

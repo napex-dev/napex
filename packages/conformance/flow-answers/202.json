@@ -27,7 +27,46 @@
     "Chatter_caught/wrong": "gap",
     "Chatter_caught/nobody": "gap",
     "Chatter_caught/noText": "gap",
-    "Chatter_caught/mention": "gap"
+    "Chatter_caught/mention": "gap",
+    "Constant_word/run": "gap",
+    "Constant_shaped/run": "gap",
+    "Constant_empty/run": "gap",
+    "Constant_otherId/run": "gap",
+    "Body_formula/filled": "gap",
+    "Body_formula/long_": "gap",
+    "Body_formula/wrongTarget": "gap",
+    "Body_formula/goneTarget": "gap",
+    "Body_formula/userTarget": "gap",
+    "Body_formula/twice": "gap",
+    "Body_formula/oneWrong": "gap",
+    "Body_formula/nullOne": "gap",
+    "Body_formula/emptyOne": "gap",
+    "Body_formula/noList": "gap",
+    "Body_formula/unknownUser": "gap",
+    "Found_target/found": "gap",
+    "Found_target/none": "gap",
+    "Created_target/found": "gap",
+    "Created_target/none": "gap",
+    "Constant_word_caught/run": "gap",
+    "Constant_shaped_caught/run": "gap",
+    "Constant_empty_caught/run": "gap",
+    "Constant_otherId_caught/run": "gap",
+    "Body_formula_caught/filled": "gap",
+    "Body_formula_caught/long_": "gap",
+    "Body_formula_caught/wrongTarget": "gap",
+    "Body_formula_caught/goneTarget": "gap",
+    "Body_formula_caught/userTarget": "gap",
+    "Body_formula_caught/twice": "gap",
+    "Body_formula_caught/oneWrong": "gap",
+    "Body_formula_caught/nullOne": "gap",
+    "Body_formula_caught/emptyOne": "gap",
+    "Body_formula_caught/noList": "gap",
+    "Body_formula_caught/unknownUser": "gap",
+    "Found_target_caught/found": "gap",
+    "Found_target_caught/none": "gap",
+    "Created_target_caught/found": "gap",
+    "Created_target_caught/none": "gap",
+    "In_save/three": "gap"
   },
   "answers": {
     "Notify/right": {
@@ -169,6 +208,211 @@
       "key": "6792d30a001da062",
       "asked": "2026-12-30T17:38:55.785Z",
       "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nfeed [{\"Type\":\"TextPost\",\"Body\":\"hi @User User\",\"ParentId\":\"ACCOUNT\",\"Id\":\"0D59M00001MceFRSAZ\",\"IsRichText\":false}]"
+    },
+    "Constant_word/run": {
+      "key": "64a707d95007fa5b",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: customNotifTypeId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Constant_shaped/run": {
+      "key": "acdaf77b7edac0a8",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: customNotifTypeId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Constant_empty/run": {
+      "key": "f925d792952a56f8",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Missing required input parameter: customNotifTypeId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Constant_otherId/run": {
+      "key": "66954dd41689a64a",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: customNotifTypeId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/filled": {
+      "key": "ef966b385a924f83",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/long_": {
+      "key": "d8d7caaf5fdb7658",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/wrongTarget": {
+      "key": "43f916320c133020",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: targetId\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/goneTarget": {
+      "key": "a30c9fe5602604ab",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/userTarget": {
+      "key": "0a6eb1534b6036e2",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/twice": {
+      "key": "bb8fc1efaebaca2e",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/oneWrong": {
+      "key": "d9887cda3f358286",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/nullOne": {
+      "key": "1402b1679e27a3a7",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/emptyOne": {
+      "key": "8c7358dfef5f97c9",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/noList": {
+      "key": "b89f764c134f6616",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Missing required input parameter: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula/unknownUser": {
+      "key": "df55f7b878040403",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "threw System.FlowException: Invalid parameter value for: recipientIds\n\nvOut = null\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "No_body/run": {
+      "key": "58e24f503441bc44",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "refused": "field integrity exception: unknown (Enter a value for the Notification Body input parameter.)"
+    },
+    "Found_target/found": {
+      "key": "639ca8cc1335f6b0",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nlimits after 1 2"
+    },
+    "Found_target/none": {
+      "key": "4bcdaaa2e6789c52",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "threw System.FlowException: You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action.\n\nvOut = null\nvMsg = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nlimits after 1 2"
+    },
+    "Created_target/found": {
+      "key": "27572fbb957d70a3",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nlimits after 2 1"
+    },
+    "Created_target/none": {
+      "key": "529839700e03070e",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nlimits after 2 1"
+    },
+    "Constant_word_caught/run": {
+      "key": "045e07a1e2db7ec7",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Constant_shaped_caught/run": {
+      "key": "a997316eca089c66",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Constant_empty_caught/run": {
+      "key": "2a5e121b5e2c36ef",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Constant_otherId_caught/run": {
+      "key": "f55f4fa67d6bf2ba",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: customNotifTypeId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/filled": {
+      "key": "2a956e42a5bf2a6b",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/long_": {
+      "key": "c258d1e036384ce9",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/wrongTarget": {
+      "key": "21960f0e6e2986a5",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: targetId\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/goneTarget": {
+      "key": "ca2a1897caab377b",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/userTarget": {
+      "key": "74ef21a111e31cd1",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/twice": {
+      "key": "b008877e998450cc",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/oneWrong": {
+      "key": "e2a94a76763f7baf",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/nullOne": {
+      "key": "b80793a3c23342a8",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/emptyOne": {
+      "key": "b733d64049fef53e",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/noList": {
+      "key": "8d29b20137f10a3f",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Missing required input parameter: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Body_formula_caught/unknownUser": {
+      "key": "740f381604a6d5ac",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = null\nvMsg = Invalid parameter value for: recipientIds\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "No_body_caught/run": {
+      "key": "cd1c7a224c589d6d",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "refused": "field integrity exception: unknown (Enter a value for the Notification Body input parameter.)"
+    },
+    "Found_target_caught/found": {
+      "key": "6d373d642b159364",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 1, query rows 1, dml 0, dml rows 0\nlimits after 1 2"
+    },
+    "Found_target_caught/none": {
+      "key": "d0f661d83a362ba7",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "vOut = null\nvMsg = You can't send a custom notification without a navigation target. Specify either a Target ID or Target Page Reference on the Send Custom Notification action.\n\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nlimits after 1 2"
+    },
+    "Created_target_caught/found": {
+      "key": "6259fd8af14a2528",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nlimits after 2 1"
+    },
+    "Created_target_caught/none": {
+      "key": "b56394939fea35ff",
+      "asked": "2026-12-30T20:28:46.830Z",
+      "said": "vOut = after\nvMsg = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nlimits after 2 1"
+    },
+    "In_save/three": {
+      "key": "db8a83821f9ee95c",
+      "asked": "2026-12-30T20:32:58.239Z",
+      "said": "dml 1 rows 3 queries 1"
     }
   }
 }

@@ -22,7 +22,14 @@
     "update_list_caught/nothing": "gap",
     "update_list_caught/blankRow": "gap",
     "update_one_caught/nothing": "gap",
-    "update_one_caught/blankRow": "gap"
+    "update_one_caught/blankRow": "gap",
+    "create_emptied_contacts/two": "gap",
+    "create_found_none/run": "gap",
+    "create_saved/twoTwice": "gap",
+    "delete_emptied_contacts/two": "gap",
+    "delete_found_none/run": "gap",
+    "delete_saved/twoTwice": "gap",
+    "update_emptied_contacts/two": "gap"
   },
   "answers": {
     "create_list/empty": {
@@ -174,6 +181,51 @@
       "key": "71fabeee102f5c04",
       "asked": "2026-12-30T17:37:56.751Z",
       "said": "vOut = null\nvMsg = If you use a record variable to update or delete records, the ID value in the variable must be populated.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "create_emptied_contacts/two": {
+      "key": "b83e322b6105e084",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vOut = after\nvRows = []\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "create_found_none/run": {
+      "key": "a8a9f907b42585eb",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vOut = after\nlimits: queries 1, query rows 0, dml 1, dml rows 1"
+    },
+    "create_saved/twoTwice": {
+      "key": "7dc4b81a8772f1ad",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "dml 4, rows 6"
+    },
+    "delete_emptied_contacts/two": {
+      "key": "30b74665c32b0efe",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_found_none/run": {
+      "key": "9a254121ad15da17",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "delete_saved/twoTwice": {
+      "key": "b3fbc6f83d606278",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: CANNOT_EXECUTE_FLOW_TRIGGER, We can't save this record because the “Hq 193 delete saved” process failed. Give your Salesforce admin these details. No records in Salesforce match your delete criteria.: [] [CANNOT_EXECUTE_FLOW_TRIGGER ()]\ndml 1, rows 2"
+    },
+    "update_emptied_contacts/two": {
+      "key": "dee1958016b627c5",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vOut = after\nvRows = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "update_found_none/run": {
+      "key": "81dd7169eb675b19",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "vOut = after\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "update_saved/twoTwice": {
+      "key": "6b46430a7def7783",
+      "asked": "2026-12-30T20:27:49.428Z",
+      "said": "dml 2, rows 3"
     }
   }
 }

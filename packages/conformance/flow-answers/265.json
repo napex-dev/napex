@@ -1,0 +1,367 @@
+{
+  "open": {
+    "Custom_create/given": "gap",
+    "Custom_create/empty": "gap",
+    "Custom_create/nothing": "gap",
+    "Custom_create/notAnId": "gap",
+    "Custom_create/wrongKind": "gap",
+    "Custom_left/given": "gap",
+    "Custom_left/empty": "gap",
+    "Custom_left/nothing": "gap",
+    "RecordType_create/given": "gap",
+    "RecordType_create/empty": "gap",
+    "RecordType_create/nothing": "gap",
+    "RecordType_create/notAnId": "gap",
+    "RecordType_create/wrongKind": "gap",
+    "RecordType_left/given": "gap",
+    "RecordType_left/empty": "gap",
+    "RecordType_left/nothing": "gap",
+    "RecordType_after_text/notAnId": "gap",
+    "RecordType_after_text/wrongKind": "differs",
+    "Defaulted_create/given": "gap",
+    "Defaulted_create/empty": "gap",
+    "Defaulted_create/nothing": "gap",
+    "Defaulted_create/notAnId": "gap",
+    "Defaulted_create/wrongKind": "gap",
+    "Defaulted_left/given": "gap",
+    "Defaulted_left/empty": "gap",
+    "Defaulted_left/nothing": "gap",
+    "Account_create/given": "gap",
+    "Account_create/empty": "gap",
+    "Account_create/nothing": "gap",
+    "Account_create/notAnId": "gap",
+    "Account_create/wrongKind": "gap",
+    "Account_left/given": "gap",
+    "Account_left/empty": "gap",
+    "Account_left/nothing": "gap",
+    "Account_after_text/empty": "gap",
+    "Account_after_text/nothing": "differs",
+    "Account_after_text/notAnId": "gap",
+    "Contact_create/given": "gap",
+    "Contact_create/empty": "gap",
+    "Contact_create/nothing": "gap",
+    "Contact_create/notAnId": "gap",
+    "Contact_create/wrongKind": "gap",
+    "Contact_left/given": "gap",
+    "Contact_left/empty": "gap",
+    "Contact_left/nothing": "gap",
+    "Master_create/given": "gap",
+    "Master_create/empty": "gap",
+    "Master_create/nothing": "gap",
+    "Master_create/notAnId": "gap",
+    "Master_create/wrongKind": "gap",
+    "Master_left/given": "gap",
+    "Master_left/empty": "gap",
+    "Master_left/nothing": "gap",
+    "Twice/given": "gap",
+    "Twice/nothing": "gap",
+    "Literal/run": "gap"
+  },
+  "answers": {
+    "Custom_create/given": {
+      "key": "3914498327b86679",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Peer__c\":\"a0G9X00000brpLeUAI\",}\n{\"Code__c\":\"p\",}\n{\"Peer__c\":\"a0G9X00000brpLeUAI\",\"Peer__r\":{\"Code__c\":\"p\"}}"
+    },
+    "Custom_create/empty": {
+      "key": "00ba926c1f361cfb",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Peer__c\":\"\",}\n{}"
+    },
+    "Custom_create/nothing": {
+      "key": "543918c6ab050b31",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Peer__c\":null,}\n{}"
+    },
+    "Custom_create/notAnId": {
+      "key": "ed31a48d41c5581d",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Peer: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Peer__c\":\"nope\"}"
+    },
+    "Custom_create/wrongKind": {
+      "key": "9870b2d1c5299514",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: FIELD_INTEGRITY_EXCEPTION: Peer: id value of incorrect type: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Peer__c\":\"0059X00000xjZXVQA2\"}"
+    },
+    "Custom_left/given": {
+      "key": "3096322d813e7f9d",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Peer__c\":\"a0G9X00000brpLdUAI\"}"
+    },
+    "Custom_left/empty": {
+      "key": "047af5d162f4798b",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Peer__c\":\"\"}"
+    },
+    "Custom_left/nothing": {
+      "key": "4b4c9eebc076c549",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Peer__c\":null}"
+    },
+    "RecordType_create/given": {
+      "key": "6b3365f1c24bd872",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"0129X00000OtmseQAB\",\"Name\":\"made\",}\n{\"Name\":\"made\",\"RecordTypeId\":\"0129X00000OtmseQAB\",\"RecordType\":{\"DeveloperName\":\"Sb_Alpha\"}}"
+    },
+    "RecordType_create/empty": {
+      "key": "fcc2c5f03b9368f1",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: . You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"\",\"Name\":\"made\"}"
+    },
+    "RecordType_create/nothing": {
+      "key": "0a4b76a6b7c43f78",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: . You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":null,\"Name\":\"made\"}"
+    },
+    "RecordType_create/notAnId": {
+      "key": "80b3d993d770267e",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Record Type ID: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"nope\",\"Name\":\"made\"}"
+    },
+    "RecordType_create/wrongKind": {
+      "key": "773ba7f2c22da769",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"0059X00000xjZXVQA2\",\"Name\":\"made\"}"
+    },
+    "RecordType_left/given": {
+      "key": "16138bc135631303",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"RecordTypeId\":\"0129X00000OtmseQAB\"}"
+    },
+    "RecordType_left/empty": {
+      "key": "10a945fe33597140",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"RecordTypeId\":\"\"}"
+    },
+    "RecordType_left/nothing": {
+      "key": "8b8ce58a802bb157",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"RecordTypeId\":null}"
+    },
+    "RecordType_after_text/given": {
+      "key": "57aedffc488fa5cb",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Name\":\"made\",\"RecordTypeId\":\"0129X00000OtmseQAB\",}\n{\"Name\":\"made\",\"RecordTypeId\":\"0129X00000OtmseQAB\",\"RecordType\":{\"DeveloperName\":\"Sb_Alpha\"}}"
+    },
+    "RecordType_after_text/empty": {
+      "key": "7a9bffc2c84f993e",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: . You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Name\":\"made\",\"RecordTypeId\":\"\"}"
+    },
+    "RecordType_after_text/nothing": {
+      "key": "f050239d0090074f",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: . You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Name\":\"made\",\"RecordTypeId\":null}"
+    },
+    "RecordType_after_text/notAnId": {
+      "key": "c61876256ac3ed03",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Record Type ID: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Name\":\"made\",\"RecordTypeId\":\"nope\"}"
+    },
+    "RecordType_after_text/wrongKind": {
+      "key": "a0ab34f99e1261d7",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Name\":\"made\",\"RecordTypeId\":\"0059X00000xjZXVQA2\"}"
+    },
+    "Defaulted_create/given": {
+      "key": "4f5ac812a13976e7",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"0129X00000OtmsiQAB\",}\n{\"RecordTypeId\":\"0129X00000OtmsiQAB\",\"RecordType\":{\"DeveloperName\":\"Sb_DefB\"}}"
+    },
+    "Defaulted_create/empty": {
+      "key": "b11e2988f3a9b31c",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: . You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"\"}"
+    },
+    "Defaulted_create/nothing": {
+      "key": "7e13cf186acd1eba",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: . You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":null}"
+    },
+    "Defaulted_create/notAnId": {
+      "key": "1aee35413c39eb5a",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Record Type ID: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"nope\"}"
+    },
+    "Defaulted_create/wrongKind": {
+      "key": "b7c1942c4b5ae05b",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INVALID_CROSS_REFERENCE_KEY: Record Type ID: this ID value isn't valid for the user: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"RecordTypeId\":\"0059X00000xjZXVQA2\"}"
+    },
+    "Defaulted_left/given": {
+      "key": "c142be2072008a7a",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"RecordTypeId\":\"0129X00000OtmsiQAB\"}"
+    },
+    "Defaulted_left/empty": {
+      "key": "82f29e8658d0ed26",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"RecordTypeId\":\"\"}"
+    },
+    "Defaulted_left/nothing": {
+      "key": "c3b695455a5e0674",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"RecordTypeId\":null}"
+    },
+    "Account_create/given": {
+      "key": "54a6280f968be455",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"AccountId\":\"0019X00002dBSPsQAO\",\"LastName\":\"made\",}\n{\"LastName\":\"made\",\"AccountId\":\"0019X00002dBSPsQAO\",\"Account\":{\"Name\":\"p\"}}"
+    },
+    "Account_create/empty": {
+      "key": "3cb0803dcc9e46b9",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"AccountId\":\"\",\"LastName\":\"made\",}\n{\"LastName\":\"made\",}"
+    },
+    "Account_create/nothing": {
+      "key": "0c775f2b678ea43a",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"AccountId\":null,\"LastName\":\"made\",}\n{\"LastName\":\"made\",}"
+    },
+    "Account_create/notAnId": {
+      "key": "a7c871b964df870e",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Account ID: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"AccountId\":\"nope\",\"LastName\":\"made\"}"
+    },
+    "Account_create/wrongKind": {
+      "key": "3e3a211b3097bbea",
+      "asked": "2026-12-30T20:27:51.380Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: FIELD_INTEGRITY_EXCEPTION: Account ID: id value of incorrect type: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"AccountId\":\"0059X00000xjZXVQA2\",\"LastName\":\"made\"}"
+    },
+    "Account_left/given": {
+      "key": "c9a4da8e2655c708",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"AccountId\":\"0019X00002dBmI1QAK\"}"
+    },
+    "Account_left/empty": {
+      "key": "6f7c289c99f28d09",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"AccountId\":\"\"}"
+    },
+    "Account_left/nothing": {
+      "key": "500105e797a7dd2e",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"AccountId\":null}"
+    },
+    "Account_after_text/given": {
+      "key": "140e8915c3ac2c9c",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"LastName\":\"made\",\"AccountId\":\"0019X00002dBmI9QAK\",}\n{\"LastName\":\"made\",\"AccountId\":\"0019X00002dBmI9QAK\",\"Account\":{\"Name\":\"p\"}}"
+    },
+    "Account_after_text/empty": {
+      "key": "25223563b3f800bd",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"LastName\":\"made\",\"AccountId\":\"\",}\n{\"LastName\":\"made\",}"
+    },
+    "Account_after_text/nothing": {
+      "key": "07f595e8e6b82e6c",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"LastName\":\"made\",\"AccountId\":null,}\n{\"LastName\":\"made\",}"
+    },
+    "Account_after_text/notAnId": {
+      "key": "5f07ab05aa592183",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Account ID: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"LastName\":\"made\",\"AccountId\":\"nope\"}"
+    },
+    "Account_after_text/wrongKind": {
+      "key": "b32f241d78e38238",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: FIELD_INTEGRITY_EXCEPTION: Account ID: id value of incorrect type: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"LastName\":\"made\",\"AccountId\":\"0059X00000xjZXVQA2\"}"
+    },
+    "Contact_create/given": {
+      "key": "580770258aa12349",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 2, dml rows 2\nrow {\"Contact__c\":\"0039X00002M65KZQAZ\",}\n{\"Contact__c\":\"0039X00002M65KZQAZ\",\"Contact__r\":{\"LastName\":\"p\"}}"
+    },
+    "Contact_create/empty": {
+      "key": "47f83f631f677b28",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 2, dml rows 2\nrow {\"Contact__c\":\"\",}\n{}"
+    },
+    "Contact_create/nothing": {
+      "key": "73ddfd8b89e65320",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 2, dml rows 2\nrow {\"Contact__c\":null,}\n{}"
+    },
+    "Contact_create/notAnId": {
+      "key": "cb94e08d71c7e867",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Contact: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Contact__c\":\"nope\"}"
+    },
+    "Contact_create/wrongKind": {
+      "key": "a476a85ac40956ad",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: FIELD_INTEGRITY_EXCEPTION: Contact: id value of incorrect type: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Contact__c\":\"0059X00000xjZXVQA2\"}"
+    },
+    "Contact_left/given": {
+      "key": "05e3249b286b5ea8",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Contact__c\":\"0039X00002M65KIQAZ\"}"
+    },
+    "Contact_left/empty": {
+      "key": "51c057d1fb4eae82",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Contact__c\":\"\"}"
+    },
+    "Contact_left/nothing": {
+      "key": "8c7dd596c1e37bc5",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Contact__c\":null}"
+    },
+    "Master_create/given": {
+      "key": "90f91e7191479e89",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Parent__c\":\"a0K9X00000Z7X9ZUAV\",}\n{\"Parent__c\":\"a0K9X00000Z7X9ZUAV\",\"Parent__r\":{\"Name\":\"p\"}}"
+    },
+    "Master_create/empty": {
+      "key": "bc92a4b265bf8811",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Parent__c]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Parent__c\":\"\"}"
+    },
+    "Master_create/nothing": {
+      "key": "988b22cc96eeedff",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Parent__c]. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Parent__c\":null}"
+    },
+    "Master_create/notAnId": {
+      "key": "5d29043792642c7b",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: MALFORMED_ID: Parent: id value of incorrect type: nope. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Parent__c\":\"nope\"}"
+    },
+    "Master_create/wrongKind": {
+      "key": "0b739f70db625f26",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: FIELD_INTEGRITY_EXCEPTION: Parent: id value of incorrect type: 0059X00000xjZXVQA2. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"Parent__c\":\"0059X00000xjZXVQA2\"}"
+    },
+    "Master_left/given": {
+      "key": "21d17c4cd6e0ae8f",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Parent__c\":\"a0K9X00000Z7X9aUAF\"}"
+    },
+    "Master_left/empty": {
+      "key": "7b5e8366b128963f",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Parent__c\":\"\"}"
+    },
+    "Master_left/nothing": {
+      "key": "fea4a8fdabf92973",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"Parent__c\":null}"
+    },
+    "Twice/given": {
+      "key": "12d6751a6f163a4c",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"AccountId\":null}"
+    },
+    "Twice/nothing": {
+      "key": "03393f66988bd61f",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "limits: queries 0, query rows 0, dml 0, dml rows 0\nrow {\"AccountId\":null}"
+    },
+    "Literal/run": {
+      "key": "b16cac4afe521b17",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY: insufficient access rights on cross-reference id: 001000000000001. You can look up ExceptionCode values in the SOAP API Developer Guide.\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nrow {\"AccountId\":\"001000000000001AAA\",\"LastName\":\"made\"}"
+    }
+  }
+}

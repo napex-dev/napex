@@ -37,7 +37,12 @@
     "Null_oTexts/set": "gap",
     "Null_oTexts/unset": "gap",
     "Read_row_field/set": "gap",
-    "Read_row_field/unset": "gap"
+    "Read_row_field/unset": "gap",
+    "In_loop/skipLast": "gap",
+    "In_loop/two": "gap",
+    "Then_created/set": "gap",
+    "Never_called/called": "gap",
+    "Never_called/skipped": "gap"
   },
   "answers": {
     "Read_oText/set": {
@@ -228,6 +233,36 @@
     "Read_row_field/unset": {
       "key": "24856492bd9a194f",
       "asked": "2026-12-30T17:39:46.948Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_loop/skipLast": {
+      "key": "99c27ef335bbe164",
+      "asked": "2026-12-30T20:28:23.551Z",
+      "said": "vOut = a;;\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_loop/two": {
+      "key": "cb618ebd632a4567",
+      "asked": "2026-12-30T20:28:23.551Z",
+      "said": "vOut = a;b;3/9/2026, 10:06 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "In_loop/none": {
+      "key": "e03253aa518f7fca",
+      "asked": "2026-12-30T20:28:23.551Z",
+      "said": "vOut = \nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Then_created/set": {
+      "key": "c7e052c557f4d40e",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = 2.0\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nmade"
+    },
+    "Never_called/called": {
+      "key": "b5ffc64b0a25e65c",
+      "asked": "2026-12-30T20:29:05.998Z",
+      "said": "vOut = call\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Never_called/skipped": {
+      "key": "beaec9fd2b066222",
+      "asked": "2026-12-30T20:29:05.998Z",
       "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }

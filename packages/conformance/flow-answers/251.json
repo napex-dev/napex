@@ -3,7 +3,12 @@
     "Create_list/two": "differs",
     "Create_list/empty": "gap",
     "Create_list/nothing": "gap",
-    "Create_one/one": "differs"
+    "Create_one/one": "differs",
+    "Then_apex_inserts/given": "differs",
+    "Then_flow_updates/given": "differs",
+    "Collected/given": "gap",
+    "In_subflow/given": "differs",
+    "Fails/oneBad": "differs"
   },
   "answers": {
     "Create_list/two": {
@@ -25,6 +30,31 @@
       "key": "52e1167282f774b0",
       "asked": "2026-12-30T17:38:47.047Z",
       "said": "vRow = {\"Name\":\"a\",\"Id\":\"0019M000028N6azQAC\"}\nlimits: queries 0, query rows 0, dml 1, dml rows 1\ncaller Id is null true"
+    },
+    "Then_apex_inserts/given": {
+      "key": "a532ac2736835dab",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOne = {\"LastName\":\"one\",\"Id\":\"0039X00002M65KKQAZ\"}\nvRows = [{\"LastName\":\"a\",\"Id\":\"0039X00002M65KLQAZ\"},{\"LastName\":\"b\",\"Id\":\"0039X00002M65KMQAZ\"}]\nvNew = null\nvOut = null\nlimits: queries 0, query rows 0, dml 2, dml rows 3\ncaller ids false false false\ninserted\na null\na null\nb null\nb null\none null\none null"
+    },
+    "Then_flow_updates/given": {
+      "key": "c0ec84b5f143fce4",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOne = {\"LastName\":\"one\",\"Id\":\"0039X00002M65KQQAZ\",\"Department\":\"updated\"}\nvRows = [{\"LastName\":\"a\",\"Id\":\"0039X00002M65KRQAZ\"},{\"LastName\":\"b\",\"Id\":\"0039X00002M65KSQAZ\"}]\nvNew = null\nvOut = 0039X00002M65KQQAZ\nlimits: queries 0, query rows 0, dml 4, dml rows 6\ncaller ids false false false\na null\nb null\none updated"
+    },
+    "Collected/given": {
+      "key": "e65fa93f7991823c",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOne = {\"LastName\":\"one\"}\nvRows = [{\"LastName\":\"a\"},{\"LastName\":\"b\"}]\nvNew = [{\"LastName\":\"one\",\"Id\":\"0039X00002M65KTQAZ\"}]\nvOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\ncaller ids false false false\none null"
+    },
+    "In_subflow/given": {
+      "key": "2461525865e5d7c9",
+      "asked": "2026-12-30T20:27:58.865Z",
+      "said": "vOne = {\"LastName\":\"one\",\"Id\":\"0039X00002M65KUQAZ\"}\nvRows = [{\"LastName\":\"a\",\"Id\":\"0039X00002M65KVQAZ\"},{\"LastName\":\"b\",\"Id\":\"0039X00002M65KWQAZ\"}]\nvNew = null\nvOut = null\nlimits: queries 0, query rows 0, dml 2, dml rows 3\ncaller ids false false false\na null\nb null\none null"
+    },
+    "Fails/oneBad": {
+      "key": "936f5b0008522152",
+      "asked": "2026-12-30T20:28:39.301Z",
+      "said": "vRows = [{\"LastName\":\"a\"},{}]\nvMsg = This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [LastName]. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.\nlimits: queries 0, query rows 0, dml 1, dml rows 2\ncaller ids false false false\nsaved 1"
     }
   }
 }

@@ -34,7 +34,19 @@
     "Outcome_IsNull/a": "gap",
     "Outcome_IsNull/b": "gap",
     "Outcome_IsNull/other": "gap",
-    "Outcome_IsNull/unreached": "gap"
+    "Outcome_IsNull/unreached": "gap",
+    "Action_text/run": "gap",
+    "Created_text/run": "gap",
+    "Record_text/save": "gap",
+    "Action_spaces/run": "gap",
+    "Created_spaces/run": "gap",
+    "Record_spaces/save": "gap",
+    "Action_empty/run": "gap",
+    "Created_empty/run": "gap",
+    "Record_empty/save": "gap",
+    "Created_typed/run": "gap",
+    "Updated_and_filtered/run": "gap",
+    "Apex_input/run": "gap"
   },
   "answers": {
     "Const_String_value/read": {
@@ -266,6 +278,81 @@
       "key": "4ca4e73e7654c919",
       "asked": "2026-12-30T17:35:38.609Z",
       "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Action_text/run": {
+      "key": "23b9bedb20062201",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq constant"
+    },
+    "Created_text/run": {
+      "key": "b8848bff93d3cc4e",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nhq made hq constant hq constant null"
+    },
+    "Record_text/save": {
+      "key": "d3f9d09be19c2394",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "hq Hq_196_Record_text hq constant hq constant null"
+    },
+    "Action_spaces/run": {
+      "key": "a680abfede1ed348",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nhq two\nlines"
+    },
+    "Created_spaces/run": {
+      "key": "85031b0958ed1280",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nhq made hq two lines hq two\nlines null"
+    },
+    "Record_spaces/save": {
+      "key": "05577e5e68980896",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "hq Hq_196_Record_spaces hq two lines hq two\nlines null"
+    },
+    "Action_empty/run": {
+      "key": "643cc95e3a50d09c",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "threw System.FlowException: Missing required input parameter: text\n\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Created_empty/run": {
+      "key": "f9bfd340a27632d3",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nhq made null null null"
+    },
+    "Record_empty/save": {
+      "key": "8f0d65d100437388",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "hq Hq_196_Record_empty null null null"
+    },
+    "Action_braces/run": {
+      "key": "9c2bbf8c7be32301",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "refused": "field integrity exception: unknown (Can't have a reference to another element or use merge fields in a Constant.)"
+    },
+    "Created_braces/run": {
+      "key": "432a04339c475166",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "refused": "field integrity exception: unknown (Can't have a reference to another element or use merge fields in a Constant.)"
+    },
+    "Record_braces/save": {
+      "key": "a6412b4f2000d94c",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "refused": "field integrity exception: unknown (Can't have a reference to another element or use merge fields in a Constant.)"
+    },
+    "Created_typed/run": {
+      "key": "ee981280f7835545",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\ntrue 2026-03-10 00:00:00 2"
+    },
+    "Updated_and_filtered/run": {
+      "key": "a105ac7d193346ae",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq1 hq hq null\nhq2 hq hq null\nhq3 other null null"
+    },
+    "Apex_input/run": {
+      "key": "ee5737a119cbb0db",
+      "asked": "2026-12-30T20:28:12.637Z",
+      "said": "vOut = [set]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     }
   }
 }

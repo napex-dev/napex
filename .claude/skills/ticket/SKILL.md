@@ -39,8 +39,9 @@ Done when a builder reports `green`.
 ## 4. Close
 
 1. `npm run -s ticket -- green`, once, by you. It ends in `green`.
-2. `npm run suites`, once, as a background command.
-3. Push, and open the pull request with the `/mattpocock-skills:pr` skill. Its body closes the issue with `Closes #<number>` and gives the rule and each cause left.
-4. `npm run -s ticket -- ci` as a background command. On `CI failed`, hand its output to a fresh builder, and push again.
+2. **Review** with the skill `mattpocock-skills:code-review`, fixed point `origin/main`: it runs a Standards and a Spec review side by side. Hand the findings that hold to a fresh builder, and run `green` again. Done when each finding is fixed, or named in the pull request with the reason it stays.
+3. `npm run suites`, once, as a background command.
+4. Push, and open the pull request with the `/mattpocock-skills:pr` skill. Its body closes the issue with `Closes #<number>` and gives the rule and each cause left.
+5. `npm run -s ticket -- ci` as a background command. On `CI failed`, hand its output to a fresh builder, and push again.
 
 Done when it prints `CI passed`. Each cause left becomes an issue.

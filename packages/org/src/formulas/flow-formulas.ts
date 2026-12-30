@@ -2,6 +2,7 @@
 
 import { findField, FLOW_FORMULA_GLOBALS, MS_PER_DAY, NotImplementedError, sobjectOf, string, type FieldDescribe, type FlowFormula, type FlowFormulaType, type SObjectDescribe } from '@napex/apex-model';
 import { ORGANIZATION_ID, runningTimeZone, type StoredFields } from '../records/index.ts';
+import { profileName, userId } from './flow-user.ts';
 import { flowClock } from './flow-clock.ts';
 import { evaluate, fieldsSource, type FormulaSource } from './formula-eval.ts';
 import type { FormulaHost } from './formula-host.ts';
@@ -42,7 +43,8 @@ function engineFormula(host: FormulaHost, f: FlowFormula, expression = f.express
   return expression.replace(MERGE_FIELD, (_all, ref: string) => {
     const [head, ...path] = ref.split('.');
     const lower = head!.toLowerCase();
-    if (lower.startsWith('$') && !FLOW_FORMULA_GLOBALS.has(lower)) throw new NotImplementedError(`${f.what}: ${ref}`, host.loc);
+    const global = ref.toLowerCase();
+    if (lower.startsWith('$') && !FLOW_FORMULA_GLOBALS.has(lower) && (f.entry || !FLOW_FORMULA_GLOBALS.has(global))) throw new NotImplementedError(`${f.what}: ${ref}`, host.loc);
     if (lower === '$flow' && path.length === 1) {
       const field = path[0]!.toLowerCase();
       const { ms, days } = flowClock({ timeZone: runningTimeZone(host.run, host.loc) });
@@ -59,6 +61,8 @@ function engineFormula(host: FormulaHost, f: FlowFormula, expression = f.express
       const text = host.program.customLabel(path[0]!);
       if (text !== undefined) return JSON.stringify(text);
     }
+    if (global === '$user.id') return JSON.stringify(userId(host));
+    if (global === '$profile.name') return JSON.stringify(profileName(host));
     if (lower === '$api' && path.length === 1) {
       const url = apiUrl(host, path[0]!);
       if (url) return url;

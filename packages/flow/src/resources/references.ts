@@ -6,7 +6,7 @@ import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { automaticOutput, compileAutomaticRead, compileTemplateOutput } from './automatic-output.ts';
 import { compileCreatedId } from './created-id.ts';
-import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
+import { compileFlowGlobal, compileLabel, compileUser, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFormula, compileRelationshipRead, compileTemplate, elementNamed, getRecordsNamed, isNumberFormula, named } from './resources.ts';
@@ -106,6 +106,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
     };
   }
   if (lower === '$flow') return compileFlowGlobal(b, element, field);
+  if (lower === '$user') return compileUser(b, element, name, field, deep);
   if (lower === '$userrole') return compileUserRole(b, element, field, deep);
   if (lower === '$label') return compileLabel(b, element, field, deep);
   const automatic = automaticOutput(b, name);

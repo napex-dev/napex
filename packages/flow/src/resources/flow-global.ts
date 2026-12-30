@@ -1,8 +1,13 @@
-// Flow runner: the global variables `$UserRole` (the running user's role fields), `$Label` (the project's custom labels) and `$Flow`. `$Flow.FaultMessage`, `CurrentDate` and `CurrentDateTime` are built; the rest of `$Flow` raises its gap when read.
+// Flow runner: the global variables `$User.Id` (the running user's Id), `$UserRole` (the running user's role fields), `$Label` (the project's custom labels) and `$Flow`. `$Flow.FaultMessage`, `CurrentDate` and `CurrentDateTime` are built; the rest of `$Flow` raises its gap when read.
 
 import { string } from '@napex/apex-model';
 import { flowGap } from '../running/gap.ts';
 import type { Build, Read } from '../running/compiled.ts';
+
+export function compileUser(b: Build, element: string, name: string, field: string | undefined, deep: boolean): Read {
+  if (field?.toLowerCase() !== 'id' || deep) return b.gap(element, `reference to ${name}`);
+  return (fr) => fr.host.userId();
+}
 
 export function compileUserRole(b: Build, element: string, field: string | undefined, deep: boolean): Read {
   if (!field || deep) return b.gap(element, `$UserRole${field ? `.${field}` : ''}${deep ? ' relationship' : ''}`);

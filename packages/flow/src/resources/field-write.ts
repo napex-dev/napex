@@ -1,4 +1,4 @@
-// Flow runner: a value written to a record's field or a Date variable by an element or an assignment, which converts a Datetime for a Date to its day in GMT (cases dml/1162, 1163, 1167) and a whole Decimal for a whole number field to an Integer (case dml/1186), where Apex refuses both. An input from Apex takes the day of the running user (cases dml/1167, 1168).
+// Flow runner: a value written to a record's field or a Date variable by an element or an assignment, which converts a Datetime for a Date to its day in GMT (cases dml/1162, 1163, 1167) and a whole Decimal for a whole number field to an Integer (case dml/1223), where Apex refuses both. An input from Apex takes the day of the running user (cases dml/1167, 1168).
 
 import { MS_PER_DAY, NotImplementedError, dateValue, fieldValue, integer, setField, temporalOf, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { offsetAt } from '@napex/apex-values';

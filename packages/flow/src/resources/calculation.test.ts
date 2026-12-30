@@ -130,7 +130,7 @@ describe('a record variable that holds no record (case core/224)', () => {
   });
 });
 
-describe('a record that Apex passes in (case dml/1186)', () => {
+describe('a record that Apex passes in (case dml/1223)', () => {
   it.each(['Assign', 'Add', 'Subtract'])('is left alone by %s, which writes to a copy', (operator) => {
     const passed = rowWith('Count__c', integer(10));
     const out = run('vRow.Count__c', operator, row, { vRow: ref(passed), vBy: number('1') }).vRow;

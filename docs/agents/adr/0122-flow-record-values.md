@@ -22,4 +22,4 @@ Simplifying these to plain Apex value handling changes recorded outcomes.
 - `packages/flow/src/resources/references.ts`, `flowFieldValue`: A field of a record as a flow reads it: a checkbox is never null, an unset one reads false (case triggers/049).
 - `packages/flow/src/resources/references.ts`, `flowFieldValue.key`: On a record a Get Records stored, a field it did not select faults the interview (case dml/240).
 - `packages/flow/src/resources/references.ts`, `compileWrite`: A Number or Currency variable holds a Decimal, whatever Apex number is assigned to it (an invocable's Integer output reads back as 3.0, cases core/037, 039); its scale is told in record 0119.
-- `packages/flow/src/elements/assignment.ts`, `ownCopy`: A record variable given `$Record` or another record holds a copy: a later write to either leaves the other as it is, and the two are never `===` (cases dml/1185, 1186).
+- `packages/flow/src/elements/assignment.ts`, `ownCopy`: A record variable given `$Record` or another record holds a copy: a later write to either leaves the other as it is, and the two are never `===` (cases dml/1222, 1223).

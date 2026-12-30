@@ -102,7 +102,7 @@ describe('a number variable in a text template (cases core/229-232)', () => {
   });
 });
 
-it('a record variable given another holds a copy, which a write to either leaves alone (case dml/1186)', () => {
+it('a record variable given another holds a copy, which a write to either leaves alone (case dml/1223)', () => {
   const object = sobjectNamed('Widget__c', ['Tag__c']) as SObjectDescribe;
   const row = (name: string) => `<variables><name>${name}</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>true</isOutput><objectType>Widget__c</objectType></variables>`;
   const twin = record(object, { Tag__c: 'twin' });
@@ -110,7 +110,7 @@ it('a record variable given another holds a copy, which a write to either leaves
   expect([out.vTwin === twin, out.vRow === twin, read(out.vRow as typeof twin, 'Tag__c')]).toEqual([true, false, 'twin']);
 });
 
-it('a record variable given $Record holds a copy, which a later write to $Record leaves alone (case dml/1185)', () => {
+it('a record variable given $Record holds a copy, which a later write to $Record leaves alone (case dml/1222)', () => {
   const object = sobjectNamed('Widget__c', ['Tag__c', 'Kept__c']) as SObjectDescribe;
   const variable = '<variables><name>vRow</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput><objectType>Widget__c</objectType></variables>';
   const steps = assign('Copy', 'vRow', reference('$Record'), 'Write') + assign('Write', '$Record.Tag__c', literal('new'), 'Keep') + assign('Keep', '$Record.Kept__c', reference('vRow.Tag__c'));

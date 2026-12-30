@@ -145,7 +145,13 @@ export function gapReport(scan: GapReport, all: boolean): string {
   }
   lines.push(...flowLines(scan.flows, all));
   const n = scan.gaps.length + scan.missing.length + scan.automations.length;
-  lines.push(` ${n ? pc.yellow(`${n} features missing`) : pc.green('0 features missing')}${pc.dim(' · ')}${parseErrors.length ? pc.red(`${parseErrors.length} parse errors`) : pc.dim('0 parse errors')}`);
+  const flows = new Set(scan.flows.blocked.flatMap((b) => b.flows.map((f) => f.flow))).size;
+  const totals = [
+    n ? pc.yellow(`${n} features missing`) : (flows ? pc.dim : pc.green)('0 features missing'),
+    ...(flows ? [pc.yellow(`${flows} ${flows === 1 ? 'flow' : 'flows'} with a step that is not built`)] : []),
+    parseErrors.length ? pc.red(`${parseErrors.length} parse errors`) : pc.dim('0 parse errors'),
+  ];
+  lines.push(` ${totals.join(pc.dim(' · '))}`);
   if (nativeUses.unresolved) lines.push(pc.dim(` ${nativeUses.unresolved} of the project's ${nativeUses.total} uses of native classes are on a type the checker cannot tell; \`test --census\` finds what a run meets there`));
   return lines.join('\n');
 }

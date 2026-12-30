@@ -10,7 +10,7 @@ A case holds an adapter's configuration. The recorder asks the org's UI API REST
 
 ## Consequences
 
-What the Lightning Data Service changes in the browser between the REST answer and the component is in no case: the browser probe records it (docs/agents/recipes.md, Browser probe). SOAP `login()` was not used: the org asks for a security token from an unknown address, so it would need a trusted IP range on the org, and API versions from 65 do not offer it.
+What the Lightning Data Service changes in the browser between the REST answer and the component is in no case: the browser probe records it (docs/agents/recipes/browser-probe.md). SOAP `login()` was not used: the org asks for a security token from an unknown address, so it would need a trusted IP range on the org, and API versions from 65 do not offer it.
 
 ## In the code
 

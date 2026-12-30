@@ -1,5 +1,6 @@
 // Checker: statements — blocks, local declarations, conditions, assignments.
 
+import { unknownFieldPathStore } from './unknown-names.ts';
 import * as A from '@napex/apex-parser';
 import { formatStatic, isNamed, type StaticType } from '../types/static-type.ts';
 import { shownType } from '../types/conversions.ts';
@@ -203,6 +204,7 @@ function runAs(ck: Checker, s: A.RunAsStmt, ctx: Ctx) {
 
 export function assignExpr(ck: Checker, e: Extract<A.Expr, { kind: 'Assign' }>, ctx: Ctx): StaticType {
   if (e.op === '=') ck.stored.add(e.target);
+  else if (e.target.kind === 'Dot') unknownFieldPathStore(ck, e.target, ctx);
   const to = ck.expr(e.target, ctx);
   refuseStore(ck, e.target, ctx, e.op !== '=');
   labelStore(ck, e.target, ctx);

@@ -1,0 +1,7 @@
+# Browser probe
+
+What only a browser shows (wires after a write, events and methods of base components, record forms, what a component is handed, i18n values) is recorded by one component, `packages/conformance/org/main/default/lwc/sbProbe`, with `classes/Sb_Probe*.cls`; `lwc/sbProbeI18n` prints the `@salesforce/i18n` values alone.
+
+1. Add the behaviour to the probe: put what it sees in `this.log.<section>`, masked of ids and of anything that changes per run. A step that needs a person (typing, clicking) goes in `packages/conformance/src/record/probe-drive.ts`. Where it waits for what it set off to end, it is `await this.settle()`, never a timer of its own: the driver ends it, after 4 seconds in the org and when the page is quiet in the preview.
+2. Record: `node --experimental-transform-types packages/conformance/src/record/probe-record.ts <pool alias>`. It deploys the probe, takes the org's lock, sets the user's locale for each run and leaves the user at rest, and writes `cases/browser/probe.expected.json` (en_US) and `i18n.expected.json` (each locale of its list). The login URL holds a session: it is never printed or saved.
+3. Compare with the preview: `npm run test:browser -- probe.spec`, and `packages/lightning/preview/src/modules/locale.test.ts` for the i18n values. A locale not in `packages/lightning/preview/src/modules/locale.ts` `ORG_LOCALES` is a Gap: record it, then add its row.

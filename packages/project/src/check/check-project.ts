@@ -2,7 +2,7 @@
 
 import { isAbsolute, relative } from 'node:path';
 import { NativeRegistry } from '@napex/apex-interpreter';
-import { Checker, type MissingField, type NativeUse } from '@napex/apex-type-checker';
+import { Checker, type MissingField, type MissingName, type NativeUse } from '@napex/apex-type-checker';
 import { slashed } from '@napex/schema';
 import { openProject, userClasses, withoutComments, type OpenedProject, type ProjectFlags, type SourceUnit } from '../open/index.ts';
 import { missingReferences } from './references.ts';
@@ -28,6 +28,7 @@ export interface CheckedSource {
   files: number;
   problems: Problem[];
   missingFields: MissingField[];
+  missingNames: MissingName[];
   nativeUse: NativeUse;
 }
 
@@ -40,26 +41,28 @@ export function checkSource(project: OpenedProject): CheckedSource {
   const all: Problem[] = unparsed.flatMap((u) => u.parseError!.errors.map(({ line, col, message }) => ({ message, loc: { file: u.file, line, col } })));
   all.push(...checked.problems);
   const fields: MissingField[] = [...checked.missingFields];
+  const names: MissingName[] = [...checked.missingNames];
   const nativeUse = checked.nativeUse;
   for (const t of project.triggers) {
     if (!t.decl) continue;
     const result = new Checker(classes, natives, { types: checked.types, orgTypes: project.schema }).checkTrigger(t.decl);
     all.push(...result.problems);
     fields.push(...result.missingFields);
+    names.push(...result.missingNames);
     nativeUse.uses += result.nativeUse.uses;
     nativeUse.unresolved += result.nativeUse.unresolved;
     nativeUse.missing.push(...result.nativeUse.missing);
   }
   const files = new Set([...classes.values()].map((c) => c.decl.loc.file)).size + project.triggers.filter((t) => t.decl).length + unparsed.length;
-  return { files, problems: all, missingFields: fields, nativeUse };
+  return { files, problems: all, missingFields: fields, missingNames: names, nativeUse };
 }
 
 export function checkOpened(project: OpenedProject): CheckResult {
-  const { files, problems: all, missingFields } = checkSource(project);
-  return { files, ...missingMetadata(project, all, missingFields) };
+  const { files, problems: all, missingFields, missingNames } = checkSource(project);
+  return { files, ...missingMetadata(project, all, missingFields, missingNames) };
 }
 
-function missingMetadata(project: OpenedProject, checkerProblems: Problem[], reachedFields: MissingField[] = []): { missing: MissingItem[]; problems: Problem[]; hints: Hint[] } {
+function missingMetadata(project: OpenedProject, checkerProblems: Problem[], reachedFields: MissingField[] = [], reachedNames: MissingName[] = []): { missing: MissingItem[]; problems: Problem[]; hints: Hint[] } {
   const shown = (file: string) => (isAbsolute(file) ? slashed(relative(project.base, file)) : file);
   const found = new Map<string, MissingItem>();
   const add = (kind: MissingKind, name: string, file?: string) => {
@@ -86,8 +89,9 @@ function missingMetadata(project: OpenedProject, checkerProblems: Problem[], rea
   const rest = fieldItems(project, checkerProblems, reachedFields, units, { add, hasRecordType, hint });
 
   const problems: Problem[] = [];
+  const unknownName = (p: Problem) => reachedNames.find((n) => n.loc === p.loc && p.message === `Variable does not exist: ${n.name}`)?.name;
   for (const p of rest) {
-    const type = /^Invalid type: (?:Schema\.)?(\w+)$/.exec(p.message)?.[1];
+    const type = /^Invalid type: (?:Schema\.)?(\w+)$/.exec(p.message)?.[1] ?? unknownName(p);
     if (type) add(/__(c|e|mdt|x|b|r)$/i.test(type) ? 'object' : 'class', type, p.loc.file);
     else problems.push(p);
   }

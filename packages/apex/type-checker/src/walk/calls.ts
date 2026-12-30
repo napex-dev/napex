@@ -7,7 +7,8 @@ import { sobjectDescribe } from '../database/soql.ts';
 import { type NativeSig, type NativeTypeInfo, type Candidate, type Ctx, Checker, signature } from '../checker.ts';
 import { checkDatabaseCall, checkEventPublish, checkUpsertField, isDatabaseDmlCall } from '../database/dml.ts';
 import { declaredTypeRefused, mostSpecific, nearestNative, type Rank } from '../types/overload-rules.ts';
-import { checkSplitAfterType, checkUnreachableField, targetOf } from './expressions.ts';
+import { checkSplitAfterType, missingName, targetOf } from './expressions.ts';
+import { isTrigger, objectLacksStatic, unknownBeforeSafeDot, unknownQualifier } from './unknown-names.ts';
 import { refusesNativeArguments, shownNative } from '../references/native-arguments.ts';
 import { noteNativeCall } from '../references/missing-members.ts';
 import { checkDatabaseArguments, checkNullNumbers, refusesSystemComparison } from '../references/native-statics.ts';
@@ -25,11 +26,17 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     return superCall(ck, e, args, ctx);
   }
   const target = e.target ? targetOf(ck, e.target, e.target.kind === 'Name' ? { ...ctx, initializing: undefined } : ctx) : undefined;
+  const unsafe = !!target && !!e.safe && !('type' in target) && unknownBeforeSafeDot(ck, e.target!, ctx);
+  if (unsafe && e.target!.kind === 'Name') missingName(ck, e.target!.name, e.loc, ctx);
+  else if (!unsafe && target && 'foreign' in target) unknownQualifier(ck, e.target!, ctx);
+  const before = ck.problems.length;
   const args = e.args.map((a) => ck.expr(a, ctx));
+  const argumentsRefused = ck.problems.length > before;
+  if (unsafe) return UNKNOWN;
   if (target) checkSplitAfterType(ck, e, target, ctx);
-  if (target) checkUnreachableField(ck, e.target!, target, ctx);
   if (target) noteNativeCall(ck, e, target, ctx);
   const missing = (type: string) => {
+    if (argumentsRefused) return;
     const shown = settingStaticOfRecord(target, e.name, args.length) ? e.name : `void ${e.name}(${args.map((a) => shownType(ck, a)).join(', ')})`;
     ck.report(`Method does not exist or incorrect signature: ${shown} from the type ${type}`, e.loc);
   };
@@ -64,6 +71,8 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     if (picked) refuseNonStatic(ck, cls, cands, args, e);
     if (cands.length) return picked ?? (missing(cls.name), UNKNOWN);
     if (cls.decl.typeKind === 'enum') return enumStatic(ck, cls, e.name, args) ?? (missing(cls.name), UNKNOWN);
+    const outer = outerStatics(ck, cls, e.name);
+    if (outer.length) return choose(ck, outer, args, e) ?? (missing(cls.name), UNKNOWN);
     if (!ck.table.foreignBase(cls)) missing(cls.name);
     return UNKNOWN;
   }
@@ -74,6 +83,7 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   if ('native' in target) {
     if (refusesEnumThroughType(ck, target.native, e, args)) return UNKNOWN;
     if (target.native.absentStatics?.has(e.name.toLowerCase())) return missing(target.native.name), UNKNOWN;
+    if (isTrigger(ck, e.target!, ctx) && !target.native.statics.has(e.name.toLowerCase())) return missingName(ck, e.target!.kind === 'Name' ? e.target!.name : e.name, e.loc, ctx), UNKNOWN;
     if (lacksMethod(ck.natives, target.native, e)) return missing(shownNative(target.native)), UNKNOWN;
     if (refusesInstanceThroughType(ck, target.native, e, args, ctx)) return UNKNOWN;
     if (refusesSystemComparison(ck, target.native, e, args)) return UNKNOWN;
@@ -83,8 +93,20 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     if (target.native.name === 'Math') checkNullNumbers(ck, target.native.statics, e, args);
     return nativeCall(ck, target.native.statics, e.name, args, []) ?? UNKNOWN;
   }
-  if ('foreign' in target) return settingInstance(ck, e) ?? UNKNOWN;
+  if ('foreign' in target) {
+    const object = objectLacksStatic(ck, e, ctx);
+    if (object) return missing(object.name), UNKNOWN;
+    return settingInstance(ck, e) ?? UNKNOWN;
+  }
   return instanceCall(ck, target.type, e.name, args, missing, e);
+}
+
+function outerStatics(ck: Checker, cls: UserClass, name: string): Candidate[] {
+  for (let c = cls.outer; c; c = c.outer) {
+    const found = candidates(ck, c, name, false).filter((x) => isStatic(x.m));
+    if (found.length) return found;
+  }
+  return [];
 }
 
 function superCall(ck: Checker, e: A.CallExpr, args: StaticType[], ctx: Ctx): StaticType {

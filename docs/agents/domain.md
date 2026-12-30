@@ -1,6 +1,6 @@
 # Domain docs
 
-Read these before exploring the code:
+Grep these for the words and the area of your change, and read the section that matches:
 
 - `docs/agents/glossary.md`: the project's vocabulary. The website has a short one for users, `docs/reference/glossary.md`.
 - `docs/explanation/design/`: the decisions, one page per area. `index.md` lists them.

@@ -32,7 +32,8 @@ export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   logEmail(mail: LoggedEmail): LogRefusal | null;
   renderEmailTemplate(templateId: string, whoId: string | null, whatId: string | null): RenderedEmail;
   listOf(object: string, rows: ApexObject[]): Value;
-  scalarList(type: 'String' | 'Date' | 'Datetime' | 'Boolean', items: Value[]): Value;
+  typedList(type: string, items: Value[]): Value;
+  countDml(rows: number): void;
   entriesOf(map: Value): [Value, Value][];
   textOf(value: Value): string;
   equals(a: Value, b: Value): boolean;

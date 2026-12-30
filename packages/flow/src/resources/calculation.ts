@@ -106,7 +106,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
       case 'items':
         if (operator === 'Subtract') throw gap(fr);
         if (!(ADDED[kind.of] as readonly string[]).includes(kindOf(after))) throw unbuilt();
-        return write(fr, fr.host.scalarList(ITEM_TYPES[kind.of], [...itemsOf(before), after]));
+        return write(fr, fr.host.typedList(ITEM_TYPES[kind.of], [...itemsOf(before), after]));
       case 'text': {
         if (operator === 'Subtract') throw gap(fr);
         const added = field || origin?.from === 'field' ? asText({ frame: fr, element, origin }, after) : after;

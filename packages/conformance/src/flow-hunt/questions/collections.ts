@@ -62,3 +62,41 @@ for (const caught of [false, true]) {
 ask(179, 'Contacts', [rec('vRows', 'Contact', { isCollection: true }), v('vText', 'String'), v('vCount', 'Number', { scale: 0 }), start('G'), found('Contact', true, 'L', 'Department'), { loops: [{ name: 'L', collectionReference: 'G', iterationOrder: 'Desc', nextValueConnector: 'In' }] }, assign('In', [item('vRows', ref('L'), 'Add'), counting], 'L')], {
   two: go("'vText' => 'd'", 'vRows,vCount', "insert new List<Contact>{new Contact(LastName = 'a', Department = 'd'), new Contact(LastName = 'b', Department = 'd')};"),
 });
+
+const C = (n: string) => `new Contact(LastName = '${n}')`;
+const names = (map: string, before = '') => `${before} Flow.Interview iv = Hq_T.go(F, new Map<String, Object>{${map}}, ''); List<SObject> back = (List<SObject>) iv.getVariableValue('vRows'); if (back == null) Hq_T.say('no list'); else { Hq_T.say('size ' + back.size()); for (SObject r : back) Hq_T.say(r == null ? 'null row' : (String) r.get('LastName')); } Hq_T.say('count ' + iv.getVariableValue('vCount'));`;
+const crew = [rec('vOne', 'Contact'), rec('vRows', 'Contact', { isCollection: true }), rec('vMore', 'Contact', { isCollection: true }), v('vText', 'String'), v('vCount', 'Number', { scale: 0 })];
+const counted = item('vCount', ref('vRows'), 'AssignCount');
+const team = "insert new List<Contact>{new Contact(LastName = 'p1', Department = 'pd'), new Contact(LastName = 'p2', Department = 'pd')};";
+
+ask(179, 'Prove_record_variable', [...crew, start('A'), assign('A', [item('vOne.LastName', 'made'), item('vRows', ref('vOne'), 'Add'), item('vOne.LastName', 'moved'), item('vRows', ref('vOne'), 'AddAtStart'), item('vOne.LastName', 'last'), counted])], {
+  filled: names(`'vRows' => new List<Contact>{${C('x')}, ${C('y')}}, 'vOne' => ${C('given')}`), unset: names(''),
+});
+for (const op of ['Add', 'AddAtStart'])
+  ask(179, `Prove_lists_${op}`, [...crew, start('A'), assign('A', [item('vRows', ref('vMore'), op), counted])], {
+    two: names(`'vRows' => new List<Contact>{${C('x')}}, 'vMore' => new List<Contact>{${C('m')}, ${C('n')}}`), ontoEmptyNothing: names("'vRows' => new List<Contact>()"),
+    ontoNothingEmpty: names("'vMore' => new List<Contact>()"), ontoFilledNothing: names(`'vRows' => new List<Contact>{${C('x')}, ${C('y')}}`), ontoNothingTwo: names(`'vMore' => new List<Contact>{${C('m')}, ${C('n')}}`),
+    withNullRow: names(`'vMore' => new List<Contact>{${C('m')}, null}`),
+  });
+ask(179, 'Prove_found_start', [...crew, start('G'), found('Contact', true, 'A', 'Department'), assign('A', [item('vRows', ref('G'), 'AddAtStart'), item('vRows', ref('G'), 'AddAtStart'), counted])], {
+  two: names(`'vText' => 'pd', 'vRows' => new List<Contact>{${C('x')}}`, team), none: names("'vText' => 'no', 'vRows' => new List<Contact>()"), noneNoList: names("'vText' => 'no'"),
+});
+for (const all of [true, false])
+  ask(179, `Prove_unfound_twice_${all ? 'all' : 'one'}`, [...crew, start('G'), found('Contact', all, 'A', 'Department'), assign('A', [item('vRows', ref('G'), 'Add'), item('vRows', ref('G'), 'AddAtStart'), counted])], {
+    none: names("'vText' => 'no'"), onEmpty: names("'vText' => 'no', 'vRows' => new List<Contact>()"),
+  });
+ask(179, 'Prove_assign_unset', [...crew, start('A'), assign('A', [item('vRows', ref('vMore')), counted])], { filled: names(`'vRows' => new List<Contact>{${C('x')}}`), nothing: names('') });
+ask(179, 'Prove_count_found', [...crew, start('G'), found('Contact', true, 'A', 'Department'), assign('A', [item('vCount', ref('G'), 'AssignCount')])], { two: names("'vText' => 'pd'", team), none: names("'vText' => 'no'") });
+ask(179, 'Prove_loop_null', [...crew, start('A'), assign('A', [item('vMore', ref('vOne'), 'Add')], 'L'), { loops: [{ name: 'L', collectionReference: 'vMore', iterationOrder: 'Asc', nextValueConnector: 'In' }] }, assign('In', [item('vRows', ref('L'), 'Add'), counted], 'L')], { unset: names('') });
+for (const [kind, verb] of [['recordCreates', 'Create'], ['recordUpdates', 'Update']] as const) {
+  const save = { [kind]: [{ name: 'Do', inputReference: 'vRows', connector: 'After' }] };
+  const after = [v('vOut', 'String'), assign('After', [item('vOut', 'after')])];
+  const look = "for (Contact k : [SELECT LastName, Title FROM Contact ORDER BY LastName]) Hq_T.say(k.LastName + ' ' + k.Title);";
+  ask(179, `Prove_${verb}_two_nulls`, [...crew, ...after, start('A'), assign('A', [item('vRows', ref('vOne'), 'Add'), item('vRows', ref('vOne'), 'Add')], 'Do'), save], { run: go('', 'vOut', '', look) });
+  ask(179, `Prove_${verb}_row_and_null`, [...crew, ...after, start('G'), found('Contact', false, 'A', 'Department'), assign('A', [item('G.Title', 'saved'), item('vRows', ref('G'), 'Add'), item('vRows', ref('vOne'), 'Add')], 'Do'), save], {
+    run: go("'vText' => 'pd'", 'vOut', verb === 'Update' ? team : '', look),
+  });
+}
+ask(179, 'Prove_Update_found_twice', [...crew, start('G'), found('Contact', true, 'A', 'Department'), assign('A', [item('vRows', ref('G'), 'Add'), item('vRows', ref('G'), 'Add')], 'Do'), { recordUpdates: [{ name: 'Do', inputReference: 'vRows' }] }], {
+  two: go("'vText' => 'pd'", '', team), none: go("'vText' => 'no'", 'vRows'),
+});

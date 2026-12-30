@@ -16,23 +16,31 @@ const number = (v: Value): number | undefined => (v?.t === 'Integer' || v?.t ===
 
 const blank = (v: Value): boolean => v === null || (v.t === 'String' && v.v === '');
 
+function measure(v: NonNullable<Value>): { unit: 'number' | 'instant'; at: number } | undefined {
+  const n = number(v);
+  if (n !== undefined) return { unit: 'number', at: n };
+  const time = temporalOf(v);
+  if (time?.kind === 'Date') return { unit: 'instant', at: time.key * MS_PER_DAY };
+  return time?.kind === 'Datetime' ? { unit: 'instant', at: time.key } : undefined;
+}
+
 type Gap = (detail: string) => Error;
 export type Operator = (left: Value, right: Value, gap: Gap) => boolean;
 
 function equality(l: Value, r: Value, gap: Gap): boolean {
   if (l === null || r === null) return l === null && r === null;
-  const [ln, rn] = [number(l), number(r)];
-  if (ln !== undefined && rn !== undefined) return ln === rn;
+  const [lm, rm] = [measure(l), measure(r)];
+  if (lm && rm && lm.unit === rm.unit) return lm.at === rm.at;
   if (l.t === 'String' && r.t === 'String') return l.v.toLowerCase() === r.v.toLowerCase();
   if (l.t === 'Boolean' && r.t === 'Boolean') return l.v === r.v;
   throw gap(`on a ${l.t} and a ${r.t}`);
 }
 
 const ordered = (holds: (difference: number) => boolean): Operator => (l, r, gap) => {
-  if (l === null || r === null) return false;
-  const [ln, rn] = [number(l), number(r)];
-  if (ln !== undefined && rn !== undefined) return holds(ln - rn);
-  throw gap(`on a ${[l, r].filter((v) => number(v) === undefined).map((v) => v!.t).join(' and a ')}`);
+  const [lm, rm] = [l, r].map((v) => (v === null ? null : measure(v)));
+  if (lm === undefined || rm === undefined || (lm && rm && lm.unit !== rm.unit)) throw gap(`on a ${[l, r].flatMap((v) => (v === null || number(v) !== undefined ? [] : [v.t])).join(' and a ')}`);
+  if (lm && rm) return holds(lm.at - rm.at);
+  return holds(Number(!!lm) - Number(!!rm));
 };
 
 function wanted(r: Value, gap: Gap): boolean {
@@ -84,7 +92,7 @@ export const OPERATORS: Record<string, Operator> = {
   },
   IsBlank(l, r, gap) {
     const expected = wanted(r, gap);
-    if (l !== null && l.t !== 'String' && l.t !== 'Boolean') throw gap(`on a ${l.t}`);
+    if (l !== null && l.t !== 'String' && l.t !== 'Boolean' && measure(l)?.unit !== 'instant') throw gap(`on a ${l.t}`);
     return (l === null || (l.t === 'String' && l.v.trim() === '')) === expected;
   },
 };

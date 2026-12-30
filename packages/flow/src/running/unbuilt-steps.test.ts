@@ -85,7 +85,7 @@ describe('the steps of a flow that are not built', () => {
   });
 
   it('lists a flow formula that reads what a formula is not given', () => {
-    const formula = (expression: string) => flow('F', `${startAt('Do')}${variable('v')}${variable('n', 'Number')}<formulas><name>f</name><dataType>String</dataType><expression>${expression}</expression></formulas>${assign('Do', 'v', reference('f'))}`);
+    const formula = (expression: string) => flow('F', `${startAt('Do')}${variable('v')}${variable('n', 'Currency')}<formulas><name>f</name><dataType>String</dataType><expression>${expression}</expression></formulas>${assign('Do', 'v', reference('f'))}`);
     expect(listed(formula('{!v}'))).toEqual([]);
     expect(listed(formula('TEXT({!n}) + {!$Profile.Name}'))).toEqual([
       { step: 'Do', reason: 'formula f reading n' },

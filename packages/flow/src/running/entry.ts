@@ -56,6 +56,8 @@ const RECORDED_FIELD_TYPES: Readonly<Record<string, readonly string[]>> = {
   NotIn: TEXT_TYPES,
 };
 
+const ORDERED: ReadonlySet<string> = new Set(['GreaterThan', 'GreaterThanOrEqualTo', 'LessThan', 'LessThanOrEqualTo']);
+
 const ENTRY = 'entry conditions';
 
 function stopsAt(b: Build, reason: string): Test {
@@ -80,6 +82,7 @@ function compileFilter(b: Build, filter: XmlNode, n: number): Test {
     const now = read(record);
     if (operator === 'IsChanged') return isChanged(host, !!prior, now, () => read(prior!), (right as { v: boolean }).v);
     if (operator === 'In' || operator === 'NotIn') return operator === 'NotIn';
+    if (now === null && ORDERED.has(operator)) return false;
     return OPERATORS[operator]!(now, right, (detail) => new NotImplementedError(`${what}: condition ${n}, operator ${operator} ${detail}`, host.loc));
   };
 }

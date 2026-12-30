@@ -1,53 +1,5 @@
 {
   "open": {
-    "vDay_EqualTo_date/before": "gap",
-    "vDay_EqualTo_date/same": "gap",
-    "vDay_EqualTo_date/later": "gap",
-    "vDay_NotEqualTo_date/before": "gap",
-    "vDay_NotEqualTo_date/same": "gap",
-    "vDay_NotEqualTo_date/later": "gap",
-    "vDay_GreaterThan_date/before": "gap",
-    "vDay_GreaterThan_date/same": "gap",
-    "vDay_GreaterThan_date/later": "gap",
-    "vDay_GreaterThan_date/rightNull": "differs",
-    "vDay_LessThan_date/before": "gap",
-    "vDay_LessThan_date/same": "gap",
-    "vDay_LessThan_date/later": "gap",
-    "vDay_LessThan_date/leftNull": "differs",
-    "vDay_GreaterThanOrEqualTo_date/before": "gap",
-    "vDay_GreaterThanOrEqualTo_date/same": "gap",
-    "vDay_GreaterThanOrEqualTo_date/later": "gap",
-    "vDay_GreaterThanOrEqualTo_date/rightNull": "differs",
-    "vDay_GreaterThanOrEqualTo_date/bothNull": "differs",
-    "vDay_LessThanOrEqualTo_date/before": "gap",
-    "vDay_LessThanOrEqualTo_date/same": "gap",
-    "vDay_LessThanOrEqualTo_date/later": "gap",
-    "vDay_LessThanOrEqualTo_date/leftNull": "differs",
-    "vDay_LessThanOrEqualTo_date/bothNull": "differs",
-    "vDay_EqualTo_datetime/before": "gap",
-    "vDay_EqualTo_datetime/same": "gap",
-    "vDay_EqualTo_datetime/later": "gap",
-    "vDay_NotEqualTo_datetime/before": "gap",
-    "vDay_NotEqualTo_datetime/same": "gap",
-    "vDay_NotEqualTo_datetime/later": "gap",
-    "vDay_GreaterThan_datetime/before": "gap",
-    "vDay_GreaterThan_datetime/same": "gap",
-    "vDay_GreaterThan_datetime/later": "gap",
-    "vDay_GreaterThan_datetime/rightNull": "differs",
-    "vDay_LessThan_datetime/before": "gap",
-    "vDay_LessThan_datetime/same": "gap",
-    "vDay_LessThan_datetime/later": "gap",
-    "vDay_LessThan_datetime/leftNull": "differs",
-    "vDay_GreaterThanOrEqualTo_datetime/before": "gap",
-    "vDay_GreaterThanOrEqualTo_datetime/same": "gap",
-    "vDay_GreaterThanOrEqualTo_datetime/later": "gap",
-    "vDay_GreaterThanOrEqualTo_datetime/rightNull": "differs",
-    "vDay_GreaterThanOrEqualTo_datetime/bothNull": "differs",
-    "vDay_LessThanOrEqualTo_datetime/before": "gap",
-    "vDay_LessThanOrEqualTo_datetime/same": "gap",
-    "vDay_LessThanOrEqualTo_datetime/later": "gap",
-    "vDay_LessThanOrEqualTo_datetime/leftNull": "differs",
-    "vDay_LessThanOrEqualTo_datetime/bothNull": "differs",
     "vDay_EqualTo_dateLit/before": "gap",
     "vDay_EqualTo_dateLit/same": "gap",
     "vDay_EqualTo_dateLit/later": "gap",
@@ -120,82 +72,6 @@
     "vDay_LessThanOrEqualTo_datetimeLit/leftNull": "gap",
     "vDay_LessThanOrEqualTo_datetimeLit/rightNull": "gap",
     "vDay_LessThanOrEqualTo_datetimeLit/bothNull": "gap",
-    "vDay_EqualTo_today/before": "gap",
-    "vDay_EqualTo_today/today": "gap",
-    "vDay_NotEqualTo_today/before": "gap",
-    "vDay_NotEqualTo_today/today": "gap",
-    "vDay_GreaterThan_today/before": "gap",
-    "vDay_GreaterThan_today/today": "gap",
-    "vDay_LessThan_today/before": "gap",
-    "vDay_LessThan_today/today": "gap",
-    "vDay_LessThan_today/nothing": "differs",
-    "vDay_GreaterThanOrEqualTo_today/before": "gap",
-    "vDay_GreaterThanOrEqualTo_today/today": "gap",
-    "vDay_LessThanOrEqualTo_today/before": "gap",
-    "vDay_LessThanOrEqualTo_today/today": "gap",
-    "vDay_LessThanOrEqualTo_today/nothing": "differs",
-    "vDay_EqualTo_now/before": "gap",
-    "vDay_EqualTo_now/today": "gap",
-    "vDay_NotEqualTo_now/before": "gap",
-    "vDay_NotEqualTo_now/today": "gap",
-    "vDay_GreaterThan_now/before": "gap",
-    "vDay_GreaterThan_now/today": "gap",
-    "vDay_LessThan_now/before": "gap",
-    "vDay_LessThan_now/today": "gap",
-    "vDay_LessThan_now/nothing": "differs",
-    "vDay_GreaterThanOrEqualTo_now/before": "gap",
-    "vDay_GreaterThanOrEqualTo_now/today": "gap",
-    "vDay_LessThanOrEqualTo_now/before": "gap",
-    "vDay_LessThanOrEqualTo_now/today": "gap",
-    "vDay_LessThanOrEqualTo_now/nothing": "differs",
-    "vAt_EqualTo_date/before": "gap",
-    "vAt_EqualTo_date/same": "gap",
-    "vAt_EqualTo_date/later": "gap",
-    "vAt_NotEqualTo_date/before": "gap",
-    "vAt_NotEqualTo_date/same": "gap",
-    "vAt_NotEqualTo_date/later": "gap",
-    "vAt_GreaterThan_date/before": "gap",
-    "vAt_GreaterThan_date/same": "gap",
-    "vAt_GreaterThan_date/later": "gap",
-    "vAt_GreaterThan_date/rightNull": "differs",
-    "vAt_LessThan_date/before": "gap",
-    "vAt_LessThan_date/same": "gap",
-    "vAt_LessThan_date/later": "gap",
-    "vAt_LessThan_date/leftNull": "differs",
-    "vAt_GreaterThanOrEqualTo_date/before": "gap",
-    "vAt_GreaterThanOrEqualTo_date/same": "gap",
-    "vAt_GreaterThanOrEqualTo_date/later": "gap",
-    "vAt_GreaterThanOrEqualTo_date/rightNull": "differs",
-    "vAt_GreaterThanOrEqualTo_date/bothNull": "differs",
-    "vAt_LessThanOrEqualTo_date/before": "gap",
-    "vAt_LessThanOrEqualTo_date/same": "gap",
-    "vAt_LessThanOrEqualTo_date/later": "gap",
-    "vAt_LessThanOrEqualTo_date/leftNull": "differs",
-    "vAt_LessThanOrEqualTo_date/bothNull": "differs",
-    "vAt_EqualTo_datetime/before": "gap",
-    "vAt_EqualTo_datetime/same": "gap",
-    "vAt_EqualTo_datetime/later": "gap",
-    "vAt_NotEqualTo_datetime/before": "gap",
-    "vAt_NotEqualTo_datetime/same": "gap",
-    "vAt_NotEqualTo_datetime/later": "gap",
-    "vAt_GreaterThan_datetime/before": "gap",
-    "vAt_GreaterThan_datetime/same": "gap",
-    "vAt_GreaterThan_datetime/later": "gap",
-    "vAt_GreaterThan_datetime/rightNull": "differs",
-    "vAt_LessThan_datetime/before": "gap",
-    "vAt_LessThan_datetime/same": "gap",
-    "vAt_LessThan_datetime/later": "gap",
-    "vAt_LessThan_datetime/leftNull": "differs",
-    "vAt_GreaterThanOrEqualTo_datetime/before": "gap",
-    "vAt_GreaterThanOrEqualTo_datetime/same": "gap",
-    "vAt_GreaterThanOrEqualTo_datetime/later": "gap",
-    "vAt_GreaterThanOrEqualTo_datetime/rightNull": "differs",
-    "vAt_GreaterThanOrEqualTo_datetime/bothNull": "differs",
-    "vAt_LessThanOrEqualTo_datetime/before": "gap",
-    "vAt_LessThanOrEqualTo_datetime/same": "gap",
-    "vAt_LessThanOrEqualTo_datetime/later": "gap",
-    "vAt_LessThanOrEqualTo_datetime/leftNull": "differs",
-    "vAt_LessThanOrEqualTo_datetime/bothNull": "differs",
     "vAt_EqualTo_dateLit/before": "gap",
     "vAt_EqualTo_dateLit/same": "gap",
     "vAt_EqualTo_dateLit/later": "gap",
@@ -268,38 +144,6 @@
     "vAt_LessThanOrEqualTo_datetimeLit/leftNull": "gap",
     "vAt_LessThanOrEqualTo_datetimeLit/rightNull": "gap",
     "vAt_LessThanOrEqualTo_datetimeLit/bothNull": "gap",
-    "vAt_EqualTo_today/before": "gap",
-    "vAt_EqualTo_today/today": "gap",
-    "vAt_NotEqualTo_today/before": "gap",
-    "vAt_NotEqualTo_today/today": "gap",
-    "vAt_GreaterThan_today/before": "gap",
-    "vAt_GreaterThan_today/today": "gap",
-    "vAt_LessThan_today/before": "gap",
-    "vAt_LessThan_today/today": "gap",
-    "vAt_LessThan_today/nothing": "differs",
-    "vAt_GreaterThanOrEqualTo_today/before": "gap",
-    "vAt_GreaterThanOrEqualTo_today/today": "gap",
-    "vAt_LessThanOrEqualTo_today/before": "gap",
-    "vAt_LessThanOrEqualTo_today/today": "gap",
-    "vAt_LessThanOrEqualTo_today/nothing": "differs",
-    "vAt_EqualTo_now/before": "gap",
-    "vAt_EqualTo_now/today": "gap",
-    "vAt_NotEqualTo_now/before": "gap",
-    "vAt_NotEqualTo_now/today": "gap",
-    "vAt_GreaterThan_now/before": "gap",
-    "vAt_GreaterThan_now/today": "gap",
-    "vAt_LessThan_now/before": "gap",
-    "vAt_LessThan_now/today": "gap",
-    "vAt_LessThan_now/nothing": "differs",
-    "vAt_GreaterThanOrEqualTo_now/before": "gap",
-    "vAt_GreaterThanOrEqualTo_now/today": "gap",
-    "vAt_LessThanOrEqualTo_now/before": "gap",
-    "vAt_LessThanOrEqualTo_now/today": "gap",
-    "vAt_LessThanOrEqualTo_now/nothing": "differs",
-    "vDay_IsBlank_true/filled": "gap",
-    "vDay_IsBlank_false/filled": "gap",
-    "vAt_IsBlank_true/filled": "gap",
-    "vAt_IsBlank_false/filled": "gap",
     "Entry_EqualTo/before": "gap",
     "Entry_EqualTo/same": "gap",
     "Entry_EqualTo/after": "gap",
@@ -324,100 +168,10 @@
     "Entry_LessThanOrEqualTo/same": "gap",
     "Entry_LessThanOrEqualTo/after": "gap",
     "Entry_LessThanOrEqualTo/nothing": "gap",
-    "Prior_NotEqualTo_now_left_Update/later": "gap",
-    "Prior_NotEqualTo_now_left_Update/earlier": "gap",
-    "Prior_NotEqualTo_now_left_Update/same": "gap",
-    "Prior_NotEqualTo_now_left_Update/several": "gap",
-    "Prior_NotEqualTo_now_left_CreateAndUpdate/later": "gap",
-    "Prior_NotEqualTo_now_left_CreateAndUpdate/earlier": "gap",
-    "Prior_NotEqualTo_now_left_CreateAndUpdate/same": "gap",
-    "Prior_NotEqualTo_now_left_CreateAndUpdate/several": "gap",
-    "Prior_NotEqualTo_prior_left_Update/later": "gap",
-    "Prior_NotEqualTo_prior_left_Update/earlier": "gap",
-    "Prior_NotEqualTo_prior_left_Update/same": "gap",
-    "Prior_NotEqualTo_prior_left_Update/several": "gap",
-    "Prior_NotEqualTo_prior_left_CreateAndUpdate/later": "gap",
-    "Prior_NotEqualTo_prior_left_CreateAndUpdate/earlier": "gap",
-    "Prior_NotEqualTo_prior_left_CreateAndUpdate/same": "gap",
-    "Prior_NotEqualTo_prior_left_CreateAndUpdate/several": "gap",
-    "Prior_EqualTo_now_left_Update/later": "gap",
-    "Prior_EqualTo_now_left_Update/earlier": "gap",
-    "Prior_EqualTo_now_left_Update/same": "gap",
-    "Prior_EqualTo_now_left_Update/several": "gap",
-    "Prior_EqualTo_prior_left_Update/later": "gap",
-    "Prior_EqualTo_prior_left_Update/earlier": "gap",
-    "Prior_EqualTo_prior_left_Update/same": "gap",
-    "Prior_EqualTo_prior_left_Update/several": "gap",
-    "Prior_GreaterThan_now_left_Update/later": "gap",
-    "Prior_GreaterThan_now_left_Update/earlier": "gap",
-    "Prior_GreaterThan_now_left_Update/same": "gap",
-    "Prior_GreaterThan_now_left_Update/fromNull": "differs",
-    "Prior_GreaterThan_now_left_Update/several": "gap",
-    "Prior_GreaterThan_prior_left_Update/later": "gap",
-    "Prior_GreaterThan_prior_left_Update/earlier": "gap",
-    "Prior_GreaterThan_prior_left_Update/same": "gap",
-    "Prior_GreaterThan_prior_left_Update/toNull": "differs",
-    "Prior_GreaterThan_prior_left_Update/several": "gap",
-    "Prior_LessThanOrEqualTo_now_left_Update/later": "gap",
-    "Prior_LessThanOrEqualTo_now_left_Update/earlier": "gap",
-    "Prior_LessThanOrEqualTo_now_left_Update/same": "gap",
-    "Prior_LessThanOrEqualTo_now_left_Update/toNull": "differs",
-    "Prior_LessThanOrEqualTo_now_left_Update/bothNull": "differs",
-    "Prior_LessThanOrEqualTo_now_left_Update/several": "gap",
-    "Prior_LessThanOrEqualTo_prior_left_Update/later": "gap",
-    "Prior_LessThanOrEqualTo_prior_left_Update/earlier": "gap",
-    "Prior_LessThanOrEqualTo_prior_left_Update/same": "gap",
-    "Prior_LessThanOrEqualTo_prior_left_Update/fromNull": "differs",
-    "Prior_LessThanOrEqualTo_prior_left_Update/bothNull": "differs",
-    "Prior_LessThanOrEqualTo_prior_left_Update/several": "gap",
-    "Field_GreaterThanOrEqualTo_now/past": "gap",
-    "Field_GreaterThanOrEqualTo_now/aMinuteAgo": "gap",
-    "Field_GreaterThanOrEqualTo_now/now": "gap",
-    "Field_GreaterThanOrEqualTo_now/inAMinute": "gap",
-    "Field_GreaterThanOrEqualTo_now/future": "gap",
-    "Now_GreaterThanOrEqualTo_field/past": "gap",
-    "Now_GreaterThanOrEqualTo_field/aMinuteAgo": "gap",
-    "Now_GreaterThanOrEqualTo_field/now": "gap",
-    "Now_GreaterThanOrEqualTo_field/inAMinute": "gap",
-    "Now_GreaterThanOrEqualTo_field/future": "gap",
-    "Now_GreaterThanOrEqualTo_field/nothing": "differs",
-    "Field_LessThan_now/past": "gap",
-    "Field_LessThan_now/aMinuteAgo": "gap",
-    "Field_LessThan_now/now": "gap",
-    "Field_LessThan_now/inAMinute": "gap",
-    "Field_LessThan_now/future": "gap",
-    "Field_LessThan_now/nothing": "differs",
-    "Now_LessThan_field/past": "gap",
-    "Now_LessThan_field/aMinuteAgo": "gap",
-    "Now_LessThan_field/now": "gap",
-    "Now_LessThan_field/inAMinute": "gap",
-    "Now_LessThan_field/future": "gap",
-    "Field_NotEqualTo_now/past": "gap",
-    "Field_NotEqualTo_now/aMinuteAgo": "gap",
-    "Field_NotEqualTo_now/now": "gap",
-    "Field_NotEqualTo_now/inAMinute": "gap",
-    "Field_NotEqualTo_now/future": "gap",
-    "Now_NotEqualTo_field/past": "gap",
-    "Now_NotEqualTo_field/aMinuteAgo": "gap",
-    "Now_NotEqualTo_field/now": "gap",
-    "Now_NotEqualTo_field/inAMinute": "gap",
-    "Now_NotEqualTo_field/future": "gap",
-    "Field_EqualTo_now/past": "gap",
-    "Field_EqualTo_now/aMinuteAgo": "gap",
-    "Field_EqualTo_now/now": "gap",
-    "Field_EqualTo_now/inAMinute": "gap",
-    "Field_EqualTo_now/future": "gap",
-    "Now_EqualTo_field/past": "gap",
-    "Now_EqualTo_field/aMinuteAgo": "gap",
-    "Now_EqualTo_field/now": "gap",
-    "Now_EqualTo_field/inAMinute": "gap",
-    "Now_EqualTo_field/future": "gap",
-    "Opportunity_prior/changed": "gap",
-    "Opportunity_prior/same": "gap",
-    "Opportunity_prior/toToday": "gap",
-    "Opportunity_today/changed": "gap",
-    "Opportunity_today/same": "gap",
-    "Opportunity_today/toToday": "gap"
+    "Formula_date/past": "gap",
+    "Formula_date/edge": "gap",
+    "Formula_date/future": "gap",
+    "Formula_date/nothing": "gap"
   },
   "answers": {
     "vDay_EqualTo_date/before": {
@@ -3149,6 +2903,606 @@
       "key": "4b83109eeae84af5",
       "asked": "2026-12-30T20:27:49.428Z",
       "said": "no"
+    },
+    "Zone_EqualTo/midnight": {
+      "key": "2edaeff7a1220f81",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_EqualTo/oneBefore": {
+      "key": "a2f1af26372d1d43",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_EqualTo/oneAfter": {
+      "key": "925f222810f3cc45",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/under": {
+      "key": "309681e3f0baf44f",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/over": {
+      "key": "33da2fbc91addbb0",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/leftNull": {
+      "key": "9a5ce79192d4e63d",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/rightNull": {
+      "key": "401e0549bfd9868b",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_EqualTo/bothNull": {
+      "key": "2e30499e977c4edb",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_EqualTo/nothing": {
+      "key": "60884173cb77f7c1",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_EqualTo/same": {
+      "key": "8943ae8cb66264fd",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_EqualTo/over": {
+      "key": "11a656d896acaa26",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_NotEqualTo/midnight": {
+      "key": "987f91fd6b5260b0",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_NotEqualTo/oneBefore": {
+      "key": "b039a614dbb55869",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_NotEqualTo/oneAfter": {
+      "key": "d0b6075079d5a916",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/under": {
+      "key": "fa8b5d4f0a089c91",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/over": {
+      "key": "c7a70b0bceedea13",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/leftNull": {
+      "key": "8b622aa4d6cef9ca",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/rightNull": {
+      "key": "f60b5c71f943461b",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_NotEqualTo/bothNull": {
+      "key": "ff25c0d7de6ff2de",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_NotEqualTo/nothing": {
+      "key": "d0173cb6a428266e",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_NotEqualTo/same": {
+      "key": "a26f8c7864ab0dd3",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_NotEqualTo/over": {
+      "key": "c16514a8697d4a6a",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThan/midnight": {
+      "key": "df4c36410ada7059",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThan/oneBefore": {
+      "key": "0eb43d09f4dfdc59",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThan/oneAfter": {
+      "key": "124798674f2bf748",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/under": {
+      "key": "da260403430301a8",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/over": {
+      "key": "15e9171fbcbf9563",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/leftNull": {
+      "key": "7991bdcdcbc590dd",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/rightNull": {
+      "key": "ca05c8bfc1a9e34f",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThan/bothNull": {
+      "key": "1d0d5b1ad4d775a2",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThan/nothing": {
+      "key": "9048a783275989f7",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThan/same": {
+      "key": "06c44d6174a95837",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThan/over": {
+      "key": "8d412fb8992b0100",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThan/midnight": {
+      "key": "3271965c71e27064",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "America/Los_Angeles\nvOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThan/oneBefore": {
+      "key": "e521761701e801be",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThan/oneAfter": {
+      "key": "9b8318d99697be1c",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/under": {
+      "key": "7e0545d55aeeb76d",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/over": {
+      "key": "fbf4cc7237c9fa01",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/leftNull": {
+      "key": "479f66ad35f5ee57",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/rightNull": {
+      "key": "37ed727a3f5b9cd7",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThan/bothNull": {
+      "key": "e06c62bdd5dd80cb",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThan/nothing": {
+      "key": "58dafc8e3f92f0e6",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThan/same": {
+      "key": "44ab268b9bc42f15",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThan/over": {
+      "key": "5ec6a7c39d6ff59f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThanOrEqualTo/midnight": {
+      "key": "68e3a78290206dfc",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "America/Los_Angeles\nvOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThanOrEqualTo/oneBefore": {
+      "key": "8eff3d534794441a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_GreaterThanOrEqualTo/oneAfter": {
+      "key": "c27ddb904aac0f87",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/under": {
+      "key": "62a95069605c992b",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/over": {
+      "key": "da8234b9f6e5ebe3",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/leftNull": {
+      "key": "85d11f1f40786963",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/rightNull": {
+      "key": "f7d833d3afba927a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_GreaterThanOrEqualTo/bothNull": {
+      "key": "fe106fbcdc117b01",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThanOrEqualTo/nothing": {
+      "key": "962b277fc80751ed",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThanOrEqualTo/same": {
+      "key": "8a014a2275e4a3db",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_GreaterThanOrEqualTo/over": {
+      "key": "648b46306e4b0a31",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThanOrEqualTo/midnight": {
+      "key": "930f43d791c59c5a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "America/Los_Angeles\nvOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThanOrEqualTo/oneBefore": {
+      "key": "702bf854ed011c68",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_LessThanOrEqualTo/oneAfter": {
+      "key": "60ddc8ebea65c59a",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/under": {
+      "key": "6bbead31d41d5428",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/over": {
+      "key": "6fd7709f1c742dcd",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/leftNull": {
+      "key": "168ade656bac5878",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/rightNull": {
+      "key": "9e50233c680a14ba",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Numbers_LessThanOrEqualTo/bothNull": {
+      "key": "610777122af7bc6f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThanOrEqualTo/nothing": {
+      "key": "f414fcd06999db78",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThanOrEqualTo/same": {
+      "key": "60a262540604907f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "NumberLit_LessThanOrEqualTo/over": {
+      "key": "5e24db083c6b5eec",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsNull/filled": {
+      "key": "9ebf559d97cbbcc1",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsNull/nothing": {
+      "key": "999aa241a5b4960c",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsBlank/filled": {
+      "key": "4d2f1e91adc111f5",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Zone_IsBlank/nothing": {
+      "key": "f392b3d8042b082d",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Text_GreaterThan_null/both": {
+      "key": "27e53d29ff26e68c",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"vDay\" Greater than \"vText\". Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Text_GreaterThan_null/day": {
+      "key": "67d888e8ad15209f",
+      "asked": "2026-12-30T21:12:32.249Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"vDay\" Greater than \"vText\". Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Formula_date/past": {
+      "key": "938de4379d9a7b35",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Formula_date/edge": {
+      "key": "cd3ba21dc8bc0c98",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Formula_date/future": {
+      "key": "7e39bf0a1c2f1eee",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Formula_date/nothing": {
+      "key": "78ba8dd582f6bdac",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Now_after_apex/now": {
+      "key": "6f690c882698d85f",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Now_after_apex/later": {
+      "key": "b73b93852f796500",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "vOut = false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Task_GreaterThan/yesterday": {
+      "key": "2453963d664076bc",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "no"
+    },
+    "Task_GreaterThan/today": {
+      "key": "50c75cf18bc37303",
+      "asked": "2026-12-30T21:12:36.731Z",
+      "said": "no"
+    },
+    "Task_GreaterThan/tomorrow": {
+      "key": "7f61e2122261a4b4",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThan/nothing": {
+      "key": "835a3dd7f9994e7f",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThan/yesterday": {
+      "key": "ada342b57e6fe765",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_LessThan/today": {
+      "key": "0afb82c8647851de",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThan/tomorrow": {
+      "key": "f52650fc141fef0c",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThan/nothing": {
+      "key": "68cc9bb860cc98e6",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThanOrEqualTo/yesterday": {
+      "key": "5784fc03c3c24486",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_GreaterThanOrEqualTo/today": {
+      "key": "f8a2b213e3cdf0e0",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThanOrEqualTo/tomorrow": {
+      "key": "a8176842481f1bf8",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_GreaterThanOrEqualTo/nothing": {
+      "key": "ca6850a63e38cf34",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThanOrEqualTo/yesterday": {
+      "key": "14da107e5800834f",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_LessThanOrEqualTo/today": {
+      "key": "e34fdc20133542fe",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Task_LessThanOrEqualTo/tomorrow": {
+      "key": "cda47e2107be0409",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Task_LessThanOrEqualTo/nothing": {
+      "key": "f5a4bf685fbe413f",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_GreaterThan/under": {
+      "key": "a590042117ec89f3",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThan/leftNull": {
+      "key": "ab266001b74a62a8",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThan/rightNull": {
+      "key": "cd20f4e78fe41923",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_GreaterThan/bothNull": {
+      "key": "dabd730702c1310b",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_LessThan/under": {
+      "key": "5c0e9970d09f5387",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_LessThan/leftNull": {
+      "key": "cb02f1f3de3ac925",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_LessThan/rightNull": {
+      "key": "9e87d3b268870aa9",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_LessThan/bothNull": {
+      "key": "f32b5e7650fcb861",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThanOrEqualTo/under": {
+      "key": "4197e9f60f10c1a1",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThanOrEqualTo/leftNull": {
+      "key": "1f0b06646d025706",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "no"
+    },
+    "Account_GreaterThanOrEqualTo/rightNull": {
+      "key": "5a627210449b6707",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_GreaterThanOrEqualTo/bothNull": {
+      "key": "6f40313347829cca",
+      "asked": "2026-12-30T21:12:40.703Z",
+      "said": "yes"
+    },
+    "Account_LessThanOrEqualTo/under": {
+      "key": "d7a92c75a8970635",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes"
+    },
+    "Account_LessThanOrEqualTo/leftNull": {
+      "key": "527d65276dec5a56",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes"
+    },
+    "Account_LessThanOrEqualTo/rightNull": {
+      "key": "57a294e5306071cd",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "no"
+    },
+    "Account_LessThanOrEqualTo/bothNull": {
+      "key": "2cd97aad4fb9dcd4",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes"
+    },
+    "Event_NotEqualTo_prior/later": {
+      "key": "1b50af687ccfe0fc",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nyes"
+    },
+    "Event_NotEqualTo_prior/same": {
+      "key": "6ad604e7e204ffa0",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nno"
+    },
+    "Event_LessThan_prior/later": {
+      "key": "fb47f40cba26b655",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nyes"
+    },
+    "Event_LessThan_prior/same": {
+      "key": "356710d283b355df",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": "yes\nno"
+    },
+    "Created_GreaterThan/yesterday": {
+      "key": "69311b511f17b706",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_GreaterThan/today": {
+      "key": "042046fbd6b1b6b2",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_GreaterThan/tomorrow": {
+      "key": "60b57fee91e93d6d",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_LessThan/yesterday": {
+      "key": "a46a59c8f91a11d5",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_LessThan/today": {
+      "key": "9ff9125a6ebf9da6",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
+    },
+    "Created_LessThan/tomorrow": {
+      "key": "d842c81b53c1dc56",
+      "asked": "2026-12-30T21:11:24.596Z",
+      "said": ""
     }
   }
 }

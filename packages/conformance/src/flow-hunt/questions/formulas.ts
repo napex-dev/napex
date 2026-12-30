@@ -37,3 +37,35 @@ for (const [n, expression] of [['plain', '"[" & {!NAME} & "]"'], ['bare', '{!NAM
 const numbers = { minus: go("'vNum' => -0.5"), round: go("'vNum' => 7"), big: go("'vNum' => 1234567.891"), nothing: go() };
 for (const scale of [0, 2]) for (const [n, type, expression] of [['number', 'Number', '{!vNum} * 3'], ['text', 'String', '"n=" & TEXT({!vNum})']])
   ask(181, `scale_${scale}_${n}`, [v('vNum', 'Number', { scale }), formula('Fx', type!, expression!), ...set(type!, ref('Fx'), type === 'Number' ? { scale: 4 } : {})], numbers);
+
+const D = 'Date.newInstance(2027, 12, 31)';
+const proveDays = { late: go(`'vDay' => ${D}`), old: go("'vDay' => Date.newInstance(1899, 2, 28)"), none: go("'vDay' => null") };
+for (const [n, expression] of [['minus', 'DATETIMEVALUE({!vDay}) - 7.25'], ['upper', 'DATETIMEVALUE({!VDAY}) + 2'], ['other', 'DATETIMEVALUE(BLANKVALUE({!vDay}, {!vDay2})) + 0.5'], ['nulltext', 'IF(ISNULL({!vDay}), DATETIMEVALUE("2001-02-03 04:05:06"), DATETIMEVALUE({!vDay}))']])
+  ask(181, `proof_day_${n}`, [v('vDay', 'Date'), v('vDay2', 'Date', { value: { dateValue: '2030-06-01' } }), formula('Fx', 'DateTime', expression!), ...set('DateTime', ref('Fx'))], proveDays);
+ask(181, 'proof_day_inner', [v('vDay', 'Date'), formula('In', 'DateTime', 'DATETIMEVALUE({!vDay}) + 1'), formula('Fx', 'DateTime', '{!In} + 1'), ...set('DateTime', ref('Fx'))], proveDays);
+ask(181, 'proof_day_queried', [v('vDay', 'Date'), formula('Fx', 'DateTime', 'DATETIMEVALUE({!vDay}) + 1'), v('vOut', 'DateTime'), start('G'), { recordLookups: [{ name: 'G', object: 'Opportunity', filterLogic: 'and', filters: [{ field: 'Name', operator: 'EqualTo', value: 'hqp' }], outputAssignments: [{ assignToReference: 'vDay', field: 'CloseDate' }], connector: 'A' }] }, assign('A', [item('vOut', ref('Fx'))])], {
+  found: go('', 'vOut', "insert new Opportunity(Name = 'hqp', StageName = 'Prospecting', CloseDate = Date.newInstance(2028, 2, 29));"), lost: go(),
+});
+
+const nums = { zero: go("'vA' => 0, 'vB' => 3"), round: go("'vA' => 100, 'vB' => 40"), frac: go("'vA' => 1000.50, 'vB' => -8"), tiny: go("'vA' => 0.000001, 'vB' => 0.5"), one: go("'vB' => 2"), none: go() };
+const two = [v('vA', 'Number', { scale: 6 }), v('vB', 'Number', { scale: 3 })];
+for (const [n, type, expression] of [['sum', 'Number', '{!vA} + {!vB}'], ['div', 'Number', '{!vA} / 3 + {!vB}'], ['blankvalue', 'Number', 'BLANKVALUE({!vA}, -2) * {!vB}'], ['text', 'String', '"a" & TEXT({!vA}) & "b" & TEXT({!vB})'], ['text_div', 'String', 'TEXT({!vA} / 8)'], ['text_round', 'String', 'TEXT(ROUND({!vA}, 1))'], ['if_blank', 'String', 'IF(ISBLANK({!vA}), "none", TEXT({!vA} * 10))']])
+  ask(181, `proof_num_${n}`, [...two, formula('Fx', type!, expression!), ...set(type!, ref('Fx'), type === 'Number' ? { scale: 4 } : {})], nums);
+ask(181, 'proof_num_assigned', [v('vA', 'Number', { scale: 0, value: 20 }), v('vB', 'Number', { scale: 2 }), formula('Fx', 'String', 'TEXT({!vA}) & "/" & TEXT({!vB})'), v('vOut', 'String'), start('S'), assign('S', [item('vA', 80, 'Add'), item('vB', 2.5, 'Add')], 'A'), assign('A', [item('vOut', ref('Fx'))])], {
+  defaults: go(), given: go("'vA' => 900, 'vB' => 7.5"),
+});
+ask(181, 'proof_num_queried', [v('vA', 'Number', { scale: 0 }), v('vB', 'Number', { scale: 2 }), formula('Fx', 'String', 'TEXT({!vA}) & "/" & TEXT({!vB} + 1)'), v('vOut', 'String'), start('G'), { recordLookups: [{ name: 'G', object: 'Account', filterLogic: 'and', filters: [{ field: 'Site', operator: 'EqualTo', value: 'hqp' }], outputAssignments: [{ assignToReference: 'vA', field: 'NumberOfEmployees' }, { assignToReference: 'vB', field: 'AnnualRevenue' }], connector: 'A' }] }, assign('A', [item('vOut', ref('Fx'))])], {
+  found: go('', 'vOut', "insert new Account(Name = 'hqp', Site = 'hqp', NumberOfEmployees = 200, AnnualRevenue = 3000);"), blank: go('', 'vOut', "insert new Account(Name = 'hqp', Site = 'hqp');"),
+});
+
+const words = { empty: go("'vS' => ''"), space: go("'vS' => ' '"), word: go("'vS' => 'Zed'"), none: go("'vS' => null"), unset: go() };
+for (const [n, type, expression] of [['join', 'String', '{!vS} & {!vS}'], ['len', 'Number', 'LEN({!vS}) + 1'], ['null', 'Boolean', 'ISNULL({!vS})'], ['blank', 'Boolean', 'ISBLANK({!vS})'], ['eq', 'Boolean', '{!vS} = "Zed"'], ['ne', 'Boolean', '{!vS} <> "Zed"'], ['begins', 'Boolean', 'BEGINS({!vS}, "Z")'], ['contains', 'Boolean', 'CONTAINS("Zed", {!vS})'], ['value', 'String', 'BLANKVALUE({!vS}, "other") & "."'], ['sub', 'String', '"<" & SUBSTITUTE({!vS}, "Z", "z") & ">"'], ['date', 'Date', 'DATEVALUE({!vS})'], ['num', 'Number', 'VALUE({!vS})']]) {
+  const { word, ...blank } = words;
+  ask(181, `proof_str_${n}`, [v('vS', 'String'), formula('Fx', type!, expression!), ...set(type!, ref('Fx'), type === 'Number' ? { scale: 4 } : {})], n === 'date' || n === 'num' ? blank : words);
+}
+ask(181, 'proof_str_default', [v('vS', 'String', { value: '' }), formula('Fx', 'String', '"<" & {!vS} & ">"'), ...set('String', ref('Fx'))], { unset: go() });
+
+const lists = { mixed: go("'vRows' => new List<String>{'', 'q r', null, 'Zed'}", 'vOut'), one: go("'vRows' => new List<String>{null}", 'vOut') };
+for (const [n, expression, order] of [['desc', '{!L} & ";"', 'Desc'], ['both', '{!L} & "-" & {!vS} & ";"', 'Asc'], ['same', 'IF({!L} = {!vS}, "s", "d") & ";"', 'Asc'], ['mid', '"<" & MID({!L}, 1, 2) & ">"', 'Desc']])
+  ask(181, `proof_item_${n}`, [list('vRows', 'String'), v('vS', 'String'), v('vOut', 'String'), start('L'), formula('Fx', 'String', expression!), ...loopOver([assign('In', [item('vOut', ref('Fx'), 'Add')], 'L')], { iterationOrder: order })], lists);
+ask(181, 'proof_item_inner', [list('vRows', 'String'), v('vOut', 'String'), start('L'), formula('In1', 'String', '"(" & {!L} & ")"'), formula('Fx', 'String', 'UPPER({!In1})'), ...loopOver([assign('In', [item('vOut', ref('Fx'), 'Add')], 'L')])], lists);

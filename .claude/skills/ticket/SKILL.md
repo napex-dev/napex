@@ -24,13 +24,13 @@ Done when the brief is printed and its first line says `claimed`.
 
 ## 2. Probe
 
-Dispatch one agent with a prompt of three things: the absolute path of [probe.md](probe.md), the absolute path of the worktree, and the issue number.
+Dispatch one agent on the model `sonnet`, with a prompt of three things: the absolute path of [probe.md](probe.md), the absolute path of the worktree, and the issue number.
 
 Done when its report gives the rule and the count of red cases. With no red case, Napex already matches: go to step 4 with the recordings alone.
 
 ## 3. Build
 
-Dispatch a fresh agent with a prompt of four things: the absolute path of [build.md](build.md), the absolute path of the worktree, the issue number, and the probe's rule, word for word.
+Dispatch a fresh agent on the model `opus`, with a prompt of four things: the absolute path of [build.md](build.md), the absolute path of the worktree, the issue number, and the probe's rule, word for word.
 
 One builder at a time. A builder that returns unfinished is followed by a fresh one with its report. A builder that needs an answer nobody recorded is followed by a fresh probe with its question.
 

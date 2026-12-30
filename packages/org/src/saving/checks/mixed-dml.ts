@@ -27,6 +27,7 @@ const SEEN_BY_EVERY_TEST = new Set([
   'OpportunityStage',
   'OrgWideEmailAddress',
   'EmailTemplate',
+  'CustomNotificationType',
 ]);
 
 export function isSetupObject(name: string): boolean {

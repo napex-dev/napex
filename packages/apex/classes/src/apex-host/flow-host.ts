@@ -4,7 +4,7 @@ import { ApexException, NotImplementedError, nullPointer } from '@napex/apex-mod
 import { programOf } from '@napex/apex-model/host';
 import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userRoleField } from '@napex/org/formulas';
-import { countDml, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
+import { countDml, rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
 import { queryMany } from '@napex/org/querying';
 import { logEmail, orgWideIdOf, save, type Verb } from '@napex/org/saving';
@@ -26,6 +26,7 @@ export const flowHost = (ctx: NativeContext) => ({
   save: (verb: Verb, rows: ApexObject[]) => void save(saveHost(ctx), { verb, rows, allOrNone: true, refusalStops: true }),
   queryMany: (queries: readonly Query[]) => queryMany(orgRun(ctx), querierOf(ctx), queries),
   hasOrgWideAddress: (address: string) => orgWideIdOf(saveHost(ctx), address) !== null,
+  idsOf: (object: string) => rowsNamed(orgRun(ctx), object).flatMap((row) => (row.deleted ? [] : [row.id])),
   evaluateFormula: (formula: FlowFormula) => evaluateFlowFormula(formulaHostOf(ctx), formula),
   clock: () => flowClock({ timeZone: runningTimeZone(orgRun(ctx), ctx.loc) }),
   timeZone: () => runningTimeZone(orgRun(ctx), ctx.loc),

@@ -25,6 +25,7 @@ const UNBUILT: [string, string, string][] = [
   ['an element with no builder', element('transforms', 'Do'), 'element transforms'],
   ['an action type', action('quickAction'), 'action type quickAction'],
   ['an input of Send Email', email('madeUpInput'), 'Send Email with the input madeUpInput'],
+  ['an input of Send Custom Notification', element('actionCalls', 'Do', `<actionType>customNotificationAction</actionType><inputParameters><name>targetPageRef</name><value>${literal('x')}</value></inputParameters>`), 'Send Custom Notification with the input targetPageRef'],
   ['a logged email with a rich text body', sends(['logEmailOnSend', 'True'], ['sendRichBody', 'True']), 'Send Email that logs a rich text body'],
   ['a logged template to an address', sends(['logEmailOnSend', 'True'], ['useEmailTemplate', 'True'], ['emailAddresses', 'a@b.example']), 'Send Email that logs a template to an address'],
   ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference'],

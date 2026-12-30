@@ -11,6 +11,7 @@ interface FlowSaving {
 interface FlowQuerying {
   queryMany(queries: readonly Query[]): ApexObject[][];
   hasOrgWideAddress(address: string): boolean;
+  idsOf(object: string): string[];
 }
 
 interface FlowFormulas {

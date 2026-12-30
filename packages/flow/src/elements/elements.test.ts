@@ -139,7 +139,7 @@ describe('an element the runner cannot run', () => {
   });
 
   it.each<[string, () => unknown, string]>([
-    ['an operator of Update Records', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${where('Name', 'Contains', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: filter operator Contains'],
+    ['an operator of Update Records', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${where('Name', 'WasSet', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: filter operator WasSet'],
     ['a fault connector beside filters', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${to('Upd', 'faultConnector')}${where('Name', 'EqualTo', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: Update Records with filters and faultConnector'],
     ['a class without an @InvocableMethod', saving(call('apex', 'Missing_Class', ''), 'Call'), "flow Triggered.Call: Apex class Missing_Class has no @InvocableMethod in the project's source"],
     ['Send Email without an address', saving(call('emailSimple', 'emailSimple', input('emailSubject', literal('s'))), 'Call'), 'flow Triggered.Call: Send Email without an address'],

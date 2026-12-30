@@ -33,7 +33,7 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
       if (unbuilt) throw flowGap(fr, el.name, `Update Records with filters and ${unbuilt}`);
       const describe = fr.host.sobject(object);
       if (!describe) throw flowGap(fr, el.name, `Update Records of ${object}`);
-      const where = conditionOf(fr, el.name, filters, join!);
+      const where = conditionOf(fr, el.name, describe, filters, join!);
       return { batch, request: { from: describe.name, select: [{ kind: 'field', path: ['Id'] }], ...(where && { where }), orderBy: [] }, then: next() };
     },
   };

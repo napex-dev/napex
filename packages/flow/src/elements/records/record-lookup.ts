@@ -12,7 +12,7 @@ type SelectRule = { kind: 'all' } | { kind: 'id' } | { kind: 'queried'; fields: 
 function queryOf(fr: Frame, element: string, object: string, filters: Filter[], join: Join, sort: { field: string; desc: boolean } | undefined, first: boolean, rule: SelectRule): Query {
   const describe = fr.host.sobject(object);
   if (!describe) throw flowGap(fr, element, `Get Records of ${object}`);
-  const where = conditionOf(fr, element, filters, join);
+  const where = conditionOf(fr, element, describe, filters, join);
   const wanted = new Set(rule.kind === 'queried' ? rule.fields.map((f) => f.toLowerCase()) : []);
   for (const f of wanted) {
     if (f.includes('.')) throw flowGap(fr, element, `Get Records with a relationship field in queriedFields (${f})`);

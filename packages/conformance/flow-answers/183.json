@@ -1,5 +1,48 @@
 {
   "open": {
+    "P_Pick/r1": "differs",
+    "P_Add_Number/r1": "gap",
+    "P_Add_Currency/r1": "gap",
+    "P_Add_Date/r1": "gap",
+    "P_Add_DateTime/r1": "gap",
+    "P_Add_Boolean/r1": "gap",
+    "P_Add_Picklist/r1": "gap",
+    "P_Parent/r0": "gap",
+    "P_Parent/r1": "gap",
+    "P_Loop/two": "gap",
+    "P_Create/run": "gap",
+    "P_UNum/es": "gap",
+    "P_UNum/br": "gap",
+    "P_UNum/it": "gap",
+    "P_UNum/au": "gap",
+    "P_UDay/es": "gap",
+    "P_UDay/br": "gap",
+    "P_UDay/it": "gap",
+    "P_UDay/au": "gap",
+    "P_UDay1/jp_uk": "gap",
+    "P_UDay1/in_sp": "gap",
+    "P_UDay1/ca_dk": "gap",
+    "P_UDay1/ch_tk": "gap",
+    "P_UDay1/es": "gap",
+    "P_UDay1/br": "gap",
+    "P_UDay1/it": "gap",
+    "P_UDay1/au": "gap",
+    "P_UMoment/in_sp": "gap",
+    "P_UMoment/ca_dk": "gap",
+    "P_UMoment/es": "gap",
+    "P_UMoment/br": "gap",
+    "P_UMoment/it": "gap",
+    "P_UMoment/au": "gap",
+    "P_ULitNum/es": "gap",
+    "P_ULitNum/br": "gap",
+    "P_ULitNum/it": "gap",
+    "P_ULitNum/au": "gap",
+    "P_UField/es": "gap",
+    "P_UField/br": "gap",
+    "P_UField/it": "gap",
+    "P_UField/au": "gap",
+    "P_TimeOut_add/nothing": "gap",
+    "P_SpacedOut/run": "differs",
     "MomentText/r11": "gap"
   },
   "answers": {
@@ -1952,6 +1995,1866 @@
       "key": "b503bb397dc17760",
       "asked": "2026-12-30T17:37:55.911Z",
       "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Ratio__c” variable is set with the Equals operator.)"
+    },
+    "P_Num_0/r0": {
+      "key": "fb40fda227b8292d",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r1": {
+      "key": "e6f1cb6d58a9ca65",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r2": {
+      "key": "318806310173ed6c",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"2\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r3": {
+      "key": "20f87a28545546b5",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-8\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r4": {
+      "key": "afa090dfadc58a24",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"45,678\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r5": {
+      "key": "09913bc4cb7ace4f",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r6": {
+      "key": "a5e32bbc95c156b7",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r7": {
+      "key": "923a4c79e5e1add3",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r8": {
+      "key": "9ab155fb60b8208c",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_0/r9": {
+      "key": "31d2c5a208f24441",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9,876,543,211\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r0": {
+      "key": "f398759daced7cec",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"0.001\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r1": {
+      "key": "d18d3fcf6d929f58",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0.001\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r2": {
+      "key": "2d36289b6873dab4",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"2.063\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r3": {
+      "key": "f6e8f069e118d342",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-7.778\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r4": {
+      "key": "04c0da602e745ea1",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"45,678.123\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r5": {
+      "key": "c1fd85cac6399392",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r6": {
+      "key": "4c4545ad6fc6a551",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"1.005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r7": {
+      "key": "f184ac46cbb780bf",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-1.005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r8": {
+      "key": "843ca20d7fdf63fc",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_3/r9": {
+      "key": "9aab0f391d2c3b03",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9,876,543,210.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r0": {
+      "key": "312cb99cf0b99a58",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"0.0005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r1": {
+      "key": "f1a4974c51fe0b3d",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0.0005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r2": {
+      "key": "b46f281b6e175706",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"2.0625\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r3": {
+      "key": "287e25fdab4c0e2b",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-7.7778\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r4": {
+      "key": "0e1adc404767c964",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"45,678.1235\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r5": {
+      "key": "82a7d525dac0b305",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0.0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r6": {
+      "key": "8bb5eb69db273a20",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"1.0050\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r7": {
+      "key": "6d14155c1d26debf",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-1.0050\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r8": {
+      "key": "a9f91de85109d788",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9.0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_4/r9": {
+      "key": "0f94188548eb937e",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9,876,543,210.5000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r0": {
+      "key": "56591b2a188923fa",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"0.000500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r1": {
+      "key": "63ee3b9bea66f1a2",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0.000500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r2": {
+      "key": "645dea9e3f5111a0",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"2.062500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r3": {
+      "key": "2772565e87d0ac32",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-7.777750\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r4": {
+      "key": "0f930b1f805af2e8",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"45,678.123457\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r5": {
+      "key": "f4ac53af76a2ab63",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-0.000000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r6": {
+      "key": "59b85c1617ab5eec",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"1.005000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r7": {
+      "key": "4163b27d87786099",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"-1.005000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r8": {
+      "key": "8f950b92cfeae79a",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"8.999999\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Num_6/r9": {
+      "key": "07fdce86f9e812cd",
+      "asked": "2026-12-30T18:13:54.325Z",
+      "said": "vRow = {\"Description\":\"9,876,543,210.500000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r0": {
+      "key": "9dbe6443387a272e",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r1": {
+      "key": "4aa17f5c572021ad",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r2": {
+      "key": "4d0c3fdf15f14856",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$2\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r3": {
+      "key": "ba15ee4aa43d53fa",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$8\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r4": {
+      "key": "a71cfde7a20a11b7",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$45,678\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r5": {
+      "key": "ffddb7f26429bb63",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r6": {
+      "key": "a5b70eb60f480d55",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r7": {
+      "key": "6ce06939cabfe662",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r8": {
+      "key": "bd2740d889ed4bd8",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_0/r9": {
+      "key": "f4fbd8382d815a93",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9,876,543,211\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r0": {
+      "key": "a19a8648b0a40ecf",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$0.001\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r1": {
+      "key": "a76c55fbcceb8406",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0.001\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r2": {
+      "key": "82bb4f457dc4c10f",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$2.063\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r3": {
+      "key": "19392b7aa05a5395",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$7.778\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r4": {
+      "key": "0a4d0876b63f9889",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$45,678.123\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r5": {
+      "key": "30ce4f6d38c3d9e5",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r6": {
+      "key": "8e90d34232d9188c",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$1.005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r7": {
+      "key": "73709facbf43ccdd",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$1.005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r8": {
+      "key": "758bf38f0e607e14",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9.000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_3/r9": {
+      "key": "efa297c6c6c50b18",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9,876,543,210.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r0": {
+      "key": "159e382f62cb5fb2",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$0.0005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r1": {
+      "key": "23461afe8f49e2b0",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0.0005\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r2": {
+      "key": "f47036c22333596f",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$2.0625\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r3": {
+      "key": "aabe2c29b66d1196",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$7.7778\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r4": {
+      "key": "828c19019e2bc34f",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$45,678.1235\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r5": {
+      "key": "e9386f621d7c2003",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0.0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r6": {
+      "key": "98eb5400f0901a08",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$1.0050\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r7": {
+      "key": "7514153ffe4d6872",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$1.0050\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r8": {
+      "key": "03eec49b2b9cc1f2",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9.0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_4/r9": {
+      "key": "c5d4f77de016645b",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9,876,543,210.5000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r0": {
+      "key": "2a26ce2d3c6b47c7",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$0.000500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r1": {
+      "key": "c2c34386a54b10d1",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0.000500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r2": {
+      "key": "b4d37ddacdc9ae06",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$2.062500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r3": {
+      "key": "cbf4f52e338c7ad7",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$7.777750\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r4": {
+      "key": "f1c28aa84166d6bf",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$45,678.123457\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r5": {
+      "key": "a1891f773eb21131",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$0.000000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r6": {
+      "key": "b1f7229b30377bd1",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$1.005000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r7": {
+      "key": "18a8fe9b20600ca7",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"-$1.005000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r8": {
+      "key": "f839737eea36ad29",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$8.999999\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Cur_6/r9": {
+      "key": "0656cd0c8c633486",
+      "asked": "2026-12-30T18:13:56.425Z",
+      "said": "vRow = {\"Description\":\"$9,876,543,210.500000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegNum/r0": {
+      "key": "2b1b3331cdcb0065",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-0.00\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegNum/r1": {
+      "key": "51122b21486a793a",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-0.04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegNum/r2": {
+      "key": "d92f4f9f4de38df9",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-0.40\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegNum/r3": {
+      "key": "88f281bc7ab26af5",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-6.50\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegNum/r4": {
+      "key": "a516b318368f7b98",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-1,000,000.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegCur/r0": {
+      "key": "a21ef1030a3fee59",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-$0.00\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegCur/r1": {
+      "key": "11bb95006ebc9ae6",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-$0.04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegCur/r2": {
+      "key": "2e7282f2ad65c98a",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-$0.40\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegCur/r3": {
+      "key": "639ed58365705243",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-$6.50\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_NegCur/r4": {
+      "key": "508b03664fb36b76",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"-$1,000,000.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Bool/r0": {
+      "key": "38dcdb2722c4a37e",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Bool/r1": {
+      "key": "ff7fd7cf93600439",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Pick/r0": {
+      "key": "3e91ff453c74f419",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"A & B <c>\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Pick/r1": {
+      "key": "37117b1f3ae4a138",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Title\":\"spaced\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Multi/r0": {
+      "key": "d06887958ca29ca4",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Subject\":\"z;a;m\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Multi/r1": {
+      "key": "ccfeeac1c6aca4ec",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Subject\":\"x; y\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Day/r0": {
+      "key": "57fe68181e8e6452",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"January 9, 2031\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Day/r1": {
+      "key": "b09ea6af38550675",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"February 29, 2028\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Day/r2": {
+      "key": "0aee89aa3d0e931d",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"January 1, 1900\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Day/r3": {
+      "key": "f340cabab9f0c3ca",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"August 3, 1850\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Day/r4": {
+      "key": "19d67446e56028d3",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"March 1, 2026\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Moment/r0": {
+      "key": "1eb527f76d6baf4e",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"5/16/2031, 5:00 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Moment/r1": {
+      "key": "adf047c2a87d4d59",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"5/17/2031, 5:00 AM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Moment/r2": {
+      "key": "fd6796ab79378a6e",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"3/14/2027, 1:59 AM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Moment/r3": {
+      "key": "1d11a1c1aa437520",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"3/14/2027, 3:00 AM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Moment/r4": {
+      "key": "6d77510664d454bc",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"2/29/2028, 3:59 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Moment/r5": {
+      "key": "0692e8ba7e26e865",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"12/31/2026, 7:04 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Number/r0": {
+      "key": "2906d7ce64968b8d",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was -3.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Number/r1": {
+      "key": "0d9e3e52b6252353",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was \"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Currency/r0": {
+      "key": "a998fb2461ff62e1",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was $7,654,321.0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Currency/r1": {
+      "key": "4e05f86742f1df3b",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was \"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Date/r0": {
+      "key": "6e6168249f211f75",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was November 3, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Date/r1": {
+      "key": "d26ca1724b19b9dc",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was \"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_DateTime/r0": {
+      "key": "ee31ea4bff59b34f",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was 11/3/2027, 11:45 AM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_DateTime/r1": {
+      "key": "e297518869a1488c",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was \"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Boolean/r0": {
+      "key": "2c7c3787a018c562",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Boolean/r1": {
+      "key": "edf4804a018369fa",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was \"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Picklist/r0": {
+      "key": "46e5c38655842846",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was Other\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Add_Picklist/r1": {
+      "key": "2a447b7c89fd3d36",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Site\":\"was \"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r0": {
+      "key": "06b1fc9a7ff0b6a1",
+      "asked": "2026-12-30T18:13:58.189Z",
+      "said": "vRow = {\"Description\":\"2.666\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r1": {
+      "key": "1a45bd75b6c0e82d",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"2.668\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r2": {
+      "key": "b560e974d9415375",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r3": {
+      "key": "25e35e8fb1a9a497",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-0.002\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r4": {
+      "key": "da204c6ed72d28bf",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"7,000,000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r5": {
+      "key": "a846e33d5099b1b8",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-98,765.432\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r6": {
+      "key": "95d30832638e6737",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Rev/r7": {
+      "key": "1a1edb1e887ef95a",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"31.1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r0": {
+      "key": "a33ff60c6ffd2616",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"2.666\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r1": {
+      "key": "b86496bb1b34449e",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"2.668\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r2": {
+      "key": "7f2250d1d5c93526",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r3": {
+      "key": "31d4d2dc10f0e422",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-0.002\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r4": {
+      "key": "357fd0023637ce51",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"7,000,000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r5": {
+      "key": "2a777d8f95eb3202",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-98,765.432\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r6": {
+      "key": "2351b8488574f390",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Amt/r7": {
+      "key": "76def7a2a74624f8",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"31.1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r0": {
+      "key": "70e3b335d7163734",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"2.666\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r1": {
+      "key": "75d8feca1293d5d6",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"2.668\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r2": {
+      "key": "194223d4fb0cc2c8",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"-0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r3": {
+      "key": "f61d10fd1b1cf850",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"-0.002\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r4": {
+      "key": "b6854c089dd76d78",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"7,000,000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r5": {
+      "key": "cb43f66cb7600be0",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"-98,765.432\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r6": {
+      "key": "3f5a64ff49f3aa81",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Score/r7": {
+      "key": "a488a8d8d837b21a",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Description\":\"31.1\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Emp/r0": {
+      "key": "379218723be0d593",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Emp/r1": {
+      "key": "71a2ab25c4828f1f",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-1,234,567\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Emp/r2": {
+      "key": "59196bab0d1196ad",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"2,147,483,647\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Prob/r0": {
+      "key": "6dad057d83b03afa",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"33.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Prob/r1": {
+      "key": "10c11554c3a741db",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Field_Prob/r2": {
+      "key": "138440d5a9782f94",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"99.999\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Parent/r0": {
+      "key": "8cdaa4265f50ffd5",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"2,500,000.062\",\"Subject\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Parent/r1": {
+      "key": "6621e6137102fd56",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"-4.5\",\"Subject\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Loop/two": {
+      "key": "f0e29880a59deb68",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vOut = 1,234,567.062|August 4, 2027|-2.5|December 25, 2027|\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Record/r0": {
+      "key": "bb51af96b00f3339",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "1,234,567.5 / 45,000"
+    },
+    "P_Record/r1": {
+      "key": "0f9437de5976f9cd",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "0.002 / 45,000"
+    },
+    "P_Record/r2": {
+      "key": "7f847641962dad00",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "-3 / 45,000"
+    },
+    "P_Fx_Num0/run": {
+      "key": "737aad18f43d1c4d",
+      "asked": "2026-12-30T18:14:00.090Z",
+      "said": "vRow = {\"Description\":\"3\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Fx_Num3/run": {
+      "key": "bc45a27261eedac4",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-3,333.333\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Fx_Cur1/run": {
+      "key": "3b55643ca1f1ee55",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"$1,000,000.3\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Fx_Day/run": {
+      "key": "aa5835952ee86c4b",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"July 5, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Fx_Moment/run": {
+      "key": "757464878624fbf4",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"7/3/2027, 5:30 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Fx_Yes/run": {
+      "key": "47d5b3e5fd09d8a8",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_half/run": {
+      "key": "ec1d3579b2a370c9",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"2.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_neg/run": {
+      "key": "fdfc9d43a33209ed",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-1,000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_big/run": {
+      "key": "0781e939c5eeb07a",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"1,234,567,890.124\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_zeros/run": {
+      "key": "3aa01655c01bbc0b",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"0\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_day/run": {
+      "key": "b2625ec94760f634",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"January 5, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_moment/run": {
+      "key": "4fd01c3767311d61",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"7/3/2027, 5:05 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_no/run": {
+      "key": "a4167e23e761eade",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_day_Sta/run": {
+      "key": "436912b198f714c4",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-01-05T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_day_Day/run": {
+      "key": "a4b13983372c593f",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Day__c\":\"2027-01-05\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_moment_Sta/run": {
+      "key": "f330e02ffc35a47e",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-07-04T23:05:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lit_moment_Day/run": {
+      "key": "e4c937d1ce20ae22",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Day__c\":\"2027-07-04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Create/run": {
+      "key": "f9bf37a4628a64a7",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\nnull / null"
+    },
+    "P_Today/run": {
+      "key": "c01e96f26888db5c",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "long month date true"
+    },
+    "P_UNum/us_au": {
+      "key": "d81cfae5e0516f59",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9,876,543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/da_la": {
+      "key": "511da23d316fdf9e",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9.876.543,13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/gb_nz": {
+      "key": "d9c8e0cdee0ccc90",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9,876,543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/de_in": {
+      "key": "4feb7504ec8ab6ce",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9.876.543,13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/fr_hn": {
+      "key": "29c94c8db1d618fe",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9 876 543,13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/jp_uk": {
+      "key": "60ef2a4c7fe1a6ca",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9,876,543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/in_sp": {
+      "key": "d6454220fc7e6f78",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-98,76,543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/ca_dk": {
+      "key": "ee11ff4fc84030e7",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9,876,543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/ch_tk": {
+      "key": "7c9ef3fcbed1031a",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9’876’543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/es": {
+      "key": "b392505515823e0f",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9.876.543,13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/br": {
+      "key": "c6eb70073ae249a4",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9.876.543,13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/it": {
+      "key": "27ff09c9fc35f510",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9.876.543,13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UNum/au": {
+      "key": "0e954804f0bc89dd",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-9,876,543.13\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/us_au": {
+      "key": "419fa445a1b6b060",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/da_la": {
+      "key": "54f5f578e3d1432f",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/gb_nz": {
+      "key": "6b3e0f6b23900dae",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/de_in": {
+      "key": "95e354570dfa91e9",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/fr_hn": {
+      "key": "1f15f1494399a8b5",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/jp_uk": {
+      "key": "59965e9196f757c5",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/in_sp": {
+      "key": "3f6071ab96e43cdc",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/ca_dk": {
+      "key": "33781be9ca4b5415",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/ch_tk": {
+      "key": "fbe933a7b47c031d",
+      "asked": "2026-12-30T18:13:18.262Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/es": {
+      "key": "4ff712f951373e7d",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/br": {
+      "key": "691a8aa922a8ee04",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/it": {
+      "key": "55d64c97f60a188c",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UCur/au": {
+      "key": "d5636eb60180a1bd",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"-$98,765,432.01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/us_au": {
+      "key": "be61a3714ad878c0",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"March 23, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/da_la": {
+      "key": "33aa56e03025abbc",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23. marts 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/gb_nz": {
+      "key": "91c394c54e6bdc0a",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/de_in": {
+      "key": "064bdc89d74a7074",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23. März 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/fr_hn": {
+      "key": "9c21a6ada88a4198",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 mars 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/jp_uk": {
+      "key": "14ca62c64d59dfcb",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"2027年3月23日\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/in_sp": {
+      "key": "63e56238b60ea7e8",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/ca_dk": {
+      "key": "f7f0cf833deb20f4",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"March 23, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/ch_tk": {
+      "key": "bc0f9a0e5e7344dc",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23. März 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/es": {
+      "key": "02a085a7cf993fc5",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 de marzo de 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/br": {
+      "key": "e9b6e1401888e2c3",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 de março de 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/it": {
+      "key": "f1b0c5b882b80551",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay/au": {
+      "key": "73c08cda207b44d6",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"23 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/us_au": {
+      "key": "c49cef0ad4d2078f",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"March 4, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/da_la": {
+      "key": "ddd911ed19ded321",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4. marts 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/gb_nz": {
+      "key": "16a007c9f4c4a523",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/de_in": {
+      "key": "a398f3a4b2cf304d",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4. März 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/fr_hn": {
+      "key": "0cb5e55dd35e7147",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 mars 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/jp_uk": {
+      "key": "b5f8317809832956",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"2027年3月4日\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/in_sp": {
+      "key": "5c3b0f00521d48a6",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/ca_dk": {
+      "key": "f11f8f5bb1453312",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"March 4, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/ch_tk": {
+      "key": "fe38a6c2dea31fc9",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4. März 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/es": {
+      "key": "e36de8474220195d",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 de marzo de 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/br": {
+      "key": "335c7b4ac7321cdd",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 de março de 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/it": {
+      "key": "2b6a0b7e6c26d92a",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDay1/au": {
+      "key": "6f4b1a120a1c01d1",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"4 March 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/us_au": {
+      "key": "1a5510149786bd03",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"3/19/2027, 11:34 AM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/da_la": {
+      "key": "1b49cbd3b10d4a38",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"18.03.2027 18.04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/gb_nz": {
+      "key": "4921cac742ff291b",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"19/03/2027, 14:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/de_in": {
+      "key": "009762dce12545e4",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"19.03.2027, 06:34\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/fr_hn": {
+      "key": "3be0a101596540a7",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"18/03/2027 15:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/jp_uk": {
+      "key": "55a24696ef30c55a",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"2027/03/19 1:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/in_sp": {
+      "key": "d7db08000a669384",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"18/03/2027, 10:04 pm\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/ca_dk": {
+      "key": "dc1d96ba52100c99",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"2027-03-19, 2:04 a.m.\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/ch_tk": {
+      "key": "d25f8e26635cd82e",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"19.03.2027, 10:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/es": {
+      "key": "055b91812912ac74",
+      "asked": "2026-12-30T18:13:31.854Z",
+      "said": "vRow = {\"Description\":\"19/3/2027, 2:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/br": {
+      "key": "b273a74683cc99a8",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"18/03/2027 22:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/it": {
+      "key": "95b972afcd577be3",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"19/03/2027, 02:04\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UMoment/au": {
+      "key": "2465275c00243f66",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"19/3/2027, 12:04 pm\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/us_au": {
+      "key": "99625ef5b0b2e640",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/da_la": {
+      "key": "d86ba111eddc4b02",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/gb_nz": {
+      "key": "b294b9bf63ae7148",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/de_in": {
+      "key": "3820408c921c5a66",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/fr_hn": {
+      "key": "0678ce2866a17997",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/jp_uk": {
+      "key": "b943c0a52ce6aa70",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/in_sp": {
+      "key": "95ae71271389b886",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/ca_dk": {
+      "key": "fbca10d08206dbc5",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/ch_tk": {
+      "key": "47a06b9515628eff",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/es": {
+      "key": "8362a69df7baddae",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/br": {
+      "key": "8cddb2d6a71c6d60",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/it": {
+      "key": "2ae93e6a52dec7c4",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UBool/au": {
+      "key": "e95fd03d04e85883",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Description\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/us_au": {
+      "key": "55a89ae5a1756540",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/da_la": {
+      "key": "5ccd3e917227230f",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/gb_nz": {
+      "key": "25ebe276fdb20090",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/de_in": {
+      "key": "0a7a4b86372d1009",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/fr_hn": {
+      "key": "99481dc80ce63553",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/jp_uk": {
+      "key": "4f0a56f9333693e3",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/in_sp": {
+      "key": "a04a0e90ecb0d42d",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/ca_dk": {
+      "key": "dc6f7f8b97f7460e",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/ch_tk": {
+      "key": "fa380519d731e22f",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/es": {
+      "key": "1875d628a08bbe19",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/br": {
+      "key": "3b0e0be2a6702b28",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/it": {
+      "key": "1a14710d29a4a4be",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UStamp/au": {
+      "key": "d71d9379f8333661",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Stamp__c\":\"2027-06-30T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/us_au": {
+      "key": "4db64252bf722bd0",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/da_la": {
+      "key": "332f8b9481346e66",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/gb_nz": {
+      "key": "8dc0e27c1447c30a",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/de_in": {
+      "key": "938d573f730e97a3",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/fr_hn": {
+      "key": "7ad58db45d30b85f",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/jp_uk": {
+      "key": "422ca7cf39ac6d04",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/in_sp": {
+      "key": "6287da8a2f4833f2",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/ca_dk": {
+      "key": "271f08b3d3fe2ff2",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/ch_tk": {
+      "key": "e06f084a3034d49d",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/es": {
+      "key": "553008d1ef50be3d",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/br": {
+      "key": "5837493bde77d8cf",
+      "asked": "2026-12-30T18:13:49.735Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/it": {
+      "key": "d2712d76c2af7ca7",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UDown/au": {
+      "key": "e569644fd07ef576",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/us_au": {
+      "key": "5ecf193c9129bb18",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/da_la": {
+      "key": "8052f7335478bc73",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/gb_nz": {
+      "key": "7403fdcab70427ac",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/de_in": {
+      "key": "799be7fc84e1cbdf",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/fr_hn": {
+      "key": "44802db985736d32",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/jp_uk": {
+      "key": "a2063cf2cc170c87",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/in_sp": {
+      "key": "dd748ccf89390d36",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/ca_dk": {
+      "key": "566fd7ea5fab383f",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/ch_tk": {
+      "key": "6ccd4e6b0b580924",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/es": {
+      "key": "530dae6ca7cec0e7",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/br": {
+      "key": "fbcfc7ec78a20cbd",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/it": {
+      "key": "6c1a4548b8dd23df",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UEarly/au": {
+      "key": "d24761135cb33d4c",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Day__c\":\"2027-06-30\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/us_au": {
+      "key": "20fc9fa7260127d4",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/da_la": {
+      "key": "6b299b21ec5f9505",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/gb_nz": {
+      "key": "3fa411bd33260318",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/de_in": {
+      "key": "0fb7ad8737d3199f",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/fr_hn": {
+      "key": "c674df2d19b55452",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7 654 321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/jp_uk": {
+      "key": "57ac5c908a7dca30",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/in_sp": {
+      "key": "51bd5fdf031a2d23",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"76,54,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/ca_dk": {
+      "key": "18641546564a1a8a",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/ch_tk": {
+      "key": "3319dcde15b24c65",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7’654’321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/es": {
+      "key": "29c74a19fa4c2bea",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/br": {
+      "key": "926318898f91a411",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/it": {
+      "key": "f5d85aa2293de4bb",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_ULitNum/au": {
+      "key": "076bb3bae66ab863",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/us_au": {
+      "key": "24090b4ac3f1ad37",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/da_la": {
+      "key": "84198e077369be7e",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/gb_nz": {
+      "key": "754827de9d993029",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/de_in": {
+      "key": "7376d9d3f946318e",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/fr_hn": {
+      "key": "58a94df084766d31",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7 654 321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/jp_uk": {
+      "key": "8b0406c0fc0fefb4",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/in_sp": {
+      "key": "f86bf74185d2762a",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-76,54,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/ca_dk": {
+      "key": "38e0b9a332082858",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/ch_tk": {
+      "key": "fff423e22c4e8970",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7’654’321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/es": {
+      "key": "79e2c2c496f805cd",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/br": {
+      "key": "b138ae68f0e39207",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/it": {
+      "key": "f7df3c34e9727c1e",
+      "asked": "2026-12-30T18:14:04.668Z",
+      "said": "vRow = {\"Description\":\"-7.654.321,062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UField/au": {
+      "key": "c7d98a719c9a94ed",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"Description\":\"-7,654,321.062\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r0": {
+      "key": "d992d7e9fd0a1046",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r1": {
+      "key": "352a5281bc9792e5",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":-1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r2": {
+      "key": "d9a12593de9b63cd",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":-1294967296}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r3": {
+      "key": "b859d61c61f57e40",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":1294967296}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r4": {
+      "key": "45e123f177f27012",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":1316134911}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r5": {
+      "key": "991aa04e904c2248",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Num/r6": {
+      "key": "5d0ef51e0595cda6",
+      "asked": "2026-12-30T18:14:16.412Z",
+      "said": "vRow = {\"NumberOfEmployees\":41}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r0": {
+      "key": "9feedcc0d3435ff7",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r1": {
+      "key": "4303fdcb5a1f17e4",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":-1}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r2": {
+      "key": "620fda7606b1ca8b",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":-1294967296}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r3": {
+      "key": "c9e60fdc35eb2121",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":1294967296}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r4": {
+      "key": "c4a02a5edbf26214",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":1316134911}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r5": {
+      "key": "c458c0338fc9e3bc",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":0}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Lead_Cur/r6": {
+      "key": "2bd88c03bc63f763",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"NumberOfEmployees\":41}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Whole/r0": {
+      "key": "a4b96d79b3197b22",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Whole__c\":-7.75}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Whole/r1": {
+      "key": "415c4ce9a25bf6ac",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Whole__c\":99.99}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Whole/r2": {
+      "key": "80b3285eb4c61986",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Whole__c\":0.01}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Score/r0": {
+      "key": "ec2adcafa0e40e00",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Score__c\":-7.75}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Score/r1": {
+      "key": "b96af6a8956f52bd",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Score__c\":99.99}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_DownDay/r0": {
+      "key": "e8979c35a4bd1ad9",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"CloseDate\":\"2027-12-31\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_DownDay/r1": {
+      "key": "39a98325042b7757",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"CloseDate\":\"2028-01-01\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_DownDay/r2": {
+      "key": "3a83af7b701778ad",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"CloseDate\":\"1969-12-31\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UpStamp/r0": {
+      "key": "1acc9a2653c06c10",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Stamp__c\":\"2028-02-29T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UpStamp/r1": {
+      "key": "f73811ad47536240",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Stamp__c\":\"1969-12-31T00:00:00.000+0000\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_UpStamp/r2": {
+      "key": "a7e308667b57daad",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Stamp__c\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_String/r0": {
+      "key": "6486ebeb6a009011",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"abc\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_Number/r0": {
+      "key": "19f0bc57486f0125",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"-0.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_Currency/r0": {
+      "key": "ccfc0405bc9c05b7",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"$1,234,567.500\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_Date/r0": {
+      "key": "c98db9e53520afeb",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"February 3, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_DateTime/r0": {
+      "key": "a8c094ef4688711e",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"2/3/2027, 2:01 PM\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_Boolean/r0": {
+      "key": "1326c5e30134abad",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"false\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Time_Picklist/r0": {
+      "key": "449a968983d5cec7",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"At__c\":\"Other\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_TimeOut_title/given": {
+      "key": "93a42b5a067081e8",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "threw System.FlowException: Value of class com.force.swag.soap.Time is not a ValueType: STRING\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_TimeOut_title/nothing": {
+      "key": "4844a135f32791fc",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Title\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_TimeOut_add/given": {
+      "key": "74ee2799db5e1632",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "threw System.FlowException: Value of class com.force.swag.soap.Time is not a ValueType: STRING\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_TimeOut_add/nothing": {
+      "key": "bb7d22d985c16802",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Site\":\"\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Unset_Yes/r0": {
+      "key": "7da5ab70bae72e12",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Yes__c” variable is set with the Equals operator.)"
+    },
+    "P_Unset_Day/r0": {
+      "key": "ef3e13292c733f24",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Day__c” variable is set with the Equals operator.)"
+    },
+    "P_EmptyFields/nothing": {
+      "key": "4ab797303b3a6396",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Subject\":null,\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_EmptyFields/given": {
+      "key": "0356fdb64d45670d",
+      "asked": "2026-12-30T18:13:09.484Z",
+      "said": "vRow = {\"Subject\":\"false\",\"Description\":\"April 1, 2027\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_Ref_String_Amo/r0": {
+      "key": "d0e0eba14c46e6ee",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Amount__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Boolean_Amo/r0": {
+      "key": "e287c45482a6da62",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Amount__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Date_Mon/r0": {
+      "key": "2f09f0820be53b4e",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Money__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Number_Yes/r0": {
+      "key": "28ca1e7a9feb805e",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Yes__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Number_Day/r0": {
+      "key": "5e8b564aa98831d0",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Day__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_String_Who/r0": {
+      "key": "b6798d876240fb89",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Whole__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Picklist_Sta/r0": {
+      "key": "4a25cf670ed73070",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.Stamp__c” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Date_Lead/r0": {
+      "key": "a421f7262af9acd6",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "P_Ref_DateTime_Lead/r0": {
+      "key": "f134bdf49a41eee9",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "P_Ref_Boolean_Lead/r0": {
+      "key": "b38874fed4f4d99b",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "P_Ref_String_Lead/r0": {
+      "key": "d989272e58c482e1",
+      "asked": "2026-12-30T18:13:09.483Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “vIn” isn’t a valid reference for the value when the “vRow.NumberOfEmployees” variable is set with the Equals operator.)"
+    },
+    "P_ParentRecord/r0": {
+      "key": "13bdba0d51e25ac9",
+      "asked": "2026-12-30T18:16:55.638Z",
+      "said": "2,500,000.062"
+    },
+    "P_ParentRecord/r1": {
+      "key": "6c258a32c5b4d3b3",
+      "asked": "2026-12-30T18:16:55.638Z",
+      "said": "-4.5"
+    },
+    "P_Spaced/r0": {
+      "key": "a8456c58a63275d0",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vRow = {\"Title\":\"spaced\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "P_SpacedOut/run": {
+      "key": "c648400a5c359a6f",
+      "asked": "2026-12-30T18:15:27.501Z",
+      "said": "vOut = ps\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
     },
     "NumText_0/r0": {
       "key": "9cabdfeed6bfc4ec",

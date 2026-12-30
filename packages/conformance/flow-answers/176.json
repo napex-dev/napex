@@ -12,66 +12,10 @@
     "BeforeSave_custom/no": "gap",
     "BeforeSave_custom/maybe": "gap",
     "BeforeSave_custom/nothing": "gap",
-    "AfterSave_one/yes": "gap",
-    "AfterSave_one/no": "gap",
-    "AfterSave_one/maybe": "gap",
-    "AfterSave_one/nothing": "gap",
-    "AfterSave_or/yes": "gap",
-    "AfterSave_or/no": "gap",
-    "AfterSave_or/maybe": "gap",
-    "AfterSave_or/nothing": "gap",
-    "AfterSave_custom/yes": "gap",
-    "AfterSave_custom/no": "gap",
-    "AfterSave_custom/maybe": "gap",
-    "AfterSave_custom/nothing": "gap",
-    "Own_isNull/yes": "gap",
-    "Own_isNull/no": "gap",
-    "Own_isNull/nothing": "gap",
-    "Own_isNull/mixed": "gap",
-    "Own_isNull/otherCase": "gap",
-    "Own_isNull/none": "gap",
-    "Own_notNull/yes": "gap",
-    "Own_notNull/no": "gap",
-    "Own_notNull/nothing": "gap",
-    "Own_notNull/mixed": "gap",
-    "Own_notNull/otherCase": "gap",
-    "Own_notNull/none": "gap",
-    "Own_notEqual/yes": "gap",
-    "Own_notEqual/no": "gap",
-    "Own_notEqual/nothing": "gap",
-    "Own_notEqual/mixed": "gap",
-    "Own_notEqual/otherCase": "gap",
-    "Own_notEqual/none": "gap",
-    "Own_notEmpty/yes": "gap",
-    "Own_notEmpty/no": "gap",
-    "Own_notEmpty/nothing": "gap",
-    "Own_notEmpty/mixed": "gap",
-    "Own_notEmpty/otherCase": "gap",
-    "Own_notEmpty/none": "gap",
-    "Own_both/yes": "gap",
-    "Own_both/no": "gap",
-    "Own_both/nothing": "gap",
-    "Own_both/mixed": "gap",
-    "Own_both/otherCase": "gap",
-    "Own_both/none": "gap",
-    "Own_prior/yes": "gap",
-    "Own_prior/no": "gap",
-    "Own_prior/nothing": "gap",
-    "Own_prior/mixed": "gap",
-    "Own_prior/otherCase": "gap",
-    "Own_prior/none": "gap",
-    "Deleted_ticked/holds": "gap",
-    "Deleted_ticked/fails": "gap",
-    "Deleted_ticked/empty": "gap",
-    "Deleted_ticked/mixed": "gap",
-    "Deleted_ticked/sameParent": "gap",
-    "Deleted_unticked/holds": "gap",
-    "Deleted_unticked/fails": "gap",
-    "Deleted_unticked/empty": "gap",
-    "Deleted_unticked/mixed": "gap",
-    "Deleted_unticked/sameParent": "gap",
-    "Master/holds": "gap",
-    "Master/fails": "gap"
+    "Prove_Stale/bare": "gap",
+    "Prove_Stale/preset": "gap",
+    "Prove_Twice/bare": "gap",
+    "Prove_Twice/two": "gap"
   },
   "answers": {
     "BeforeSave_one/yes": {
@@ -483,6 +427,121 @@
       "key": "437519b21dec87c2",
       "asked": "2026-12-30T20:29:24.903Z",
       "said": "dml 1, rows 1\nstandard"
+    },
+    "Prove_Looked/differs": {
+      "key": "d48cc7adc12028cb",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx North null null"
+    },
+    "Prove_Looked/otherCase": {
+      "key": "cd5b2c053e88213e",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nx NORTH null null"
+    },
+    "Prove_Looked/bare": {
+      "key": "e5229d0089593f63",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx North null null"
+    },
+    "Prove_Looked/emptySource": {
+      "key": "e9453faf7f8849c7",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx null null null"
+    },
+    "Prove_Looked/notFound": {
+      "key": "bc883386701e34b1",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx null null null"
+    },
+    "Prove_Looked/bothEmpty": {
+      "key": "b1d9ed7c5805d06e",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nx null null null"
+    },
+    "Prove_Looked/updated": {
+      "key": "256235a301974146",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nx North null null"
+    },
+    "Prove_Parent_value/bare": {
+      "key": "68a50382281bbbef",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 3\nx North null hq acme"
+    },
+    "Prove_Parent_value/preset": {
+      "key": "d7ed619a9fb69991",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 1\nx mine null here"
+    },
+    "Prove_Parent_value/noAccount": {
+      "key": "7f77e8dc7a29a642",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 3\nx null null null"
+    },
+    "Prove_Parent_value/three": {
+      "key": "20fabeb3133cbeed",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 3\nk0 North null hq acme\nk1 mine null hq acme\nk2 mine null here"
+    },
+    "Prove_Stale/bare": {
+      "key": "1968a48ff8f85004",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nx first null null"
+    },
+    "Prove_Stale/preset": {
+      "key": "0f4ead474770c717",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nx first null null"
+    },
+    "Prove_Twice/bare": {
+      "key": "23bb21f02732a724",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nx a null null"
+    },
+    "Prove_Twice/two": {
+      "key": "e8492ef874de687d",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 2\nk0 a null null\nk1 a null null"
+    },
+    "Prove_Quiet/holds": {
+      "key": "401c7b95df80a676",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud old\nquiet Hq_176_Prove_Quiet"
+    },
+    "Prove_Quiet/fails": {
+      "key": "1318692913502a00",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Quiet/none": {
+      "key": "1af1610c314e0ee8",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Quiet/mixed": {
+      "key": "e7de69c1867bb40f",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud old\nquiet Hq_176_Prove_Quiet"
+    },
+    "Prove_Loud/holds": {
+      "key": "0a07ee998ce5147c",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Loud/fails": {
+      "key": "01dc6229914db94f",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud Hq_176_Prove_Loud\nquiet old"
+    },
+    "Prove_Loud/none": {
+      "key": "70efdd46f1669ea0",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 0, dml 1\nloud old\nquiet old"
+    },
+    "Prove_Loud/mixed": {
+      "key": "c6b69a0affa7370a",
+      "asked": "2026-12-30T21:49:52.391Z",
+      "said": "queries 1, dml 2\nloud Hq_176_Prove_Loud\nquiet old"
     }
   }
 }

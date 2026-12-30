@@ -47,6 +47,7 @@ const UNBUILT: [string, string, string][] = [
   ['Delete Records of $Record outside an after-save flow', element('recordDeletes', 'Do', '<inputReference>$Record</inputReference>'), 'Delete Records with inputReference $Record outside an after-save flow'],
   ['Update Records of a parent of $Record without field values', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference>'), 'Update Records with no inputAssignments'],
   ['Update Records of a parent of $Record outside an after-save flow', element('recordUpdates', 'Do', '<inputReference>$Record.Box__r</inputReference><inputAssignments><field>Name</field></inputAssignments>'), 'Update Records with inputReference $Record.Box__r outside an after-save flow'],
+  ['Update Records of $Record without a triggering record', element('recordUpdates', 'Do', '<inputReference>$Record</inputReference>'), 'Update Records of $Record in a flow without a triggering record'],
   ['Get Records without an output', element('recordLookups', 'Do', '<object>Widget__c</object>'), 'Get Records without an output variable'],
   ['Get Records that hands two fields to one variable', element('recordLookups', 'Do', '<object>Widget__c</object><outputAssignments><assignToReference>v</assignToReference><field>Name</field></outputAssignments><outputAssignments><assignToReference>v</assignToReference><field>Id</field></outputAssignments>'), 'Get Records that hands two fields to v'],
   ['a subflow that stores its outputs and hands them over', element('subflows', 'Do', '<flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically><outputAssignments><assignToReference>v</assignToReference><name>vOut</name></outputAssignments>'), 'Subflow with storeOutputAutomatically and outputAssignments'],
@@ -67,6 +68,16 @@ describe('the steps of a flow that are not built', () => {
     const def = flow('F', recordStart('Do', 'RecordAfterSave', `<filters><field>Name</field><operator>WasSet</operator><value>${literal('x')}</value></filters>`) + assign('Do', 'v', literal('x')) + variable('v'));
     expect(listed(def)).toEqual([{ step: 'entry conditions', reason: 'condition 1, operator WasSet' }]);
     expect(() => fakeFlows([def]).save([record(widget)])).toThrow('flow F, its entry conditions: condition 1, operator WasSet');
+  });
+
+  it.each<[string, Parameters<typeof recordStart>[1], string, string, string]>([
+    ['a before-save flow', 'RecordBeforeSave', '$Record', 'EqualTo', 'Update Records with filters and inputReference $Record outside an after-save flow'],
+    ['a parent in an after-save flow', 'RecordAfterSave', '$Record.Box__r', 'EqualTo', 'Update Records with filters and inputReference $Record.Box__r outside a before-delete flow'],
+    ['an operator that was not asked', 'RecordAfterSave', '$Record', 'Contains', 'Update Records with filter operator Contains on $Record'],
+    ['a parent filter that was not asked', 'RecordBeforeDelete', '$Record.Box__r', 'EqualTo', 'Update Records with a filter on $Record.Box__r that is not Equal To a checkbox value'],
+  ])('lists Update Records with filters in %s', (_, phase, input, operator, reason) => {
+    const def = flow('F', recordStart('Do', phase) + element('recordUpdates', 'Do', `<inputReference>${input}</inputReference><filters><field>Name</field><operator>${operator}</operator><value>${literal('x')}</value></filters><inputAssignments><field>Name</field></inputAssignments>`));
+    expect(listed(def)).toEqual([{ step: 'Do', reason }]);
   });
 
   it('lists an assignment to $Record in a flow a platform event starts, which cannot write it', () => {

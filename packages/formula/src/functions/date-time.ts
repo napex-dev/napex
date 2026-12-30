@@ -106,8 +106,8 @@ export function registerDateTimeFunctions(registry: FunctionRegistry): void {
       throw new FormulaError("Incorrect number of parameters for function 'DATETIMEVALUE()'. Expected 1, received " + ctx.args.length);
     const val = ctx.evaluate(ctx.args[0]!);
     if (val === null) return null;
-    if (isDate(val) && isDateOnly(val)) return markDateTime(new Date(val.getTime()));
-    if (typeof val !== 'string') throw new FormulaError('DATETIMEVALUE: argument must be a string or date');
+    if (ctx.options.flow && isDate(val) && isDateOnly(val)) return markDateTime(new Date(val.getTime()));
+    if (typeof val !== 'string') throw new FormulaError('DATETIMEVALUE: argument must be a string');
     const trimmed = val.trim();
     const match = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2}):(\d{2})$/);
     if (!match) throw new FormulaError(`DATETIMEVALUE: invalid datetime string "${val}"`);

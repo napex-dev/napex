@@ -28,6 +28,7 @@ export interface EvaluationOptions {
   treatBlanksAsZeroes?: boolean;
   now?: Date;
   localDate?: (instant: Date) => Date;
+  flow?: boolean;
   schema?: SchemaInput | SchemaMap;
 }
 

@@ -185,7 +185,7 @@ export function evaluateRaw(host: FormulaHost, src: FormulaSource, f: FieldDescr
 
   const timeZone = orgZone(host.run);
   const localDate = (instant: Date) => new Date(Math.floor((instant.getTime() + offsetAt(timeZone, instant.getTime())) / MS_PER_DAY) * MS_PER_DAY);
-  const evaluator = new Evaluator(registry, { record, globals, priorRecord, isNew: options.isNew }, { schema, localDate, now: new Date(nowMs()), treatBlanksAsZeroes: f.formulaTreatBlanksAs === 'BlankAsZero' });
+  const evaluator = new Evaluator(registry, { record, globals, priorRecord, isNew: options.isNew }, { schema, localDate, now: new Date(nowMs()), treatBlanksAsZeroes: f.formulaTreatBlanksAs === 'BlankAsZero', flow: options.flow });
   let result: FormulaValue;
   try {
     result = evaluator.evaluate(ast);

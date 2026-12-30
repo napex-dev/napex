@@ -164,8 +164,14 @@ describe('DATETIMEVALUE – additional', () => {
     expect(evaluateFormula('DATETIMEVALUE(null)', ctx)).toBe(null);
   });
 
-  it('gives midnight GMT of a date', () => {
-    expect((evaluateFormula('DATETIMEVALUE(DATE(2024, 1, 15)) + 1', ctx) as Date).toISOString()).toBe('2024-01-16T00:00:00.000Z');
+  it('gives midnight GMT of a date in a flow formula only', () => {
+    const formula = 'DATETIMEVALUE(DATE(2024, 1, 15)) + 1';
+    expect((evaluateFormula(formula, ctx, { flow: true }) as Date).toISOString()).toBe('2024-01-16T00:00:00.000Z');
+    expect(() => evaluateFormula(formula, ctx)).toThrow('argument must be a string');
+  });
+
+  it('has no VALUE of blank text in a flow formula only', () => {
+    expect([evaluateFormula('VALUE(" ")', ctx, { flow: true }), evaluateFormula('VALUE(" ")', ctx)]).toEqual([null, 0]);
   });
 });
 

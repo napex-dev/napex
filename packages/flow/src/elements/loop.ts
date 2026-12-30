@@ -16,8 +16,8 @@ function assignsWhole(b: Build, name: string): boolean {
 
 export function compileLoop(b: Build, el: FlowElement): Element {
   const named = childText(el.node, 'assignNextValueToReference');
-  if (named !== undefined && !recordVariable(b, named)) return gapElement(el.name, 'Loop with assignNextValueToReference of anything but a record variable');
-  if (named !== undefined && assignsWhole(b, named)) return gapElement(el.name, `Loop with assignNextValueToReference to ${named}, which the flow also assigns as a whole`);
+  if (named !== undefined && !recordVariable(b, named)) return gapElement(b, el.name, 'Loop with assignNextValueToReference of anything but a record variable');
+  if (named !== undefined && assignsWhole(b, named)) return gapElement(b, el.name, `Loop with assignNextValueToReference to ${named}, which the flow also assigns as a whole`);
   const variable = named === undefined ? undefined : b.slotNamed(named.toLowerCase());
   const own = b.slotOf(`$own:${el.name}`);
   const collection = compileRead(b, el.name, childText(el.node, 'collectionReference') ?? '');

@@ -13,7 +13,7 @@ describe('the in-step scheduler', () => {
     const after: Element = { name: 'After', run: () => null };
     const wait: Element = { name: 'Wait', run: (fr) => ({ batch, request: idOf(fr), then: after }) };
     const before: Element = { name: 'Before', run: () => wait };
-    const flow = { def: undefined as never, slots: 1, start: before, outcomes: [], entry: null, bindings: new Map() } satisfies CompiledFlow;
+    const flow = { def: undefined as never, slots: 1, start: before, outcomes: [], entry: null, bindings: new Map(), unbuilt: [] } satisfies CompiledFlow;
     advance([frame(1), frame(2), frame(3)], flow);
     expect(performed).toEqual([[1, 2, 3]]);
   });
@@ -23,14 +23,14 @@ describe('the in-step scheduler', () => {
     const trace: string[] = [];
     const end: Element = { name: 'End', run: (fr) => (trace.push(`end ${idOf(fr)}`), null) };
     const wait: Element = { name: 'Wait', run: (fr) => (idOf(fr) === 2 ? { batch, request: null, then: null } : { batch, request: null, then: end }) };
-    advance([frame(1), frame(2)], { def: undefined as never, slots: 1, start: wait, outcomes: [], entry: null, bindings: new Map() });
+    advance([frame(1), frame(2)], { def: undefined as never, slots: 1, start: wait, outcomes: [], entry: null, bindings: new Map(), unbuilt: [] });
     expect(trace).toEqual(['end 1']);
   });
 
   describe('a fault of a batch', () => {
     const fault = { code: 'APEX_FAILED', message: 'boom', unhandled: 'boom Error ID: 1-1 (1)' };
     const failing: Batch<null> = { perform: (entries) => void (entries.find((e) => idOf(e.frame) === 2)!.fault = fault) };
-    const flowOf = (start: Element) => ({ def: undefined as never, slots: 1, start, outcomes: [], entry: null, bindings: new Map() }) satisfies CompiledFlow;
+    const flowOf = (start: Element) => ({ def: undefined as never, slots: 1, start, outcomes: [], entry: null, bindings: new Map(), unbuilt: [] }) satisfies CompiledFlow;
 
     it('sends the interview that faulted down its fault connector with the message, and the others on', () => {
       const trace: string[] = [];

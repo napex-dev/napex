@@ -9,7 +9,7 @@ import { compileCreatedId } from './created-id.ts';
 import { compileFlowGlobal, compileLabel, compileUserRole } from './flow-global.ts';
 import { unhandledFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
-import { compileFormula, compileRelationshipRead, compileTemplate, elementNamed, getRecordsNamed, isNumberFormula, named } from './resources.ts';
+import { compileFormula, compilePriorRelationshipRead, compileRelationshipRead, compileTemplate, elementNamed, getRecordsNamed, isNumberFormula, named } from './resources.ts';
 import { copyToCollect, withCopy } from './collections.ts';
 import { UNSET_CHECKBOX, UNSET_PARENT_CHECKBOX, formulaInTemplate, heldByVariable } from './converted-text.ts';
 import { dayOf, writeField, writeSavedField } from './field-write.ts';
@@ -93,7 +93,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   const lower = head.toLowerCase();
   if (lower === '$record' || lower === '$record__prior') {
     if (deep && lower === '$record') return compileRelationshipRead(element, name);
-    if (deep) return b.gap(element, `a relationship of ${head} (${name})`);
+    if (deep) return compilePriorRelationshipRead(b, element, name);
     if (!field) return (fr) => { const o = recordOf(fr, lower); return o ? ref(o) : null; };
     const saved = readsSavedField(b, lower, name);
     return (fr) => {

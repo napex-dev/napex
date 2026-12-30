@@ -10,6 +10,7 @@ export interface Frame {
   slots: Value[];
   record: ApexObject | undefined;
   prior: ApexObject | undefined;
+  savedBeside?: readonly RecordFlowRow[];
   recordWritable: boolean;
   recordIsCopy: boolean;
   onEvent?: true;

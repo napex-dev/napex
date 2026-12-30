@@ -248,7 +248,8 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   if (lower === '$record' && field && !deep) {
     if (!RECORD_WRITING.has(b.def.start.triggerType ?? '')) return b.gap(element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
     return (fr, v, origin) => {
-      const s = sobjectOf(fr.record!)!;
+      if (!fr.record) throw flowGap(fr, element, `assignment to ${name} in a flow without a triggering record`);
+      const s = sobjectOf(fr.record)!;
       const f = findField(s.describe, field);
       if (!f) throw flowGap(fr, element, `field ${field} of ${head}`);
       writeSavedField({ frame: fr, element, origin }, s, f, v);

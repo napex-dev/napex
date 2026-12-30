@@ -45,12 +45,13 @@ export function compileTriggeringUpdate(b: Build, el: FlowElement): Element {
   return {
     name: el.name,
     run(fr) {
+      if (!fr.record) throw flowGap(fr, el.name, 'Update Records of $Record in a flow without a triggering record');
       if (met) {
         const written = tested.find((field) => fr.recordWritten?.has(field.toLowerCase()));
         if (written) throw flowGap(fr, el.name, `a filter on ${written}, a field of $Record that the flow updated before`);
         if (!met(fr)) return { batch, request: [], then: next(), ...faultPath(onFault) };
       }
-      const triggering = sobjectOf(fr.record!)!;
+      const triggering = sobjectOf(fr.record)!;
       const describe = triggering.describe;
       if (fr.recordWritable && !fr.recordIsCopy) {
         assignFields(fr, triggering);

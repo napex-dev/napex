@@ -34,6 +34,7 @@ const UNBUILT: [string, string, string][] = [
   ['a Subtract from a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Subtract</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Subtract on rows'],
   ['an Add of a text to a collection of records', element('assignments', 'Do', `<assignmentItems><assignToReference>rows</assignToReference><operator>Add</operator><value>${literal('x')}</value></assignmentItems>`), 'assignment operator Add on rows of anything but a record variable, a loop item or what Get Records found'],
   ['a value that names nothing Napex reads', assign('Do', 'v', reference('$User.Title')), 'reference to $User.Title'],
+  ['an input mode', assign('Do', 'v', `<inputConfiguratorMode>Formula</inputConfiguratorMode>${literal('x')}`), 'inputConfiguratorMode as a value'],
   ['a kind of value', assign('Do', 'v', '<apexValue>x</apexValue>'), 'apexValue as a value'],
   ['a condition operator', condition('v', 'WasSet'), 'condition WasSet'],
   ['a global variable', condition('$Flow.InterviewGuid', 'EqualTo'), '$Flow.InterviewGuid'],
@@ -60,6 +61,11 @@ describe('the steps of a flow that are not built', () => {
     const def = flow('F', recordStart('Do', 'RecordAfterSave', `<filters><field>Name</field><operator>WasSet</operator><value>${literal('x')}</value></filters>`) + assign('Do', 'v', literal('x')) + variable('v'));
     expect(listed(def)).toEqual([{ step: 'entry conditions', reason: 'condition 1, operator WasSet' }]);
     expect(() => fakeFlows([def]).save([record(widget)])).toThrow('flow F, its entry conditions: condition 1, operator WasSet');
+  });
+
+  it('lists an assignment to $Record in a flow a platform event starts, which cannot write it', () => {
+    const def = flow('F', `${startAt('Do', '<object>Widget__c</object><triggerType>PlatformEvent</triggerType>')}${assign('Do', '$Record.Tag__c', literal('x'))}`);
+    expect(listed(def)).toEqual([{ step: 'Do', reason: 'assignment to $Record.Tag__c in a flow that runs for a delete or a platform event' }]);
   });
 
   it('lists an entry formula that reads a global a formula is not given', () => {

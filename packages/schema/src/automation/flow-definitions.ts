@@ -72,7 +72,16 @@ function deepFreeze<T extends object>(o: T): T {
   return o;
 }
 
-export function parseFlowDefinition(xml: XmlNode, name: string): FlowDefinition {
+const INPUT_MODE = 'inputConfiguratorMode';
+const MODES_READ_AS_THE_VALUE = new Set(['Custom', 'Resource']);
+
+function withInputModesRead(node: XmlNode): XmlNode {
+  const modes = node.children.filter((c) => c.name === INPUT_MODE && !MODES_READ_AS_THE_VALUE.has(c.text.trim()));
+  return { ...node, children: [...modes, ...node.children.filter((c) => c.name !== INPUT_MODE).map(withInputModesRead)] };
+}
+
+export function parseFlowDefinition(written: XmlNode, name: string): FlowDefinition {
+  const xml = withInputModesRead(written);
   const start = xml.children.find((c) => c.name === 'start');
   const order = childText(xml, 'triggerOrder') ?? (start && childText(start, 'flowTriggerOrder'));
   const elements = new Map<string, FlowElement>();

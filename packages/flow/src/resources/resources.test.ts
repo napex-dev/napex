@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { string, type FlowFormula } from '@napex/apex-model';
-import { assign, fakeFlows, flow, read as fieldOf, record, recordStart, reference, sobjectNamed, startAt, to, variable } from '../running/fake-flow-host.ts';
+import { assign, fakeFlows, flow, literal, read as fieldOf, record, recordStart, reference, sobjectNamed, startAt, to, variable } from '../running/fake-flow-host.ts';
 
 const owned = sobjectNamed('Owned__c', [], { fields: [{ name: 'Id', type: 'id' }, { name: 'OwnerId', type: 'reference', referenceTo: ['Group', 'User'], relationshipName: 'Owner' }] });
 const user = sobjectNamed('User');
@@ -51,5 +51,21 @@ describe('a parent field of $Record__Prior', () => {
     const run = (phase: 'before' | 'after') => fakeFlows([flow('Reads', recordStart('Put', 'RecordAfterSave') + assign('Put', 'vOut', reference('$Record__Prior.Boss__r.Tag__c')) + variable('vOut'))], { evaluateFormula: (f) => string(f.expression.includes('.Id') ? 'w2' : 'old') }, [row]).save([], { object: row, event: 'update', phase, rows: rows() });
     expect(() => run('after')).toThrow('after a save that saves that parent too');
     expect(run('before')).toEqual([]);
+  });
+});
+
+describe('a value with an input mode beside it', () => {
+  const runs = (value: string) => fakeFlows([flow('Reads', startAt('Read') + assign('Read', 'vOut', value) + variable('vIn', 'String', 'input') + variable('vOut', 'String', 'output'))]).invoke({ vIn: string('given') });
+  const mode = (name: string) => `<inputConfiguratorMode>${name}</inputConfiguratorMode>`;
+
+  it('is read as without it, in front of the value or behind it', () => {
+    expect(runs(mode('Custom') + literal('made'))).toEqual({ vOut: 'made' });
+    expect(runs(mode('Resource') + reference('vIn'))).toEqual({ vOut: 'given' });
+    expect(runs(reference('vIn') + mode('Resource'))).toEqual({ vOut: 'given' });
+  });
+
+  it('stops for a mode no recording covers, wherever it stands', () => {
+    expect(() => runs(mode('Formula') + reference('vIn'))).toThrow('inputConfiguratorMode as a value');
+    expect(() => runs(reference('vIn') + mode('Formula'))).toThrow('inputConfiguratorMode as a value');
   });
 });

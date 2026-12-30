@@ -165,6 +165,12 @@ describe('a check is a function of the row and the schema', () => {
     expect(fieldErrors(orgOf([d, box]), row)?.code).toBe('MALFORMED_ID');
   });
 
+  it('lookups: an empty text, which only a flow that creates the record is recorded to save', () => {
+    const d = schemaOf('Item__c', 'a05', [field('Box__c', 'reference', { referenceTo: ['Box__c'] })]);
+    const row = sobjectOf(rowOf(d, { Box__c: '' }))!;
+    expect(() => fieldErrors(orgOf([d, box]), row)).toThrow("lookup Box__c set to '', which is no 18-character Id");
+  });
+
   it('restricted deletes: a case that names the record', () => {
     const parent = schemaOf('Account', '001', [field('Name', 'string')], { childRelationships: [{ childSObject: 'Case', field: 'AccountId', restrictedDelete: true }] });
     const child = schemaOf('Case', '500', [field('AccountId', 'reference'), field('CaseNumber', 'string')]);

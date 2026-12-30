@@ -1,0 +1,223 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[10] - lit10:sw lit10:ew litzero:ew def10:sw def10:ew defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[10.0] - lit10:sw litzero:ew def10:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1E+1] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1E1] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[100] - lit10:sw lit100:sw lit100:ew litzero:ew def10:sw def100:sw def100:ew defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[100.0] - lit10:sw lit100:sw litzero:ew def10:sw def100:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1E+2] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1E2] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1000000] - lit10:sw lit100:sw lit1e6:sw lit1e6:ew litzero:ew def10:sw def100:sw def1e6:sw def1e6:ew defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1000000.0] - lit10:sw lit100:sw lit1e6:sw litzero:ew def10:sw def100:sw def1e6:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E+6] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E6] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1E+6] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[10000000] - lit10:sw lit100:sw lit1e6:sw litzero:ew def10:sw def100:sw def1e6:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[10000000.0] - lit10:sw lit100:sw lit1e6:sw litzero:ew def10:sw def100:sw def1e6:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E+7] - lit1e7:sw lit1e7:ew def1e7:sw def1e7:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1E+7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[12345678] - lit12345678:sw lit12345678:ew def12345678:sw def12345678:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[12345678.0] - lit12345678:sw litzero:ew def12345678:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.2345678E+7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.2345678E7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[-5] - litneg5:sw litneg5:ew defneg5:sw defneg5:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[-5.0] - litneg5:sw litzero:ew defneg5:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[0] - litzero:sw litzero:ew defzero:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[0.0] - litzero:sw litzero:ew defzero:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[0.5] - litzero:sw lithalf:sw lithalf:ew defzero:sw defhalf:sw defhalf:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[0.50] - litzero:sw litzero:ew lithalf:sw defzero:sw defzero:ew defhalf:sw"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[.5] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[12000000] - litzero:ew defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.2E+7] - lit12e6:sw lit12e6:ew def12e6:sw def12e6:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.2E7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[100000000] - lit10:sw lit100:sw lit1e6:sw litzero:ew def10:sw def100:sw def1e6:sw defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E+8] - lit1e8:sw lit1e8:ew def1e8:sw def1e8:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E8] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[-10000000] - litzero:ew defzero:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[-1.0E+7] - lit1e7:ew litneg1e7:sw litneg1e7:ew def1e7:ew defneg1e7:sw defneg1e7:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[-1.0E7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[10000000.5] - lit10:sw lit100:sw lit1e6:sw lithalf:ew lit1e7half:sw lit1e7half:ew def10:sw def100:sw def1e6:sw defhalf:ew def1e7half:sw def1e7half:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.00000005E+7] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[0.001] - litzero:sw litmilli:sw litmilli:ew defzero:sw defmilli:sw defmilli:ew"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[.001] -"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "[1.0E-3] -"
+    }
+  ],
+  "exception": null
+}

@@ -152,6 +152,36 @@
       "line": 18,
       "level": "DEBUG",
       "message": "10000000 [1E+7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [10000000.0] - passed:sw asgpassed:sw"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [10000000.0] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_num sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [1E7] -"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [1E7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "10000000 [1.0E+7] - defbig:sw defbig:ew"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "10000000 [1.0E+7] subget - sw_one subdef - sw_one sublit - sw_one subpassed - sw_one"
     }
   ],
   "exception": null

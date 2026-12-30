@@ -5,7 +5,7 @@ Map<Decimal, List<String>> lefts = new Map<Decimal, List<String>>{
     5 => new List<String>{ '5', '5.0', '5.00' },
     0 => new List<String>{ '0', '0.0', '0.00' },
     100 => new List<String>{ '100', '100.00', '1E+2' },
-    10000000 => new List<String>{ '10000000', '10000000.00', '1.0E7', '1E+7' }
+    10000000 => new List<String>{ '10000000', '10000000.00', '1.0E7', '1E+7', '10000000.0', '1E7', '1.0E+7' }
 };
 for (Decimal value : lefts.keySet()) {
     Sb_Cond__c row = new Sb_Cond__c(Name = 'src', Num__c = value);

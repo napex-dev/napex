@@ -4,7 +4,7 @@ import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { findField, getField, newSObject, setField, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
 import type { Batch, Build, Element, Entry, Frame } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
-import { queryFault } from '../../running/fault.ts';
+import { faultPath, queryFault } from '../../running/fault.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
 import { compileFilters, conditionOf, filterLogicOf, refusedQuery } from './record-filter.ts';
@@ -16,15 +16,17 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const logic = filterLogicOf(el);
   const filters = compileFilters(b, el);
   const join = joinOf(logic, filters.length);
-  const unbuilt = ['faultConnector', 'inputReference'].find((tag) => hasChild(el.node, tag)) ?? (join ? undefined : `filter logic ${logic}`) ?? (hasChild(el.node, 'inputAssignments') ? undefined : 'no inputAssignments');
+  const unbuilt = (hasChild(el.node, 'inputReference') ? 'inputReference' : undefined) ?? (join ? undefined : `filter logic ${logic}`) ?? (hasChild(el.node, 'inputAssignments') ? undefined : 'no inputAssignments');
   const assignFields = compileAssignedFields(b, el);
   const next = b.link(el.node);
-  const save = dmlBatch(el.name, 'update', undefined);
+  const save = dmlBatch('update');
+  const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const batch: Batch<Asked> = queryBatch(el.name, (found) => {
-    const matched: Entry<ApexObject[]>[] = found.map(({ frame, rows }) => ({ frame, request: rows.map((match) => updateOf(frame, match, assignFields)) }));
-    const updating = matched.filter((e) => e.request.length);
-    if (updating.length) save.perform(updating);
-  });
+    const matched = found.map(({ frame, rows, entry }) => ({ asked: entry, saving: { frame, request: rows.map((match) => updateOf(frame, match, assignFields)) } as Entry<ApexObject[]> })).filter((m) => m.saving.request.length);
+    if (!matched.length) return;
+    save.perform(matched.map((m) => m.saving));
+    for (const { asked, saving } of matched) asked.fault = saving.fault;
+  }, !!onFault);
   if (unbuilt) return gapElement(b, el.name, `Update Records with filters and ${unbuilt}`);
   return {
     name: el.name,
@@ -34,10 +36,10 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
       const condition = conditionOf(fr, el.name, describe, filters, join!);
       if ('refusal' in condition) {
         const refused = refusedQuery(fr, el.name, condition.refusal, { doing: 'update records', object: describe.name, selected: () => [], tail: () => ({ text: 'LIMIT 10001', ends: true }) });
-        return { batch, request: { fault: queryFault(fr, el.name, refused) }, then: next() };
+        return { batch, request: { fault: queryFault(fr, el.name, refused) }, then: next(), ...faultPath(onFault) };
       }
       const query: Query = { from: describe.name, select: [{ kind: 'field', path: ['Id'] }], ...(condition.where && { where: condition.where }), orderBy: [] };
-      return { batch, request: { query, ...(condition.doubt && { doubt: condition.doubt }) }, then: next() };
+      return { batch, request: { query, ...(condition.doubt && { doubt: condition.doubt }) }, then: next(), ...faultPath(onFault) };
     },
   };
 }

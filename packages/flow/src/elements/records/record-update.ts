@@ -12,5 +12,5 @@ export function compileRecordUpdate(b: Build, el: FlowElement): Element {
   if (hasChild(el.node, 'filters')) return compileFilteredUpdate(b, el);
   if (input?.toLowerCase() === '$record') return compileTriggeringUpdate(b, el);
   if (input?.toLowerCase().startsWith('$record.')) return compileRelatedUpdate(b, el);
-  return compileVariableDml(b, el, { statement: 'update', label: 'Update Records', unbuilt: ['inputAssignments', 'faultConnector'] });
+  return compileVariableDml(b, el, { statement: 'update', label: 'Update Records', unbuilt: ['inputAssignments'] });
 }

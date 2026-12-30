@@ -58,7 +58,10 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
   const host: FlowHost = {
     loc: undefined as never,
     census: undefined,
-    save: (statement, rows) => void saved.push({ statement, rows }),
+    save: (statement, rows) => {
+      saved.push({ statement, rows });
+      return [];
+    },
     queryMany: (queries) => {
       queried.push([...queries]);
       return queries.map(() => []);
@@ -70,6 +73,7 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     timeZone: () => 'GMT',
     userLocale: () => ({ locale: 'en_US', language: 'en_US' }),
     companyCurrency: () => 'USD',
+    userId: () => null,
     userRoleField: () => null,
     sobject: (name) => objects.find((d) => d.name.toLowerCase() === name.toLowerCase()),
     sobjectByKeyPrefix: (prefix) => objects.find((d) => d.keyPrefix === prefix),
@@ -86,6 +90,7 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
     warn: (message) => void warnings.push(message),
     runningTest: () => false,
     countDml: () => {},
+    countDmlRows: () => {},
     ...stated,
   };
   const runner = new FlowRunner(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), () => host);

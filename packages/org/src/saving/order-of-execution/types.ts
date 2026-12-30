@@ -103,7 +103,6 @@ export interface Attempt extends SaveCall {
   refused: Set<number>;
   sameCall: Set<string>;
   checked?: AttemptRow[];
-  stop: boolean;
   abandoned?: true;
   saveParents: (changes: ChildChange[]) => Map<number, RowError[]>;
   priorFields?: ReadonlyMap<string, StoredRecord['fields']>;

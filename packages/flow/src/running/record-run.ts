@@ -28,7 +28,7 @@ export function runRecordFlows(flows: Flows, host: FlowHost, run: RecordFlowRun)
       if (flow.entry && !flow.entry.admits(host, run.object, row)) return;
       const copy = run.phase === 'after' && run.event !== 'delete';
       const record = copy ? withCopy(row.record) : row.record;
-      rowOf.set(newFrame(host, flow, { record, prior: row.prior, recordWritable: run.phase === 'before' || copy, recordIsCopy: copy }), i);
+      rowOf.set(newFrame(host, flow, { record, prior: row.prior, recordWritable: run.phase === 'before' || copy, recordIsCopy: copy, ...(run.phase === 'after' && { savedBeside: run.rows }) }), i);
     });
     if (!rowOf.size) continue;
     if (run.writesOneTwice && repeatsOne(run, [...rowOf.values()])) throw new NotImplementedError(`flow ${def.name}: a statement that writes one record twice`, host.loc);

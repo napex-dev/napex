@@ -4,6 +4,10 @@
     <description>Access to the conformance objects, except Sb_Parent__c.Hidden__c.</description>
     <objectPermissions>
         <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords><object>Sb_FiltType__c</object><viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords><object>Sb_Parent__c</object><viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -115,6 +119,18 @@
         <modifyAllRecords>false</modifyAllRecords><object>Sb_OppKid__c</object><viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <customPermissions><enabled>true</enabled><name>Sb_Perm</name></customPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Pick__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Multi__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Area__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Long__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Email__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Phone__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Url__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Money__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Day__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Moment__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Flag__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Sb_FiltType__c.Link__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Ref__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Plain__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Sb_Auto__c.Dated__c</field><readable>true</readable></fieldPermissions>

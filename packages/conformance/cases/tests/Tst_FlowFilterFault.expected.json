@@ -1,0 +1,91 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "containsId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id LIKE '%abc%')))  ORDER BY Name\n                               ^\nERROR at Row:1:Column:73\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.containsId: line 24, column 1"
+    },
+    {
+      "name": "containsIdNull",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id LIKE '%%')))  ORDER BY Name ASC\n                               ^\nERROR at Row:1:Column:73\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.containsIdNull: line 27, column 1"
+    },
+    {
+      "name": "containsLookup",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE ((( NOT (Name = NULL )) AND (Link__c LIKE '%001%')))  ORDER BY\n                                   ^\nERROR at Row:1:Column:81\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.containsLookup: line 42, column 1"
+    },
+    {
+      "name": "endsId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id LIKE '%abc')))  ORDER BY Name\n                               ^\nERROR at Row:1:Column:73\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.endsId: line 33, column 1"
+    },
+    {
+      "name": "inIdNotId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id IN ('abc'))))  ORDER BY Name\n                               ^\nERROR at Row:1:Column:73\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.inIdNotId: line 18, column 1"
+    },
+    {
+      "name": "inLookupNotId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE ((( NOT (Name = NULL )) AND (Link__c IN ('abc'))))  ORDER BY\n                                   ^\nERROR at Row:1:Column:81\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.inLookupNotId: line 39, column 1"
+    },
+    {
+      "name": "notInIdNotId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id NOT IN ('abc'))))  ORDER BY Name\n                               ^\nERROR at Row:1:Column:73\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.notInIdNotId: line 21, column 1"
+    },
+    {
+      "name": "recordTriggeredContains",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.",
+      "stackTrace": "Class.Tst_FlowFilterFault.recordTriggeredContains: line 57, column 1"
+    },
+    {
+      "name": "recordTriggeredContainsCaught",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id LIKE '%abc%'))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.",
+      "stackTrace": "Class.Tst_FlowFilterFault.recordTriggeredContainsCaught: line 61, column 1"
+    },
+    {
+      "name": "recordTriggeredIn",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: CANNOT_EXECUTE_FLOW_TRIGGER | We can't save this record because the “Sb Filter Rt” process failed. Give your Salesforce admin these details. <b>An unhandled fault has occurred in this flow</b><br>An unhandled fault has occurred while processing the flow.  Please contact your system administrator for more information.",
+      "stackTrace": "Class.Tst_FlowFilterFault.recordTriggeredIn: line 49, column 1"
+    },
+    {
+      "name": "recordTriggeredInCaught",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: This error occurred when the flow tried to look up records: \nId FROM Sb_FiltType__c WHERE ((Id IN ('abc')))  LIMIT 1\n                               ^\nERROR at Row:1:Column:39\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide</a>.",
+      "stackTrace": "Class.Tst_FlowFilterFault.recordTriggeredInCaught: line 53, column 1"
+    },
+    {
+      "name": "startsId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id LIKE '001%')))  ORDER BY Name\n                               ^\nERROR at Row:1:Column:73\ninvalid operator on id field. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.startsId: line 30, column 1"
+    },
+    {
+      "name": "uncaughtInIdNotId",
+      "outcome": "Fail",
+      "message": "System.FlowException: This error occurred when the flow tried to look up records: \nWHERE (((Mode__c = 'fop') AND (Id IN ('abc'))))  ORDER BY Name\n                               ^\nERROR at Row:1:Column:73\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "(System Code)\nClass.Tst_FlowFilterFault.start: line 5, column 1\nClass.Tst_FlowFilterFault.uncaughtInIdNotId: line 45, column 1"
+    },
+    {
+      "name": "updateInIdNotId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: System.FlowException | This error occurred when the flow tried to update records: \nWHERE (((Mode__c = 'fop') AND (Id IN ('abc'))))  LIMIT 10001\n                               ^\nERROR at Row:1:Column:67\ninvalid ID field: abc. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .",
+      "stackTrace": "Class.Tst_FlowFilterFault.report: line 15, column 1\nClass.Tst_FlowFilterFault.updateInIdNotId: line 36, column 1"
+    }
+  ]
+}

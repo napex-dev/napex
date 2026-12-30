@@ -44,6 +44,98 @@
     "Trim_St_sub_lead/run": "gap",
     "Trim_St_sub_trail/run": "gap",
     "Trim_St_sub_blank/run": "gap",
+    "R_Neg_CurCur/run": "differs",
+    "R_Neg_CurWide/run": "differs",
+    "R_Neg_CurNum/run": "differs",
+    "R_Neg_NumCur/run": "differs",
+    "R_Neg_NumNum/run": "differs",
+    "R_Neg_CurZero/run": "differs",
+    "R_Neg_Default/run": "gap",
+    "R_Half_en_US_fr/pm": "gap",
+    "R_Half_en_US_es/am": "gap",
+    "R_Half_en_US_da/am": "gap",
+    "R_Half_en_US_da/pm": "gap",
+    "R_Half_en_US_de/pm": "gap",
+    "R_Half_en_US_ja/am": "gap",
+    "R_Half_en_US_ja/pm": "gap",
+    "R_Half_en_US_it/am": "gap",
+    "R_Half_en_US_it/pm": "gap",
+    "R_Half_en_US_pt_BR/am": "gap",
+    "R_Half_en_US_pt_BR/pm": "gap",
+    "R_Half_en_US_es_MX/am": "gap",
+    "R_Half_en_US_es_MX/pm": "gap",
+    "R_Half_en_US_sv/am": "gap",
+    "R_Half_en_US_sv/pm": "gap",
+    "R_Half_en_CA_es/am": "gap",
+    "R_Half_en_CA_es/pm": "gap",
+    "R_Half_en_CA_da/am": "gap",
+    "R_Half_en_CA_da/pm": "gap",
+    "R_Half_en_IN_fr/am": "gap",
+    "R_Half_en_IN_fr/pm": "gap",
+    "R_Half_en_IN_es/am": "gap",
+    "R_Half_en_IN_es/pm": "gap",
+    "R_LitBefore_Email_num/run": "gap",
+    "R_LitBefore_Email_yes/run": "gap",
+    "R_LitBefore_Email_day/run": "gap",
+    "R_Lookup_Create_num/run": "gap",
+    "R_Lookup_Before_num/run": "gap",
+    "R_Lookup_Create_yes/run": "gap",
+    "R_Lookup_Before_yes/run": "gap",
+    "R_Lookup_Create_day/run": "gap",
+    "R_Lookup_Before_day/run": "gap",
+    "R_Up_CtPhone/nulled": "differs",
+    "R_Up_CtPhone/queriedOther": "gap",
+    "R_Up_CtPhone/noKey": "gap",
+    "R_Up_CtPhone/nullParent": "differs",
+    "R_Up_CtPhone/nullKey": "differs",
+    "R_Up_CtPhone/noSuch": "differs",
+    "R_Up_CtCity/nulled": "differs",
+    "R_Up_CtCity/queriedOther": "gap",
+    "R_Up_CtCity/noKey": "gap",
+    "R_Up_CtCity/nullParent": "differs",
+    "R_Up_CtCity/nullKey": "differs",
+    "R_Up_CtCity/noSuch": "differs",
+    "R_UpCustom/noSuch": "differs",
+    "R_El_Formula/unsaved": "gap",
+    "R_El_Formula/saved": "gap",
+    "R_El_Filter/saved": "differs",
+    "R_El_Create/saved": "differs",
+    "R_Sub_Var_Date/nothing": "differs",
+    "R_Sub_Var_DateTime/nothing": "differs",
+    "R_Sub_Var_Boolean/nothing": "differs",
+    "R_Sub_Var_Currency/nothing": "differs",
+    "R_Sub_Field_Activity/fresh": "differs",
+    "R_Sub_Field_Reminder/fresh": "differs",
+    "R_Sub_Field_DoNotCal/fresh": "differs",
+    "R_Sub_Field_Budgeted/fresh": "differs",
+    "R_Sub_Field_At/fresh": "differs",
+    "R_Sub_Field_Rating/fresh": "differs",
+    "R_Sub_Field_IsActive/fresh": "differs",
+    "R_Sub_Lit_day/run": "gap",
+    "R_Sub_LitMoment/run": "gap",
+    "R_Entry_and/both": "gap",
+    "R_Entry_and/firstOnly": "gap",
+    "R_Entry_andFirst/gate": "gap",
+    "R_Entry_andFirst/other": "gap",
+    "R_Entry_or/secondOnly": "gap",
+    "R_Entry_or/neither": "gap",
+    "R_Entry_orFirst/both": "gap",
+    "R_Entry_orFirst/firstOnly": "gap",
+    "R_Entry_orFirst/secondOnly": "gap",
+    "R_Entry_orFirst/neither": "gap",
+    "R_Entry_cAnd/both": "gap",
+    "R_Entry_cAnd/firstOnly": "gap",
+    "R_Entry_cOr/secondOnly": "gap",
+    "R_Entry_cOr/neither": "gap",
+    "R_Entry_cNested/firstOnly": "gap",
+    "R_Entry_cGroup/both": "gap",
+    "R_Entry_cGroup/firstOnly": "gap",
+    "R_Entry_cGroup/secondOnly": "gap",
+    "R_Entry_cNot/both": "gap",
+    "R_Entry_cNot/firstOnly": "gap",
+    "R_Entry_cReverse/both": "gap",
+    "R_Entry_cReverse/firstOnly": "gap",
+    "R_Entry_cSkip/secondOnly": "gap",
     "MomentText/r11": "gap"
   },
   "answers": {
@@ -8041,6 +8133,1541 @@
       "key": "5ec4088fb39c105d",
       "asked": "2026-12-30T18:23:49.313Z",
       "said": "vOut = [   ]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurCur/run": {
+      "key": "a8d377142cd20ee6",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"$0.00\"}\nvOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurFine/run": {
+      "key": "ba91eb0cffe71e20",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"-$0.00\"}\nvOut = -$0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurWide/run": {
+      "key": "91a9c5d1ec8abd17",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"$0.0000\"}\nvOut = $0.0000\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurNum/run": {
+      "key": "e0a08faf209745d2",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"0.00\"}\nvOut = 0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_NumCur/run": {
+      "key": "f7e0bddf7d1c4cba",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"$0.00\"}\nvOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_NumNum/run": {
+      "key": "80a4d5c3ec40e4f5",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"0.0\"}\nvOut = 0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurZero/run": {
+      "key": "252a23ebb67f1b30",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"$0\"}\nvOut = $0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurKept/run": {
+      "key": "9a2bc5ce640b3c5d",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"-$0.01\"}\nvOut = -$0.01\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_CurProduct/run": {
+      "key": "aaad4848ad38e58a",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vRow = {\"Description\":\"$0.00\"}\nvOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_Direct/run": {
+      "key": "1400d55bd9b9d4c3",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_Default/run": {
+      "key": "d82042eb4e1755df",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Neg_Sum/run": {
+      "key": "634765c799c7b0dc",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $0.00\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num1/r0": {
+      "key": "967b7c969dacb4a3",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -55,555.6\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num1/r1": {
+      "key": "ead321a38c558db9",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 0.1\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num1/r2": {
+      "key": "fa8f601f68d41f1a",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 1,001.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num1/r3": {
+      "key": "63bd7fc3c7da3cd8",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -0.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num1/r4": {
+      "key": "68aff76cecfd9c6b",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 808.0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num5/r0": {
+      "key": "88b853c132009a4d",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -55,555.55555\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num5/r1": {
+      "key": "db29781537d16e9e",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 0.12500\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num5/r2": {
+      "key": "88b78bcf5dfc2ebb",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 1,000.99950\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num5/r3": {
+      "key": "0874f8b8397addc8",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -0.00005\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Num5/r4": {
+      "key": "abee58a6b8ce54c7",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 808.00000\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur5/r0": {
+      "key": "fee1d1489c4d6eab",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -$55,555.55555\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur5/r1": {
+      "key": "9ca5b1b3afb055e8",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $0.12500\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur5/r2": {
+      "key": "256f4c2d16f430e5",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $1,000.99950\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur5/r3": {
+      "key": "14e264a1329cb5d6",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -$0.00005\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur5/r4": {
+      "key": "207e99468043f582",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $808.00000\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur0/r0": {
+      "key": "4a2b6be88f248b5c",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -$55,556\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur0/r1": {
+      "key": "02484dfb6a69b1c9",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur0/r2": {
+      "key": "6144c4dcbe85895e",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $1,001\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur0/r3": {
+      "key": "650dba1390927635",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = -$0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Num_Cur0/r4": {
+      "key": "92f4585ef3f1f83e",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = $808\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Budge/r0": {
+      "key": "5f650751f7647cf2",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [555.556]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Budge/r1": {
+      "key": "d254c3c304d49a15",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [-0.002]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Budge/r2": {
+      "key": "958162da8f86b827",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [120,000]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Quant/r0": {
+      "key": "8bc4884c2ef18c7f",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [3.5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Quant/r1": {
+      "key": "236c1c552825ffa7",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [-8.002]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Ratio/r0": {
+      "key": "064e85026af2a0e1",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [12.5]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Ratio/r1": {
+      "key": "fc2f776c93b16ef3",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [0]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Money/r0": {
+      "key": "0e050d40c8a9d651",
+      "asked": "2026-12-30T18:46:11.901Z",
+      "said": "vOut = [-4,000.004]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumField_Contr/r0": {
+      "key": "7311a94ddadbb26e",
+      "asked": "2026-12-30T18:46:15.756Z",
+      "said": "vOut = [1,200]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumLit_odd/run": {
+      "key": "3371bc8aaeabce41",
+      "asked": "2026-12-30T18:46:15.756Z",
+      "said": "vRow = {\"Description\":\"5,555.556\"}\nvOut = 5,555.556\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumLit_even/run": {
+      "key": "ede859492e6287eb",
+      "asked": "2026-12-30T18:46:15.756Z",
+      "said": "vRow = {\"Description\":\"-5,555.556\"}\nvOut = -5,555.556\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_NumLit_tiny/run": {
+      "key": "e871b5ce574d64d8",
+      "asked": "2026-12-30T18:46:15.756Z",
+      "said": "vRow = {\"Description\":\"-0\"}\nvOut = -0\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_fr/am": {
+      "key": "d2d62801ccf9d9e9",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_fr/pm": {
+      "key": "dada632dc9478dbe",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_es/am": {
+      "key": "1f56177e0bd7d946",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 3:07 a. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_es/pm": {
+      "key": "9a2aa2f37770a5f5",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 4:07 p. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_da/am": {
+      "key": "c7fc36fd762ed216",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_da/pm": {
+      "key": "005bb4100fe05bc2",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_de/am": {
+      "key": "cb19f84e9fcd252d",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_de/pm": {
+      "key": "bb97d358fca82dfa",
+      "asked": "2026-12-30T18:54:21.580Z",
+      "said": "vOut = 8/14/2030, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_ja/am": {
+      "key": "652a808eefce2b3f",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 3:07 午前\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_ja/pm": {
+      "key": "572f7e8d9e19afc9",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 4:07 午後\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_it/am": {
+      "key": "ec4d17b9a21d998d",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_it/pm": {
+      "key": "56909a161026ae66",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_pt_BR/am": {
+      "key": "f52472a6f0a8a1b2",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_pt_BR/pm": {
+      "key": "25de7bfd13748e4c",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_es_MX/am": {
+      "key": "eca9b637d541a8d1",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 3:07 a. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_es_MX/pm": {
+      "key": "041696bbfd2791e4",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 4:07 p. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_sv/am": {
+      "key": "f4dfe07a6af87cfa",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 3:07 fm\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_US_sv/pm": {
+      "key": "eaac215401939c67",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 8/14/2030, 4:07 em\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_CA_es/am": {
+      "key": "be1611ba55b80382",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 2030-08-14, 3:07 a. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_CA_es/pm": {
+      "key": "cc8c77d9bec0b300",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 2030-08-14, 4:07 p. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_CA_da/am": {
+      "key": "ba352f9cbd89d25b",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 2030-08-14, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_CA_da/pm": {
+      "key": "5cc6e56008751145",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 2030-08-14, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_IN_fr/am": {
+      "key": "72e5625baf591f65",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 14/08/2030, 3:07 AM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_IN_fr/pm": {
+      "key": "ced963bb7bd49497",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 14/08/2030, 4:07 PM\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_IN_es/am": {
+      "key": "f5d1406ab7aa886f",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 14/08/2030, 3:07 a. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_IN_es/pm": {
+      "key": "982dfe024db558b1",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "vOut = 14/08/2030, 4:07 p. m.\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Half_en_CA_en_GB/am": {
+      "key": "e7ccd8906a8b62b0",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey] [INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST (LanguageLocaleKey)]"
+    },
+    "R_Half_en_CA_en_GB/pm": {
+      "key": "aad1a5d7cba84145",
+      "asked": "2026-12-30T18:54:29.971Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey] [INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST (LanguageLocaleKey)]"
+    },
+    "R_Half_en_IN_en_GB/am": {
+      "key": "a21a78e0faa86632",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey] [INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST (LanguageLocaleKey)]"
+    },
+    "R_Half_en_IN_en_GB/pm": {
+      "key": "49cb05a28824b9a5",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey] [INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST (LanguageLocaleKey)]"
+    },
+    "R_Half_en_US_en_GB/am": {
+      "key": "4c732b858da9df29",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey] [INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST (LanguageLocaleKey)]"
+    },
+    "R_Half_en_US_en_GB/pm": {
+      "key": "cd3754441f1dd995",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST, Language: bad value for restricted picklist field: en_GB: [LanguageLocaleKey] [INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST (LanguageLocaleKey)]"
+    },
+    "R_Month/en_GB_fr": {
+      "key": "850cb83dc7007f4b",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = 5 août 2030\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Month/de_DE_da": {
+      "key": "57d8762ccf8f8b94",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = 5. marts 2030\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Month/en_CA_de": {
+      "key": "a1cf17d7c4a01d72",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = Dezember 5, 2030\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Month/da_DK_de": {
+      "key": "074cec848e77958a",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = 5. Januar 2030\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Month/fr_FR_en_US": {
+      "key": "3cea28d694820043",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = 5 February 2030\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Time_str/given": {
+      "key": "764960f64360e700",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "threw System.FlowException: Value of class com.force.swag.soap.Time is not a ValueType: STRING\nvOut = was\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Time_str/nothing": {
+      "key": "4c37e0093927d9e0",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = null\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Time_add/given": {
+      "key": "ac41d54f236d94b7",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "threw System.FlowException: Value of class com.force.swag.soap.Time is not a ValueType: STRING\nvOut = was\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Time_add/nothing": {
+      "key": "1782b2365a57e71e",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = was\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Time_desc/given": {
+      "key": "2ba8dec8258d9008",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "threw System.FlowException: Value of class com.force.swag.soap.Time is not a ValueType: STRING\nvOut = was\nvRow = {}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Time_desc/nothing": {
+      "key": "4aac272692faae1f",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = was\nvRow = {\"Description\":null}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_DoNotCal/fresh": {
+      "key": "26aa6236fb1d2530",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_DoNotCal/given": {
+      "key": "c9437cbba0e3d95b",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = false\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_DoNotCal/nulled": {
+      "key": "1fce539429eb0c04",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UnsetAdd_DoNotCal/fresh": {
+      "key": "69fab5e6bc422e2d",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_Yes/fresh": {
+      "key": "efb8109b67d8bc41",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_Yes/given": {
+      "key": "92bec7033f4b1cfa",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = false\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_Yes/nulled": {
+      "key": "8b8fe3b91064e0c2",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UnsetAdd_Yes/fresh": {
+      "key": "1b634ea1ee9b277e",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_HasOpted/fresh": {
+      "key": "4e0abb9dc72bce3b",
+      "asked": "2026-12-30T18:46:19.993Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_HasOpted/given": {
+      "key": "bf6e3c3f64cfdde4",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = false\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_HasOpted/nulled": {
+      "key": "d1d7d95767fa3921",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UnsetAdd_HasOpted/fresh": {
+      "key": "a1aac8efcb3d697f",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_IsActive/fresh": {
+      "key": "fa60a141295115a2",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_IsActive/given": {
+      "key": "e2cf5ce4518b8fb6",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = false\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_IsActive/nulled": {
+      "key": "0973912f0110a731",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UnsetAdd_IsActive/fresh": {
+      "key": "e12092940bc54e66",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_IsEscala/fresh": {
+      "key": "6d1b3b098ba05f0c",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_IsEscala/given": {
+      "key": "65bba3f2ab2dc10e",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = false\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Unset_IsEscala/nulled": {
+      "key": "0db6eaa83b2b3621",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = null\nvNull = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UnsetAdd_IsEscala/fresh": {
+      "key": "a36cc88e8f39b4bf",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Trim_Picklist/inner": {
+      "key": "5e0f8a716eae66f6",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = [a  b]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Trim_Picklist/spaces": {
+      "key": "5e19a60b35bcc98e",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Trim_Picklist/wide": {
+      "key": "6875af1b908ee385",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = [ x ]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Trim_Multipicklist/inner": {
+      "key": "41cfff7a87744442",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = [a  b]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Trim_Multipicklist/spaces": {
+      "key": "ebf1e3b5219178d7",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Trim_Multipicklist/wide": {
+      "key": "4ec52eb5e67af650",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vOut = [ x ]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Int_Contra/r0": {
+      "key": "df5a7e64545ba6bd",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"ContractTerm\":5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Int_Contra/r1": {
+      "key": "7013883b8f1eab8e",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"ContractTerm\":-5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Int_Contra/r2": {
+      "key": "5177645c402ad1cf",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"ContractTerm\":-12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Int_Number/r0": {
+      "key": "37aacc97802e18ce",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"NumberOfEmployees\":5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Int_Number/r1": {
+      "key": "c114cd879a67fcb6",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"NumberOfEmployees\":-5}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Int_Number/r2": {
+      "key": "8270c74017c71a29",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"NumberOfEmployees\":-12}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Days/ny": {
+      "key": "499eacc7d285654d",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "vRow = {\"ReminderDateTime\":\"2030-09-09T00:00:00.000+0000\",\"ActivityDate\":\"2030-09-09\"}\nvAsset = {\"PurchaseDate\":\"2030-09-09\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_LitCreate_Rating_num/run": {
+      "key": "5bb5ecdee7a9c9a4",
+      "asked": "2026-12-30T18:46:29.806Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Rating_num/run": {
+      "key": "7404d32569111c78",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[42.5]"
+    },
+    "R_LitCreate_Phone_num/run": {
+      "key": "dffe8d17b75a655d",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Phone_num/run": {
+      "key": "de37a57cf34777e9",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[42.5]"
+    },
+    "R_LitCreate_Email_num/run": {
+      "key": "1e740ded70a029a0",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Email_num/run": {
+      "key": "3fac5154a95e8a4b",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "System.DmlException: Insert failed. First exception on row 0; first error: INVALID_EMAIL_ADDRESS, Email: invalid email address: 42.5: [Email] [INVALID_EMAIL_ADDRESS (Email)]"
+    },
+    "R_LitCreate_Website_num/run": {
+      "key": "a9ce2f4f5c033e17",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Website_num/run": {
+      "key": "4490ab3d21682b1d",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[42.5]"
+    },
+    "R_LitCreate_Description_num/run": {
+      "key": "fe3280a86c280769",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Description_num/run": {
+      "key": "692b49b4b7dac507",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[42.5]"
+    },
+    "R_LitCreate_Industry_num/run": {
+      "key": "df1e2f645d0e741d",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Industry_num/run": {
+      "key": "9829bace5ada96a7",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[42.5]"
+    },
+    "R_LitCreate_Rating_yes/run": {
+      "key": "dc42a670d4907046",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Rating_yes/run": {
+      "key": "4049610a18b37559",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[true]"
+    },
+    "R_LitCreate_Phone_yes/run": {
+      "key": "a140ec68cf5289d9",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Phone_yes/run": {
+      "key": "945c795a0ab67e42",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[true]"
+    },
+    "R_LitCreate_Email_yes/run": {
+      "key": "2ea768076ed00d68",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Email_yes/run": {
+      "key": "21e3075159a372b5",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "System.DmlException: Insert failed. First exception on row 0; first error: INVALID_EMAIL_ADDRESS, Email: invalid email address: true: [Email] [INVALID_EMAIL_ADDRESS (Email)]"
+    },
+    "R_LitCreate_Website_yes/run": {
+      "key": "8498c5dfcacbbe2b",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Website_yes/run": {
+      "key": "0c3c01397ec20ced",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[true]"
+    },
+    "R_LitCreate_Description_yes/run": {
+      "key": "55a4c46565972a77",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Description_yes/run": {
+      "key": "801050f8c38ce7c4",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[true]"
+    },
+    "R_LitCreate_Industry_yes/run": {
+      "key": "b1a415390611f472",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Industry_yes/run": {
+      "key": "3b98746d17d1dbfe",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[true]"
+    },
+    "R_LitCreate_Rating_day/run": {
+      "key": "1872ab9d93755e80",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Rating_day/run": {
+      "key": "1f208d44c23f7e09",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[February 3, 2030]"
+    },
+    "R_LitCreate_Phone_day/run": {
+      "key": "87ad9b7bfef2c8db",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Phone_day/run": {
+      "key": "29edb6d2d18d3b9f",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "[February 3, 2030]"
+    },
+    "R_LitCreate_Email_day/run": {
+      "key": "80d19af64c74d065",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Email_day/run": {
+      "key": "1b17347fcbf3b23a",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "System.DmlException: Insert failed. First exception on row 0; first error: INVALID_EMAIL_ADDRESS, Email: invalid email address: February 3, 2030: [Email] [INVALID_EMAIL_ADDRESS (Email)]"
+    },
+    "R_LitCreate_Website_day/run": {
+      "key": "4abc9b1f2af87bbf",
+      "asked": "2026-12-30T18:45:48.398Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Website_day/run": {
+      "key": "fe856eb7a8df22f4",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "[February 3, 2030]"
+    },
+    "R_LitCreate_Description_day/run": {
+      "key": "ae7b8b57eee344ed",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Description_day/run": {
+      "key": "b3a765f50d671863",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "[February 3, 2030]"
+    },
+    "R_LitCreate_Industry_day/run": {
+      "key": "6e3c7c56f5d42110",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitBefore_Industry_day/run": {
+      "key": "f2c4dfd998343b38",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "[February 3, 2030]"
+    },
+    "R_LitCreate_Tags/run": {
+      "key": "a6811c50ba5cce5b",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitUpdate_Tags/run": {
+      "key": "8df79f32115169d7",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 1, query rows 1, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitCreate_Flag/run": {
+      "key": "d59e7b4fc884fd10",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitUpdate_Flag/run": {
+      "key": "1de1ba3a395b5e87",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 1, query rows 1, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitCreate_Memo/run": {
+      "key": "3a1e3aa8535c4986",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitUpdate_Memo/run": {
+      "key": "dc4123f6b0780c1b",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 1, query rows 1, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitCreate_Call/run": {
+      "key": "1f52e5f6b08d373c",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_LitUpdate_Call/run": {
+      "key": "727c7c4078cb8fcb",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 1, query rows 1, dml 1, dml rows 1\n[null]"
+    },
+    "R_Lookup_Create_num/run": {
+      "key": "f2b992d790567412",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_Lookup_Assign_num/run": {
+      "key": "53cb33c8b243c4c0",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vRow = {\"ReportsToId\":\"42.5\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Lookup_Before_num/run": {
+      "key": "49ff92227396fe2b",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: MALFORMED_ID, Reports To ID: id value of incorrect type: 42.5: [ReportsToId] [MALFORMED_ID (ReportsToId)]"
+    },
+    "R_Lookup_Create_yes/run": {
+      "key": "1a780013ea806f0e",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_Lookup_Assign_yes/run": {
+      "key": "90d618fd288828ba",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vRow = {\"ReportsToId\":\"true\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Lookup_Before_yes/run": {
+      "key": "41f493e80e42e36f",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: MALFORMED_ID, Reports To ID: id value of incorrect type: true: [ReportsToId] [MALFORMED_ID (ReportsToId)]"
+    },
+    "R_Lookup_Create_day/run": {
+      "key": "4237289522764c07",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "limits: queries 0, query rows 0, dml 1, dml rows 1\n[null]"
+    },
+    "R_Lookup_Assign_day/run": {
+      "key": "cf56190b0cd605ac",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vRow = {\"ReportsToId\":\"February 3, 2030\"}\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Lookup_Before_day/run": {
+      "key": "3d65bb97d67996e3",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.DmlException: Insert failed. First exception on row 0; first error: MALFORMED_ID, Reports To ID: id value of incorrect type: February 3, 2030: [ReportsToId] [MALFORMED_ID (ReportsToId)]"
+    },
+    "R_Up_CtPhone/stale": {
+      "key": "533201ab7bfc1d08",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Phone because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/nulled": {
+      "key": "71c78787661d32d0",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/byId": {
+      "key": "c3bd009693bd39da",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = 555\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/both": {
+      "key": "e7484054450b293c",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = 555\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/queried": {
+      "key": "09bacd6e324c9df9",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = 555\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/queriedOther": {
+      "key": "2af2f8b3f998e71d",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Phone because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/queriedKey": {
+      "key": "d33e19c7e1c3adb9",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = 555\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/noKey": {
+      "key": "7db105a652baf859",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Phone because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/nullParent": {
+      "key": "e82b2a4bd14a5f0c",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/nullKey": {
+      "key": "a71c451025468643",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/noSuch": {
+      "key": "77566f7f945f4889",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.NoDataFoundException: Data Not Available: The data you were trying to access could not be found. It may be due to another user deleting the data or a system error. If you know the data is not deleted but cannot access it, please look at our <A href=\"javascript:openPopupFocusEscapePounds('https://help.salesforce.com/apex/htdoor?body=%2Ftrain%2FonlineSupport.jsp&loc=support&language=en_US&release=264.15.11&instance=IND28S', 'Help', 700, 600, 'width=700,height=600,resizable=yes,toolbar=yes,status=no,scrollbars=yes,menubar=yes,directories=no,location=no,dependant=no', false, false);\" title=\"support (New Window)\">support</a> page.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtPhone/deleted": {
+      "key": "307a1168bcbd64c0",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/stale": {
+      "key": "1020a234733d7fc2",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.BillingCity because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/nulled": {
+      "key": "48d521252c0c6bea",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/byId": {
+      "key": "b252e6ff42ed6ba6",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = Aarhus\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/both": {
+      "key": "d1f203c26506f4d4",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = Aarhus\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/queried": {
+      "key": "cb1c8eff6f8df1aa",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "vOut = Aarhus\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/queriedOther": {
+      "key": "81740793db01f95b",
+      "asked": "2026-12-30T18:45:51.516Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.BillingCity because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/queriedKey": {
+      "key": "449571c3ef8fa551",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = Aarhus\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/noKey": {
+      "key": "37b118d14cf0e77d",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.BillingCity because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/nullParent": {
+      "key": "c5ec9be1e5076aab",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/nullKey": {
+      "key": "1fad6d8fc51b416e",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/noSuch": {
+      "key": "6d8be8713acd822d",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "threw System.NoDataFoundException: Data Not Available: The data you were trying to access could not be found. It may be due to another user deleting the data or a system error. If you know the data is not deleted but cannot access it, please look at our <A href=\"javascript:openPopupFocusEscapePounds('https://help.salesforce.com/apex/htdoor?body=%2Ftrain%2FonlineSupport.jsp&loc=support&language=en_US&release=264.15.11&instance=IND28S', 'Help', 700, 600, 'width=700,height=600,resizable=yes,toolbar=yes,status=no,scrollbars=yes,menubar=yes,directories=no,location=no,dependant=no', false, false);\" title=\"support (New Window)\">support</a> page.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Up_CtCity/deleted": {
+      "key": "bfe38eb9694333c6",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_AccountN/byId": {
+      "key": "8a7cf4da9c20b028",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_AccountN/queried": {
+      "key": "b2648d758e3e7006",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Sic/byId": {
+      "key": "a9c0e22c595d4925",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Sic/queried": {
+      "key": "ae290169393945e8",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Type/byId": {
+      "key": "2181ed647f8fe0d8",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Type/queried": {
+      "key": "9b2ebf1dfedfc9ba",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Website/byId": {
+      "key": "8c33e01199672af3",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Website/queried": {
+      "key": "ecc6336513e6bebd",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Descript/byId": {
+      "key": "641557d68d9f1dd6",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Descript/queried": {
+      "key": "0c1f5107cf219fde",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_TickerSy/byId": {
+      "key": "8ed8621e7adcea29",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_TickerSy/queried": {
+      "key": "f5000ec71ec22e26",
+      "asked": "2026-12-30T18:46:00.688Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Ownershi/byId": {
+      "key": "f761f4cb7f858563",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpField_Ownershi/queried": {
+      "key": "6d0f272c2df5cd72",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpCustom/byId": {
+      "key": "67281837495a323d",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = ext\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpCustom/noKey": {
+      "key": "5a48d2d700096afa",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpCustom/noSuch": {
+      "key": "559951b964c769e7",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.NoDataFoundException: Data Not Available: The data you were trying to access could not be found. It may be due to another user deleting the data or a system error. If you know the data is not deleted but cannot access it, please look at our <A href=\"javascript:openPopupFocusEscapePounds('https://help.salesforce.com/apex/htdoor?body=%2Ftrain%2FonlineSupport.jsp&loc=support&language=en_US&release=264.15.11&instance=DEU4S', 'Help', 700, 600, 'width=700,height=600,resizable=yes,toolbar=yes,status=no,scrollbars=yes,menubar=yes,directories=no,location=no,dependant=no', false, false);\" title=\"support (New Window)\">support</a> page.\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpReports/byId": {
+      "key": "c0cf48afd105538d",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = Chief\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_UpReports/savedEmpty": {
+      "key": "3f88995c440a5826",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.ReportsTo.Title because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Decision/unsaved": {
+      "key": "7d4e4ad173089dd8",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = yes\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Decision/saved": {
+      "key": "3aac4a76f2d39a95",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Equal/unsaved": {
+      "key": "2636bd1d28dfabc8",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Equal/saved": {
+      "key": "507ae5268ca91d94",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Formula/unsaved": {
+      "key": "153dd5e89d147bd6",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Formula/saved": {
+      "key": "99d6dfa346410aed",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Template/unsaved": {
+      "key": "60ed3859c8fa5762",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = n=\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Template/saved": {
+      "key": "fa08592ee141df41",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Add/unsaved": {
+      "key": "797302ad26d89bc6",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Add/saved": {
+      "key": "202114d788cfeab2",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Filter/unsaved": {
+      "key": "50ffe87feace27c8",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = was\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Filter/saved": {
+      "key": "29572ca2bd049780",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to look up records: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.. You can look up ExceptionCode values in the <a href='https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#'>SOAP API Developer Guide .\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Create/unsaved": {
+      "key": "deee9c858afe41e2",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = was\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "R_El_Create/saved": {
+      "key": "3046ef299b2355b6",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create one or more records: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.. You can look up ExceptionCode values in the <a href='/HelpAndTrainingDoor?version=2&resource=https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm' target=\"_blank\" title=\"SOAP API Developer Guide\">SOAP API Developer Guide .\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Subflow/unsaved": {
+      "key": "832ef467097ff1da",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_El_Subflow/saved": {
+      "key": "87a58536e6ded1d0",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "threw System.FlowException: The flow failed to access the value for vFrom.Account.Name because it hasn't been set or assigned.\nvOut = was\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Date/given": {
+      "key": "b17d7a0b5879aac2",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [October 2, 2030]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Date/nothing": {
+      "key": "cab4f5e031f309a1",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Date/da": {
+      "key": "9213d7dbcf4d1a3b",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [2. oktober 2030]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_DateTime/given": {
+      "key": "68db336b6c329f11",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [10/2/2030, 2:05 PM]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_DateTime/nothing": {
+      "key": "d85045834283ad47",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_DateTime/da": {
+      "key": "c91bfdf443017552",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [02.10.2030 23.05]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Boolean/given": {
+      "key": "a40f7763c71da8da",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [true]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Boolean/nothing": {
+      "key": "de9a9680133b9635",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Boolean/da": {
+      "key": "24ae70a512490cf7",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [true]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Currency/given": {
+      "key": "1e02e0461c3a4af2",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [-$0.00]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Currency/nothing": {
+      "key": "dedd4586ea89025f",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Var_Currency/da": {
+      "key": "8521f5ac9d0c75cb",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [-$0.00]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Activity/given": {
+      "key": "aeaeb7356099234e",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [November 30, 2030]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Activity/fresh": {
+      "key": "1a96aff62557fc69",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Reminder/given": {
+      "key": "c6c72fdb887a3fb0",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [11/30/2030, 5:00 AM]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Reminder/fresh": {
+      "key": "999cf4308bbe50b2",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_DoNotCal/given": {
+      "key": "f32824b27500d455",
+      "asked": "2026-12-30T18:46:35.492Z",
+      "said": "vOut = [true]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_DoNotCal/fresh": {
+      "key": "bd68eb291ff09037",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Budgeted/given": {
+      "key": "5f58cd0099328633",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [65,432.012]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Budgeted/fresh": {
+      "key": "6f76128237e2075d",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_At/given": {
+      "key": "6f95bb6f990d1c8c",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "threw System.FlowException: Value of class com.force.swag.soap.Time is not a ValueType: STRING\nvOut = null\nvNull = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_At/fresh": {
+      "key": "6359c0dae9cb9fb2",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Rating/given": {
+      "key": "3687d1d3f5b41c1a",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [ Hot ]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_Rating/fresh": {
+      "key": "84a67b7d7be31112",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_IsActive/given": {
+      "key": "c747889feec10d83",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [false]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Field_IsActive/fresh": {
+      "key": "147699111589b970",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = []\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Lit_num/run": {
+      "key": "5e9e4f99abf4c9d7",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [42.5]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Lit_yes/run": {
+      "key": "2dd8929d6e36fb4a",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [true]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_Lit_day/run": {
+      "key": "9baf1378e3a18fa2",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [February 3, 2030]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_LitMoment/run": {
+      "key": "ad875dccb99d25a7",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [2/3/2030, 7:45 AM]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_FxDay/run": {
+      "key": "faca155fc37a7550",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [April 6, 2030]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_FxYes/run": {
+      "key": "4654a5fc03c0eabf",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [true]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Sub_FxNeg/run": {
+      "key": "5765b6cc144744c4",
+      "asked": "2026-12-30T18:46:40.758Z",
+      "said": "vOut = [$0.00]\nvNull = no\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "R_Entry_and/both": {
+      "key": "ba867d577f98eeb1",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_and/firstOnly": {
+      "key": "daa72ab535fe5b61",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_and/secondOnly": {
+      "key": "beb1b3c99c6129c6",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_and/neither": {
+      "key": "26f7dfe39156ce15",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_andFirst/gate": {
+      "key": "8435672f91c310d1",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[hqR_E_andFirst]"
+    },
+    "R_Entry_andFirst/other": {
+      "key": "f8dd864b253b0890",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[x]"
+    },
+    "R_Entry_or/both": {
+      "key": "665ef75c7679f4b9",
+      "asked": "2026-12-30T18:59:08.089Z",
+      "said": "[ran]"
+    },
+    "R_Entry_or/firstOnly": {
+      "key": "3aeb51e27cd1cb12",
+      "asked": "2026-12-30T18:59:08.089Z",
+      "said": "[ran]"
+    },
+    "R_Entry_or/secondOnly": {
+      "key": "0f2f4f1fc166a3c5",
+      "asked": "2026-12-30T18:59:08.089Z",
+      "said": "[null]"
+    },
+    "R_Entry_or/neither": {
+      "key": "9e16debd8e8911e7",
+      "asked": "2026-12-30T18:59:08.089Z",
+      "said": "[null]"
+    },
+    "R_Entry_orFirst/both": {
+      "key": "bf5dad2417a6480e",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[ran]"
+    },
+    "R_Entry_orFirst/firstOnly": {
+      "key": "73222a68302a59f4",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[ran]"
+    },
+    "R_Entry_orFirst/secondOnly": {
+      "key": "186c877382806438",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_orFirst/neither": {
+      "key": "12b821eea197e7f8",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cAnd/both": {
+      "key": "dbe1e2a3b3df763f",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cAnd/firstOnly": {
+      "key": "ce0c24358182e0ba",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cAnd/secondOnly": {
+      "key": "73c3f6391cfe9277",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cAnd/neither": {
+      "key": "a10770dd2c6e90ab",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cOr/both": {
+      "key": "1688c040fc29a7f9",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[ran]"
+    },
+    "R_Entry_cOr/firstOnly": {
+      "key": "6c6e00bb4d3d222c",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[ran]"
+    },
+    "R_Entry_cOr/secondOnly": {
+      "key": "9a39840a15b5cd94",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cOr/neither": {
+      "key": "7686dc6fc53eca93",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNested/both": {
+      "key": "6be9767ec3b87e2e",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[ran]"
+    },
+    "R_Entry_cNested/firstOnly": {
+      "key": "db8cda3a8b13969b",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNested/secondOnly": {
+      "key": "47f857c939afb876",
+      "asked": "2026-12-30T18:53:04.896Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNested/neither": {
+      "key": "b5843b42d683aedc",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cGroup/both": {
+      "key": "92cd16a5762dd1c5",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cGroup/firstOnly": {
+      "key": "7a25132b8cf13104",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cGroup/secondOnly": {
+      "key": "773e8627da8f19d7",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cGroup/neither": {
+      "key": "0146f8bbe32d5f6e",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNot/both": {
+      "key": "69076be1abfba8aa",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNot/firstOnly": {
+      "key": "03349bc8b2bd987e",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNot/secondOnly": {
+      "key": "c464788d57907d8b",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cNot/neither": {
+      "key": "53d1128234e31b2e",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cReverse/both": {
+      "key": "d6922533b27460e4",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cReverse/firstOnly": {
+      "key": "b61f97bd3c8480df",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cReverse/secondOnly": {
+      "key": "755a8eacaf9889a0",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cReverse/neither": {
+      "key": "01c33acb5a149b3b",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cSkip/both": {
+      "key": "7235ab20e43a476b",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[ran]"
+    },
+    "R_Entry_cSkip/firstOnly": {
+      "key": "37ae59b43a8959f2",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[ran]"
+    },
+    "R_Entry_cSkip/secondOnly": {
+      "key": "d536fe9bea0b5f54",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
+    },
+    "R_Entry_cSkip/neither": {
+      "key": "599d6cd8db3afc80",
+      "asked": "2026-12-30T18:53:19.439Z",
+      "said": "[null]"
     },
     "NumText_0/r0": {
       "key": "9cabdfeed6bfc4ec",

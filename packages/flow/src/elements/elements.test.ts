@@ -182,7 +182,7 @@ describe('an element the runner cannot run', () => {
     ['an operator of Update Records', saving(`<recordUpdates><name>Upd</name><object>Widget__c</object>${where('Name', 'WasSet', literal('w'))}${tagged}</recordUpdates>`, 'Upd'), 'flow Triggered.Upd: filter operator WasSet'],
     ['a class without an @InvocableMethod', saving(call('apex', 'Missing_Class', ''), 'Call'), "flow Triggered.Call: Apex class Missing_Class has no @InvocableMethod in the project's source"],
     ['Send Email without an address', saving(call('emailSimple', 'emailSimple', input('emailSubject', literal('s'))), 'Call'), 'flow Triggered.Call: Send Email without an address'],
-    ['Send Email that logs a rich text body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs a rich text body'],
+    ['Send Email that logs an email without a body', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('sendRichBody', '<booleanValue>true</booleanValue>') + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs an email without a subject or a body'],
     ['Send Email that logs an email from the default workflow user', saving(call('emailSimple', 'emailSimple', input('emailAddresses', literal('a@b.co')) + input('senderType', literal('DefaultWorkflowUser')) + input('logEmailOnSend', '<booleanValue>true</booleanValue>')), 'Call'), 'flow Triggered.Call: Send Email that logs an email from another sender'],
     ['an email alert the source lacks', saving(call('emailAlert', 'Widget__c.Missing', ''), 'Call'), "flow Triggered.Call: email alert Widget__c.Missing is not in the project's source"],
     ['a loop that names its own variable for the item', stops(flow('Outer', `<loops><name>Each</name><assignNextValueToReference>vItem</assignNextValueToReference></loops>${startAt('Each')}`)), 'flow Outer.Each: Loop with assignNextValueToReference of anything but a record variable'],
@@ -204,6 +204,27 @@ describe('an element the runner cannot run', () => {
     const body = Object.entries(inputs).map(([name, value]) => input(name, literal(value))).join('') + input('logEmailOnSend', '<booleanValue>true</booleanValue>');
     fakeFlows([flow('Mails', call('emailSimple', 'emailSimple', body) + startAt('Call'))], { logEmail: (mail) => (logged.push(mail), null) }).invoke();
     expect(logged).toEqual([{ addresses: ['a@b.co'], recipientId: null, relatedId: null, orgWideAddress: 'shared@example.com', subject: 's', body: 'b' }]);
+  });
+
+  const logged = (inputs: Record<string, string>) => {
+    const mails: LoggedEmail[] = [];
+    const body = Object.entries(inputs).map(([name, value]) => input(name, literal(value))).join('') + input('logEmailOnSend', '<booleanValue>true</booleanValue>');
+    fakeFlows([flow('Mails', call('emailSimple', 'emailSimple', body) + startAt('Call'))], { logEmail: (mail) => (mails.push(mail), null) }).invoke();
+    return mails;
+  };
+
+  it('logs a template that no useEmailTemplate names, to an address, with copies', () => {
+    expect(logged({ emailAddresses: 'a@b.co', emailTemplateId: '00X1', recipientId: '0031', ccRecipientAddressList: 'c@b.co', bccRecipientAddressList: '' })).toEqual([{ addresses: ['a@b.co'], recipientId: '0031', relatedId: null, cc: 'c@b.co', templateId: '00X1' }]);
+  });
+
+  it('logs a rich text body with its line breaks', () => {
+    expect(logged({ emailAddresses: 'a@b.co', emailSubject: 's', emailBody: 'b', sendRichBody: 'True', useLineBreaks: 'True' })).toEqual([{ addresses: ['a@b.co'], recipientId: null, relatedId: null, subject: 's', body: 'b', richText: { lineBreaks: true } }]);
+  });
+
+  it('hands the fault path the refusal of a CC address', () => {
+    const body = input('emailAddresses', literal('a@b.co')) + input('emailSubject', literal('s')) + input('emailBody', literal('a')) + input('ccRecipientAddressList', literal('nope')) + to('Caught', 'faultConnector');
+    const flows = fakeFlows([flow('Mails', `${out}${call('emailSimple', 'emailSimple', body)}${assign('Caught', 'vOut', reference('$Flow.FaultMessage'))}${startAt('Call')}`)]);
+    expect(flows.invoke()).toEqual({ vOut: 'One or more email addresses failed validation\n' });
   });
 
   it('sends no email alert whose template the source lacks', () => {

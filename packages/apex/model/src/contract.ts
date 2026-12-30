@@ -26,10 +26,12 @@ export type LoggedEmail = {
   recipientId: string | null;
   relatedId: string | null;
   orgWideAddress?: string;
-} & ({ subject: string; body: string; templateId?: undefined } | { templateId: string });
+  cc?: string;
+  bcc?: string;
+} & ({ subject: string; body: string; richText?: { lineBreaks: boolean }; templateId?: undefined } | { templateId: string });
 
 export interface LogRefusal {
-  code: string;
+  code?: string;
   text: string;
   hidesCode?: true;
 }

@@ -30,6 +30,9 @@ const UNBUILT: [string, string, string][] = [
   ['a logged email without a recipient', sends(['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailBody', 'b']), 'Send Email that logs an email without a recipient'],
   ['a logged template with a subject of its own', sends(['logEmailOnSend', 'True'], ['emailTemplateId', 'x'], ['emailSubject', 's']), 'Send Email that logs a template with a subject or a body of its own'],
   ['an email without an address', sends(['emailSubject', 's']), 'Send Email without an address'],
+  ['a template with useEmailTemplate off', sends(['useEmailTemplate', 'False'], ['emailTemplateId', 'x'], ['emailAddresses', 'a@b.example']), 'Send Email with a template without useEmailTemplate'],
+  ['a BCC address alone', sends(['emailSubject', 's'], ['bccRecipientAddressList', 'a@b.example']), 'Send Email to a BCC address alone'],
+  ['a logged email with an empty subject', sends(['logEmailOnSend', 'True'], ['emailSubject', ' '], ['emailBody', 'b'], ['emailAddresses', 'a@b.example']), 'Send Email that logs an email without a subject or a body'],
   ['a sender of Send Email', sends(['emailAddresses', 'a@b.example'], ['senderType', 'DefaultWorkflowUser']), 'Send Email with the sender DefaultWorkflowUser'],
   ['an input of an Email Alert', element('actionCalls', 'Do', `<actionType>emailAlert</actionType><actionName>Widget__c.Mail</actionName><inputParameters><name>other</name><value>${literal('x')}</value></inputParameters>`), 'Email Alert with the input other'],
   ['a loop into a variable', element('loops', 'Do', '<assignNextValueToReference>v</assignNextValueToReference>'), 'Loop with assignNextValueToReference of anything but a record variable'],
@@ -101,6 +104,11 @@ describe('the steps of a flow that are not built', () => {
   it('lists an entry formula that reads the running user, which only a formula of the flow is given', () => {
     const def = flow('F', recordStart('Do', 'RecordAfterSave', '<filterFormula>{!$Profile.Name} = {!$User.Id}</filterFormula>') + assign('Do', 'v', literal('x')) + variable('v'));
     expect(listed(def).map((s) => s.reason)).toEqual(['the formula reading $Profile.Name', 'the formula reading $User.Id']);
+  });
+
+  it('lists nothing for a logged email with a useEmailTemplate that is off and no template', () => {
+    const body = element('actionCalls', 'Do', `<actionType>emailSimple</actionType><inputParameters><name>useEmailTemplate</name><value><booleanValue>false</booleanValue></value></inputParameters>${[['logEmailOnSend', 'True'], ['emailSubject', 's'], ['emailBody', 'b'], ['emailAddresses', 'a@b.example']].map(([n, v]) => `<inputParameters><name>${n}</name><value>${literal(v!)}</value></inputParameters>`).join('')}`);
+    expect(listed(flow('F', `${startAt('Do')}${body}`))).toEqual([]);
   });
 
   it('lists nothing for a flow Napex runs', () => {

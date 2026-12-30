@@ -36,17 +36,21 @@
     "Outcome_IsNull/other": "gap",
     "Outcome_IsNull/unreached": "gap",
     "Action_text/run": "gap",
-    "Created_text/run": "gap",
-    "Record_text/save": "gap",
     "Action_spaces/run": "gap",
     "Created_spaces/run": "gap",
     "Record_spaces/save": "gap",
     "Action_empty/run": "gap",
-    "Created_empty/run": "gap",
-    "Record_empty/save": "gap",
     "Created_typed/run": "gap",
-    "Updated_and_filtered/run": "gap",
-    "Apex_input/run": "gap"
+    "Prove_apex_must_empty/run": "gap",
+    "Prove_apex_must_caught/run": "gap",
+    "Prove_mail_no_body_text/run": "gap",
+    "Prove_mail_no_subject_text/run": "gap",
+    "Prove_mail_no_address_text/run": "gap",
+    "Prove_mail_no_body_list/run": "gap",
+    "Prove_mail_no_subject_list/run": "gap",
+    "Prove_mail_no_address_list/run": "gap",
+    "Prove_literal_lines/run": "differs",
+    "Prove_literal_before/save": "differs"
   },
   "answers": {
     "Const_String_value/read": {
@@ -353,6 +357,166 @@
       "key": "ee5737a119cbb0db",
       "asked": "2026-12-30T20:28:12.637Z",
       "said": "vOut = [set]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_apex_pair/run": {
+      "key": "e13a93a6a9619f96",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = [ north\nsouth ][] false false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_apex_padded/run": {
+      "key": "aaa5d517e701294c",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = [west  ][   ] false false\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_apex_must_set/run": {
+      "key": "b15a187a2f90008c",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = <given>\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_apex_must_empty/run": {
+      "key": "2304456586515261",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "threw System.FlowException: Missing required input parameter: word\n\nvOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_apex_must_caught/run": {
+      "key": "8081ed4daf9d44ae",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = Missing required input parameter: word\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Prove_created/run": {
+      "key": "615a8341fd6eb1a2",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nNyberg|Chief|null|kit.berg@example.com|12 34 56|first\nsecond\n\nfourth|Web"
+    },
+    "Prove_created_padded/run": {
+      "key": "a4b73a8abb24c7a4",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nPadded|null|null|null|null|kept\nhow|null"
+    },
+    "Prove_created_long/run": {
+      "key": "e69be98dafe69d98",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "threw System.FlowException: This error occurred when the flow tried to create records: STRING_TOO_LONG: Last Name: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80). You can look up ExceptionCode values in the SOAP API Developer Guide.\nvOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Prove_filter_equal_empty/run": {
+      "key": "061077e45e2ced2a",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq a|Chief|North|null|null|null|null\nhq b|null|Northern|null|hit|null|null\nhq c|Clerk|South|null|null|null|null"
+    },
+    "Prove_filter_not_empty/run": {
+      "key": "cf24cb1593e1dfce",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq a|Chief|North|null|hit|null|null\nhq b|null|Northern|null|null|null|null\nhq c|Clerk|South|null|hit|null|null"
+    },
+    "Prove_filter_not/run": {
+      "key": "3ec3054cfaf4f444",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq a|Chief|North|null|null|null|null\nhq b|null|Northern|null|hit|null|null\nhq c|Clerk|South|null|hit|null|null"
+    },
+    "Prove_filter_contains/run": {
+      "key": "d5f5f814ce4b30c6",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq a|Chief|North|null|hit|null|null\nhq b|null|Northern|null|hit|null|null\nhq c|Clerk|South|null|null|null|null"
+    },
+    "Prove_filter_starts/run": {
+      "key": "7be86f2061c879aa",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 2, dml 1, dml rows 2\nhq a|Chief|North|null|hit|null|null\nhq b|null|Northern|null|hit|null|null\nhq c|Clerk|South|null|null|null|null"
+    },
+    "Prove_filter_ends/run": {
+      "key": "4f2dece551305ea4",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq a|Chief|North|null|null|null|null\nhq b|null|Northern|null|hit|null|null\nhq c|Clerk|South|null|null|null|null"
+    },
+    "Prove_filter_padded/run": {
+      "key": "6ed19e39215e2ab4",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0\nhq a|Chief|North|null|null|null|null\nhq b|null|Northern|null|null|null|null\nhq c|Clerk|South|null|null|null|null"
+    },
+    "Prove_filter_contains_empty/run": {
+      "key": "fcc6cd355d2eaedf",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 3, dml 1, dml rows 3\nhq a|Chief|North|null|hit|null|null\nhq b|null|Northern|null|hit|null|null\nhq c|Clerk|South|null|hit|null|null"
+    },
+    "Prove_cleared/run": {
+      "key": "b1744fc25c98e58e",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 1, query rows 1, dml 1, dml rows 1\nhq a|Chief|North|null|null|null|null\nhq b|null|Northern|null|null|null|null\nhq c|null|South|null|null|null|null"
+    },
+    "Prove_looked_up/run": {
+      "key": "a78a806d0a6e2db6",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = hq c\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Prove_variable_field/run": {
+      "key": "02be0beecf596be3",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nLindqvist|Owner|null|null|null|null|null"
+    },
+    "Prove_before_assigned/save": {
+      "key": "96737d5501b9faa9",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "Hq_196_Prove_before_assigned|null|one\nand two|Hot"
+    },
+    "Prove_before_updated/save": {
+      "key": "44f4a482e1675dd0",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "Hq_196_Prove_before_updated|Buyer|one\nand two|null"
+    },
+    "Prove_after_updated/save": {
+      "key": "bf06bedf3c474b6b",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "Hq_196_Prove_after_updated|null|one\nand two|Hot"
+    },
+    "Prove_mail_set_text/run": {
+      "key": "e36b50b06ee31149",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nkit@example.com|News|Come by"
+    },
+    "Prove_mail_no_body_text/run": {
+      "key": "07008c20054bd869",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "Prove_mail_no_subject_text/run": {
+      "key": "4dd02bc928909b27",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "Prove_mail_no_address_text/run": {
+      "key": "7778e3065ef38930",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = 0 recipients\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "Prove_mail_set_list/run": {
+      "key": "ee72da135671f73a",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0\nkit@example.com|News|Come by"
+    },
+    "Prove_mail_no_body_list/run": {
+      "key": "805e43a7fd0b254f",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = Because you didn't specify an Email Template ID, the Body parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "Prove_mail_no_subject_list/run": {
+      "key": "04cf4b5a25c216ab",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = Because you didn't specify an Email Template ID, the Subject parameter is required.\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "Prove_mail_no_address_list/run": {
+      "key": "55a665baa31d1984",
+      "asked": "2026-12-30T20:41:55.921Z",
+      "said": "vOut = 0 recipients\n\nlimits: queries 0, query rows 0, dml 0, dml rows 0\nemails 0"
+    },
+    "Prove_literal_lines/run": {
+      "key": "fb9adf48efb58ead",
+      "asked": "2026-12-30T20:41:16.859Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 1, dml rows 1\nhq literal|up down|up\ndown"
+    },
+    "Prove_literal_before/save": {
+      "key": "a41c0f5b121bdba5",
+      "asked": "2026-12-30T20:41:16.859Z",
+      "said": "hq apex|up down|up\ndown\nhq Hq_196_Prove_literal_before|up down|up\ndown"
     }
   }
 }

@@ -163,6 +163,10 @@ describe('DATETIMEVALUE – additional', () => {
   it('null returns null', () => {
     expect(evaluateFormula('DATETIMEVALUE(null)', ctx)).toBe(null);
   });
+
+  it('gives midnight GMT of a date', () => {
+    expect((evaluateFormula('DATETIMEVALUE(DATE(2024, 1, 15)) + 1', ctx) as Date).toISOString()).toBe('2024-01-16T00:00:00.000Z');
+  });
 });
 
 describe('DAY – additional', () => {

@@ -234,3 +234,50 @@ describe('a sum of a saved field', () => {
     expect(run(add('$Record.Num__c', 'Which') + `<decisions><name>Which</name><rules><name>Yes</name><conditionLogic>and</conditionLogic><conditions><leftValueReference>vSum</leftValueReference><operator>EqualTo</operator><rightValue><numberValue>5</numberValue></rightValue></conditions>${to('Stop')}</rules></decisions>` + stop)).toMatchObject([{ errors: [{ message: 'met' }] }]);
   });
 });
+
+describe('a text constant', () => {
+  const constant = (text: string) => `<constants><name>WORD</name><dataType>String</dataType><value><stringValue>${text}</stringValue></value></constants>`;
+  const make = `<recordCreates><name>Make</name><object>Widget__c</object><inputAssignments><field>Tag__c</field><value>${reference('word')}</value></inputAssignments></recordCreates>`;
+  const created = (text: string) => {
+    const flows = fakeFlows([triggering(constant(text) + make, 'Make')]);
+    flows.save([record(widget)]);
+    return flows.saved[0]!.rows.map((r) => read(r, 'Tag__c'));
+  };
+
+  it('is the value of a field, and of none when it is empty', () => {
+    expect([created('held'), created('')]).toEqual([['held'], [null]]);
+  });
+
+  it('is the value of a field assigned on a record', () => {
+    const flows = fakeFlows([triggering(constant('held') + assign('Put', '$Record.Tag__c', reference('WORD')), 'Put')]);
+    const row = record(widget);
+    flows.save([row], { phase: 'before' });
+    expect(read(row, 'Tag__c')).toBe('held');
+  });
+
+  it('stops with a Gap where the field would save its line break or the space around it differently', () => {
+    expect(() => created('two\nlines')).toThrow('a constant with a line break, written to the field Tag__c');
+    const padded = flow('Padded', constant(' held ') + assign('Put', '$Record.Tag__c', reference('WORD')) + recordStart('Put', 'RecordBeforeSave'));
+    expect(() => fakeFlows([padded]).save([record(widget)], { phase: 'before' })).toThrow('a constant with space around it');
+  });
+
+  it('is the input of an Apex action as its text, also when that is empty', () => {
+    const requests: Value[][] = [];
+    const act = (text: string, required: boolean) => {
+      const action = shout(requests);
+      const invocable = () => ({ ...action, inputs: [{ ...action.inputs[0]!, required }] });
+      fakeFlows([flow('Act', constant(text) + call('apex', 'Shout', input('names', reference('WORD'))) + startAt('Call'))], { invocable }).invoke();
+    };
+    act('held', true);
+    act('', false);
+    expect(requests).toEqual([[string('held')], [string('')]]);
+    expect(() => act('', true)).toThrow('an empty constant given to the required input names');
+  });
+
+  it('stops with a Gap when it is assigned to a variable, or is of another type', () => {
+    const put = (body: string) => () => fakeFlows([flow('Put', body + out + assign('Put', 'vOut', reference('WORD')) + startAt('Put'))]).invoke();
+    expect(put(constant('held'))).toThrow('flow Put.Put: reference to WORD');
+    const flag = '<constants><name>WORD</name><dataType>Boolean</dataType><value><booleanValue>true</booleanValue></value></constants>';
+    expect(() => fakeFlows([triggering(flag + make, 'Make')]).save([record(widget)])).toThrow('reference to word');
+  });
+});

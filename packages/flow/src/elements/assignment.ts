@@ -8,7 +8,7 @@ import { compileCalculation } from '../resources/calculation.ts';
 import { withCopy } from '../resources/collections.ts';
 import { originOf } from '../resources/converted-text.ts';
 import { compileCount, compileRecordAdd, emptyWhenUnset, recordCollection } from '../resources/record-collections.ts';
-import { compileWrite, compileWrittenValue } from '../resources/references.ts';
+import { compileTextConstant, compileWrite, compileWrittenValue } from '../resources/references.ts';
 
 type Item = (fr: Frame) => void;
 
@@ -17,7 +17,8 @@ const ASSIGNED_INTO_NOTHING = new Set(['double', 'currency', 'int', 'string', 'd
 const ownCopy = (v: Value): Value => (v?.t === 'Ref' && sobjectOf(v.v) ? ref(withCopy(v.v)) : v);
 
 function compileItem(b: Build, element: string, operator: string, target: string, node: XmlNode | undefined): Item {
-  const value = compileWrittenValue(b, element, node);
+  const constant = operator === 'Assign' && target.includes('.') ? compileTextConstant(b, node) : undefined;
+  const value = constant ?? compileWrittenValue(b, element, node);
   const origin = originOf(b, node);
   if ((operator === 'Add' || operator === 'AddAtStart') && recordCollection(b, target)) return compileRecordAdd(b, element, target, operator, value, node);
   if (operator === 'AssignCount') return compileCount(b, element, target, value, node);

@@ -2,7 +2,7 @@
 
 import { ApexException, MS_PER_DAY, string, temporalOf, type Value } from '@napex/apex-model';
 import { fieldsOf, formatNumber, formatPattern, formatScaled, offsetAt } from '@napex/apex-values';
-import type { FlowFormula, FlowVariable, XmlNode } from '@napex/schema';
+import { childText, childrenNamed, type FlowFormula, type FlowVariable, type XmlNode } from '@napex/schema';
 import type { Build, Frame, Origin } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { kindOf } from './collections.ts';
@@ -31,6 +31,7 @@ export function originOf(b: Build, node: XmlNode | undefined): Origin | undefine
   if (value.name !== 'elementReference') return { from: 'literal' };
   const [head = '', field] = value.text.split('.');
   const lower = head.toLowerCase();
+  if (childrenNamed(b.def.node, 'constants').some((c) => childText(c, 'name')?.toLowerCase() === value.text.toLowerCase() && childText(c, 'dataType') === 'String')) return { from: 'constant' };
   if (lower === '$flow') return declared('variable', { dataType: GLOBAL_DATES[field?.toLowerCase() ?? ''] ?? '' });
   if (field === undefined) return declared('variable', named(b.def.variables, head)) ?? declared('formula', named(b.def.formulas, head));
   const holdsRecord = lower === '$record' || lower === '$record__prior' || named(b.def.variables, head)?.objectType !== undefined;
@@ -110,7 +111,7 @@ function numberText(fr: Frame, v: Value, origin: Origin, gap: Unrecorded): strin
   const exact = exactly(v);
   if (!exact) throw gap('that is not finite');
   const { locale } = fr.host.userLocale();
-  if (origin.from === 'field' || origin.from === 'literal') {
+  if (origin.from !== 'variable' && origin.from !== 'formula') {
     spellingFor(fr, gap);
     return (formatNumber(v, locale, fr.host.loc) as { v: string }).v;
   }

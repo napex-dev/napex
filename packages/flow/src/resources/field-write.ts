@@ -49,7 +49,14 @@ function converted(at: Writing, f: FieldDescribe, v: Value): Value {
   }
 }
 
+function refuseUnrecordedConstant({ frame, element, origin }: Writing, f: FieldDescribe, v: Value): void {
+  if (origin?.from !== 'constant' || v?.t !== 'String') return;
+  if (f.type !== 'textarea' && /[\r\n]/.test(v.v)) throw flowGap(frame, element, `a constant with a line break, written to the field ${f.name}`);
+  if (frame.flow.def.start.triggerType === 'RecordBeforeSave' && v.v !== v.v.trim()) throw flowGap(frame, element, `a constant with space around it, written before a save to the field ${f.name}`);
+}
+
 export function writeField(at: Writing, s: SObjectState, f: FieldDescribe, v: Value): void {
+  refuseUnrecordedConstant(at, f, v);
   if (f.type === 'time' && temporalOf(v)?.kind !== 'Time') return setField(s, f, asText(at, v));
   const value = converted(at, f, v);
   if (!hasRecordedScale(value)) throw new NotImplementedError(`the scale of the number a flow writes to the field ${f.name}`);

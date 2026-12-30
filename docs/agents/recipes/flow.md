@@ -6,17 +6,14 @@
 
 ## Ask in bulk
 
-`npm run -s flow-hunt` asks the pool's orgs hundreds of questions at once and compares their answers with Napex's; run it bare for its commands. A question is one small flow and one piece of Apex that runs it. You **hunt for the rule**: the differences lead to it, and the answers prove it.
+`npm run -s flow-hunt` asks the pool's orgs hundreds of questions at once and compares their answers with Napex's; run it bare for its commands. A question is one small flow and one piece of Apex that runs it.
 
-1. **Compare** the ticket to see what is known. Done when you know which lines under "Done when" of the issue have no question yet.
-2. **Write the missing questions** in `packages/conformance/src/flow-hunt/questions/`, one file for each subject, on the model of `loops.ts`. The helpers are in `ask.ts` beside it. Fill every combination with loops: each value, null, empty, the wrong type, caught and not. One question to a flow, because one error hides the next. A flow that a save starts is gated on a field value that holds its own name, so that it starts for no other question. Done when each input of the rule is a loop.
-3. **Ask**, as a background command. A refusal is an answer when the org refuses the thing you asked about, and a malformed question when it refuses anything else. Done when nothing is unasked or malformed.
-4. **State the rule** in one to five sentences. Done when it explains every answer: the differences, the matches and the refusals. An answer it leaves out is an input you have not mapped: back to step 2.
-5. **Build the rule.** Its conditions speak of types, operators and states; one that names a single recorded value fits a case, not the rule. Compare after each change, which needs no org. Done when each difference left has a named cause.
-6. **Prove it on held-out questions**, written after the build with values, types, fields and objects the ticket has not used. The first score is the honest one. A wrong answer means the rule was too narrow: back to step 4, then prove it on other held-out questions. Done when a first score has no wrong answer and each Gap in it is named.
-7. **Keep** the ticket's answers, then **settle** the others. Done when `settle` names nothing that got worse.
+1. **Compare** the ticket. Most tickets have their answers already. Write a question only for a line of "Done when" that has none, in `packages/conformance/src/flow-hunt/questions/` on the model of `loops.ts`, and **ask** them all in one run.
+2. **State the rule** in one to five sentences that explain every answer, and build it. Its conditions speak of types, operators and states, never of one recorded value.
+3. **Prove it**, once: ask a few new questions about the same "Done when", with other values, types and objects. Repair the rule for what differs. What still differs after that becomes a Gap and an issue of its own.
+4. **Keep** the ticket's answers, then **settle** the others. `settle` names nothing that got worse.
 
-`packages/conformance/flow-answers/` holds the recordings, and changes only through `keep` and `settle`.
+One question to a flow, because one error hides the next. A flow that a save starts is gated on a field value that holds its own name. `packages/conformance/flow-answers/` changes only through `keep` and `settle`.
 
 ## Write a flow
 
@@ -59,18 +56,4 @@ What a spec leaves to the generator: the order of fields and elements, the layou
 
 ## Extend the generator
 
-What you miss, the next agent misses too. So fix the generator itself, in `packages/conformance/src/flows/` and `scripts/flow.ts`, then write your flow with it:
-
-| What falls short | Where it goes |
-| --- | --- |
-| The org refused what `check` passed, and the flow alone could have told | a rule in `flow-problems.ts` |
-| `check` refuses what the org accepts | the rule in `flow-problems.ts`, or `wsdl.ts` when it says a field is required |
-| The same parts written again for each question | a helper in `flow-spec.ts`, exported from `index.ts` |
-| A field every flow needs and the org demands | filled in by `flow-xml.ts` |
-| `about` or `read` leaves out what you had to look up elsewhere | `about.ts` or `flow-text.ts` |
-| An element, field or value of a newer API version | generated: `scripts/build-flow-format.ts <alias>` writes `flow-format.json` and `flow-types.ts` |
-| A command or a flag | `scripts/flow.ts`, with its line in `USAGE` |
-
-A rule of `check` needs the org's answer first, as every rule here does: `deploy` or `check --org` shows the refusal, and the rule explains it for all flows, not only yours. When `check` itself stands in the way of asking, change the rule first and let `check --org` confirm it.
-
-Done when `flows.test.ts` has a test of the change, `npx vitest run packages/conformance/src/flows` passes (it holds every flow of the conformance org to the rules), and the change is a commit of its own in your pull request. A new helper also gets a line in "Write a flow".
+Where the generator falls short, fix it in `packages/conformance/src/flows/` with a test in `flows.test.ts`, as a commit of its own. A new rule in `flow-problems.ts` needs an org's refusal first (`check --org`). For a newer API version, `scripts/build-flow-format.ts <alias>` writes `flow-format.json` and `flow-types.ts`.

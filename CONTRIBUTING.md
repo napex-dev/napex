@@ -39,4 +39,4 @@ npm run check:conformance
 - New behaviour comes with a recording from a real org, or raises a Gap ([coding standards](CODING_STANDARDS.md)). Never change a recording to match Napex.
 - **No code, names or data from a customer's org.**
 
-[Architecture](docs/agents/architecture.md) · [Design decisions](docs/explanation/design/index.md) · [Releasing](docs/agents/releasing.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[Architecture](docs/agents/architecture.md) · [Design decisions](docs/explanation/design/index.md) · [Code of conduct](CODE_OF_CONDUCT.md)

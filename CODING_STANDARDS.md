@@ -2,10 +2,6 @@
 
 What review holds a change to, beyond what a script checks. Where code goes is in [CLAUDE.md](CLAUDE.md).
 
-## Parts
-
-`npm run check:structure` checks the order of imports and the entries. A reviewer also reports:
-
 ## Recording or Gap
 
 Each new or changed platform behaviour names its recording or its Gap, in the pull request: the conformance case that records it (such as `strings/012`), or the `not implemented: <feature>` it raises. Platform behaviour is whatever a user sees as the org's answer: a value, an exception, a message, a refusal, a save, an order. In the preview it is data and outcomes, not appearance (wording, icons, layout, timing).

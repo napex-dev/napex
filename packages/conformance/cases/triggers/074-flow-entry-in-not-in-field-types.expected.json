@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Mail__c 0 [ab@x.com] = mail_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Mail__c 1 [AB@X.COM] = mail_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Mail__c 2 [cd@x.com] = mail_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Mail__c 3 [zz@x.com] = mail_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Mail__c 4 [null] = mail_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Tel__c 0 [12345678] = tel_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Tel__c 1 [+45 99] = tel_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Tel__c 2 [12345678,+45 99] = tel_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Tel__c 3 [1234] = tel_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Tel__c 4 [87654321] = tel_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Tel__c 5 [null] = tel_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Site__c 0 [https://x.com] = url_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Site__c 1 [HTTPS://X.COM] = url_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Site__c 2 [www.x.dk] = url_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Site__c 3 [https://x.com,www.x.dk] = url_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Site__c 4 [x.dk] = url_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Site__c 5 [null] = url_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 0 [Ab] = memo_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 1 [AB] = memo_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 2 [cd] = memo_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 3 [Ab,cd] = memo_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 4 [zz] = memo_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 5 [null] = memo_notin"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Memo__c 6 [ Ab ] = memo_notin"
+    }
+  ],
+  "exception": null
+}

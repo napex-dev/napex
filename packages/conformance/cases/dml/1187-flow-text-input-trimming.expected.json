@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "0 given 3 (32, 120, 32) text 1 (120) list 2: 3 (32, 120, 32) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "1 given 8 (32, 32, 97, 32, 32, 98, 32, 32) text 4 (97, 32, 32, 98) list 2: 8 (32, 32, 97, 32, 32, 98, 32, 32) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "2 given 3 (9, 120, 9) text 1 (120) list 2: 3 (9, 120, 9) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "3 given 3 (10, 120, 10) text 1 (120) list 2: 3 (10, 120, 10) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "4 given 3 (13, 120, 13) text 1 (120) list 2: 3 (13, 120, 13) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "5 given 5 (13, 10, 120, 13, 10) text 1 (120) list 2: 5 (13, 10, 120, 13, 10) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "6 given 3 (12, 120, 12) text 1 (120) list 2: 3 (12, 120, 12) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "7 given 3 (160, 120, 160) text 3 (160, 120, 160) list 2: 3 (160, 120, 160) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "8 given 3 (8195, 120, 8195) text 3 (8195, 120, 8195) list 2: 3 (8195, 120, 8195) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "9 given 3 (12288, 120, 12288) text 3 (12288, 120, 12288) list 2: 3 (12288, 120, 12288) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "10 given 11 (32, 9, 10, 32, 120, 32, 121, 32, 10, 9, ...) text 3 (120, 32, 121) list 2: 11 (32, 9, 10, 32, 120, 32, 121, 32, 10, 9, ...) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "11 given 5 (32, 160, 120, 160, 32) text 3 (160, 120, 160) list 2: 5 (32, 160, 120, 160, 32) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "12 given 3 (32, 32, 32) text 0 () list 2: 3 (32, 32, 32) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "13 given 2 (9, 10) text 0 () list 2: 2 (9, 10) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "14 given 1 (160) text 1 (160) list 2: 1 (160) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "15 given 0 () text 0 () list 2: 0 () | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "16 given 1 (120) text 1 (120) list 2: 1 (120) | 1 (107)"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "17 given null text null list 2: null | 1 (107)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 0 true text 3 (32, 120, 32)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 1 true text 8 (32, 32, 97, 32, 32, 98, 32, 32)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 2 true text 3 (9, 120, 9)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 3 true text 3 (10, 120, 10)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 4 true text 3 (13, 120, 13)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 5 true text 5 (13, 10, 120, 13, 10)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 6 true text 3 (12, 120, 12)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 7 true text 3 (160, 120, 160)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 8 true text 3 (8195, 120, 8195)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 9 true text 3 (12288, 120, 12288)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 10 true text 11 (32, 9, 10, 32, 120, 32, 121, 32, 10, 9, ...)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 11 true text 5 (32, 160, 120, 160, 32)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 12 true text 3 (32, 32, 32)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 13 true text 2 (9, 10)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 14 true text 1 (160)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 15 true text 0 ()"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 16 true text 1 (120)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "action 17 true text null"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "action list [ x ] false null (Error:[code=INVALID_INPUT, message=The input parameter \"vList\" can't accept values of type ScalarList.])"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "action list [x] false null (Error:[code=INVALID_INPUT, message=The input parameter \"vList\" can't accept values of type ScalarList.])"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "decided 4 (32, 97, 98, 32) text 4 (32, 97, 98, 32) part 4 (32, 97, 98, 32) - sw ew"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "decided 4 (9, 97, 98, 10) text 4 (9, 97, 98, 10) part 4 (32, 97, 98, 32) -"
+    }
+  ],
+  "exception": null
+}

@@ -47,6 +47,7 @@ List<Sb_Stop__c> stops = [SELECT Id FROM Sb_Stop__c];
 for (Sb_Stop__c s : stops) s.Mode__c = 'plain';
 update stops;
 delete stops;
+delete [SELECT Id FROM Sb_Cond__c];
 delete [SELECT Id FROM Sb_Changed__c];
 delete [SELECT Id FROM Sb_Dupe__c];
 delete [SELECT Id FROM Sb_Filt__c];

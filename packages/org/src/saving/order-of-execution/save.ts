@@ -1,7 +1,7 @@
 // Order of execution: the one save entry. A caller passes the verb, the rows, all or none and the options; the module runs the standard plan on them and returns each row's result as plain data (docs/explanation/design/saves.md).
 
 import type { SaveHost } from '../save-host.ts';
-import { ApexException, NotImplementedError, datetimeValue, nowMs } from '@napex/apex-model';
+import { ApexException, NotImplementedError, datetimeValue, nowMs, type ApexObject } from '@napex/apex-model';
 import { undoPoint } from '../../records/index.ts';
 import { saveAttempts } from './attempts.ts';
 import { planFor } from './choose-plan.ts';
@@ -18,6 +18,24 @@ import type { RowResult, SaveRequest } from './types.ts';
 export type PlannedRequest = SaveRequest & { plan?: (own: SavePlan) => SavePlan };
 
 export const withoutDuplicateRules = (own: SavePlan): SavePlan => own.without(['duplicateRules'], { touches: [] });
+
+function writesOneTwice(rows: readonly ApexObject[]): boolean {
+  const written = new Map<string, string>();
+  return rows.some((r) => {
+    const id = idOf(r);
+    if (id === null) return false;
+    const values = JSON.stringify([...sobject(r).fields.values()].map((slot) => [slot.name, slot.value]), (_, v) => (typeof v === 'bigint' ? `${v}n` : v));
+    const before = written.get(id);
+    written.set(id, values);
+    return before !== undefined && before !== values;
+  });
+}
+
+function refuseTriggers(host: SaveHost, rows: readonly ApexObject[]): void {
+  const { name } = sobject(rows[0]!).describe;
+  if (!host.triggers.on(name, 'before update').length && !host.triggers.on(name, 'after update').length) return;
+  throw new NotImplementedError(`triggers of a statement of a flow that writes one ${name} twice`, host.loc);
+}
 
 export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, entry, refusalStops, uncounted, once, plan }: PlannedRequest): RowResult[] {
   if (verb === 'merge') throw new NotImplementedError('merge', host.loc);
@@ -40,9 +58,11 @@ export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, 
     const unsaved = rows.filter((r, i) => kinds[i] === 'insert' && idOf(r) === null);
     const call = undoPoint(host.run);
     try {
+      const twice = !!refusalStops && verb === 'update' && writesOneTwice(rows);
+      if (twice) refuseTriggers(host, rows);
       for (const { kind, indices } of groupsOf(rows, kinds)) {
         const own = plan?.(planFor(host, sobject(rows[indices[0]!]!).describe.name, kind));
-        saveAttempts(host, { verb, allOrNone, options, entry, refusalStops, now }, { kind, rows, indices, results }, { call, matched: match?.ids, once, plan: own });
+        saveAttempts(host, { verb, allOrNone, options, entry, refusalStops, now, ...(twice && { writesOneTwice: true }) }, { kind, rows, indices, results }, { call, matched: match?.ids, once, plan: own });
       }
     } catch (err) {
       if (allOrNone) unsaved.forEach((r) => sobject(r).fields.delete('id'));

@@ -40,7 +40,8 @@ function standingOf(questions: readonly Question[], folders: AnswerFolders): { c
     }
     for (const name of Object.keys(answers)) if (!own.has(name)) changed.push(`#${ticket} ${name}: is no question any more`);
   }
-  const standings = askNapex(settled).map(({ question, kind }) => ({ ticket: question.ticket, name: nameOf(question), listed: kept.get(question.ticket)!.open[nameOf(question)] ?? 'same', is: kind }));
+  const apart = [...groupedBy(settled, ([q]) => q.ticket).values()].flatMap((own) => askNapex(new Map(own)));
+  const standings = apart.map(({ question, kind }) => ({ ticket: question.ticket, name: nameOf(question), listed: kept.get(question.ticket)!.open[nameOf(question)] ?? 'same', is: kind }));
   return { changed, standings };
 }
 

@@ -128,6 +128,22 @@ describe('org-wide email addresses and email templates, which no source holds', 
   });
 });
 
+describe('notification types, which no source holds', () => {
+  it('seeded rows are visible to a test without SeeAllData, as in an org', async () => {
+    const outcome = await run(
+      {
+        'seed/CustomNotificationType.csv': 'DeveloperName,MasterLabel,CustomNotifTypeName\nNote,Note,Note\n',
+        [`${APP}/classes/NoteTest.cls`]: test('NoteTest', `System.assertEquals(1, [SELECT Id FROM CustomNotificationType WHERE DeveloperName = 'Note'].size());`),
+      },
+      'NoteTest',
+      [],
+      [],
+      'seed',
+    );
+    expect(outcome).toEqual(['Pass']);
+  });
+});
+
 describe('a required picklist with a default value', () => {
   const picklist = (valueSet: string) => `<CustomField ${NS}><fullName>Status__c</fullName><label>Status</label><required>true</required><type>Picklist</type><valueSet>${valueSet}</valueSet></CustomField>`;
   const values = '<valueSetDefinition><sorted>false</sorted><value><fullName>Open</fullName><default>true</default><label>Open</label></value><value><fullName>Closed</fullName><default>false</default><label>Closed</label></value></valueSetDefinition>';

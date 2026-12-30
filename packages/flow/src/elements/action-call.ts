@@ -5,6 +5,7 @@ import type { Value } from '@napex/apex-model';
 import type { Batch, Build, Element } from '../running/compiled.ts';
 import { noteGivenItems } from '../resources/collections.ts';
 import { storeAutomaticOutputs, storesAutomatically } from '../resources/automatic-output.ts';
+import { compileCustomNotification } from './custom-notification.ts';
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
 import { flowGap, gapElement } from '../running/gap.ts';
@@ -38,6 +39,7 @@ function compileAction(b: Build, el: FlowElement): Element {
   const actionType = childText(el.node, 'actionType') ?? '';
   if (actionType === 'emailSimple') return compileSendEmail(b, el);
   if (actionType === 'emailAlert') return compileEmailAlert(b, el);
+  if (actionType === 'customNotificationAction') return compileCustomNotification(b, el);
   if (actionType !== 'apex') return gapElement(b, el.name, `action type ${actionType}`);
   const className = childText(el.node, 'actionName') ?? '';
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => {

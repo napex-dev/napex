@@ -64,6 +64,7 @@ interface SaveTerms {
 export interface SaveCall extends SaveTerms {
   now: Value;
   writesOneTwice?: true;
+  unfoundParents?: ReadonlyMap<number, RowError>;
 }
 
 export interface SaveRequest extends SaveTerms {

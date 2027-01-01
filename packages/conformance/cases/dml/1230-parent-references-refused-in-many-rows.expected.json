@@ -41,80 +41,90 @@
     {
       "line": 12,
       "level": "DEBUG",
+      "message": "insert only an id, null: INVALID_FIELD Field name provided, Id is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert only an id, null, optional: INVALID_FIELD Field name provided, Id is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
       "message": "insert spaces only: INVALID_FIELD Foreign key external ID:  not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away0 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away1 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away2 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away3 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away4 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away5 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away6 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away7 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away8 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: away9 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: need10 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: need11 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: need12 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: need13 not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 38,
+      "line": 40,
       "level": "DEBUG",
       "message": "many 1 Foreign key external ID: need14 not found for field Ext__c in entity Sb_Keyed__c"
     },
@@ -134,7 +144,7 @@
       "message": "AFTER_INSERT need true null maybe false null"
     },
     {
-      "line": 46,
+      "line": 48,
       "level": "DEBUG",
       "message": "upsert by key 1 REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] ; 2 INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
     },
@@ -154,7 +164,7 @@
       "message": "AFTER_INSERT need true null maybe false null"
     },
     {
-      "line": 46,
+      "line": 48,
       "level": "DEBUG",
       "message": "upsert by id 1 REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] ; 2 INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
     },
@@ -184,22 +194,22 @@
       "message": "AFTER_INSERT need true null maybe false null"
     },
     {
-      "line": 58,
+      "line": 60,
       "level": "DEBUG",
       "message": "upsert in part true created true "
     },
     {
-      "line": 58,
+      "line": 60,
       "level": "DEBUG",
       "message": "upsert in part false created true Required fields are missing: [Need__c]"
     },
     {
-      "line": 58,
+      "line": 60,
       "level": "DEBUG",
       "message": "upsert in part false created false Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
     },
     {
-      "line": 61,
+      "line": 63,
       "level": "DEBUG",
       "message": "user mode a"
     }

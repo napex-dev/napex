@@ -1,4 +1,4 @@
-import { findField, newSObject, ref, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { findField, newSObject, ref, sobjectOf, string, decimal, Decimal, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import { fakeHost } from '../../test/fake-host.ts';
 import { save } from './order-of-execution/save.ts';
@@ -6,7 +6,7 @@ import type { SaveHost } from './save-host.ts';
 
 const field = (name: string, type: string, extra: object = {}) => ({ name, label: name.replace('__c', ''), type, createable: true, updateable: true, nillable: true, custom: name.endsWith('__c'), ...extra });
 const lookup = (name: string, extra: object = {}) => field(`${name}__c`, 'reference', { referenceTo: ['Keyed__c'], relationshipName: `${name}__r`, ...extra });
-const keyed = { name: 'Keyed__c', keyPrefix: 'a01', fields: [field('Id', 'id'), field('Name', 'string', { nameField: true, idLookup: true }), field('Ext__c', 'string', { externalId: true }), field('Solo__c', 'string', { idLookup: true })] } as unknown as SObjectDescribe;
+const keyed = { name: 'Keyed__c', keyPrefix: 'a01', fields: [field('Id', 'id'), field('Name', 'string', { nameField: true, idLookup: true }), field('Ext__c', 'string', { externalId: true }), field('Solo__c', 'string', { idLookup: true }), field('Num__c', 'double', { externalId: true })] } as unknown as SObjectDescribe;
 const link = { name: 'Link__c', keyPrefix: 'a02', fields: [field('Id', 'id'), field('Ext__c', 'string', { externalId: true }), lookup('Need', { nillable: false }), lookup('Maybe'), lookup('Fixed', { updateable: false })] } as unknown as SObjectDescribe;
 
 const record = (d: SObjectDescribe, values: Record<string, string>, parents: Record<string, ApexObject> = {}): ApexObject => {
@@ -62,6 +62,24 @@ describe('a lookup set through a parent record without an Id', () => {
     const [saved] = insert(host, record(link, { Need__c: ids[0]!, Fixed__c: ids[0]! }));
     const [updated] = save(host, { verb: 'update', allOrNone: false, rows: [record(link, { Id: saved!.id! }, { Fixed__r: named({ Ext__c: 'none' }) })] });
     expect(updated!.errors).toEqual([]);
+  });
+
+  it('tells two long numbers apart', () => {
+    const { host } = org();
+    const numbered = (n: string) => {
+      const made = named({});
+      sobjectOf(made)!.fields.set('num__c', { name: 'Num__c', value: decimal(Decimal.parse(n)) });
+      return made;
+    };
+    const ids = insert(host, numbered('100000000000000001'), numbered('100000000000000002')).map((r) => r.id);
+    const [saved] = insert(host, record(link, {}, { Need__r: numbered('100000000000000002.0') }));
+    expect(stored(host, saved!.id!, 'need__c')).toMatchObject({ v: ids[1] });
+  });
+
+  it('stops with a Gap when an upsert by key cannot find the parent of a lookup that cannot change', () => {
+    const { host } = org();
+    const row = record(link, { Ext__c: 'K' }, { Fixed__r: named({ Ext__c: 'none' }) });
+    expect(() => save(host, { verb: 'upsert', allOrNone: false, rows: [row], matchOn: { sobject: 'Link__c', field: 'Ext__c' } })).toThrow('a lookup that cannot change');
   });
 
   it('refuses an upserted row before its key is matched, as not created', () => {

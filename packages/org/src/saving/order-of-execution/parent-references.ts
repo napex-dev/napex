@@ -1,6 +1,7 @@
-// Order of execution, parent references: a lookup set through a parent record that has no Id (`Parent__r = new Parent__c(Ext__c = 'x')`), which a save resolves by that one field before any trigger, or refuses (cases dml/1224-1231).
+// Order of execution, parent references: a lookup set through a parent record that has no Id (`Parent__r = new Parent__c(Ext__c = 'x')`), which a save resolves by that one field before any trigger, or refuses (cases dml/1224-1232).
 
 import type { SaveHost } from '../save-host.ts';
+import { accessView } from '../../access/index.ts';
 import { NotImplementedError, findField, findRelationship, javaHashOrder, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectDescribe, type Slot, type Value } from '@napex/apex-model';
 import { sobject } from './rows.ts';
 import type { RowError, TriggerOp } from './types.ts';
@@ -21,7 +22,7 @@ interface ParentKey {
 interface ReferringRow {
   index: number;
   record: ApexObject;
-  kind: TriggerOp;
+  kind: TriggerOp | 'upsert by key';
 }
 
 export interface ResolvedParents {
@@ -31,7 +32,7 @@ export interface ResolvedParents {
 
 const invalid = (message: string): RowError => ({ code: 'INVALID_FIELD', message, fields: [] });
 
-const isParentKey = (f: FieldDescribe): boolean => !!(f.custom ? f.externalId : f.idLookup);
+const isParentKey = (f: FieldDescribe): boolean => f.type !== 'id' && !!(f.custom ? f.externalId : f.idLookup);
 
 function keyText(host: SaveHost, f: FieldDescribe, value: Value): string {
   if (value?.t !== 'String') return host.textOf(value);
@@ -39,7 +40,7 @@ function keyText(host: SaveHost, f: FieldDescribe, value: Value): string {
   return f.caseSensitive ? value.v.trim() : value.v.trim().toLowerCase();
 }
 
-const matchText = (f: FieldDescribe, text: string): string => (f.type === 'double' ? String(Number(text)) : text);
+const matchText = (f: FieldDescribe, text: string): string => (f.type === 'double' && text.includes('.') ? text.replace(/\.?0+$/, '') : text);
 
 class ParentKeys {
   private readonly keys = new Map<string, ParentKey>();
@@ -89,6 +90,14 @@ const isReference = (r: Reference | RowError): r is Reference => 'lookup' in r;
 
 const holders = ({ key, value }: Reference): string[] => key.held.get(matchText(key.field, value)) ?? [];
 
+function refuseHidden(host: SaveHost, describe: SObjectDescribe, reference: Reference): void {
+  const { lookup, key } = reference;
+  const view = accessView(host.run, host.caller);
+  const found = holders(reference).map((id) => host.run.store.records.get(id)!);
+  const hidden = view.readable(key.parent, found).length < found.length || (view.enforcedOnSave() && (!view.canField(key.parent, key.field, 'read') || !view.canField(describe, lookup, 'edit')));
+  if (hidden) throw new NotImplementedError('a lookup set through a parent, a key or a lookup field the running user has no access to', host.loc);
+}
+
 function unresolved(reference: Reference): RowError {
   const { parent, field } = reference.key;
   const ids = holders(reference);
@@ -116,10 +125,13 @@ export function resolveParents(host: SaveHost, rows: readonly ReferringRow[]): R
   for (const { index, record, kind } of rows) {
     const { describe, parents } = sobject(record);
     const named = [...parents.values()].flatMap(({ name, value }) => {
-      const parent = value?.t === 'Ref' ? sobjectOf(value.v) : undefined;
       const lookup = findRelationship(describe, name);
-      if (!parent || !lookup || (parent.fields.get('id')?.value ?? null) !== null) return [];
-      return kind === 'update' && !lookup.updateable ? [] : [referenceOf(host, keys, record, lookup, name, (value as { v: ApexObject }).v)];
+      if (value?.t !== 'Ref' || !lookup || (sobjectOf(value.v)?.fields.get('id')?.value ?? null) !== null) return [];
+      if (kind === 'update' && !lookup.updateable) return [];
+      const reference = referenceOf(host, keys, record, lookup, name, value.v);
+      if (isReference(reference)) refuseHidden(host, describe, reference);
+      if (kind === 'upsert by key' && !lookup.updateable && !(isReference(reference) && holders(reference).length === 1)) throw new NotImplementedError('an upsert by a key with a parent it cannot find for a lookup that cannot change', host.loc);
+      return [reference];
     });
     const malformed = named.filter((r): r is RowError => !isReference(r));
     if (malformed.length > 1) throw new NotImplementedError('a save of a record with two parent records that name no parent', host.loc);

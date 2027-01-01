@@ -32,6 +32,8 @@ ins('case-sensitive, spaces', new Sb_Link__c(Need__r = new Sb_Keyed__c(Tight__c 
 ins('case-sensitive, another case', new Sb_Link__c(Need__r = new Sb_Keyed__c(Tight__c = 'aB')), 'Need__c');
 ins('case-sensitive, not there', new Sb_Link__c(Need__r = new Sb_Keyed__c(Tight__c = ' NoNe ')), 'Need__c');
 ins('id null', new Sb_Link__c(Need__r = new Sb_Keyed__c(Id = null, Ext__c = 'A')), 'Need__c');
+ins('only an id, null', new Sb_Link__c(Need__r = new Sb_Keyed__c(Id = null)), 'Need__c');
+ins('only an id, null, optional', new Sb_Link__c(Need__c = a.Id, Maybe__r = new Sb_Keyed__c(Id = null)), 'Maybe__c');
 ins('spaces only', new Sb_Link__c(Need__r = new Sb_Keyed__c(Ext__c = '  ')), 'Need__c');
 List<Sb_Link__c> many = new List<Sb_Link__c>();
 for (Integer i = 0; i < 15; i++) many.add(new Sb_Link__c(Need__r = new Sb_Keyed__c(Ext__c = 'need' + i), Maybe__r = new Sb_Keyed__c(Ext__c = 'away' + i)));

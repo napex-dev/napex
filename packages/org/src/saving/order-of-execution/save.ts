@@ -47,8 +47,9 @@ export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, 
       refused.forEach((r, index) => r.errors.length && traceRefused(host, sobject(rows[index]!).describe.name, verb, 'before the save', index, r.errors));
       return refused;
     }
-    const parentless = new Map(verb === 'upsert' ? resolveParents(host, rows.map((record, index) => ({ index, record, kind: idOf(record) ? 'update' : 'insert' }))).refused : []);
-    const match = verb === 'upsert' && matchOn ? matchRows(host, rows, matchOn, parentless) : undefined;
+    const upserted = rows.map((record, index) => ({ index, record, kind: idOf(record) ? ('update' as const) : matchOn ? ('upsert by key' as const) : ('insert' as const) }));
+    const unfoundParents = verb === 'upsert' ? resolveParents(host, upserted).refused : undefined;
+    const match = verb === 'upsert' && matchOn ? matchRows(host, rows, matchOn, unfoundParents) : undefined;
     for (const [index, r] of match?.refused ?? []) traceRefused(host, sobject(rows[index]!).describe.name, verb, 'match', index, r.errors);
     if (match?.refused.size && allOrNone) {
       throw dmlException(host.loc, verb, [...match.refused].map(([index, r]) => ({ ...r.errors[0]!, index, id: idOf(rows[index]!) })), rows);
@@ -64,13 +65,13 @@ export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, 
       if (twice) refuseTriggers(host, rows);
       for (const { kind, indices } of groupsOf(rows, kinds)) {
         const own = plan?.(planFor(host, sobject(rows[indices[0]!]!).describe.name, kind));
-        saveAttempts(host, { verb, allOrNone, options, entry, ofFlow, now, ...(twice && { writesOneTwice: true }) }, { kind, rows, indices, results }, { call, matched: match?.ids, once, plan: own });
+        saveAttempts(host, { verb, allOrNone, options, entry, ofFlow, now, unfoundParents, ...(twice && { writesOneTwice: true }) }, { kind, rows, indices, results }, { call, matched: match?.ids, once, plan: own });
       }
     } catch (err) {
       if (allOrNone) unsaved.forEach((r) => sobject(r).fields.delete('id'));
       throw err;
     }
-    if (verb === 'upsert') results.forEach((r, i) => (r.created ??= kinds[i] === 'insert' && !parentless.has(i)));
+    if (verb === 'upsert') results.forEach((r, i) => (r.created ??= kinds[i] === 'insert' && !unfoundParents?.has(i)));
     return results;
   });
 }

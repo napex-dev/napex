@@ -70,11 +70,11 @@ function givenRefusal(at: Attempt, row: AttemptRow): RowError | null {
 }
 
 export const systemValidation: Phase = (at) => {
-  const parents = resolveParents(at.host, at.rows.filter((r) => r.kind === 'insert' || r.kind === 'update'));
+  const parents = resolveParents(at.host, at.rows.filter((r) => (r.kind === 'insert' || r.kind === 'update') && !at.unfoundParents?.has(r.index)));
   for (const row of at.rows) {
     const lookups = parents.lookups.get(row.index);
     if (lookups) row.record = withLookups(row.record, lookups);
-    const refusal = refusalOf(at, row) ?? parents.refused.get(row.index) ?? givenRefusal(at, row);
+    const refusal = refusalOf(at, row) ?? at.unfoundParents?.get(row.index) ?? parents.refused.get(row.index) ?? givenRefusal(at, row);
     const held = !refusal && row.kind === 'update' ? selfReferenceRefusal(at.host.run, row.id!, 'update') : null;
     if (held) at.errors.set(row.index, [held]);
     if (!refusal) continue;

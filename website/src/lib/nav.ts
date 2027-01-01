@@ -47,6 +47,7 @@ export const sections: Section[] = [
       ['reference/permissions', 'Permissions and sharing'],
       ['reference/preview', 'Component preview'],
       ['reference/compatibility', 'Compatibility'],
+      ['reference/flow-limits', 'Flow limits'],
       ['reference/glossary', 'Glossary'],
     ],
   },

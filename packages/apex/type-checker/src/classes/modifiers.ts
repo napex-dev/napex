@@ -1,4 +1,4 @@
-// Checker: declarations — which modifiers and annotations each kind of declaration takes, read one at a time in the order written (cases compile/290, 295).
+// Checker: declarations — which modifiers and annotations each kind of declaration takes, read one at a time in the order written (cases compile/290, 295, 308, 309).
 
 import type * as A from '@napex/apex-parser';
 
@@ -110,7 +110,7 @@ function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {
     if (!all.includes('static')) found.push({ message: `${what} methods must be declared as static` });
   };
   const isSince = (version: number) => (d.apiVersion ?? version) >= version;
-  const testMethod = (what: 'testMethod' | 'IsTest' | 'TestSetup', alsoAsks?: () => void) => {
+  const validateTestMethod = (what: 'testMethod' | 'IsTest' | 'TestSetup', alsoAsks?: () => void) => {
     if (d.nested) return report(`${what} can only be used on methods of a top level type`);
     const before = found.length;
     needsStatic(what);
@@ -149,7 +149,7 @@ function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {
         return method || d.kind === 'classes' ? report(`${d.kind} are by default final`) : undefined;
       case 'testmethod':
         if (!method) return;
-        return testMethod('testMethod', () => {
+        return validateTestMethod('testMethod', () => {
           if (annotations.includes('istest')) found.push({ message: 'testMethod are by default IsTest' });
         });
       case 'webservice': {
@@ -164,11 +164,11 @@ function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {
           const extendable = keywords.find((m) => m === 'virtual' || m === 'abstract');
           return extendable ? report(`IsTest classes cannot be ${extendable}`) : undefined;
         }
-        return method ? testMethod('IsTest') : undefined;
+        return method ? validateTestMethod('IsTest') : undefined;
       }
       case 'testsetup':
         if (!method) return;
-        return testMethod('TestSetup', () => {
+        return validateTestMethod('TestSetup', () => {
           if (!isSince(TEST_SETUP_SINCE)) found.push({ message: `TestSetup methods must be in version ${TEST_SETUP_SINCE} or higher` });
           if (!d.returnsVoid) found.push({ message: 'Test setup method must return void' });
           for (const other of ['testmethod', 'istest']) if (all.includes(other)) found.push({ message: `TestSetup methods cannot be ${written(other)}` });

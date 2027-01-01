@@ -332,9 +332,6 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         const seesData = seeAllData(cls.decl.annotations) || seeAllData(m.annotations);
         if (inherited) {
           result = { outcome: 'Fail', message: null, stackTrace: null, notImplemented: inherited };
-        } else if (seesData && setups.length) {
-          const feature = 'not implemented: SeeAllData=true in a class with @TestSetup (the org does not allow it)';
-          result = { outcome: 'Fail', message: null, stackTrace: null, notImplemented: feature };
         } else if (setup && 'failure' in setup) {
           result = { ...setup.failure, debug: [...(setup.failure.debug ?? [])] };
         } else {

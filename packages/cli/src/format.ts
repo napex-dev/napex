@@ -130,7 +130,7 @@ export function shareableReport({ napex, classes, parseErrors, flows, missing }:
   return [
     `Napex ${napex}`,
     `${classes} classes, ${parseErrors} that do not parse`,
-    `${flows.built} of ${flows.startable} active flows a test can start have every step built`,
+    ...(flows ? [`${flows.built} of ${flows.startable} active flows a test can start have every step built`] : []),
     `${missing.length} features missing${missing.length ? ', by the places that use them' : ''}`,
     ...missing.map(({ feature, count }) => `  ${String(count).padStart(width)}  ${feature}`),
   ].join('\n');

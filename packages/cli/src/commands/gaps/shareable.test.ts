@@ -25,7 +25,9 @@ const flow = `<Flow ${META}><processType>AutoLaunchedFlow</processType><status>A
   ${assign('ZqOne', 'ZqMissing', 'ZqNowhere.ZqField__c.ZqDeep__c', 'ZqTwo')}
   ${assign('ZqTwo', 'ZqText', '$Permission.ZqPermission', 'ZqThree')}
   ${assign('ZqThree', 'ZqMissing.ZqField__c', 'ZqFormula', 'ZqFour', 'Add')}
-  ${assign('ZqFour', 'ZqText', '$Label.zqns.ZqLabel', 'ZqFive')}
+  ${assign('ZqFour', 'ZqText', '$Label.zqns.ZqLabel', 'ZqGlobal')}
+  ${assign('ZqGlobal', 'ZqText', '$Flow.ZqOne', 'ZqAlone')}
+  ${assign('ZqAlone', 'ZqText', '$ZqAlone.ZqField__c', 'ZqFive')}
   <subflows><name>ZqFive</name><flowName>zqns__ZqChild</flowName><connector><targetReference>ZqSix</targetReference></connector></subflows>
   <transforms><name>ZqSix</name></transforms>
   <formulas><name>ZqFormula</name><dataType>String</dataType><expression>{!$Setup.ZqSetting__c.ZqField__c} &amp; {!ZqUnknown}</expression></formulas>
@@ -69,6 +71,12 @@ describe('napex gaps --shareable', () => {
     expect(stdout).toMatch(/^Napex \d+\.\d+\.\d+\n3 classes, 1 that do not parse\n0 of 1 active flows/);
     for (const feature of ['assignment rule … on …', 'flow: element transforms', 'flow: reference to $Permission.…', 'flow: assignment to …', 'HttpRequest.…', 'LeadConvert.setRelatedPersonAccountRecord', 'Operations.retrieve']) expect(stdout).toContain(`  ${feature}`);
     expect(status).toBe(1);
+  });
+
+  it('counts no flows for one class, whose flows are not read', async () => {
+    const dir = marked();
+    expect((await napex(dir, ['gaps', 'ZqService', '--shareable'])).stdout).not.toContain('active flows');
+    expect(JSON.parse((await napex(dir, ['gaps', 'ZqService', '--shareable', '--json'])).stdout)).not.toHaveProperty('flows');
   });
 
   it('is named, with the page for a new issue, by the last line of the full report', async () => {

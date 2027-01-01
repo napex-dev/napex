@@ -5,11 +5,11 @@ import type { GapReport } from './gapscan.ts';
 export interface ShareableGaps {
   classes: number;
   parseErrors: number;
-  flows: { startable: number; built: number };
+  flows?: { startable: number; built: number };
   missing: { feature: string; count: number }[];
 }
 
-export function shareableGaps({ classes, parseErrors, gaps, missing, automations, flows }: GapReport): ShareableGaps {
+export function shareableGaps({ root, classes, parseErrors, gaps, missing, automations, flows }: GapReport): ShareableGaps {
   const counts = new Map<string, number>();
   const add = (feature: string, count = 1) => counts.set(feature, (counts.get(feature) ?? 0) + count);
   for (const { general, count } of [...gaps, ...missing]) add(general, count);
@@ -19,7 +19,7 @@ export function shareableGaps({ classes, parseErrors, gaps, missing, automations
   return {
     classes,
     parseErrors: parseErrors.length,
-    flows: { startable: flows.startable, built: flows.built },
+    ...(root === null && { flows: { startable: flows.startable, built: flows.built } }),
     missing: [...counts].map(([feature, count]) => ({ feature, count })).sort((a, b) => b.count - a.count || a.feature.localeCompare(b.feature)),
   };
 }

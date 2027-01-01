@@ -17,7 +17,13 @@ export function feature(strings: TemplateStringsArray, ...parts: (string | numbe
   };
 }
 
+const GLOBALS = new Set(['$action', '$api', '$client', '$component', '$custommetadata', '$flow', '$label', '$objecttype', '$orchestration', '$organization', '$permission', '$profile', '$record', '$record__prior', '$resource', '$setup', '$system', '$user', '$userrole']);
+const FLOW_FIELDS = new Set(['activestages', 'currentdate', 'currentdatetime', 'currentrecord', 'currentstage', 'faultmessage', 'interviewguid', 'interviewstarttime']);
+
 export function referenceName(name: string): Feature {
   const [head = '', ...path] = name.split('.');
-  return head.startsWith('$') && path.length ? feature`${safeToShow(head)}.${path.join('.')}` : head.startsWith('$') ? safeToShow(head) : feature`${name}`;
+  const global = head.toLowerCase();
+  if (!GLOBALS.has(global)) return feature`${name}`;
+  if (!path.length || (global === '$flow' && path.length === 1 && FLOW_FIELDS.has(path[0]!.toLowerCase()))) return safeToShow(name);
+  return feature`${safeToShow(head)}.${path.join('.')}`;
 }

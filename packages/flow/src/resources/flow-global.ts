@@ -32,5 +32,5 @@ export function compileFlowGlobal(b: Build, element: string, field: string | und
       return lower === 'currentdate' ? clock.date : clock.datetime;
     };
   }
-  return b.gap(element, safeToShow(`$Flow${field ? `.${field}` : ''}`));
+  return b.gap(element, referenceName(`$Flow${field ? `.${field}` : ''}`));
 }

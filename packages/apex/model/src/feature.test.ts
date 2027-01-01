@@ -10,7 +10,8 @@ describe('feature', () => {
     expect(feature`Get Records with ${feature`filter logic ${'1 AND 2'}`}`).toEqual({ text: 'Get Records with filter logic 1 AND 2', general: 'Get Records with filter logic …' });
   });
 
-  it('shows of a reference only the global it reads', () => {
-    expect(['$Setup.Mine__c.Rate__c', '$Record', 'Invoice.Total__c'].map((name) => referenceName(name).general)).toEqual(['$Setup.…', '$Record', '…']);
+  it('shows of a reference only the global it reads, and a field of $Flow that Salesforce gives', () => {
+    const general = { '$Setup.Mine__c.Rate__c': '$Setup.…', $Record: '$Record', 'Invoice.Total__c': '…', '$Flow.InterviewGuid': '$Flow.InterviewGuid', '$Flow.Mine': '$Flow.…', $Mine: '…', '$Mine.Rate__c': '…' };
+    expect(Object.keys(general).map((name) => referenceName(name).general)).toEqual(Object.values(general));
   });
 });

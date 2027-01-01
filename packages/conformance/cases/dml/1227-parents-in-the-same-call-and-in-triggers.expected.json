@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "parent first: field null stored true"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "child first Insert failed. First exception on row 0; first error: INVALID_FIELD, Foreign key external ID: e not found for field Ext__c in entity Sb_Keyed__c: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert deleted parent: INVALID_FIELD Foreign key external ID: b not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need true null maybe false null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT need true null maybe false null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert trigger shows: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert trigger shows, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert trigger shows, id and name: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field a parent true"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need true null maybe false null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT need true null maybe false null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert trigger sets a parent: saved | id true field null parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need false null maybe false null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert trigger sets a parent of a required lookup: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent false"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need true null maybe true null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT need true null maybe true null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert trigger changes the id: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_UPDATE need true null maybe true null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_UPDATE need true null maybe true null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update trigger shows: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need true null maybe false null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need true null maybe false null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT need true null maybe false null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT need true null maybe false null"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "queries 0"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 0: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 1: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 2: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    }
+  ],
+  "exception": null
+}

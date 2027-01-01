@@ -9,6 +9,7 @@ import type { SavePlan } from './save-plan.ts';
 import { eventRefusal } from './event-refusal.ts';
 import { checkCall, nested } from './once-per-call.ts';
 import { idOf, sobject } from './rows.ts';
+import { resolveParents } from './parent-references.ts';
 import { matchRows } from './upsert-match.ts';
 import { traceRefused } from './trace.ts';
 import { dmlException } from './exception.ts';
@@ -46,7 +47,8 @@ export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, 
       refused.forEach((r, index) => r.errors.length && traceRefused(host, sobject(rows[index]!).describe.name, verb, 'before the save', index, r.errors));
       return refused;
     }
-    const match = verb === 'upsert' && matchOn ? matchRows(host, rows, matchOn) : undefined;
+    const parentless = new Map(verb === 'upsert' ? resolveParents(host, rows.map((record, index) => ({ index, record, kind: idOf(record) ? 'update' : 'insert' }))).refused : []);
+    const match = verb === 'upsert' && matchOn ? matchRows(host, rows, matchOn, parentless) : undefined;
     for (const [index, r] of match?.refused ?? []) traceRefused(host, sobject(rows[index]!).describe.name, verb, 'match', index, r.errors);
     if (match?.refused.size && allOrNone) {
       throw dmlException(host.loc, verb, [...match.refused].map(([index, r]) => ({ ...r.errors[0]!, index, id: idOf(rows[index]!) })), rows);
@@ -68,7 +70,7 @@ export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, 
       if (allOrNone) unsaved.forEach((r) => sobject(r).fields.delete('id'));
       throw err;
     }
-    if (verb === 'upsert') results.forEach((r, i) => (r.created ??= kinds[i] === 'insert'));
+    if (verb === 'upsert') results.forEach((r, i) => (r.created ??= kinds[i] === 'insert' && !parentless.has(i)));
     return results;
   });
 }

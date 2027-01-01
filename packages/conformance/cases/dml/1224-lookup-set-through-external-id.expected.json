@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert master: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert master, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert both lookups, neither parent there: INVALID_FIELD Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert no such parent and a text too long: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert no such parent and a required field missing: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update required: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update required, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id true field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update optional: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update optional, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id true field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update master: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update master, no such parent: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id true field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "upsert new, required created true: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "upsert new, no such parent created false: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "upsert held, required created false: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "upsert held, optional created false: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "upsert held, no such parent created false: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "upsert by Id null stored c"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "Insert failed. First exception on row 1; first error: INVALID_FIELD, Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c: [] | 1 1 () INVALID_FIELD"
+    }
+  ],
+  "exception": null
+}

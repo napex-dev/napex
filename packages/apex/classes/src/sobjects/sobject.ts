@@ -77,7 +77,7 @@ function cloneSObject(ctx: NativeContext, self: Value, flags: Value[]): Value {
   const s = state(self);
   const copy = (v: Value): Value => {
     if (!deep || v?.t !== 'Ref') return v;
-    if (sobjectOf(v.v)) return cloneSObject(ctx, v, [boolean(preserveId), boolean(true), boolean(timestamps), boolean(autonumber)]);
+    if (sobjectOf(v.v)) return cloneSObject(ctx, v, [boolean(true), boolean(true), boolean(timestamps), boolean(autonumber)]);
     if (v.v.type.name === 'List') return ctx.call(v, 'deepClone', [boolean(preserveId), boolean(timestamps), boolean(autonumber)]);
     return v;
   };

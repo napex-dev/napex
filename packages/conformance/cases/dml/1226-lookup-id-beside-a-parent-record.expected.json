@@ -1,0 +1,258 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert same: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert other: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert other, parent first: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id and no such parent: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id null: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert parent null: saved | id true field a parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert only parent null: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, other: INVALID_FIELD Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c ()  | id false field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, id null: INVALID_FIELD Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert a saved parent: saved | id true field a parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert only a saved parent: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update other: INVALID_FIELD Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c ()  | id true field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update id null: INVALID_FIELD Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c ()  | id true field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update back: saved | id true field a parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update only parent null: saved | id true field null parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert first save: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update second save of it: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update with another parent: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update with another id: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id true field c parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update back: saved | id true field a parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried, unchanged: saved | id true field a parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried, another id: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried, id null: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update back: saved | id true field a parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried, external id of the parent changed: saved | id true field a parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried, another parent: INVALID_FIELD Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c ()  | id true field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried with only the parent: saved | id true field a parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried with only the parent, id set: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried with only the parent, id null: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried without a parent: saved | id true field null parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried without a parent, id set: saved | id true field a parent false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update queried id, parent set: INVALID_FIELD Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c ()  | id true field a parent true"
+    }
+  ],
+  "exception": null
+}

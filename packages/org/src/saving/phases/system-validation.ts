@@ -1,4 +1,4 @@
-// Order of execution, phase system validation: the refusals the org makes before any trigger runs, for every row kind: its Id, a malformed email address, a text given longer than its field (case dml/367), and the delete of a record the platform locks.
+// Order of execution, phase system validation: the refusals the org makes before any trigger runs, for every row kind: its Id, a parent record that names no parent, a malformed email address, a text given longer than its field (case dml/367), and the delete of a record the platform locks.
 
 import { NotImplementedError, isFixedMaster, isPlatformEvent } from '@napex/apex-model';
 import { accessView } from '../../access/index.ts';
@@ -6,6 +6,7 @@ import { badAddress, holdsAddress } from '../checks/email-address.ts';
 import { givenTooLong } from '../checks/field-checks.ts';
 import type { StoredRecord } from '../../records/index.ts';
 import { selfReferenceRefusal } from '../order-of-execution/fire.ts';
+import { resolveParents, withLookups } from '../order-of-execution/parent-references.ts';
 import { restrictedPicklistRefusal } from '../order-of-execution/picklist-values.ts';
 import { recordTypeRefusal } from '../order-of-execution/record-type-defaults.ts';
 import { sobject } from '../order-of-execution/rows.ts';
@@ -69,8 +70,11 @@ function givenRefusal(at: Attempt, row: AttemptRow): RowError | null {
 }
 
 export const systemValidation: Phase = (at) => {
+  const parents = resolveParents(at.host, at.rows.filter((r) => r.kind === 'insert' || r.kind === 'update'));
   for (const row of at.rows) {
-    const refusal = refusalOf(at, row) ?? givenRefusal(at, row);
+    const lookups = parents.lookups.get(row.index);
+    if (lookups) row.record = withLookups(row.record, lookups);
+    const refusal = refusalOf(at, row) ?? parents.refused.get(row.index) ?? givenRefusal(at, row);
     const held = !refusal && row.kind === 'update' ? selfReferenceRefusal(at.host.run, row.id!, 'update') : null;
     if (held) at.errors.set(row.index, [held]);
     if (!refusal) continue;

@@ -1,0 +1,583 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Dried or Other: Other"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Dried or Picked: Picked"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Dried or Shaded: Shaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Dried or Soaked: Soaked"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Dried or Unshaded: Unshaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Other or Picked: Other"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Other or Shaded: Shaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Other or Soaked: Soaked"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Other or Unshaded: Unshaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Picked or Shaded: Shaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Picked or Soaked: Soaked"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Picked or Unshaded: Unshaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Shaded or Soaked: Soaked"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Shaded or Unshaded: Unshaded"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Soaked or Unshaded: Unshaded"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Ext__c or Code__c: Ext__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Ext__c or Num__c: Num__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Ext__c or Name: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Ext__c or Tight__c: Tight__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Code__c or Ext__c: Ext__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Code__c or Num__c: Num__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Code__c or Name: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Code__c or Tight__c: Tight__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Num__c or Ext__c: Num__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Num__c or Code__c: Num__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Num__c or Name: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Num__c or Tight__c: Num__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name or Ext__c: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name or Code__c: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name or Num__c: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name or Tight__c: Name"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Tight__c or Ext__c: Tight__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Tight__c or Code__c: Tight__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Tight__c or Num__c: Num__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Tight__c or Name: Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "two of Code or Num: Num"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "two of Code or Name: Name"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Code, none of Ext__c: INVALID_FIELD"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Code, none of Code__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Code, none of Num__c: INVALID_FIELD"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Code, none of Name: INVALID_FIELD"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Code, none of Tight__c: INVALID_FIELD"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "two of Num or Code: Num"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "two of Num or Name: Name"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Num, none of Ext__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Num, none of Code__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Num, none of Num__c: INVALID_FIELD"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Num, none of Name: INVALID_FIELD"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Num, none of Tight__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "two of Name or Code: Name"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "two of Name or Num: Name"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Name, none of Ext__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Name, none of Code__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Name, none of Num__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Name, none of Name: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "two of Name, none of Tight__c: DUPLICATE_EXTERNAL_ID"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no field, maybe two fields: More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no field, maybe null: Ext__c not specified"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no field, maybe no key: Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no field, maybe id beside: Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need two fields, maybe no field: No fields provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need two fields, maybe null: Ext__c not specified"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need two fields, maybe no key: Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need two fields, maybe id beside: Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need null, maybe no field: No fields provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need null, maybe two fields: More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need null, maybe no key: Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need null, maybe id beside: Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no key, maybe no field: No fields provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no key, maybe two fields: More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no key, maybe null: Ext__c not specified"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need no key, maybe id beside: Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need id beside, maybe no field: No fields provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need id beside, maybe two fields: More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need id beside, maybe null: Ext__c not specified"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need id beside, maybe no key: Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "need id beside, maybe id beside: Cannot specify both an external ID reference Maybe__r and a salesforce id, Maybe__c"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "two of two records: 1 Name: more than one record found for external id field: [<id>, <id>]"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "two of two records, swapped: 1 Name: more than one record found for external id field: [<id>, <id>]"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext need, code need: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code need, ext need: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext need, code maybe: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code need, ext maybe: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext need, code none: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code need, ext none: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext need, code nil: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code need, ext nil: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext maybe, code need: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code maybe, ext need: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext maybe, code maybe: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code maybe, ext maybe: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext maybe, code none: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code maybe, ext none: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext maybe, code nil: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code maybe, ext nil: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext none, code need: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code none, ext need: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext none, code maybe: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code none, ext maybe: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext none, code none: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code none, ext none: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext none, code nil: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code none, ext nil: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext nil, code need: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code nil, ext need: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext nil, code maybe: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code nil, ext maybe: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext nil, code none: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code nil, ext none: 1 Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "ext nil, code nil: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "code nil, ext nil: 1 Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "contact and user: 1 Foreign key external ID: nobody@nowhere.sb not found for field Username in entity User"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "contact and user: 1 Foreign key external ID: somebody@nowhere.sb not found for field Username in entity User"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "two keys of one hash bucket: 1 Foreign key external ID: need not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "two keys of one hash bucket, swapped: 1 Foreign key external ID: maybe not found for field Ext__c in entity Sb_Keyed__c"
+    }
+  ],
+  "exception": null
+}

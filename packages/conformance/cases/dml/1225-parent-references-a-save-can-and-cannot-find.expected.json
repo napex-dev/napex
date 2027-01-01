@@ -1,0 +1,383 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id in another case: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id with spaces: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id null: MISSING_ARGUMENT Ext__c not specified ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id empty: INVALID_FIELD Foreign key external ID:  not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, number: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, number of another scale: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, number, none: INVALID_FIELD Foreign key external ID: 9 not found for field Num__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, not unique, one: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, not unique, two: DUPLICATE_EXTERNAL_ID Code: more than one record found for external id field: [<id>, <id>] (Code__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, not unique, none: INVALID_FIELD Foreign key external ID: none not found for field Code__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, unique, no external id: INVALID_FIELD Field name provided, Solo__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, unique, no external id, another case: INVALID_FIELD Field name provided, Solo__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, name: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, plain field: INVALID_FIELD Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, plain field null: INVALID_FIELD Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, no field: INVALID_FIELD No fields provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, id: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, id and external id of one: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, id and external id of two: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, id and name: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, id and plain field: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id and name: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, name and external id: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id and plain field: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id and plain field null: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id null and plain field: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, two external ids of one: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, two external ids of two: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert optional, external id and another null: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id in another case: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id with spaces: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id null: MISSING_ARGUMENT Ext__c not specified ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id empty: INVALID_FIELD Foreign key external ID:  not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, number: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, number of another scale: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, number, none: INVALID_FIELD Foreign key external ID: 9 not found for field Num__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, not unique, one: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, not unique, two: DUPLICATE_EXTERNAL_ID Code: more than one record found for external id field: [<id>, <id>] (Code__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, not unique, none: INVALID_FIELD Foreign key external ID: none not found for field Code__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, unique, no external id: INVALID_FIELD Field name provided, Solo__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, unique, no external id, another case: INVALID_FIELD Field name provided, Solo__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, name: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored a"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, plain field: INVALID_FIELD Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, plain field null: INVALID_FIELD Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, no field: INVALID_FIELD No fields provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, id: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, id and external id of one: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, id and external id of two: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, id and name: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, id and plain field: REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] (Need__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id and name: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, name and external id: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id and plain field: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id and plain field null: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id null and plain field: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, two external ids of one: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, two external ids of two: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert required, external id and another null: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    }
+  ],
+  "exception": null
+}

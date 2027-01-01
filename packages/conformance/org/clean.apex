@@ -8,6 +8,8 @@ delete [SELECT Id FROM Task];
 delete [SELECT Id FROM Event];
 delete [SELECT Id FROM Lead];
 delete [SELECT Id FROM Sb_FiltType__c];
+delete [SELECT Id FROM Sb_Link__c];
+delete [SELECT Id FROM Sb_Keyed__c];
 delete [SELECT Id FROM Sb_Start__c];
 delete [SELECT Id FROM Sb_Trig__c];
 delete [SELECT Id FROM Sb_Probe__c];

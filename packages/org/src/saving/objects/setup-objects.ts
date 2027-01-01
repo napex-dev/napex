@@ -216,16 +216,6 @@ function userTypeOf(at: Attempt, profileId: string | null): string | null {
 const fillUser: Phase = (at) => {
   for (const row of liveRows(at)) {
     const { fields } = sobjectOf(row.incoming!)!;
-    const { parents } = sobjectOf(row.record)!;
-    const named = parents.get('profile')?.value;
-    const given = named?.t === 'Ref' ? sobjectOf(named.v) : undefined;
-    if (given && !text(fields, 'ProfileId')) {
-      const wanted = given.fields.get('id')?.value;
-      const profileName = given.fields.get('name')?.value;
-      const found = wanted?.t === 'String' ? at.store.records.get(wanted.v) : profileName?.t === 'String' ? rowsNamed(at.host.run, 'Profile').find((p) => text(p.fields, 'Name') === profileName.v) : undefined;
-      if (!found) throw new NotImplementedError('a User whose Profile record is neither a saved profile nor a name the org has', at.host.loc);
-      putField(fields, at.describe, 'ProfileId', string(found.id));
-    }
     if (!text(fields, 'CommunityNickname')) putField(fields, at.describe, 'CommunityNickname', string(`User${nicknameDigits(text(fields, 'Username') ?? '')}`));
     if (!ownFields(row.record).has('isactive')) putField(fields, at.describe, 'IsActive', boolean(true));
     const type = userTypeOf(at, text(fields, 'ProfileId'));

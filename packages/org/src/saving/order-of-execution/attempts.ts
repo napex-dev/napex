@@ -64,7 +64,7 @@ export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, 
           continue;
         }
         const saved = row.kind === 'insert' ? row.savedAs! : row.id;
-        if (row.kind === 'insert' || row.id !== idOf(row.record)) setField(sobject(row.record), findField(describe, 'Id')!, string(saved!));
+        if (row.kind === 'insert' || row.id !== idOf(rows[row.index]!)) setField(sobject(rows[row.index]!), findField(describe, 'Id')!, string(saved!));
         results[row.index] = { id: saved, errors: [] };
       }
       return;

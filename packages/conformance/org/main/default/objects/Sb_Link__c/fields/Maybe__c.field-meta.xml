@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maybe__c</fullName>
+    <label>Maybe</label>
+    <type>Lookup</type>
+    <referenceTo>Sb_Keyed__c</referenceTo>
+    <relationshipLabel>Maybes</relationshipLabel>
+    <relationshipName>Maybes</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

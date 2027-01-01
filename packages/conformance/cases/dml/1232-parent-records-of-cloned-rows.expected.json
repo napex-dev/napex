@@ -1,0 +1,638 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, clone(): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, clone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, clone(false, true): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, clone(false, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, clone(false, false): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, clone(false, false): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, deepClone(): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, deepClone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, clone(true, true): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, clone(true, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, deepClone(true): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, deepClone(true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried, json: parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried, json: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, clone(): parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, clone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, clone(false, true): parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, clone(false, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, clone(false, false): parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, clone(false, false): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, deepClone(): parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, deepClone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, clone(true, true): parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, clone(true, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, deepClone(true): parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, deepClone(true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried with a name, json: parent id b fields 3 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried with a name, json: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, clone(): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, clone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, clone(false, true): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, clone(false, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, clone(false, false): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, clone(false, false): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, deepClone(): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, deepClone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, clone(true, true): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, clone(true, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, deepClone(true): parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, deepClone(true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "queried without the id, json: parent id b fields 2 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert queried without the id, json: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, clone(): parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, clone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, clone(false, true): parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, clone(false, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, clone(false, false): parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, clone(false, false): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, deepClone(): parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, deepClone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, clone(true, true): parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, clone(true, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, deepClone(true): parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, deepClone(true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "saved parent, json: parent id b fields 6 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert saved parent, json: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, clone(): parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, clone(): saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, clone(false, true): parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, clone(false, true): saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, clone(false, false): parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, clone(false, false): saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, deepClone(): parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, deepClone(): saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, clone(true, true): parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, clone(true, true): saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, deepClone(true): parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, deepClone(true): saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "external id, json: parent id null fields 1 maybe not set"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert external id, json: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, clone(): parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, clone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, clone(false, true): parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, clone(false, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, clone(false, false): parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, clone(false, false): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, deepClone(): parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, deepClone(): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, clone(true, true): parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, clone(true, true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, deepClone(true): parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, deepClone(true): saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id only, json: parent id b fields 1 maybe b"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert id only, json: saved | id true field b parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored b"
+    }
+  ],
+  "exception": null
+}

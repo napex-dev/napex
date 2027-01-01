@@ -1,0 +1,138 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert account by name: INVALID_FIELD Field name provided, Name is not an External ID or indexed field for Account ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert account by number: INVALID_FIELD Field name provided, AccountNumber is not an External ID or indexed field for Account ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert account by id: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert account id beside an account: INVALID_FIELD Cannot specify both an external ID reference Account and a salesforce id, AccountId ()  | id false field acc parent true"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "owner by username: true null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "owner by unknown username: false INVALID_FIELD Foreign key external ID: nobody@nowhere.sb not found for field Username in entity User () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "who by email: true null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "who by email, none: false INVALID_FIELD Foreign key external ID: none@example.com not found for field Email in entity Contact () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "what by name: false INVALID_FIELD Field name provided, Name is not an External ID or indexed field for Account () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "what by external id: false INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Parent__c () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record type by name: true null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record type by developer name: false INVALID_FIELD Field name provided, DeveloperName is not an External ID or indexed field for RecordType () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "fixed master: false INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Parent__c () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "fixed master there: true null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update fixed master, same: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored p"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update fixed master, none: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored p"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "reports to by email: true null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "reports to by email, none: false INVALID_FIELD Foreign key external ID: none@example.com not found for field Email in entity Contact () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "reports to by email, and a malformed email: false INVALID_FIELD Foreign key external ID: none@example.com not found for field Email in entity Contact () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "reports to by name: false INVALID_FIELD Field name provided, LastName is not an External ID or indexed field for Contact () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "only a nested parent: false INVALID_FIELD Field name provided, Parent, is not field for Account () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "a field and a nested parent: false INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Contact () null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "id, field and a nested parent: true null"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,253 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert value, unique: INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert value, not unique: INVALID_FIELD Foreign key external ID: none not found for field Code__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert value, name: INVALID_FIELD Foreign key external ID:  NoNe  not found for field Name in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert value, number: INVALID_FIELD Foreign key external ID: 9.50 not found for field Num__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert not unique, another case: saved | id true field null parent true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  stored c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert name, another case: INVALID_FIELD Foreign key external ID: A not found for field Name in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert name, spaces: INVALID_FIELD Foreign key external ID:  a  not found for field Name in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert name null: MISSING_ARGUMENT Name not specified ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert name empty: INVALID_FIELD Foreign key external ID:  not found for field Name in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert name of two: DUPLICATE_EXTERNAL_ID Name: more than one record found for external id field: [<id>, <id>] (Name)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert maybe then need: INVALID_FIELD Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need then maybe: INVALID_FIELD Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need not there, maybe without a field: INVALID_FIELD No fields provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need without a field, maybe not there: INVALID_FIELD No fields provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need two fields, maybe not there: INVALID_FIELD More than 1 field provided in an external foreign key reference in entity: Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need id and parent, maybe not there: INVALID_FIELD Cannot specify both an external ID reference Need__r and a salesforce id, Need__c ()  | id false field a parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need two records, maybe not there: DUPLICATE_EXTERNAL_ID Code: more than one record found for external id field: [<id>, <id>] (Code__c)  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need not there, maybe two records: INVALID_FIELD Foreign key external ID: nil not found for field Code__c in entity Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need not there, maybe null: MISSING_ARGUMENT Ext__c not specified ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need null, maybe not there: MISSING_ARGUMENT Ext__c not specified ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need no key, maybe not there: INVALID_FIELD Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert need not there, maybe no key: INVALID_FIELD Field name provided, Note__c is not an External ID or indexed field for Sb_Keyed__c ()  | id false field null parent true"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Dried or Other: Foreign key external ID: Dried no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Dried or Picked: Foreign key external ID: Dried no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Dried or Shaded: Foreign key external ID: Shaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Dried or Soaked: Foreign key external ID: Dried no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Dried or Unshaded: Foreign key external ID: Unshaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Other or Picked: Foreign key external ID: Other no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Other or Shaded: Foreign key external ID: Shaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Other or Soaked: Foreign key external ID: Other no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Other or Unshaded: Foreign key external ID: Unshaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Picked or Shaded: Foreign key external ID: Shaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Picked or Soaked: Foreign key external ID: Picked no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Picked or Unshaded: Foreign key external ID: Unshaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Shaded or Soaked: Foreign key external ID: Shaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Shaded or Unshaded: Foreign key external ID: Shaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "Soaked or Unshaded: Foreign key external ID: Unshaded no not found for field Name in entity Sb_Nest__c"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "insert an id on an insert: INVALID_FIELD_FOR_INSERT_UPDATE cannot specify Id in an insert call (Id)  | id true field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update no id: MISSING_ARGUMENT Id not specified in an update call ()  | id false field null parent true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "update a deleted row: ENTITY_IS_DELETED entity is deleted ()  | id true field null parent true"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "upsert without a key INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "upsert of a key twice INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "upsert of a key twice saved"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT need false null maybe false null"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "all: missing, not there 0 REQUIRED_FIELD_MISSING Required fields are missing: [Need__c] ; 1 INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "all: not there, id 0 INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ; 1 INVALID_FIELD_FOR_INSERT_UPDATE cannot specify Id in an insert call"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "all: not there, not there 0 INVALID_FIELD Foreign key external ID: none not found for field Ext__c in entity Sb_Keyed__c ; 1 INVALID_FIELD Foreign key external ID: nil not found for field Ext__c in entity Sb_Keyed__c"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "deleted"
+    }
+  ],
+  "exception": null
+}

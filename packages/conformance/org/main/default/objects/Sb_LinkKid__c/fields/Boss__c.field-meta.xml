@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Boss__c</fullName>
+    <label>Boss</label>
+    <type>MasterDetail</type>
+    <referenceTo>Sb_Keyed__c</referenceTo>
+    <relationshipLabel>Kids</relationshipLabel>
+    <relationshipName>Kids</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
+</CustomField>

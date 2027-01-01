@@ -29,7 +29,13 @@ Folders in `packages/` are named for what an org does. `org` is the simulated or
 
 ## Searching
 
-Nine tenths of the files are cases and recordings, some of them hundreds of KB. Search the source with `git grep -n "<word>" -- packages ':!packages/conformance'`, and the cases by name with `git grep -l`. Send long output to a file and read its tail.
+Nine tenths of the files are cases and recordings, some of them hundreds of KB. Find the lines first, then read only those.
+
+- **A symbol:** the `LSP` tool gives its definition, its references and the symbols of a file. Load it with `ToolSearch` when it is deferred.
+- **Any other text:** `git grep -n "<word>" -- packages ':!packages/conformance'`, and the cases by name with `git grep -l`.
+- **Reading:** print the ranges you need, under 10,000 characters a call. Check several files with `wc -c` before you print them whole.
+- **Tests and logs:** send the output to a file and read the failures.
+- **Output that was cut:** run a narrower command. A hook refuses to page through the saved file.
 
 ## Read when
 

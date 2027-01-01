@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { feature, platformName, referenceName } from './feature.ts';
+import { feature, safeToShow, referenceName } from './feature.ts';
 
 describe('feature', () => {
-  it('hides a part in the general form unless it is marked as the platform\'s own', () => {
-    expect(feature`operator ${platformName('Add')} on ${'Invoice'}`).toEqual({ text: 'operator Add on Invoice', general: 'operator Add on …' });
+  it('hides a part in the general form unless it is marked as safe to show', () => {
+    expect(feature`operator ${safeToShow('Add')} on ${'Invoice'}`).toEqual({ text: 'operator Add on Invoice', general: 'operator Add on …' });
   });
 
   it('keeps what a feature put into another one hides', () => {

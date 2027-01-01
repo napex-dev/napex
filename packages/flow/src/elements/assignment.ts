@@ -1,7 +1,7 @@
 // Flow runner: the Assignment element, which writes values to variables, to fields of a record variable and to fields of `$Record`.
 
 import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
-import { feature, platformName, ref, sobjectOf, type Value } from '@napex/apex-model';
+import { feature, safeToShow, ref, sobjectOf, type Value } from '@napex/apex-model';
 import type { Build, Element, Frame } from '../running/compiled.ts';
 import { compileCalculation } from '../resources/calculation.ts';
 import { withCopy } from '../resources/collections.ts';
@@ -23,7 +23,7 @@ function compileItem(b: Build, element: string, operator: string, target: string
   if ((operator === 'Add' || operator === 'AddAtStart') && recordCollection(b, target)) return compileRecordAdd(b, element, target, operator, value, node);
   if (operator === 'AssignCount') return compileCount(b, element, target, value, node);
   if (operator === 'Add' || operator === 'Subtract') return compileCalculation(b, element, target, operator, value, origin);
-  if (operator !== 'Assign') return b.gap(element, feature`assignment operator ${platformName(operator)}`);
+  if (operator !== 'Assign') return b.gap(element, feature`assignment operator ${safeToShow(operator)}`);
   const write = compileWrite(b, element, target, ASSIGNED_INTO_NOTHING);
   const given = emptyWhenUnset(b, target, value, node);
   return (fr) => write(fr, ownCopy(given(fr)), origin);

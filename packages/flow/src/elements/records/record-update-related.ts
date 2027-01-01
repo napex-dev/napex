@@ -1,7 +1,7 @@
 // Flow runner: the Update Records element of the records related to the triggering record (`$Record.<relationship>`), its parent or its children: one query finds them for the save, and one statement writes each distinct row once (flow questions of #177). Before a delete it writes the parent where it meets `<filters>` (flow questions of #176).
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
-import { feature, platformName, referenceName, findChildRelationship, findField, findRelationship, getField, newSObject, setField, sobjectOf, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { feature, safeToShow, referenceName, findChildRelationship, findField, findRelationship, getField, newSObject, setField, sobjectOf, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Frame } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
@@ -49,7 +49,7 @@ export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
   const unbuilt =
     (hasChild(el.node, 'inputAssignments') ? undefined : feature`with no inputAssignments`) ??
     (further.length ? feature`with inputReference ${referenceName(input)}` : undefined) ??
-    (b.def.start.triggerType === needed ? undefined : feature`with ${platformName(filtered ? 'filters and ' : '')}inputReference ${referenceName(input)} outside ${platformName(phase!)}`) ??
+    (b.def.start.triggerType === needed ? undefined : feature`with ${safeToShow(filtered ? 'filters and ' : '')}inputReference ${referenceName(input)} outside ${safeToShow(phase!)}`) ??
     (unasked ? feature`with a filter on ${referenceName(input)} that is not Equal To a checkbox value` : undefined) ??
     (join ? undefined : feature`with filter logic ${logic}`);
   const compiled = compileFilters(b, el);

@@ -1,7 +1,7 @@
 // Flow runner: the Update Records element of the record that triggered the flow (`inputReference` `$Record` with `inputAssignments`): one update of that record by the fields assigned (cases dml/190-195). With `<filters>`, in an after-save flow, the record is judged as a Decision would judge it, with no query, and written only if it meets them; the interviews that do not wait at the element with the others. The org judges a field that the flow wrote before as it was written, which is not built (flow questions of #176).
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
-import { feature, platformName, type Feature, findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
+import { feature, safeToShow, type Feature, findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
 import type { Build, Element } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
@@ -27,7 +27,7 @@ function compileMet(b: Build, el: FlowElement): Test | Feature {
   const filters = childrenNamed(el.node, 'filters');
   if (b.def.start.triggerType !== 'RecordAfterSave') return feature`filters and inputReference $Record outside an after-save flow`;
   const other = filters.map((f) => childText(f, 'operator') ?? '').find((operator) => !FILTERS.has(operator));
-  if (other !== undefined) return feature`filter operator ${platformName(other)} on $Record`;
+  if (other !== undefined) return feature`filter operator ${safeToShow(other)} on $Record`;
   return compileConditions(b, el.name, node('filters', [node('conditionLogic', [], filterLogicOf(el)), ...filters.map(asCondition)]));
 }
 

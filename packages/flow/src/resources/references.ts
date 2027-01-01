@@ -1,7 +1,7 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { feature, platformName, referenceName, ApexException, boolean, dateValue, datetimeValue, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { feature, safeToShow, referenceName, ApexException, boolean, dateValue, datetimeValue, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { automaticOutput, compileAutomaticRead, compileTemplateOutput } from './automatic-output.ts';
@@ -267,7 +267,7 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     case 'elementReference':
       return compileRead(b, element, lit.text);
     default:
-      return b.gap(element, feature`${platformName(lit.name)} as a value`);
+      return b.gap(element, feature`${safeToShow(lit.name)} as a value`);
   }
 }
 

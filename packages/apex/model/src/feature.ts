@@ -1,4 +1,4 @@
-// The name of a missing feature, in full and in its general form, which holds no name from the project: a part put into it is hidden there unless it is marked as the platform's own.
+// The name of a missing feature, in full and in its general form, which holds no name from the project: a part put into it is hidden there unless it is marked as safe to show.
 
 export interface Feature {
   text: string;
@@ -7,7 +7,7 @@ export interface Feature {
 
 const HIDDEN = '…';
 
-export const platformName = (name: string): Feature => ({ text: name, general: name });
+export const safeToShow = (name: string): Feature => ({ text: name, general: name });
 
 export function feature(strings: TemplateStringsArray, ...parts: (string | number | Feature)[]): Feature {
   const joined = (shown: (part: string | number | Feature) => string) => strings.reduce((text, next, i) => `${text}${shown(parts[i - 1]!)}${next}`);
@@ -19,5 +19,5 @@ export function feature(strings: TemplateStringsArray, ...parts: (string | numbe
 
 export function referenceName(name: string): Feature {
   const [head = '', ...path] = name.split('.');
-  return head.startsWith('$') && path.length ? feature`${platformName(head)}.${path.join('.')}` : head.startsWith('$') ? platformName(head) : feature`${name}`;
+  return head.startsWith('$') && path.length ? feature`${safeToShow(head)}.${path.join('.')}` : head.startsWith('$') ? safeToShow(head) : feature`${name}`;
 }

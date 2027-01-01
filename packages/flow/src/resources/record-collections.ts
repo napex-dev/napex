@@ -1,7 +1,7 @@
 // Flow runner: what an assignment does to a record collection: Add and Add at Start put copies of records into a new list, Count counts its items (flow questions of #179).
 
 import type { XmlNode } from '@napex/schema';
-import { feature, platformName, referenceName, decimal, Decimal, sobjectOf, type Value } from '@napex/apex-model';
+import { feature, safeToShow, referenceName, decimal, Decimal, sobjectOf, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { automaticOutput, calledSlot } from './automatic-output.ts';
@@ -41,7 +41,7 @@ export function compileRecordAdd(b: Build, element: string, target: string, oper
   const source = sourceOf(b, node);
   const current = compileRead(b, element, target);
   const write = compileWrite(b, element, target);
-  const unbuilt = feature`assignment operator ${platformName(operator)} on ${referenceName(target)} of anything but a record variable, a loop item or what Get Records found`;
+  const unbuilt = feature`assignment operator ${safeToShow(operator)} on ${referenceName(target)} of anything but a record variable, a loop item or what Get Records found`;
   if (!source) return b.gap(element, unbuilt);
   return (fr) => {
     const gap = () => flowGap(fr, element, unbuilt.text);

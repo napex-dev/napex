@@ -1,7 +1,7 @@
 // Flow runner: the one operator table and the one join of conditions. Decisions build their tests over the frame here (cases dml/171, 1014), entry conditions and record filters build on the same two.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { feature, platformName, referenceName, MS_PER_DAY, parseFilterLogic, temporalOf, type FilterLogic, type Value } from '@napex/apex-model';
+import { feature, safeToShow, referenceName, MS_PER_DAY, parseFilterLogic, temporalOf, type FilterLogic, type Value } from '@napex/apex-model';
 import { isCollection, itemsOf } from './collections.ts';
 import { numberText } from './number-text.ts';
 import type { Build, Frame } from '../running/compiled.ts';
@@ -137,7 +137,7 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const found = operator === 'IsNull' && isFoundCollection(b, leftName);
   if (operator === 'IsChanged') return compileIsChanged(b, element, leftName, left, right);
   const test = Object.hasOwn(OPERATORS, operator) ? OPERATORS[operator] : undefined;
-  if (!test) return b.gap(element, feature`condition ${platformName(operator)}`);
+  if (!test) return b.gap(element, feature`condition ${safeToShow(operator)}`);
   return (fr) => {
     const gap = (detail: string) => flowGap(fr, element, `condition ${operator} ${detail}`);
     const failed = failedCreate?.(fr);

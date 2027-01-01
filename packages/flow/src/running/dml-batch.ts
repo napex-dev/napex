@@ -1,7 +1,7 @@
 // Flow runner: what the DML elements share: the batch that saves the rows of every interview waiting at the element in one statement, and Update and Delete Records of a variable's records.
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { feature, platformName, referenceName, ApexException, recordId, repeatsAnId, valuesOf, type ApexObject } from '@napex/apex-model';
+import { feature, safeToShow, referenceName, ApexException, recordId, repeatsAnId, valuesOf, type ApexObject } from '@napex/apex-model';
 import type { Statement } from './host.ts';
 import { itemsOf, recordsIn } from '../resources/collections.ts';
 import type { Batch, Build, Element, Entry } from './compiled.ts';
@@ -43,12 +43,12 @@ export function dmlBatch(statement: Statement, settled?: (entries: Entry<ApexObj
 export function compileVariableDml(b: Build, el: FlowElement, spec: { statement: 'update' | 'delete'; label: string; unbuilt: string[] }): Element {
   const input = childText(el.node, 'inputReference');
   const tag = spec.unbuilt.find((name) => hasChild(el.node, name));
-  const unbuilt = (tag === undefined ? undefined : platformName(tag)) ?? (/^\$record/i.test(input ?? '$record') ? feature`inputReference ${input === undefined ? platformName('none') : referenceName(input)}` : undefined) ?? (automaticOutput(b, input!) ? feature`inputReference ${input!}, an output stored under an element's name` : undefined);
+  const unbuilt = (tag === undefined ? undefined : safeToShow(tag)) ?? (/^\$record/i.test(input ?? '$record') ? feature`inputReference ${input === undefined ? safeToShow('none') : referenceName(input)}` : undefined) ?? (automaticOutput(b, input!) ? feature`inputReference ${input!}, an output stored under an element's name` : undefined);
   const read = input && !unbuilt ? compileRead(b, el.name, input) : undefined;
   const next = b.link(el.node);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const batch = dmlBatch(spec.statement);
-  if (!read) return gapElement(b, el.name, feature`${platformName(spec.label)} with ${unbuilt ?? platformName('no inputReference')}`);
+  if (!read) return gapElement(b, el.name, feature`${safeToShow(spec.label)} with ${unbuilt ?? safeToShow('no inputReference')}`);
   return {
     name: el.name,
     run(fr) {

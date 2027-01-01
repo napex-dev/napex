@@ -1,7 +1,7 @@
 // Flow runner: the Get Records element, which queries the object with its filters and stores the first record or the collection (cases dml/170, 171, 1211).
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
-import { feature, platformName, ref, type Query, type Value } from '@napex/apex-model';
+import { feature, safeToShow, ref, type Query, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Frame } from '../../running/compiled.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
 import { faultPath, queryFault } from '../../running/fault.ts';
@@ -80,7 +80,7 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
   const rule: SelectRule = found ? { kind: 'assigned', fields: found.fields } : queried.length ? { kind: 'queried', fields: queried } : output !== undefined ? { kind: 'id' } : { kind: 'all' };
   const next = b.link(el.node);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
-  const beside = found && (firstOnly === 'false' ? feature`hands fields of every record` : ['queriedFields', 'outputReference', 'storeOutputAutomatically'].filter((tag) => childText(el.node, tag) !== undefined && childText(el.node, tag) !== 'false').map((tag) => feature`has outputAssignments and ${platformName(tag)}`)[0]);
+  const beside = found && (firstOnly === 'false' ? feature`hands fields of every record` : ['queriedFields', 'outputReference', 'storeOutputAutomatically'].filter((tag) => childText(el.node, tag) !== undefined && childText(el.node, tag) !== 'false').map((tag) => feature`has outputAssignments and ${safeToShow(tag)}`)[0]);
   const batch: Batch<Asked> = queryBatch(el.name, (answered) => {
     for (const { frame, query, rows } of answered) {
       if (found) {

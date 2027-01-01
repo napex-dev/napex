@@ -94,10 +94,10 @@ export function nearestNative<O extends { readonly params: readonly string[] }>(
 
 const paramName = (param: string): string => param.toLowerCase().replace(/<.*$/, '').replace(/^\w+\./, '');
 
-const platformName = (t: Named): string | undefined => (t.user ? undefined : bareName(t).toLowerCase());
+const safeToShow = (t: Named): string | undefined => (t.user ? undefined : bareName(t).toLowerCase());
 
 export function declaredTypeRefused(declared: Named, param: string): boolean {
-  const d = platformName(declared);
+  const d = safeToShow(declared);
   const p = paramName(param);
   if (/^[a-z]$/.test(p)) return false;
   if (d === 'object') return p !== 'object';
@@ -105,7 +105,7 @@ export function declaredTypeRefused(declared: Named, param: string): boolean {
 }
 
 function shapeRefused(declared: Named, param: string): boolean {
-  const given = platformName(declared);
+  const given = safeToShow(declared);
   const wanted = param.toLowerCase();
   const element = given === 'list' ? declared.args[0] : undefined;
   const record = !!declared.sobject;
@@ -113,7 +113,7 @@ function shapeRefused(declared: Named, param: string): boolean {
   if (wanted === 'sobject') return !!element || given === 'id';
   if (wanted !== 'list<id>' && wanted !== 'list<sobject>') return false;
   if (!element) return given === 'id' || given === 'sobject' || record;
-  const ids = element.kind === 'named' && ['id', 'string'].includes(platformName(element) ?? '');
+  const ids = element.kind === 'named' && ['id', 'string'].includes(safeToShow(element) ?? '');
   return ids !== (wanted === 'list<id>');
 }
 
@@ -121,7 +121,7 @@ function nullRefused(declared: Named, param: string, typeNames: (cls: UserClass)
   const wanted = paramName(param);
   if (wanted === 'object') return false;
   if (declared.user) return !typeNames(declared.user).has(wanted);
-  const given = platformName(declared)!;
+  const given = safeToShow(declared)!;
   if (wanted === 'string') return given !== 'string' && given !== 'id';
   if (given === 'boolean') return wanted !== 'boolean';
   if (declared.sobject && ['id', 'list', 'set', 'map', 'iterable'].includes(wanted)) return true;

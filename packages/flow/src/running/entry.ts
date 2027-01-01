@@ -1,7 +1,7 @@
 // Flow runner: entry conditions, the rows a record-triggered flow starts for: its conditions or its formula, evaluated on `$Record`, and whether the record must have changed to meet them.
 
 import { childText, type XmlNode } from '@napex/schema';
-import { feature, platformName, referenceName, type Feature, boolean, double, findField, isGivenToFormula, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { feature, safeToShow, referenceName, type Feature, boolean, double, findField, isGivenToFormula, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { isChanged, joined, joinOf, OPERATORS } from '../resources/conditions.ts';
 import { flowFieldValue } from '../resources/references.ts';
 import { MERGE_FIELD, named } from '../resources/resources.ts';
@@ -71,9 +71,9 @@ function compileFilter(b: Build, filter: XmlNode, n: number): Test {
   const name = childText(filter, 'field') ?? '';
   const operator = childText(filter, 'operator') ?? '';
   const value = filter.children.find((c) => c.name === 'value')?.children[0];
-  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(b, feature`condition ${n}, operator ${platformName(operator)}`);
+  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(b, feature`condition ${n}, operator ${safeToShow(operator)}`);
   const right = LITERALS[operator]!.includes(value?.name ?? '') ? literal(value) : undefined;
-  if (right === undefined) return stopsAt(b, feature`condition ${n}, operator ${platformName(operator)} with a value of ${platformName(value?.name ?? 'no kind')}`);
+  if (right === undefined) return stopsAt(b, feature`condition ${n}, operator ${safeToShow(operator)} with a value of ${safeToShow(value?.name ?? 'no kind')}`);
   return ({ host, object, what, record, prior }) => {
     const f = findField(object, name);
     if (!f) throw new NotImplementedError(`${what}: condition ${n}, a field ${name} the object ${object.name} lacks`, host.loc);

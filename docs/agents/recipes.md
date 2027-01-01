@@ -31,5 +31,5 @@ Running the suites or the yardstick: [suites.md](recipes/suites.md).
 
 `throw new NotImplementedError('<feature>', ctx.loc)`, with the feature named as a user would search for it. A path without a recording raises it even where a default value looks right.
 
-- Flow construct: `flowGap(fr, element, feature)` or `gapElement(name, feature)` (`packages/flow/src/running/gap.ts`), raised when an interview reaches the construct, never when the flow compiles.
+- Flow construct: `flowGap(fr, element, feature)` or `gapElement(name, feature)` (`packages/flow/src/running/gap.ts`), raised when an interview reaches the construct, never when the flow compiles. `gapElement` and `b.gap` take the feature as a template, feature`action type ${safeToShow(type)}`: `napex gaps --shareable` prints `…` for every part that is not marked `safeToShow`. Mark only Napex's own words and names that Salesforce gives, never one a project can choose.
 - Org setting: `settingOf(at.host, settings, setting)` (`packages/org/src/saving/order-of-execution/save-plan.ts`).

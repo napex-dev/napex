@@ -1,7 +1,7 @@
 // Flow runner: the email actions, Send Email (`emailSimple`) and Email Alert (`emailAlert`), whose alert and template come from source (spec #52, #119).
 
 import { childText, childrenNamed, hasChild, type FlowElement, type XmlNode } from '@napex/schema';
-import { feature, platformName, ApexException, addressKind, boolean, string, type LoggedEmail, type Value } from '@napex/apex-model';
+import { feature, safeToShow, ApexException, addressKind, boolean, string, type LoggedEmail, type Value } from '@napex/apex-model';
 import type { Build, Element, Frame, Read, Step } from '../running/compiled.ts';
 import { faultPath, refusal } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
@@ -179,7 +179,7 @@ export function compileEmailAlert(b: Build, el: FlowElement): Element {
   const alertName = childText(el.node, 'actionName') ?? '';
   const [object = '', name = ''] = alertName.split('.');
   const inputs = childrenNamed(el.node, 'inputParameters').map((p) => ({ name: childText(p, 'name') ?? '', read: compileValue(b, el.name, p.children.find((c) => c.name === 'value')) }));
-  const unbuilt = inputs.filter((i) => i.name !== 'SObjectRowId').map((i) => b.gap(el.name, feature`Email Alert with the input ${platformName(i.name)}`));
+  const unbuilt = inputs.filter((i) => i.name !== 'SObjectRowId').map((i) => b.gap(el.name, feature`Email Alert with the input ${safeToShow(i.name)}`));
   const next = b.link(el.node);
   const alertOf = (fr: Frame) => fr.host.sobject(object)?.emailAlerts?.find((a) => a.name.toLowerCase() === name.toLowerCase());
   return {

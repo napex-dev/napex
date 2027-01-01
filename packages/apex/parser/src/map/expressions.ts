@@ -1,6 +1,6 @@
 // Mapper: expressions — operators, `new`, arguments, literals.
 
-import { feature, platformName } from '@napex/apex-model';
+import { feature, safeToShow } from '@napex/apex-model';
 import {
   SoqlPrimaryContext,
   SoslPrimaryContext,
@@ -146,7 +146,7 @@ export function mapExpr(mp: Mapper, ctx: ExpressionContext): A.Expr {
   }
 
   const name = ctx.constructor.name.replace(/ExpressionContext$/, '');
-  return mp.unsupported(feature`${platformName(name)} expression`, ctx);
+  return mp.unsupported(feature`${safeToShow(name)} expression`, ctx);
 }
 
 function mapAssignOp(ctx: AssignExpressionContext): A.AssignOp {

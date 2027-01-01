@@ -1,6 +1,6 @@
 // Flow runner: what of Send Email is not built, as conditions on its inputs that `napex gaps` asks of the definition and a run asks of its values.
 
-import { feature, platformName, type Feature, type Value } from '@napex/apex-model';
+import { feature, safeToShow, type Feature, type Value } from '@napex/apex-model';
 
 export interface SendInputs {
   gives(name: string): boolean;
@@ -49,13 +49,13 @@ export const idOf = (v: Value | undefined): string | null => (v?.t === 'String' 
 
 const isNot = (inputs: SendInputs, name: string, holds: (v: Value) => boolean): boolean => inputs.knows(name) && !holds(inputs.value(name));
 
-const logs = (what: string): Feature => feature`Send Email that logs ${platformName(what)}`;
+const logs = (what: string): Feature => feature`Send Email that logs ${safeToShow(what)}`;
 
 export const NO_TEXT = logs('an email without a subject or a body');
 
-const otherInput = (name: string): Unbuilt => (inputs) => (BUILT.has(name) || (THREADING.has(name) && !isNot(inputs, name, isOff)) ? undefined : feature`Send Email with the input ${platformName(name)}`);
+const otherInput = (name: string): Unbuilt => (inputs) => (BUILT.has(name) || (THREADING.has(name) && !isNot(inputs, name, isOff)) ? undefined : feature`Send Email with the input ${safeToShow(name)}`);
 
-const copiesAsCollection = (name: string): Unbuilt => (inputs) => (inputs.isList(name) ? feature`Send Email with ${platformName(name)} as a collection` : undefined);
+const copiesAsCollection = (name: string): Unbuilt => (inputs) => (inputs.isList(name) ? feature`Send Email with ${safeToShow(name)} as a collection` : undefined);
 
 export const unbuiltInputs = (names: string[]): Unbuilt[] => [...names.map(otherInput), ...COPIES.map(copiesAsCollection)];
 
@@ -76,7 +76,7 @@ export const noAddress: Unbuilt = (inputs) =>
 export const otherSender: Unbuilt = (inputs) => {
   if (!inputs.gives('senderType') || !isNot(inputs, 'senderType', (v) => SENDERS.has(textOf(v)))) return undefined;
   const sender = inputs.value('senderType');
-  return feature`Send Email with the sender ${sender?.t === 'String' ? sender.v : platformName('null')}`;
+  return feature`Send Email with the sender ${sender?.t === 'String' ? sender.v : safeToShow('null')}`;
 };
 
 const loggedFromOtherSender: Unbuilt = (inputs) => (otherSender(inputs) === undefined ? undefined : logs('an email from another sender'));

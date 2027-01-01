@@ -7,7 +7,7 @@ import { napex } from '../../../test/command-run.ts';
 
 function projectFolder(files: Record<string, string>): string {
   const dir = mkdtempSync(join(tmpdir(), 'napex-shareable-'));
-  for (const [path, body] of Object.entries({ 'sfdx-project.json': JSON.stringify({ packageDirectories: [{ path: 'force-app', default: true }], sourceApiVersion: '68.0' }), ...files })) {
+  for (const [path, body] of Object.entries({ 'sfdx-project.json': JSON.stringify({ packageDirectories: [{ path: 'force-app', default: true }], namespace: 'zqown', sourceApiVersion: '68.0' }), ...files })) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
     writeFileSync(join(dir, path), body);
   }
@@ -42,6 +42,8 @@ const marked = () =>
         new Flow.Interview.ZqFlow(new Map<String, Object>()); Flow.Interview.ZqFlow.zqGo();
       }
     }`,
+    [`${AT}/triggers/ZqTrigger.trigger`]: 'trigger ZqTrigger on ZqThing__c (before insert) { HttpRequest zqRequest; zqRequest.zqMethod(); new Database.LeadConvert().setRelatedPersonAccountRecord(null); Metadata.Operations.retrieve(null, null); }',
+    [`${AT}/escalationRules/Case.escalationRules-meta.xml`]: `<EscalationRules ${META}><escalationRule><fullName>ZqEscalate</fullName><active>true</active></escalationRule></EscalationRules>`,
     [`${AT}/classes/ZqBroken.cls`]: 'public class ZqBroken { zq zq zq',
     [`${AT}/objects/ZqThing__c/ZqThing__c.object-meta.xml`]: `<CustomObject ${META}><label>ZqThing</label><sharingModel>ReadWrite</sharingModel></CustomObject>`,
     [`${AT}/objects/ZqThing__c/fields/ZqField__c.field-meta.xml`]: `<CustomField ${META}><fullName>ZqField__c</fullName><label>ZqField</label><type>Text</type><length>80</length></CustomField>`,
@@ -64,8 +66,8 @@ describe('napex gaps --shareable', () => {
 
   it('gives the version, the counts and each feature in its general form', async () => {
     const { stdout, status } = await napex(marked(), ['gaps', '--shareable']);
-    expect(stdout).toMatch(/^Napex \d+\.\d+\.\d+\n2 classes, 1 that do not parse\n0 of 1 active flows/);
-    for (const feature of ['assignment rule … on …', 'flow: element transforms', 'flow: reference to $Permission.…', 'flow: assignment to …', 'HttpRequest.…']) expect(stdout).toContain(`  ${feature}\n`.trimEnd());
+    expect(stdout).toMatch(/^Napex \d+\.\d+\.\d+\n3 classes, 1 that do not parse\n0 of 1 active flows/);
+    for (const feature of ['assignment rule … on …', 'flow: element transforms', 'flow: reference to $Permission.…', 'flow: assignment to …', 'HttpRequest.…', 'LeadConvert.setRelatedPersonAccountRecord', 'Operations.retrieve']) expect(stdout).toContain(`  ${feature}`);
     expect(status).toBe(1);
   });
 

@@ -28,7 +28,7 @@ Some Gaps depend on a value and only show in a run. [`napex test --census`](test
 
 Prints a short report made to be pasted into [an issue](https://github.com/napex-dev/napex/issues/new?template=not-implemented.yml): the Napex version, how many classes and startable flows the project has, and each missing feature with the number of places that use it. It is only printed. Napex sends nothing.
 
-It holds no name from your project. Where a feature's text would name something of yours, `…` stands in its place, as in `flow: assignment to …`. A missing class or method is named only when it is in Salesforce's own lists. With `--json` the same report is printed as JSON: `napex`, `classes`, `parseErrors`, `flows` and `missing`.
+It holds no name from your project. Where a feature's text would name something of yours, `…` stands in its place, as in `flow: assignment to …`. A missing class or method is named only when it is in Salesforce's own lists; where those leave out a member, as they do properties and the methods of `ConnectApi`, only its class is named. With `--json` the same report is printed as JSON: `napex`, `classes`, `parseErrors`, `flows` and `missing`.
 
 ## `--json`
 

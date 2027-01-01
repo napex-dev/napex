@@ -9,10 +9,17 @@ type Member = Pick<NativeUse['missing'][number], 'member' | 'owner' | 'name'>;
 const UNLISTED = 'a member of a class that is not in the list of Salesforce classes';
 
 export function platformMembers({ apiVersion, schema }: OpenedProject): (use: Member) => string {
-  const listed = new Set(Object.entries(platformApexTypes(apiVersion) ?? {}).flatMap(([namespace, types]) => types.map((type) => `${namespace}.${type}`.toLowerCase())));
+  const spellings = new Map<string, string[]>();
+  for (const [namespace, types] of Object.entries(platformApexTypes(apiVersion) ?? {})) {
+    for (const type of types) {
+      const full = `${namespace}.${type}`.toLowerCase();
+      spellings.set(full, [full]);
+      spellings.set(type.toLowerCase(), [...(spellings.get(type.toLowerCase()) ?? []), full]);
+    }
+  }
   return ({ member, owner, name }) => {
-    const type = (owner.includes('.') ? owner : `System.${owner}`).toLowerCase();
-    if (!listed.has(type)) return UNLISTED;
-    return name === 'new' || schema.platformMethod?.(type, name) ? member : `${owner}.…`;
+    const types = spellings.get(owner.toLowerCase());
+    if (!types) return UNLISTED;
+    return name === 'new' || types.some((type) => schema.platformMethod?.(type, name)) ? member : `${owner}.…`;
   };
 }

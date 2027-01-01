@@ -19,7 +19,7 @@ interface Naming {
   readonly loc: A.Loc;
 }
 
-function platformName({ program, owner, loc }: Naming, name: string, written: string): string {
+function safeToShow({ program, owner, loc }: Naming, name: string, written: string): string {
   const native = lookupClass(program, name, owner) ? undefined : program.natives.findClass(name);
   if (!native || (native.name.toLowerCase() !== name.toLowerCase() && sobjectType(program, name))) return name;
   if (SOBJECTS_TOO.test(native.name)) return /^system\./i.test(written) ? `System.${native.name}` : native.name;
@@ -37,7 +37,7 @@ interface Written {
 
 function named(naming: Naming, type: ApexType, written?: Written): ApexType {
   if (type.name === 'Object' || (type.args.length && ERASED.test(type.name))) return type;
-  return { name: platformName(naming, type.name, written?.name ?? type.name), args: type.args.map((a, i) => named(naming, a, written?.args[i])) };
+  return { name: safeToShow(naming, type.name, written?.name ?? type.name), args: type.args.map((a, i) => named(naming, a, written?.args[i])) };
 }
 
 export function castTargetName(program: Program, written: A.TypeRef, type: ApexType, owner: UserClass | undefined): string {

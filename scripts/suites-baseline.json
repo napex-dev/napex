@@ -273,7 +273,7 @@
  },
  "kerndx": {
   "total": 6882,
-  "pass": 6522,
+  "pass": 6524,
   "open": {
    "API_Base_TEST": [
     "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
@@ -335,8 +335,6 @@
    ],
    "DML_Builder_TEST": [
     "allowPartialUpdateWithoutEditPermissionReportsWhatTheUserModeRefusalDoes",
-    "bypassSharingAloneRefusesAChildWhoseParentIsFoundByAKeyTheUserCannotRead",
-    "bypassSharingAloneSavesAChildWhoseParentIsFoundByAKeyTheUserCanRead",
     "bypassSharingAloneWithAllowPartialReportsTheRefusalPerRow",
     "shouldApplyExpectedRefusalOnTheAsyncLeg",
     "shouldReturnErrorsForPartialUndeleteFailure",
@@ -759,7 +757,7 @@
  },
  "uow-transaction-orchestrator": {
   "total": 682,
-  "pass": 65,
+  "pass": 72,
   "open": {
    "UoWAuditArchivalServiceTests": [
     "test_archival_handlesBulkTransactions",
@@ -778,15 +776,6 @@
    "UoWAuditControllerTests": "none pass",
    "UoWAuditCoreServicesTests": "none pass",
    "UoWAuditDataSelectorTests": "none pass",
-   "UoWAuditStorageWriterTests": [
-    "test_customObjectWriter_blankRecordIds_createsNoIndexRows",
-    "test_customObjectWriter_createsRecordIndexRows",
-    "test_customObjectWriter_deleteTransaction_cascadesIndexRows",
-    "test_customObjectWriter_singleRecord_populatesRecordIdSingle",
-    "test_customObjectWriter_writeAuditData_createsWorkItemRecord",
-    "test_customObjectWriter_writeAuditData_linksWorkItemToTransaction",
-    "test_customObjectWriter_writeAuditData_mapsAllWorkItemFields"
-   ],
    "UoWAuditUtilitiesTests": [
     "test_originSource_captureOriginMetadata_apexClass_queriesMetadata",
     "test_originSource_captureOriginMetadata_existingTrigger"
@@ -878,12 +867,9 @@
  },
  "apex-recipes": {
   "total": 319,
-  "pass": 261,
+  "pass": 262,
   "open": {
    "BasicDataWeaveInApexRecipes_Tests": "none pass",
-   "CalloutRecipes_Tests": [
-    "insertAccountAndContactsFromUntypedResponsePositive"
-   ],
    "CanTheUser_Tests": [
     "getBulkFLSAccessibleWithAccountPositive",
     "getBulkFLSAccessibleWithAccountPositiveWithNegativeResults",

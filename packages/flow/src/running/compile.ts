@@ -1,7 +1,7 @@
 // Flow runner: compiling a flow definition once into closures, kept by the definition for every run (docs/explanation/design/language.md).
 
 import { childText, childrenNamed, type FlowDefinition, type FlowElement } from '@napex/schema';
-import { NotImplementedError } from '@napex/apex-model';
+import { feature, platformName, NotImplementedError } from '@napex/apex-model';
 import * as elements from '../elements/index.ts';
 import type { Build, CompiledFlow, Element, UnbuiltStep } from './compiled.ts';
 import type { FlowHost } from './host.ts';
@@ -12,7 +12,7 @@ export type Flows = ReadonlyMap<string, FlowDefinition>;
 
 const compilers: Readonly<Record<string, ((b: Build, el: FlowElement) => Element) | undefined>> = elements;
 
-const compileElement = (b: Build, el: FlowElement): Element => compilers[el.kind]?.(b, el) ?? gapElement(b, el.name, `element ${el.kind}`);
+const compileElement = (b: Build, el: FlowElement): Element => compilers[el.kind]?.(b, el) ?? gapElement(b, el.name, feature`element ${platformName(el.kind)}`);
 
 const compiled = new WeakMap<FlowDefinition, CompiledFlow>();
 
@@ -42,9 +42,9 @@ export function compiledFlow(flows: Flows, def: FlowDefinition): CompiledFlow {
   const b: Build = {
     def,
     gap(step, reason) {
-      unbuilt.push({ step, reason });
+      unbuilt.push({ step, reason: reason.text, general: reason.general });
       return (fr) => {
-        throw flowGap(fr, step, reason);
+        throw flowGap(fr, step, reason.text);
       };
     },
     outcomeSlot: (rule) => outcomes.get(rule.toLowerCase()),

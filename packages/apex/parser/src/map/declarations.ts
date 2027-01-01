@@ -1,5 +1,6 @@
 // Mapper: declarations — units, classes, interfaces, enums, members, parameters, modifiers, type refs.
 
+import { feature } from '@napex/apex-model';
 import { NotImplementedError } from '@napex/apex-model';
 import {
   ClassDeclarationContext,
@@ -37,7 +38,7 @@ export function mapUnit(mp: Mapper, members: BlockMember[], ctx: ParserRuleConte
     if (field) stmts.push(mapFieldAsLocal(mp, field));
     else if (method) methods.push(mapMethod(mp, method, member.modifiers));
     else if (type) classes.push(type);
-    else stmts.push(mp.unsupported('property in anonymous Apex', decl));
+    else stmts.push(mp.unsupported(feature`property in anonymous Apex`, decl));
   }
   const loc = mp.loc(ctx);
   return { kind: 'Anonymous', classes, methods, body: { kind: 'Block', stmts, loc }, loc };
@@ -141,7 +142,7 @@ function mapMember(mp: Mapper, decl: A.ClassDecl, member: MemberLike, mods: Modi
   else if (prop) decl.properties.push(mapProperty(mp, prop, mods));
   else if (type) decl.classes.push(type);
   else if (ctor) decl.constructors.push(mapConstructorDecl(mp, ctor, mods));
-  else decl.unsupported.push(mp.unsupported('class member', ctx));
+  else decl.unsupported.push(mp.unsupported(feature`class member`, ctx));
 }
 
 function mapField(mp: Mapper, decl: A.ClassDecl, ctx: FieldDeclarationContext, mods: ModifierContext[]): void {

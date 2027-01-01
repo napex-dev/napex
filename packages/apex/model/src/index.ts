@@ -20,6 +20,7 @@ export * from './blob.ts';
 export * from './org-settings.ts';
 export * from './flows.ts';
 export * from './census.ts';
+export * from './feature.ts';
 export * from './clock.ts';
 export * from './java-hash.ts';
 export * from './enum-constant.ts';

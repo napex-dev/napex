@@ -1,5 +1,6 @@
 // Flow runner: the steps of a flow that a run would stop at, as compiling it tells them, for `napex gaps`. A Gap that depends on a value is not among them.
 
+import { feature } from '@napex/apex-model';
 import { childText, type FlowDefinition, type XmlNode } from '@napex/schema';
 import { compiledFlow, type Flows } from './compile.ts';
 import type { UnbuiltStep } from './compiled.ts';
@@ -30,7 +31,10 @@ export function unbuiltSteps(flows: Flows, def: FlowDefinition): UnbuiltStep[] {
     for (const el of of.elements.values()) {
       const name = el.kind === 'subflows' && !skipped.has(el.name) ? childText(el.node, 'flowName') : undefined;
       const callee = name ? flows.get(name.toLowerCase()) : undefined;
-      if (callee && stepsOf(callee).length) found.push({ step: el.name, reason: `the subflow ${name}, which has a step that is not built` });
+      if (callee && stepsOf(callee).length) {
+        const { text: reason, general } = feature`the subflow ${name!}, which has a step that is not built`;
+        found.push({ step: el.name, reason, general });
+      }
     }
     return found;
   };

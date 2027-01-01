@@ -1,7 +1,7 @@
 // Flow runner: resources, reading and writing what a flow names: its variables, `$Record` and `$Record__Prior` fields, and the literal values of a `value` node.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { ApexException, boolean, dateValue, datetimeValue, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
+import { feature, platformName, referenceName, ApexException, boolean, dateValue, datetimeValue, fieldApexType, findField, findRelationship, getField, getParent, newSObject, ref, sobjectOf, string, type ApexObject, type FieldDescribe, type SObjectState, type Value } from '@napex/apex-model';
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Build, Frame, Read, Write } from '../running/compiled.ts';
 import { automaticOutput, compileAutomaticRead, compileTemplateOutput } from './automatic-output.ts';
@@ -115,7 +115,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
     const [, output, inner, further] = name.split('.');
     const read = compileAutomaticRead(b, automatic);
     if (inner === undefined) return read;
-    if (further !== undefined) return b.gap(element, `a relationship of ${head} (${name})`);
+    if (further !== undefined) return b.gap(element, feature`a relationship of ${head} (${name})`);
     const record = automatic.element.kind === 'actionCalls' ? failingUnqueried(b, element, name, inner, read) : read;
     const value = compileFieldRead(element, `${head}.${output}`, inner, record, false);
     return (fr) => {
@@ -135,7 +135,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   if (deep) {
     const object = foundRecordObject(b, head);
     const slot = object ? b.slotNamed(lower) : undefined;
-    if (!object || slot === undefined) return b.gap(element, `a relationship of ${head} (${name})`);
+    if (!object || slot === undefined) return b.gap(element, feature`a relationship of ${head} (${name})`);
     const lookup = name.split('.')[1]!.split(':')[0]!;
     const record = (fr: Frame) => {
       const v = fr.slots[slot]!;
@@ -156,7 +156,7 @@ export function compileRead(b: Build, element: string, name: string): Read {
   const createdId = !field ? compileCreatedId(b, element, head) : undefined;
   if (createdId) return createdId;
   const slot = b.slotNamed(lower);
-  if (slot === undefined) return b.gap(element, `reference to ${name}`);
+  if (slot === undefined) return b.gap(element, feature`reference to ${referenceName(name)}`);
   if (!field) return (fr) => fr.slots[slot]!;
   return compileFieldRead(element, head, field, (fr) => fr.slots[slot]!, readsSavedField(b, lower, name));
 }
@@ -210,7 +210,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
   const { head, field, deep } = pathOf(name);
   const lower = head.toLowerCase();
   if (lower === '$record' && field && !deep) {
-    if (!RECORD_WRITING.has(b.def.start.triggerType ?? '')) return b.gap(element, `assignment to ${name} in a flow that runs for a delete or a platform event`);
+    if (!RECORD_WRITING.has(b.def.start.triggerType ?? '')) return b.gap(element, feature`assignment to ${referenceName(name)} in a flow that runs for a delete or a platform event`);
     return (fr, v, origin) => {
       if (!fr.record) throw flowGap(fr, element, `assignment to ${name} in a flow without a triggering record`);
       const s = sobjectOf(fr.record)!;
@@ -245,7 +245,7 @@ export function compileWrite(b: Build, element: string, name: string, startsReco
       fr.slots[slot] = own;
     };
   }
-  return b.gap(element, `assignment to ${name}`);
+  return b.gap(element, feature`assignment to ${referenceName(name)}`);
 }
 
 export function compileValue(b: Build, element: string, node: XmlNode | undefined): Read {
@@ -267,7 +267,7 @@ export function compileValue(b: Build, element: string, node: XmlNode | undefine
     case 'elementReference':
       return compileRead(b, element, lit.text);
     default:
-      return b.gap(element, `${lit.name} as a value`);
+      return b.gap(element, feature`${platformName(lit.name)} as a value`);
   }
 }
 

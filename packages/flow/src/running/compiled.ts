@@ -1,7 +1,7 @@
 // Flow runner: the shapes of a compiled flow (elements as closures, steps, the frame that holds a run's state) that every element module builds and the scheduler runs.
 
 import type { FlowDefinition, XmlNode } from '@napex/schema';
-import type { ApexObject, RecordFlowError, RecordFlowRow, SObjectDescribe, Value } from '@napex/apex-model';
+import type { ApexObject, Feature, RecordFlowError, RecordFlowRow, SObjectDescribe, Value } from '@napex/apex-model';
 import type { FlowHost } from './host.ts';
 
 export interface Frame {
@@ -62,6 +62,7 @@ export interface EntryConditions {
 export interface UnbuiltStep {
   step: string;
   reason: string;
+  general: string;
 }
 
 export interface CompiledFlow {
@@ -76,7 +77,7 @@ export interface CompiledFlow {
 
 export interface Build {
   def: FlowDefinition;
-  gap(step: string, reason: string): (fr: Frame) => never;
+  gap(step: string, reason: Feature): (fr: Frame) => never;
   existingSlot(name: string): number | undefined;
   outcomeSlot(rule: string): number | undefined;
   slotOf(name: string): number;

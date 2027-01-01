@@ -2,6 +2,7 @@
 
 import type { Leavable } from './gap.ts';
 import { leavable } from './left-out.ts';
+import { feature, platformName, type Feature } from './feature.ts';
 import type { SObjectDescribe } from './sobject-schema.ts';
 
 const UNBUILT = {
@@ -35,5 +36,5 @@ export const UNBUILT_AUTOMATIONS = Object.keys(UNBUILT) as UnbuiltAutomation[];
 
 export const automationNamed = (kind: UnbuiltAutomation, name: string, object: string): string => `${UNBUILT[kind]} ${name} on ${object}`;
 
-export const unbuiltAutomationsOf = (d: Pick<SObjectDescribe, 'name' | UnbuiltAutomation>): string[] =>
-  UNBUILT_AUTOMATIONS.flatMap((kind) => (d[kind] ?? []).map(({ name }) => automationNamed(kind, name, d.name)));
+export const unbuiltAutomationsOf = (d: Pick<SObjectDescribe, 'name' | UnbuiltAutomation>): Feature[] =>
+  UNBUILT_AUTOMATIONS.flatMap((kind) => (d[kind] ?? []).map(({ name }) => feature`${platformName(UNBUILT[kind])} ${name} on ${d.name}`));

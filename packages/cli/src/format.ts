@@ -3,7 +3,7 @@ import pc from 'picocolors';
 import type { Outcome, Recording, Shown, UiAnswer } from '@napex/conformance';
 import { leaveOutFlag, type Leavable } from '@napex/apex-model';
 import type { Gap } from '@napex/project';
-import type { GapReport } from '@napex/project/check';
+import type { GapReport, ShareableGaps } from '@napex/project/check';
 import { slashed } from '@napex/schema';
 import type { Loc } from '@napex/apex-parser';
 import type { DebugLine, RunResult, TestMethodResult } from '@napex/apex-interpreter';
@@ -123,6 +123,19 @@ function flowLines({ startable, built, blocked, apart }: GapReport['flows'], all
   return lines;
 }
 
+const NEW_ISSUE = 'https://github.com/napex-dev/napex/issues/new?template=not-implemented.yml';
+
+export function shareableReport({ napex, classes, parseErrors, flows, missing }: ShareableGaps & { napex: string }): string {
+  const width = Math.max(...missing.map(({ count }) => String(count).length));
+  return [
+    `Napex ${napex}`,
+    `${classes} classes, ${parseErrors} that do not parse`,
+    `${flows.built} of ${flows.startable} active flows a test can start have every step built`,
+    `${missing.length} features missing${missing.length ? ', by the places that use them' : ''}`,
+    ...missing.map(({ feature, count }) => `  ${String(count).padStart(width)}  ${feature}`),
+  ].join('\n');
+}
+
 export function gapReport(scan: GapReport, all: boolean): string {
   const { root, classes, namespaces, parseErrors, nativeUses } = scan;
   const lines = [
@@ -142,7 +155,7 @@ export function gapReport(scan: GapReport, all: boolean): string {
   section('missing members, test classes that use the code directly / can reach it / places', scan.missing, (g) => [g.direct, g.reached, g.count].map((x) => String(x).padStart(5)).join(' '));
   if (scan.automations.length) {
     const shown = all ? scan.automations : scan.automations.slice(0, 15);
-    lines.push(` ${pc.bold('automations, which stop the save or the event that would start them')}`, ...shown.map((a) => ` ${sym.todo} ${a}`));
+    lines.push(` ${pc.bold('automations, which stop the save or the event that would start them')}`, ...shown.map((a) => ` ${sym.todo} ${a.feature}`));
     if (shown.length < scan.automations.length) lines.push(pc.dim(`   … ${scan.automations.length - shown.length} more (--all)`));
     lines.push('');
   }
@@ -156,5 +169,6 @@ export function gapReport(scan: GapReport, all: boolean): string {
   ];
   lines.push(` ${totals.join(pc.dim(' · '))}`);
   if (nativeUses.unresolved) lines.push(pc.dim(` ${nativeUses.unresolved} of the project's ${nativeUses.total} uses of native classes are on a type the checker cannot tell; \`test --census\` finds what a run meets there`));
+  lines.push(pc.dim(` To tell us what is missing, paste what \`napex gaps${root ? ` ${root}` : ''} --shareable\` prints into ${NEW_ISSUE}`));
   return lines.join('\n');
 }

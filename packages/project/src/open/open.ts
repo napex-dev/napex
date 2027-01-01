@@ -1,5 +1,6 @@
 // Zero-config opening: finds sfdx-project.json, reads its package directories as the source folders, and builds the project schema, the standard schema with the source on top (docs/explanation/design/project.md).
 
+import type { Feature } from '@napex/apex-model';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +27,7 @@ export interface OpenedProject extends Project {
   namespace: string | undefined;
   notes: string[];
   missingStandard: string[];
-  unbuiltAutomations: string[];
+  unbuiltAutomations: Feature[];
   schema: OrgSchema;
   user?: ProjectUser;
   leaveOut?: string[];

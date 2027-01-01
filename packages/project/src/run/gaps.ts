@@ -5,6 +5,7 @@ import type { SourceUnit } from '../open/index.ts';
 
 export interface Gap {
   feature: string;
+  general: string;
   count: number;
   examples: Loc[];
 }
@@ -12,7 +13,7 @@ export interface Gap {
 export function gaps(classes: SourceUnit[]): Gap[] {
   const byFeature = new Map<string, Gap>();
   const add = (u: Unsupported) => {
-    const g = byFeature.get(u.feature) ?? { feature: u.feature, count: 0, examples: [] };
+    const g = byFeature.get(u.feature) ?? { feature: u.feature, general: u.general, count: 0, examples: [] };
     g.count++;
     if (g.examples.length < 3) g.examples.push(u.loc);
     byFeature.set(u.feature, g);

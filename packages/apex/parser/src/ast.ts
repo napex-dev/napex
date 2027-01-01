@@ -280,6 +280,7 @@ export type WhenValue = { kind: 'Literal'; literal: Literal } | { kind: 'Enum'; 
 export interface Unsupported {
   kind: 'Unsupported';
   feature: string;
+  general: string;
   loc: Loc;
 }
 

@@ -17,6 +17,12 @@ body:
       label: Apex that needs it
       description: If you have it, as short as you can make it. No code, names or data from a customer's org.
       render: apex
+  - type: textarea
+    id: gaps
+    attributes:
+      label: What else your project needs
+      description: Optional. The output of `napex gaps --shareable`, which holds counts and feature names, and no name from your project. Napex sends nothing by itself.
+      render: text
   - type: input
     id: version
     attributes:

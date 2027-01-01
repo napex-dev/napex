@@ -1,7 +1,7 @@
 // Flow runner: entry conditions, the rows a record-triggered flow starts for: its conditions or its formula, evaluated on `$Record`, and whether the record must have changed to meet them.
 
 import { childText, type XmlNode } from '@napex/schema';
-import { boolean, double, findField, isGivenToFormula, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { feature, platformName, referenceName, type Feature, boolean, double, findField, isGivenToFormula, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { isChanged, joined, joinOf, OPERATORS } from '../resources/conditions.ts';
 import { flowFieldValue } from '../resources/references.ts';
 import { MERGE_FIELD, named } from '../resources/resources.ts';
@@ -60,10 +60,10 @@ const ORDERED: ReadonlySet<string> = new Set(['GreaterThan', 'GreaterThanOrEqual
 
 const ENTRY = 'entry conditions';
 
-function stopsAt(b: Build, reason: string): Test {
+function stopsAt(b: Build, reason: Feature): Test {
   b.gap(ENTRY, reason);
   return ({ host, what }) => {
-    throw new NotImplementedError(`${what}: ${reason}`, host.loc);
+    throw new NotImplementedError(`${what}: ${reason.text}`, host.loc);
   };
 }
 
@@ -71,9 +71,9 @@ function compileFilter(b: Build, filter: XmlNode, n: number): Test {
   const name = childText(filter, 'field') ?? '';
   const operator = childText(filter, 'operator') ?? '';
   const value = filter.children.find((c) => c.name === 'value')?.children[0];
-  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(b, `condition ${n}, operator ${operator}`);
+  if (!Object.hasOwn(LITERALS, operator)) return stopsAt(b, feature`condition ${n}, operator ${platformName(operator)}`);
   const right = LITERALS[operator]!.includes(value?.name ?? '') ? literal(value) : undefined;
-  if (right === undefined) return stopsAt(b, `condition ${n}, operator ${operator} with a value of ${value?.name ?? 'no kind'}`);
+  if (right === undefined) return stopsAt(b, feature`condition ${n}, operator ${platformName(operator)} with a value of ${platformName(value?.name ?? 'no kind')}`);
   return ({ host, object, what, record, prior }) => {
     const f = findField(object, name);
     if (!f) throw new NotImplementedError(`${what}: condition ${n}, a field ${name} the object ${object.name} lacks`, host.loc);
@@ -92,7 +92,7 @@ function noteUnreadGlobals(b: Build, expression: string, seen: readonly string[]
     const lower = ref.split('.')[0]!.toLowerCase();
     const other = named(b.def.formulas, ref);
     if (other && !seen.includes(lower)) noteUnreadGlobals(b, other.expression, [...seen, lower]);
-    else if (lower.startsWith('$') && !isGivenToFormula(ref, true)) b.gap(ENTRY, `the formula reading ${ref}`);
+    else if (lower.startsWith('$') && !isGivenToFormula(ref, true)) b.gap(ENTRY, feature`the formula reading ${referenceName(ref)}`);
   }
 }
 
@@ -109,7 +109,7 @@ function entryTest(b: Build): Test {
   const tests = start.filters.map((f, i) => compileFilter(b, f, i + 1));
   const logic = (start.filterLogic ?? 'and').trim();
   const join = joinOf(logic, tests.length);
-  return join ? joined(join, tests) : stopsAt(b, `condition logic ${logic}`);
+  return join ? joined(join, tests) : stopsAt(b, feature`condition logic ${logic}`);
 }
 
 export function compileEntry(b: Build): EntryConditions | null {

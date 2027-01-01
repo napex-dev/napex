@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { assign, fakeFlows, flow, literal, record, recordStart, reference, startAt, variable, widget } from './fake-flow-host.ts';
 import { unbuiltSteps } from './unbuilt-steps.ts';
 
-const listed = (...definitions: ReturnType<typeof flow>[]) => unbuiltSteps(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), definitions[0]!);
+const listed = (...definitions: ReturnType<typeof flow>[]) => unbuiltSteps(new Map(definitions.map((d) => [d.name.toLowerCase(), d])), definitions[0]!).map(({ step, reason }) => ({ step, reason }));
 
 function stop(...definitions: ReturnType<typeof flow>[]): string {
   try {

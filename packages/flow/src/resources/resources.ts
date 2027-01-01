@@ -1,7 +1,7 @@
 // Flow runner: the formulas and text templates a flow defines, as readers of their value (case dml/172).
 
 import { childText, type FlowElement, type FlowFormula, type FlowTextTemplate, type FlowVariable } from '@napex/schema';
-import { Decimal, isGivenToFormula, MS_PER_DAY, temporalOf, findField, getField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type RecordFlowRow, type SObjectDescribe } from '@napex/apex-model';
+import { feature, referenceName, Decimal, isGivenToFormula, MS_PER_DAY, temporalOf, findField, getField, findRelationship, sobjectOf, string, type ApexObject, type FieldDescribe, type FlowFormula as EvaluatedFormula, type FlowFormulaType, type RecordFlowRow, type SObjectDescribe } from '@napex/apex-model';
 import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
@@ -101,7 +101,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
   let readsRecord = false;
   let hasCase = false;
   let hasBegins = false;
-  const unread = (ref: string) => void b.gap(element, `formula ${formula.name} reading ${ref}`);
+  const unread = (ref: string) => void b.gap(element, feature`formula ${formula.name} reading ${referenceName(ref)}`);
   const scan = (reading: FlowFormula, seen: readonly string[]): void => {
     hasCase ||= /\bCASE\s*\(/i.test(reading.expression);
     hasBegins ||= /\bBEGINS\s*\(/i.test(reading.expression);
@@ -181,7 +181,7 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
 
 export function compilePriorRelationshipRead(b: Build, element: string, path: string): Read {
   const { object } = b.def.start;
-  if (!object || path.includes(':')) return b.gap(element, `a relationship of $Record__Prior (${path})`);
+  if (!object || path.includes(':')) return b.gap(element, feature`a relationship of $Record__Prior (${path})`);
   const record = (fr: Frame) => {
     const gap = (detail: string) => flowGap(fr, element, `a relationship of $Record__Prior (${path}) ${detail}`);
     if (!fr.prior) throw gap('in a save that makes the record');

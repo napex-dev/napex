@@ -1,4 +1,5 @@
 // Mapper: apex-parser's parse tree to our AST (ast.ts); what is not mapped yet becomes `Unsupported` and fails loudly.
+import { feature } from '@napex/apex-model';
 import {
   ApexErrorListener,
   ApexParserFactory,
@@ -91,7 +92,7 @@ export function parseTypeDecl(source: string, file = '<class>'): A.ClassDecl | A
 function parseTypeDeclUncached(source: string, file: string): A.ClassDecl | A.Unsupported {
   return namedUnit(source, file, (parser) => parser.compilationUnit(), (m, unit: CompilationUnitContext) => {
     const td = unit.typeDeclaration();
-    return mapTypeDecl(m, td, td.modifier_list()) ?? m.unsupported('top-level type', td);
+    return mapTypeDecl(m, td, td.modifier_list()) ?? m.unsupported(feature`top-level type`, td);
   });
 }
 

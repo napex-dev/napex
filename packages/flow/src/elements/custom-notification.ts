@@ -1,7 +1,7 @@
 // Flow runner: the action Send Custom Notification (spec #268, #202). Nothing is sent: the action is what it refuses, in the org's words.
 
 import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/schema';
-import { validId18, type Value } from '@napex/apex-model';
+import { feature, platformName, validId18, type Value } from '@napex/apex-model';
 import type { Build, Element, Frame } from '../running/compiled.ts';
 import { faultPath, refusal, refusedFault } from '../running/fault.ts';
 import { flowGap } from '../running/gap.ts';
@@ -27,8 +27,8 @@ const invalid = (name: string): Problem => ({ message: `Invalid parameter value 
 
 export function compileCustomNotification(b: Build, el: FlowElement): Element {
   const written = childrenNamed(el.node, 'inputParameters').map((p) => ({ name: childText(p, 'name') ?? '', value: p.children.find((c) => c.name === 'value') }));
-  const unbuilt = written.filter((i) => !INPUTS.includes(i.name)).map((i) => b.gap(el.name, `Send Custom Notification with the input ${i.name}`));
-  if (hasChild(el.node, 'outputParameters')) unbuilt.push(b.gap(el.name, 'Send Custom Notification with an output'));
+  const unbuilt = written.filter((i) => !INPUTS.includes(i.name)).map((i) => b.gap(el.name, feature`Send Custom Notification with the input ${platformName(i.name)}`));
+  if (hasChild(el.node, 'outputParameters')) unbuilt.push(b.gap(el.name, feature`Send Custom Notification with an output`));
   const reads = new Map(written.filter((i) => INPUTS.includes(i.name)).map((i) => [i.name, compileActionInput(b, el.name, i.value)]));
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const next = b.link(el.node);

@@ -1,7 +1,7 @@
 // Flow runner: the `<filters>` of a record element (Get Records, Update Records) as the WHERE condition of a query, with the values read from the interview when it runs (cases dml/170, 171, 239, 1184-1213).
 
 import { childText, childrenNamed, type FlowElement, type XmlNode } from '@napex/schema';
-import { findField, sobjectOf, windowStart, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
+import { feature, platformName, findField, sobjectOf, windowStart, type QueryCondition, type QueryOp, type SObjectDescribe } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../../running/compiled.ts';
 import type { RefusedQuery } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
@@ -35,7 +35,7 @@ export function compileFilters(b: Build, el: FlowElement): Filter[] {
     const value = f.children.find((c) => c.name === 'value');
     const operator = childText(f, 'operator') ?? '';
     const built = operator === 'IsNull' || Object.hasOwn(OPERATORS, operator) || Object.hasOwn(LIST_AND_TEXT_FILTERS, operator);
-    const read = built ? (compileTextConstant(b, value) ?? compileValue(b, el.name, value)) : b.gap(el.name, `filter operator ${operator}`);
+    const read = built ? (compileTextConstant(b, value) ?? compileValue(b, el.name, value)) : b.gap(el.name, feature`filter operator ${platformName(operator)}`);
     return { field: childText(f, 'field') ?? '', operator, read, source: sourceOf(b, value) };
   });
 }

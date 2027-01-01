@@ -1,5 +1,6 @@
 // Mapper: expressions — operators, `new`, arguments, literals.
 
+import { feature, platformName } from '@napex/apex-model';
 import {
   SoqlPrimaryContext,
   SoslPrimaryContext,
@@ -64,7 +65,7 @@ export function mapExpr(mp: Mapper, ctx: ExpressionContext): A.Expr {
     if (p instanceof SoqlPrimaryContext) return mapSoql(mp, p.soqlLiteral().query(), loc);
     if (p instanceof SoslPrimaryContext) return mapSosl(mp, p.soslLiteral(), loc);
     if (p instanceof VoidPrimaryContext) return { kind: 'TypeLiteral', type: { name: 'void', args: [], loc }, loc };
-    return mp.unsupported(`expression '${p.getText()}'`, ctx);
+    return mp.unsupported(feature`expression '${p.getText()}'`, ctx);
   }
 
   if (ctx instanceof SubExpressionContext) return mapExpr(mp, ctx.expression());
@@ -145,7 +146,7 @@ export function mapExpr(mp: Mapper, ctx: ExpressionContext): A.Expr {
   }
 
   const name = ctx.constructor.name.replace(/ExpressionContext$/, '');
-  return mp.unsupported(`${name} expression`, ctx);
+  return mp.unsupported(feature`${platformName(name)} expression`, ctx);
 }
 
 function mapAssignOp(ctx: AssignExpressionContext): A.AssignOp {
@@ -198,7 +199,7 @@ function mapNewExpr(mp: Mapper, creator: CreatorContext, ctx: ParserRuleContext)
     if (size) return { ...base, type, init: { kind: 'Size', size: mapExpr(mp, size) } };
     return { ...base, type, init: { kind: 'Elements', values: mapArgs(mp, array.arrayInitializer()) } };
   }
-  return mp.unsupported('collection or array creator', ctx);
+  return mp.unsupported(feature`collection or array creator`, ctx);
 }
 
 function mapBinary(mp: Mapper, ctx: ExpressionContext & { expression_list(): ExpressionContext[] }, op: A.BinaryOp): A.BinaryExpr {
@@ -223,5 +224,5 @@ function mapLiteral(mp: Mapper, ctx: LiteralContext): A.Literal | A.Unsupported 
   if (ctx.BooleanLiteral()) return { kind: 'Literal', type: 'Boolean', value: text.toLowerCase() === 'true', loc };
   if (ctx.NULL()) return { kind: 'Literal', type: 'Null', value: null, loc };
   if (ctx.MultilineStringLiteral()) return { kind: 'Literal', type: 'String', value: textBlockValue(text), loc };
-  return mp.unsupported('literal', ctx);
+  return mp.unsupported(feature`literal`, ctx);
 }

@@ -1,5 +1,6 @@
 // Mapper: SOSL, inline or from a string — the FIND term, the search scope, RETURNING and the WITH and LIMIT clauses.
 
+import { feature } from '@napex/apex-model';
 import { BoundExpressionContext, type FieldSpecContext, type FieldSpecListContext, type FieldListContext, type SoslIdContext, type LimitClauseContext, type SoslLiteralContext, type SoslWithClauseContext } from '@apexdevtools/apex-parser';
 import type { ParserRuleContext } from 'antlr4';
 import type * as A from '../ast.ts';
@@ -50,7 +51,7 @@ function bindsIn(mp: Mapper, node: ParserRuleContext): A.SoslExpr['boundNames'] 
 
 export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslExpr | A.Unsupported {
   const clauses = s.soslClauses();
-  if (clauses.UPDATE()) return mp.unsupported('SOSL with UPDATE', s);
+  if (clauses.UPDATE()) return mp.unsupported(feature`SOSL with UPDATE`, s);
   const group = clauses.searchGroup();
   const scope = group ? (group.getText().toUpperCase().replace(/FIELDS$/, '') as A.SoslScope) : null;
   const withs = [...clauses.soslWithClause_list().map(mapWith), ...(clauses.limitClause() ? [mapLimit(clauses.limitClause())] : [])];
@@ -63,7 +64,7 @@ export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslEx
   const start = s.start.start + whole.length - whole.replace(/^\[\s*/, '').length;
   for (const spec of list ? specsOf(list) : []) {
     const fields = spec.fieldList() ? spec.fieldList().getText().split(',') : ['Id'];
-    if (!fields.every((f) => PLAIN_FIELD.test(f))) return mp.unsupported('SOSL RETURNING with a field that is not a plain name', s);
+    if (!fields.every((f) => PLAIN_FIELD.test(f))) return mp.unsupported(feature`SOSL RETURNING with a field that is not a plain name`, s);
     const filter = spec.WHERE() ? spec.logicalExpression() : null;
     const order = spec.fieldOrderList();
     const limit = spec.limitClause();

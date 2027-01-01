@@ -1,7 +1,7 @@
 // Flow runner: the Create Records element, for one record built from field assignments or for the records of a variable: the interviews that reach it together insert in one DML statement, where one that holds no record counts as one row (cases dml/170, 171, flow questions of #193). The records of a variable are inserted as copies, and their Ids are then held by the variable or the Apex action output the element names (flow questions of #251 and #201); an org gives a subflow's stored output its Id too (P_create_id of #185), which is not built, so that a flow that names such an output anywhere else stops with a Gap (#295).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
+import { feature, findField, getField, newSObject, ref, sobjectOf, string, type ApexObject, type Value } from '@napex/apex-model';
 import { copyToCollect, itemsOf, recordsIn, withCopy } from '../../resources/collections.ts';
 import type { Build, Element, Write } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
@@ -28,9 +28,9 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const output = input ? automaticOutput(b, input) : undefined;
   const stored = output?.element.kind === 'subflows';
   const holder = output?.element.kind === 'actionCalls' ? output.slot : input ? b.slotNamed(input.toLowerCase()) : undefined;
-  if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, `Create Records of ${input}, an output stored under an element's name that the flow names elsewhere too`);
+  if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, feature`Create Records of ${input!}, an output stored under an element's name that the flow names elsewhere too`);
   const idTo = childText(el.node, 'assignRecordIdToReference');
-  if (idTo && !input && publishesEvent(el)) return gapElement(b, el.name, 'the Id of a published platform event');
+  if (idTo && !input && publishesEvent(el)) return gapElement(b, el.name, feature`the Id of a published platform event`);
   const writeId: Write | undefined = idTo ? compileWrite(b, el.name, idTo) : undefined;
   const store = storesCreatedId(el) ? b.slotOf(el.name) : undefined;
   const next = b.link(el.node);

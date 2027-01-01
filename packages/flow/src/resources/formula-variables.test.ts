@@ -13,7 +13,7 @@ const reads = (variables: string, fx: string, inputs: Record<string, Value> = {}
 
 function unbuilt(body: string) {
   const def = flow('Reads', body);
-  return unbuiltSteps(new Map([['reads', def]]), def);
+  return unbuiltSteps(new Map([['reads', def]]), def).map(({ step, reason }) => ({ step, reason }));
 }
 
 describe('a variable in a formula', () => {

@@ -1,7 +1,7 @@
 // Flow runner: the one operator table and the one join of conditions. Decisions build their tests over the frame here (cases dml/171, 1014), entry conditions and record filters build on the same two.
 
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { MS_PER_DAY, parseFilterLogic, temporalOf, type FilterLogic, type Value } from '@napex/apex-model';
+import { feature, platformName, referenceName, MS_PER_DAY, parseFilterLogic, temporalOf, type FilterLogic, type Value } from '@napex/apex-model';
 import { isCollection, itemsOf } from './collections.ts';
 import { numberText } from './number-text.ts';
 import type { Build, Frame } from '../running/compiled.ts';
@@ -137,7 +137,7 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
   const found = operator === 'IsNull' && isFoundCollection(b, leftName);
   if (operator === 'IsChanged') return compileIsChanged(b, element, leftName, left, right);
   const test = Object.hasOwn(OPERATORS, operator) ? OPERATORS[operator] : undefined;
-  if (!test) return b.gap(element, `condition ${operator}`);
+  if (!test) return b.gap(element, feature`condition ${platformName(operator)}`);
   return (fr) => {
     const gap = (detail: string) => flowGap(fr, element, `condition ${operator} ${detail}`);
     const failed = failedCreate?.(fr);
@@ -149,7 +149,7 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
 
 function compileIsChanged(b: Build, element: string, reference: string, current: (fr: Frame) => Value, right: (fr: Frame) => Value): Test {
   const field = /^\$Record\.([^.]+)$/i.exec(reference)?.[1];
-  if (!field) return b.gap(element, `condition IsChanged on ${reference}`);
+  if (!field) return b.gap(element, feature`condition IsChanged on ${referenceName(reference)}`);
   const stored = compileRead(b, element, `$Record__Prior.${field}`);
   return (fr) => {
     const r = right(fr);
@@ -162,5 +162,5 @@ export function compileConditions(b: Build, element: string, rule: XmlNode): Tes
   const tests = childrenNamed(rule, 'conditions').map((c) => compileCondition(b, element, c));
   const logic = childText(rule, 'conditionLogic') ?? 'and';
   const join = joinOf(logic, tests.length);
-  return join ? joined(join, tests) : b.gap(element, `condition logic ${logic}`);
+  return join ? joined(join, tests) : b.gap(element, feature`condition logic ${logic}`);
 }

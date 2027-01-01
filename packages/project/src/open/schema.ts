@@ -5,7 +5,7 @@ import { readRecordTypeVisibility, withRecordTypeAccess } from './source/profile
 import { implicitObjects, unsettledShares, keyPrefixes, orgTargets, recordTypeRows, withFeatureWritable, withMaster, withNameParts, withOrgTargets, withShareCascade, withCustomMetadataIds, withPlatformChildren, withMetadataChildren, withRecordTypeIds, type OrgTargets } from './org-shape.ts';
 import type { SetupSet } from '../setup/index.ts';
 import { readCachePartitions } from './source/cache-partitions.ts';
-import { NotImplementedError, spellingsWithin, unbuiltAutomationsOf, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
+import { NotImplementedError, spellingsWithin, unbuiltAutomationsOf, type Feature, type OrgSchema, type RecordType, type SObjectLookup } from '@napex/apex-model';
 
 const DEFAULT_ORG_DOMAIN = 'napex.my.salesforce.com';
 
@@ -23,7 +23,7 @@ export interface ProjectSchema {
   schema: OrgSchema;
   missingStandard: string[];
   recordTypeRows: SetupSet['rows'];
-  unbuiltAutomations: string[];
+  unbuiltAutomations: Feature[];
   packaged: { object: SObjectSchema; fields: SObjectSchema['fields']; own: boolean }[];
 }
 
@@ -139,7 +139,7 @@ export function projectSchema(standard: SchemaStore, opts: SchemaOptions): Proje
     orgSettings: () => settings,
   };
   const typed = [...new Set([...source.values()].map((o) => o.name).concat(Object.keys(variantRecordTypes)))].map((n) => sobject(n)).filter((o): o is SObjectSchema => !!o?.recordTypes);
-  return { schema, missingStandard, packaged, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort() };
+  return { schema, missingStandard, packaged, recordTypeRows: typed.flatMap((o) => recordTypeRows(o)), unbuiltAutomations: [...source.values()].flatMap(unbuiltAutomationsOf).sort((a, b) => (a.text < b.text ? -1 : 1)) };
 }
 
 function withOrgShape(o: SObjectSchema, keyPrefix: string | undefined, targets: OrgTargets, standard: boolean): SObjectSchema {

@@ -1,7 +1,7 @@
 // Flow runner: the Delete Records element for the record that triggered an after-save flow (#194) and for the records of a variable (case dml/174, flow questions of #193): the interviews that reach it together delete in one DML statement.
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
+import { feature, findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
 import type { Build, Element } from '../../running/compiled.ts';
 import { compileVariableDml, dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
@@ -13,7 +13,7 @@ export function compileRecordDelete(b: Build, el: FlowElement): Element {
 }
 
 function compileTriggeringDelete(b: Build, el: FlowElement): Element {
-  if (b.def.start.triggerType !== 'RecordAfterSave') return gapElement(b, el.name, 'Delete Records with inputReference $Record outside an after-save flow');
+  if (b.def.start.triggerType !== 'RecordAfterSave') return gapElement(b, el.name, feature`Delete Records with inputReference $Record outside an after-save flow`);
   const next = b.link(el.node);
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const batch = dmlBatch('delete');

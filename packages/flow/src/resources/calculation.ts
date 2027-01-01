@@ -1,7 +1,7 @@
 // Flow runner: Add and Subtract on what a variable or a field of a record holds, by the type of the target (cases core/191, 223-232, tests/Tst_FlowNullDate).
 
 import type { FlowVariable } from '@napex/schema';
-import { Decimal, dateValue, decimal, fieldApexType, findField, sobjectOf, string, temporalOf, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { feature, platformName, referenceName, Decimal, dateValue, decimal, fieldApexType, findField, sobjectOf, string, temporalOf, type FieldDescribe, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { setScale } from '@napex/apex-values';
 import type { Build, Frame, Origin, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
@@ -82,7 +82,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
   };
 
   const never = deeper.length > 0 || (!field && (!declared || (operator === 'Subtract' && (declared.holds === 'items' || declared.holds === 'text'))));
-  if (never) return b.gap(element, `assignment operator ${operator} on ${target}`);
+  if (never) return b.gap(element, feature`assignment operator ${platformName(operator)} on ${referenceName(target)}`);
 
   return (fr) => {
     const kind = targetKind(fr);

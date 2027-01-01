@@ -99,7 +99,7 @@ describe('automations that are not built', () => {
     });
 
   it('lists the active ones of the project, and none for one test class, whose saves it cannot tell', () => {
-    expect(findGaps({ folder: dir() }).automations).toEqual(['Process Builder process Notify on Account', 'assignment rule Route on Case']);
+    expect(findGaps({ folder: dir() }).automations.map((a) => a.feature)).toEqual(['Process Builder process Notify on Account', 'assignment rule Route on Case']);
     expect(findGaps({ folder: dir(), root: 'T' }).automations).toEqual([]);
   });
 });
@@ -145,11 +145,11 @@ describe('flows with a step that is not built', () => {
       Poll: flow('', unbuilt, '<processType>Survey</processType><status>Active</status>'),
       Old: flow(on('Account', 'Create'), unbuilt, '<processType>AutoLaunchedFlow</processType><status>Obsolete</status>'),
     });
-  const step = { step: 'Do', reason: 'element transforms' };
+  const step = { step: 'Do', reason: 'element transforms', general: 'element transforms' };
 
   it('lists them by the object and event whose save they stop, the most blocked object first', () => {
     expect(findGaps({ folder: dir() }).flows.blocked).toEqual([
-      { object: 'Account', event: 'update', flows: [{ flow: 'Calls_Child', steps: [{ step: 'Do', reason: 'the subflow Child, which has a step that is not built' }] }, { flow: 'On_Account', steps: [step] }] },
+      { object: 'Account', event: 'update', flows: [{ flow: 'Calls_Child', steps: [{ step: 'Do', reason: 'the subflow Child, which has a step that is not built', general: 'the subflow …, which has a step that is not built' }] }, { flow: 'On_Account', steps: [step] }] },
       { object: 'Account', event: 'insert', flows: [{ flow: 'On_Account', steps: [step] }] },
       { object: 'Case', event: 'insert', flows: [{ flow: 'On_Case', steps: [step] }] },
       { object: 'Ping__e', event: 'publish', flows: [{ flow: 'On_Event', steps: [step] }] },

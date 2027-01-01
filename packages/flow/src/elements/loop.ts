@@ -1,7 +1,7 @@
 // Flow runner: the Loop element, which goes through the items of a collection one at a time, in the order asked for (case dml/171). A record variable it names for the item gets back after the last one what it held before, or the record the last write to its fields made (flow questions of #250).
 
 import { childText, childrenNamed, type FlowElement } from '@napex/schema';
-import { integer } from '@napex/apex-model';
+import { feature, integer } from '@napex/apex-model';
 import { itemsOf } from '../resources/collections.ts';
 import type { Build, Element } from '../running/compiled.ts';
 import { gapElement } from '../running/gap.ts';
@@ -16,8 +16,8 @@ function assignsWhole(b: Build, name: string): boolean {
 
 export function compileLoop(b: Build, el: FlowElement): Element {
   const named = childText(el.node, 'assignNextValueToReference');
-  if (named !== undefined && !recordVariable(b, named)) return gapElement(b, el.name, 'Loop with assignNextValueToReference of anything but a record variable');
-  if (named !== undefined && assignsWhole(b, named)) return gapElement(b, el.name, `Loop with assignNextValueToReference to ${named}, which the flow also assigns as a whole`);
+  if (named !== undefined && !recordVariable(b, named)) return gapElement(b, el.name, feature`Loop with assignNextValueToReference of anything but a record variable`);
+  if (named !== undefined && assignsWhole(b, named)) return gapElement(b, el.name, feature`Loop with assignNextValueToReference to ${named}, which the flow also assigns as a whole`);
   const variable = named === undefined ? undefined : b.slotNamed(named.toLowerCase());
   const own = b.slotOf(`$own:${el.name}`);
   const collection = compileRead(b, el.name, childText(el.node, 'collectionReference') ?? '');

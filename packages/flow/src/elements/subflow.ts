@@ -1,5 +1,6 @@
 // Flow runner: the Subflow element, which starts an interview of another flow of the source with its inputs and hands its outputs back; the subflow runs in the caller's transaction, and the interviews that reach the element together run their subflows in step.
 
+import { feature, platformName, type Feature } from '@napex/apex-model';
 import { childText, childrenNamed, hasChild, type FlowDefinition, type FlowElement } from '@napex/schema';
 import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap, gapElement } from '../running/gap.ts';
@@ -15,11 +16,11 @@ interface Call {
   callee: Frame;
 }
 
-function refusalOf(flowName: string, callee: FlowDefinition | undefined, unbuilt: string | undefined): string | undefined {
-  if (!callee) return `subflow ${flowName} is not in the source`;
-  if (unbuilt) return `Subflow with ${unbuilt}`;
-  if (callee.processType !== undefined && callee.processType !== 'AutoLaunchedFlow') return `subflow ${flowName} of the process type ${callee.processType}, which the org does not deploy`;
-  return callee.start.triggerType === undefined ? undefined : `subflow ${flowName} is a ${callee.start.triggerType} flow, which the org does not deploy`;
+function refusalOf(flowName: string, callee: FlowDefinition | undefined, unbuilt: string | undefined): Feature | undefined {
+  if (!callee) return feature`subflow ${flowName} is not in the source`;
+  if (unbuilt) return feature`Subflow with ${platformName(unbuilt)}`;
+  if (callee.processType !== undefined && callee.processType !== 'AutoLaunchedFlow') return feature`subflow ${flowName} of the process type ${platformName(callee.processType)}, which the org does not deploy`;
+  return callee.start.triggerType === undefined ? undefined : feature`subflow ${flowName} is a ${platformName(callee.start.triggerType)} flow, which the org does not deploy`;
 }
 
 export function compileSubflow(b: Build, el: FlowElement): Element {

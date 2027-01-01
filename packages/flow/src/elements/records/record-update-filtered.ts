@@ -1,7 +1,7 @@
 // Flow runner: the Update Records element that finds its records by `<filters>`: it queries the object, assigns the input assignments to every match and saves them in one statement (case dml/239).
 
 import { childText, hasChild, type FlowElement } from '@napex/schema';
-import { findField, getField, newSObject, setField, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
+import { feature, findField, getField, newSObject, setField, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
 import type { Batch, Build, Element, Entry, Frame } from '../../running/compiled.ts';
 import { dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath, queryFault } from '../../running/fault.ts';
@@ -16,7 +16,7 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
   const logic = filterLogicOf(el);
   const filters = compileFilters(b, el);
   const join = joinOf(logic, filters.length);
-  const unbuilt = (hasChild(el.node, 'inputReference') ? 'inputReference' : undefined) ?? (join ? undefined : `filter logic ${logic}`) ?? (hasChild(el.node, 'inputAssignments') ? undefined : 'no inputAssignments');
+  const unbuilt = (hasChild(el.node, 'inputReference') ? feature`inputReference` : undefined) ?? (join ? undefined : feature`filter logic ${logic}`) ?? (hasChild(el.node, 'inputAssignments') ? undefined : feature`no inputAssignments`);
   const assignFields = compileAssignedFields(b, el);
   const next = b.link(el.node);
   const save = dmlBatch('update');
@@ -27,7 +27,7 @@ export function compileFilteredUpdate(b: Build, el: FlowElement): Element {
     save.perform(matched.map((m) => m.saving));
     for (const { asked, saving } of matched) asked.fault = saving.fault;
   }, !!onFault);
-  if (unbuilt) return gapElement(b, el.name, `Update Records with filters and ${unbuilt}`);
+  if (unbuilt) return gapElement(b, el.name, feature`Update Records with filters and ${unbuilt}`);
   return {
     name: el.name,
     run(fr) {

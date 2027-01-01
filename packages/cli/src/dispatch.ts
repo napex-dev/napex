@@ -1,11 +1,11 @@
 // One command line, from its words to the exit code.
 
-import { readFileSync } from 'node:fs';
 import { FlagError } from '@napex/project';
 import { commandOf } from './commands.ts';
 import { splitArgv } from './flags.ts';
 import { CliError, UsageError, invocationOf, type InvocationOptions } from './invocation.ts';
 import { usageText } from './usage.ts';
+import { napexVersion } from './version.ts';
 
 export async function dispatch(argv: string[], options: InvocationOptions = {}): Promise<void> {
   try {
@@ -14,7 +14,7 @@ export async function dispatch(argv: string[], options: InvocationOptions = {}):
       return;
     }
     if (argv.includes('--version')) {
-      console.log((JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')) as { version: string }).version);
+      console.log(napexVersion());
       return;
     }
     const { words } = splitArgv(argv);

@@ -34,6 +34,7 @@ export const OWN_FLAGS: Record<string, OwnFlag> = {
   '--verbose': {},
   '--compare': {},
   '--all': {},
+  '--shareable': {},
   '--census': {},
   '--covering': { optional: true },
   '--include-packages': {},

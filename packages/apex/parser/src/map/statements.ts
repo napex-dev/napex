@@ -1,5 +1,6 @@
 // Mapper: statements — blocks, local variables, switch.
 
+import { feature } from '@napex/apex-model';
 import {
   BlockContext,
   SwitchStatementContext,
@@ -152,7 +153,7 @@ export function mapStmt(mp: Mapper, ctx: StatementContext): A.Stmt {
   }
   const runAs = ctx.runAsStatement();
   if (runAs) return { kind: 'RunAs', args: runAs.expressionList()?.expression_list().map((e) => mapExpr(mp, e)) ?? [], body: mapBlock(mp, runAs.block()), loc };
-  return mp.unsupported('unknown statement', ctx);
+  return mp.unsupported(feature`unknown statement`, ctx);
 }
 
 function mapSwitchStmt(mp: Mapper, ctx: SwitchStatementContext): A.SwitchStmt | A.Unsupported {
@@ -186,5 +187,5 @@ function mapWhenLiteral(mp: Mapper, ctx: WhenLiteralContext): A.WhenValue | A.Un
   if (ctx.StringLiteral()) return { kind: 'Literal', literal: { kind: 'Literal', type: 'String', value: unescapeString(ctx.StringLiteral().getText().slice(1, -1)), loc } };
   const name = ctx.qualifiedName();
   if (name && !name.getText().includes('.')) return { kind: 'Enum', name: name.getText(), loc };
-  return mp.unsupported(`when value '${ctx.getText()}'`, ctx);
+  return mp.unsupported(feature`when value '${ctx.getText()}'`, ctx);
 }

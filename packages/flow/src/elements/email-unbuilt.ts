@@ -1,6 +1,6 @@
 // Flow runner: what of Send Email is not built, as conditions on its inputs that `napex gaps` asks of the definition and a run asks of its values.
 
-import type { Value } from '@napex/apex-model';
+import { feature, platformName, type Feature, type Value } from '@napex/apex-model';
 
 export interface SendInputs {
   gives(name: string): boolean;
@@ -10,7 +10,7 @@ export interface SendInputs {
   listed(): Value[] | undefined;
 }
 
-export type Unbuilt = (inputs: SendInputs) => string | undefined;
+export type Unbuilt = (inputs: SendInputs) => Feature | undefined;
 
 const BUILT = new Set([
   'emailAddresses',
@@ -49,34 +49,34 @@ export const idOf = (v: Value | undefined): string | null => (v?.t === 'String' 
 
 const isNot = (inputs: SendInputs, name: string, holds: (v: Value) => boolean): boolean => inputs.knows(name) && !holds(inputs.value(name));
 
-const logs = (what: string): string => `Send Email that logs ${what}`;
+const logs = (what: string): Feature => feature`Send Email that logs ${platformName(what)}`;
 
 export const NO_TEXT = logs('an email without a subject or a body');
 
-const otherInput = (name: string): Unbuilt => (inputs) => (BUILT.has(name) || (THREADING.has(name) && !isNot(inputs, name, isOff)) ? undefined : `Send Email with the input ${name}`);
+const otherInput = (name: string): Unbuilt => (inputs) => (BUILT.has(name) || (THREADING.has(name) && !isNot(inputs, name, isOff)) ? undefined : feature`Send Email with the input ${platformName(name)}`);
 
-const copiesAsCollection = (name: string): Unbuilt => (inputs) => (inputs.isList(name) ? `Send Email with ${name} as a collection` : undefined);
+const copiesAsCollection = (name: string): Unbuilt => (inputs) => (inputs.isList(name) ? feature`Send Email with ${platformName(name)} as a collection` : undefined);
 
 export const unbuiltInputs = (names: string[]): Unbuilt[] => [...names.map(otherInput), ...COPIES.map(copiesAsCollection)];
 
-export const templateWithoutUse: Unbuilt = (inputs) => (inputs.gives('emailTemplateId') && (!inputs.gives('useEmailTemplate') || isNot(inputs, 'useEmailTemplate', isTrue)) ? 'Send Email with a template without useEmailTemplate' : undefined);
+export const templateWithoutUse: Unbuilt = (inputs) => (inputs.gives('emailTemplateId') && (!inputs.gives('useEmailTemplate') || isNot(inputs, 'useEmailTemplate', isTrue)) ? feature`Send Email with a template without useEmailTemplate` : undefined);
 
 const isTemplated = (inputs: SendInputs): boolean => inputs.gives('emailTemplateId') || !inputs.knows('useEmailTemplate') || isTrue(inputs.value('useEmailTemplate'));
 
 const noOtherAddress = (inputs: SendInputs): boolean =>
   inputs.knows('emailAddresses') && isBlank(inputs.value('emailAddresses')) && inputs.knows('ccRecipientAddressList') && !listedIn(inputs.value('ccRecipientAddressList')).length && inputs.listed()?.every(isBlank) === true;
 
-export const bccAlone: Unbuilt = (inputs) => (noOtherAddress(inputs) && listedIn(inputs.value('bccRecipientAddressList')).length ? 'Send Email to a BCC address alone' : undefined);
+export const bccAlone: Unbuilt = (inputs) => (noOtherAddress(inputs) && listedIn(inputs.value('bccRecipientAddressList')).length ? feature`Send Email to a BCC address alone` : undefined);
 
 export const noAddress: Unbuilt = (inputs) =>
   noOtherAddress(inputs) && inputs.knows('bccRecipientAddressList') && !listedIn(inputs.value('bccRecipientAddressList')).length && !inputs.gives('recipientAddresses') && inputs.knows('recipientId') && idOf(inputs.value('recipientId')) === null
-    ? 'Send Email without an address'
+    ? feature`Send Email without an address`
     : undefined;
 
 export const otherSender: Unbuilt = (inputs) => {
   if (!inputs.gives('senderType') || !isNot(inputs, 'senderType', (v) => SENDERS.has(textOf(v)))) return undefined;
   const sender = inputs.value('senderType');
-  return `Send Email with the sender ${sender?.t === 'String' ? sender.v : 'null'}`;
+  return feature`Send Email with the sender ${sender?.t === 'String' ? sender.v : platformName('null')}`;
 };
 
 const loggedFromOtherSender: Unbuilt = (inputs) => (otherSender(inputs) === undefined ? undefined : logs('an email from another sender'));
@@ -101,7 +101,7 @@ const noRecipient: Unbuilt = (inputs) =>
 
 export const unbuiltWritten = [noText, noRecipient];
 
-export function unbuiltOfDefinition(inputs: SendInputs, names: string[]): string[] {
+export function unbuiltOfDefinition(inputs: SendInputs, names: string[]): Feature[] {
   const rules = unbuiltInputs(names);
   if (isTrue(inputs.value('logEmailOnSend'))) rules.push(...unbuiltLogging, ...(isTemplated(inputs) ? unbuiltTemplated : unbuiltWritten));
   else if (inputs.knows('logEmailOnSend')) {

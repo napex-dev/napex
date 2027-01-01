@@ -1,4 +1,5 @@
 // What every mapping step shares: locations, what is unsupported, the grammar's small tables.
+import type { Feature } from '@napex/apex-model';
 import type { AnonymousMemberDeclarationContext, MemberDeclarationContext, ModifierContext, SoqlFunctionContext, StatementContext, TriggerMemberDeclarationContext } from '@apexdevtools/apex-parser';
 import type { ParserRuleContext } from 'antlr4';
 import type { AggregateFn } from '@napex/apex-model';
@@ -56,8 +57,8 @@ export class Mapper {
     return { file: this.file, ...this.pos(ctx) };
   }
 
-  unsupported(feature: string, ctx: ParserRuleContext): A.Unsupported {
-    return { kind: 'Unsupported', feature, loc: this.loc(ctx) };
+  unsupported({ text, general }: Feature, ctx: ParserRuleContext): A.Unsupported {
+    return { kind: 'Unsupported', feature: text, general, loc: this.loc(ctx) };
   }
 }
 

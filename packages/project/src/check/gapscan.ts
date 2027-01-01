@@ -3,6 +3,7 @@
 import { openProject, type OpenedProject, type ProjectFlags, type SourceUnit } from '../open/index.ts';
 import { gaps, isTestClass, namedBy, reachable, type Gap } from '../run/index.ts';
 import { checkSource } from './check-project.ts';
+import { platformMembers } from './platform-members.ts';
 import { findFlowGaps, type FlowGaps } from './flow-gaps.ts';
 
 interface MissingMemberGap extends Gap {
@@ -18,7 +19,7 @@ export interface GapReport {
   parseErrors: string[];
   gaps: Gap[];
   missing: MissingMemberGap[];
-  automations: string[];
+  automations: { feature: string; general: string }[];
   flows: FlowGaps;
   nativeUses: { total: number; unresolved: number };
 }
@@ -35,10 +36,11 @@ export function findGaps({ folder, flags, root }: GapRequest): GapReport {
   const { nativeUse } = checkSource(project);
   const inScope = new Set(classes.map((c) => c.file));
   const found = new Map<string, MissingMemberGap & { files: Set<string> }>();
-  for (const { member, loc } of nativeUse.missing) {
+  const generalOf = platformMembers(project);
+  for (const { loc, ...use } of nativeUse.missing) {
     if (!inScope.has(loc.file)) continue;
-    const key = member.toLowerCase();
-    const gap = found.get(key) ?? { feature: member, count: 0, direct: 0, reached: 0, examples: [], files: new Set<string>() };
+    const key = use.member.toLowerCase();
+    const gap = found.get(key) ?? { feature: use.member, general: generalOf(use), count: 0, direct: 0, reached: 0, examples: [], files: new Set<string>() };
     gap.count++;
     gap.files.add(loc.file);
     if (gap.examples.length < 3) gap.examples.push(loc);
@@ -68,7 +70,7 @@ export function findGaps({ folder, flags, root }: GapRequest): GapReport {
     parseErrors: classes.flatMap((c) => c.parseError?.message ?? []),
     gaps: gaps(classes),
     missing,
-    automations: root ? [] : project.unbuiltAutomations,
+    automations: root ? [] : project.unbuiltAutomations.map(({ text, general }) => ({ feature: text, general })),
     flows: findFlowGaps(root ? new Map() : project.flows),
     nativeUses: { total: nativeUse.uses, unresolved: nativeUse.unresolved },
   };

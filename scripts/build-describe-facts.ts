@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
 import { DEFAULT_VARIANT } from '../packages/conformance/src/scratch-orgs/variants.ts';
 import { STANDARD_DIR, describeFactsFile, openStandardSchema } from '../packages/schema/src/index.ts';
-import { connectOrg } from '../packages/real-org/src/index.ts';
+import { connectOrg } from '../packages/conformance/src/scratch-orgs/connection.ts';
 
 const [org, variant = DEFAULT_VARIANT] = process.argv.slice(2);
 if (!org) {

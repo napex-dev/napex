@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { metadataWsdl } from '../packages/real-org/src/index.ts';
+import { metadataWsdl } from '../packages/conformance/src/scratch-orgs/connection.ts';
 import { FORMAT_FILE, USAGE_FILE } from '../packages/conformance/src/flows/flow-format.ts';
 import { typesText } from '../packages/conformance/src/flows/type-text.ts';
 import { usageOf } from '../packages/conformance/src/flows/usage-count.ts';

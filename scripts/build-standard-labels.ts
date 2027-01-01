@@ -1,7 +1,7 @@
 import { parseArgs } from 'node:util';
 import { openScratchOrg, type ScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
 import { STANDARD_DIR, standardLabelsOf, writeStandardLabels, type LabelledObject } from '../packages/schema/src/index.ts';
-import { xmlElements, xmlText } from '../packages/real-org/src/index.ts';
+import { xmlElements, xmlText } from '../packages/conformance/src/scratch-orgs/connection.ts';
 
 const { values, positionals: aliases } = parseArgs({ allowPositionals: true, options: { language: { type: 'string', multiple: true } } });
 if (!aliases.length) {

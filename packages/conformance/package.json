@@ -12,15 +12,16 @@
     "./probe-drive": "./src/record/probe-drive.ts"
   },
   "dependencies": {
-    "@napex/schema": "*",
-    "@napex/real-org": "*",
-    "@napex/apex-parser": "*",
-    "@napex/apex-model": "*",
-    "@napex/project": "*",
-    "@napex/apex-interpreter": "*",
-    "@napex/apex-type-checker": "*",
     "@napex/apex-classes": "*",
+    "@napex/apex-interpreter": "*",
+    "@napex/apex-model": "*",
+    "@napex/apex-parser": "*",
+    "@napex/apex-type-checker": "*",
+    "@napex/lightning-data": "*",
     "@napex/org": "*",
-    "@napex/lightning-data": "*"
+    "@napex/project": "*",
+    "@napex/real-org": "*",
+    "@napex/schema": "*",
+    "@salesforce/core": "^9.8.3"
   }
 }

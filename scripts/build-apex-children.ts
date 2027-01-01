@@ -7,7 +7,7 @@ import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch
 import { DEFAULT_VARIANT } from '../packages/conformance/src/scratch-orgs/variants.ts';
 import { STANDARD_DIR, apexChildrenFile, openStandardSchema } from '../packages/schema/src/index.ts';
 import type { FieldSchema } from '../packages/apex/model/src/index.ts';
-import { connectOrg } from '../packages/real-org/src/index.ts';
+import { connectOrg } from '../packages/conformance/src/scratch-orgs/connection.ts';
 
 const BATCH = 100;
 const PARENTS_OF_DESCRIBED_FIELDS = ['Account', 'Contact', 'Opportunity'];

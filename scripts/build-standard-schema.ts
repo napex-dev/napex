@@ -2,7 +2,8 @@
 import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
 import { DEFAULT_VARIANT, settingsMismatch, variantSettings } from '../packages/conformance/src/scratch-orgs/variants.ts';
 import { buildStandardSchema } from '../packages/schema/src/index.ts';
-import { schemaFromOrg, connectOrg, sfSettingsFiles } from '../packages/real-org/src/index.ts';
+import { connectOrg } from '../packages/conformance/src/scratch-orgs/connection.ts';
+import { schemaFromOrg, sfSettingsFiles } from '../packages/real-org/src/index.ts';
 
 const [org, variant = DEFAULT_VARIANT] = process.argv.slice(2);
 if (!org) {

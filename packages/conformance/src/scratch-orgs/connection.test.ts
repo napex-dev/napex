@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { connectOrg, escapeXml, metadataWsdl, xmlElements, xmlText } from '@napex/real-org';
+import { connectOrg, escapeXml, metadataWsdl, xmlElements, xmlText } from './connection.ts';
 
 const credentials = (accessToken: string) => ({ apiVersion: '68.0', instanceUrl: 'https://org.example', accessToken });
 
@@ -49,6 +49,27 @@ describe('connectOrg', () => {
     const org = await connectOrg('alias', async () => credentials('00D1!secret'));
     await expect(org.soap('apex', '<x/>')).rejects.toThrow('bad <access token>');
     expect(await org.soap('apex', '<x/>')).toBe('<a><access token></a>');
+  });
+});
+
+describe('the login the sf CLI saved', () => {
+  const session = { accessToken: '00D1!t', instanceUrl: 'https://org.example/' };
+  const library = (refreshAuth: () => Promise<void>) =>
+    vi.doMock('@salesforce/core', () => ({ Org: { create: async () => ({ refreshAuth, getConnection: () => ({ getConnectionOptions: () => session, getApiVersion: () => '68.0' }) }) } }));
+
+  afterEach(() => vi.doUnmock('@salesforce/core'));
+
+  it('is renewed before its token is read', async () => {
+    library(async () => void (session.accessToken = '00D1!renewed'));
+    const sent = fakeFetch(Response.json({ ok: 1 }));
+    await (await connectOrg('alias')).rest('/limits');
+    expect(sent[0]!.url).toBe('https://org.example/services/data/v68.0/limits');
+    expect(new Headers(sent[0]!.init.headers).get('authorization')).toBe('Bearer 00D1!renewed');
+  });
+
+  it('names the org when it cannot be renewed', async () => {
+    library(async () => Promise.reject(new Error('expired access/refresh token')));
+    await expect(connectOrg('alias')).rejects.toThrow('cannot reach alias: expired access/refresh token');
   });
 });
 

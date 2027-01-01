@@ -2,21 +2,20 @@
 
 ## Context
 
-The sf CLI holds the credentials and its output can contain the token. A refused session has run nothing.
+The sf CLI saves the login of each org. Asking the CLI for it took two processes of 310 MB for each org, so one recording that opens the pool of 7 took 4.3 GB, and 5 at once took a Mac of 24 GB down. A refused session has run nothing.
 
 ## Decision
 
-Errors carry sf's message only, never its output. Credentials are taken with two sf commands and the request is resent after a refusal.
+`@salesforce/core`, the library under the sf CLI, reads and refreshes the saved login in this process: 7 orgs in about a second and under 200 MB. The request is resent after a refusal. The connection is part of `conformance`, which is not published, so a user installs none of the library.
 
 ## Consequences
 
-Logging sf output or the request URL would leak a session.
+Logging the credentials or the request URL would leak a session. What ships with Napex cannot use this connection.
 
 ## In the code
 
-- `packages/real-org/src/connection.ts`, `OrgCredentials`: What a connection needs to know about an org. The access token is a secret: it goes into requests only.
-- `packages/real-org/src/connection.ts`, `connectOrg.send`: Sends a request built from the credentials; a refused session has run nothing, so the request is safe to send again.
-- `packages/real-org/src/connection.ts`, `connectOrg.soap.url`: The org's id is the part of the access token before the `!`.
-- `packages/real-org/src/connection.ts`, `sfCredentials`: The credentials the sf CLI keeps for an org. `org display` gives the address but hides the token, so it takes two commands.
-- `packages/real-org/src/connection.ts`, `sfJson`: Runs an sf command and returns its result. An error carries sf's message only, never its output, which can hold a token.
-- `packages/real-org/src/connection.ts`, `xmlText`: The text of the first element of that name, whitespace kept; undefined when it is missing or empty (a nil element is empty).
+- `packages/conformance/src/scratch-orgs/connection.ts`, `OrgCredentials`: What a connection needs to know about an org. The access token is a secret: it goes into requests only.
+- `packages/conformance/src/scratch-orgs/connection.ts`, `connectOrg.send`: Sends a request built from the credentials; a refused session has run nothing, so the request is safe to send again.
+- `packages/conformance/src/scratch-orgs/connection.ts`, `connectOrg.soap.url`: The org's id is the part of the access token before the `!`.
+- `packages/conformance/src/scratch-orgs/connection.ts`, `savedCredentials`: The library is loaded on the first connection, so a check that needs no org does not pay for it. `refreshAuth` asks the org once and renews an ended session, as `sf org display` did.
+- `packages/conformance/src/scratch-orgs/connection.ts`, `xmlText`: The text of the first element of that name, whitespace kept; undefined when it is missing or empty (a nil element is empty).

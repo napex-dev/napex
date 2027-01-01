@@ -1,6 +1,6 @@
 // The scratch org a recording runs in: opened only after the org is shown to be one, and what the recorder asks of it (docs/explanation/design/principles.md).
 
-import { connectOrg, escapeXml, xmlElements, xmlText, type OrgConnection } from '@napex/real-org';
+import { connectOrg, escapeXml, xmlElements, xmlText, type OrgConnection } from './connection.ts';
 import type { TestMethodResult } from '@napex/apex-interpreter';
 
 export interface ScratchOrg extends OrgConnection {

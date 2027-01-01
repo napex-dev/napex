@@ -1,7 +1,7 @@
 // The org session a UI API case asks in: the recording user's, or that of a user of the case's profile and permission sets, made once per org.
 
 import { createHash } from 'node:crypto';
-import { connectOrg, type OrgConnection } from '@napex/real-org';
+import { connectOrg, type OrgConnection } from '../scratch-orgs/connection.ts';
 import type { UserChoice } from '@napex/project/live';
 import { runSf } from '@napex/real-org';
 import { openScratchOrg, type ScratchOrg } from '../scratch-orgs/scratch-org.ts';

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { diskFile, orgSettingsOf, SETTINGS_TYPES, type SettingsFiles, type SObjectSchema } from '@napex/schema';
-import { xmlElements, xmlText } from '@napex/real-org';
+import { xmlElements, xmlText } from './connection.ts';
 import { apiVersionOf } from '@napex/project';
 import { classFiles, triggerFiles } from '../case.ts';
 import type { CompileProblem } from '../recordings.ts';

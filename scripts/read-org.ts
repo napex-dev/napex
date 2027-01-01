@@ -2,7 +2,8 @@
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { openScratchOrg } from '../packages/conformance/src/scratch-orgs/scratch-org.ts';
-import { schemaFromOrg, connectOrg, sfSettingsFiles, writeOrgFolder } from '../packages/real-org/src/index.ts';
+import { connectOrg } from '../packages/conformance/src/scratch-orgs/connection.ts';
+import { schemaFromOrg, sfSettingsFiles, writeOrgFolder } from '../packages/real-org/src/index.ts';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { object: { type: 'string', multiple: true } } });
 const [org, folder] = positionals;

@@ -1,7 +1,6 @@
-// A direct connection to an org's HTTP APIs: the sf CLI gives the credentials once, then REST and SOAP calls go straight to the org (docs/explanation/design/principles.md).
+// A direct connection to an org's HTTP APIs: Salesforce's library reads the login the sf CLI saved, in this process, then REST and SOAP calls go straight to the org (docs/explanation/design/principles.md).
 
-import { runSf } from './sf.ts';
-import type { Rest } from './org.ts';
+import type { Rest } from '@napex/real-org';
 
 export interface OrgCredentials {
   apiVersion: string;
@@ -24,7 +23,7 @@ export interface OrgConnection {
   soap(api: keyof typeof SOAP_APIS, body: string, header?: string): Promise<string>;
 }
 
-export async function connectOrg(targetOrg: string, readCredentials: (targetOrg: string) => Promise<OrgCredentials> = sfCredentials): Promise<OrgConnection> {
+export async function connectOrg(targetOrg: string, readCredentials: (targetOrg: string) => Promise<OrgCredentials> = savedCredentials): Promise<OrgConnection> {
   let credentials = await readCredentials(targetOrg);
 
   async function send(request: (c: OrgCredentials) => { url: string; init: RequestInit }): Promise<{ ok: boolean; status: number; text: string }> {
@@ -88,7 +87,7 @@ export async function connectOrg(targetOrg: string, readCredentials: (targetOrg:
   };
 }
 
-export async function metadataWsdl(targetOrg: string, readCredentials: (targetOrg: string) => Promise<OrgCredentials> = sfCredentials): Promise<string> {
+export async function metadataWsdl(targetOrg: string, readCredentials: (targetOrg: string) => Promise<OrgCredentials> = savedCredentials): Promise<string> {
   const { instanceUrl, accessToken } = await readCredentials(targetOrg);
   const res = await fetch(`${instanceUrl}/services/wsdl/metadata`, { headers: { cookie: `sid=${accessToken}` } });
   const text = await res.text();
@@ -105,29 +104,18 @@ function restError(text: string): string | undefined {
   }
 }
 
-async function sfCredentials(targetOrg: string): Promise<OrgCredentials> {
-  const [display, auth] = await Promise.all([
-    sfJson<{ apiVersion?: string; instanceUrl?: string }>(['org', 'display', '--target-org', targetOrg]),
-    sfJson<{ accessToken?: string }>(['org', 'auth', 'show-access-token', '--target-org', targetOrg]),
-  ]).catch((err: Error) => {
-    throw new Error(`cannot reach ${targetOrg}: ${err.message}`);
-  });
-  if (!display.apiVersion || !display.instanceUrl || !auth.accessToken) throw new Error(`the sf CLI gives no credentials for ${targetOrg}`);
-  return { apiVersion: display.apiVersion, instanceUrl: display.instanceUrl.replace(/\/$/, ''), accessToken: auth.accessToken };
-}
-
-async function sfJson<T>(args: string[]): Promise<T> {
-  const { stdout, code } = await runSf([...args, '--json']).then(
-    (done) => ({ stdout: done.stdout, code: 0 as string | number | undefined }),
-    (err: { stdout?: string; code?: string | number }) => ({ stdout: err.stdout ?? '', code: err.code }),
-  );
-  let out: { result?: T; message?: string } = {};
+async function savedCredentials(targetOrg: string): Promise<OrgCredentials> {
+  const { Org } = await import('@salesforce/core');
   try {
-    out = JSON.parse(stdout) as typeof out;
-  } catch {
+    const org = await Org.create({ aliasOrUsername: targetOrg });
+    await org.refreshAuth();
+    const connection = org.getConnection();
+    const { accessToken, instanceUrl } = connection.getConnectionOptions();
+    if (!accessToken || !instanceUrl) throw new Error('its saved login has no session');
+    return { apiVersion: connection.getApiVersion(), instanceUrl: instanceUrl.replace(/\/$/, ''), accessToken };
+  } catch (err) {
+    throw new Error(`cannot reach ${targetOrg}: ${(err as Error).message}`);
   }
-  if (!out.result) throw new Error(out.message ?? (code === 'ENOENT' ? 'the sf CLI is not installed' : `sf ${args.slice(0, 2).join(' ')} failed (${code ?? 'no result'})`));
-  return out.result;
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };

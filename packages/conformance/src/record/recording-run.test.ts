@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { OrgConnection } from '@napex/real-org';
+import type { OrgConnection } from '../scratch-orgs/connection.ts';
 import { casesToRecord, checkCase, listCases, newCase, openScratchOrg, recordingRun, sampleCases, type Case, type RecordingEvent } from '@napex/conformance';
 
 let dir: string;

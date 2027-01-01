@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { OrgConnection } from '@napex/real-org';
+import type { OrgConnection } from '../scratch-orgs/connection.ts';
 import { deployClasses, inPoolTurn, openScratchOrg, orgIoOf, recordCase, recordTestCase, type Case, type ScratchOrg } from '@napex/conformance';
 import { zipOf } from '../scratch-orgs/zip.ts';
 

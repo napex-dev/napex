@@ -38,23 +38,23 @@ To check the flows of your own project, run [`napex gaps`](cli/gaps.md#flows). I
 
 | Element | What runs | What stops the test |
 | --- | --- | --- |
-| [Start](flow-limits.md#starting-a-flow) | Record-triggered, platform event and autolaunched flows, with entry conditions | Some operators on some field types |
-| [Get Records](flow-limits.md#get-records) | First record or all, with filters, sorting and chosen fields | Some operators on some field types |
-| [Create Records](flow-limits.md#create-records) | One record or a collection, with a fault path | An empty owner; a fault path for a refused collection |
-| [Update Records](flow-limits.md#update-records) | `$Record`, its parent or children, a variable, or by filters, with a fault path | Conditions on `$Record` before a save |
-| [Delete Records](flow-limits.md#delete-records) | A variable, or `$Record` after a save, with a fault path | Deleting by filters |
-| [Decision](flow-limits.md#decision) | All common operators and custom logic | A date written into the condition |
-| [Assignment](flow-limits.md#assignment) | Set, add, subtract, count, add to a collection | Removing from a collection; adding to a field of `$Record` |
-| [Loop](flow-limits.md#loop) | Both directions | An item put in a variable that is not a record |
-| [Subflow](flow-limits.md#subflow) | Flows of your source, with inputs and outputs | A fault inside the subflow |
+| [Start](flow-gaps.md#starting-a-flow) | Record-triggered, platform event and autolaunched flows, with entry conditions | Some operators on some field types |
+| [Get Records](flow-gaps.md#get-records) | First record or all, with filters, sorting and chosen fields | Some operators on some field types |
+| [Create Records](flow-gaps.md#create-records) | One record or a collection, with a fault path | An empty owner; a fault path for a refused collection |
+| [Update Records](flow-gaps.md#update-records) | `$Record`, its parent or children, a variable, or by filters, with a fault path | Conditions on `$Record`, except after a save |
+| [Delete Records](flow-gaps.md#delete-records) | A variable, or `$Record` after a save, with a fault path | Deleting by filters |
+| [Decision](flow-gaps.md#decision) | All common operators and custom logic | A date written into the condition |
+| [Assignment](flow-gaps.md#assignment) | Set, add, subtract, count, add to a collection | Removing from a collection; adding to a field of `$Record` |
+| [Loop](flow-gaps.md#loop) | Both directions | An item put in a variable that is not a record |
+| [Subflow](flow-gaps.md#subflow) | Flows of your source, with inputs and outputs | A fault inside the subflow |
 | Custom Error | On the record or a field | |
-| [Apex action](flow-limits.md#stored-outputs) | Your `@InvocableMethod`, with a fault path | A stored output that is an Apex class or a DateTime |
-| [Send Email](flow-limits.md#send-email), email alert | Checked, not sent | A logged email with several typed addresses |
-| [Send Custom Notification](flow-limits.md#send-custom-notification) | Checked, not sent | A target page reference; a group as recipient |
+| [Apex action](flow-gaps.md#stored-outputs) | Your `@InvocableMethod`, with a fault path | A stored output that is an Apex class or a DateTime |
+| [Send Email](flow-gaps.md#send-email), email alert | Checked, not sent | A logged email with several typed addresses |
+| [Send Custom Notification](flow-gaps.md#send-custom-notification) | Checked, not sent | A target page reference; a group as recipient |
 | Other standard actions | | All, such as Post to Chatter and Submit for Approval |
 | Transform, Collection Sort, Collection Filter, Wait, Roll Back Records | | All |
 
-A flow stops only when it reaches such an element. [Flow limits](flow-limits.md) lists the rare cases, with those of variables, formulas and text.
+A flow stops only when it reaches such an element. [Flow gaps](flow-gaps.md) lists the rare cases, with those of variables, formulas and text.
 
 ## Known differences
 

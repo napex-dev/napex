@@ -1,8 +1,8 @@
-# Flow limits
+# Flow gaps
 
-The rare cases where a flow stops the test with `not implemented`, one to a line. What each element does is in the [table of flow elements](compatibility.md#flows).
+The rare cases where a flow stops the test with `not implemented`, one to a line. The [last section](#the-same-in-an-org) lists what may look like one and is not. What each element does is in the [table of flow elements](compatibility.md#flows).
 
-To see which steps of your own flows are not built, run [`napex gaps`](cli/gaps.md#flows). A limit that depends on a value shows only in a run: [`napex test --census`](cli/test.md#--census) finds those.
+To see which steps of your own flows are not built, run [`napex gaps`](cli/gaps.md#flows). A gap that depends on a value shows only in a run: [`napex test --census`](cli/test.md#--census) finds those.
 
 ## Starting a flow
 
@@ -25,12 +25,14 @@ So does delivering more than 450 platform events at once to a flow.
 - Reading the message of a failed filter that has no recorded text: one joined by OR, one beside two others, or one on a long text area or a multi-select picklist.
 - A failed filter with no such text that nothing catches in a test.
 - Handing a decimal number, percent, date, date/time, time or multi-select field of the first record to a single variable.
+- Handing a field to a variable of another type. A text variable takes a text, picklist, email, phone, URL, Id or lookup field, a number variable a whole number or currency field, a currency variable a currency field, and a Boolean variable a checkbox.
 
 ## Create Records
 
 - A fault path, where the org refuses a collection of more than one record.
 - A record whose owner is empty.
 - A subflow's output that the flow names anywhere else.
+- An empty collection or record variable, in a flow that a platform event starts.
 - Reading the Id of a record that was not created, in a record-triggered flow.
 - Reading that Id in Contains, Starts With or Ends With, which crash an org.
 
@@ -38,11 +40,13 @@ So does delivering more than 450 platform events at once to a flow.
 
 - Operators and fields that [Get Records](#get-records) stops on.
 - A record or a list that a subflow or an Apex action stored automatically.
-- Two records with one Id, in a flow that runs for a save.
-- `$Record` with conditions, in a before-save flow.
+- Two records with one Id, in a flow that runs for a save or a platform event.
+- `$Record` with conditions, in any flow but an after-save one.
 - `$Record` with a condition other than Equal To, Not Equal To and Is Null.
 - `$Record` with a condition on a field that the flow updated on it before.
-- The parent or the children of `$Record`, with conditions, in an after-save flow.
+- The parent or the children of `$Record` without conditions, in any flow but an after-save one.
+- The parent of `$Record` with conditions, in any flow but a before-delete one.
+- The children of `$Record` with conditions.
 - The parent of `$Record` before a delete, with a condition other than Equal To on a checkbox.
 - The parent of `$Record`, through a lookup to more than one object.
 - Two different values for one parent in one save, where the parent has a trigger or a record-triggered flow that runs.
@@ -53,6 +57,7 @@ So does delivering more than 450 platform events at once to a flow.
 - `$Record`, in any flow but an after-save one.
 - A record or a list that a subflow or an Apex action stored automatically.
 - Two records with one Id.
+- An empty collection or record variable, in a flow that a platform event starts.
 
 ## Decision
 
@@ -63,6 +68,7 @@ So does delivering more than 450 platform events at once to a flow.
 
 - Add and Subtract on a field of `$Record`.
 - Adding `$Record`, or an output of another element than Get Records or a loop, to a record collection.
+- Adding to a collection of numbers or currencies, and adding a value to a collection of checkboxes.
 - Removing items from a collection.
 
 ## Loop
@@ -89,7 +95,7 @@ What a subflow or an Apex action stores automatically under its own name. These 
 - CC and BCC addresses given as a collection. A text runs.
 - A logged email with more than one typed address, CC address or BCC address. An org does not keep their order.
 - A logged email from a template, without a recipient.
-- Reading the text of a logged email whose HTML holds markup that is not recorded, such as a `<script>`, a `>` inside an attribute or a comment, or a rare entity.
+- Reading the text of a logged email whose HTML holds markup that is not recorded, such as a `<script>`, a `>` inside an attribute or a comment, or an entity that is not recorded, such as `&eacute;`.
 - Reading the HTML body of a logged email that is a page starting with a doctype.
 
 ## Send Custom Notification
@@ -143,9 +149,9 @@ A Time field that a flow gave a value of another type stops the test when it is 
 - A parent field of `$Record__Prior` in an after-save flow, when the save saves that parent too.
 - A parent field of `$Record__Prior` through a lookup to more than one object.
 
-## Not a limit
+## The same in an org
 
-These surprise, and an org does the same:
+These may surprise, and are no gaps:
 
 - Create Records of an empty collection or record variable goes on, and still costs one DML statement and one row.
 - Delete Records of an empty collection or record variable fails with no DML, for every record of the save that reaches it.

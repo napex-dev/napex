@@ -21,7 +21,7 @@ const pages: Record<string, [title: string, description: string]> = {
   'reference/permissions': ['Apex permissions and sharing rules, checked locally', 'How Napex checks sharing, object and field permissions in Apex, from the profiles, permission sets and sharing rules in your source.'],
   'reference/preview': ['Lightning web component preview reference', 'What the local preview of Lightning web components can do: seed data, mocked Apex calls, users and preview states.'],
   'reference/compatibility': ['Compatibility: which Apex features run locally', 'How closely Napex matches a real Salesforce org, which Apex and platform features it cannot run yet, and every known difference.'],
-  'reference/flow-limits': ['Flow limits: what stops a Salesforce flow in a local test', 'The rare cases where a Salesforce flow stops a local Apex test, one to a line: by flow element, variable, formula and text.'],
+  'reference/flow-gaps': ['Flow gaps: what stops a Salesforce flow in a local test', 'The rare cases where a Salesforce flow stops a local Apex test, one to a line: by flow element, variable, formula and text.'],
   'reference/glossary': ['Glossary', "The words in Napex's output and documentation, such as Gap and Census, and what they mean."],
   'explanation/local-or-org': ['How to run Apex tests without a Salesforce org', 'Can you run Apex tests locally? Yes. How Napex compares with sf apex run test, when to run locally and when you still need an org.'],
   'explanation/how-napex-works': ['How Napex runs Apex locally', 'Napex is an Apex interpreter with an in-memory org behind it. What happens in a test run, how it is checked against real orgs and what a pass means.'],

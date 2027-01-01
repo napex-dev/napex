@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import pc from 'picocolors';
 import { featureOf, FULL_CHECK, type CensusGap, type CensusReport, type ClassResult, type Covering, type MethodSummary, type Opened, type RunCoverage, type TestReport } from '@napex/project/testing';
-import { debugBlock, sym } from '../../format.ts';
+import { debugBlock, sym, wayPast } from '../../format.ts';
 import { shownPath } from '../../shownpath.ts';
 import { coverageText } from './coveragetext.ts';
 
@@ -106,11 +106,12 @@ const withoutPlace = (message: string): string => message.replace(/\s*\([^()]*\)
 function stopBlock(m: MethodSummary, cwd: string): string {
   const place = placeIn(m.notImplemented!, cwd);
   const why = m.stoppedBy === 'setup' ? 'Your project lacks something this test needs' : 'Napex does not support this yet';
-  return [` ${sym.todo} ${pc.bold(m.name)}`, `   ${pc.yellow(why)}`, ...wrapped(featureOf(m.notImplemented!), '   '), ...(place ? [`   ${linkOf(place)}`] : []), ''].join('\n');
+  return [` ${sym.todo} ${pc.bold(m.name)}`, `   ${pc.yellow(why)}`, ...wrapped(featureOf(m.notImplemented!), '   '), ...(place ? [`   ${linkOf(place)}`] : []), ...(m.canLeaveOut ? [`   ${wayPast(m.canLeaveOut)}`] : []), ''].join('\n');
 }
 
 export interface Tally {
   passed: number;
+  passedWithout: number;
   failed: number;
   gaps: number;
   setup: number;
@@ -124,8 +125,10 @@ export function tallyOf(classes: readonly ClassResult[]): Tally {
   const methods = classes.flatMap((r) => r.methods);
   const stopped = methods.filter((m) => m.notImplemented);
   const setup = stopped.filter((m) => m.stoppedBy === 'setup').length;
-  const passed = methods.filter((m) => m.outcome === 'Pass').length;
-  return { passed, failed: methods.length - passed - stopped.length, gaps: stopped.length - setup, setup, notCompiled: status('compile-error'), crashed: status('crash'), empty: status('empty') };
+  const passes = methods.filter((m) => m.outcome === 'Pass');
+  const passed = passes.length;
+  const passedWithout = passes.filter((m) => m.leftOut).length;
+  return { passed, passedWithout, failed: methods.length - passed - stopped.length, gaps: stopped.length - setup, setup, notCompiled: status('compile-error'), crashed: status('crash'), empty: status('empty') };
 }
 
 export function countsLine(t: Tally): string {
@@ -136,7 +139,8 @@ export function countsLine(t: Tally): string {
   ].filter((part) => part !== 0);
   const stops = [t.setup && pc.yellow(counted(t.setup, 'setup problem')), t.gaps && pc.yellow(counted(t.gaps, 'gap'))].filter((part) => part !== 0);
   const passed = pc.green(pc.bold(`${number(t.passed)} passed`));
-  return [...bad, passed, ...stops].join(pc.dim(' · '));
+  const without = t.passedWithout ? [pc.yellow(`${number(t.passedWithout)} of them with something left out`)] : [];
+  return [...bad, passed, ...without, ...stops].join(pc.dim(' · '));
 }
 
 export function verdictLines({ classes, passed, named, summary, coverage }: Pick<TestReport, 'classes' | 'passed' | 'named' | 'summary' | 'coverage'>): string {
@@ -145,7 +149,7 @@ export function verdictLines({ classes, passed, named, summary, coverage }: Pick
   const ran = t.passed + t.failed + t.gaps + t.setup + t.notCompiled + t.crashed + empty;
   const broken = !ran || t.failed || t.notCompiled || t.crashed || empty || coverage?.verdict?.passed === false;
   const symbol = broken ? sym.fail : passed || (t.passed && !t.setup) ? sym.pass : sym.todo;
-  const clean = ran === t.passed;
+  const clean = ran === t.passed && !t.passedWithout;
   const words = !ran ? 'No tests ran' : clean ? pc.green(pc.bold(t.passed === 1 ? '1 test passed' : `All ${number(t.passed)} tests passed`)) : countsLine(t) + (empty ? pc.dim(` · ${counted(empty, 'class', 'classes')} without tests`) : '');
   const width = reportWidth();
   return [` ${pc.dim('─'.repeat(width - 2))}`, ends(` ${symbol} ${words}`, `${pc.bold(duration(summary.ms))} `, width)].join('\n');
@@ -157,11 +161,13 @@ export function classLine(r: ClassResult): string {
   return ` ${symbol} ${r.className}  ${detail}  ${pc.dim(duration(r.ms))}`;
 }
 
+const leftOutLines = (m: MethodSummary, indent: string): string[] => (m.leftOut ? [pc.yellow(`${indent}left out: ${m.leftOut.join(', ')}`)] : []);
+
 export function methodLines(r: ClassResult): string[] {
   return r.methods.flatMap((m) => {
     const trace = m.debug?.filter((d) => d.level === 'TRACE') ?? [];
     const line = `     ${m.outcome === 'Pass' ? sym.pass : m.notImplemented ? sym.todo : sym.fail} ${m.name}  ${pc.dim(m.notImplemented ? featureOf(m.notImplemented) : duration(m.ms))}`;
-    return [line, ...(trace.length ? [debugBlock(trace, '        ')] : [])];
+    return [line, ...leftOutLines(m, '       '), ...(trace.length ? [debugBlock(trace, '        ')] : [])];
   });
 }
 
@@ -178,10 +184,10 @@ export function oneClassText({ classes: [r], seedRecords, coverage }: TestReport
   const debugOf = (m: MethodSummary) => (m.debug ? [debugBlock(m.debug, '      ')] : []);
   const passed = methods.filter((m) => m.outcome === 'Pass');
   const out = ['', ` ${pc.bold(className)}`, ''];
-  for (const m of passed) out.push(ends(` ${sym.pass} ${m.name}`, `${pc.dim(duration(m.ms))} `, reportWidth()), ...debugOf(m));
+  for (const m of passed) out.push(ends(` ${sym.pass} ${m.name}`, `${pc.dim(duration(m.ms))} `, reportWidth()), ...leftOutLines(m, '   '), ...debugOf(m));
   if (passed.length) out.push('');
   if (status === 'empty') out.push(` ${pc.dim('This class has no test methods.')}`, '');
-  for (const m of methods.filter((x) => x.outcome === 'Fail')) out.push(m.notImplemented ? stopBlock(m, options.cwd) : failureBlock(m, options), ...debugOf(m));
+  for (const m of methods.filter((x) => x.outcome === 'Fail')) out.push(m.notImplemented ? stopBlock(m, options.cwd) : failureBlock(m, options), ...leftOutLines(m, '   '), ...debugOf(m));
   if (!seedRecords && methods.some((m) => m.seeAllData)) {
     out.push(...wrapped("SeeAllData=true tests ran against an empty org. To give them the org's data, export it as <SObject>.csv files and pass --seed <dir>.", ' ', pc.yellow), '');
   }
@@ -226,8 +232,19 @@ export function gapLines({ summary }: Pick<TestReport, 'summary'>, verbose: bool
   return [
     '',
     ` ${pc.bold('Gaps')}  ${pc.dim('Napex does not support these yet. They fail the run unless --allow-gaps is on')}`,
-    ...shown.map((g) => `   ${counted(g.methods, 'test').padStart(width + 6)}  ${g.feature}  ${pc.dim(g.classes === 1 ? g.example : `${g.example} and ${g.classes - 1} more`)}`),
+    ...shown.flatMap((g) => [`   ${counted(g.methods, 'test').padStart(width + 6)}  ${g.feature}  ${pc.dim(g.classes === 1 ? g.example : `${g.example} and ${g.classes - 1} more`)}`, ...(g.canLeaveOut ? [`${' '.repeat(width + 11)}${pc.dim(wayPast(g.canLeaveOut))}`] : [])]),
     ...(gaps.length > shown.length ? [pc.dim(`   ${gaps.length - shown.length} more with --verbose`)] : []),
+  ];
+}
+
+export function leftOutBlock({ classes }: Pick<TestReport, 'classes'>, verbose: boolean): string[] {
+  const testsOf = new Map<string, string[]>();
+  for (const r of classes) for (const m of r.methods) for (const what of m.leftOut ?? []) testsOf.set(what, [...(testsOf.get(what) ?? []), `${r.className}.${m.name}`]);
+  if (!testsOf.size) return [];
+  return [
+    '',
+    ` ${pc.bold('Left out')}  ${pc.dim('an org would have started these, so these tests prove less')}`,
+    ...[...testsOf].flatMap(([what, tests]) => [`   ${pc.yellow(what)}`, ...wrapped(`${counted(tests.length, 'test')}: ${namesOf(tests, verbose)}`, '     ', pc.dim)]),
   ];
 }
 

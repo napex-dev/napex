@@ -20,7 +20,7 @@ The cost is accepted: a test or a whole suite may stop on a Gap where it passed 
 
 The preview follows the rule for data and outcomes: values, errors, statuses, access refusals and saves. An error message the org returns to a component is data. Its appearance is exempt: the wording of the interface, icons, layout and timing.
 
-The exceptions that stand are behaviour that says it is not the org's, or is no behaviour of the org: [CPU time](#cpu-time-reports-0), the [approximated heap](#the-heap-is-approximated), managed packages as stubs, and the [marked PDF](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
+The exceptions that stand are behaviour that says it is not the org's, or is no behaviour of the org: [CPU time](#cpu-time-reports-0), the [approximated heap](#the-heap-is-approximated), managed packages as stubs, what a user [leaves out](saves.md#what-a-user-leaves-out-is-marked) by name, and the [marked PDF](language.md#blobtopdf-is-the-orgs-file-for-plain-text-and-marked-where-it-is-not).
 
 Open questions of design, which no org behaviour answers, are decided by whoever meets them and written on the issue. `ready-for-human` is for work that needs a login, a purchase or a private org.
 

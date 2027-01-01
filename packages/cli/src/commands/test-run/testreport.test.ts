@@ -1,7 +1,7 @@
 import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import type { ClassResult, MethodSummary, TestReport } from '@napex/project/testing';
-import { failureBlock, severalClassesText, tallyOf, countsLine, gapLines, verdictLines, warningLines } from './testreport.ts';
+import { failureBlock, severalClassesText, tallyOf, countsLine, gapLines, leftOutBlock, verdictLines, warningLines } from './testreport.ts';
 
 const method = (more: Partial<MethodSummary> = {}): MethodSummary => ({ name: 'pays', outcome: 'Pass', message: null, stackTrace: null, ms: 1, ...more });
 const failed = (message: string, stackTrace = ''): MethodSummary => method({ outcome: 'Fail', message, stackTrace });
@@ -19,6 +19,7 @@ describe('the verdict', () => {
   it.each([
     ['all passed', [cls([method(), method()])], true, '✓ All 2 tests passed | 1.2 s'],
     ['one passed', [cls([method()])], true, '✓ 1 test passed | 1.2 s'],
+    ['a pass past something left out', [cls([method(), method({ leftOut: ['Flow:Pay'] })])], true, '✓ 2 passed · 1 of them with something left out | 1.2 s'],
     ['a failure first', [cls([method(), failed('no'), gap], 'fail')], false, '✗ 1 failed · 1 passed · 1 gap | 1.2 s'],
     ['only stops', [cls([method(), gap, setup], 'not-implemented')], false, '◆ 1 passed · 1 setup problem · 1 gap | 1.2 s'],
     ['what passed before the Gaps', [cls([method(), gap], 'not-implemented')], false, '✓ 1 passed · 1 gap | 1.2 s'],
@@ -55,6 +56,21 @@ describe('a failure', () => {
 
   it('keeps every line of a long message', () => {
     expect(lines(failureBlock(failed('System.DmlException: one\ntwo'), places))).toEqual(['✗ pays', 'System.DmlException: one', 'two']);
+  });
+});
+
+describe('what was left out', () => {
+  const marked = (count: number) => [cls(Array.from({ length: count }, (_, i) => method({ name: `t${i}`, leftOut: ['Flow:Pay'] })))];
+  const shown = (classes: ClassResult[], verbose = false) => lines(leftOutBlock(report(classes, true), verbose).join('\n'));
+
+  it('is named with the tests that would have started it, all with --verbose', () => {
+    expect(shown(marked(2)).slice(1)).toEqual(['Flow:Pay', '2 tests: PayTest.t0, PayTest.t1']);
+    expect(shown(marked(9))[2]).toMatch(/^9 tests: .*PayTest\.t7 and 1 more$/);
+    expect(shown(marked(9), true)[2]).toContain('PayTest.t8');
+  });
+
+  it('is nothing when no test met it', () => {
+    expect(shown([cls([method()])])).toEqual([]);
   });
 });
 

@@ -1,6 +1,6 @@
 // The flows an event triggers, in a test: for each flow a batch for each publisher, run as that user, undone and run again without the events that fail (docs/explanation/design/tests.md; cases events/Tst_EventFlow).
 
-import { ApexException, NotImplementedError, findField, getField, sobjectOf, type ApexObject, type EventFlow, type SObjectDescribe } from '@napex/apex-model';
+import { ApexException, NotImplementedError, findField, getField, leavable, orLeaveOut, sobjectOf, type ApexObject, type EventFlow, type SObjectDescribe } from '@napex/apex-model';
 import type { DeliveryHost, FlowPort } from '../save-host.ts';
 import { ownUserId, runAsUser, undoPoint, type OrgRun } from '../../records/index.ts';
 import { stopAtFlow } from '../order-of-execution/unbuilt-automation.ts';
@@ -20,7 +20,7 @@ export function startEventFlows(run: OrgRun, host: DeliveryHost, batch: readonly
     }
   };
   for (const { name } of d.eventProcesses ?? []) orGap(() => stopAtFlow(host, 'eventProcesses', name, d, batch.map((record) => ({ record }))));
-  const flows = d.eventFlows ?? [];
+  const flows = (d.eventFlows ?? []).filter(({ name }) => !host.leavesOut(leavable('Flow', name), () => true));
   const subscribers = [...host.triggers.on(d.name, 'after insert').map((t) => `trigger ${t.name}`), ...flows.map((f) => `flow ${f.name}`)];
   if (flows.length && subscribers.length > 1) host.warn(`${subscribers.join(', ')} run on ${d.name}: the org promises no order between them, and this run took them in this one`);
   if (flows.length) {
@@ -30,7 +30,7 @@ export function startEventFlows(run: OrgRun, host: DeliveryHost, batch: readonly
       if (waiting) throw new NotImplementedError(`event-triggered flows on ${d.name} beside the trigger ${waiting[0]}, which asks to be run again`, host.loc);
     });
   }
-  for (const flow of flows) orGap(() => runFlow(run, host, flow, d, batch));
+  for (const flow of flows) orGap(() => orLeaveOut(leavable('Flow', flow.name), () => runFlow(run, host, flow, d, batch)));
 }
 
 function runFlow(run: OrgRun, host: DeliveryHost, { name, asWorkflowUser }: EventFlow, d: SObjectDescribe, batch: readonly ApexObject[]): void {

@@ -1,6 +1,6 @@
 // What a transaction of a live org came to: its report with warnings and debug lines, and what a throw of it means.
 
-import { ApexException, NotImplementedError } from '@napex/apex-model';
+import { ApexException, leaveOutFlag, NotImplementedError } from '@napex/apex-model';
 import { ApexStopped, ApexSyntaxError, UnitProblem, type DebugLine, type Transaction } from '@napex/apex-interpreter';
 import { auraErrorBody } from '@napex/apex-classes';
 import type { CallOutcome, CallReport } from './live-org.ts';
@@ -37,7 +37,7 @@ export function reporter(): { warn(message: string): void; report: Report } {
 export function problemOf(err: unknown): CallOutcome {
   if (err instanceof ApexSyntaxError) return { kind: 'problem', message: err.errors[0]!.message, file: err.file, line: err.errors[0]!.line };
   if (err instanceof UnitProblem) return { kind: 'problem', ...err.problem };
-  if (err instanceof NotImplementedError) return { kind: 'gap', message: err.message };
+  if (err instanceof NotImplementedError) return { kind: 'gap', message: err.canLeaveOut ? `${err.message}. To run without it: ${leaveOutFlag(err.canLeaveOut)}` : err.message };
   return { kind: 'problem', message: err instanceof Error ? err.message : String(err) };
 }
 

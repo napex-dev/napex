@@ -249,6 +249,9 @@ export class CallContext implements NativeContext, ProgramPort {
   invocable(className: string): InvocableAction | undefined {
     return invocableOf(this.rt, className, this.loc);
   }
+  leavesOut(...asked: Parameters<ProgramPort['leavesOut']>): boolean {
+    return this.rt.leavesOut(...asked);
+  }
   freshStatics(): void {
     this.rt.freshStatics();
   }

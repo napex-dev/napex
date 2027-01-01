@@ -61,6 +61,9 @@ class ApexSaveHost implements SaveHost, DeliveryHost {
   hidesFields(): boolean {
     return programOf(this.ctx).hidesFields();
   }
+  leavesOut(...asked: Parameters<SaveHost['leavesOut']>): boolean {
+    return programOf(this.ctx).leavesOut(...asked);
+  }
   freshStatics(): void {
     programOf(this.ctx).freshStatics();
   }

@@ -1,6 +1,6 @@
 // A census run's method results (docs/explanation/design/tests.md): the Gaps a method ran past, and the verdict that no such method is a pass.
 
-import type { CensusHit, GapKind } from '@napex/apex-model';
+import type { CensusHit, GapKind, Leavable } from '@napex/apex-model';
 import type { DebugLine } from './run.ts';
 
 type Result = Omit<TestMethodResult, 'name' | 'ms'>;
@@ -17,6 +17,8 @@ export interface TestMethodResult {
   gapKind?: GapKind;
   census?: CensusHit[];
   peakHeap?: number;
+  canLeaveOut?: Leavable;
+  leftOut?: Leavable[];
 }
 
 export function withCensus(result: Result, hits: CensusHit[]): Result {

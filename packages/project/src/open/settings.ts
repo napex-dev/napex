@@ -13,6 +13,7 @@ export interface ProjectFlags extends UserFlags {
   packages?: string[];
   fakes?: string;
   keyPrefixes?: Record<string, string>;
+  leaveOut?: string[];
 }
 
 const SWITCHABLE: readonly OrgSetting[] = ['enhancedEmail', 'middleNames', 'nameSuffixes', 'productSchedules'];

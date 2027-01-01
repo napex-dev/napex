@@ -59,6 +59,7 @@ export function assembleRun(opened: OpenedProject, { seed: given = [], checkCach
     coverage,
     trace,
     heap,
+    leaveOut: project.leaveOut,
   };
   const fakes = fakeClasses(project);
   const newRuntime = runtimeFactory(inputs);

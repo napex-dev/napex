@@ -55,6 +55,7 @@ export function nativeContext({ objects = [], program = {}, ...stated }: Partial
       census: undefined,
       tracing: false,
       freshStatics: () => {},
+      leavesOut: () => false,
       idCounters: () => undefined,
       orgData: () => [],
       customLabel: unstated, labelTranslated: unstated, projectNamespace: unstated, customMetadata: unstated, cachePartitions: unstated, standardLabels: unstated, orgHolds: unstated, triggersOn: unstated,

@@ -8,10 +8,15 @@ export type GapKind = 'platform' | 'project-data';
 
 export const lackingIn = (name: string | undefined): GapKind => (name?.includes('__') ? 'project-data' : 'platform');
 
+export const LEAVABLE_TYPES = ['Flow'] as const;
+
+export type Leavable = `${(typeof LEAVABLE_TYPES)[number]}:${string}`;
+
 export class NotImplementedError extends Error {
   readonly feature: string;
   readonly kind: GapKind;
   loc?: SourceLoc;
+  canLeaveOut?: Leavable;
 
   constructor(feature: string, loc?: SourceLoc, kind: GapKind = 'platform') {
     super(`not implemented: ${feature}${loc ? ` (${loc.file}:${loc.line}:${loc.col})` : ''}`);

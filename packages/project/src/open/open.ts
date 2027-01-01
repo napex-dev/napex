@@ -29,6 +29,7 @@ export interface OpenedProject extends Project {
   unbuiltAutomations: string[];
   schema: OrgSchema;
   user?: ProjectUser;
+  leaveOut?: string[];
   setupRecords(runningUser: string, organization?: string): SetupSet[];
 }
 
@@ -67,7 +68,7 @@ export function openProject(folder: string, flags: ProjectFlags = {}): OpenedPro
   const views = flowViewRows([...project.flows.values()]);
   const setup = [...setupRecords(sourceFolders, flags, classIds, installGrantsOf(packaged)), { sobject: 'RecordType', rows: recordTypeRows }, { sobject: 'ApexClass', rows: classRows }, { sobject: 'ApexTrigger', rows: apexTriggerRows(project.triggers) }, { sobject: 'FlowDefinitionView', rows: views.definitions }, { sobject: 'FlowVersionView', rows: views.versions }];
   const user = userDefaults(flags);
-  return { ...project, apiVersion: standard.apiVersion, namespace: sfdx.namespace || undefined, notes: standard.note ? [standard.note] : [], missingStandard, unbuiltAutomations, schema, setupRecords: (runningUser, organization) => withRunningUser(setup, runningUser, organization), ...(user && { user }) };
+  return { ...project, apiVersion: standard.apiVersion, namespace: sfdx.namespace || undefined, notes: standard.note ? [standard.note] : [], missingStandard, unbuiltAutomations, schema, setupRecords: (runningUser, organization) => withRunningUser(setup, runningUser, organization), ...(user && { user }), ...(flags.leaveOut && { leaveOut: flags.leaveOut }) };
 }
 
 function userDefaults(flags: ProjectFlags): ProjectUser | undefined {

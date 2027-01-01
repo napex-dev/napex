@@ -50,6 +50,7 @@ export function fakeHost(objectsOfTheTest: SObjectDescribe[], triggers: Record<s
     orgHolds: () => false,
     runningTest: () => false,
     hidesFields: () => false,
+    leavesOut: () => false,
     freshStatics: () => {},
     warn: () => {},
     textOf: orgHost.textOf,

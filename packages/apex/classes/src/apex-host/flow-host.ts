@@ -2,7 +2,7 @@
 
 import { ApexException, NotImplementedError, nullPointer, passTime, string } from '@napex/apex-model';
 import { programOf } from '@napex/apex-model/host';
-import type { ApexObject, FlowFormula, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
+import type { ApexObject, FlowFormula, LeavesOut, LoggedEmail, NativeContext, Query, Value} from '@napex/apex-model';
 import { evaluateFlowFormula, flowClock, userId, userRoleField } from '@napex/org/formulas';
 import { countDml, countDmlRows, rowsNamed, runningLanguage, runningLocale, runningTimeZone, undoPoint } from '@napex/org/records';
 import { formulaHostOf, orgRun, querierOf } from './apex-org-run.ts';
@@ -62,6 +62,7 @@ export const flowHost = (ctx: NativeContext) => ({
       throw err;
     }
   },
+  leavesOut: (...asked: Parameters<LeavesOut>) => programOf(ctx).leavesOut(...asked),
   warn: (message: string) => ctx.warn(message),
   runningTest: () => ctx.runningTest(),
   countDml: (rows: number) => countDml(orgRun(ctx), rows, ctx.loc),

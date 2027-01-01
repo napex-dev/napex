@@ -50,6 +50,8 @@ A test that stops before it can pass or fail is listed apart, by who can fix it:
 | **Setup**, above the result | Your project lacks something the test needs, such as a package that is not loaded. The line under it says how to fix it |
 | **Gaps**, below the result | Napex does not support something the test uses yet |
 
+A test that would have started something you [left out](../configuration.md#what-to-leave-out) is not a plain pass. The result counts such tests, and **Left out** below it names them. `--verbose` lists them all.
+
 **Warnings** name what may make a result differ from your org, such as flows without a trigger order. The report gives their number, and `--verbose` lists them.
 
 With `--all` and `--covering`, a test class without test methods does not count. One you name yourself fails the run.
@@ -112,9 +114,9 @@ One document, the same for one class and for many. The keys in brackets are ther
 
 | Key | What it holds |
 | --- | --- |
-| `summary` | Classes: `classes`, `passing`, `failing`, `notImplemented`, `empty`, `compileErrors`, `crashed`. `methods`: `total`, `pass`, `fail`, `notImplemented`, and `setup`, those of `notImplemented` that stopped at a setup problem. `gaps`: each `feature`, its `kind` (`gap`, `setup`, `compile-error`), the `classes` and `methods` it blocks and an `example`. `setup`: each `problem`, its `fix`, the `classes` and `methods` it blocks, and the class names in `stops`. `ms` |
+| `summary` | Classes: `classes`, `passing`, `failing`, `notImplemented`, `empty`, `compileErrors`, `crashed`. `methods`: `total`, `pass`, `fail`, `notImplemented`, and `setup`, those of `notImplemented` that stopped at a setup problem, and `leftOut`, those that would have started something left out. `gaps`: each `feature`, its `kind` (`gap`, `setup`, `compile-error`), the `classes` and `methods` it blocks, an `example`, and `canLeaveOut` where `--leave-out` gets past it. `setup`: each `problem`, its `fix`, the `classes` and `methods` it blocks, and the class names in `stops`. `ms` |
 | `classes` | By name: `target`, `className`, `status`, `compileProblem`, `error` (`message`, `frames`), `ms` and `methods` |
-| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, `peakHeap` (approximate bytes, not with `--heap off`), and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
+| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, `peakHeap` (approximate bytes, not with `--heap off`), and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `canLeaveOut` (what `--leave-out` takes to get past the Gap), `leftOut` (what was left out and would have started), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
 | `warnings` | What the run had to say beside the results |
 | [`covering`] | `units` asked for, and the `uncovered` ones no test class names |
 | [`census`] | `methods`, `blocked`, `gaps`, `projectData` and `compileErrors` |

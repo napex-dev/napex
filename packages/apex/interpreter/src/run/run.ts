@@ -1,7 +1,7 @@
 // The state of one run of Apex: where it is, its call stack, statics and debug log.
 
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, DEFAULT_USER, type ApexObject, type Census, type SeedRecord, type UserSettings, type NativeContext, type SourceLoc, type StackFrame, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, DEFAULT_USER, type ApexObject, type Census, type Leavable, type SeedRecord, type UserSettings, type NativeContext, type SourceLoc, type StackFrame, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { type Build, type CodeFrame, type Frame, Names } from '../program/scope.ts';
 import type { Hits } from '../coverage/hits.ts';
@@ -74,9 +74,19 @@ export interface RunSettings {
   readonly heap?: LimitMode;
   readonly warn?: (message: string) => void;
   readonly classStates?: Map<object, unknown>;
+  readonly leaveOut?: ReadonlySet<string>;
 }
 
 const tooDeep = () => new ApexException('System.LimitException', `Maximum stack depth reached: ${MAX_STACK_DEPTH + 1}`);
+
+function startsOrCannotTell(starts: () => boolean): boolean {
+  try {
+    return starts();
+  } catch (err) {
+    if (err instanceof NotImplementedError) return true;
+    throw err;
+  }
+}
 
 export interface DebugLine {
   line: number;
@@ -137,6 +147,8 @@ export class Run {
   readonly tracing: boolean;
   readonly heap: HeapMeter | undefined;
   readonly warn: ((message: string) => void) | undefined;
+  private readonly leaveOut: ReadonlySet<string>;
+  readonly leftOut = new Set<Leavable>();
 
   constructor(host: RunHost, program: Program, settings: RunSettings = {}) {
     this.host = host;
@@ -153,6 +165,7 @@ export class Run {
     this.hits = settings.hits;
     this.tracing = !!settings.trace;
     this.warn = settings.warn;
+    this.leaveOut = settings.leaveOut ?? new Set();
     const mode = settings.heap ?? 'warn';
     this.heap = mode === 'off' ? undefined : new HeapMeter(mode, () => this.reachable(), () => this.program.natives.heapLimit?.(this.context(this.location)) ?? Infinity);
   }
@@ -414,6 +427,13 @@ export class Run {
 
   seed(states: CarriedStates, next: () => NativeContext): void {
     for (const [key, s] of states) this.states.set(key, { value: s.carry!(s.value as never, next()), carry: s.carry });
+  }
+
+  leavesOut(what: Leavable, starts: () => boolean): boolean {
+    if (!this.leaveOut.has(what.toLowerCase()) || !startsOrCannotTell(starts)) return false;
+    this.leftOut.add(what);
+    if (!this.test) this.warn?.(`${what} was left out, and this run would have started it`);
+    return true;
   }
 
   get debugLog(): readonly DebugLine[] {

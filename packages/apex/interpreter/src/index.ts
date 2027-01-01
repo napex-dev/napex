@@ -1,5 +1,5 @@
 import { ApexSyntaxError, parseAnonymous, parseClass, parseTrigger, type Annotation } from '@napex/apex-parser';
-import { ApexException, Census, CensusAbort, NotImplementedError, type CensusHit, type GapKind, type FeatureParameter, type FlowRunnerPort, type JobRunnerPort, type OrgSchema, type NativeClasses, type SeedRecord, type UserSettings } from '@napex/apex-model';
+import { ApexException, Census, CensusAbort, NotImplementedError, type CensusHit, type GapKind, type Leavable, type FeatureParameter, type FlowRunnerPort, type JobRunnerPort, type OrgSchema, type NativeClasses, type SeedRecord, type UserSettings } from '@napex/apex-model';
 import { withCensus, type TestMethodResult } from './run/census-verdict.ts';
 import { ended, runAnonymous, runEntry as runMethodEntry, seedStates } from './host/entry.ts';
 import { testFailure } from './run/exceptions.ts';
@@ -33,6 +33,7 @@ export interface RunResult {
   peakHeap?: number;
   /** Set when the run hit an unsupported feature. The other fields are then incomplete. */
   notImplemented: string | null;
+  canLeaveOut?: Leavable;
 }
 
 export class TestRunError extends Error {}
@@ -90,6 +91,7 @@ export interface RuntimeOptions {
   trace?: boolean;
   coverage?: boolean;
   heap?: LimitMode;
+  leaveOut?: readonly string[];
 }
 
 export const createRuntime = (options: RuntimeOptions): Runtime => runtimeFactory(options)(options.warn);
@@ -148,7 +150,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
   const census = options.census ? new Census() : undefined;
   const classes = new Map<string, UserClass>();
   const triggers: LoadedTrigger[] = [];
-  const settings: RunSettings = { existingIds, warn, trace: options.trace, heap: options.heap };
+  const settings: RunSettings = { existingIds, warn, trace: options.trace, heap: options.heap, leaveOut: new Set(options.leaveOut?.map((what) => what.toLowerCase())) };
   const loadedFiles = new Set<string | undefined>();
   const askedFor = new Map<string, UnitProblem | null>();
   let loadedCheck: { problem: string | null; at: LoadedProblem | null; all: LoadedProblem[]; types: StaticTypes; choices: Choices; parts: ProgramParts; program: Program } | undefined;
@@ -272,7 +274,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         if (err instanceof UnitProblem) return { ...result, compiled: false, compileProblem: err.message };
         if (err instanceof ApexException) result.exception = { type: err.type, message: err.message, line: err.loc?.line ?? null };
         else if (err instanceof NativeBug) result.exception = { type: 'Napex bug', message: err.message.replace(/^Napex bug: /, ''), line: null, stackTrace: err.jsStack };
-        else if (err instanceof NotImplementedError) result.notImplemented = err.message;
+        else if (err instanceof NotImplementedError) Object.assign(result, { notImplemented: err.message, ...offered(err) });
         else if (err instanceof RangeError && /call stack/i.test(err.message)) {
           result.notImplemented = 'not implemented: Apex call depth beyond the JS stack (run Node with --stack-size=4000)';
         } else throw err;
@@ -308,6 +310,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
 
       let setup: { states: CarriedStates } | { failure: Omit<TestMethodResult, 'name' | 'ms'> } | undefined;
       let setupHits: CensusHit[] = [];
+      let setupLeftOut: Leavable[] = [];
       if (setups.length && tests.length) {
         census?.take();
         const interp = newRun();
@@ -317,6 +320,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         });
         warnOverLimit(interp, `${cls.name} @TestSetup`, warn);
         setup = outcome.outcome === 'Pass' ? { states: interp.carriedStates() } : { failure: outcome };
+        setupLeftOut = [...interp.leftOut];
         setupHits = (census?.take() ?? []).map((h) => ({ ...h, at: `@TestSetup ${h.at}` }));
       }
 
@@ -324,6 +328,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
         census?.take();
         const start = performance.now();
         let result: Omit<TestMethodResult, 'name' | 'ms'>;
+        const leftOut = new Set(setupLeftOut);
         const seesData = seeAllData(cls.decl.annotations) || seeAllData(m.annotations);
         if (inherited) {
           result = { outcome: 'Fail', message: null, stackTrace: null, notImplemented: inherited };
@@ -340,10 +345,11 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
             ended(interp, 'test');
           });
           warnOverLimit(interp, `${cls.name}.${m.name}`, warn);
+          interp.leftOut.forEach((what) => leftOut.add(what));
           result = { ...result, ...peakOf(interp) };
         }
         if (census) result = withCensus(result, [...setupHits, ...census.take()]);
-        run.methods.push({ name: m.name, ...result, ...(seesData ? { seeAllData: true as const } : {}), ms: performance.now() - start });
+        run.methods.push({ name: m.name, ...result, ...(seesData ? { seeAllData: true as const } : {}), ...(leftOut.size ? { leftOut: [...leftOut] } : {}), ms: performance.now() - start });
       }
       if (hits) run.coverage = hits.byFile();
       return run;
@@ -370,6 +376,8 @@ function hasAnnotation(annotations: Annotation[], name: string): boolean {
   return annotations.some((a) => a.name.toLowerCase() === name);
 }
 
+const offered = ({ canLeaveOut }: NotImplementedError): { canLeaveOut?: Leavable } => (canLeaveOut ? { canLeaveOut } : {});
+
 function runEntry(interp: Run, fn: () => void): Omit<TestMethodResult, 'name' | 'ms'> {
   const gap = (feature: string, gapKind?: GapKind) => ({ outcome: 'Fail' as const, message: null, stackTrace: null, notImplemented: feature, ...(gapKind && { gapKind }), debug: [...interp.debugLog] });
   try {
@@ -381,7 +389,7 @@ function runEntry(interp: Run, fn: () => void): Omit<TestMethodResult, 'name' | 
       if (err instanceof ApexException) return { outcome: 'Fail', ...testFailure(interp, err), debug: [...interp.debugLog] };
       throw err;
     } catch (e) {
-      if (e instanceof NotImplementedError) return gap(e.message, e.kind);
+      if (e instanceof NotImplementedError) return { ...gap(e.message, e.kind), ...offered(e) };
       if (e instanceof RangeError && /call stack/i.test(e.message)) return gap('not implemented: Apex call depth beyond the JS stack (run Node with --stack-size=4000)');
       if (interp.census && e instanceof CensusAbort) return gap(`not implemented: ${e.message}`);
       if (interp.census && e instanceof Error) return gap(`not implemented: census crash: ${e.constructor.name}: ${e.message.split('\n')[0]}`);

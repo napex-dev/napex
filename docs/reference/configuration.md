@@ -66,6 +66,24 @@ Roles and permission sets come from your source. `apexTestAccess` in `sfdx-proje
 | `--package <file>` | A managed package's [signatures](../how-to/fake-a-managed-package.md). Repeatable |
 | `--fakes <dir>` | Your fakes of package classes |
 
+### What to leave out
+
+A flow step that Napex does not support stops every save that starts the flow. When the flow does not matter to your tests, leave it out:
+
+```
+# .napexrc
+--leave-out Flow:Notify_Warehouse
+```
+
+| Flag | What it leaves out |
+| --- | --- |
+| `--leave-out Flow:<name>` | A flow that a record or a platform event starts, by its API name. Repeatable |
+
+- The Gap names the flag to copy.
+- Nothing is left out by default.
+- A save goes on as if the flow were not there, so a test can pass that fails in your org. [`napex test`](cli/test.md#what-it-prints) marks each test that would have started the flow, and `napex run` and `napex preview` warn.
+- A flow that Apex or another flow calls still runs, since its caller needs its answer.
+
 Repeatable flags add up across files. On the command line they replace what the files say.
 
 ## Seed data

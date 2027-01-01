@@ -123,6 +123,22 @@ describe('.napexrc', () => {
   });
 });
 
+describe('--leave-out', () => {
+  const given = (...argv: string[]) => resolveProjectFlags({ ...layout(), argv, accepts: ['--leave-out'], env: {} }).leaveOut;
+
+  it('names one thing each time it is given, on the command line and in a .napexrc', () => {
+    expect(given()).toBeUndefined();
+    expect(given('--leave-out', 'Flow:One', '--leave-out=Flow:Two')).toEqual(['Flow:One', 'Flow:Two']);
+    const l = layout();
+    put(l.root, 'project/.napexrc', '--leave-out Flow:One\n--leave-out "Flow:Two"\n');
+    expect(resolveProjectFlags({ ...l, argv: [], accepts: ['--leave-out'], env: {} }).leaveOut).toEqual(['Flow:One', 'Flow:Two']);
+  });
+
+  it('refuses a name without a type it knows', () => {
+    for (const wrong of ['One', 'Flow:', 'Trigger:One']) expect(() => given('--leave-out', wrong)).toThrow(`--leave-out needs <Type>:<name>, such as Flow:My_Flow, got ${wrong}`);
+  });
+});
+
 describe('the flags of a command that are not project flags', () => {
   const OWN = { '--seed': { path: true }, '--jobs': {} };
 

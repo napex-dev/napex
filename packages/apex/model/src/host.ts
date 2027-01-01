@@ -1,6 +1,6 @@
 // What only the host's own classes ask the running program: the org's connection (apex-host) and the classes that start the org's engines. Other native classes need none of it.
 
-import type { ApexException, SourceLoc } from './errors.ts';
+import type { ApexException, Leavable, SourceLoc } from './errors.ts';
 import type { ApexType, Value } from './values.ts';
 import type { CachePartition, StandardLabels } from './sobject-schema.ts';
 import type { FlowRunnerPort, FeatureParameter, NativeContext, RenderedEmail, RunnableTrigger, SeedRecord, TriggerEvent } from './contract.ts';
@@ -31,6 +31,7 @@ export interface ProgramPort {
   adopt(v: Value, types?: Set<string>): Value;
   stackTraceOf(err: ApexException): string;
   freshStatics(): void;
+  leavesOut(what: Leavable, starts: () => boolean): boolean;
   onOwnStack(loc: SourceLoc, run: (ctx: NativeContext) => void): void;
 }
 

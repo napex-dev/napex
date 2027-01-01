@@ -1,6 +1,7 @@
 // Human-readable terminal output; picocolors turns colors off when output is not a TTY or NO_COLOR is set, so piped output stays plain.
 import pc from 'picocolors';
 import type { Outcome, Recording, Shown, UiAnswer } from '@napex/conformance';
+import { leaveOutFlag, type Leavable } from '@napex/apex-model';
 import type { Gap } from '@napex/project';
 import type { GapReport } from '@napex/project/check';
 import { slashed } from '@napex/schema';
@@ -30,6 +31,8 @@ export function debugBlock(lines: DebugLine[], indent = '   '): string {
     })
     .join('\n');
 }
+
+export const wayPast = (what: Leavable): string => `To run without it: ${leaveOutFlag(what)}`;
 
 function endLine(r: RunResult | Recording, indent = ' '): string {
   if (!r.compiled) return `${indent}${sym.fail} ${pc.red('compile error')} ${pc.dim(r.compileProblem ?? '')}`;
@@ -67,7 +70,7 @@ export function shownBlock(shown: Shown, indent = '   '): string {
 }
 
 export function runReport(file: string, r: RunResult, elapsed: number): string {
-  return [`${sym.arrow} ${pc.bold(file)}`, debugBlock(r.debug), `${endLine(r)}  ${ms(elapsed)}`].join('\n');
+  return [`${sym.arrow} ${pc.bold(file)}`, debugBlock(r.debug), `${endLine(r)}  ${ms(elapsed)}`, ...(r.canLeaveOut ? [`   ${wayPast(r.canLeaveOut)}`] : [])].join('\n');
 }
 
 export function outcomeLine(o: Outcome): string {

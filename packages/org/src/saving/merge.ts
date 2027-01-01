@@ -3,7 +3,7 @@
 import type { SaveHost } from './save-host.ts';
 import { refuseUnrecordedName, storedFieldValue } from '../formulas/index.ts';
 import { historyEvent, historyName } from './order-of-execution/field-history.ts';
-import { ApexException, NotImplementedError, findField, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, findField, leavable, orLeaveOut, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { accessView } from '../access/index.ts';
 import { countDml, undoPoint, unrecorded } from '../records/index.ts';
 import { dmlException } from './order-of-execution/exception.ts';
@@ -35,8 +35,15 @@ function refusalOf(host: SaveHost, master: ApexObject, masterId: string | null, 
 const AUTOMATION_RECORDED = new Set(['Account', 'Contact', 'Lead']);
 
 function refuseUnbuilt(host: SaveHost, d: SObjectDescribe): void {
-  if (d.recordFlows?.some((f) => f.on.includes('delete'))) throw new NotImplementedError(`merge of ${d.name}, which has delete flows`, host.loc);
-  const automated = d.recordFlows?.length || d.workflowRules?.length || d.validationRules?.length;
+  const onDelete = d.recordFlows?.filter((f) => f.on.includes('delete')) ?? [];
+  for (const { name } of onDelete) {
+    const what = leavable('Flow', name);
+    if (host.leavesOut(what, () => true)) continue;
+    orLeaveOut(what, () => {
+      throw new NotImplementedError(`merge of ${d.name}, which has delete flows`, host.loc);
+    });
+  }
+  const automated = (d.recordFlows?.length ?? 0) > onDelete.length || d.workflowRules?.length || d.validationRules?.length;
   if (automated && !AUTOMATION_RECORDED.has(d.name)) throw new NotImplementedError(`merge of ${d.name}, which has flows, workflow rules or validation rules`, host.loc);
 }
 

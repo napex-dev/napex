@@ -9,6 +9,13 @@ const result = (className: string, more: Partial<ClassResult> = {}): ClassResult
 const xmlOf = (classes: ClassResult[], allowGaps = false) => junitText({ classes, allowGaps });
 
 describe('junitText', () => {
+  it('notes what was left out on a testcase that passes and on one that does not', () => {
+    const leftOut: MethodSummary['leftOut'] = ['Flow:A<B'];
+    const xml = xmlOf([result('ATest', { methods: [method('passes', { leftOut }), method('fails', { outcome: 'Fail', message: 'no', leftOut })] })]);
+    expect(xml).toContain('name="passes" time="0.000">\n      <system-out>left out: Flow:A&lt;B</system-out>\n    </testcase>');
+    expect(xml).toContain('</failure>\n      <system-out>left out: Flow:A&lt;B</system-out>\n    </testcase>');
+  });
+
   it('holds a testsuite per class and a testcase per method, each outcome its own, with times in seconds', () => {
     const xml = xmlOf([
       result('ATest', {

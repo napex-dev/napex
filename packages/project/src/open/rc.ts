@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
 import { ORG_SETTINGS } from '@napex/schema';
+import { leavableNamed } from '@napex/apex-model';
 import { findProjectRoot } from './open.ts';
 import type { ProjectFlags } from './settings.ts';
 
@@ -35,11 +36,18 @@ function keyPrefixOf(raw: string): [string, string] {
   return [m[1]!, m[2]!];
 }
 
+function leaveOutOf(raw: string): string {
+  const what = leavableNamed(raw);
+  if (!what) throw new FlagError(`--leave-out needs <Type>:<name>, such as Flow:My_Flow, got ${raw}`);
+  return what;
+}
+
 export const PROJECT_FLAGS: Record<string, FlagSpec> = {
   '--default-duplicate-rules': { switch: true, set: (f, v) => (f.defaultDuplicateRules = switchValue('--default-duplicate-rules', v[v.length - 1]!)) },
   '--package': { repeatable: true, set: (f, v, dir) => (f.packages = [...(f.packages ?? []), ...v.map((p) => path(dir, p))]) },
   '--fakes': { set: (f, v, dir) => (f.fakes = path(dir, v[v.length - 1]!)) },
   '--key-prefix': { repeatable: true, set: (f, v) => (f.keyPrefixes = { ...f.keyPrefixes, ...Object.fromEntries(v.map(keyPrefixOf)) }) },
+  '--leave-out': { repeatable: true, set: (f, v) => (f.leaveOut = [...(f.leaveOut ?? []), ...v.map(leaveOutOf)]) },
   '--source': { repeatable: true, set: (f, v, dir) => (f.sources = [...(f.sources ?? []), ...v.map((raw) => sourceOf(raw, dir))]) },
   '--locale': { set: (f, v) => (f.locale = v[v.length - 1]) },
   '--timezone': { set: (f, v) => (f.timeZone = v[v.length - 1]) },

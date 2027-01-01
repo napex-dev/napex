@@ -17,6 +17,7 @@ interface TestCase {
   name: string;
   ms: number;
   problem?: Problem;
+  leftOut?: string[];
 }
 
 interface Suite {
@@ -36,7 +37,7 @@ function casesOf(r: ClassResult, allowGaps: boolean): TestCase[] {
   const one = (problem: Problem): TestCase[] => [{ name: r.className, ms: r.ms, problem }];
   if (r.status === 'compile-error') return one({ element: 'error', message: r.compileProblem ?? '', type: 'CompileError' });
   if (r.status === 'crash') return one({ element: 'error', message: withoutInstallPaths(r.error?.message ?? ''), type: 'Crash', trace: withoutInstallPaths(r.error?.frames.join('\n') ?? '') });
-  return r.methods.map((m) => ({ name: m.name, ms: m.ms, problem: methodProblem(m, allowGaps) }));
+  return r.methods.map((m) => ({ name: m.name, ms: m.ms, problem: methodProblem(m, allowGaps), leftOut: m.leftOut }));
 }
 
 function suitesOf({ classes: results, allowGaps }: Pick<TestReport, 'classes' | 'allowGaps'>): Suite[] {
@@ -70,11 +71,12 @@ const countsOf = (cases: TestCase[]): string => {
 
 function testcaseLines(suite: string, c: TestCase): string[] {
   const open = `    <testcase classname="${attribute(suite)}" name="${attribute(c.name)}" time="${seconds(c.ms)}"`;
-  if (!c.problem) return [`${open}/>`];
+  const note = c.leftOut ? [`      <system-out>${content(`left out: ${c.leftOut.join(', ')}`)}</system-out>`] : [];
+  if (!c.problem) return note.length ? [`${open}>`, ...note, '    </testcase>'] : [`${open}/>`];
   const { element, message, type, trace } = c.problem;
   const typed = type ? ` type="${attribute(type)}"` : '';
   const body = [message, trace].filter(Boolean).join('\n');
-  return [`${open}>`, `      <${element} message="${attribute(message)}"${typed}>${content(body)}</${element}>`, '    </testcase>'];
+  return [`${open}>`, `      <${element} message="${attribute(message)}"${typed}>${content(body)}</${element}>`, ...note, '    </testcase>'];
 }
 
 export const junitText = (report: Pick<TestReport, 'classes' | 'allowGaps'>): string => documentOf(suitesOf(report));

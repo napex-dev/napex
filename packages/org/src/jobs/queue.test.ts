@@ -16,7 +16,7 @@ function fakeRunner(throwing: string[] = []) {
     run,
     loc: { file: 'T.cls', line: 1, col: 1 },
     runningTest: false,
-    delivery: { loc: { file: 'T.cls', line: 1, col: 1 }, triggers: { on: () => [] }, flows: undefined, freshStatics: () => {}, warn: () => {} },
+    delivery: { loc: { file: 'T.cls', line: 1, col: 1 }, triggers: { on: () => [] }, flows: undefined, leavesOut: () => false, freshStatics: () => {}, warn: () => {} },
     copy: (v) => v,
     instanceOf: () => false,
     newObject: instance,

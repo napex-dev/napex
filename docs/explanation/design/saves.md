@@ -18,9 +18,9 @@ A phase that is not built stops with a Gap for a record that source's automation
 
 ## What a user leaves out is marked
 
-`--leave-out` takes a flow out of every save. The choice is the user's, because Napex cannot know whether a flow matters to a test, and it stays visible, because a pass without the flow proves less. So the part that would start it asks the port `leavesOut` with a way to tell whether it starts, and the run notes only what would have. Conditions that cannot be told count as met. A test carries what it met and what its `@TestSetup` met; a script and a preview warn.
+`--leave-out` takes a flow, or an automation that is not built, out of every save. The choice is the user's, because Napex cannot know whether it matters to a test, and it stays visible, because a pass without it proves less. So the part that would start it asks the port `leavesOut` with a way to tell whether it starts, and the run notes only what would have. Conditions that cannot be told count as met. A test carries what it met and what its `@TestSetup` met; a script and a preview warn.
 
-A Gap that escapes such a flow carries the name to leave out beside its text (`canLeaveOut`), never in it: the text is what Gaps are counted by. The names are those of the Metadata API, `<Type>:<name>`, since a flow and a rule may share a name.
+A Gap of one carries the name to leave out beside its text (`canLeaveOut`), never in it: the text is what Gaps are counted by. The names are those of the Metadata API, `<Type>:<name>`, since a flow and a rule may share a name. A rule asked for by Id is named by its `AssignmentRule` row, because an Id made from source changes with the source.
 
 ## Platform behaviour is a save plan per object
 

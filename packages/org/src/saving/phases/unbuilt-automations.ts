@@ -1,6 +1,6 @@
 // Order of execution, the phases that stop with a Gap for a row that source's automation would start for: assignment, auto-response and escalation rules, Process Builder processes and entitlement processes (cases order/053-055, workflow/016-018).
 
-import { NotImplementedError, automationNamed, findField, stringIn, type EntryRule, type RuleCriteria } from '@napex/apex-model';
+import { findField, stringIn, type EntryRule, type RuleCriteria } from '@napex/apex-model';
 import { rowsNamed, type StoredFields } from '../../records/index.ts';
 import { record, sobject } from '../order-of-execution/rows.ts';
 import { liveRows, type Attempt, type AttemptRow, type Phase } from '../order-of-execution/types.ts';
@@ -22,6 +22,11 @@ function stopAtEntries(at: Attempt, kind: 'assignmentRules' | 'autoResponseRules
   for (const rule of at.describe[kind] ?? []) stopIf(at.host, kind, rule.name, at.describe.name, () => rows.some((row) => rule.entries.some((entry) => entryMet(at, row, rule, entry))));
 }
 
+function nameOf(at: Attempt, object: 'AssignmentRule' | 'SlaProcess', id: string): string {
+  const row = rowsNamed(at.host.run, object).find((r) => r.id.slice(0, 15) === id.slice(0, 15));
+  return stringIn(row?.fields.get('name')?.value) ?? id;
+}
+
 const askedOf = (at: Attempt, row: AttemptRow) => at.options?.asksRules ?? sobject(row.record).asksRules;
 
 export const assignmentRules: Phase = (at) => {
@@ -29,8 +34,8 @@ export const assignmentRules: Phase = (at) => {
   for (const row of savedRows(at)) {
     const asked = askedOf(at, row)?.assignment;
     if (!asked) continue;
-    if (asked !== 'default') throw new NotImplementedError(automationNamed('assignmentRules', asked.id, at.describe.name), at.host.loc);
-    asking.push(row);
+    if (asked === 'default') asking.push(row);
+    else stopIf(at.host, 'assignmentRules', nameOf(at, 'AssignmentRule', asked.id), at.describe.name, () => true);
   }
   stopAtEntries(at, 'assignmentRules', asking);
 };
@@ -53,7 +58,6 @@ export const entitlements: Phase = (at) => {
     const entitlement = at.store.records.get(stringIn(fieldsNow(at, row).get('entitlementid')?.value) ?? '');
     const process = stringIn(entitlement?.fields.get('slaprocessid')?.value);
     if (!process) continue;
-    const named = rowsNamed(at.host.run, 'SlaProcess').find((r) => r.id === process);
-    throw new NotImplementedError(automationNamed('entitlementProcesses', stringIn(named?.fields.get('name')?.value) ?? process, at.describe.name), at.host.loc);
+    stopIf(at.host, 'entitlementProcesses', nameOf(at, 'SlaProcess', process), at.describe.name, () => true);
   }
 };

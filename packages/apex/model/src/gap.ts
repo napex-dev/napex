@@ -8,7 +8,7 @@ export type GapKind = 'platform' | 'project-data';
 
 export const lackingIn = (name: string | undefined): GapKind => (name?.includes('__') ? 'project-data' : 'platform');
 
-export const LEAVABLE_TYPES = ['Flow'] as const;
+export const LEAVABLE_TYPES = ['Flow', 'AssignmentRule', 'AutoResponseRule', 'EscalationRule', 'EntitlementProcess'] as const;
 
 export type Leavable = `${(typeof LEAVABLE_TYPES)[number]}:${string}`;
 

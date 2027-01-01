@@ -15,7 +15,7 @@ Each one is a script that ran in a real org. [How that works](../explanation/how
 These stop the test with `not implemented`:
 
 - Approval processes.
-- A save that would start an active assignment, auto-response or escalation rule, entitlement process or Process Builder process. A save that does not meet its conditions goes on. As in an org, Apex starts assignment and auto-response rules only when `Database.DmlOptions` asks for them.
+- A save that would start an active assignment, auto-response or escalation rule, entitlement process or Process Builder process. A save that does not meet its conditions goes on. As in an org, Apex starts assignment and auto-response rules only when `Database.DmlOptions` asks for them. You can [leave one out](configuration.md#what-to-leave-out).
 - Outbound messages and time-dependent workflow actions.
 - Reading and saving named credentials through `ConnectApi`. Most of the open cases below are recordings made ahead of this feature.
 - Fuzzy matching in duplicate rules, and rules that match another object.

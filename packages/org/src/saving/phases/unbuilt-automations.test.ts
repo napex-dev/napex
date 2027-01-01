@@ -1,4 +1,4 @@
-import { findField, newSObject, sobjectOf, string, type ApexObject, type AskedRules, type RuleCriteria, type SObjectDescribe } from '@napex/apex-model';
+import { findField, newSObject, NotImplementedError, sobjectOf, string, type ApexObject, type AskedRules, type LeavesOut, type RuleCriteria, type SObjectDescribe } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import { fakeHost } from '../../../test/fake-host.ts';
 import { deliverEvents, save, type FlowPort } from '../index.ts';
@@ -138,5 +138,92 @@ describe('processes on a platform event', () => {
   it('stop the delivery of an event that starts one', () => {
     expect(delivered(true)).toThrow('not implemented: Process Builder process OnPing on Ping__e');
     expect(delivered(false)).not.toThrow();
+  });
+});
+
+describe('leaving one out', () => {
+  const assignmentRule = { name: 'AssignmentRule', keyPrefix: '01Q', fields: [field('Id', 'id'), field('Name', 'string')] } as unknown as SObjectDescribe;
+  const acting: FlowPort = { run: () => [], runOnEvents: () => [], unbuiltActs: () => true };
+  const both = { assignment: 'default', autoResponse: true } as const;
+
+  function saving(d: SObjectDescribe, values: Record<string, string>, named: string[], asks?: AskedRules) {
+    const left: string[] = [];
+    const met = (starts: () => boolean) => {
+      try {
+        return starts();
+      } catch (err) {
+        if (err instanceof NotImplementedError) return true;
+        throw err;
+      }
+    };
+    const leavesOut: LeavesOut = (what, starts) => named.includes(what) && met(starts) && !!left.push(what);
+    const { host } = fakeHost([d, entitlement, assignmentRule, ping], {}, { flows: acting, leavesOut });
+    const insert = (of: SObjectDescribe, given: Record<string, string>, asking?: AskedRules) => save(host, { verb: 'insert', rows: [rowOf(of, given)], allOrNone: of !== ping, ...(of === ping && { entry: 'eventBus' as const }), options: asking && { asksRules: asking } })[0]!.id!;
+    return { left, insert, host, go: () => insert(d, values, asks) };
+  }
+  const offeredBy = (run: () => unknown) => {
+    try {
+      run();
+    } catch (err) {
+      if (err instanceof NotImplementedError) return err.canLeaveOut;
+      throw err;
+    }
+    return 'saved';
+  };
+
+  it.each([
+    ['an assignment rule', ruled('assignmentRules', subject('go')), 'AssignmentRule:Ticket__c.Route'],
+    ['an auto-response rule', ruled('autoResponseRules', subject('go')), 'AutoResponseRule:Ticket__c.Route'],
+    ['an escalation rule', ruled('escalationRules', subject('go')), 'EscalationRule:Ticket__c.Route'],
+    ['a rule whose conditions cannot be told', ruled('escalationRules', subject('go', 'Account')), 'EscalationRule:Ticket__c.Route'],
+    ['a process', caseWith({ processes: [{ name: 'Notify' }] }), 'Flow:Notify'],
+  ])('is offered by the Gap of %s, and lets the save go on', (_, d, name) => {
+    expect(offeredBy(saving(d, go, [], both).go)).toBe(name);
+    const left = saving(d, go, [name], both);
+    expect(offeredBy(left.go)).toBe('saved');
+    expect(left.left).toEqual([name]);
+  });
+
+  it('marks nothing for a save that does not meet the conditions', () => {
+    const { left, go: run } = saving(ruled('escalationRules', subject('go')), stay, ['EscalationRule:Ticket__c.Route']);
+    run();
+    expect(left).toEqual([]);
+  });
+
+  it('leaves the other rules of the object to stop the save', () => {
+    const d = caseWith({ ...ruled('escalationRules', subject('go')), processes: [{ name: 'Notify' }] });
+    expect(offeredBy(saving(d, go, ['Flow:Notify']).go)).toBe('EscalationRule:Ticket__c.Route');
+  });
+
+  it('names a rule that is asked for by Id by its name, as the Id is made up', () => {
+    const d = ruled('assignmentRules', subject('go'));
+    const run = (named: string[]) => {
+      const { insert, left } = saving(d, go, named);
+      const id = insert(assignmentRule, { Name: 'Route' });
+      return { left, offer: offeredBy(() => insert(d, stay, { assignment: { id } })) };
+    };
+    expect(run([]).offer).toBe('AssignmentRule:Ticket__c.Route');
+    expect(run(['AssignmentRule:Ticket__c.Route'])).toEqual({ left: ['AssignmentRule:Ticket__c.Route'], offer: 'saved' });
+  });
+
+  it('works for an entitlement process', () => {
+    const run = (named: string[]) => {
+      const { insert, left } = saving(caseWith(), go, named);
+      const held = insert(entitlement, { Name: 'gold', SlaProcessId: '552000000000001AAA' });
+      return { left, offer: offeredBy(() => insert(caseWith(), { EntitlementId: held })) };
+    };
+    const name = 'EntitlementProcess:552000000000001AAA';
+    expect(run([]).offer).toBe(name);
+    expect(run([name])).toEqual({ left: [name], offer: 'saved' });
+  });
+
+  it('works for a process that an event starts', () => {
+    const run = (named: string[]) => {
+      const { insert, left, host } = saving(ping, {}, named);
+      insert(ping, { Note__c: 'a' });
+      return { left, offer: offeredBy(() => deliverEvents(host.run, host)) };
+    };
+    expect(run([]).offer).toBe('Flow:OnPing');
+    expect(run(['Flow:OnPing'])).toEqual({ left: ['Flow:OnPing'], offer: 'saved' });
   });
 });

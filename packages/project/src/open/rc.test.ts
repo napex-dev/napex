@@ -132,6 +132,8 @@ describe('--leave-out', () => {
     const l = layout();
     put(l.root, 'project/.napexrc', '--leave-out Flow:One\n--leave-out "Flow:Two"\n');
     expect(resolveProjectFlags({ ...l, argv: [], accepts: ['--leave-out'], env: {} }).leaveOut).toEqual(['Flow:One', 'Flow:Two']);
+    put(l.root, 'project/.napexrc', '--leave-out "EscalationRule:Case.Late cases"\n--leave-out EntitlementProcess:Gold\n');
+    expect(resolveProjectFlags({ ...l, argv: [], accepts: ['--leave-out'], env: {} }).leaveOut).toEqual(['EscalationRule:Case.Late cases', 'EntitlementProcess:Gold']);
   });
 
   it('refuses a name without a type it knows', () => {

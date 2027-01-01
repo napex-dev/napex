@@ -101,3 +101,23 @@ describe('a flow that a platform event starts', () => {
     expect((await answers(files, 'EventTest', '--leave-out', 'Flow:Hears')).methods.t).toMatchObject({ outcome: 'Pass', leftOut: ['Flow:Hears'] });
   });
 });
+
+describe('an automation that is not built', () => {
+  const rules = (folder: string, tag: string, name: string) => ({
+    [`${MAIN}/${folder}/Case.${folder}-meta.xml`]: `<${tag}s ${META}><${tag}><fullName>${name}</fullName><active>true</active><ruleEntry><criteriaItems><field>Case.Subject</field><operation>equals</operation><value>go</value></criteriaItems></ruleEntry></${tag}></${tag}s>`,
+  });
+  const cases = test('CaseTest', `@IsTest static void other() { insert new Case(Subject = 'other'); }
+    @IsTest static void starts() { insert new Case(Subject = 'go'); }
+    @IsTest static void byId() { Case c = new Case(Subject = 'go'); Database.DmlOptions o = new Database.DmlOptions(); o.assignmentRuleHeader.assignmentRuleId = [SELECT Id FROM AssignmentRule WHERE Active = true].Id; c.setOptions(o); insert c; }`);
+
+  it('is left out by its type, object and name, and marks the tests that would have started it', async () => {
+    const files = { ...cases, ...rules('escalationRules', 'escalationRule', 'Late cases'), ...rules('assignmentRules', 'assignmentRule', 'Route') };
+    const stopped = (await answers(files, 'CaseTest', '--leave-out', 'AssignmentRule:Case.Route')).methods;
+    expect(stopped.starts).toMatchObject({ outcome: 'Fail', canLeaveOut: 'EscalationRule:Case.Late cases' });
+    const { methods, passed } = await answers(files, 'CaseTest', '--leave-out', 'escalationrule:case.late cases', '--leave-out', 'AssignmentRule:Case.Route');
+    expect(passed).toBe(true);
+    expect(methods.other).not.toHaveProperty('leftOut');
+    expect(methods.starts!.leftOut).toEqual(['EscalationRule:Case.Late cases']);
+    expect([...methods.byId!.leftOut!].sort()).toEqual(['AssignmentRule:Case.Route', 'EscalationRule:Case.Late cases']);
+  });
+});

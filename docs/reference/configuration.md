@@ -68,20 +68,25 @@ Roles and permission sets come from your source. `apexTestAccess` in `sfdx-proje
 
 ### What to leave out
 
-A flow step that Napex does not support stops every save that starts the flow. When the flow does not matter to your tests, leave it out:
+Some automations stop every save that starts them: a flow with a step that Napex does not support, and the rules and processes in the table, which it does not run yet. When one does not matter to your tests, leave it out:
 
 ```
 # .napexrc
 --leave-out Flow:Notify_Warehouse
+--leave-out "EscalationRule:Case.Late cases"
 ```
 
 | Flag | What it leaves out |
 | --- | --- |
-| `--leave-out Flow:<name>` | A flow that a record or a platform event starts, by its API name. Repeatable |
+| `--leave-out Flow:<name>` | A flow or a Process Builder process that a record or a platform event starts, by its API name |
+| `--leave-out AssignmentRule:<Object>.<name>` | An assignment rule |
+| `--leave-out AutoResponseRule:<Object>.<name>` | An auto-response rule |
+| `--leave-out EscalationRule:<Object>.<name>` | An escalation rule |
+| `--leave-out EntitlementProcess:<name>` | An entitlement process. A query of `SlaProcess` is still a Gap |
 
-- The Gap names the flag to copy.
+- Repeat the flag for each thing to leave out. The Gap names the one to copy.
 - Nothing is left out by default.
-- A save goes on as if the flow were not there, so a test can pass that fails in your org. [`napex test`](cli/test.md#what-it-prints) marks each test that would have started the flow, and `napex run` and `napex preview` warn.
+- A save goes on as if the automation were not there, so a test can pass that fails in your org. [`napex test`](cli/test.md#what-it-prints) marks each test that would have started it, and `napex run` and `napex preview` warn.
 - A flow that Apex or another flow calls still runs, since its caller needs its answer.
 
 Repeatable flags add up across files. On the command line they replace what the files say.

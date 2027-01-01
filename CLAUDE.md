@@ -20,12 +20,13 @@ Folders in `packages/` are named for what an org does. `org` is the simulated or
 
 ## Every change
 
-1. **Worktree.** Work in one of its own, and run `npm ci --ignore-scripts --prefer-offline && npx husky` in it. Without that, imports resolve to the main checkout and the git hooks check nothing.
-2. **Build** by the recipe for your change in `docs/agents/recipes.md`. Done when these pass for what you changed; CI runs them in full:
+1. **Issue.** When the change has one, take it: assign it and show it as In Progress, with the commands in `docs/agents/issue-tracker.md`.
+2. **Worktree.** Work in one of its own; a session that starts in a worktree stays there. Done when it has `node_modules` and `.husky/_`, which `npm ci --ignore-scripts --prefer-offline && npx husky` makes. Without them, imports resolve to the main checkout and the git hooks check nothing.
+3. **Build** by the recipe for your change in `docs/agents/recipes.md`. Done when these pass for what you changed; CI runs them in full:
    - `npx vitest run <path>`
    - `npm run -s napex -- conformance check <filter>`
    - `npm run suites`, once, when Apex or the org behaves differently
-3. **Pull request**, with `Closes #<number>`. Done when its check "CI passed" is green.
+4. **Pull request**, with `Closes #<number>`. Done when its check "CI passed" is green.
 
 ## Searching
 

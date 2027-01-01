@@ -13,11 +13,13 @@ export interface Declaration {
   top?: { modifiers: readonly string[] };
   apiVersion?: number;
   constants?: number;
+  takesParameters?: boolean;
+  returnsVoid?: boolean;
 }
 
-const WRITTEN: Record<string, string> = { withsharing: 'withSharing', withoutsharing: 'withoutSharing', inheritedsharing: 'inheritedSharing', testmethod: 'testMethod', webservice: 'webService', testvisible: 'TestVisible', istest: 'IsTest' };
+const WRITTEN: Record<string, string> = { withsharing: 'withSharing', withoutsharing: 'withoutSharing', inheritedsharing: 'inheritedSharing', testmethod: 'testMethod', webservice: 'webService', testvisible: 'TestVisible', istest: 'IsTest', testsetup: 'TestSetup' };
 
-const KNOWN_ANNOTATIONS = new Set(['testvisible', 'istest']);
+const KNOWN_ANNOTATIONS = new Set(['testvisible', 'istest', 'testsetup']);
 
 const SCOPES = ['public', 'private', 'protected', 'global'];
 
@@ -26,16 +28,16 @@ const SHARING = ['withsharing', 'withoutsharing', 'inheritedsharing'];
 const VISIBLE = ['public', 'protected', 'global', 'webservice'];
 
 const REFUSED: Record<Kind, ReadonlySet<string>> = {
-  classes: new Set(['protected', 'override', 'static', 'transient', 'testmethod', 'webservice']),
-  interfaces: new Set(['protected', 'abstract', 'override', 'static', 'final', 'transient', ...SHARING, 'testmethod', 'webservice', 'istest']),
-  enums: new Set(['protected', 'virtual', 'abstract', 'override', 'static', 'final', 'transient', ...SHARING, 'testmethod', 'webservice', 'istest']),
-  constants: new Set(['protected', 'virtual', 'abstract', 'override', ...SHARING, 'testmethod', 'istest']),
+  classes: new Set(['protected', 'override', 'static', 'transient', 'testmethod', 'webservice', 'testsetup']),
+  interfaces: new Set(['protected', 'abstract', 'override', 'static', 'final', 'transient', ...SHARING, 'testmethod', 'webservice', 'istest', 'testsetup']),
+  enums: new Set(['protected', 'virtual', 'abstract', 'override', 'static', 'final', 'transient', ...SHARING, 'testmethod', 'webservice', 'istest', 'testsetup']),
+  constants: new Set(['protected', 'virtual', 'abstract', 'override', ...SHARING, 'testmethod', 'istest', 'testsetup']),
   methods: new Set(['transient', ...SHARING]),
-  fields: new Set(['virtual', 'abstract', 'override', ...SHARING, 'testmethod', 'istest']),
-  properties: new Set(['virtual', 'abstract', 'override', ...SHARING, 'testmethod', 'istest']),
-  constructors: new Set(['virtual', 'abstract', 'override', 'static', 'final', 'transient', ...SHARING, 'testmethod', 'webservice', 'istest']),
-  parameters: new Set(['public', 'private', 'protected', 'global', 'virtual', 'abstract', 'override', 'static', 'transient', ...SHARING, 'testmethod', 'webservice', 'testvisible', 'istest']),
-  locals: new Set(['public', 'private', 'protected', 'global', 'virtual', 'abstract', 'override', 'static', ...SHARING, 'testmethod', 'webservice', 'istest']),
+  fields: new Set(['virtual', 'abstract', 'override', ...SHARING, 'testmethod', 'istest', 'testsetup']),
+  properties: new Set(['virtual', 'abstract', 'override', ...SHARING, 'testmethod', 'istest', 'testsetup']),
+  constructors: new Set(['virtual', 'abstract', 'override', 'static', 'final', 'transient', ...SHARING, 'testmethod', 'webservice', 'istest', 'testsetup']),
+  parameters: new Set(['public', 'private', 'protected', 'global', 'virtual', 'abstract', 'override', 'static', 'transient', ...SHARING, 'testmethod', 'webservice', 'testvisible', 'istest', 'testsetup']),
+  locals: new Set(['public', 'private', 'protected', 'global', 'virtual', 'abstract', 'override', 'static', ...SHARING, 'testmethod', 'webservice', 'istest', 'testsetup']),
 };
 
 const REFUSED_AFTER_ERRORS: Partial<Record<Kind, string>> = { interfaces: 'transient', enums: 'transient' };
@@ -49,7 +51,8 @@ const CONFLICTS: Record<string, readonly string[]> = {
 };
 
 const SCOPE_REQUIRED_SINCE = 65;
-const TEST_METHOD_NEEDS_ISTEST_SINCE = 28;
+const TEST_CLASS_NEEDS_ISTEST_SINCE = 28;
+const TEST_SETUP_SINCE = 24;
 
 const written = (name: string) => WRITTEN[name] ?? name;
 
@@ -106,6 +109,16 @@ function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {
   const needsStatic = (what: string) => {
     if (!all.includes('static')) found.push({ message: `${what} methods must be declared as static` });
   };
+  const isSince = (version: number) => (d.apiVersion ?? version) >= version;
+  const testMethod = (what: 'testMethod' | 'IsTest' | 'TestSetup', alsoAsks?: () => void) => {
+    if (d.nested) return report(`${what} can only be used on methods of a top level type`);
+    const before = found.length;
+    needsStatic(what);
+    if (d.takesParameters) found.push({ message: 'Test methods must have no arguments' });
+    alsoAsks?.();
+    failed ||= found.length > before;
+    if (what === 'TestSetup' || isSince(TEST_CLASS_NEEDS_ISTEST_SINCE)) defining(what, 'IsTest', isTest(d.owner?.annotations ?? []));
+  };
   const needsScope = (what: string) => {
     if ((d.apiVersion ?? SCOPE_REQUIRED_SINCE) >= SCOPE_REQUIRED_SINCE && !keywords.some((m) => VISIBLE.includes(m))) report(`${what} methods require at least one of the following global, public, protected`);
   };
@@ -134,14 +147,11 @@ function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {
         return method ? needsScope('override') : undefined;
       case 'final':
         return method || d.kind === 'classes' ? report(`${d.kind} are by default final`) : undefined;
-      case 'testmethod': {
+      case 'testmethod':
         if (!method) return;
-        const before = found.length;
-        needsStatic('testMethod');
-        if (annotations.includes('istest')) found.push({ message: 'testMethod are by default IsTest' });
-        failed ||= found.length > before;
-        return (d.apiVersion ?? TEST_METHOD_NEEDS_ISTEST_SINCE) >= TEST_METHOD_NEEDS_ISTEST_SINCE && defining('testMethod', 'IsTest', isTest(d.owner?.annotations ?? []));
-      }
+        return testMethod('testMethod', () => {
+          if (annotations.includes('istest')) found.push({ message: 'testMethod are by default IsTest' });
+        });
       case 'webservice': {
         const before = found.length;
         if (method) needsStatic('webService');
@@ -154,12 +164,15 @@ function problemsOf(d: Declaration): { message: string; ofTop?: true }[] {
           const extendable = keywords.find((m) => m === 'virtual' || m === 'abstract');
           return extendable ? report(`IsTest classes cannot be ${extendable}`) : undefined;
         }
-        if (!method) return;
-        const before = found.length;
-        needsStatic('IsTest');
-        failed ||= found.length > before;
-        return defining('IsTest', 'IsTest', isTest(d.owner?.annotations ?? []));
+        return method ? testMethod('IsTest') : undefined;
       }
+      case 'testsetup':
+        if (!method) return;
+        return testMethod('TestSetup', () => {
+          if (!isSince(TEST_SETUP_SINCE)) found.push({ message: `TestSetup methods must be in version ${TEST_SETUP_SINCE} or higher` });
+          if (!d.returnsVoid) found.push({ message: 'Test setup method must return void' });
+          for (const other of ['testmethod', 'istest']) if (all.includes(other)) found.push({ message: `TestSetup methods cannot be ${written(other)}` });
+        });
     }
   };
 

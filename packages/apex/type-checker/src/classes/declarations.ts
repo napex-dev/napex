@@ -103,8 +103,7 @@ const PLURAL = { class: 'classes', interface: 'interfaces', enum: 'enums' } as c
 
 function checkModifiers(ck: Checker, cls: UserClass) {
   const d = cls.decl;
-  let top = cls;
-  while (top.outer) top = top.outer;
+  const top = topOf(cls);
   const refuse = (declared: Omit<Declaration, 'top'>, loc: A.Loc, field?: A.FieldDecl) => {
     checkAnnotations(ck, cls, { ...declared, ...(field && { field }) }, loc);
     for (const p of modifierProblems({ ...declared, apiVersion: cls.apiVersion, ...(cls.outer && { top: top.decl }) })) ck.report(p.message, p.ofTop ? top.decl.loc : loc);
@@ -128,19 +127,18 @@ function checkModifiers(ck: Checker, cls: UserClass) {
   for (const m of d.methods) {
     const loc = { ...m.loc, line: m.nameLine };
     const overrides = m.modifiers.includes('override');
-    refuse({ kind: 'methods', modifiers: m.modifiers, annotations: m.annotations, nested: !!cls.outer, owner: d }, loc);
+    refuse({ kind: 'methods', modifiers: m.modifiers, annotations: m.annotations, nested: !!cls.outer, owner: d, takesParameters: m.params.length > 0, returnsVoid: !m.returnType }, loc);
     const abstract = m.modifiers.includes('abstract');
     if (abstract && m.body && !overrides) ck.report('Abstract methods cannot have a body', loc);
     if (!abstract && !(overrides && !isStatic(m)) && !m.body) {
       ck.report('Method must have a body', loc);
       refuseMissingReturn(ck, m, cls, false);
     }
-    if (m.modifiers.includes('testmethod') && m.params.length) ck.report('Test methods must have no arguments', loc);
     params(m.params);
   }
 }
 
-type Declared = { name: string; returns?: A.TypeRef | null; params: A.Param[]; loc: A.Loc };
+type Declared = { name: string; returns?: A.TypeRef | null; params: A.Param[]; loc: A.Loc; setsUp?: boolean };
 
 function checkRepeatedNames(ck: Checker, cls: UserClass) {
   const d = cls.decl;
@@ -182,7 +180,8 @@ function checkRepeatedParameters(ck: Checker, cls: UserClass) {
 function checkDuplicates(ck: Checker, cls: UserClass) {
   if (cls.stub) return;
   checkRepeatedParameters(ck, cls);
-  const declared: Declared[] = [...cls.decl.constructors.map((c) => ({ name: '<init>', params: c.params, loc: c.loc })), ...cls.decl.methods.map((m) => ({ name: m.name, returns: m.returnType, params: m.params, loc: m.loc }))];
+  const declared: Declared[] = [...cls.decl.constructors.map((c) => ({ name: '<init>', params: c.params, loc: c.loc })), ...cls.decl.methods.map((m) => ({ name: m.name, returns: m.returnType, params: m.params, loc: m.loc, setsUp: annotated(m, 'testsetup') }))];
+  const repeated = new Set<Declared>();
   const alike = new Map<string, Declared[]>();
   for (const d of declared) {
     const key = `${d.name.toLowerCase()}/${d.params.length}`;
@@ -197,10 +196,25 @@ function checkDuplicates(ck: Checker, cls: UserClass) {
     const seen = new Set<string>();
     for (const d of group) {
       const key = d.params.map((p) => shown(p.type, erasedArguments)).join().toLowerCase();
-      if (seen.has(key)) ck.report(`Method already defined: ${d.name} ${d.returns ? shown(d.returns) : 'void'} ${cls.name}.${d.name}(${d.params.map((p) => shown(p.type)).join(', ')}) from the type ${cls.name}`, d.loc);
-      seen.add(key);
+      if (!seen.has(key)) {
+        seen.add(key);
+        continue;
+      }
+      repeated.add(d);
+      ck.report(`Method already defined: ${d.name} ${d.returns ? shown(d.returns) : 'void'} ${cls.name}.${d.name}(${d.params.map((p) => shown(p.type)).join(', ')}) from the type ${cls.name}`, d.loc);
     }
   }
+  checkTestSetups(ck, cls, declared.filter((d) => d.setsUp && !repeated.has(d)).length);
+}
+
+const ONE_TEST_SETUP_SINCE = 39;
+
+function checkTestSetups(ck: Checker, cls: UserClass, setups: number) {
+  if (setups > 1 && (cls.apiVersion ?? ONE_TEST_SETUP_SINCE) >= ONE_TEST_SETUP_SINCE) ck.report('Only one method per type can be defined with: TestSetup', cls.decl.loc);
+  if (!setups) return;
+  const seesAllData = (d: { annotations: A.Annotation[] }) => d.annotations.some((a) => a.name.toLowerCase() === 'istest' && a.params.seealldata?.toLowerCase() === 'true');
+  if (seesAllData(topOf(cls).decl)) ck.report('Test class cannot be annotated with @isTest(SeeAllData=true)', cls.decl.loc);
+  if (cls.decl.methods.some(seesAllData)) ck.report('Test class containing a test setup method cannot have any methods annotated with @isTest(SeeAllData=true)', cls.decl.loc);
 }
 
 export const EXCEPTION_CONSTRUCTORS: readonly (readonly string[])[] = [[], ['String'], ['Exception'], ['String', 'Exception']];

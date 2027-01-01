@@ -1,0 +1,44 @@
+{
+  "about": "What @IsTest, testMethod and @TestSetup ask of a method: its parameters, return type, static, body, scope, and the class around it (issue 380). Left out: the properties of the annotations (hunt annotation-properties)",
+  "first": {
+    "A": ["@IsTest", "testMethod", "@TestSetup", "@IsTest testMethod", "@IsTest @TestSetup", "@TestSetup testMethod", "@TestSetup @TestSetup", "@TestVisible"],
+    "M": ["static", "", "private static", "public", "global static", "virtual", "abstract", "override"],
+    "R": ["void", "Integer", "List<Account>"],
+    "P": ["", "Integer i", "Integer i, String s"],
+    "H": ["@IsTest private", "public", "@IsTest public abstract", "@IsTest(SeeAllData=true) private"],
+    "B": ["{ throw new DmlException(); }", "{ }", ";"],
+    "N": ["m", "go"]
+  },
+  "second": {
+    "A": ["@isTest(SeeAllData=false)", "TESTMETHOD", "@testSetup", "@testSetup @isTest", "testMethod @TestSetup", "@TestVisible @TestSetup", "@TestVisible @IsTest", "@Future @TestSetup", "@Future @IsTest"],
+    "M": ["public static", "private", "static final", "protected", "protected static", "webservice static", "global"],
+    "R": ["String", "Id", "Map<Id, Account>"],
+    "P": ["String s", "final Account a", "List<String> l, Object o, Integer i"],
+    "H": ["@IsTest global", "global", "public virtual", "@IsTest(isParallel=true) private"],
+    "B": ["{ return; }", "{ return null; }", "{ while (true) { } }"],
+    "N": ["run", "test"]
+  },
+  "classes": {
+    "method": "{H} class {C} {\n  {A}\n  {M} {R}\n  m({P}) { throw new DmlException(); }\n}",
+    "inner": "{H} class {C} {\n  private class Nest {\n    {A}\n    {M} {R}\n    m({P}) { throw new DmlException(); }\n  }\n}",
+    "body": "@IsTest private class {C} {\n  {A}\n  {M} {R}\n  m({P})\n  {B}\n}",
+    "interface": "public interface {C} {\n  {A} {R} m({P});\n}",
+    "two of them": "{H} class {C} {\n  {A} static void a() { }\n  {A} static void b({P}) { }\n}",
+    "overloads": "@IsTest private class {C} {\n  {A} static {R} m() { throw new DmlException(); }\n  {A} static {R} m({P}) { throw new DmlException(); }\n}",
+    "called": "@IsTest private class {C} {\n  {A} static {R} m({P}) { throw new DmlException(); }\n  @IsTest static void t() { m(); }\n}",
+    "constructor": "@IsTest private class {C} {\n  {A} {C}({P}) { }\n}",
+    "field": "@IsTest private class {C} {\n  {A}\n  Integer f;\n}",
+    "property": "@IsTest private class {C} {\n  {A}\n  Integer f { get; set; }\n}",
+    "parameter": "@IsTest private class {C} {\n  static void f({A} Integer i) { }\n}",
+    "local": "@IsTest private class {C} {\n  static void f() {\n    {A}\n    Integer i = 1;\n  }\n}",
+    "on a class": "{A}\npublic class {C} { }",
+    "on an interface": "{A}\npublic interface {C} { }",
+    "on an enum": "{A}\npublic enum {C} { ONE }",
+    "on an inner class": "public class {C} {\n  {A}\n  class Nest { }\n}",
+    "on an inner interface": "public class {C} {\n  {A}\n  interface Nest { }\n}",
+    "on an inner enum": "public class {C} {\n  {A}\n  enum Nest { ONE }\n}",
+    "beside a test that sees all data": "{H} class {C} {\n  {A} static void a() { }\n  @IsTest(SeeAllData=true) static void b() { }\n}",
+    "setup beside": "{H} class {C} {\n  @TestSetup static void a() { }\n  {A} {M} {R} b({P}) { throw new DmlException(); }\n}",
+    "named": "@IsTest private class {C} {\n  {A} static void {N}({P}) { }\n}"
+  }
+}

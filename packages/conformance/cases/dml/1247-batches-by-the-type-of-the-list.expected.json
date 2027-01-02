@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- concrete"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c AFTER_UNDELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- concrete in an SObject variable"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c AFTER_UNDELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- SObject"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 1 r200..r200 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 1 r200..r200 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_UNDELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- SObject narrowed"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 1 r200..r200 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 1 r200..r200 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_UNDELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- query"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- dynamic query"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- values"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- loose values"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 1 r200..r200 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 1 r200..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- Ids"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- Ids partial"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- concrete partial"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 201 r000..r200 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 201 r000..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- SObject partial"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 1 r200..r200 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 1 r200..r200 stored 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- clone"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 1 r200..r200 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 1 r200..r200 stored 0"
+    }
+  ],
+  "exception": null
+}

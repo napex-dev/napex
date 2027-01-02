@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "(1, 1, 1, 1, 1, 1, 1, 1, 200) inserted deleted"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "(1, 1, 1, 1, 1, 1, 1, 1, 201) inserted deleted"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "(1, 1, 1, 1, 1, 1, 1, 1, 401) insert Cannot have more than 10 chunks in a single operation. Please rearrange the data to reduce chunking."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "(1, 1, 1, 1, 1, 1, 1, 1, 1, 201) insert Cannot have more than 10 chunks in a single operation. Please rearrange the data to reduce chunking."
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "(1001, 801) insert Cannot have more than 10 chunks in a single operation. Please rearrange the data to reduce chunking."
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "(1000, 1000) inserted deleted"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "(2100) inserted deleted"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,793 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r010)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 8"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r010)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 8"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 250 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r250"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 8"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 250 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r250"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 8"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 449"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 49 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 430 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r430"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 8"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 49 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 430 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r430"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 8"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r010, r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 448"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 49 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 448"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 2: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010 | 430 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r430"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 448 dml 1 rows 450 queries 7 runs 10"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r010, r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 49 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 448"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 2: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010 | 430 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r430"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 448 dml 1 rows 450 queries 7 runs 10"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r010, r020, r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 198 r000..r199 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 198 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 198 r000..r199 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 397"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 397"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 397"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 447"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 3: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010 | 20 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r020 | 250 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r250"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 447 dml 1 rows 450 queries 7 runs 10"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r010, r020, r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 198 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 198 r000..r199 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 398"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 397"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 397"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 447"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 3: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010 | 20 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r020 | 250 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r250"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 447 dml 1 rows 450 queries 7 runs 10"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before in the first, after in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 398"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 398"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 448"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 2: 10 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r010 | 250 FIELD_CUSTOM_VALIDATION_EXCEPTION refused r250"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 448 dml 1 rows 450 queries 7 runs 10"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- too long in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 1: 250 STRING_TOO_LONG Note: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=40)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 449 dml 1 rows 450 queries 7 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- thrown before in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 200: 200 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Dml_BatchKeyedTrg: execution of BeforeInsert  caused by: Dml_Batch.BatchException: thrown r250  Class.Dml_Batch.run: lin | 399 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Dml_BatchKeyedTrg: execution of BeforeInsert  caused by: Dml_Batch.BatchException: thrown r250  Class.Dml_Batch.run: lin"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 250 dml 1 rows 450 queries 5 runs 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- thrown after in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "insert failed 200: 200 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Dml_BatchKeyedTrg: execution of AfterInsert  caused by: Dml_Batch.BatchException: thrown r250  Class.Dml_Batch.run: line | 399 CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY Dml_BatchKeyedTrg: execution of AfterInsert  caused by: Dml_Batch.BatchException: thrown r250  Class.Dml_Batch.run: line"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "stored 250 dml 1 rows 450 queries 5 runs 6"
+    }
+  ],
+  "exception": null
+}

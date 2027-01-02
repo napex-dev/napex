@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 BEFORE_INSERT 200 w0 mine"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "2 AFTER_INSERT 200 w0 mine"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3 BEFORE_UPDATE 133 w1 triggering"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 AFTER_UPDATE 133 w1 triggering"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "5 BEFORE_INSERT 200 w200 mine"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "6 AFTER_INSERT 200 w200 mine"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "7 BEFORE_UPDATE 133 w200 triggering"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "8 AFTER_UPDATE 133 w200 triggering"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "9 BEFORE_INSERT 50 w400 mine"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "10 AFTER_INSERT 50 w400 mine"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "11 BEFORE_UPDATE 34 w400 triggering"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "12 AFTER_UPDATE 34 w400 triggering"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "set 300"
+    }
+  ],
+  "exception": null
+}

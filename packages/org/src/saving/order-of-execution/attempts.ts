@@ -1,11 +1,10 @@
-// Order of execution, save attempts: running the plan on rows of one kind, undoing an attempt that has a failed row, trying again without it, and all or none.
+// Order of execution, save attempts: running the plan on rows of one kind, undoing an attempt that has a failed row, and trying again without it unless the call is all or none.
 
 import type { SaveHost } from '../save-host.ts';
 import { NotImplementedError, findField, setField, string, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { parentSaveErrors, platformRollupFields, releasingRollups } from '../parents/parent-rollups.ts';
 import type { Mark } from '../../records/index.ts';
 import { traceSave } from './trace.ts';
-import { dmlException } from './exception.ts';
 import { nested } from './once-per-call.ts';
 import { phasesFor, phasesOf } from './choose-plan.ts';
 import { saveCreated } from './created.ts';
@@ -20,17 +19,11 @@ import type { Attempt, ChildChange, RowError, RowResult, SaveCall } from './type
 
 export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, link: AttemptLink = {}): void {
   const { store } = host.run;
-  const { verb, allOrNone } = call;
+  const { allOrNone } = call;
   const { kind, rows, indices, results } = work;
   const { parentBaseline, matched, plan, priorFields, once } = link;
   const fail = (i: number, errors: RowError[]) => (results[i] = { id: kind === 'insert' ? null : (matched?.get(i) ?? idOf(rows[i]!)), errors });
   let attemptPoint = undoPoint(host.run);
-  const callStart = link.call ?? attemptPoint;
-  const throwFailed = () => {
-    callStart.refuse();
-    const errors = results.flatMap((res, index) => res.errors.map((e) => ({ ...e, index, id: matched?.get(index) ?? idOf(rows[index]!) })));
-    throw dmlException(host.loc, verb, errors, rows);
-  };
   const describe = sobject(rows[indices[0]!]!).describe;
   const { phases, settings } = plan ? phasesOf(host, plan) : phasesFor(host, describe.name, kind);
   let active = indices;
@@ -57,7 +50,6 @@ export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, 
     const undone = [...at.errors.keys()].filter((i) => !at.refused.has(i));
     if (!undone.length) {
       for (const [i, e] of at.errors) fail(i, e);
-      if (allOrNone && at.errors.size) throwFailed();
       for (const row of at.rows.filter((r) => !at.errors.has(r.index))) {
         if (row.published) {
           results[row.index] = { id: row.published, errors: [enqueued()], success: true };
@@ -72,8 +64,7 @@ export function saveAttempts(host: SaveHost, call: SaveCall, work: AttemptWork, 
     attemptPoint.refuse();
     attemptPoint = undoPoint(host.run);
     for (const [i, e] of at.errors) fail(i, e);
-    if (allOrNone) throwFailed();
-    if (once) return;
+    if (allOrNone || once) return;
     active = active.filter((i) => !at.errors.has(i));
     if (attempt === 3 && active.length) throw new NotImplementedError('a partial DML whose rows fail a third time', host.loc);
   }

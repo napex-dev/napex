@@ -72,7 +72,7 @@ delete [SELECT Id FROM Opportunity];
 delete [SELECT Id FROM Contact];
 delete [SELECT Id FROM Account];
 List<SObject> bin = new List<SObject>();
-bin.addAll([SELECT Id FROM Task ALL ROWS]);
+bin.addAll([SELECT Id FROM Task ORDER BY SystemModstamp DESC LIMIT 3000 ALL ROWS]);
 bin.addAll([SELECT Id FROM Event ALL ROWS]);
 bin.addAll([SELECT Id FROM Lead ALL ROWS]);
 bin.addAll([SELECT Id FROM Account ALL ROWS]);

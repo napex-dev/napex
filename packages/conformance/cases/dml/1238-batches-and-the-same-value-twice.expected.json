@@ -1,0 +1,203 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "--- row 10 again at 20"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 f000..f199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 f000..f199 stored 449"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 f000..f199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 f000..f199 stored 449"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 f200..f249 stored 449"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 f200..f249 stored 499"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "partial insert failed 1: 20 DUPLICATE_VALUE duplicate value found: Ext__c duplicates value on record with id: <Id>"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 198 f000..f199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 198 f000..f199 stored 448"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 50 f200..f249 stored 448"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 50 f200..f249 stored 498"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "upsert by key System.DmlException Upsert failed. First exception on row 10; first error: DUPLICATE_VALUE, Duplicate external id specified: f010: [Ext__c] | rows 2 10 20"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "--- row 10 again at 240"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_INSERT 200 f000..f199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_INSERT 200 f000..f199 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_INSERT 50 f200..f249 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_INSERT 49 f200..f249 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Keyed__c BEFORE_INSERT 49 f200..f249 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Keyed__c AFTER_INSERT 49 f200..f249 stored 499"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "partial insert failed 1: 240 DUPLICATE_VALUE duplicate value found: Ext__c duplicates value on record with id: <Id>"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Keyed__c BEFORE_INSERT 200 f000..f199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Keyed__c AFTER_INSERT 200 f000..f199 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "19 Sb_Keyed__c BEFORE_INSERT 49 f200..f249 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "20 Sb_Keyed__c AFTER_INSERT 49 f200..f249 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "21 Sb_Keyed__c BEFORE_UPDATE 1 f240..f240 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "22 Sb_Keyed__c AFTER_UPDATE 1 f240..f240 stored 499"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "upserted by key"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "--- a value moves from a row of the first batch to one of the second, and back"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "23 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "24 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "25 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "26 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 499"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "moved on"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "27 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "28 Sb_Keyed__c AFTER_UPDATE 199 r000..r199 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "29 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 499"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "30 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 499"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "moved back System.DmlException Update failed. First exception on row 10 with id <Id>; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: <Id>: [] | rows 1 10"
+    }
+  ],
+  "exception": null
+}

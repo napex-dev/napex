@@ -38,9 +38,19 @@ ContentVersion.insert = standardInsert
 - A difference names the org setting it needs. A setting with a value no recording covers is a Gap.
 - What the platform fills alike on every object stays in the store as system fields.
 
+## Batches
+
+A call saves its rows 200 at a time, and a batch goes through the whole order of execution, parent saves and after-save flows included, before the next one starts (cases dml/1233 to 1247, workflow/019). So a batch's triggers see what the earlier ones stored, static variables go on, and the call stays one DML statement with one set of limits.
+
+- A list of several objects is cut where the object changes too, and may have ten batches at most. A list of one object has no such limit.
+- An upsert is cut first. Each batch then matches its own keys, saves its inserts and then its updates. A key given twice is refused within a batch; in two batches the second updates what the first inserted.
+- A delete of one object is cut only when the list was made as a `List<SObject>`. A `List<Account>`, a query and a list of Ids go in one run.
+- An undelete has one run for each object, whatever the list. The org orders the objects in a way that is not known.
+- The saves of parents, and `Test.loadData`, are not cut.
+
 ## Save attempts
 
-A save runs before triggers, checks, the write and after triggers as one **attempt**. When rows fail and the operation is not all or none, the org undoes the attempt and makes another with the rest, so triggers run twice. When every row fails there is no second attempt.
+A batch runs before triggers, checks, the write and after triggers as one **attempt**. When rows fail and the operation is not all or none, the org undoes the attempt and makes another with the rest, so triggers run twice. When every row fails there is no second attempt. An all or none call makes one attempt of each batch, undoes those with a failed row, and throws after the last, with the failed rows of all of them (case dml/1236).
 
 ## The undo point
 

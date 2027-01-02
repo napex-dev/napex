@@ -1,0 +1,418 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- alternating by Id held 225"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 100 r000..r198 stored 225"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 100 r000..r198 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 100 r001..r199 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 100 r001..r199 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 100 r200..r398 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 100 r200..r398 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 100 r201..r399 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 100 r201..r399 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 25 r400..r448 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 25 r400..r448 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 25 r401..r449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 25 r401..r449 stored 450"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 450"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- alternating by key held 225"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 100 r000..r198 stored 225"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 100 r000..r198 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 100 r001..r199 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 100 r001..r199 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 100 r200..r398 stored 325"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 100 r200..r398 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 100 r201..r399 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 100 r201..r399 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 25 r400..r448 stored 425"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 25 r400..r448 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 25 r401..r449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 25 r401..r449 stored 450"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 450"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- new first held 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 50 r200..r249 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 50 r200..r249 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_UPDATE 150 r250..r399 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_UPDATE 150 r250..r399 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 50 r400..r449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 50 r400..r449 stored 450"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 450"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- held first held 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 150 r250..r399 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 150 r250..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 450"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 450"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- blocks of 150 held 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 150 r000..r149 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 150 r000..r149 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 50 r150..r199 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 50 r150..r199 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 100 r300..r399 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 100 r300..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 100 r200..r299 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 100 r200..r299 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 450"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 450"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- blocks of 30 held 210"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 110 r000..r199 stored 210"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 110 r000..r199 stored 320"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 90 r030..r179 stored 320"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 90 r030..r179 stored 320"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 100 r200..r389 stored 320"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 100 r200..r389 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 100 r210..r399 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 100 r210..r399 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_UPDATE 20 r400..r419 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_UPDATE 20 r400..r419 stored 420"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 420"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- one new in the second batch held 419"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 419"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 419"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 1 r300..r300 stored 419"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 1 r300..r300 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_UPDATE 199 r200..r399 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_UPDATE 199 r200..r399 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 20 r400..r419 stored 420"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 20 r400..r419 stored 420"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "ids 420"
+    }
+  ],
+  "exception": null
+}

@@ -2,7 +2,7 @@
 
 import type { SaveHost } from '../save-host.ts';
 import type { ApexObject } from '@napex/apex-model';
-import type { Mark, StoredFields, UndoPoint } from '../../records/index.ts';
+import type { Mark, StoredFields } from '../../records/index.ts';
 import type { SavePlan } from './save-plan.ts';
 import type { TriggerOp, RowResult, SaveCall } from './types.ts';
 
@@ -14,7 +14,6 @@ export interface AttemptWork {
 }
 
 export interface AttemptLink {
-  call?: UndoPoint;
   parentBaseline?: Mark;
   matched?: Map<number, string>;
   plan?: SavePlan;

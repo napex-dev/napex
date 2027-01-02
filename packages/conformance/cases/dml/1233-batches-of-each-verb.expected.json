@@ -1,0 +1,243 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0 dml 1 rows 450 queries 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200 dml 1 rows 450 queries 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200 dml 1 rows 450 queries 2"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400 dml 1 rows 450 queries 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400 dml 1 rows 450 queries 4"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 450 dml 1 rows 450 queries 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "insert done 1 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 450 dml 2 rows 900 queries 6"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 450 dml 2 rows 900 queries 7"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_UPDATE 200 r200..r399 stored 450 dml 2 rows 900 queries 8"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_UPDATE 200 r200..r399 stored 450 dml 2 rows 900 queries 9"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 50 r400..r449 stored 450 dml 2 rows 900 queries 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 50 r400..r449 stored 450 dml 2 rows 900 queries 11"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "update done 2 900"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 450 dml 3 rows 1350 queries 12"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 450 dml 3 rows 1350 queries 13"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Keyed__c BEFORE_UPDATE 200 r200..r399 stored 450 dml 3 rows 1350 queries 14"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Keyed__c AFTER_UPDATE 200 r200..r399 stored 450 dml 3 rows 1350 queries 15"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Keyed__c BEFORE_UPDATE 50 r400..r449 stored 450 dml 3 rows 1350 queries 16"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Keyed__c AFTER_UPDATE 50 r400..r449 stored 450 dml 3 rows 1350 queries 17"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "upsert done 3 1350"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "19 Sb_Keyed__c BEFORE_DELETE 450 r000..r449 stored 450 dml 4 rows 1800 queries 18"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "20 Sb_Keyed__c AFTER_DELETE 450 r000..r449 stored 0 dml 4 rows 1800 queries 19"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "delete done 4 1800"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "21 Sb_Keyed__c AFTER_UNDELETE 450 r000..r449 stored 450 dml 5 rows 2250 queries 20"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "undelete done 5 2250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "22 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 450 dml 6 rows 2700 queries 21"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "23 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 450 dml 6 rows 2700 queries 22"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "24 Sb_Keyed__c BEFORE_UPDATE 200 r200..r399 stored 450 dml 6 rows 2700 queries 23"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "25 Sb_Keyed__c AFTER_UPDATE 200 r200..r399 stored 450 dml 6 rows 2700 queries 24"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "26 Sb_Keyed__c BEFORE_UPDATE 50 r400..r449 stored 450 dml 6 rows 2700 queries 25"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "27 Sb_Keyed__c AFTER_UPDATE 50 r400..r449 stored 450 dml 6 rows 2700 queries 26"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "28 Sb_Keyed__c BEFORE_DELETE 450 r000..r449 stored 450 dml 7 rows 3150 queries 27"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "29 Sb_Keyed__c AFTER_DELETE 450 r000..r449 stored 0 dml 7 rows 3150 queries 28"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "insert of 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "30 Sb_Keyed__c BEFORE_INSERT 200 n200-000..n200-199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "31 Sb_Keyed__c AFTER_INSERT 200 n200-000..n200-199 stored 200"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "insert of 201"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "32 Sb_Keyed__c BEFORE_INSERT 200 n201-000..n201-199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "33 Sb_Keyed__c AFTER_INSERT 200 n201-000..n201-199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "34 Sb_Keyed__c BEFORE_INSERT 1 n201-200..n201-200 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "35 Sb_Keyed__c AFTER_INSERT 1 n201-200..n201-200 stored 201"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "insert of 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "36 Sb_Keyed__c BEFORE_INSERT 200 n400-000..n400-199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "37 Sb_Keyed__c AFTER_INSERT 200 n400-000..n400-199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "38 Sb_Keyed__c BEFORE_INSERT 200 n400-200..n400-399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "39 Sb_Keyed__c AFTER_INSERT 200 n400-200..n400-399 stored 400"
+    }
+  ],
+  "exception": null
+}

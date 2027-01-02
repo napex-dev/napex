@@ -1,0 +1,453 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 3 and 3, before r001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 2 r000..r002 stored 2"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_INSERT 3 p000..p002 stored 3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r001: [] | rows 1 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 3 and 3, after r001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 3 r000..r002 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_INSERT 3 p000..p002 stored 3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 1; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r001: [] | rows 1 1"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 3 and 3, thrown r001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c AFTER_INSERT 3 p000..p002 stored 3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 0; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_BatchKeyedTrg: execution of BeforeInsert  caused by: Dml_Batch.BatchException: thrown r001  Class.Dml_Ba | rows 3 0 1 2"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 3 and 3, before p001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 3 r000..r002 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_INSERT 2 p000..p002 stored 2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 4; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused p001: [] | rows 1 4"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 3 and 3, after p001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 3 r000..r002 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_INSERT 3 p000..p002 stored 3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 4; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused p001: [] | rows 1 4"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 3 and 3, thrown p001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 3 r000..r002 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 3; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_BatchParentTrg: execution of BeforeInsert  caused by: Dml_Batch.BatchException: thrown p001  Class.Dml_B | rows 3 3 4 5"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- 250 and 3, two refused"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 50 r200..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 50 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Parent__c BEFORE_INSERT 3 p000..p002 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Parent__c AFTER_INSERT 2 p000..p002 stored 2"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 2 10 251"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- upsert, before r002"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r004 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 2 r000..r004 stored 5"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 3 r001..r005 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 3 r001..r005 stored 3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Upsert failed. First exception on row 2; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r002: [] | rows 1 2"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- upsert, before r003"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 3 r000..r004 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 3 r000..r004 stored 6"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 3 r001..r005 stored 6"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 2 r001..r005 stored 6"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Upsert failed. First exception on row 3 with id <Id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r003: [] | rows 1 3"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "id false"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- upsert by key, one without"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 2 r000..r004 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 2 r000..r004 stored 5"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 3 r001..r005 stored 5"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 3 r001..r005 stored 5"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Upsert failed. First exception on row 2; first error: MISSING_ARGUMENT, Ext__c not specified: [] | rows 1 2"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- upsert by key, two alike and one too long"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_UPDATE 3 r001..r005 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_UPDATE 3 r001..r005 stored 3"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Upsert failed. First exception on row 0; first error: STRING_TOO_LONG, Note: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=40): [Note__c] | rows 3 0 2 4"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "--- upsert by key, two alike and one refused"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 1 r000..r000 stored 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 1 r000..r000 stored 4"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 3 r001..r005 stored 4"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 2 r001..r005 stored 4"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Upsert failed. First exception on row 2; first error: DUPLICATE_VALUE, Duplicate external id specified: r004: [Ext__c] | rows 3 2 3 4"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 100 q100..q199 stored 103"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 100 q100..q199 stored 203"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 100 q000..q099 stored 203"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 100 q000..q099 stored 203"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 1 q200..q200 stored 203"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Upsert failed. First exception on row 200; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused q200: [] | rows 1 200"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "matched false inserted false refused false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 100 q100..q199 stored 103"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 100 q100..q199 stored 203"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_UPDATE 100 q000..q099 stored 203"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_UPDATE 100 q000..q099 stored 203"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 1 q200..q200 stored 203"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "matched true inserted true refused false"
+    }
+  ],
+  "exception": null
+}

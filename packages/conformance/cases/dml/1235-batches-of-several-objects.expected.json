@@ -1,0 +1,363 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- insert (250, 250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 m000..m199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 m000..m199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 50 m200..m249 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 50 m200..m249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Parent__c BEFORE_INSERT 200 m250..m449 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Parent__c AFTER_INSERT 200 m250..m449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Parent__c BEFORE_INSERT 50 m450..m499 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Parent__c AFTER_INSERT 50 m450..m499 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_UPDATE 200 m000..m199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_UPDATE 200 m000..m199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 50 m200..m249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 50 m200..m249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Parent__c BEFORE_UPDATE 200 m250..m449 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Parent__c AFTER_UPDATE 200 m250..m449 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Parent__c BEFORE_UPDATE 50 m450..m499 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Parent__c AFTER_UPDATE 50 m450..m499 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Keyed__c BEFORE_DELETE 200 m000..m199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Keyed__c AFTER_DELETE 200 m000..m199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "19 Sb_Keyed__c BEFORE_DELETE 50 m200..m249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "20 Sb_Keyed__c AFTER_DELETE 50 m200..m249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "21 Sb_Parent__c BEFORE_DELETE 200 m250..m449 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "22 Sb_Parent__c AFTER_DELETE 200 m250..m449 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "23 Sb_Parent__c BEFORE_DELETE 50 m450..m499 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "24 Sb_Parent__c AFTER_DELETE 50 m450..m499 stored 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- insert (150, 10, 150)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 150 m000..m149 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 150 m000..m149 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 10 m150..m159 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_INSERT 10 m150..m159 stored 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 150 m160..m309 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 150 m160..m309 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 150 m000..m149 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 150 m000..m149 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Parent__c BEFORE_UPDATE 10 m150..m159 stored 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Parent__c AFTER_UPDATE 10 m150..m159 stored 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 150 m160..m309 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 150 m160..m309 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_DELETE 150 m000..m149 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_DELETE 150 m000..m149 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Parent__c BEFORE_DELETE 10 m150..m159 stored 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Parent__c AFTER_DELETE 10 m150..m159 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Keyed__c BEFORE_DELETE 150 m160..m309 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Keyed__c AFTER_DELETE 150 m160..m309 stored 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- insert (150, 100, 100, 50)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 150 m000..m149 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 150 m000..m149 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_INSERT 100 m150..m249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_INSERT 100 m150..m249 stored 100"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 100 m250..m349 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 100 m250..m349 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Parent__c BEFORE_INSERT 50 m350..m399 stored 100"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Parent__c AFTER_INSERT 50 m350..m399 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_UPDATE 150 m000..m149 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_UPDATE 150 m000..m149 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Parent__c BEFORE_UPDATE 100 m150..m249 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Parent__c AFTER_UPDATE 100 m150..m249 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_UPDATE 100 m250..m349 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_UPDATE 100 m250..m349 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Parent__c BEFORE_UPDATE 50 m350..m399 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Parent__c AFTER_UPDATE 50 m350..m399 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Keyed__c BEFORE_DELETE 150 m000..m149 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Keyed__c AFTER_DELETE 150 m000..m149 stored 100"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "19 Sb_Parent__c BEFORE_DELETE 100 m150..m249 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "20 Sb_Parent__c AFTER_DELETE 100 m150..m249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "21 Sb_Keyed__c BEFORE_DELETE 100 m250..m349 stored 100"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "22 Sb_Keyed__c AFTER_DELETE 100 m250..m349 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "23 Sb_Parent__c BEFORE_DELETE 50 m350..m399 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "24 Sb_Parent__c AFTER_DELETE 50 m350..m399 stored 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "--- insert (1, 1, 1, 1, 1, 1, 1, 1, 1, 250)"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "mix System.TypeException Cannot have more than 10 chunks in a single operation. Please rearrange the data to reduce chunking."
+    }
+  ],
+  "exception": null
+}

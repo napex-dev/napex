@@ -9,7 +9,7 @@ const VERB: Partial<Record<Verb, string>> = { insert: 'Insert', update: 'Update'
 export function dmlException(loc: SourceLoc, verb: Verb, errors: DmlRow[], rows: ApexObject[]): ApexException {
   const failed = errors.filter((e, i) => errors[i - 1]?.index !== e.index);
   const first = failed[0]!;
-  const recordedUpsert = first.code.startsWith('INSUFFICIENT_ACCESS') || first.code === 'MISSING_ARGUMENT';
+  const recordedUpsert = first.code.startsWith('INSUFFICIENT_ACCESS') || first.code === 'MISSING_ARGUMENT' || first.code === 'FIELD_CUSTOM_VALIDATION_EXCEPTION';
   if (verb === 'upsert' && first.id && !recordedUpsert) throw new NotImplementedError('the message of a failed upsert of a record with an Id', loc);
   const err = new ApexException(
     'System.DmlException',

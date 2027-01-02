@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "touch r240 found 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 50 r200..r249 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 50 r200..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "touch r240 found 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c BEFORE_UPDATE 1 r240..r240 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UPDATE 1 r240..r240 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "touched by r010"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "touch r010 found 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Keyed__c BEFORE_UPDATE 1 r010..r010 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Keyed__c AFTER_UPDATE 1 r010..r010 stored 250"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "touched by r240"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "--- 250 more from the first batch"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "19 Sb_Keyed__c BEFORE_INSERT 200 made000..made199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "20 Sb_Keyed__c AFTER_INSERT 200 made000..made199 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "21 Sb_Keyed__c BEFORE_INSERT 50 made200..made249 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "22 Sb_Keyed__c AFTER_INSERT 50 made200..made249 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "23 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "24 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 500"
+    }
+  ],
+  "exception": null
+}

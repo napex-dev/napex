@@ -156,3 +156,56 @@ describe('a record saved again from inside its own trigger', () => {
     expect(nested('after update', 'delete')).toEqual([]);
   });
 });
+
+describe('the batches of a call', () => {
+  const gadget = { ...widget, name: 'Gadget__c', keyPrefix: 'a02' } as SObjectDescribe;
+  const many = (count: number, d = widget) => Array.from({ length: count }, (_, i) => row(d, { Name: `${d.name[0]}${i}` }));
+
+  function watched(refuse: string[] = []) {
+    const runs: string[] = [];
+    const watch: Trigger = ({ event, news, olds }) => {
+      const rows = [...(news.length ? news : olds)];
+      runs.push(`${event} ${rows.length} from ${text(rows[0], 'Name')}`);
+      if (event === 'before insert') for (const r of rows) if (refuse.includes(text(r, 'Name')!)) (sobjectOf(r)!.errors ??= []).push({ message: 'no', fields: [] });
+    };
+    return { host: fakeHost([widget, gadget], { Widget__c: watch, Gadget__c: watch }).host, runs };
+  }
+
+  it('end their after triggers before the next batch of 200 starts', () => {
+    const { host, runs } = watched();
+    save(host, { verb: 'insert', rows: many(450), allOrNone: true });
+    expect(runs).toEqual(['before insert 200 from W0', 'after insert 200 from W0', 'before insert 200 from W200', 'after insert 200 from W200', 'before insert 50 from W400', 'after insert 50 from W400']);
+  });
+
+  it('start again where the next object does, ten at most', () => {
+    const { host, runs } = watched();
+    save(host, { verb: 'insert', rows: [...many(201), ...many(2, gadget)], allOrNone: true });
+    expect(runs.filter((r) => r.startsWith('before'))).toEqual(['before insert 200 from W0', 'before insert 1 from W200', 'before insert 2 from G0']);
+    expect(() => save(host, { verb: 'insert', rows: [...many(1801), ...many(1, gadget)], allOrNone: true })).toThrow('Cannot have more than 10 chunks');
+    expect(save(host, { verb: 'insert', rows: many(2001), allOrNone: true })).toHaveLength(2001);
+  });
+
+  it('cut a delete by a List<SObject> only, and no undelete', () => {
+    const { host, runs } = watched();
+    const ids = save(host, { verb: 'insert', rows: many(201), allOrNone: true }).map(({ id }) => row(widget, { Id: id! }));
+    for (const list of [{}, { asSObjects: true as const }]) {
+      runs.length = 0;
+      save(host, { verb: 'delete', rows: ids, allOrNone: true, ...list });
+      save(host, { verb: 'undelete', rows: ids, allOrNone: true, ...list });
+      const deleted = list.asSObjects ? ['before delete 200 from W0', 'after delete 200 from W0', 'before delete 1 from W200', 'after delete 1 from W200'] : ['before delete 201 from W0', 'after delete 201 from W0'];
+      expect(runs).toEqual([...deleted, 'after undelete 201 from W0']);
+    }
+  });
+
+  it('are tried again one by one when a row fails, and run to the last before an all or none call throws', () => {
+    const partial = watched(['W10']);
+    const results = save(partial.host, { verb: 'insert', rows: many(201), allOrNone: false });
+    expect(results.flatMap((r, i) => (r.errors.length ? [i] : []))).toEqual([10]);
+    expect(partial.runs).toEqual(['before insert 200 from W0', 'after insert 199 from W0', 'before insert 199 from W0', 'after insert 199 from W0', 'before insert 1 from W200', 'after insert 1 from W200']);
+    const all = watched(['W10', 'W200']);
+    const rows = many(202);
+    expect(() => save(all.host, { verb: 'insert', rows, allOrNone: true })).toThrow('First exception on row 10');
+    expect(all.runs).toEqual(['before insert 200 from W0', 'after insert 199 from W0', 'before insert 2 from W200', 'after insert 1 from W201']);
+    expect(rows.some((r) => text(r, 'Id'))).toBe(false);
+  });
+});

@@ -4,7 +4,7 @@ public class Wf_Log {
     public static Integer runs = 0;
 
     public static void run() {
-        runs++;
+        runs++; if (mode == 'sizes') { System.debug(runs + ' ' + Trigger.operationType + ' ' + Trigger.size + ' ' + ((Sb_Wf__c) Trigger.new[0]).Name + ' ' + ((Sb_Wf__c) Trigger.new[0]).Note__c); return; }
         System.debug(Trigger.operationType + ' new=' + text(Trigger.new) + ' old=' + text(Trigger.old));
         if (mode == 'before' && Trigger.isBefore && Trigger.isUpdate) for (Sb_Wf__c r : (List<Sb_Wf__c>) Trigger.new) r.Amount__c = 7;
         if (mode == 'throw' && Trigger.isBefore && Trigger.isUpdate) throw new CalloutException('refire refused');

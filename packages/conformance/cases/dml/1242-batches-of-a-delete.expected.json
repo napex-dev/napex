@@ -1,0 +1,403 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "--- one object"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 50 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 50 r200..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_UNDELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "--- one object by Id"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c BEFORE_DELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c AFTER_DELETE 250 r000..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c AFTER_UNDELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_DELETE 50 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_DELETE 50 r200..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_DELETE 49 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_DELETE 49 r200..r249 stored 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "kept false 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Keyed__c BEFORE_DELETE 1 r240..r240 stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Keyed__c AFTER_DELETE 1 r240..r240 stored 0"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "refused System.DmlException Delete failed. First exception on row 0 with id <Id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r240: [] | rows 1 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c AFTER_UNDELETE 249 r000..r249 stored 250"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "--- another object at 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 50 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 50 r200..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_UNDELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c BEFORE_DELETE 50 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c AFTER_DELETE 50 r200..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Keyed__c AFTER_UNDELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "--- another object at 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 r000..r199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 50 r200..r249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 50 r200..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_UNDELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c BEFORE_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c AFTER_UPDATE 200 r000..r199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c BEFORE_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c AFTER_UPDATE 50 r200..r249 stored 250"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "--- another object at 100"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 100 r000..r099 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 100 r000..r099 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 150 r100..r249 stored 150"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 150 r100..r249 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_UNDELETE 250 r000..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c BEFORE_UPDATE 100 r000..r099 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Keyed__c AFTER_UPDATE 100 r000..r099 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Keyed__c BEFORE_UPDATE 150 r100..r249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Keyed__c AFTER_UPDATE 150 r100..r249 stored 250"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "--- delete refused, all or none true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 s000..s199 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 s000..s199 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 50 s200..s249 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 50 s200..s249 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Parent__c BEFORE_DELETE 200 p000..p199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Parent__c AFTER_DELETE 200 p000..p199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Parent__c BEFORE_DELETE 50 p200..p249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Parent__c AFTER_DELETE 50 p200..p249 stored 0"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Delete failed. First exception on row 10 with id <Id>; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused s010: [] | rows 1 10"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "--- delete refused, all or none false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_DELETE 200 s000..s199 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_DELETE 200 s000..s199 stored 300"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_DELETE 199 s000..s199 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_DELETE 199 s000..s199 stored 301"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_DELETE 50 s200..s249 stored 301"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_DELETE 50 s200..s249 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Parent__c BEFORE_DELETE 200 p000..p199 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Parent__c AFTER_DELETE 200 p000..p199 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Parent__c BEFORE_DELETE 50 p200..p249 stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Parent__c AFTER_DELETE 50 p200..p249 stored 0"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "left 251 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c AFTER_UNDELETE 6 t000..t005 stored 257"
+    }
+  ],
+  "exception": null
+}

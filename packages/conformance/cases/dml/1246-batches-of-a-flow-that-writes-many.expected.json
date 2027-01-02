@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Flow__c BEFORE_UPDATE 200 f000..f199 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Flow__c AFTER_UPDATE 200 f000..f199 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Flow__c BEFORE_UPDATE 50 f200..f249 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Flow__c AFTER_UPDATE 50 f200..f249 stored 251"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "updated 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Flow__c BEFORE_UPDATE 1 seed..seed stored 253"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Flow__c AFTER_UPDATE 1 seed..seed stored 253"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Task BEFORE_DELETE 200 del..del stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Task AFTER_DELETE 200 del..del stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Task BEFORE_DELETE 50 del..del stored 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Task AFTER_DELETE 50 del..del stored 0"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "tasks 0"
+    }
+  ],
+  "exception": null
+}

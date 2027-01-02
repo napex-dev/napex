@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "one batch true failed 0: "
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "two batches true System.DmlException Insert failed. First exception on row 240; first error: DUPLICATES_DETECTED, This Sb Dupe has the same code as another.: [] | rows 1 240"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "one batch false failed 0: "
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "two batches false failed 1: 240 DUPLICATES_DETECTED This Sb Dupe has the same code as another."
+    }
+  ],
+  "exception": null
+}

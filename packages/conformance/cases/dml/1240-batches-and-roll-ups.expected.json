@@ -1,0 +1,308 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Parent__c BEFORE_INSERT 1 one..one stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Parent__c AFTER_INSERT 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Child__c BEFORE_INSERT 200 k000..k199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Child__c AFTER_INSERT 200 k000..k199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Child__c BEFORE_INSERT 200 k200..k399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Child__c AFTER_INSERT 200 k200..k399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Sb_Child__c BEFORE_INSERT 50 k400..k449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Sb_Child__c AFTER_INSERT 50 k400..k449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "inserted children 450.0 total 450.0 parents 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Sb_Child__c BEFORE_UPDATE 200 k000..k199 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Sb_Child__c AFTER_UPDATE 200 k000..k199 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "17 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "18 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "19 Sb_Child__c BEFORE_UPDATE 200 k200..k399 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "20 Sb_Child__c AFTER_UPDATE 200 k200..k399 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "21 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "22 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "23 Sb_Child__c BEFORE_UPDATE 50 k400..k449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "24 Sb_Child__c AFTER_UPDATE 50 k400..k449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "25 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "26 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "updated children 450.0 total 900.0 parents 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "27 Sb_Child__c BEFORE_DELETE 450 k000..k449 stored 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "28 Sb_Child__c AFTER_DELETE 450 k000..k449 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "29 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "30 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "deleted children 0.0 total 0.0 parents 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "--- 250 parents"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Child__c BEFORE_INSERT 200 k000..k199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Child__c AFTER_INSERT 200 k000..k199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_UPDATE 200 p000..p199 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_UPDATE 200 p000..p199 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Child__c BEFORE_INSERT 50 k200..k249 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Child__c AFTER_INSERT 50 k200..k249 stored 250"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Parent__c BEFORE_UPDATE 50 p200..p249 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Parent__c AFTER_UPDATE 50 p200..p249 stored 251"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "inserted children 250.0 total 250.0 parents 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Parent__c BEFORE_DELETE 250 p000..p249 stored 251"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Parent__c AFTER_DELETE 250 p000..p249 stored 1"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "parents deleted children 0.0 total 0.0 parents 1"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "--- a before-save flow with a Get Records"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Child__c BEFORE_INSERT 200 one..one stored 0 dml 8 rows 2351 queries 48"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Child__c AFTER_INSERT 200 one..one stored 200 dml 8 rows 2351 queries 49"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1 dml 8 rows 2351 queries 50"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1 dml 8 rows 2351 queries 51"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Child__c BEFORE_INSERT 50 one..one stored 200 dml 8 rows 2351 queries 53"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Child__c AFTER_INSERT 50 one..one stored 250 dml 8 rows 2351 queries 54"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Sb_Parent__c BEFORE_UPDATE 1 one..one stored 1 dml 8 rows 2351 queries 55"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Sb_Parent__c AFTER_UPDATE 1 one..one stored 1 dml 8 rows 2351 queries 56"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "--- 200 children moved to 200 other parents, so one batch changes 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Roll__c BEFORE_UPDATE 400 o000..o449 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Roll__c AFTER_UPDATE 400 o000..o449 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Roll__c BEFORE_UPDATE 100 o200..o499 stored 500"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Roll__c AFTER_UPDATE 100 o200..o499 stored 500"
+    }
+  ],
+  "exception": null
+}

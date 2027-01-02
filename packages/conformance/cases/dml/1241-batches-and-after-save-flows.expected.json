@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Flowed__c BEFORE_UPDATE 200 f000..f199 stored 450 dml 2 rows 900 queries 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Flowed__c AFTER_UPDATE 200 f000..f199 stored 450 dml 2 rows 900 queries 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Task BEFORE_INSERT 200 flow:f000:0>1..flow:f199:0>1 stored 0 dml 3 rows 1100 queries 2"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Task AFTER_INSERT 200 flow:f000:0>1..flow:f199:0>1 stored 200 dml 3 rows 1100 queries 3"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Flowed__c BEFORE_UPDATE 200 f200..f399 stored 450 dml 3 rows 1100 queries 4"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Flowed__c AFTER_UPDATE 200 f200..f399 stored 450 dml 3 rows 1100 queries 5"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Task BEFORE_INSERT 200 flow:f200:0>1..flow:f399:0>1 stored 200 dml 4 rows 1300 queries 6"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Task AFTER_INSERT 200 flow:f200:0>1..flow:f399:0>1 stored 400 dml 4 rows 1300 queries 7"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Flowed__c BEFORE_UPDATE 50 f400..f449 stored 450 dml 4 rows 1300 queries 8"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Flowed__c AFTER_UPDATE 50 f400..f449 stored 450 dml 4 rows 1300 queries 9"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Task BEFORE_INSERT 50 flow:f400:0>1..flow:f449:0>1 stored 400 dml 5 rows 1350 queries 10"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Task AFTER_INSERT 50 flow:f400:0>1..flow:f449:0>1 stored 450 dml 5 rows 1350 queries 11"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "tasks 450"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Flowed__c BEFORE_UPDATE 200 f000..f199 stored 450 dml 6 rows 1800 queries 13"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Flowed__c AFTER_UPDATE 200 f000..f199 stored 450 dml 6 rows 1800 queries 14"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Task BEFORE_INSERT 200 flow:f000:1>2..flow:f199:1>2 stored 450 dml 7 rows 2000 queries 15"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Task AFTER_INSERT 200 flow:f000:1>2..flow:f199:1>2 stored 650 dml 7 rows 2000 queries 16"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Flowed__c BEFORE_UPDATE 200 f200..f399 stored 450 dml 7 rows 2000 queries 17"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Flowed__c AFTER_UPDATE 200 f200..f399 stored 450 dml 7 rows 2000 queries 18"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "7 Task BEFORE_INSERT 199 flow:f200:1>2..flow:f399:1>2 stored 650 dml 8 rows 2199 queries 19"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "8 Task AFTER_INSERT 199 flow:f200:1>2..flow:f399:1>2 stored 849 dml 8 rows 2199 queries 20"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "9 Sb_Flowed__c BEFORE_UPDATE 199 f200..f399 stored 450 dml 7 rows 2000 queries 17"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "10 Sb_Flowed__c AFTER_UPDATE 199 f200..f399 stored 450 dml 7 rows 2000 queries 18"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "11 Task BEFORE_INSERT 199 flow:f200:1>2..flow:f399:1>2 stored 650 dml 8 rows 2199 queries 19"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "12 Task AFTER_INSERT 199 flow:f200:1>2..flow:f399:1>2 stored 849 dml 8 rows 2199 queries 20"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "13 Sb_Flowed__c BEFORE_UPDATE 50 f400..f449 stored 450 dml 8 rows 2199 queries 21"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "14 Sb_Flowed__c AFTER_UPDATE 50 f400..f449 stored 450 dml 8 rows 2199 queries 22"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "15 Task BEFORE_INSERT 50 flow:f400:1>2..flow:f449:1>2 stored 849 dml 9 rows 2249 queries 23"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "16 Task AFTER_INSERT 50 flow:f400:1>2..flow:f449:1>2 stored 899 dml 9 rows 2249 queries 24"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "partial failed 1: 250 FIELD_CUSTOM_VALIDATION_EXCEPTION refused f250"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "tasks 899"
+    }
+  ],
+  "exception": null
+}

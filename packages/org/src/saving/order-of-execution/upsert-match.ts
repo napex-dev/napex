@@ -21,7 +21,7 @@ function storedWith(host: SaveHost, object: string, f: FieldDescribe, value: Val
   return host.run.store.records.rowsOf(describe).filter((r) => same(r.fields.get(f.name.toLowerCase())?.value ?? null)).map((r) => r.id);
 }
 
-export function matchRows(host: SaveHost, rows: ApexObject[], key: { sobject: string; field: string }, unfoundParents: ReadonlyMap<number, unknown> | undefined): Matched {
+export function matchRows(host: SaveHost, rows: readonly ApexObject[], batch: readonly number[], key: { sobject: string; field: string }, unfoundParents: ReadonlyMap<number, unknown> | undefined): Matched {
   const ids = new Map<number, string>();
   const refused = new Map<number, RowResult>();
   const refuse = (i: number, code: string, message: string, fields: string[], created: boolean) => void refused.set(i, { id: null, errors: [{ code, message, fields }], created });
@@ -31,12 +31,13 @@ export function matchRows(host: SaveHost, rows: ApexObject[], key: { sobject: st
     return f && s.describe.name.toLowerCase() === key.sobject.toLowerCase() ? getField(s, f) : null;
   };
   const counts = new Map<string, number>();
-  for (const [i, r] of rows.entries()) {
-    const k = unfoundParents?.has(i) ? null : keyOf(r);
+  for (const i of batch) {
+    const k = unfoundParents?.has(i) ? null : keyOf(rows[i]!);
     if (k !== null) counts.set(host.textOf(k).toLowerCase(), (counts.get(host.textOf(k).toLowerCase()) ?? 0) + 1);
   }
-  rows.forEach((r, i) => {
+  batch.forEach((i) => {
     if (unfoundParents?.has(i)) return;
+    const r = rows[i]!;
     const s = sobject(r);
     if (s.describe.name.toLowerCase() !== key.sobject.toLowerCase()) return;
     const f = findField(s.describe, key.field);

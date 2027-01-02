@@ -1,0 +1,723 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r010)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 1 10"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r010)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 1 10"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 250; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r250: [] | rows 1 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 250; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r250: [] | rows 1 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 449"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 430; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r430: [] | rows 1 430"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 450"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 430; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r430: [] | rows 1 430"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r010, r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 49 r400..r449 stored 249"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 2 10 430"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r010, r430)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 2 10 430"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before (r010, r020, r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 198 r000..r199 stored 198"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 50"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 3 10 20 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- after (r010, r020, r250)"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 50"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 3 10 20 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- before in the first, after in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 50"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: FIELD_CUSTOM_VALIDATION_EXCEPTION, refused r010: [] | rows 2 10 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- too long in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 449"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 250; first error: STRING_TOO_LONG, Note: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=40): [Note__c] | rows 1 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- too long in two"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 199 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 199 r000..r199 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 199 r200..r399 stored 199"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 398"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 398"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 448"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 10; first error: STRING_TOO_LONG, Note: data value too large: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=40): [Note__c] | rows 2 10 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- a unique value of the first batch in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 199 r200..r399 stored 399"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 250; first error: DUPLICATE_VALUE, duplicate value found: Ext__c duplicates value on record with id: <Id>: [] | rows 1 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- thrown before in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 200; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_BatchKeyedTrg: execution of BeforeInsert  caused by: Dml_Batch.BatchException: thrown r250  Class.Dml_ | rows 200 200 201 202"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 5"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "--- thrown after in the second"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "1 Sb_Keyed__c BEFORE_INSERT 200 r000..r199 stored 0"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "2 Sb_Keyed__c AFTER_INSERT 200 r000..r199 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "3 Sb_Keyed__c BEFORE_INSERT 200 r200..r399 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "4 Sb_Keyed__c AFTER_INSERT 200 r200..r399 stored 400"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "5 Sb_Keyed__c BEFORE_INSERT 50 r400..r449 stored 200"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "6 Sb_Keyed__c AFTER_INSERT 50 r400..r449 stored 250"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.DmlException Insert failed. First exception on row 200; first error: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY, Dml_BatchKeyedTrg: execution of AfterInsert  caused by: Dml_Batch.BatchException: thrown r250  Class.Dml_B | rows 200 200 201 202"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ids 0 stored 0 dml 1 rows 450 queries 1 runs 6"
+    }
+  ],
+  "exception": null
+}

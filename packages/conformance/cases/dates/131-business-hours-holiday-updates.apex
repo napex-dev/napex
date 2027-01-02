@@ -1,6 +1,6 @@
 // A linked Holiday updated in the transaction: whether the calculation follows and what the row reads afterwards.
 String line(Holiday o) {
-    return o.Name + ' date ' + o.ActivityDate + ' allday ' + o.IsAllDay + ' min ' + o.StartTimeInMinutes + ' ' + o.EndTimeInMinutes + ' ' + o.RecurrenceType + ' ' + o.RecurrenceStartDate + ' to ' + o.RecurrenceEndDateOnly + ' every ' + o.RecurrenceInterval + ' mask ' + o.RecurrenceDayOfWeekMask + ' dom ' + o.RecurrenceDayOfMonth + ' ' + o.RecurrenceInstance + ' ' + o.RecurrenceMonthOfYear;
+    return o.Name + ' date ' + o.ActivityDate + ' allday ' + o.IsAllDay + ' min ' + o.StartTimeInMinutes + ' ' + o.EndTimeInMinutes + ' ' + o.RecurrenceType + ' ' + (o.IsRecurrence && !o.IsAllDay ? 'timed' : '' + o.RecurrenceStartDate) + ' to ' + o.RecurrenceEndDateOnly + ' every ' + o.RecurrenceInterval + ' mask ' + o.RecurrenceDayOfWeekMask + ' dom ' + o.RecurrenceDayOfMonth + ' ' + o.RecurrenceInstance + ' ' + o.RecurrenceMonthOfYear;
 }
 Map<String, Id> ids = new Map<String, Id>();
 for (BusinessHours b : [SELECT Id, Name FROM BusinessHours]) ids.put(b.Name, b.Id);

@@ -1,6 +1,6 @@
 // More kinds of recurring holiday: the weeks of a month, week intervals, a weekend, a time of day, starts that are no occurrence and no end date.
 String line(Holiday o) {
-    return o.Name + ' date ' + o.ActivityDate + ' allday ' + o.IsAllDay + ' min ' + o.StartTimeInMinutes + ' ' + o.EndTimeInMinutes + ' ' + o.RecurrenceType + ' ' + o.RecurrenceStartDate + ' to ' + o.RecurrenceEndDateOnly + ' every ' + o.RecurrenceInterval + ' mask ' + o.RecurrenceDayOfWeekMask + ' dom ' + o.RecurrenceDayOfMonth + ' ' + o.RecurrenceInstance + ' ' + o.RecurrenceMonthOfYear;
+    return o.Name + ' date ' + o.ActivityDate + ' allday ' + o.IsAllDay + ' min ' + o.StartTimeInMinutes + ' ' + o.EndTimeInMinutes + ' ' + o.RecurrenceType + ' ' + (o.IsRecurrence && !o.IsAllDay ? 'timed' : '' + o.RecurrenceStartDate) + ' to ' + o.RecurrenceEndDateOnly + ' every ' + o.RecurrenceInterval + ' mask ' + o.RecurrenceDayOfWeekMask + ' dom ' + o.RecurrenceDayOfMonth + ' ' + o.RecurrenceInstance + ' ' + o.RecurrenceMonthOfYear;
 }
 for (Holiday o : [SELECT Name, ActivityDate, IsAllDay, IsRecurrence, StartTimeInMinutes, EndTimeInMinutes, RecurrenceType, RecurrenceStartDate, RecurrenceEndDateOnly, RecurrenceInterval, RecurrenceDayOfWeekMask, RecurrenceDayOfMonth, RecurrenceInstance, RecurrenceMonthOfYear FROM Holiday WHERE Name LIKE 'Sbh %' ORDER BY Name]) System.debug('row ' + line(o));
 Id hours = [SELECT Id FROM BusinessHours WHERE Name = 'Sbh Open'].Id;

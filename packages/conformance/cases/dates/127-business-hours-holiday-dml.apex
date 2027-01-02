@@ -25,7 +25,10 @@ try {
 try {
     delete full;
     show('deleted');
-} catch (Exception e) { System.debug('delete ' + e.getTypeName() + ': ' + e.getMessage().replaceAll('0C0[a-zA-Z0-9]{12,15}', '<holiday>')); }
+} catch (Exception e) { System.debug('delete ' + e.getTypeName() + ': ' + e.getMessage().replaceAll('0C0[a-zA-Z0-9]{12,15}', '<holiday>'));
+    Matcher href = Pattern.compile('href=/([a-zA-Z0-9]+)').matcher(e.getMessage());
+    if (href.find()) System.debug('href id length ' + href.group(1).length() + ' own ' + href.group(1).equals(String.valueOf(full.Id).left(href.group(1).length())));
+}
 Database.rollback(sp);
 show('rolled back');
 try {

@@ -66,6 +66,7 @@ A scratch org allows 15 single emails a day (`sf limits api display`, `SingleEma
 
 `main/` holds the custom objects of the cases, plus what the platform-gap cases (cases/orgsmoke and later) record against:
 
+- `lwc/sbHidden` (not exposed) and `aura/sbAura`, the components an annotation may or may not name (cases/compile/316, 317), beside `lwc/sbProbe`
 - `dw/sbHello.dwl`, the DataWeave script whose `DataWeaveScriptResource` class cases/dataweave and compile/269 and 270 use; the `namespaced` variant has its own, `sbNsHello`, in its variant source (cases/namespaced/006-008)
 - `Sb_Hier__c` (hierarchy) and `Sb_List__c` (list) custom settings, fields `Note__c`, `Count__c`
 - `Sb_Reason__c`, an Apex sharing reason of `Sb_Private__c` (case dml/301)

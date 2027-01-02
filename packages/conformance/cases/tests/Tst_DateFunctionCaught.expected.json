@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "orderUngroupedFiltered",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)",
+      "stackTrace": "Class.Tst_DateFunctionCaught.ask: line 6, column 1\nClass.Tst_DateFunctionCaught.orderUngroupedFiltered: line 14, column 1"
+    },
+    {
+      "name": "orderUngroupedInSystemMode",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)",
+      "stackTrace": "Class.Tst_DateFunctionCaught.ask: line 6, column 1\nClass.Tst_DateFunctionCaught.orderUngroupedInSystemMode: line 19, column 1"
+    },
+    {
+      "name": "selectUngrouped",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Date-aggregate functions can only be selected in grouped queries",
+      "stackTrace": "Class.Tst_DateFunctionCaught.ask: line 6, column 1\nClass.Tst_DateFunctionCaught.selectUngrouped: line 24, column 1"
+    }
+  ]
+}

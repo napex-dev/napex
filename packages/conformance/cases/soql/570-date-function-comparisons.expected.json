@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) != 3 -> nov null today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) < 4 -> mar"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) >= 3 -> mar nov"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) IN (3, 11) -> mar nov"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) NOT IN (3) -> nov null today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = null -> null today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) != null -> mar nov"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) < null -> System.QueryException: invalid operator"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) IN (3, null) -> mar null today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "(NOT CALENDAR_MONTH(Date__c) = 3) -> nov null today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = 13 -> "
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = -1 -> "
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = 3.0 -> System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = 3.5 -> System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = '3' -> System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = true -> System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = 2031-03-15 -> System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) = THIS_MONTH -> System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) LIKE '3' -> System.QueryException: like operator only valid on string field"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) != 2031-03-15 -> nov null today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) > 2031-03-15 -> nov"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) IN (2031-03-15, 2031-11-02) -> mar nov"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) = null -> null"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) = TODAY -> today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) > TODAY -> mar nov"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) = LAST_N_DAYS:3 -> today"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) < NEXT_YEAR -> today"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) = 2031-03-15T03:00:00Z -> System.QueryException: value of filter criterion for expression DAY_ONLY(When__c) must be of type date and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) = 2031 -> System.QueryException: value of filter criterion for expression DAY_ONLY(When__c) must be of type date and should not be enclosed in quotes"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) = '2031-03-15' -> System.QueryException: value of filter criterion for expression DAY_ONLY(When__c) must be of type date and should not be enclosed in quotes"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(convertTimezone(When__c)) = 2031-03-14 -> mar"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "HOUR_IN_DAY(convertTimezone(When__c)) = 20 -> mar"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "toLabel(CALENDAR_MONTH(Date__c)) = 3 -> System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): CALENDAR_MONTH"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Integer -> mar"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Long -> System.QueryException: Invalid bind expression type of Long for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Decimal -> System.QueryException: Invalid bind expression type of Decimal for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Double -> System.QueryException: Invalid bind expression type of Double for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) fraction -> System.QueryException: Invalid bind expression type of Decimal for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) String -> System.QueryException: Invalid bind expression type of String for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Date -> System.QueryException: Invalid bind expression type of Date for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Datetime -> System.QueryException: Invalid bind expression type of Datetime for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Boolean -> System.QueryException: Invalid bind expression type of Boolean for column of type Integer"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) null -> null today"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Integers -> mar nov"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Decimals -> System.QueryException: Invalid bind expression type of Decimal for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Strings -> System.QueryException: Invalid bind expression type of String for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "CALENDAR_MONTH(Date__c) Dates -> System.QueryException: Invalid bind expression type of Date for column of type Integer"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Integer -> System.QueryException: Invalid bind expression type of Integer for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Long -> System.QueryException: Invalid bind expression type of Long for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Decimal -> System.QueryException: Invalid bind expression type of Decimal for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Double -> System.QueryException: Invalid bind expression type of Double for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) fraction -> System.QueryException: Invalid bind expression type of Decimal for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) String -> System.QueryException: Invalid bind expression type of String for column of type Date"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Date -> mar"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Datetime -> System.QueryException: Invalid bind expression type of Datetime for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Boolean -> System.QueryException: Invalid bind expression type of Boolean for column of type Date"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) null -> null"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Integers -> System.QueryException: Invalid bind expression type of Integer for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Decimals -> System.QueryException: Invalid bind expression type of Decimal for column of type Date"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Strings -> System.QueryException: Invalid bind expression type of String for column of type Date"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "DAY_ONLY(When__c) Dates -> mar"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "static date bind 1"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "static integer bind 2"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "static literal 1"
+    }
+  ],
+  "exception": null
+}

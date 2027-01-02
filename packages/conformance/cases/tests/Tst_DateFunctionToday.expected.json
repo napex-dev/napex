@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "kiritimati",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain 0 6 12 18 | plain bind 0 6 12 18 | converted 0 6 12 18 | converted bind -12 -6 0 6 | date literal on the field -12 -6 0 6",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionToday.report: line 18, column 1\nClass.Tst_DateFunctionToday.kiritimati: line 36, column 1"
+    },
+    {
+      "name": "pagoPago",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: plain 0 6 12 18 | plain bind 0 6 12 18 | converted 0 6 12 18 | converted bind 12 18 24 30 | date literal on the field 12 18 24 30",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionToday.report: line 18, column 1\nClass.Tst_DateFunctionToday.pagoPago: line 41, column 1"
+    }
+  ]
+}

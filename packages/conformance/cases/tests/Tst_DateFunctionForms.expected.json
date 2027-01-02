@@ -1,0 +1,385 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "aliasInGroupBy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: No such column 'm' on entity 'Sb_Hist__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.aliasInGroupBy: line 234, column 1"
+    },
+    {
+      "name": "aliasInHaving",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: No such column 'm' on entity 'Sb_Hist__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.aliasInHaving: line 244, column 1"
+    },
+    {
+      "name": "aliasInOrderBy",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: No such column 'm' on entity 'Sb_Hist__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.aliasInOrderBy: line 239, column 1"
+    },
+    {
+      "name": "aliasInWhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: No such column 'm' on entity 'Sb_Hist__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.aliasInWhere: line 229, column 1"
+    },
+    {
+      "name": "bareConvertInWhere",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Invalid aggregate function: convertTimezone",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.bareConvertInWhere: line 199, column 1"
+    },
+    {
+      "name": "bareConvertSelected",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: Invalid aggregate function: convertTimezone",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.bareConvertSelected: line 194, column 1"
+    },
+    {
+      "name": "calendarMonthOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "calendarMonthOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (CALENDAR_MONTH): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.calendarMonthOfNumber: line 19, column 1"
+    },
+    {
+      "name": "calendarQuarterOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "calendarQuarterOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (CALENDAR_QUARTER): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.calendarQuarterOfNumber: line 29, column 1"
+    },
+    {
+      "name": "calendarYearOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "calendarYearOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (CALENDAR_YEAR): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.calendarYearOfNumber: line 39, column 1"
+    },
+    {
+      "name": "convertedDate",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only datetime fields can use timezone conversion",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.convertedDate: line 174, column 1"
+    },
+    {
+      "name": "convertedDateInWhere",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "convertedNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (CALENDAR_MONTH): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.convertedNumber: line 184, column 1"
+    },
+    {
+      "name": "convertOutside",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Invalid aggregate function: convertTimezone",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.convertOutside: line 209, column 1"
+    },
+    {
+      "name": "countDistinctOfFunction",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): CALENDAR_MONTH",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.countDistinctOfFunction: line 219, column 1"
+    },
+    {
+      "name": "dayInMonthOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "dayInMonthOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (DAY_IN_MONTH): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.dayInMonthOfNumber: line 49, column 1"
+    },
+    {
+      "name": "dayInWeekOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "dayInWeekOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (DAY_IN_WEEK): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.dayInWeekOfNumber: line 59, column 1"
+    },
+    {
+      "name": "dayInYearOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "dayInYearOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (DAY_IN_YEAR): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.dayInYearOfNumber: line 69, column 1"
+    },
+    {
+      "name": "dayOnlyGroupedByDatetimeField",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: field 'When__c' can not be grouped in a query call",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.dayOnlyGroupedByDatetimeField: line 294, column 1"
+    },
+    {
+      "name": "dayOnlyOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "dayOnlyOfDateInWhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: only datetime fields support: DAY_ONLY",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.dayOnlyOfDateInWhere: line 169, column 1"
+    },
+    {
+      "name": "dayOnlyOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (DAY_ONLY): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.dayOnlyOfNumber: line 79, column 1"
+    },
+    {
+      "name": "fiscalMonthOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "fiscalMonthOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (FISCAL_MONTH): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.fiscalMonthOfNumber: line 89, column 1"
+    },
+    {
+      "name": "fiscalQuarterOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "fiscalQuarterOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (FISCAL_QUARTER): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.fiscalQuarterOfNumber: line 99, column 1"
+    },
+    {
+      "name": "fiscalYearOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "fiscalYearOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (FISCAL_YEAR): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.fiscalYearOfNumber: line 109, column 1"
+    },
+    {
+      "name": "formatOfFunction",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "groupedByDatetimeField",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: field 'When__c' can not be grouped in a query call",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.groupedByDatetimeField: line 289, column 1"
+    },
+    {
+      "name": "groupTwice",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: duplicate grouping expression: CALENDAR_MONTH(Date__c)",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.groupTwice: line 274, column 1"
+    },
+    {
+      "name": "havingConvertedNotGrouped",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: HAVING expression must be grouped or aggregated",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.havingConvertedNotGrouped: line 264, column 1"
+    },
+    {
+      "name": "havingDateLiteral",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.havingDateLiteral: line 279, column 1"
+    },
+    {
+      "name": "havingFieldGrouped",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "havingString",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: value of filter criterion for expression CALENDAR_MONTH(Date__c) must be of type integer and should not be enclosed in quotes",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.havingString: line 284, column 1"
+    },
+    {
+      "name": "hourInDayOfDate",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only time or datetime fields can use date aggregate function (HOUR_IN_DAY): Date__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.hourInDayOfDate: line 114, column 1"
+    },
+    {
+      "name": "hourInDayOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only time or datetime fields can use date aggregate function (HOUR_IN_DAY): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.hourInDayOfNumber: line 119, column 1"
+    },
+    {
+      "name": "hourOfDateInWhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: only datetime and time fields support: HOUR_IN_DAY",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.hourOfDateInWhere: line 164, column 1"
+    },
+    {
+      "name": "idInWhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: field Id does not support date function CALENDAR_MONTH",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.idInWhere: line 159, column 1"
+    },
+    {
+      "name": "maxOfFunction",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): CALENDAR_MONTH",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.maxOfFunction: line 214, column 1"
+    },
+    {
+      "name": "nestedFunctions",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): DAY_ONLY",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.nestedFunctions: line 204, column 1"
+    },
+    {
+      "name": "numberInWhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: field Amount__c does not support date function CALENDAR_MONTH",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.numberInWhere: line 149, column 1"
+    },
+    {
+      "name": "numberSelected",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: field Amount__c does not support date function CALENDAR_MONTH",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.numberSelected: line 144, column 1"
+    },
+    {
+      "name": "orderConvertedNotGrouped",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Ordered field must be grouped: CALENDAR_MONTH(convertTimezone(When__c))",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.orderConvertedNotGrouped: line 269, column 1"
+    },
+    {
+      "name": "orderUngrouped",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.orderUngrouped: line 324, column 1"
+    },
+    {
+      "name": "parentInWhere",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "selectConvertedGroupedPlain",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Field must be grouped: CALENDAR_MONTH(convertTimezone(When__c))",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.selectConvertedGroupedPlain: line 249, column 1"
+    },
+    {
+      "name": "selectPlainGroupedConverted",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Field must be grouped: CALENDAR_MONTH(When__c)",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.selectPlainGroupedConverted: line 254, column 1"
+    },
+    {
+      "name": "semiJoin",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "stringInWhere",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: field Name does not support date function CALENDAR_MONTH",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.stringInWhere: line 154, column 1"
+    },
+    {
+      "name": "subquerySelected",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: only root queries support aggregate expressions",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.subquerySelected: line 299, column 1"
+    },
+    {
+      "name": "subqueryWhere",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "subqueryWhereAndOrder",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(CloseDate)",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.subqueryWhereAndOrder: line 304, column 1"
+    },
+    {
+      "name": "unknownField",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: caught System.QueryException: No such column 'Nope__c' on entity 'Sb_Hist__c'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionForms.ask: line 8, column 1\nClass.Tst_DateFunctionForms.unknownField: line 189, column 1"
+    },
+    {
+      "name": "weekInMonthOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "weekInMonthOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (WEEK_IN_MONTH): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.weekInMonthOfNumber: line 129, column 1"
+    },
+    {
+      "name": "weekInYearOfDate",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "weekInYearOfNumber",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (WEEK_IN_YEAR): Amount__c",
+      "stackTrace": "Class.Tst_DateFunctionForms.ask: line 6, column 1\nClass.Tst_DateFunctionForms.weekInYearOfNumber: line 139, column 1"
+    }
+  ]
+}

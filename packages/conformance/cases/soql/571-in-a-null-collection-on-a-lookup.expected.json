@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "lookup null List in brackets System.NullPointerException: Attempt to de-reference a null object query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "lookup null List not in brackets System.NullPointerException: Attempt to de-reference a null object query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "lookup null Set in brackets {234} query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "lookup null Set not in brackets {1} query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "lookup empty List in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "lookup empty List not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "lookup empty Set in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "lookup empty Set not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "lookup {null} List in brackets {234} query {234} withBinds {234}"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "lookup {null} List not in brackets {1} query {1} withBinds {1}"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "lookup {null} Set in brackets {234} query {234} withBinds {234}"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "lookup {null} Set not in brackets {1} query {1} withBinds {1}"
+    }
+  ],
+  "exception": null
+}

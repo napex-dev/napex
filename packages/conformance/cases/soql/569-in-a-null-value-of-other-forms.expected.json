@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "method in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "method not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "null List = brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "null List = query {3}"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "null List != brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "null List != query {124}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "null Set = brackets {3}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "null Set = query {3}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "null Set != brackets {124}"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "null Set != query {124}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "null Ids = brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "null Ids = query {234}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "null Ids != brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "null Ids != query {1}"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "null String in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "null String not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "null Id in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "null Id not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "withBinds null String in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "withBinds null String not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "withBinds null = {3}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "withBinds null != {124}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "written Site IN (null) {3}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "written Site NOT IN (null) {124}"
+    }
+  ],
+  "exception": null
+}

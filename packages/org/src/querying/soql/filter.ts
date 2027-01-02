@@ -1,6 +1,6 @@
-// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 533-539, 562, 565).
+// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases metadata/029, soql/003, 018, 023, 215, 533-539, 562, 565, 567-572).
 
-import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { NotImplementedError, dateFunctionOf, findRelationship, isCustomMetadata, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import type { StoredRecord } from '../../records/index.ts';
 import { compare, idBound, idOrderKey } from '../ordering/order.ts';
@@ -173,8 +173,20 @@ function matches(filter: Filter, r: StoredRecord, c: QueryCondition): boolean {
     return negation ? matches(filter, r, negation) : !matches(filter, r, c.item);
   }
   if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => matches(filter, r, x)) : c.items.some((x) => matches(filter, r, x));
-  return holds(at, d, c, filteredValue(at, d, r, c, allRows));
+  const value = filteredValue(at, d, r, c, allRows);
+  return isCheckbox(at, d, c) ? checkboxHolds(at, d, c, value) : holds(at, d, c, value);
 }
+
+const isCheckbox = (at: Asking, d: SObjectDescribe, c: Comparison): boolean => !c.fn && !c.toLabel && fieldAt(at, d, c.path)?.type === 'boolean';
+
+function checkboxHolds(at: Asking, d: SObjectDescribe, c: Comparison, v: Value): boolean {
+  const againstNull = Array.isArray(c.value) ? c.value.includes(null) : c.value === null;
+  if (isCustomMetadata(d) && againstNull) throw new NotImplementedError('a checkbox of a custom metadata type compared with null', at.loc);
+  if (isCustomMetadata(d)) return holds(at, d, c, v);
+  return test(at, { ...c, value: Array.isArray(c.value) ? c.value.map(checked) : checked(c.value) }, checked(v));
+}
+
+const checked = <T>(v: T): NonNullable<T> | Value => v ?? { t: 'Boolean', v: false };
 
 function filteredValue(at: Asking, d: SObjectDescribe, r: StoredRecord, c: Comparison, allRows: boolean | undefined): Value {
   const raw = valueAt(at, d, r, comparedPath(c), allRows, 'filtering on');

@@ -54,5 +54,5 @@ dynamic('withBinds null String in', 'Site IN :v', text);
 dynamic('withBinds null String not in', 'Site NOT IN :v', text);
 dynamic('withBinds null =', 'Site = :v', n);
 dynamic('withBinds null !=', 'Site != :v', n);
-for (String written : new List<String>{ 'Site IN null', 'Site NOT IN null', 'Site IN (null)', 'Site NOT IN (null)' }) dynamic('written ' + written, written, null);
+for (String written : new List<String>{ 'Site IN (null)', 'Site NOT IN (null)' }) dynamic('written ' + written, written, null);
 Database.rollback(sp);

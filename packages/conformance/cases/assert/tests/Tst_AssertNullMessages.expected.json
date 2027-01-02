@@ -1,0 +1,307 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "areEqualFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areEqualFailsLiteral: line 18, column 1"
+    },
+    {
+      "name": "areEqualFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areEqualFailsVariable: line 19, column 1"
+    },
+    {
+      "name": "areEqualHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areEqualHoldsLiteral: line 16, column 1"
+    },
+    {
+      "name": "areEqualHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areEqualHoldsVariable: line 17, column 1"
+    },
+    {
+      "name": "areEqualIncompatible",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areEqualIncompatible: line 52, column 1"
+    },
+    {
+      "name": "areNotEqualFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areNotEqualFailsLiteral: line 22, column 1"
+    },
+    {
+      "name": "areNotEqualFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areNotEqualFailsVariable: line 23, column 1"
+    },
+    {
+      "name": "areNotEqualHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areNotEqualHoldsLiteral: line 20, column 1"
+    },
+    {
+      "name": "areNotEqualHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areNotEqualHoldsVariable: line 21, column 1"
+    },
+    {
+      "name": "areNotEqualIncompatible",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.areNotEqualIncompatible: line 53, column 1"
+    },
+    {
+      "name": "assertEqualsFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertEqualsFailsLiteral: line 10, column 1"
+    },
+    {
+      "name": "assertEqualsFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertEqualsFailsVariable: line 11, column 1"
+    },
+    {
+      "name": "assertEqualsHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertEqualsHoldsLiteral: line 8, column 1"
+    },
+    {
+      "name": "assertEqualsHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertEqualsHoldsVariable: line 9, column 1"
+    },
+    {
+      "name": "assertEqualsIncompatible",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertEqualsIncompatible: line 50, column 1"
+    },
+    {
+      "name": "assertNotEqualsFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertNotEqualsFailsLiteral: line 14, column 1"
+    },
+    {
+      "name": "assertNotEqualsFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertNotEqualsFailsVariable: line 15, column 1"
+    },
+    {
+      "name": "assertNotEqualsHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertNotEqualsHoldsLiteral: line 12, column 1"
+    },
+    {
+      "name": "assertNotEqualsHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertNotEqualsHoldsVariable: line 13, column 1"
+    },
+    {
+      "name": "assertNotEqualsIncompatible",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Argument 3 cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertNotEqualsIncompatible: line 51, column 1"
+    },
+    {
+      "name": "assertTrueFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertTrueFailsLiteral: line 6, column 1"
+    },
+    {
+      "name": "assertTrueFailsVariable",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed",
+      "stackTrace": "Class.Tst_AssertNullMessages.assertTrueFailsVariable: line 7, column 1"
+    },
+    {
+      "name": "assertTrueHoldsLiteral",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "assertTrueHoldsVariable",
+      "outcome": "Pass",
+      "message": "",
+      "stackTrace": ""
+    },
+    {
+      "name": "failFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.failFailsLiteral: line 40, column 1"
+    },
+    {
+      "name": "failFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.failFailsVariable: line 41, column 1"
+    },
+    {
+      "name": "isFalseFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isFalseFailsLiteral: line 30, column 1"
+    },
+    {
+      "name": "isFalseFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isFalseFailsVariable: line 31, column 1"
+    },
+    {
+      "name": "isFalseHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isFalseHoldsLiteral: line 28, column 1"
+    },
+    {
+      "name": "isFalseHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isFalseHoldsVariable: line 29, column 1"
+    },
+    {
+      "name": "isInstanceOfTypeFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725944 (-1670164485) (-1670164485)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isInstanceOfTypeFailsLiteral: line 44, column 1"
+    },
+    {
+      "name": "isInstanceOfTypeFailsVariable",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725945 (-1670164485) (-1670164485)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isInstanceOfTypeFailsVariable: line 45, column 1"
+    },
+    {
+      "name": "isInstanceOfTypeHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725946 (-1670164485) (-1670164485)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isInstanceOfTypeHoldsLiteral: line 42, column 1"
+    },
+    {
+      "name": "isInstanceOfTypeHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725947 (-1670164485) (-1670164485)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isInstanceOfTypeHoldsVariable: line 43, column 1"
+    },
+    {
+      "name": "isNotInstanceOfTypeFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725948 (-773924253) (-773924253)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotInstanceOfTypeFailsLiteral: line 48, column 1"
+    },
+    {
+      "name": "isNotInstanceOfTypeFailsVariable",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725949 (-773924253) (-773924253)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotInstanceOfTypeFailsVariable: line 49, column 1"
+    },
+    {
+      "name": "isNotInstanceOfTypeHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725950 (-773924253) (-773924253)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotInstanceOfTypeHoldsLiteral: line 46, column 1"
+    },
+    {
+      "name": "isNotInstanceOfTypeHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Salesforce System Error: 1495797591-725951 (-773924253) (-773924253)",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotInstanceOfTypeHoldsVariable: line 47, column 1"
+    },
+    {
+      "name": "isNotNullFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotNullFailsLiteral: line 38, column 1"
+    },
+    {
+      "name": "isNotNullFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotNullFailsVariable: line 39, column 1"
+    },
+    {
+      "name": "isNotNullHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotNullHoldsLiteral: line 36, column 1"
+    },
+    {
+      "name": "isNotNullHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNotNullHoldsVariable: line 37, column 1"
+    },
+    {
+      "name": "isNullFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNullFailsLiteral: line 34, column 1"
+    },
+    {
+      "name": "isNullFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNullFailsVariable: line 35, column 1"
+    },
+    {
+      "name": "isNullHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNullHoldsLiteral: line 32, column 1"
+    },
+    {
+      "name": "isNullHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isNullHoldsVariable: line 33, column 1"
+    },
+    {
+      "name": "isTrueFailsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isTrueFailsLiteral: line 26, column 1"
+    },
+    {
+      "name": "isTrueFailsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isTrueFailsVariable: line 27, column 1"
+    },
+    {
+      "name": "isTrueHoldsLiteral",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isTrueHoldsLiteral: line 24, column 1"
+    },
+    {
+      "name": "isTrueHoldsVariable",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Message parameter cannot be null",
+      "stackTrace": "Class.Tst_AssertNullMessages.isTrueHoldsVariable: line 25, column 1"
+    }
+  ]
+}

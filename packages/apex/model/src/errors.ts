@@ -20,6 +20,8 @@ export class ApexException extends Error {
 
   uncatchable = false;
 
+  caughtInQueryLoop?: boolean;
+
   data?: unknown;
 
   systemCode?: boolean;

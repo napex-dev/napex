@@ -1,6 +1,6 @@
 // Semi-joins: `IN (SELECT ...)` becomes the values the subquery reads, once the outer query is admitted, in the access mode the outer query runs in; the subquery counts as no query of its own (case tests/Tst_QueryModesAndViews).
 
-import { ApexException, NotImplementedError, sobjectOf, type ApexObject, type Query, type QueryCondition, type QuerySelect, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, dateFunctionOf, sobjectOf, type ApexObject, type Query, type QueryCondition, type QuerySelect, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import { isIdField } from './ids.ts';
 import { fieldAt } from './paths.ts';
@@ -20,7 +20,7 @@ function joined(at: Asking, c: QueryCondition, read: Read): QueryCondition {
 
 function valuesOf(at: Asking, sub: Query, read: Read): Value[] {
   const [only] = sub.select;
-  if (sub.select.length !== 1 || only?.kind !== 'field' || only.path.length !== 1) throw new NotImplementedError('a semi-join subquery that does not select one field of its own object', at.loc);
+  if (sub.select.length !== 1 || only?.kind !== 'field' || only.path.length !== 1 || dateFunctionOf(only.path)) throw new NotImplementedError('a semi-join subquery that does not select one field of its own object', at.loc);
   const field = at.sobject(sub.from) && fieldAt(at, at.sobject(sub.from)!, only.path);
   if (field && !isIdField(field)) throw new ApexException('System.QueryException', `semi join sub selects can only query id fields, cannot use: '${field.name}'`);
   const key = only.path[0]!.toLowerCase();

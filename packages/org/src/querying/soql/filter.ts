@@ -4,6 +4,7 @@ import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType
 import type { Asking } from '../querier.ts';
 import type { StoredRecord } from '../../records/index.ts';
 import { compare, idBound, idOrderKey } from '../ordering/order.ts';
+import { comparedPath } from './date-function.ts';
 import { lastNDays, periodLiteral } from './date-literals.ts';
 import { idMatch, isIdCompare, isIdField } from './ids.ts';
 import { labelOf } from './label.ts';
@@ -176,7 +177,7 @@ function matches(filter: Filter, r: StoredRecord, c: QueryCondition): boolean {
 }
 
 function filteredValue(at: Asking, d: SObjectDescribe, r: StoredRecord, c: Comparison, allRows: boolean | undefined): Value {
-  const raw = valueAt(at, d, r, c.path, allRows, 'filtering on');
+  const raw = valueAt(at, d, r, comparedPath(c), allRows, 'filtering on');
   return c.toLabel ? labelOf(fieldAt(at, d, c.path), raw) : raw;
 }
 

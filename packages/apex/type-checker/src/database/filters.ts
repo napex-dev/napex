@@ -110,11 +110,11 @@ function literalFits(column: ColumnClass, value: A.SoqlValue): boolean {
 
 const isTime = (value: A.SoqlValue): boolean => value.kind === 'unsupported' && /\d\d:\d\d/.test(value.feature);
 
-function literalProblem(f: FieldDescribe, column: ColumnClass, value: A.SoqlValue): string | undefined {
+function literalProblem(subject: string, column: ColumnClass, value: A.SoqlValue): string | undefined {
   if (!(value.kind === 'literal' || DATES.has(value.kind) || isTime(value))) return undefined;
   if (!literalFits(column, value)) {
     const wanted = LITERAL_TYPES[column];
-    return wanted ? `value of filter criterion for field '${f.name}' must be of type ${wanted} and should not be enclosed in quotes` : `value of filter criterion for field '${f.name}' must be of type string and should be enclosed in quotes`;
+    return wanted ? `value of filter criterion for ${subject} must be of type ${wanted} and should not be enclosed in quotes` : `value of filter criterion for ${subject} must be of type string and should be enclosed in quotes`;
   }
   if (column !== 'id' || value.kind !== 'literal' || value.literal.type !== 'String') return undefined;
   const written = String(value.literal.value);
@@ -142,7 +142,7 @@ function boundProblem(ck: Checker, column: Column, wanted: ColumnClass, expr: A.
   return `Invalid bind expression type of ${boundName(ck, t)} for column of type ${name}`;
 }
 
-export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c: Extract<A.SoqlCondition, { kind: 'compare' }>): Problem | undefined {
+export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c: Extract<A.SoqlCondition, { kind: 'compare' }>, subject = `field '${column.field.name}'`): Problem | undefined {
   const several = c.op === 'in' || c.op === 'not in';
   const picks = isPicklistOperator(c.op);
   if (c.value.kind === 'bind') {
@@ -158,7 +158,7 @@ export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c
       if (message) return { message };
       continue;
     }
-    const message = picks && item.kind === 'literal' && item.literal.type === 'Null' ? 'invalid operator' : literalProblem(column.field, wanted, item);
+    const message = picks && item.kind === 'literal' && item.literal.type === 'Null' ? 'invalid operator' : literalProblem(subject, wanted, item);
     if (message) return { message, col: c.col };
   }
   return undefined;
@@ -171,6 +171,15 @@ export function filterProblem(ck: Checker, column: Column, c: Extract<A.SoqlCond
   if (wanted === 'unfilterable') return { message: `field '${column.field.name}' can not be filtered in a query call`, col: c.col };
   const operator = operatorProblem(c, wanted);
   return operator ? { message: operator, col: c.col } : valueProblem(ck, column, wanted, c);
+}
+
+export function dateCallProblem(ck: Checker, d: Column['object'], c: Extract<A.SoqlCondition, { kind: 'compare' }>): Problem | undefined {
+  const call = dateFunctionOf(c.path);
+  const column = call && columnOf(ck, d, call.path);
+  if (!column) return undefined;
+  const wanted = call.fn === 'day_only' ? 'date' : 'integer';
+  const operator = operatorProblem(c, wanted);
+  return operator ? { message: operator, col: c.col } : valueProblem(ck, column, wanted, c, `expression ${c.path[0]}`);
 }
 
 export function conditionColumn(ck: Checker, d: Column['object'], path: string[]): Column | undefined {

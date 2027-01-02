@@ -26,7 +26,7 @@ describe('SOQL in the parser', () => {
     expect(soqlOf('SELECT Id FROM Account GROUP BY ROLLUP(Id)').query.grouping).toBe('rollup');
     expect(soqlOf('SELECT Id FROM Account FOR VIEW').query.unsupported).toBe('FOR VIEW, FOR REFERENCE or FOR UPDATE');
     expect(soqlOf('SELECT Id FROM Account FOR UPDATE').query.unsupported).toBeUndefined();
-    expect(soqlOf('SELECT CALENDAR_MONTH(CreatedDate) FROM Account').query.unsupported).toBe("'CALENDAR_MONTH(CreatedDate)' in SELECT");
+    expect(soqlOf('SELECT convertCurrency(AnnualRevenue) FROM Account').query.unsupported).toBe("'convertCurrency(AnnualRevenue)' in SELECT");
     expect(soqlOf('SELECT MAX(Name) FROM Account').query.unsupported).toBeUndefined();
   });
 });

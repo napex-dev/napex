@@ -347,7 +347,6 @@ export interface SoqlQuery {
   offset?: SoqlValue;
   groupBy?: string[][];
   groupByCols?: number[];
-  dateCalls?: SoqlDateCall[];
   allFields?: true;
   forUpdate?: true;
   grouping?: 'rollup' | 'cube';
@@ -361,14 +360,6 @@ export interface SoqlQuery {
   aliases?: string[];
   joins?: { written: string; path: string[] }[];
   refused?: string;
-}
-
-export interface SoqlDateCall {
-  fn: string;
-  path: string[];
-  col: number;
-  clause: 'select' | 'group' | 'where';
-  value?: SoqlValue;
 }
 
 export type SoqlSelect =

@@ -68,7 +68,7 @@ export function soql(ck: Checker, e: QueryText, q: A.SoqlQuery, ctx: Ctx, child 
   if (refused) return reportQuery(ck, e, refused);
   for (const s of q.select) if (s.kind === 'children') childQuery(ck, e, s.query, ctx, d);
   if (!d || d.partial) return;
-  const problem = queryRuleProblem(ck, q, d);
+  const problem = queryRuleProblem(ck, q, d, child);
   for (const refusal of problem ? [problem] : lockRefusals(q, d)) reportQuery(ck, e, refusal);
 }
 

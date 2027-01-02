@@ -33,5 +33,6 @@ export function unsupportedOrder(): ApexException {
 export function uncatchable(message: string): ApexException {
   const e = new ApexException('System.UnexpectedException', message);
   e.uncatchable = true;
+  e.caughtInQueryLoop = true;
   return e;
 }

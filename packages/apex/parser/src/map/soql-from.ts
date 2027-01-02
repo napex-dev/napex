@@ -1,6 +1,7 @@
 // Mapper: soql-from — the FROM clause: its object, the aliases it gives the object and parent paths, and the field paths written with them (cases soql/236-242).
 
 import type { FromNameListContext } from '@apexdevtools/apex-parser';
+import { overField } from '@napex/apex-model';
 import type * as A from '../ast.ts';
 
 const RESERVED = new Set(['and', 'asc', 'desc', 'excludes', 'first', 'from', 'group', 'having', 'in', 'includes', 'last', 'like', 'limit', 'not', 'null', 'nulls', 'or', 'select', 'where', 'with']);
@@ -46,13 +47,8 @@ export function mapSoqlFrom(list: FromNameListContext): FromClause {
   return clause;
 }
 
-const DATE_FUNCTION = /^(\w+)\((.+)\)$/;
-
 function eachPath(q: A.SoqlQuery, change: (path: string[]) => string[]): void {
-  const one = (path: string[]): string[] => {
-    const fn = path.length === 1 ? DATE_FUNCTION.exec(path[0]!) : null;
-    return fn ? [`${fn[1]}(${change(fn[2]!.split('.')).join('.')})`] : change(path);
-  };
+  const one = (path: string[]): string[] => overField(path, change);
   const condition = (c: A.SoqlCondition | undefined): void => {
     if (!c) return;
     if (c.kind === 'compare') c.path = one(c.path);

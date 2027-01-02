@@ -4,7 +4,7 @@ import type { CodeFrame } from '../program/scope.ts';
 import type { Run, Probe } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
 import { ApexSyntaxError, INVALID_ESCAPE, parseSoql } from '@napex/apex-parser';
-import { ApexException, NotImplementedError, nowMs, nullPointer, type Query, type QueryCondition, type QuerySelect, type SourceLoc, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, dateFunctionOf, nowMs, nullPointer, uncatchableException, type Query, type QueryCondition, type QuerySelect, type SourceLoc, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { literal } from '../operators/literals.ts';
 import { callMethod } from '../calls/calls.ts';
@@ -46,6 +46,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     if (!dynamic) throw new NotImplementedError('inline SOQL with an aggregate function in WHERE', loc);
     const e = new ApexException('System.UnexpectedException', 'WHERE expressions cannot use an aggregate operator, use a HAVING clause instead');
     e.uncatchable = true;
+    e.caughtInQueryLoop = true;
     throw e;
   }
   if (q.invalidAggregate && dynamic) throw new ApexException('System.QueryException', `Invalid aggregate function: ${q.invalidAggregate}`);
@@ -56,6 +57,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
   if (q.accessMode === 'system' && dynamic && !owner && q.from.toLowerCase() !== 'entitydefinition') {
     throw new ApexException('System.SecurityException', 'Cannot use SYSTEM_MODE access level in anonymous execution of Apex.');
   }
+  if (!dynamic && q.select.some((s) => s.kind === 'children' && s.query.select.some((x) => x.kind === 'field' && dateFunctionOf(x.path)))) throw new NotImplementedError('inline SOQL with a date function selected in a subquery', loc);
   const count = (v: A.SoqlValue | undefined): number | undefined => {
     if (!v) return undefined;
     const n = soqlValue(v, binds, loc);
@@ -81,7 +83,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
       : c.value.kind === 'period'
         ? { t: 'Period' as const, name: c.value.name, unit: c.value.unit, from: c.value.from, to: c.value.to, now: now ??= nowMs() }
         : c.op === 'in' || c.op === 'not in' ? soqlList(rt, c.value, binds, loc) : soqlValue(c.value, binds, loc);
-    const literal = c.value.kind === 'literal' || (c.value.kind === 'list' && c.value.items.every((x) => x.kind === 'literal'));
+    const literal = c.value.kind === 'literal' || (c.value.kind === 'list' && c.value.items.every((x) => x.kind !== 'bind'));
     return { kind: 'compare', path: c.path, op: c.op, value, ...(semiJoin ? { semiJoin } : {}), ...(c.fn ? { fn: c.fn } : {}), ...(c.toLabel ? { toLabel: true as const } : {}), ...(literal ? { literal: true as const } : {}), ...(c.value.kind === 'date' || c.value.kind === 'datetime' ? { temporalLiteral: c.value.kind } : {}) };
   };
   return {
@@ -206,6 +208,9 @@ function dynamicSoql(rt: Run, text: string, loc: SourceLoc, map: Map<string, Val
     const misplaced = err.errors.map((x) => /^unexpected text after the query: (WITH|WHERE)\b/i.exec(x.message)?.[1]).find((x) => x);
     if (misplaced) throw new ApexException('System.QueryException', `unexpected token: '${misplaced.toUpperCase()}'`);
     if (err.errors.some((x) => x.message === INVALID_ESCAPE)) throw new ApexException('System.QueryException', INVALID_ESCAPE);
+    const call = err.errors.find((x) => x.nestedIn);
+    if (call?.nestedIn === 'select') throw new ApexException('System.QueryException', call.message);
+    if (call) throw Object.assign(uncatchableException('System.UnexpectedException', call.message), { caughtInQueryLoop: true });
     const message = syntaxMessage(text);
     if (message !== undefined) throw new ApexException('System.QueryException', message);
     throw new NotImplementedError(`SOQL string the parser rejects: ${text}`, loc);

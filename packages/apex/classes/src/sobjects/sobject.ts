@@ -20,14 +20,17 @@ import {
   sobjectTypeValue,
   typedByField,
   string,
+  temporalOf,
   type ApexObject,
   type NativeContext,
   type SObjectState,
   type Value,
 } from '@napex/apex-model';
-import { readOnlyMap } from '@napex/apex-values';
+import { javaText, readOnlyMap } from '@napex/apex-values';
 import { childRecords } from './sobject-children.ts';
 import { addExceptionError, addRecordError, errorField, errorFieldNamed, getErrors, getParentRecord, hasErrors, putParentRecord } from './sobject-errors.ts';
+
+const shownIn = (ctx: NativeContext, row: SObjectState, v: Value): string => (row.describe.name === 'AggregateResult' && temporalOf(v)?.kind === 'Date' ? javaText(v)! : ctx.toString(v));
 
 function state(self: Value): SObjectState {
   const s = self?.t === 'Ref' ? sobjectOf(self.v) : undefined;
@@ -167,7 +170,7 @@ export const sobjectClasses = defineNativeClasses({
           returns: 'String',
           impl: (ctx: NativeContext, self: Value) => {
             const s = state(self);
-            return string(`${s.describe.name}:{${orderedFields(s).map((f) => `${f.name}=${ctx.toString(f.value)}`).join(', ')}}`);
+            return string(`${s.describe.name}:{${orderedFields(s).map((f) => `${f.name}=${shownIn(ctx, s, f.value)}`).join(', ')}}`);
           },
         },
         equals: {

@@ -52,7 +52,7 @@ export function paths(c: QueryCondition | undefined): string[][] {
 export function valueAt(at: Asking, d: SObjectDescribe, r: StoredRecord | undefined, path: readonly string[], allRows: boolean | undefined, use?: 'filtering on' | 'grouping by'): Value {
   if (!r) return null;
   const date = dateFunctionOf(path);
-  if (date) return dateFunctionValue(at, date.fn, valueAt(at, d, r, date.path, allRows, use));
+  if (date) return dateFunctionValue(at, date, valueAt(at, d, r, date.path, allRows, use));
   const [head, ...rest] = path;
   if (!rest.length) {
     const f = findField(d, head!);

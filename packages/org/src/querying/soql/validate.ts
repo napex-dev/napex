@@ -3,8 +3,9 @@ import { ApexException, NotImplementedError, dateFunctionOf, findChildRelationsh
 import type { Asking } from '../querier.ts';
 import { filterableType, groupableType, sortableType } from '../../records/index.ts';
 import { namedInFrom } from '../views/computed-views.ts';
-import { checkDateFunctionField } from './date-function.ts';
+import { checkDateCall, checkDateConditions, checkDateGrouping, checkSortedOrHeldCall } from './date-function.ts';
 import { noColumn, noRelation, notSupported, refusal, uncatchable, unsupportedOrder } from './errors.ts';
+import { isAggregate } from './group.ts';
 import { Refusals } from './inaccessible-fields.ts';
 import { checkWhereIds } from './ids.ts';
 import { checkDuplicateFields, checkLabelTargets } from './label.ts';
@@ -44,13 +45,13 @@ function unreadable(at: Asking, d: SObjectDescribe, q: Query, found: Refusals): 
 function validate(at: Asking, d: SObjectDescribe, q: Query, found: Refusals): void {
   checkRelationshipNames(at, d, q);
   checkDuplicateFields(q, (path) => fieldAt(at, d, path)?.name);
-  const check = (from: SObjectDescribe, path: readonly string[], clause?: Clause, missing = noColumn, refused = noColumn) => {
+  const check = (from: SObjectDescribe, path: readonly string[], clause?: Clause, missing = noColumn, refused = noColumn, checkCall = checkDateCall) => {
     const date = dateFunctionOf(path);
     if (date) {
       const before = found.first;
       check(from, date.path);
       if (found.first !== before) found.unrecorded = true;
-      else checkDateFunctionField(at, date.fn, fieldAt(at, from, date.path));
+      else checkCall(at, date, fieldAt(at, from, date.path));
       return;
     }
     let on = from;
@@ -92,13 +93,20 @@ function validate(at: Asking, d: SObjectDescribe, q: Query, found: Refusals): vo
     }
     if (s.kind === 'children') validateChildren(at, d, s.query, found);
   }
+  if (!found.first && !isAggregate(q) && q.select.some((s) => s.kind === 'field' && dateFunctionOf(s.path))) throw uncatchable('Date-aggregate functions can only be selected in grouped queries');
   for (const p of paths(q.where)) check(d, p, 'filter');
+  if (q.where && !found.first) checkDateConditions(at, q.where, 'where');
   if (q.where && !found.first) checkPicklistFilters(q.where, (path) => columnFieldAt(at, d, path), at.loc);
   if (q.where && !found.first) checkWhereIds(at, q.where, (path) => fieldAt(at, d, path));
-  for (const o of q.orderBy) check(d, o.path, o.fn ? undefined : 'sort');
+  for (const o of q.orderBy) {
+    check(d, o.path, o.fn ? undefined : 'sort', noColumn, noColumn, () => {
+      if (!isAggregate(q)) throw uncatchable(`Ordered field cannot be aggregated in a query that is not grouped: ${o.path.join('.')}`);
+    });
+  }
   if (!found.first && isCustomMetadata(d) && q.orderBy.some((o) => o.path.length > 1)) throw unsupportedOrder();
-  for (const g of q.groupBy ?? []) check(d, g, 'group');
-  for (const p of paths(q.having)) check(d, p);
+  for (const g of q.groupBy ?? []) check(d, g, 'group', noColumn, noColumn, checkDateGrouping);
+  for (const p of [...paths(q.having), ...q.orderBy.map((o) => o.path).filter(dateFunctionOf)]) check(d, p, undefined, noColumn, noColumn, checkSortedOrHeldCall);
+  if (q.having && !found.first) checkDateConditions(at, q.having, 'having');
   if (!found.first) checkLabelTargets(d, q, (path) => fieldAt(at, d, path), at.loc);
 }
 
@@ -163,5 +171,6 @@ function validateChildren(at: Asking, d: SObjectDescribe, q: Query, found: Refus
     const join = rel.field ? findField(child, rel.field) : undefined;
     if (join) found.name(at, child, join);
   }
+  if (q.select.some((s) => s.kind === 'field' && dateFunctionOf(s.path))) throw new ApexException('System.QueryException', 'only root queries support aggregate expressions');
   validate(at, child, unqualified(child, { ...q, from: child.name }), found);
 }

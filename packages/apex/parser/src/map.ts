@@ -22,13 +22,22 @@ import { hideEscapes, showEscapes } from './map/string-escapes.ts';
 import { parsedAroundReserved, reservedAt, type Token } from './map/reserved-names.ts';
 import { nameCollectionReceivers } from './map/collection-receiver.ts';
 import { readArrayCreators } from './map/array-creator.ts';
+import { misplacedCall } from './map/misplaced-calls.ts';
 import { readAnnotationLists } from './map/annotations.ts';
 
+interface SyntaxProblem {
+  line: number;
+  col: number;
+  message: string;
+  org?: true;
+  nestedIn?: 'select' | 'clause';
+}
+
 export class ApexSyntaxError extends Error {
-  readonly errors: { line: number; col: number; message: string; org?: true }[];
+  readonly errors: SyntaxProblem[];
   readonly file: string;
 
-  constructor(errors: { line: number; col: number; message: string; org?: true }[], file: string) {
+  constructor(errors: SyntaxProblem[], file: string) {
     const first = errors.find((e) => e.org) ?? errors[0]!;
     super(first.org ? first.message : `${file}:${first.line}:${first.col} ${first.message}`);
     this.errors = [first, ...errors.filter((e) => e !== first)];
@@ -38,13 +47,18 @@ export class ApexSyntaxError extends Error {
 }
 
 class CollectingListener extends ApexErrorListener {
-  errors: { line: number; col: number; message: string; org?: true }[] = [];
+  errors: SyntaxProblem[] = [];
   reserved: Token | undefined;
   override syntaxError(recognizer: Parameters<ApexErrorListener['syntaxError']>[0], offending: Parameters<ApexErrorListener['syntaxError']>[1], line: number, column: number, msg: string, e: Parameters<ApexErrorListener['syntaxError']>[5]): void {
     const stream = (recognizer as { _input?: { LT?(k: number): { text: string } | undefined } })._input;
     const before = typeof offending === 'object' ? stream?.LT?.(-1)?.text : undefined;
     if (/^extraneous input .* expecting 'from'$/i.test(msg) && before?.toUpperCase() === 'AS') {
       this.errors.push({ line, col: column + 1, message: `Expecting 'FROM' but was: '${before.toUpperCase()}'`, org: true });
+      return;
+    }
+    const call = misplacedCall(recognizer, offending);
+    if (call) {
+      this.errors.push({ line, col: column + 1, org: true, ...call });
       return;
     }
     const found = typeof offending === 'object' ? (offending as { text?: string } | undefined)?.text : undefined;

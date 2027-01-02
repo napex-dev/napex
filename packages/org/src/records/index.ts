@@ -62,3 +62,5 @@ export { inRunAs } from './run/running-user.ts';
 export { inQueueableBody, queueableJobsAdded, runningJobKind } from './run/async-jobs-state.ts';
 export { addErrorShowsOnPage, runningTrigger } from './run/running-trigger.ts';
 export { featureParameterNamed, featureValue } from './run/feature-parameters.ts';
+export { HOLIDAY_HOURS, startWithTime } from './store/holiday-hours.ts';
+export * from './business-hours/index.ts';

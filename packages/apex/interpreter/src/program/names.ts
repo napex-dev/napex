@@ -125,7 +125,8 @@ export function targetOfCall(program: Program, b: Build, owner: UserClass | unde
   if (qualified && !isValueName(program, b, owner, e, script)) {
     const cls = lookupClass(program, qualified, owner);
     if (cls && !shadowedByStatic(program, b, owner, e, script)) return { cls };
-    const native = program.natives.findClass(qualified);
+    const beside = e.kind === 'Name' && sobjectType(program, qualified) ? program.natives.findClass(`System.${qualified}`) : undefined;
+    const native = program.natives.findClass(qualified) ?? beside;
     if (native) return { native, name: qualified };
     if (e.kind === 'Name') return { unknown: qualified };
     if (/^schema\.[^.]+$/i.test(qualified) && sobjectType(program, qualified)) return { unknown: qualified.replace(/^schema\./i, '') };

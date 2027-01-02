@@ -5,6 +5,7 @@ import { addCustomPermissions, addGrants, addObjectAccess, addPackageGrants, add
 import { addRoleHierarchy, type SourceXml } from './setup-hierarchy.ts';
 import { siteSource, type SiteSource } from './setup-sites.ts';
 import { addBuiltInUsers, addSites, ORG_ID_LOWER, type SetupBuilder } from './setup-users.ts';
+import { addBusinessHours, BUSINESS_HOURS_SETTINGS } from './business-hours.ts';
 import { emailFolderRow, emailTemplateRow } from './email-templates.ts';
 import { staticResourceRow } from './static-resources.ts';
 
@@ -49,6 +50,7 @@ const SETUP_KINDS: SourceKind[] = [
   'experienceSite',
   'staticResource',
   'assignmentRules',
+  'settings',
 ];
 
 const LICENSE_USER_TYPES: Record<string, string> = {
@@ -159,6 +161,7 @@ export function setupRecords(folders: SourceFolder[], flags: UserFlags = {}, cla
   }
 
   const builder: SetupBuilder = { add, idOf, runningUser: RUNNING_USER, find: (sobject, key, name) => (sets.get(sobject) ?? []).find((r) => String(r[key]).toLowerCase() === name.toLowerCase()), rows: (sobject) => sets.get(sobject) ?? [] };
+  for (const { file, kind } of found) if (kind === 'settings' && file.name.toLowerCase() === BUSINESS_HOURS_SETTINGS.toLowerCase()) addBusinessHours(builder, file.xml());
   addRoleHierarchy(builder, roleFiles, groupFiles);
   addCustomPermissions(builder, found);
   addGrants(builder, found, classIds);

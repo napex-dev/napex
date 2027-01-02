@@ -39,7 +39,7 @@ export function relationshipOrder(d: SObjectDescribe | undefined, f: FieldDescri
 }
 
 const MERGEABLE = new Set(['Account', 'Contact', 'Lead', 'Case']);
-const APEX_REFUSES = new Set(['RecordType.isCreateable', 'RecordType.isUpdateable']);
+const APEX_REFUSES = new Set(['RecordType.isCreateable', 'RecordType.isUpdateable', 'BusinessHours.isCreateable', 'BusinessHours.isUpdateable']);
 
 export const apexRefuses = (d: SObjectDescribe, getter: string): boolean => APEX_REFUSES.has(`${d.name}.${getter}`);
 export const isCustomObject = (d: SObjectDescribe): boolean => !/__share$/i.test(d.name) && (!!d.custom || /__c$/i.test(d.name));

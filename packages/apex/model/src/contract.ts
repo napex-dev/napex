@@ -304,6 +304,7 @@ export interface SeedRecord {
   id: string;
   madeId?: true;
   fields: { name: string; value: Value }[];
+  closes?: readonly string[];
 }
 
 export const defineNativeClasses = (classes: NativeClasses): NativeClasses => classes;

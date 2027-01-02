@@ -1,5 +1,5 @@
 // Calendar arithmetic on Date, Datetime and Time values, their texts and their ISO-like spellings; values are in apex-model's temporal.ts, zones in date-zones.ts, formats in date-format.ts (cases dates/*).
-import { ApexException, MS_PER_DAY, NotImplementedError, civil, dayNumber, gmtDatetime, isoDate, isoTime, temporalOf, type SourceLoc, type Value } from '@napex/apex-model';
+import { ApexException, MS_PER_DAY, NotImplementedError, civil, dayNumber, gmtDatetime, isoTime, temporalOf, type SourceLoc, type Value } from '@napex/apex-model';
 import { fieldsOf } from './date-zones.ts';
 
 export const daysInMonth = (year: number, month: number) => civil(dayNumber(year, month + 1, 1) - 1).day;
@@ -45,7 +45,7 @@ export function javaText(v: Value): string | undefined {
 
 export function displayString(v: Value): string {
   const t = temporalOf(v)!;
-  if (t.kind === 'Date') return `${isoDate(t.key)} 00:00:00`;
+  if (t.kind === 'Date') return gmtDatetime(Math.round(t.key * MS_PER_DAY));
   if (t.kind === 'Time') return `${isoTime(t.key)}Z`;
   return gmtDatetime(t.key);
 }

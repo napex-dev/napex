@@ -47,6 +47,7 @@ export { describeFieldSetsClasses } from './schema/describe-fieldsets.ts';
 export { describeClasses } from './schema/describe.ts';
 export { sobjectClasses } from './sobjects/sobject.ts';
 export { asyncClasses } from './system/async.ts';
+export { businessHoursClasses } from './system/businesshours.ts';
 export { changeEventHeaderClasses } from './system/change-event-header.ts';
 export { dataWeaveClasses } from './system/dataweave.ts';
 export { datesClasses } from './system/date-classes.ts';

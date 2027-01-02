@@ -27,6 +27,11 @@ describe('localToUtc', () => {
     expect(localToUtc('Europe/Paris', at('2024-07-01T09:00:00Z'))).toBe(at('2024-07-01T07:00:00Z'));
   });
 
+  it('reads a repeated time as the earlier one, or the later when asked', () => {
+    expect(localToUtc('Europe/Paris', at('2024-10-27T02:30:00Z'))).toBe(at('2024-10-27T00:30:00Z'));
+    expect(localToUtc('Europe/Paris', at('2024-10-27T02:30:00Z'), 'later')).toBe(at('2024-10-27T01:30:00Z'));
+  });
+
   it('shifts a time in the spring-forward gap by the offset from before it', () => {
     expect(localToUtc('Europe/Paris', at('2024-03-31T02:30:00Z'))).toBe(at('2024-03-31T01:30:00Z'));
   });

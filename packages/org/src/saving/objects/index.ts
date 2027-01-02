@@ -9,6 +9,7 @@ import { contact } from './contact.ts';
 import { contentVersion } from './content-version.ts';
 import { duplicateRecords } from './duplicate-records.ts';
 import { email } from './email.ts';
+import { holidays } from './holidays.ts';
 import { hierarchySettings } from './hierarchy-settings.ts';
 import { opportunities } from './opportunities.ts';
 import { opportunityContact } from './opportunity-contact.ts';
@@ -28,6 +29,7 @@ export const PLATFORM: readonly PlatformFamily[] = [
   duplicateRecords,
   email,
   hierarchySettings,
+  holidays,
   opportunities,
   opportunityContact,
   products,

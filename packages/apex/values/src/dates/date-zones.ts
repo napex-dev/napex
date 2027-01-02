@@ -58,10 +58,11 @@ function offsetOf(tz: string, ms: number): number {
   return wall.getTime() - sec;
 }
 
-export function localToUtc(tz: string, localMs: number): number {
+export function localToUtc(tz: string, localMs: number, repeated: 'earlier' | 'later' = 'earlier'): number {
   const before = offsetAt(tz, localMs - MS_PER_DAY);
   const after = offsetAt(tz, localMs + MS_PER_DAY);
   const valid = [before, after].filter((o, i, a) => a.indexOf(o) === i && offsetAt(tz, localMs - o) === o);
+  if (valid.length === 2 && repeated === 'later') return localMs - after;
   return localMs - (valid.length === 1 ? valid[0]! : before);
 }
 

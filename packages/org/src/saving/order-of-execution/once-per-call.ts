@@ -4,11 +4,14 @@ import type { SaveHost } from '../save-host.ts';
 import { ApexException } from '@napex/apex-model';
 import { markDml, countDml, countPublishImmediate, runningJob } from '../../records/index.ts';
 import { mixedDmlError } from '../checks/mixed-dml.ts';
+import { refuseObject } from '../checks/refused-objects.ts';
 import { dmlException } from './exception.ts';
 import { idOf, sobject } from './rows.ts';
 import type { RowResult, SaveRequest } from './types.ts';
 
-export function checkCall(host: SaveHost, { verb, rows, allOrNone, uncounted }: SaveRequest): RowResult[] | null {
+export function checkCall(host: SaveHost, request: SaveRequest): RowResult[] | null {
+  const { verb, rows, allOrNone, uncounted } = request;
+  refuseObject(request, host.loc);
   if (!uncounted) countCall(host, rows);
   if (rows.length && !publishedAtOnce(rows)) markDml(host.run);
   if ((verb === 'insert' || verb === 'upsert') && rows.some((r, i) => rows.indexOf(r) !== i)) {

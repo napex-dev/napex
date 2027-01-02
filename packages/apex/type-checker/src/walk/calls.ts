@@ -25,7 +25,9 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     const args = e.args.map((a) => ck.expr(a, ctx));
     return superCall(ck, e, args, ctx);
   }
-  const target = e.target ? targetOf(ck, e.target, e.target.kind === 'Name' ? { ...ctx, initializing: undefined } : ctx) : undefined;
+  const written = e.target ? targetOf(ck, e.target, e.target.kind === 'Name' ? { ...ctx, initializing: undefined } : ctx) : undefined;
+  const beside = written && 'foreign' in written && e.target!.kind === 'Name' && sobjectDescribe(ck, e.target!.name) ? ck.natives.findClass(`System.${e.target!.name}`) : undefined;
+  const target = beside ? { native: beside } : written;
   const unsafe = !!target && !!e.safe && !('type' in target) && unknownBeforeSafeDot(ck, e.target!, ctx);
   if (unsafe && e.target!.kind === 'Name') missingName(ck, e.target!.name, e.loc, ctx);
   else if (!unsafe && target && 'foreign' in target) unknownQualifier(ck, e.target!, ctx);

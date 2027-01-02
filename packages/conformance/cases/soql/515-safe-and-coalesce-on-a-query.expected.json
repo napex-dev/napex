@@ -1,0 +1,443 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "== Sb345 none"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "safe assign null"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "safe reassign null"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "safe argument null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "safe return null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "safe compare true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "safe id false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "safe parent null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "safe parent safe null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "safe length null"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "safe then coalesce fallback"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "no operator ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "coalesce assign fallback"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "fallback ran F"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "coalesce null null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "coalesce reassign fallback"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "coalesce sobject fallback"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "coalesce argument fallback"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "coalesce return fallback"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "coalesce chain fallback"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "coalesce twice fallback"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "query on the right ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "record then query ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "plain argument ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "plain return ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "dynamic assign ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "dynamic return ! System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "== Sb345 one"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "safe assign Sb345 one"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "safe reassign Sb345 one"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "safe argument Sb345 one"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb345 one"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "safe return Sb345 one"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "safe compare false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "safe id true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "safe parent null"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "safe parent safe null"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "safe length 9"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "safe then coalesce Sb345 one"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "no operator Sb345 one"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "coalesce assign Sb345 one"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "fallback ran "
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "coalesce null Sb345 one"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "coalesce reassign Sb345 one"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "coalesce sobject Sb345 one"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "coalesce argument Sb345 one"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "coalesce return Sb345 one"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "coalesce chain Sb345 one"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "coalesce twice Sb345 one"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "query on the right Sb345 one"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "record then query Sb345 one"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "plain argument Sb345 one"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "plain return Sb345 one"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "dynamic assign Sb345 one"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "dynamic return Sb345 one"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "== Sb345 two"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe assign ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe reassign ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe argument ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe debug ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe return ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe compare ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe id ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe parent ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe parent safe ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe length ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "safe then coalesce ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "no operator ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce assign ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "fallback ran "
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce null ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce reassign ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce sobject ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce argument ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce return ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce chain ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "coalesce twice ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "query on the right ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "record then query ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "plain argument ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "plain return ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "dynamic assign ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "dynamic return ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "== aggregate"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "no group size 0"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "no group coalesce null"
+    }
+  ],
+  "exception": null
+}

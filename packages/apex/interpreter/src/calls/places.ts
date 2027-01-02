@@ -26,6 +26,7 @@ export interface Place {
   get(): Value;
   set(v: Value): void;
   parent?: true;
+  childRows?: true;
 }
 
 export function nativeStaticPlace(rt: Run, native: NativeClass, name: string, loc: A.Loc): Place {
@@ -124,7 +125,7 @@ function sobjectPlace(rt: Run, s: SObjectState, name: string, loc: A.Loc): Place
     const set = () => {
       throw new NotImplementedError(`assigning child relationship '${name}'`, loc);
     };
-    return { type: { name: 'List', args: [{ name: child.childSObject, args: [], loc }], loc }, get, set };
+    return { type: { name: 'List', args: [{ name: child.childSObject, args: [], loc }], loc }, childRows: true, get, set };
   }
   throw new NotImplementedError(`field '${name}' on ${s.describe.name}, which the schema does not list`, loc, 'project-data');
 }

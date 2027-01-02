@@ -2,13 +2,15 @@
 
 import type { Run, Code, Test } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, boolean, idFromText, idsBesideTexts, integer, isIdText, readAsIds, isShortAndLongId, sameBoxed, string, type Value } from '@napex/apex-model';
+import { NotImplementedError, boolean, idFromText, idsBesideTexts, integer, isIdText, readAsIds, isShortAndLongId, sameBoxed, string, sobjectOf, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { bitwiseNot } from '../operators/bitwise.ts';
 import { compileExpr } from './compile.ts';
 import { binary, isNumber, negate } from '../operators/ops.ts';
 import type { Build } from '../program/scope.ts';
 import { convert } from '../types/convert.ts';
+import { sobjectType } from '../program/classes.ts';
+import { foundNoRow, onlyRow } from '../types/typing.ts';
 import { after, chainProbe, probeOf } from '../coverage/probes.ts';
 import { placeCode } from './compile-assign.ts';
 import { arith, equals, joined, numberObjectEquals, truthy } from '../operators/value-semantics.ts';
@@ -93,13 +95,29 @@ function coalesce(b: Build, e: A.BinaryExpr): Code {
   return (rt, f) => {
     const at = place?.(rt, f);
     const left = at ? at.get() : value!(rt, f);
+    if (left?.t === 'Ref' && left.v.queryResult) {
+      const rows = foundNoRow(left) ? right(rt, f) : left;
+      rt.at(e.loc);
+      const joined = staticType(rt.program, e, f.owner, b, rt.scriptFrame);
+      return joined ? joinedRows(rt, rows, joined, e.loc) : rows;
+    }
+    if (at?.childRows && left?.t === 'Ref' && (left.v.native as { items: Value[] }).items.length === 0) throw new NotImplementedError('?? on a child relationship without rows', e.loc);
     if (left !== null) return left;
     const other = right(rt, f);
     rt.at(e.loc);
     const type = staticType(rt.program, l, f.owner, b, rt.scriptFrame) ?? at?.type.name;
     if (type === undefined && isNumber(other)) throw new NotImplementedError('?? with a number on the right of an expression whose static type is unknown', e.loc);
-    return type ? convert(rt.program, other, type) : other;
+    return type ? joinedRows(rt, other, type, e.loc) : other;
   };
+}
+
+function joinedRows(rt: Run, v: Value, type: string, loc: A.Loc): Value {
+  const described = sobjectType(rt.program, type);
+  if (v?.t !== 'Ref' || v.v.type.name !== 'List' || (!described && type.toLowerCase() !== 'sobject')) return convert(rt.program, v, type);
+  const row = onlyRow(v.v);
+  const found = row?.t === 'Ref' ? sobjectOf(row.v)?.describe.name : undefined;
+  if (described && found && found !== described.name) throw new NotImplementedError(`?? of a query that finds ${found} beside ${described.name}`, loc);
+  return row;
 }
 
 function comparison(b: Build, e: A.BinaryExpr): Test {

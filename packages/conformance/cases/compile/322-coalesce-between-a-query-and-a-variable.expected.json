@@ -1,0 +1,52 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Sb_QueryAndVariable",
+      "problem": {"message":"Incompatible types in null coalescing operator: List<Account>, Set<Account>","line":6},
+      "others": [
+        {"message":"Incompatible types in null coalescing operator: List<SObject>, Set<Account>","line":9},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, Map<Id,Account>","line":12},
+        {"message":"Incompatible types in null coalescing operator: List<SObject>, Map<Id,Account>","line":15},
+        {"message":"Illegal assignment from System.Iterable<Account> to Boolean","line":18},
+        {"message":"Incompatible types in null coalescing operator: List<SObject>, System.Iterable<Account>","line":21},
+        {"message":"Illegal assignment from List<Object> to Boolean","line":24},
+        {"message":"Illegal assignment from List<Object> to Boolean","line":27},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, List<List<Account>>","line":30},
+        {"message":"Incompatible types in null coalescing operator: List<SObject>, List<List<Account>>","line":33},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, Sb_QueryAndVariable.Holder","line":36},
+        {"message":"Incompatible types in null coalescing operator: List<SObject>, Sb_QueryAndVariable.Holder","line":39},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, Id","line":42},
+        {"message":"Incompatible types in null coalescing operator: List<SObject>, Id","line":45},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, AggregateResult","line":48},
+        {"message":"Illegal assignment from AggregateResult to Boolean","line":51},
+        {"message":"Illegal assignment from Account to Boolean","line":54},
+        {"message":"Illegal assignment from Account to Boolean","line":57},
+        {"message":"Incompatible types in null coalescing operator: Contact, List<Account>","line":60},
+        {"message":"Illegal assignment from Contact to Boolean","line":63},
+        {"message":"Illegal assignment from SObject to Boolean","line":66},
+        {"message":"Illegal assignment from SObject to Boolean","line":69},
+        {"message":"Illegal assignment from Object to Boolean","line":72},
+        {"message":"Illegal assignment from Object to Boolean","line":75},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":78},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":81},
+        {"message":"Incompatible types in null coalescing operator: List<Contact>, List<Account>","line":84},
+        {"message":"Illegal assignment from List<Contact> to Boolean","line":87},
+        {"message":"Illegal assignment from List<SObject> to Boolean","line":90},
+        {"message":"Illegal assignment from List<SObject> to Boolean","line":93},
+        {"message":"Illegal assignment from List<Object> to Boolean","line":96},
+        {"message":"Illegal assignment from List<Object> to Boolean","line":99},
+        {"message":"Incompatible types in null coalescing operator: Set<Account>, List<Account>","line":102},
+        {"message":"Incompatible types in null coalescing operator: Set<Account>, List<SObject>","line":105},
+        {"message":"Incompatible types in null coalescing operator: Sb_QueryAndVariable.Holder, List<Account>","line":108},
+        {"message":"Incompatible types in null coalescing operator: Sb_QueryAndVariable.Holder, List<SObject>","line":111},
+        {"message":"Incompatible types in null coalescing operator: String, List<Account>","line":114},
+        {"message":"Incompatible types in null coalescing operator: String, List<SObject>","line":117},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":120},
+        {"message":"Illegal assignment from List<SObject> to Boolean","line":123},
+        {"message":"Illegal assignment from List<Account> to Account","line":126},
+        {"message":"Illegal assignment from Account to Boolean","line":141}
+      ]
+    }
+  ]
+}

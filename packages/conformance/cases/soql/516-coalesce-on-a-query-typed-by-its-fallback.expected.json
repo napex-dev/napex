@@ -1,0 +1,353 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "== Sb345 none"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "size 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "empty true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "get zero ! System.ListException: List index out of bounds: 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "clone 0"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "object type Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "list to list [fallback;]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "record then list fallback"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null to list null"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "both to list [Sb345 one;]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "both to record Sb345 one"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "both to record two ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "null fallback variable null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "loop fallback;"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "dynamic record fallback"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "dynamic record to list [fallback;]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "dynamic list to record fallback"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "dynamic null null"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "dynamic argument fallback"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "dynamic size 0"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dynamic get zero ! System.ListException: List index out of bounds: 0"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "fallback ran FFFFFFF"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "== Sb345 one"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "size 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "empty false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "get zero Sb345 one"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "clone 1"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "object type Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "list to list [Sb345 one;]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "record then list Sb345 one"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null to list [Sb345 one;]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "both to list [Sb345 one;]"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "both to record Sb345 one"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "both to record two Sb345 one"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "null fallback variable Sb345 one"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "loop Sb345 one;"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "dynamic record Sb345 one"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "dynamic record to list [Sb345 one;]"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "dynamic list to record Sb345 one"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "dynamic null Sb345 one"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "dynamic argument Sb345 one"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "dynamic size 1"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "dynamic get zero Sb345 one"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "fallback ran "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "== Sb345 two"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "size 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "empty false"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "get zero Sb345 two"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "clone 2"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "object type Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "list to list [Sb345 two;Sb345 two;]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "record then list ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null to list [Sb345 two;Sb345 two;]"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "both to list [Sb345 two;Sb345 two;]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "both to record ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "both to record two ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "null fallback variable ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "loop Sb345 two;Sb345 two;"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dynamic record ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "dynamic record to list [Sb345 two;Sb345 two;]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dynamic list to record ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dynamic null ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "dynamic argument ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "dynamic size 2"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "dynamic get zero Sb345 two"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "fallback ran "
+    }
+  ],
+  "exception": null
+}

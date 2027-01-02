@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "== Sb345 none"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "brackets fallback"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "dynamic fallback"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "== Sb345 one"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "brackets Sb345 one"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "dynamic Sb345 one"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "== Sb345 two"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "brackets ! System.QueryException: List has more than 1 row for assignment to SObject"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "dynamic ! System.QueryException: List has more than 1 row for assignment to SObject"
+    }
+  ],
+  "exception": null
+}

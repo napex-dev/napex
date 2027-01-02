@@ -1,0 +1,67 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "abortedInsideStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.abortedInsideStartTest: line 76, column 1"
+    },
+    {
+      "name": "batch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.batch: line 90, column 1"
+    },
+    {
+      "name": "batchAborted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.batchAborted: line 54, column 1"
+    },
+    {
+      "name": "future",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.future: line 83, column 1"
+    },
+    {
+      "name": "queued",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.queued: line 40, column 1"
+    },
+    {
+      "name": "queuedAndAborted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.queuedAndAborted: line 47, column 1"
+    },
+    {
+      "name": "queuedThenStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.queuedThenStartTest: line 105, column 1"
+    },
+    {
+      "name": "scheduled",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.scheduled: line 61, column 1"
+    },
+    {
+      "name": "scheduledAndAborted",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.scheduledAndAborted: line 68, column 1"
+    },
+    {
+      "name": "scheduledBatch",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutAfterQueueing.scheduledBatch: line 97, column 1"
+    }
+  ]
+}

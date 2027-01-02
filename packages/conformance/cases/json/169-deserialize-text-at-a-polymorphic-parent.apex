@@ -1,0 +1,32 @@
+// Text that is no number in an Integer field at or below a polymorphic parent. Some end the transaction, so each has its own.
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}', Task.class); System.debug('What ok'); } catch (Exception e) { System.debug('What !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}}', Task.class); System.debug('What.Parent ok'); } catch (Exception e) { System.debug('What.Parent !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}]}}}', Task.class); System.debug('What.ChildAccounts ok'); } catch (Exception e) { System.debug('What.ChildAccounts !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Account"},"Tasks":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}]}}', Account.class); System.debug('Tasks.What ok'); } catch (Exception e) { System.debug('Tasks.What !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"Tasks":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}]}}}', Account.class); System.debug('Parent.Tasks.What ok'); } catch (Exception e) { System.debug('Parent.Tasks.What !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}}}', Task.class); System.debug('What.Parent.Parent ok'); } catch (Exception e) { System.debug('What.Parent.Parent !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}]}}}}', Task.class); System.debug('What.Parent.ChildAccounts ok'); } catch (Exception e) { System.debug('What.Parent.ChildAccounts !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}]}}}', Task.class); System.debug('What.ChildAccounts.Parent ok'); } catch (Exception e) { System.debug('What.ChildAccounts.Parent !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}]}}]}}}', Task.class); System.debug('What.ChildAccounts.ChildAccounts ok'); } catch (Exception e) { System.debug('What.ChildAccounts.ChildAccounts !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Account"},"Tasks":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}}]}}', Account.class); System.debug('Tasks.What.Parent ok'); } catch (Exception e) { System.debug('Tasks.What.Parent !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Account"},"Tasks":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}]}}}]}}', Account.class); System.debug('Tasks.What.ChildAccounts ok'); } catch (Exception e) { System.debug('Tasks.What.ChildAccounts !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"Tasks":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}]}}}', Task.class); System.debug('What.Tasks.What ok'); } catch (Exception e) { System.debug('What.Tasks.What !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}', SObject.class); System.debug('SObject What ok'); } catch (Exception e) { System.debug('SObject What !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Account"},"Tasks":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}]}}', SObject.class); System.debug('SObject Tasks.What ok'); } catch (Exception e) { System.debug('SObject Tasks.What !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"Parent":{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}}}', SObject.class); System.debug('SObject What.Parent ok'); } catch (Exception e) { System.debug('SObject What.Parent !' + e.getTypeName() + ': ' + e.getMessage()); }
+// next transaction
+try { JSON.deserialize('{"attributes":{"type":"Task"},"What":{"attributes":{"type":"Account"},"ChildAccounts":{"totalSize":1,"done":true,"records":[{"attributes":{"type":"Account"},"NumberOfEmployees":"abc"}]}}}', SObject.class); System.debug('SObject What.ChildAccounts ok'); } catch (Exception e) { System.debug('SObject What.ChildAccounts !' + e.getTypeName() + ': ' + e.getMessage()); }

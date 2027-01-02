@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "beforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 0 System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutSetupAbort.beforeStartTest: line 35, column 1"
+    }
+  ]
+}

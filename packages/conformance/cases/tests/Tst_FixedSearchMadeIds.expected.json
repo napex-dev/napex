@@ -1,0 +1,49 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "empty",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Search unavailable",
+      "stackTrace": "Class.Tst_FixedSearchMadeIds.search: line 7, column 1\nClass.Tst_FixedSearchMadeIds.withText: line 24, column 1\nClass.Tst_FixedSearchMadeIds.empty: line 51, column 1"
+    },
+    {
+      "name": "ofAKnownObject",
+      "outcome": "Fail",
+      "message": "System.JSONException: bad id 001AAAAA0000001 at [line:1, column:19]",
+      "stackTrace": "(System Code)\nClass.Tst_FixedSearchMadeIds.withText: line 23, column 1\nClass.Tst_FixedSearchMadeIds.ofAKnownObject: line 56, column 1"
+    },
+    {
+      "name": "ofAnUnknownObject",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: found 0 holds 18",
+      "stackTrace": "Class.Tst_FixedSearchMadeIds.ofAnUnknownObject: line 61, column 1"
+    },
+    {
+      "name": "ofNoRecord",
+      "outcome": "Fail",
+      "message": "System.UnexpectedException: Search unavailable",
+      "stackTrace": "Class.Tst_FixedSearchMadeIds.search: line 7, column 1\nClass.Tst_FixedSearchMadeIds.withText: line 24, column 1\nClass.Tst_FixedSearchMadeIds.ofNoRecord: line 41, column 1"
+    },
+    {
+      "name": "wholeId",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: found 1 holds 18",
+      "stackTrace": "Class.Tst_FixedSearchMadeIds.wholeId: line 31, column 1"
+    },
+    {
+      "name": "withAHyphen",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: found 0 holds 18",
+      "stackTrace": "Class.Tst_FixedSearchMadeIds.withAHyphen: line 36, column 1"
+    },
+    {
+      "name": "zeros",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: found 0 System.StringException Invalid id: 000000000000000",
+      "stackTrace": "Class.Tst_FixedSearchMadeIds.zeros: line 46, column 1"
+    }
+  ]
+}

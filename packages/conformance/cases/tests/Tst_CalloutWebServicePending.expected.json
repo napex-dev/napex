@@ -1,0 +1,31 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutWebServicePending.afterInsert: line 32, column 1"
+    },
+    {
+      "name": "afterInsertInsideStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutWebServicePending.afterInsertInsideStartTest: line 40, column 1"
+    },
+    {
+      "name": "afterSavepoint",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException All active Savepoints must be released before making callouts.",
+      "stackTrace": "Class.Tst_CalloutWebServicePending.afterSavepoint: line 47, column 1"
+    },
+    {
+      "name": "afterSavepointAndInsert",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutWebServicePending.afterSavepointAndInsert: line 55, column 1"
+    }
+  ]
+}

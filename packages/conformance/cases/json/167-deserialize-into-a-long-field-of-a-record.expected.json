@@ -1,0 +1,1163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 5 [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 2147483648 [2147483648] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 9223372036854775807 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic -9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 9223372036854775808 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 9223372036854775808 or request may be missing a required field at [line:1, column:39]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 9223372036854775808 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 9223372036854775808 or request may be missing a required field at [line:1, column:78]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 9223372036854775808 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 9223372036854775808 or request may be missing a required field at [line:1, column:36]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 9223372036854775808 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 9223372036854775808 or request may be missing a required field at [line:1, column:137]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 9223372036854775808 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 9223372036854775808 or request may be missing a required field at [line:1, column:175]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 9223372036854775808 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare -9223372036854775809 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value -9223372036854775809 or request may be missing a required field at [line:1, column:40]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed -9223372036854775809 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value -9223372036854775809 or request may be missing a required field at [line:1, column:79]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed -9223372036854775809 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event -9223372036854775809 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value -9223372036854775809 or request may be missing a required field at [line:1, column:37]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent -9223372036854775809 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value -9223372036854775809 or request may be missing a required field at [line:1, column:138]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent -9223372036854775809 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child -9223372036854775809 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value -9223372036854775809 or request may be missing a required field at [line:1, column:176]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child -9223372036854775809 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic -9223372036854775809 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic -9223372036854775809 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 20000000000000000000 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 20000000000000000000 or request may be missing a required field at [line:1, column:40]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 20000000000000000000 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 20000000000000000000 or request may be missing a required field at [line:1, column:79]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 20000000000000000000 [1553255926290448384] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 20000000000000000000 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 20000000000000000000 or request may be missing a required field at [line:1, column:37]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 20000000000000000000 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 20000000000000000000 or request may be missing a required field at [line:1, column:138]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 20000000000000000000 [1553255926290448384] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 20000000000000000000 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_INT value 20000000000000000000 or request may be missing a required field at [line:1, column:176]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 20000000000000000000 [1553255926290448384] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 20000000000000000000 [1553255926290448384] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 20000000000000000000 [1553255926290448384] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 1.5 [1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic -1.9 [-1] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 1e3 [1000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 1e10 [10000000000] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 9.3e18 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 9.3e18 or request may be missing a required field at [line:1, column:26]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 9.3e18 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 9.3e18 or request may be missing a required field at [line:1, column:65]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 9.3e18 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 9.3e18 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 9.3e18 or request may be missing a required field at [line:1, column:23]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 9.3e18 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_FLOAT value 9.3e18 or request may be missing a required field at [line:1, column:124]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 9.3e18 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 9.3e18 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 9.3e18 or request may be missing a required field at [line:1, column:162]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 9.3e18 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 9.3e18 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 9.3e18 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare 1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 1e30 or request may be missing a required field at [line:1, column:24]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed 1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 1e30 or request may be missing a required field at [line:1, column:63]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed 1e30 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event 1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 1e30 or request may be missing a required field at [line:1, column:21]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent 1e30 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_FLOAT value 1e30 or request may be missing a required field at [line:1, column:122]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent 1e30 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child 1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value 1e30 or request may be missing a required field at [line:1, column:160]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child 1e30 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic 1e30 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic 1e30 [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare -1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value -1e30 or request may be missing a required field at [line:1, column:25]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed -1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value -1e30 or request may be missing a required field at [line:1, column:64]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed -1e30 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event -1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value -1e30 or request may be missing a required field at [line:1, column:22]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent -1e30 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_FLOAT value -1e30 or request may be missing a required field at [line:1, column:123]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent -1e30 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child -1e30 !System.JSONException: Cannot deserialize instance of long from VALUE_NUMBER_FLOAT value -1e30 or request may be missing a required field at [line:1, column:161]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child -1e30 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic -1e30 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic -1e30 [-9223372036854775808] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject polymorphic \"5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"-5\" [-5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"+5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \" 5\" [5] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"1.5\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 1.5 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"1.5\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 1.5 or request may be missing a required field at [line:1, column:40]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"1.5\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 1.5 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"1.5\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 1.5 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"1.5\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 1.5 or request may be missing a required field at [line:1, column:99]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"1.5\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 1.5 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"1.5\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 1.5 or request may be missing a required field at [line:1, column:137]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"1.5\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 1.5 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"1.5\" !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"abc\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value abc or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"abc\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value abc or request may be missing a required field at [line:1, column:40]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"abc\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value abc or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"abc\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value abc or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value abc or request may be missing a required field at [line:1, column:99]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value abc or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"abc\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value abc or request may be missing a required field at [line:1, column:137]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"abc\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value abc or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"9223372036854775807\" [9223372036854775807] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [line:1, column:40]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [line:1, column:99]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [line:1, column:137]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of long from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"9223372036854775808\" !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \"\" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "bare \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "typed \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject typed \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "event \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "parent \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject parent \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "child \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SObject child \" \" [0] Long true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "polymorphic \" \" [0] Long true"
+    }
+  ],
+  "exception": null
+}

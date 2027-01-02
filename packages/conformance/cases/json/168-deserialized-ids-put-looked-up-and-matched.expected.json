@@ -1,0 +1,473 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] put 001000000000001AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] put read 001000000000001AAA"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] put on SObject 001000000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] put by field 001000000000001AAA"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] contains true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] contains after print true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] other after print false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] contains after json true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] added after print 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] removed after print true 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] containsAll after print true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] list after print true 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] map after print true v"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "[001000000000001AAA] map after keys print true v"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[001000000000001] put 001000000000001AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[001000000000001] put read 001000000000001AAA"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[001000000000001] put on SObject 001000000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[001000000000001] put by field 001000000000001AAA"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[001000000000001] contains true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[001000000000001] contains after print true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[001000000000001] other after print false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[001000000000001] contains after json true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "[001000000000001] added after print 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[001000000000001] removed after print true 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[001000000000001] containsAll after print true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[001000000000001] list after print true 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[001000000000001] map after print true v"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "[001000000000001] map after keys print true v"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] put 001-00000000001AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] put read 001-00000000001AAA"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] put on SObject 001-00000000001AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] put by field 001-00000000001AAA"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] contains true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] contains after print true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] other after print false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] contains after json true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] added after print 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] removed after print true 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] containsAll after print true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] list after print true 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] map after print true v"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "[001-00000000001AAA] map after keys print true v"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] put abcdefghijklmno"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] put read abcdefghijklmno"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] put on SObject abcdefghijklmno"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] put by field abcdefghijklmno"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] contains true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] contains after print true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] other after print false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] contains after json true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] added after print 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] removed after print true 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] containsAll after print true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] list after print true 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] map after print true v"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] map after keys print true v"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] put 000000000000000AAA"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] put read 000000000000000AAA"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] put on SObject 000000000000000AAA"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] put by field 000000000000000AAA"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] contains true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] contains after print true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] other after print false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] contains after json true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] added after print 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] removed after print true 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] containsAll after print true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] list after print true 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] map after print true v"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] map after keys print true v"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[] put "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "[] put read "
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "[] put on SObject "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[] put by field "
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[] contains true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "[] contains after print true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "[] other after print false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "[] contains after json true"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "[] added after print 1"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "[] removed after print true 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] containsAll after print true"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "[] list after print true 0"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "[] map after print true v"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "[] map after keys print true v"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "before 15"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "by id 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "after 18"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] by id !System.HandledException: Invalid ID:abcdefghijklmno"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[abcdefghijklmnoAAA] after !System.StringException: Invalid id: abcdefghijklmno"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] by id !System.HandledException: Invalid ID:000000000000000"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[000000000000000AAA] after !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[] by id !System.HandledException: Invalid ID:"
+    },
+    {
+      "line": 3,
+      "level": "DEBUG",
+      "message": "[] after !System.StringException: Invalid id: "
+    }
+  ],
+  "exception": null
+}

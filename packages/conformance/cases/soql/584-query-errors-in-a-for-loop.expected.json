@@ -1,0 +1,368 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "0 record loop SELECT COUNT() FROM Account GROUP BY Industry"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: COUNT() cannot be used with GROUP BY - use COUNT(Id) instead"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "1 record loop SELECT Total__c, COUNT(Id) n FROM Sb_Parent__c GROUP BY Total__c"
+    },
+    {
+      "line": 12,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Total__c' can not be grouped in a query call"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "2 record loop SELECT BigCount__c, COUNT(Id) n FROM Sb_Parent__c GROUP BY BigCount__c"
+    },
+    {
+      "line": 20,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'BigCount__c' can not be grouped in a query call"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3 record loop SELECT Description FROM Account GROUP BY Description"
+    },
+    {
+      "line": 28,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be grouped in a query call"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "4 record loop SELECT Multi__c FROM Sb_Hist__c GROUP BY Multi__c"
+    },
+    {
+      "line": 36,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Multi__c' can not be grouped in a query call"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "5 record loop SELECT Money__c FROM Sb_Hist__c GROUP BY Money__c"
+    },
+    {
+      "line": 44,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Money__c' can not be grouped in a query call"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "6 record loop SELECT When__c FROM Sb_Hist__c GROUP BY When__c"
+    },
+    {
+      "line": 52,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'When__c' can not be grouped in a query call"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "7 record loop SELECT Id FROM Account ORDER BY Description"
+    },
+    {
+      "line": 60,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be sorted in a query call"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "8 record loop SELECT Id FROM Sb_Hist__c ORDER BY Multi__c"
+    },
+    {
+      "line": 68,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Multi__c' can not be sorted in a query call"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "9 record loop SELECT Id FROM Account WHERE COUNT(Id) > 1"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: WHERE expressions cannot use an aggregate operator, use a HAVING clause instead"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "10 record loop SELECT Id FROM Account ORDER BY COUNT(Id)"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: COUNT(Id)"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "11 record loop SELECT Industry, Name, COUNT(Id) FROM Account GROUP BY Industry"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "12 record loop SELECT Account.Name, COUNT(Id) FROM Contact GROUP BY AccountId"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "13 record loop SELECT Industry, COUNT(Id) FROM Account GROUP BY Industry ORDER BY Name"
+    },
+    {
+      "line": 111,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "14 record loop SELECT COUNT(Id) FROM Contact GROUP BY AccountId ORDER BY Account.Name"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field must be grouped or aggregated: Name"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "15 record loop SELECT COUNT(Id) FROM Account GROUP BY Industry HAVING Name = 'x'"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: HAVING expression must be grouped or aggregated"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "16 record loop SELECT COUNT(Id) FROM Contact GROUP BY AccountId HAVING Account.Name = 'x'"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: HAVING expression must be grouped or aggregated"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "17 record loop SELECT CALENDAR_MONTH(Date__c) FROM Sb_Hist__c GROUP BY CALENDAR_MONTH(Date__c), CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 140,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 146,
+      "level": "DEBUG",
+      "message": "18 record loop SELECT COUNT(Id) FROM Account GROUP BY Industry, Industry"
+    },
+    {
+      "line": 148,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: Industry"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "19 record loop SELECT COUNT(Id) FROM Sb_Hist__c GROUP BY HOUR_IN_DAY(Date__c)"
+    },
+    {
+      "line": 156,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Only time or datetime fields can use date aggregate function (HOUR_IN_DAY): Date__c"
+    },
+    {
+      "line": 162,
+      "level": "DEBUG",
+      "message": "20 record loop SELECT COUNT(Id) FROM Sb_Hist__c GROUP BY CALENDAR_MONTH(Amount__c)"
+    },
+    {
+      "line": 164,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Only date or datetime fields can use date aggregate function (CALENDAR_MONTH): Amount__c"
+    },
+    {
+      "line": 170,
+      "level": "DEBUG",
+      "message": "21 record loop SELECT COUNT(Id) FROM Sb_Hist__c GROUP BY CALENDAR_MONTH(HOUR_IN_DAY(When__c))"
+    },
+    {
+      "line": 175,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): HOUR_IN_DAY"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "22 record loop SELECT Id FROM Sb_Hist__c WHERE CALENDAR_MONTH(HOUR_IN_DAY(When__c)) = 1"
+    },
+    {
+      "line": 183,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): HOUR_IN_DAY"
+    },
+    {
+      "line": 186,
+      "level": "DEBUG",
+      "message": "23 record loop SELECT Id FROM Sb_Hist__c WHERE convertTimezone(When__c) = null"
+    },
+    {
+      "line": 191,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Invalid aggregate function: convertTimezone"
+    },
+    {
+      "line": 194,
+      "level": "DEBUG",
+      "message": "24 record loop SELECT CALENDAR_MONTH(HOUR_IN_DAY(When__c)) FROM Sb_Hist__c"
+    },
+    {
+      "line": 199,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): HOUR_IN_DAY"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "25 record loop SELECT toLabel(Phone) FROM Account"
+    },
+    {
+      "line": 204,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: only picklist fields, field history, or platform entity fields (or Record Type Name, Description in the SELECT list) support translation"
+    },
+    {
+      "line": 210,
+      "level": "DEBUG",
+      "message": "26 record loop SELECT Id FROM Account WHERE toLabel(Phone) = 'x'"
+    },
+    {
+      "line": 215,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: only picklist fields, field history, or platform entity fields (or Record Type Name, Description in the SELECT list) support translation"
+    },
+    {
+      "line": 218,
+      "level": "DEBUG",
+      "message": "27 record loop SELECT CALENDAR_MONTH(Date__c) FROM Sb_Hist__c"
+    },
+    {
+      "line": 223,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Date-aggregate functions can only be selected in grouped queries"
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "28 record loop SELECT Id FROM Sb_Hist__c ORDER BY CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 231,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 234,
+      "level": "DEBUG",
+      "message": "0 list loop"
+    },
+    {
+      "line": 239,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: COUNT() cannot be used with GROUP BY - use COUNT(Id) instead"
+    },
+    {
+      "line": 242,
+      "level": "DEBUG",
+      "message": "7 list loop"
+    },
+    {
+      "line": 244,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be sorted in a query call"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "1 plain"
+    },
+    {
+      "line": 252,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Total__c' can not be grouped in a query call"
+    },
+    {
+      "line": 258,
+      "level": "DEBUG",
+      "message": "26 plain"
+    },
+    {
+      "line": 260,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: only picklist fields, field history, or platform entity fields (or Record Type Name, Description in the SELECT list) support translation"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "variable 0 SELECT Id FROM Account ORDER BY Description"
+    },
+    {
+      "line": 270,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be sorted in a query call"
+    },
+    {
+      "line": 281,
+      "level": "DEBUG",
+      "message": "variable 1 SELECT Id FROM Contact ORDER BY Account.Description"
+    },
+    {
+      "line": 283,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be sorted in a query call"
+    },
+    {
+      "line": 294,
+      "level": "DEBUG",
+      "message": "variable 2 SELECT Description, COUNT(Id) n FROM Account GROUP BY Description"
+    },
+    {
+      "line": 296,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: field 'Description' can not be grouped in a query call"
+    }
+  ],
+  "exception": null
+}

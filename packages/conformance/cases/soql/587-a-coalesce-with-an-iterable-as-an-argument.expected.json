@@ -1,0 +1,318 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "== Sb587 none"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "right Object taken"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "right Iterable taken"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "right valueOf (Account:{Name=held})"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "right List add ok"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "right cast ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "left Object taken"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "left Iterable taken"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "left valueOf (Account:{Name=held})"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "left List add ok"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "left cast ok"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "left null Object taken"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "left null Iterable taken"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "left null valueOf ()"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "left null List add ok"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "left null cast ok"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "object right Object taken"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "object right Iterable taken"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "object right valueOf (Account:{Name=held})"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "object right List add ok"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "object right cast ok"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "variable rows Object taken"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "variable rows Iterable taken"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "variable rows valueOf ()"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "variable rows List add ok"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "variable rows cast ok"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "no coalesce Object taken"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "no coalesce Iterable taken"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "no coalesce valueOf (Account:{Name=held})"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "no coalesce List add ok"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "no coalesce cast ok"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "== Sb587 one"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "right Object taken"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "right Iterable taken"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "right valueOf (Account:{Name=Sb587 one, Id=0019O000026LhISQA0})"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "right List add ok"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "right cast ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "left Object taken"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "left Iterable taken"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "left valueOf (Account:{Name=held})"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "left List add ok"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "left cast ok"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "left null Object taken"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "left null Iterable taken"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "left null valueOf (Account:{Name=Sb587 one, Id=0019O000026LhISQA0})"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "left null List add ok"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "left null cast ok"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "object right Object taken"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "object right Iterable taken"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "object right valueOf (Account:{Name=Sb587 one, Id=0019O000026LhISQA0})"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "object right List add ok"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "object right cast ok"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "variable rows Object taken"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "variable rows Iterable taken"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "variable rows valueOf (Account:{Name=Sb587 one, Id=0019O000026LhISQA0})"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "variable rows List add ok"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "variable rows cast ok"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "no coalesce Object taken"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "no coalesce Iterable taken"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "no coalesce valueOf (Account:{Name=held})"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "no coalesce List add ok"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "no coalesce cast ok"
+    }
+  ],
+  "exception": null
+}

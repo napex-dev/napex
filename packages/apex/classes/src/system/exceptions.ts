@@ -212,7 +212,7 @@ export const exceptionsClasses = defineNativeClasses({
         return HEAP_BYTES.object + (message?.length ?? 0);
       },
       raised(ctx, self, error) {
-        const s: ExceptionState = { message: error.nullMessage ? null : error.message, cause: null, line: error.noApexFrame ? -1 : (error.loc?.line ?? null), stack: ctx.callStack(), raised: true, data: error.data, noApexFrame: error.noApexFrame, untraced: error.type === 'System.VisualforceException' };
+        const s: ExceptionState = { message: error.nullMessage ? null : error.message, cause: null, line: error.noApexFrame ? -1 : (error.systemLine ?? error.loc?.line ?? null), stack: ctx.callStack(), raised: true, data: error.data, noApexFrame: error.noApexFrame, untraced: error.type === 'System.VisualforceException' };
         self.native = s;
       },
       instance: {

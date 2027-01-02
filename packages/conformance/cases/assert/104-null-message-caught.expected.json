@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "equals System.NullPointerException Argument 3 cannot be null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "isTrue System.NullPointerException Message parameter cannot be null"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "assert null condition System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "isTrue null condition System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "isFalse null condition System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 12,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1764643513-1175344 (-501393329) (-501393329)"
+    },
+    {
+      "line": 16,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1283196295-519254 (-1781276818) (-1781276818)"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "isInstanceOfType null type System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "isNotInstanceOfType null type System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 28,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1873907692-173980 (-1781276818) (-1781276818)"
+    }
+  ],
+  "exception": null
+}

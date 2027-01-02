@@ -1,0 +1,728 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" -4: [0]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" -4: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" -4: [0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" -4: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" -4: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" -4: [-1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" -4: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" -4: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" -1: [0]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" -1: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" -1: [0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" -1: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" -1: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" -1: [-1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" -1: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" -1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" 0: [0]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" 0: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" 0: [0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" 0: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" 0: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" 0: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" 0: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" 0: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" 1: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" 1: [1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" 1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" 1: [1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" 1: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" 1: [1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" 1: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" 1: [1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" 2: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" 2: [2]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" 2: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" 2: [2]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" 2: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" 2: [2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" 2: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" 2: [2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" 3: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" 3: [3]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" 3: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" 3: [3]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" 3: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" 3: [3]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" 3: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" 3: [3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" 4: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" 4: [3]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" 4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" 4: [4]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" 4: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" 4: [3]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" 4: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" 4: [3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" 9: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" 9: [3]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" 9: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" 9: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" 9: [0]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" 9: [3]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" 9: [0]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" 9: [3]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" -4: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" -4: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" -4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" -4: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" -4: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" -4: [-1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" -4: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" -4: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" -1: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" -1: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" -1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" -1: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" -1: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" -1: [-1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" -1: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" -1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" 0: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" 0: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" 0: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" 0: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" 0: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" 0: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" 0: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" 0: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" 1: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" 1: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" 1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" 1: [1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" 1: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" 1: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" 1: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" 1: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" 2: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" 2: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" 2: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" 2: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" 2: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" 2: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" 2: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" 2: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" 3: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" 3: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" 3: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" 3: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" 3: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" 3: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" 3: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" 3: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" 4: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" 4: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" 4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" 4: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" 4: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" 4: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" 4: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" 4: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" 9: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" 9: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" 9: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" 9: [-1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" 9: [-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" 9: [0]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" 9: [-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" 9: [0]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOf(a) \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "indexOf() \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase(a) \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "indexOfIgnoreCase() \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "lastIndexOf(a) \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "lastIndexOf() \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase(a) \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "lastIndexOfIgnoreCase() \"\" null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

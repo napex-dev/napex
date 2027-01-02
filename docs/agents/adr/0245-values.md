@@ -14,6 +14,7 @@ Simplifying any of these rules breaks a conformance case. Using a JavaScript or 
 
 ## In the code
 
+- `packages/apex/model/src/values.ts`, `shortIdValue`: An Id from JSON.deserialize is the 18-character Id in every way but one: as text it prints 15, until it becomes a String or an SObject field, or the List or Set that holds it is printed or serialized (cases json/158, 160, 162). `000000000000000` stays short in a List (case json/158).
 - `packages/apex/interpreter/src/operators/decimal-divide.ts`, `divideDecimals`: `a / b` as the org computes it: exact quotients keep the scale the operands imply, the rest 33 significant digits.
 - `packages/apex/interpreter/src/operators/decimal-divide.ts`, `divideDecimals`: a negative scale prints as 0E+2 (case numbers/101)
 - `packages/apex/interpreter/src/calls/places.ts`, `Place.parent`: A parent record reached through a relationship field (`c.Account`). A field read through it while it is null is null, not an error (cases sobjects/019, 028).

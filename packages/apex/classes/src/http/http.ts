@@ -22,17 +22,17 @@ import { callOut, callOutWithoutRequest, calloutLimit, calloutsMade, answeringMo
 import { orgRun } from '../apex-host/index.ts';
 import { setWebServiceMock } from './web-service-callout.ts';
 
-interface RequestState {
+export interface RequestState {
   endpoint: string | null;
   method: string | null;
   body: string | null;
   compressed: boolean;
   headers: Map<string, string>;
 }
-interface ResponseState {
+export interface ResponseState {
   status: string | null;
   statusCode: number;
-  body: string | null;
+  body: string | Uint8Array | null;
   headers: Map<string, string>;
 }
 
@@ -49,6 +49,9 @@ function knownStr(ctx: NativeContext, args: Value[], what: string): string {
   if (args[0] === null || args[0] === undefined) throw new NotImplementedError(what, ctx.loc);
   return str(args, 0);
 }
+
+const bodyText = (body: ResponseState['body']) => (body instanceof Uint8Array ? new TextDecoder('utf-8', { ignoreBOM: true }).decode(body) : body);
+const bodyBytes = (body: ResponseState['body']) => (body instanceof Uint8Array ? body : new TextEncoder().encode(body ?? ''));
 
 const copyHeaders = (h: Map<string, string>) => new Map(h);
 
@@ -150,9 +153,9 @@ export const httpClasses = defineNativeClasses({
         },
         getStatus: { params: [], returns: 'String', impl: (_c, self) => stringOrNull(res(self).status) },
         setBody: { params: ['String'], returns: 'void', impl: (_c, self, a) => void (res(self).body = str(a, 0)) },
-        getBody: { params: [], returns: 'String', impl: (_c, self) => stringOrNull(res(self).body) },
+        getBody: { params: [], returns: 'String', impl: (_c, self) => stringOrNull(bodyText(res(self).body)) },
         setBodyAsBlob: { params: ['Blob'], returns: 'void', impl: (_c, self, a) => void (res(self).body = utf8Text(blobArg(a[0]))) },
-        getBodyAsBlob: { params: [], returns: 'Blob', impl: (_c, self) => blobValue(new TextEncoder().encode(res(self).body ?? '')) },
+        getBodyAsBlob: { params: [], returns: 'Blob', impl: (_c, self) => blobValue(bodyBytes(res(self).body)) },
         setHeader: {
           params: ['String', 'String'],
           returns: 'void',

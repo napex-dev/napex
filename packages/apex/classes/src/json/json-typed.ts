@@ -10,10 +10,9 @@ import {
   denotedType,
   double,
   formatType,
-  idValue,
+  fullId,
   integer,
   long,
-  pow10,
   string,
   type ApexType,
   type NativeContext,
@@ -24,8 +23,11 @@ import { deserializeApprovalResult } from './approval-results.ts';
 import { deserializeInvocableResult } from '../flows/invocable-results.ts';
 import { deserializeNamedSObject, deserializeSObject } from './json-sobject.ts';
 import { deserializeTemporal } from './json-dates.ts';
+import { readId, readIdKey } from './json-ids.ts';
+import { leadPlace } from './json-places.ts';
+import { readWhole, readWholeText } from './json-whole.ts';
 
-import { at, jsonError } from '@napex/apex-values';
+import { jsonError } from '@napex/apex-values';
 import type { Node } from '@napex/apex-values';
 
 const INT_MIN = -(2 ** 31);
@@ -45,11 +47,6 @@ export function parseDecimal(text: string): Decimal {
   const base = Decimal.parse(m[1]!);
   const exp = Number(m[2] ?? 0);
   return new Decimal(base.unscaled, base.scale - exp);
-}
-
-function truncated(text: string): bigint {
-  const { unscaled, scale } = parseDecimal(text);
-  return scale >= 0 ? unscaled / pow10(scale) : unscaled * pow10(-scale);
 }
 
 const bare = (name: string) => name.toLowerCase().replace(/^system\./, '');
@@ -83,9 +80,8 @@ export function untyped(ctx: NativeContext, n: Node, keys = new Map<string, Valu
 }
 
 function positionOf(ctx: NativeContext, lead: NonNullable<Node['lead']>): string {
-  const { ch, i, src } = lead;
-  if (src.includes('\n')) throw new NotImplementedError('a shape error in JSON of several lines', ctx.loc);
-  return at(src, ch === ',' ? i - 1 : i);
+  if (lead.src.includes('\n')) throw new NotImplementedError('a shape error in JSON of several lines', ctx.loc);
+  return leadPlace(lead);
 }
 
 function shapeError(ctx: NativeContext, n: Node, expected: ApexType, top: () => ApexException): ApexException {
@@ -206,12 +202,11 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
       throw new ApexException('System.TypeException', 'Cannot deserialize JSON as abstract type: System.FinalizerContext');
     case 'sobject':
       return deserializeNamedSObject(ctx, n, strict, typed);
-    case 'string':
     case 'id':
-      if (n.k === 'obj' || (n.k === 'arr' && name === 'string')) throw jsonError('Illegal value for primitive');
-      if (name === 'string' && n.k === 'num') return string(n.text);
-      if (name === 'string' && n.k === 'bool') return string(String(n.v));
-      return n.k !== 'str' ? unsupported() : name === 'id' ? idValue(n.v) : string(n.v);
+      return readId(n);
+    case 'string':
+      if (n.k === 'obj' || n.k === 'arr') throw jsonError('Illegal value for primitive');
+      return string(n.k === 'str' ? n.v : n.k === 'num' ? n.text : String(n.v));
     case 'blob': {
       if (n.k !== 'str') return unsupported();
       const bad = /[^A-Za-z0-9+/=]/.exec(n.v);
@@ -222,21 +217,12 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
       return n.k === 'bool' ? boolean(n.v) : unsupported();
     case 'integer':
     case 'long':
+      return n.k === 'num' || n.k === 'str' ? readWhole(n, name === 'integer' ? 32 : 64) : unsupported();
     case 'decimal':
     case 'double': {
-      if (name === 'integer' && n.k === 'str' && n.lead && !n.lead.src.includes('\n') && /^[a-z]+$/i.test(n.v)) throw jsonError(`For input string: "${n.v}" at ${positionOf(ctx, n.lead)}`);
       const text = n.k === 'num' ? n.text : n.k === 'str' && /^-?\d+(\.\d+)?$/.test(n.v) ? n.v : unsupported();
       if (name === 'decimal') return decimal(parseDecimal(text));
-      if (name === 'double') return double(Number(text));
-      if (!/^-?\d+$/.test(text)) {
-        if (n.k !== 'num') return unsupported();
-        if (n.lead) throw jsonError(`For input string: "${text}" at ${positionOf(ctx, n.lead)}`);
-        const whole = truncated(text);
-        const limit = 2n ** (name === 'integer' ? 31n : 63n);
-        if (whole < -limit || whole >= limit) return unsupported();
-        return name === 'integer' ? integer(Number(whole)) : long(whole);
-      }
-      return name === 'integer' ? integer(Number(text)) : long(BigInt(text));
+      return double(Number(text));
     }
     case 'date':
     case 'datetime':
@@ -256,17 +242,14 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
     }
     case 'map': {
       if (n.k === 'arr' && !n.lead) throw jsonError("Malformed JSON: Expected '{' at the beginning of Map");
-      const keyType = (type.args[0]?.name ?? '').toLowerCase();
-      if (!['string', 'id', 'integer'].includes(keyType)) return unsupported();
+      const keyType = bareName(type.args[0] ?? OBJECT);
+      if (!['string', 'id', 'integer', 'long'].includes(keyType)) return unsupported();
       if (n.k === 'num') throw shapeError(ctx, n, type, () => jsonError("Malformed JSON: Expected '{' at the beginning of Map"));
       if (n.k !== 'obj') return unsupported();
-      const integerKey = (k: string, first: boolean): Value => {
-        if (/^-?\d+$/.test(k) && Number(k) >= INT_MIN && Number(k) <= INT_MAX) return integer(Number(k));
-        if (!first || n.lead || k.startsWith('+')) return unsupported();
-        throw jsonError(`For input string: "${k}" at [line:1, column:2]`);
-      };
+      const keyOfType = (k: string, lead: NonNullable<Node['lead']>): Value =>
+        keyType === 'string' ? string(k) : keyType === 'id' ? readIdKey(k, lead) : readWholeText(k, keyType === 'integer' ? 32 : 64, lead);
       const out = ctx.construct(type, []);
-      for (const [i, [k, v]] of [...n.entries].entries()) ctx.call(out, 'put', [keyType === 'integer' ? integerKey(k, i === 0) : string(k), member(ctx, v, type.args[1] ?? OBJECT, strict)]);
+      for (const [k, v] of [...n.entries]) ctx.call(out, 'put', [keyOfType(k, v.lead!), member(ctx, v, type.args[1] ?? OBJECT, strict)]);
       return out;
     }
   }
@@ -294,7 +277,7 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
       if (strict) throw jsonError(`Unknown field: ${ctx.userClass(type)!.name}.${k}`);
       continue;
     }
-    f.set(typed(ctx, v, f.type, strict));
+    f.set(fullId(typed(ctx, v, f.type, strict)));
   }
   return obj;
 }

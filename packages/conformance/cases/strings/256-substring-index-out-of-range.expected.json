@@ -1,0 +1,908 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 -1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 0: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 2: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 3: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 9: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 9: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 -4: System.StringException: Ending position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 -1: System.StringException: Ending position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 0: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 1: [a]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 2: [ab]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 3: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 4: System.StringException: Ending position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 9: System.StringException: Ending position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1: [bc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 -4: System.StringException: Ending position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 -1: System.StringException: Ending position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 0: System.StringException: Ending position out of bounds: 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 1: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 2: [b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 3: [bc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 4: System.StringException: Ending position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 9: System.StringException: Ending position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2: [c]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 -4: System.StringException: Ending position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 -1: System.StringException: Ending position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 0: System.StringException: Ending position out of bounds: 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 1: System.StringException: Ending position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 2: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 3: [c]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 4: System.StringException: Ending position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 9: System.StringException: Ending position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 -4: System.StringException: Ending position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 -1: System.StringException: Ending position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 0: System.StringException: Ending position out of bounds: 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 1: System.StringException: Ending position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 2: System.StringException: Ending position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 3: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 4: System.StringException: Ending position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 9: System.StringException: Ending position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 -4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 -1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 0: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 2: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 3: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 9: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 -4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 -1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 0: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 2: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 3: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"abc\" null null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 -1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 0: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 2: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 3: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 9: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 9: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" 0: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 -4: System.StringException: Ending position out of bounds: -4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 -1: System.StringException: Ending position out of bounds: -1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 0: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 1: System.StringException: Ending position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 2: System.StringException: Ending position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 3: System.StringException: Ending position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 4: System.StringException: Ending position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 9: System.StringException: Ending position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" 1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 -4: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 -1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 0: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 2: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 3: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 4: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 9: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" 2: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 -4: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 -1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 0: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 2: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 3: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 4: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 9: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" 3: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 -4: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 -1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 0: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 2: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 3: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 4: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 9: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 -4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 -1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 0: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 2: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 3: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 9: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 -4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 -1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 0: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 2: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 3: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "substring \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "substring \"\" null null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

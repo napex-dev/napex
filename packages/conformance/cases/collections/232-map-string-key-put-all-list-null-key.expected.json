@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "variable 1 true Variable"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "custom list variable 1 true Custom"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "remove(null) Variable 0 false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "two calls 2 true Second values 2"
+    }
+  ],
+  "exception": null
+}

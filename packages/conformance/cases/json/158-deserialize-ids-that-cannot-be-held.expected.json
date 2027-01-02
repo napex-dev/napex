@@ -1,0 +1,933 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001\" Id 001000000000001"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001\"} Row Row [001000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001\"] List<Id> (001000000000001AAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001\"} Map<String,Id> {k=001000000000001}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001\":\"v\"} Map<Id,String> {001000000000001AAA=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001AAA\" Id 001000000000001"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001AAA\"} Row Row [001000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001AAA\"] List<Id> (001000000000001AAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001AAA\"} Map<String,Id> {k=001000000000001}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001AAA\":\"v\"} Map<Id,String> {001000000000001AAA=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001AAB\" Id !System.JSONException: malformed id 001000000000001AAB at [line:1, column:21]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001AAB\"} Row !System.JSONException: malformed id 001000000000001AAB at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001AAB\"] List<Id> !System.JSONException: malformed id 001000000000001AAB at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001AAB\"} Map<String,Id> !System.JSONException: malformed id 001000000000001AAB at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001AAB\":\"v\"} Map<Id,String> !System.JSONException: malformed id 001000000000001AAB at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001aaa\" Id !System.JSONException: malformed id 001000000000001aaa at [line:1, column:21]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001aaa\"} Row !System.JSONException: malformed id 001000000000001aaa at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001aaa\"] List<Id> !System.JSONException: malformed id 001000000000001aaa at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001aaa\"} Map<String,Id> !System.JSONException: malformed id 001000000000001aaa at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001aaa\":\"v\"} Map<Id,String> !System.JSONException: malformed id 001000000000001aaa at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001ZZZ\" Id !System.JSONException: malformed id 001000000000001ZZZ at [line:1, column:21]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001ZZZ\"} Row !System.JSONException: malformed id 001000000000001ZZZ at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001ZZZ\"] List<Id> !System.JSONException: malformed id 001000000000001ZZZ at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001ZZZ\"} Map<String,Id> !System.JSONException: malformed id 001000000000001ZZZ at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001ZZZ\":\"v\"} Map<Id,String> !System.JSONException: malformed id 001000000000001ZZZ at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001!!!\" Id !System.JSONException: malformed id 001000000000001!!! at [line:1, column:21]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001!!!\"} Row !System.JSONException: malformed id 001000000000001!!! at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001!!!\"] List<Id> !System.JSONException: malformed id 001000000000001!!! at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001!!!\"} Map<String,Id> !System.JSONException: malformed id 001000000000001!!! at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001!!!\":\"v\"} Map<Id,String> !System.JSONException: malformed id 001000000000001!!! at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001A0000000001aIAA\" Id 001A0000000001a"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001A0000000001aIAA\"} Row Row [001A0000000001aIAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001A0000000001aIAA\"] List<Id> (001A0000000001aIAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001A0000000001aIAA\"} Map<String,Id> {k=001A0000000001a}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001A0000000001aIAA\":\"v\"} Map<Id,String> {001A0000000001aIAA=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001a0000000001aIAA\" Id !System.JSONException: malformed id 001a0000000001aIAA at [line:1, column:21]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001a0000000001aIAA\"} Row !System.JSONException: malformed id 001a0000000001aIAA at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001a0000000001aIAA\"] List<Id> !System.JSONException: malformed id 001a0000000001aIAA at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001a0000000001aIAA\"} Map<String,Id> !System.JSONException: malformed id 001a0000000001aIAA at [line:1, column:26]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001a0000000001aIAA\":\"v\"} Map<Id,String> !System.JSONException: malformed id 001a0000000001aIAA at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"0\" Id !System.JSONException: bad id 0 at [line:1, column:4]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"0\"} Row !System.JSONException: bad id 0 at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"0\"] List<Id> !System.JSONException: bad id 0 at [line:1, column:5]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"0\"} Map<String,Id> !System.JSONException: bad id 0 at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"0\":\"v\"} Map<Id,String> !System.JSONException: bad id 0 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"00100000000000\" Id !System.JSONException: bad id 00100000000000 at [line:1, column:17]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"00100000000000\"} Row !System.JSONException: bad id 00100000000000 at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"00100000000000\"] List<Id> !System.JSONException: bad id 00100000000000 at [line:1, column:18]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"00100000000000\"} Map<String,Id> !System.JSONException: bad id 00100000000000 at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"00100000000000\":\"v\"} Map<Id,String> !System.JSONException: bad id 00100000000000 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"0010000000000011\" Id !System.JSONException: bad id 0010000000000011 at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"0010000000000011\"} Row !System.JSONException: bad id 0010000000000011 at [line:1, column:24]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"0010000000000011\"] List<Id> !System.JSONException: bad id 0010000000000011 at [line:1, column:20]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"0010000000000011\"} Map<String,Id> !System.JSONException: bad id 0010000000000011 at [line:1, column:24]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"0010000000000011\":\"v\"} Map<Id,String> !System.JSONException: bad id 0010000000000011 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"00100000000000111\" Id !System.JSONException: bad id 00100000000000111 at [line:1, column:20]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"00100000000000111\"} Row !System.JSONException: bad id 00100000000000111 at [line:1, column:25]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"00100000000000111\"] List<Id> !System.JSONException: bad id 00100000000000111 at [line:1, column:21]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"00100000000000111\"} Map<String,Id> !System.JSONException: bad id 00100000000000111 at [line:1, column:25]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"00100000000000111\":\"v\"} Map<Id,String> !System.JSONException: bad id 00100000000000111 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"0010000000000001AAA\" Id !System.JSONException: bad id 0010000000000001AAA at [line:1, column:22]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"0010000000000001AAA\"} Row !System.JSONException: bad id 0010000000000001AAA at [line:1, column:27]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"0010000000000001AAA\"] List<Id> !System.JSONException: bad id 0010000000000001AAA at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"0010000000000001AAA\"} Map<String,Id> !System.JSONException: bad id 0010000000000001AAA at [line:1, column:27]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"0010000000000001AAA\":\"v\"} Map<Id,String> !System.JSONException: bad id 0010000000000001AAA at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001-00000000001\" Id !System.JSONException: bad id 001-00000000001 at [line:1, column:18]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001-00000000001\"} Row !System.JSONException: bad id 001-00000000001 at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001-00000000001\"] List<Id> !System.JSONException: bad id 001-00000000001 at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001-00000000001\"} Map<String,Id> !System.JSONException: bad id 001-00000000001 at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001-00000000001\":\"v\"} Map<Id,String> !System.JSONException: bad id 001-00000000001 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001 00000000001\" Id !System.JSONException: bad id 001 00000000001 at [line:1, column:18]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001 00000000001\"} Row !System.JSONException: bad id 001 00000000001 at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001 00000000001\"] List<Id> !System.JSONException: bad id 001 00000000001 at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001 00000000001\"} Map<String,Id> !System.JSONException: bad id 001 00000000001 at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001 00000000001\":\"v\"} Map<Id,String> !System.JSONException: bad id 001 00000000001 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" 001000000000001\" Id !System.JSONException: bad id  001000000000001 at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\" 001000000000001\"} Row !System.JSONException: bad id  001000000000001 at [line:1, column:24]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" 001000000000001\"] List<Id> !System.JSONException: bad id  001000000000001 at [line:1, column:20]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\" 001000000000001\"} Map<String,Id> !System.JSONException: bad id  001000000000001 at [line:1, column:24]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\" 001000000000001\":\"v\"} Map<Id,String> !System.JSONException: bad id  001000000000001 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"001000000000001 \" Id !System.JSONException: bad id 001000000000001  at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"001000000000001 \"} Row !System.JSONException: bad id 001000000000001  at [line:1, column:24]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001 \"] List<Id> !System.JSONException: bad id 001000000000001  at [line:1, column:20]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"001000000000001 \"} Map<String,Id> !System.JSONException: bad id 001000000000001  at [line:1, column:24]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001 \":\"v\"} Map<Id,String> !System.JSONException: bad id 001000000000001  at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"abc\" Id !System.JSONException: bad id abc at [line:1, column:6]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"abc\"} Row !System.JSONException: bad id abc at [line:1, column:11]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"abc\"] List<Id> !System.JSONException: bad id abc at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"abc\"} Map<String,Id> !System.JSONException: bad id abc at [line:1, column:11]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"abc\":\"v\"} Map<Id,String> !System.JSONException: bad id abc at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"nope\" Id !System.JSONException: bad id nope at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"nope\"} Row !System.JSONException: bad id nope at [line:1, column:12]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"nope\"] List<Id> !System.JSONException: bad id nope at [line:1, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"nope\"} Map<String,Id> !System.JSONException: bad id nope at [line:1, column:12]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"nope\":\"v\"} Map<Id,String> !System.JSONException: bad id nope at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"abcdefghijklmno\" Id !System.JSONException: bad id abcdefghijklmno at [line:1, column:18]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"abcdefghijklmno\"} Row !System.JSONException: bad id abcdefghijklmno at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"abcdefghijklmno\"] List<Id> !System.JSONException: bad id abcdefghijklmno at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"abcdefghijklmno\"} Map<String,Id> !System.JSONException: bad id abcdefghijklmno at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"abcdefghijklmno\":\"v\"} Map<Id,String> !System.JSONException: bad id abcdefghijklmno at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"Abc000000000001\" Id !System.JSONException: bad id Abc000000000001 at [line:1, column:18]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"Abc000000000001\"} Row !System.JSONException: bad id Abc000000000001 at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"Abc000000000001\"] List<Id> !System.JSONException: bad id Abc000000000001 at [line:1, column:19]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"Abc000000000001\"} Map<String,Id> !System.JSONException: bad id Abc000000000001 at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"Abc000000000001\":\"v\"} Map<Id,String> !System.JSONException: bad id Abc000000000001 at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"zzz000000000001\" Id zzz000000000001"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"zzz000000000001\"} Row Row [zzz000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"zzz000000000001\"] List<Id> (zzz000000000001AAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"zzz000000000001\"} Map<String,Id> {k=zzz000000000001}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"zzz000000000001\":\"v\"} Map<Id,String> {zzz000000000001AAA=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"a00000000000001\" Id a00000000000001"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"a00000000000001\"} Row Row [a00000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a00000000000001\"] List<Id> (a00000000000001AAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"a00000000000001\"} Map<String,Id> {k=a00000000000001}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"a00000000000001\":\"v\"} Map<Id,String> {a00000000000001AAA=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"999000000000001\" Id 999000000000001"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"999000000000001\"} Row Row [999000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"999000000000001\"] List<Id> (999000000000001AAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"999000000000001\"} Map<String,Id> {k=999000000000001}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"999000000000001\":\"v\"} Map<Id,String> {999000000000001AAA=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"000000000000000\" Id 000000000000000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"000000000000000\"} Row Row [000000000000000AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"000000000000000\"] List<Id> (000000000000000)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"000000000000000\"} Map<String,Id> {k=000000000000000}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"000000000000000\":\"v\"} Map<Id,String> {000000000000000=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"000000000000000AAA\" Id 000000000000000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"000000000000000AAA\"} Row Row [000000000000000AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"000000000000000AAA\"] List<Id> (000000000000000)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"000000000000000AAA\"} Map<String,Id> {k=000000000000000}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"000000000000000AAA\":\"v\"} Map<Id,String> {000000000000000=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" Id "
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"\"} Row Row [] 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"\"] List<Id> ()"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"\"} Map<String,Id> {k=}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"\":\"v\"} Map<Id,String> {=v}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" Id !System.JSONException: bad id   at [line:1, column:4]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\" \"} Row !System.JSONException: bad id   at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] List<Id> !System.JSONException: bad id   at [line:1, column:5]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\" \"} Map<String,Id> !System.JSONException: bad id   at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\" \":\"v\"} Map<Id,String> !System.JSONException: bad id   at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"null\" Id !System.JSONException: bad id null at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":\"null\"} Row !System.JSONException: bad id null at [line:1, column:12]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"null\"] List<Id> !System.JSONException: bad id null at [line:1, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":\"null\"} Map<String,Id> !System.JSONException: bad id null at [line:1, column:12]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"null\":\"v\"} Map<Id,String> !System.JSONException: bad id null at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "5 Id !System.JSONException: bad id 5 at [line:1, column:3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":5} Row !System.JSONException: bad id 5 at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[5] List<Id> !System.JSONException: bad id 5 at [line:1, column:3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":5} Map<String,Id> !System.JSONException: bad id 5 at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "1.5 Id !System.JSONException: bad id 1.5 at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":1.5} Row !System.JSONException: bad id 1.5 at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[1.5] List<Id> !System.JSONException: bad id 1.5 at [line:1, column:5]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":1.5} Map<String,Id> !System.JSONException: bad id 1.5 at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "100000000000001 Id 100000000000001"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":100000000000001} Row Row [100000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[100000000000001] List<Id> (100000000000001AAA)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":100000000000001} Map<String,Id> {k=100000000000001}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "true Id !System.JSONException: bad id true at [line:1, column:9]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":true} Row !System.JSONException: bad id true at [line:1, column:10]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[true] List<Id> !System.JSONException: bad id true at [line:1, column:6]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":true} Map<String,Id> !System.JSONException: bad id true at [line:1, column:10]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{} Id !System.JSONException: bad id { at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":{}} Row !System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[{}] List<Id> !System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":{}} Map<String,Id> !System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] Id !System.JSONException: bad id [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":[]} Row !System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[[]] List<Id> !System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":[]} Map<String,Id> !System.JSONException: Illegal value for primitive"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null Id null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\":null} Row Row null"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] List<Id> (null)"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":null} Map<String,Id> {k=null}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"bad\"] Set<Id> !System.JSONException: bad id bad at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001\",\"001000000000001AAA\"] Set<Id> {001000000000001AAA}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001\":1,\"001000000000001AAA\":2} Map<Id,Integer> {001000000000001AAA=2}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"001000000000001\",   \"bad\"] List<Id> !System.JSONException: bad id bad at [line:1, column:28]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"i\" : \"bad\"} Row !System.JSONException: bad id bad at [line:1, column:13]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[{\"i\":\"001000000000001\"},{\"i\":\"bad\"}] List<Row> !System.JSONException: bad id bad at [line:1, column:36]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"001000000000001\":\"v\",\"bad\":\"v\"} Map<Id,String> !System.JSONException: bad id bad at [line:1, column:23]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"k\":{\"bad\":1}} Map<String,Map<Id,Integer>> !System.JSONException: bad id bad at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\n\"001000000000001\",\n  \"bad\"\n] List<Id> !System.JSONException: bad id bad at [line:3, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "  \"bad\" Id !System.JSONException: bad id bad at [line:1, column:8]"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "strict !System.JSONException: bad id bad at [line:1, column:11]"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parser !System.JSONException: bad id bad at [line:1, column:11]"
+    }
+  ],
+  "exception": null
+}

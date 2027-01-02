@@ -2,7 +2,7 @@
 
 export { ADDRESS_PARTS, addressMembers, addressOf, isAddress } from './address.ts';
 export { HashStore, sameValue } from './collections/collections-store.ts';
-export { foldedMap, itemsOf, type ListState, mapEntriesOf, readOnlyMap } from './collections/collections.ts';
+export { foldedMap, itemsOf, type ListState, mapEntriesOf, readOnlyMap, spellOutIds } from './collections/collections.ts';
 export { SealedMap } from './collections/sealed-map.ts';
 export { formatPattern, localePattern } from './dates/date-format.ts';
 export { type Fields, fieldsOf, localToUtc, offsetAt } from './dates/date-zones.ts';

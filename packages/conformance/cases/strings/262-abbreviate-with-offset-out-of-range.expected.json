@@ -1,0 +1,818 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 4: [a...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 4: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 9: [abcdef...]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"abcdefghij\" null null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

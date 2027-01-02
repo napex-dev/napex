@@ -1,0 +1,228 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 [Sb a_b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "2 [Sb aXb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3 [Sb a%b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 [Sb a\\b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "5 [Sb a\\_b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "6 [Sb a\\\\b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "7 [Sb a'b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "8 [Sb a\nb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "9 [Sb a\"b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "10 [Sb a\tb]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "class"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\_b' {5,6,}"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\%b' {4,5,6,}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\\b' {6,}"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\\_b' {}"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\'b' {7,}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\nb' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\Nb' {}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\tb' {10,}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\"b' {9,}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\u005Fb' {1,10,2,3,4,7,8,9,}"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\\\\'b' {}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb%\\_b' {5,6,}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Name = 'Sb a\\\\b' {4,}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Name = 'Sb a\\'b' {7,}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name = 'Sb a\\nb' {}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Name IN ('Sb a\\\\b') {4,}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "anonymous"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\_b' {5,6,}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\%b' {4,5,6,}"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\\b' {6,}"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\\_b' {}"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\'b' {7,}"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\nb' {}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\Nb' {}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\tb' {10,}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\"b' {9,}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\u005Fb' {1,10,2,3,4,7,8,9,}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb a\\\\\\'b' {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "Name LIKE 'Sb%\\_b' {5,6,}"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "Name = 'Sb a\\\\b' {4,}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Name = 'Sb a\\'b' {7,}"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "Name = 'Sb a\\nb' {}"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "Name IN ('Sb a\\\\b') {4,}"
+    }
+  ],
+  "exception": null
+}

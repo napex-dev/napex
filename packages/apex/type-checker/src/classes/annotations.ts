@@ -47,7 +47,7 @@ const DEFAULT_VALUE_FORMS: Record<string, RegExp> = {
 
 const SLDS_ICON = /^slds:(standard|custom|action|utility|doctype):[^:]+$/;
 const RESOURCE_ICON = /^resource:[^:]+:[^:]+$/;
-const COMPONENT_NAME = /^[^:\s-]+-.+$/;
+const COMPONENT_NAME = /^(\w+)(?:[:.](\w+)|-([\w-]+))$/;
 const TEST_TARGETS: Record<string, string> = { apexclass: 'class', apextrigger: 'trigger' };
 const SECOND_TARGET = /\s.*:/;
 const NAME = /^(?!(?:true|false|null)$)[a-z_]\w*$/i;
@@ -203,7 +203,7 @@ function checkValues(site: Site, annotation: string, written: A.Annotation, give
         else if (text(key) !== undefined && !isWellFormed(text(key)!)) badFormat(property);
       }
       const editor = text('configurationeditor');
-      if (editor !== undefined && !COMPONENT_NAME.test(editor)) report(`Invalid value for property configurationEditor: ${editor} is not a valid Lightning Web Component name`);
+      if (editor !== undefined && !isComponent(site, editor, written.loc)) report(`Invalid value for property configurationEditor: ${editor} is not a valid Lightning Web Component name`);
       return;
     }
     case 'InvocableVariable': {
@@ -216,6 +216,15 @@ function checkValues(site: Site, annotation: string, written: A.Annotation, give
     case 'IsTest':
       return checkTestProperties(site, given);
   }
+}
+
+function isComponent({ ck: { names }, cls }: Site, editor: string, loc: A.Loc): boolean {
+  const [, prefix, exact, hyphened] = COMPONENT_NAME.exec(editor) ?? [];
+  const name = exact ?? hyphened?.replaceAll('-', '');
+  if (!prefix || !name) return false;
+  if (prefix.toLowerCase() === 'lightning') throw new NotImplementedError('a configurationEditor of the namespace lightning', loc);
+  if (prefix === 'C') return false;
+  return !names || names.hasLightningComponent(prefix === 'c' ? namespaceOf(cls) : prefix, name);
 }
 
 function checkDefaultValue({ ck, cls, declared: { field }, report }: Site, value: string) {

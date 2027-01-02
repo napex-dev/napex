@@ -13,6 +13,7 @@ export { codeOnly, withoutComments } from './source/comments-blanked.ts';
 export { readFeatureParameters } from './source/feature-parameters.ts';
 export { parseLabels, readLabels } from './source/labels.ts';
 export { readComponents, readPages } from './source/pages.ts';
+export { readLightningComponents } from './source/lightning-components.ts';
 export * from './source/sources.ts';
 export { userClasses } from './user-classes.ts';
 export { variantRecordTypes } from './variants.ts';

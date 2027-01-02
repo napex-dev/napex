@@ -16,6 +16,7 @@ const KINDS = {
   page: [{ suffix: '.page' }],
   dataWeave: [{ suffix: '.dwl' }],
   component: [{ suffix: '.component' }],
+  lightningComponent: [{ suffix: '.js-meta.xml' }],
   labels: [{ suffix: '.labels-meta.xml' }, { suffix: '.labels' }],
   label: [{ suffix: '.label-meta.xml' }],
   translations: [{ suffix: '.translation-meta.xml', folder: 'translations' }, { suffix: '.translation', folder: 'translations' }],

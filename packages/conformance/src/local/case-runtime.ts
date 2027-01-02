@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { runtimeFactory, type Runtime } from '@napex/apex-interpreter';
 import { diskFile, diskTree, flowDefinitionsUnder, slashed } from '@napex/schema';
-import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels, readSignatures, signedClasses } from '@napex/project';
+import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels, readLightningComponents, readSignatures, signedClasses } from '@napex/project';
 import { builtInClasses, dataWeaveScriptClasses, packageStub, visualforceComponentsOf } from '@napex/apex-classes';
 import { CheckCache, type ProjectNames } from '@napex/apex-type-checker';
 import { ORG_DATA_DIR, ORG_SOURCE_DIR, VARIANT_SOURCE_DIR, scratchSchema } from './schema.ts';
@@ -18,6 +18,7 @@ const ORG_TRIGGERS_DIR = join(ORG_SOURCE_DIR, 'default', 'triggers');
 export type Knowledge = 'labels' | 'flows' | 'orgTypes' | 'names';
 
 const ASYNC_LIB_TRIGGER = 'btcdev.asyncbatchfailuretrigger';
+const ASYNC_LIB_COMPONENTS = new Set(['asyncbadgestyles', 'asyncchainmap', 'asyncjobsequence', 'asyncjobstep', 'asyncjobtimeline', 'asyncjobtimelinemodel']);
 
 interface SourceFile {
   path: string;
@@ -34,6 +35,7 @@ function readOrgSource() {
   const tree = diskTree(ORG_SOURCE_DIR);
   const signatures = readSignatures('packages/btcdev.json', ORG_DATA_DIR);
   const packageClasses = signedClasses(signatures);
+  const components = readLightningComponents([tree]);
   return {
     labels: readLabels([{ tree }]),
     ports: connectedPorts(flowDefinitionsUnder(tree)),
@@ -42,7 +44,11 @@ function readOrgSource() {
     pages: readPages([tree]),
     scripts: scriptsIn(ORG_SOURCE_DIR),
     asyncLib: packageStub(signatures),
-    names: { hasPackageClass: (name) => packageClasses.has(name.toLowerCase()), hasTrigger: (name) => name.toLowerCase() === ASYNC_LIB_TRIGGER } satisfies ProjectNames,
+    names: {
+      hasPackageClass: (name) => packageClasses.has(name.toLowerCase()),
+      hasTrigger: (name) => name.toLowerCase() === ASYNC_LIB_TRIGGER,
+      hasLightningComponent: (namespace, name) => (namespace ? namespace.toLowerCase() === signatures.namespace.toLowerCase() && ASYNC_LIB_COMPONENTS.has(name.toLowerCase()) : components.has(name.toLowerCase())),
+    } satisfies ProjectNames,
   };
 }
 

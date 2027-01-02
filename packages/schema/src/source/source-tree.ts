@@ -17,6 +17,7 @@ const KINDS = {
   dataWeave: [{ suffix: '.dwl' }],
   component: [{ suffix: '.component' }],
   labels: [{ suffix: '.labels-meta.xml' }, { suffix: '.labels' }],
+  label: [{ suffix: '.label-meta.xml' }],
   translations: [{ suffix: '.translation-meta.xml', folder: 'translations' }, { suffix: '.translation', folder: 'translations' }],
   flow: [{ suffix: '.flow-meta.xml' }, { suffix: '.flow', folder: 'flows' }],
   workflow: [{ suffix: '.workflow-meta.xml', folder: 'workflows' }, { suffix: '.workflow', folder: 'workflows' }],

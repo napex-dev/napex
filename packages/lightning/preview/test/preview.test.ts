@@ -131,6 +131,11 @@ describe('component preview', () => {
     expect(await save('lwc/accountCard/accountCard.js', 'clicks += 1', 'clicks += 2')).toEqual([{ type: 'restart' }]);
   });
 
+  it('restarts a component for a saved label, in the CustomLabels file or a file of its own', async () => {
+    expect(await save('labels/CustomLabels.labels-meta.xml', '<value>', '<value>New ')).toContainEqual({ type: 'restart' });
+    expect(await save('labels/Split_Title.label-meta.xml', 'Split title', 'New title')).toContainEqual({ type: 'restart' });
+  });
+
   it('reloads the org for an Apex save and fetches the wires again', async () => {
     const before = reloads;
     expect(await save('classes/AccountController.cls', 'ORDER BY Name', 'ORDER BY Title')).toEqual([{ type: 'wires' }]);

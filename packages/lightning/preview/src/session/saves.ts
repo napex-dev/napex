@@ -44,7 +44,7 @@ export function takeSave(changes: Change[], source: Source, problems: Problems):
         if (problem) problems.broken(problem);
       } else {
         saved.metadata = true;
-        if (/staticresources|\.labels|messageChannels|customPermissions|permissionsets/.test(file)) saved.restart = true;
+        if (/staticresources|\.labels?\b|messageChannels|customPermissions|permissionsets/.test(file)) saved.restart = true;
       }
     } catch (err) {
       problems.broken({ file, message: (err as Error).message });

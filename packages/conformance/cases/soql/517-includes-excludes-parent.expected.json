@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c INCLUDES ('Red') -> c1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('Red') -> c2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c INCLUDES ('') -> c2 c3 p1 p2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('') -> c1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('', 'Red') -> c1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c INCLUDES ('Red')) -> "
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c EXCLUDES ('Red')) -> c1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c = null -> c2 c3 p1 p2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c != 'Red' -> c2 c3 p1 p2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Name != 'zzz' -> c1 c2 c3 p1 p2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('Red') OR Name = 'zzz' -> c2 c3 p1 p2"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "children of p1 excluding Red c1"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "count excluding Red 4"
+    }
+  ],
+  "exception": null
+}

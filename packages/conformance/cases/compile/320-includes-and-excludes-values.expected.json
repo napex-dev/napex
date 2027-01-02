@@ -1,0 +1,20 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Sb_IncludesValues",
+      "problem": {"message":"Invalid bind expression type of List<String> for column of type String","line":2},
+      "others": [
+        {"message":"Invalid bind expression type of List<String> for column of type String","line":3},
+        {"message":"Invalid bind expression type of Set<String> for column of type String","line":4},
+        {"message":"Invalid bind expression type of Integer for column of type String","line":6},
+        {"message":"Invalid bind expression type of APEX_OBJECT for column of type String","line":7},
+        {"message":"SELECT Id FROM Sb_FiltType__c WHERE Multi__c INCLUDES (null)\n                                    ^\nERROR at Row:1:Column:37\ninvalid operator","line":8},
+        {"message":"SELECT Id FROM Sb_FiltType__c WHERE Multi__c INCLUDES (1)\n                                    ^\nERROR at Row:1:Column:37\nvalue of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes","line":11},
+        {"message":"SELECT Id FROM Sb_FiltType__c WHERE Multi__c EXCLUDES (true)\n                                    ^\nERROR at Row:1:Column:37\nvalue of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes","line":12},
+        {"message":"SELECT Id FROM Sb_FiltType__c WHERE Multi__c INCLUDES (TODAY)\n                                    ^\nERROR at Row:1:Column:37\nvalue of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes","line":13},
+        {"message":"SELECT Id FROM Sb_FiltType__c WHERE Multi__c INCLUDES ('Red', 1)\n                                    ^\nERROR at Row:1:Column:37\nvalue of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes","line":14}
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // What Security.stripInaccessible leaves of a list of records for the running user, and what it took away (cases tests/Tst_FieldAccess, Tst_UserModeAccess; docs/explanation/design/access.md).
 
-import { ApexException, NotImplementedError, copySObjectState, findField, ref, sobjectOf, type ApexObject, type ApexType, type SObjectState, type SourceLoc, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, copySObjectState, findField, ref, sobjectOf, type ApexObject, type ApexType, type SObjectState, type SourceLoc, type Value, refusePartialChildren } from '@napex/apex-model';
 import type { AccessView } from '../access-view.ts';
 import { keepsField, keepsObject, type AccessType } from './inaccessible.ts';
 
@@ -48,6 +48,7 @@ function stripped(run: Stripping, s: SObjectState, index: number): SObjectState 
     if (!keepsObject(mine, access, parent.describe)) throw new NotImplementedError(`Security.stripInaccessible of a parent record of ${parent.describe.name}, which the user may not ${access.toLowerCase()}`, run.loc);
     copy.parents.set(key, { name: slot.name, value: ref({ type: (slot.value as { v: ApexObject }).v.type, fields: new Map(), native: stripped(run, parent, index) }) });
   }
+  refusePartialChildren(copy, 'Security.stripInaccessible', run.loc);
   for (const [key, slot] of copy.children) {
     const list = slot.value?.t === 'Ref' ? slot.value.v : undefined;
     const items = ((list?.native as { items?: Value[] } | undefined)?.items ?? []).map((item) => (item?.t === 'Ref' ? sobjectOf(item.v) : undefined));

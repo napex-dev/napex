@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list Sbp000 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list getSObjects Sbp000"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "list records Sbp000 | after 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list Sbp001 | 1 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list getSObjects Sbp001 | 1"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "list records Sbp001 | 1 0 | after 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list Sbp200 | 200 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list getSObjects Sbp200 | 200"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "list records Sbp200 | 1 0 | after 200"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list Sbp201 | 201 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list getSObjects Sbp201 | 201"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "list records Sbp201 | 1 0 | after 201"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list Sbp450 | 450 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list getSObjects Sbp450 | 450"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "list records Sbp450 | 1 0 | after 450"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in lists Sbp000 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in lists getSObjects Sbp000"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in lists records Sbp000 | after 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in lists Sbp001 | 1 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in lists getSObjects Sbp001 | 1"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in lists records Sbp001 | 1 0 | after 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in lists Sbp200 | 199 1 | 1 1 | after 1"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in lists getSObjects Sbp200 | 199 | 1"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in lists records Sbp200 | 1 0 | 200 1 | after 200"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in lists Sbp201 | 199 2 | 2 2 | after 2"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in lists getSObjects Sbp201 | 199 | 2"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in lists records Sbp201 | 1 0 | 200 2 | after 201"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in lists Sbp450 | 199 200 | 200 251 | 51 251 | after 251"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in lists getSObjects Sbp450 | 199 | 200 | 51"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in lists records Sbp450 | 1 0 | 200 200 | 400 251 | after 450"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in records Sbp000 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in records getSObjects Sbp000"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in records records Sbp000 | after 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in records Sbp001 | 1 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in records getSObjects Sbp001 | 1"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in records records Sbp001 | 1 0 | after 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in records Sbp200 | 200 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in records getSObjects Sbp200 | 200"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in records records Sbp200 | 1 0 | after 200"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in records Sbp201 | 201 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in records getSObjects Sbp201 | 201"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in records records Sbp201 | 1 0 | after 201"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "in records Sbp450 | 450 0 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "in records getSObjects Sbp450 | 450"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "in records records Sbp450 | 1 0 | after 450"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "new unsaved | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "new getSObjects unsaved"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "new records unsaved | after 0"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "not queried Sbp001 | after 0"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "not queried getSObjects Sbp001 System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: Opportunity.Tasks"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "not queried records Sbp001 | after 0"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "second loop 450"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "getSObjects records 450"
+    }
+  ],
+  "exception": null
+}

@@ -17,6 +17,7 @@ export {
   countDmlRows,
   countPublishImmediate,
   countQuery,
+  countQueryRows,
   countSosl,
   countOf,
   machineValue,

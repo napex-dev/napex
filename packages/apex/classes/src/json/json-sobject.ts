@@ -81,7 +81,7 @@ export function deserializeSObject(ctx: NativeContext, n: Node, sobject: string,
       const key = child.relationshipName!.toLowerCase();
       const result = queryResult(ctx, v, child.childSObject, strict, read);
       s.children.set(key, { name: child.relationshipName!, value: result.list });
-      if (!result.done) (s.incompleteChildren ??= new Set()).add(key);
+      if (!result.done) (s.incompleteChildren ??= new Map()).set(key, undefined);
       continue;
     }
     if (polymorphic) throw unknownParent();

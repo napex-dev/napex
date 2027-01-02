@@ -1,0 +1,30 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Sb_ListLoopForms",
+      "problem": {"message":"Invalid loop variable type expected SObject was List<Account>","line":8},
+      "others": [
+        {"message":"Invalid loop variable type expected Account was List<Account>","line":12},
+        {"message":"Invalid loop variable type expected Account was List<Account>","line":13},
+        {"message":"Invalid loop variable type expected Account was List<Account>","line":14},
+        {"message":"Invalid loop variable type expected Account was List<Account>","line":15},
+        {"message":"Invalid loop variable type expected SObject was List<SObject>","line":16},
+        {"message":"Invalid loop variable type expected Account was List<Account>","line":17},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":21},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":22},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":23},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":24},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":25},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":26},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List.","line":27},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List of: Account","line":28},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List of: Account","line":29},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List of: Account","line":30},
+        {"message":"Loop variable must be a generic SObject or List or a concrete SObject or List of: Account","line":31},
+        {"message":"Invalid loop variable type expected SObject was List<Account>","line":33},
+        {"message":"Invalid loop variable type expected Account was List<Account>","line":36}
+      ]
+    }
+  ]
+}

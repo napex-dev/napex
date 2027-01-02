@@ -96,7 +96,7 @@ function put(at: Asking, s: SObjectState, r: StoredRecord, f: FieldDescribe): vo
   if (v !== null) setField(s, f, v);
 }
 
-function children(at: Asking, d: SObjectDescribe, r: StoredRecord, s: SObjectState, q: Query): void {
+export function childQuery(at: Asking, d: SObjectDescribe, q: Query) {
   const [parent, name] = q.from.includes('.') ? [q.from.slice(0, q.from.indexOf('.')), q.from.slice(q.from.indexOf('.') + 1)] : [d.name, q.from];
   if (parent.toLowerCase() !== d.name.toLowerCase()) throw noRelationship(parent);
   const rel = findChildRelationship(d, name);
@@ -105,11 +105,16 @@ function children(at: Asking, d: SObjectDescribe, r: StoredRecord, s: SObjectSta
   const fk = findField(cd, rel.field);
   const id = findField(cd, 'Id');
   if (!fk || !id) throw new NotImplementedError(`the child relationship ${d.name}.${q.from}: ${cd.name} has no field ${rel.field}`, at.loc);
-  const key = (rel.relationshipName ?? name).toLowerCase();
+  return { name: rel.relationshipName ?? name, cd, fk, shape: (rows: readonly StoredRecord[]) => rows.map((c) => build(at, cd, c, q, [fk, id])) };
+}
+
+function children(at: Asking, d: SObjectDescribe, r: StoredRecord, s: SObjectState, q: Query): void {
+  const { name, cd, fk, shape } = childQuery(at, d, q);
+  const key = name.toLowerCase();
   if (s.children.has(key)) throw new NotImplementedError(`the child relationship ${name} twice in one query`, at.loc);
   const own = childRows(at, cd, fk, r.id, q);
   const matched = q.where ? filtered(at, cd, own, q.where, q.allRows) : own;
-  const list = at.run.host.listOf(cd.name, arranged(at, cd, matched, q).map((c) => build(at, cd, c, q, [fk, id])));
-  s.children.set(key, { name: rel.relationshipName ?? name, value: list });
+  const list = at.run.host.listOf(cd.name, shape(arranged(at, cd, matched, q)));
+  s.children.set(key, { name, value: list });
   s.queried!.add(key);
 }

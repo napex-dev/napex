@@ -6,7 +6,7 @@ import { builtInClasses } from './index.ts';
 const account: SObjectDescribe = { name: 'Account', keyPrefix: '001', label: 'Account', fields: [{ name: 'Id', type: 'id' }, { name: 'Name', type: 'string' }] };
 
 const classes: [string, NativeClassDef][] = [];
-const registry = { defineClass: (name: string, def: NativeClassDef) => void classes.push([name, def]), defineQueryEngine() {}, defineSearchEngine() {}, defineStatementHooks() {}, defineHeapLimit() {}, defineEmailRenderer() {} } satisfies Registry;
+const registry = { defineClass: (name: string, def: NativeClassDef) => void classes.push([name, def]), defineQueryEngine() {}, defineQueryLoop() {}, defineSearchEngine() {}, defineStatementHooks() {}, defineHeapLimit() {}, defineEmailRenderer() {} } satisfies Registry;
 for (const classes of builtInClasses) classes.register(registry);
 
 const samples: Record<string, string> = {

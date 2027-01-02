@@ -1,0 +1,108 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "few 66 Sbp000 132 1 132"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "few 66 Sbp066 132 1 198"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "few 66 Sbp132 132 1 250"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "few 52 Sbp198 104 1 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "few text 66 1 132"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "few text 66 1 198"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "few text 66 1 250"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "few text 52 1 250"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "many 3 Sbp000 1 4"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "many 1 Sbp003 1 70"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "looped 452 1 323"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "many 66 Sbp004 1 389"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "many 66 Sbp070 1 455"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "many 66 Sbp136 1 503"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "many 48 Sbp202 1 503"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "record size 452"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "outside a loop 452"
+    }
+  ],
+  "exception": null
+}

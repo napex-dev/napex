@@ -17,7 +17,7 @@ import {
   type JsonValue,
   type NativeContext,
   type SObjectState,
-  type Value,
+  type Value, refusePartialChildren
 } from '@napex/apex-model';
 import { jsonError, parse, NULL, type Node } from '@napex/apex-values';
 import { typed, typeOf, untyped } from './json-typed.ts';
@@ -180,6 +180,7 @@ function blobFieldNode(bytes: Uint8Array): Node {
 
 function sobjectNode(walk: Walk, s: SObjectState): Node {
   const { ctx } = walk;
+  refusePartialChildren(s, 'JSON', ctx.loc);
   const id = s.fields.get('id')?.value;
   const attributes: [string, Node][] = [['type', str(s.describe.name)]];
   if (id?.t === 'String') attributes.push(['url', str(`/services/data/v${API_VERSION}/sobjects/${s.describe.name}/${id.v}`)]);

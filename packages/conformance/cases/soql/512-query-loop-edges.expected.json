@@ -1,0 +1,63 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "kids 1 199 Sbp000 Normal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "kids 2 200 Sbp199 Normal"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "kids 3 180 Sbp399 High"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "kids 4 46 Sbp599 High"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "again 605"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "System.QueryException: Aggregate query has too many rows for direct assignment, use FOR loop"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "copy 605"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "populated {Id, Name, Tasks}"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "kept 3"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "kept children 586 585"
+    }
+  ],
+  "exception": null
+}

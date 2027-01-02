@@ -106,6 +106,11 @@ export function countQuery(run: OrgRun, rows: number, loc: SourceLoc, result?: V
   const c = current(run);
   if (!rowsOnly) c.queries++;
   if (c.queries > (inJob(run) ? 200 : LIMIT_QUERIES)) exceeded(run, 'SOQL queries', c.queries, inJob(run) ? 200 : LIMIT_QUERIES, loc);
+  countQueryRows(run, rows, loc);
+}
+
+export function countQueryRows(run: OrgRun, rows: number, loc: SourceLoc): void {
+  const c = current(run);
   c.queryRows += rows;
   if (c.queryRows > LIMIT_QUERY_ROWS) throw new NotImplementedError(`going over the query rows limit (${c.queryRows} of ${LIMIT_QUERY_ROWS})`, loc);
 }

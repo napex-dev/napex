@@ -199,3 +199,4 @@ An issue number in a record written before development moved to this repository,
 | [0251](0251-test-load-data.md) | Test.loadData saves through the order of execution as an entry of its own |
 | [0252](0252-approximated-heap.md) | The heap is approximated from sizes measured in an org |
 | [0253](0253-test-timeout.md) | A run looks at the clock itself to stop a test that never ends |
+| [0254](0254-query-loop-batches.md) | A for loop over a query reads its rows in the org's batches |

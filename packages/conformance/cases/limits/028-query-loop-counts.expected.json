@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "list 1 400"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "list 1 450"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "list 1 450"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "list after 1 450"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "text 1 400"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "text 1 450"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "text 1 450"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "text after 1 450"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "binds 1 1 450"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "binds 200 1 450"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "binds 201 1 450"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "binds 401 1 450"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "binds 450 1 450"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 1 1 200"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 200 1 200"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 201 1 450"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 401 1 450"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "record 450 1 450"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "record text 1 1 200"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "record text 200 1 200"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "record text 201 1 450"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "record text 401 1 450"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "record text 450 1 450"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "list break 1 400"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "record break 200"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "round"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "no rows 1 0"
+    }
+  ],
+  "exception": null
+}

@@ -1,7 +1,8 @@
 // SObject values: the shape the runtime and the native classes both read and write, through these helpers only (docs/explanation/design/language.md).
 import type { NativeContext } from './contract.ts';
-import { ApexException, NotImplementedError, decimalOfDouble, holdsNaN } from './errors.ts';
+import { ApexException, NotImplementedError, decimalOfDouble, holdsNaN, type SourceLoc } from './errors.ts';
 import { NO_ID, idFromText, idSuffix, isIdText } from './ids.ts';
+import type { LaterChildren } from './later-children.ts';
 import { javaHashOrder } from './java-hash.ts';
 import { qualify, unprefixed } from './namespaces.ts';
 import type { ChildRelationship, FieldDescribe, SObjectDescribe } from './sobject-schema.ts';
@@ -17,12 +18,33 @@ export interface AskedRules {
   autoResponse?: true;
 }
 
+export class IncompleteChildren extends ApexException {
+  readonly readAt: SourceLoc;
+  readonly atHand: Value;
+  readonly later: LaterChildren | undefined;
+
+  constructor(readAt: SourceLoc, atHand: Value, later: LaterChildren | undefined) {
+    super('System.QueryException', 'Aggregate query has too many rows for direct assignment, use FOR loop');
+    this.readAt = readAt;
+    this.atHand = atHand;
+    this.later = later;
+  }
+}
+
+export function checkComplete(s: SObjectState, key: string, loc: SourceLoc): void {
+  if (s.incompleteChildren?.has(key)) throw new IncompleteChildren(loc, s.children.get(key)!.value, s.incompleteChildren.get(key));
+}
+
+export function refusePartialChildren(s: SObjectState, feature: string, loc: SourceLoc): void {
+  for (const later of s.incompleteChildren?.values() ?? []) if (later) throw new NotImplementedError(`${feature} of a record whose child rows a for loop over a query holds in part`, loc);
+}
+
 export interface SObjectState {
   readonly describe: SObjectDescribe;
   readonly fields: Map<string, Slot>;
   readonly parents: Map<string, Slot>;
   readonly children: Map<string, Slot>;
-  incompleteChildren?: Set<string>;
+  incompleteChildren?: Map<string, LaterChildren | undefined>;
   queried?: Set<string>;
   eventId?: string;
   unmade?: ReadonlyMap<string, string>;
@@ -60,7 +82,7 @@ export function copySObjectState(s: SObjectState, copy: (v: Value) => Value): SO
     ...(s.hashOrder ? { hashOrder: true as const } : {}),
     ...(s.unmade ? { unmade: s.unmade } : {}),
     ...(s.eventId ? { eventId: s.eventId } : {}),
-    ...(s.incompleteChildren ? { incompleteChildren: new Set(s.incompleteChildren) } : {}),
+    ...(s.incompleteChildren ? { incompleteChildren: new Map(s.incompleteChildren) } : {}),
     [SOBJECT_STATE]: true,
   };
   return native;

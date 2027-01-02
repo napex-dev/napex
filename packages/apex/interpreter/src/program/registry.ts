@@ -1,4 +1,4 @@
-import { type StatementHooks, type NativeClassDef, type NativeContext, type NativeConstructor, type NativeInstanceMethod, type NativeMethod, type NativeProperty, type ApexObject, type NativeClasses, type Query, type RenderedEmail, type SoslSearch, type Registry, type Value, type ValueTag, type NativeSignature, asId, isId18 } from '@napex/apex-model';
+import { type StatementHooks, type NativeClassDef, type NativeContext, type NativeConstructor, type NativeInstanceMethod, type NativeMethod, type NativeProperty, type ApexObject, type NativeClasses, type Query, type RenderedEmail, type SoslSearch, type Registry, type Value, type ValueTag, type NativeSignature, asId, isId18, type QueryLoop } from '@napex/apex-model';
 import { guarded } from './native-bug.ts';
 
 function answeringId<F>(impl: F): F {
@@ -73,6 +73,13 @@ export class NativeRegistry implements Registry {
   }
 
   queryEngine: ((ctx: NativeContext, query: Query) => Value) | undefined;
+
+  queryLoop: QueryLoop | undefined;
+
+  defineQueryLoop(loop: QueryLoop): void {
+    if (this.queryLoop) throw new Error('a query loop is already registered');
+    this.queryLoop = loop;
+  }
 
   searchEngine: ((ctx: NativeContext, search: SoslSearch) => Value) | undefined;
 

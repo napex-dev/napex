@@ -1,6 +1,6 @@
 // The rows a query cursor holds: their Ids and order stay as the cursor was made, and their values are read at each fetch, whether or not they still match the WHERE. A deleted row is left out, and a page goes past it. Only the user who made it may fetch, and a fetch checks no access again (cases soql/482-484, 491, tests/Tst_CursorAccess).
 
-import { ApexException, NotImplementedError, isCustomMetadata, sobjectOf, type ApexObject, type Query } from '@napex/apex-model';
+import { ApexException, NotImplementedError, isCustomMetadata, sobjectOf, type ApexObject, type Query, type SObjectDescribe } from '@napex/apex-model';
 import { runningUserId, type OrgRun, type StoredRecord } from '../../records/index.ts';
 import { asking, type Asking, type Querier } from '../querier.ts';
 import { rowsById } from '../views/computed-views.ts';
@@ -73,8 +73,11 @@ export function heldPage(run: OrgRun, querier: Querier, held: HeldQuery, from: n
   });
 }
 
+export function liveRows(at: Asking, d: SObjectDescribe, q: Query) {
+  return { row: rowsById(at, d, q), shape: (rows: StoredRecord[]) => shaped(at, d, rows, q).rows };
+}
+
 function standing(at: Asking, written: Query) {
   const d = describeOf(at, written.from);
-  const q = { ...unqualified(d, written), allRows: undefined };
-  return { row: rowsById(at, d, q), shape: (rows: StoredRecord[]) => shaped(at, d, rows, q).rows };
+  return liveRows(at, d, { ...unqualified(d, written), allRows: undefined });
 }

@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "change and add | (Sbp0 150 0) | (Sbp1 150 0) | (Sbp2 110 110, Sbp3 50 0) | (Sbp4 50 0, Sbp5 50 0)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "delete | (Sbp0 150 0) | (Sbp1 150 0) | (Sbp2 0 0, Sbp3 50 0, Sbp4 50 0, Sbp5 50 0)"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "delete parent | (Sbp0 150 0) | (Sbp1 150 0) | (Sbp3 50 0, Sbp4 50 0, Sbp5 50 0)"
+    }
+  ],
+  "exception": null
+}

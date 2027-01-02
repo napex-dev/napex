@@ -51,7 +51,7 @@ export function rowsById(at: Asking, d: SObjectDescribe, q: Query): (id: string)
   }
   return (id) => {
     const r = at.run.store.records.get(id);
-    return r && !r.deleted && !hiddenFromQuery(r, q) ? r : undefined;
+    return r && (q.allRows || !r.deleted) && !hiddenFromQuery(r, q) ? r : undefined;
   };
 }
 

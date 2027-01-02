@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 0 sent",
+      "stackTrace": "Class.Tst_CalloutSetupSavesNothing.afterStopTest: line 44, column 1"
+    },
+    {
+      "name": "beforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 0 sent",
+      "stackTrace": "Class.Tst_CalloutSetupSavesNothing.beforeStartTest: line 28, column 1"
+    },
+    {
+      "name": "insideStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 0 sent",
+      "stackTrace": "Class.Tst_CalloutSetupSavesNothing.insideStartTest: line 35, column 1"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ export interface Job {
   readonly link: number;
   readonly loc: SourceLoc;
   readonly name: string;
+  aborted?(run: OrgRun): boolean;
   run(at: JobHost): void;
   failed?(at: JobHost, error: string | undefined): void;
 }

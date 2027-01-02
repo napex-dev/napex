@@ -7,23 +7,31 @@ import {
   findChildRelationship,
   findField,
   findRelationship,
-  idSuffix,
   newSObject,
   ref,
   setField,
   setParent,
   sobjectOf,
-  string,
   type NativeContext,
   type SObjectDescribe,
   type Value,
 } from '@napex/apex-model';
 import { jsonError } from '@napex/apex-values';
-import { readSObjectField, type ReadValue } from './json-sobject-field.ts';
+import { readSObjectField, type ReadValue, type RowPlace } from './json-sobject-field.ts';
 import type { Node } from '@napex/apex-values';
 
 export type { ReadValue };
 type Obj = Extract<Node, { k: 'obj' }>;
+
+const TYPED: RowPlace = { throughTree: false, polymorphic: false, below: 'no parent' };
+const AS_SOBJECT: RowPlace = { ...TYPED, throughTree: true };
+
+function parentPlace({ throughTree, below }: RowPlace, polymorphic: boolean): RowPlace {
+  if (polymorphic) return { throughTree: true, polymorphic, below: throughTree ? 'a polymorphic parent in a tree' : 'a polymorphic parent' };
+  return { throughTree, polymorphic, below: below === 'no parent' ? 'a parent' : below };
+}
+
+const childPlace = (row: RowPlace): RowPlace => ({ ...row, polymorphic: false });
 
 const rowFailed = () => jsonError("Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row");
 const unknownParent = () => jsonError('Cannot deserialize instance of <unknown> from null value null or request may be missing a required field');
@@ -44,22 +52,19 @@ function inlined(describe: SObjectDescribe, entries: [string, Node][]): [string,
   );
 }
 
-export function deserializeSObject(ctx: NativeContext, n: Node, sobject: string, strict: boolean, read: ReadValue, polymorphic = false): Value {
+export function deserializeSObject(ctx: NativeContext, n: Node, sobject: string, strict: boolean, read: ReadValue, row: RowPlace = TYPED): Value {
   if (n.k !== 'obj') throw rowFailed();
   const describe = ctx.sobject(sobject)!;
   const obj = newSObject(describe);
   const s = sobjectOf(obj)!;
   s.hashOrder = true;
-  for (const [k, v] of strict || polymorphic ? n.entries : inlined(describe, n.entries)) {
+  for (const [k, v] of strict || row.polymorphic ? n.entries : inlined(describe, n.entries)) {
     if (k === 'attributes') continue;
     const field = findField(describe, k);
     if (field) {
-      if (field.type === 'id' && v.k === 'str') {
-        setField(s, field, string(/^[a-zA-Z0-9]{15}$/.test(v.v) ? v.v + idSuffix(v.v) : v.v));
-        continue;
-      }
       if (field.type === 'base64' && v.k !== 'null') throw blobFieldError(ctx, k, v);
-      setField(s, field, fieldValue(describe, field, readSObjectField(ctx, v, field, strict, read)));
+      const value = readSObjectField(ctx, v, field, strict, read, row);
+      setField(s, field, field.type === 'id' ? value : fieldValue(describe, field, value));
       continue;
     }
     const lookup = findRelationship(describe, k);
@@ -73,18 +78,18 @@ export function deserializeSObject(ctx: NativeContext, n: Node, sobject: string,
       const parentType = targets.length === 1 ? targets[0]! : typeNamed(v);
       if (targets.length !== 1 && (!parentType || !ctx.sobject(parentType))) throw unknownParent();
       if (!targets.some((t) => t.toLowerCase() === parentType!.toLowerCase())) continue;
-      setParent(s, lookup, deserializeSObject(ctx, v, parentType!, strict, read, targets.length > 1));
+      setParent(s, lookup, deserializeSObject(ctx, v, parentType!, strict, read, parentPlace(row, targets.length > 1)));
       continue;
     }
     const child = findChildRelationship(describe, k);
     if (child) {
       const key = child.relationshipName!.toLowerCase();
-      const result = queryResult(ctx, v, child.childSObject, strict, read);
+      const result = queryResult(ctx, v, child.childSObject, strict, read, childPlace(row));
       s.children.set(key, { name: child.relationshipName!, value: result.list });
       if (!result.done) (s.incompleteChildren ??= new Map()).set(key, undefined);
       continue;
     }
-    if (polymorphic) throw unknownParent();
+    if (row.polymorphic) throw unknownParent();
     if (strict) throw jsonError(`No such column '${k}' on sobject of type ${describe.name}`);
   }
   return ref(obj);
@@ -94,7 +99,7 @@ export function deserializeNamedSObject(ctx: NativeContext, n: Node, strict: boo
   if (n.k !== 'obj') throw rowFailed();
   const named = typeNamed(n);
   if (!named || !ctx.sobject(named)) throw jsonError('Nested object for polymorphic foreign key must have an attributes field before any other fields.');
-  return deserializeSObject(ctx, n, named, strict, read);
+  return deserializeSObject(ctx, n, named, strict, read, AS_SOBJECT);
 }
 
 function typeNamed(n: Obj): string | undefined {
@@ -103,7 +108,7 @@ function typeNamed(n: Obj): string | undefined {
   return type?.k === 'str' ? type.v : undefined;
 }
 
-function queryResult(ctx: NativeContext, v: Node, childType: string, strict: boolean, read: ReadValue): { list: Value; done: boolean } {
+function queryResult(ctx: NativeContext, v: Node, childType: string, strict: boolean, read: ReadValue, row: RowPlace): { list: Value; done: boolean } {
   if (v.k === 'null') return { list: null, done: true };
   if (v.k !== 'obj') throw jsonError("QueryResult must start with '{'");
   let done = false;
@@ -122,7 +127,7 @@ function queryResult(ctx: NativeContext, v: Node, childType: string, strict: boo
   }
   const list = ctx.construct({ name: 'List', args: [{ name: childType, args: [] }] }, []);
   for (const r of records ?? []) {
-    const record = deserializeSObject(ctx, r, childType, strict, read);
+    const record = deserializeSObject(ctx, r, childType, strict, read, row);
     if (counted) ctx.call(list, 'add', [record]);
   }
   return { list, done };

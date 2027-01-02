@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Name, COUNT(Id) c rows 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT Name, COUNT(Id) c String 1 (null=a row) containsKey(null) true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Name, COUNT(Id) c Id 1 containsKey(null) false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "SELECT Name, COUNT(Id) c new String !System.ListException: Row with null Id at index: 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Name Id, COUNT(Id) c rows 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT Name Id, COUNT(Id) c String 2 (Sb_Agg1=a row, Sb_Agg2=a row) containsKey(null) false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Name Id, COUNT(Id) c Id 2 containsKey(null) false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "SELECT Name Id, COUNT(Id) c new String 2 (Sb_Agg1=a row, Sb_Agg2=a row) containsKey(null) false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT MAX(Id) Id rows 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT MAX(Id) Id String 1 (an Id of 18=a row) containsKey(null) false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT MAX(Id) Id Id 1 containsKey(null) false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "SELECT MAX(Id) Id new String 1 (an Id of 18=a row) containsKey(null) false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id, COUNT(Name) c rows 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT Id, COUNT(Name) c String 2 (an Id of 18=a row, an Id of 18=a row) containsKey(null) false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Id, COUNT(Name) c Id 2 containsKey(null) false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "SELECT Id, COUNT(Name) c new String 2 (an Id of 18=a row, an Id of 18=a row) containsKey(null) false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Name) c rows 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Name) c String 1 (null=a row) containsKey(null) true"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Name) c Id 1 containsKey(null) false"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Name) c new String !System.ListException: Row with null Id at index: 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "typed 1 true"
+    }
+  ],
+  "exception": null
+}

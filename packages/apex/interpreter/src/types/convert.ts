@@ -1,7 +1,7 @@
 // Interpreter: conversion — a value as a slot of a written type holds it.
 
 import type * as A from '@napex/apex-parser';
-import { ApexException, asString, datetimeOfDate, string, toId, type Value } from '@napex/apex-model';
+import { ApexException, asString, datetimeOfDate, toId, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { formatTypeTight } from '../program/type-names.ts';
 import { coerce } from '../operators/ops.ts';
@@ -36,7 +36,7 @@ function makeConverter(typeName: string): Converter {
         }
         return takesDatetime ? (datetimeOfDate(v) ?? v) : v;
       case 'String': {
-        if (!takesId) return takesString && v.id ? string(v.v) : v;
+        if (!takesId) return takesString ? asString(v) : v;
         return toId(v);
       }
       case 'Boolean':

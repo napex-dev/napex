@@ -1,6 +1,6 @@
 import { string, type SeedRecord, type SObjectDescribe } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
-import { adoptRecords, createOrgRun, type Kind, type Kinds, type OrgRun, splitRun, undoPoint } from '../index.ts';
+import { adoptRecords, createOrgRun, type Kind, type Kinds, markDml, type OrgRun, splitRun, undoPoint } from '../index.ts';
 import { fakeOrgHost } from '../../../test/org-host.ts';
 
 const widget = { name: 'Widget__c', keyPrefix: 'a01', fields: [{ name: 'Id', type: 'id' }, { name: 'Name', type: 'string' }] } as unknown as SObjectDescribe;
@@ -34,6 +34,15 @@ describe('an org run', () => {
     expect(next.cache.values).not.toBe(run.cache.values);
     expect(next.user.runAs).toEqual([]);
     expect(next.email.reserved).toBe(0);
+  });
+
+  it('hands pending DML of @TestSetup to a test method, without its savepoint, and none to the transaction after a commit', () => {
+    const run = createOrgRun(host());
+    markDml(run);
+    run.callouts.savepoint = true;
+    const pending = (next: OrgRun) => ({ dml: next.callouts.pendingDml, savepoint: next.callouts.savepoint });
+    expect(pending(run.carry(host()))).toEqual({ dml: true, savepoint: false });
+    expect(pending(run.carry({ ...host(), runningLive: () => true }))).toEqual({ dml: false, savepoint: false });
   });
 
   it('gives its records as a snapshot to a run over an edited schema', () => {

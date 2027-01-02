@@ -11,7 +11,6 @@ interface Context {
   readonly maximums: 'sync' | 'async';
   readonly refusal?: Refusal;
   readonly limitWhenRefused?: number;
-  readonly leavesWorkPending?: boolean;
 }
 
 const CONTEXTS: Record<ContextKind, Context> = {
@@ -19,7 +18,7 @@ const CONTEXTS: Record<ContextKind, Context> = {
   future: { maximums: 'async' },
   batch: { maximums: 'async', limitWhenRefused: 0 },
   scheduled: { maximums: 'sync', refusal: 'scheduled' },
-  event: { maximums: 'sync', refusal: 'trigger', leavesWorkPending: true },
+  event: { maximums: 'sync', refusal: 'trigger' },
 };
 
 const freshStacks = ({ email, jobs }: OrgRun): number[][] => [email.counts, jobs.queueableJobs];
@@ -27,7 +26,7 @@ const freshStacks = ({ email, jobs }: OrgRun): number[][] => [email.counts, jobs
 function openCallouts({ callouts }: OrgRun, opened: Partial<OrgRun['callouts']>): () => void {
   const { counts, limit, pendingDml, savepoint, refusal } = callouts;
   Object.assign(callouts, opened);
-  return () => void Object.assign(callouts, { counts, limit, pendingDml, savepoint, refusal });
+  return () => void Object.assign(callouts, { counts, limit, pendingDml: pendingDml || callouts.pendingDml, savepoint: savepoint || callouts.savepoint, refusal });
 }
 
 function openContext(run: OrgRun, sync: boolean, opened: Partial<OrgRun['callouts']>): () => void {
@@ -53,38 +52,31 @@ function within<T>(close: () => void, work: () => T): T {
   }
 }
 
-export const inBatchTransaction = <T>(run: OrgRun, work: () => T): T => within(openContext(run, false, { pendingDml: false, savepoint: false }), work);
+export const commitWork = ({ callouts }: OrgRun): void => void Object.assign(callouts, { pendingDml: false, savepoint: false });
+
+export function inBatchTransaction<T>(run: OrgRun, work: () => T): T {
+  commitWork(run);
+  return within(openContext(run, false, {}), work);
+}
 
 export const inFinalizerContext = <T>(run: OrgRun, work: () => T): T => within(openContext(run, false, { limit: MAX_CALLOUTS, refusal: null }), work);
 
 export function inLimitContext<T>(run: OrgRun, kind: ContextKind, work: () => T, refusal: Refusal | null = CONTEXTS[kind].refusal ?? null): T {
-  const { maximums, limitWhenRefused = MAX_CALLOUTS, leavesWorkPending } = CONTEXTS[kind];
-  const close = openContext(run, maximums === 'sync', { limit: refusal ? limitWhenRefused : MAX_CALLOUTS, pendingDml: false, savepoint: false, refusal });
-  try {
-    return work();
-  } finally {
-    const { pendingDml, savepoint } = run.callouts;
-    close();
-    if (leavesWorkPending) {
-      run.callouts.pendingDml ||= pendingDml;
-      run.callouts.savepoint ||= savepoint;
-    }
-  }
+  const { maximums, limitWhenRefused = MAX_CALLOUTS } = CONTEXTS[kind];
+  return within(openContext(run, maximums === 'sync', { limit: refusal ? limitWhenRefused : MAX_CALLOUTS, pendingDml: false, savepoint: false, refusal }), work);
 }
 
 const testStacks = (run: OrgRun): number[][] => [run.callouts.counts, ...freshStacks(run)];
-
-const allowCallouts = ({ callouts }: OrgRun): void => void Object.assign(callouts, { pendingDml: false, savepoint: false });
 
 export function openTestContext(run: OrgRun): void {
   run.limits.lastResult = undefined;
   run.limits.contexts.push(freshCounts());
   for (const stack of testStacks(run)) stack.push(0);
-  allowCallouts(run);
+  commitWork(run);
 }
 
 export function closeTestContext(run: OrgRun): void {
   run.limits.lastResult = undefined;
   for (const stack of [run.limits.contexts, ...testStacks(run)]) if (stack.length > 1) stack.pop();
-  allowCallouts(run);
+  commitWork(run);
 }

@@ -42,6 +42,8 @@ function undoJobs(s: JobState): Undo {
 
 export const freshCounts = (): Counts => ({ dmlStatements: 0, dmlRows: 0, queries: 0, queryRows: 0, queryLocatorRows: 0, soslQueries: 0, asyncCalls: 0, futureCalls: 0, publishImmediate: 0, cursors: 0, cursorRows: 0, cursorFetches: 0, paginationCursors: 0, paginationCursorRows: 0 });
 
+const freshCallouts = (): OrgState['callouts'] => ({ mock: undefined, webServiceMock: undefined, counts: [0], limit: MAX_CALLOUTS, pendingDml: false, savepoint: false, refusal: null });
+
 const KINDS: Kinds<OrgState> = {
   jobs: {
     fresh: () => ({ queue: [], seq: 0, running: null, link: 0, started: false, stopped: false, queueableJobs: [0], scheduledNames: [], droppedNames: new Set(), current: null, signatures: new Set(), aborted: new Set() }),
@@ -88,12 +90,12 @@ const KINDS: Kinds<OrgState> = {
     carry: 'fresh',
   },
   callouts: {
-    fresh: () => ({ mock: undefined, webServiceMock: undefined, counts: [0], limit: MAX_CALLOUTS, pendingDml: false, savepoint: false, refusal: null }),
+    fresh: freshCallouts,
     undo(s) {
       const pendingDml = s.pendingDml;
       return { rollBack: () => void (s.pendingDml = pendingDml) };
     },
-    carry: 'fresh',
+    carry: ({ pendingDml }, { host }) => ({ ...freshCallouts(), pendingDml: pendingDml && !host.runningLive() }),
   },
   email: { fresh: () => ({ counts: [0], reserved: 0 }), undo: 'stays', carry: 'fresh' },
   events: { fresh: () => ({ queue: [], published: new Map(), callbacks: [], subscribers: new Map() }), undo: 'stays', carry: 'fresh' },

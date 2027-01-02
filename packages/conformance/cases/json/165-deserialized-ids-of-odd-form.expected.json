@@ -1,0 +1,438 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA class Row:[i=001-00000000001AAA] json {\"i\":\"001-00000000001AAA\"}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA list 15"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA list print (001-00000000001AAA)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA list json [\"001-00000000001AAA\"]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA set {001-00000000001AAA}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA key {001-00000000001AAA=v} json {\"001-00000000001AAA\":\"v\"}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA value {k=001-00000000001} json {\"k\":\"001-00000000001AAA\"}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA root json \"001-00000000001AAA\""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA new list (001-00000000001AAA)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA read after print 18"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA walked after print 18"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA record Id 001-00000000001AAA"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA record made 001-00000000001AAA"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA reference 001-00000000001AAA"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA reference made 001-00000000001AAA"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA reference put 001-00000000001AAA"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA new key {001-00000000001AAA=v}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA String 001-00000000001AAA"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA assigned 001-00000000001"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA == itself true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "001-00000000001AAA == other false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA class Row:[i=abcdefghijklmnoAAA] json {\"i\":\"abcdefghijklmnoAAA\"}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA list 15"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA list print (abcdefghijklmno)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA list json [\"abcdefghijklmno\"]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA set {abcdefghijklmno}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA key {abcdefghijklmno=v} json {\"abcdefghijklmno\":\"v\"}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA value {k=abcdefghijklmno} json {\"k\":\"abcdefghijklmnoAAA\"}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA root json \"abcdefghijklmnoAAA\""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA new list (abcdefghijklmno)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA read after print !System.StringException: Invalid id: abcdefghijklmno"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA walked after print !System.StringException: Invalid id: abcdefghijklmno"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA record Id !System.TypeException: Invalid id value for this SObject type: abcdefghijklmno"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA record made !System.TypeException: Invalid id value for this SObject type: abcdefghijklmno"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA reference abcdefghijklmno"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA reference made abcdefghijklmno"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA reference put abcdefghijklmno"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA new key {abcdefghijklmno=v}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA String abcdefghijklmno"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA assigned abcdefghijklmno"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA == itself true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "abcdefghijklmnoAAA == other false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "000000000000000AAA class Row:[i=000000000000000AAA] json {\"i\":\"000000000000000AAA\"}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "000000000000000AAA list 15"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "000000000000000AAA list print (000000000000000)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "000000000000000AAA list json [\"000000000000000\"]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "000000000000000AAA set {000000000000000}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "000000000000000AAA key {000000000000000=v} json {\"000000000000000\":\"v\"}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "000000000000000AAA value {k=000000000000000} json {\"k\":\"000000000000000AAA\"}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "000000000000000AAA root json \"000000000000000AAA\""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "000000000000000AAA new list (000000000000000)"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000AAA read after print !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000AAA walked after print !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000AAA record Id !System.TypeException: Invalid id value for this SObject type: 000000000000000"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "000000000000000AAA record made !System.TypeException: Invalid id value for this SObject type: 000000000000000"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "000000000000000AAA reference 000000000000000AAA"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "000000000000000AAA reference made 000000000000000AAA"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "000000000000000AAA reference put 000000000000000AAA"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "000000000000000AAA new key {000000000000000=v}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "000000000000000AAA String 000000000000000"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "000000000000000AAA assigned 000000000000000"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "000000000000000AAA == itself true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "000000000000000AAA == other false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": " class Row:[i=] json {\"i\":\"\"}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": " list 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": " list print ()"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": " list json [\"\"]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": " set {}"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": " key {=v} json {\"\":\"v\"}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": " value {k=} json {\"k\":\"\"}"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": " root json \"\""
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": " new list ()"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": " read after print !System.StringException: Invalid id: "
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": " walked after print !System.StringException: Invalid id: "
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": " record Id !System.TypeException: Invalid id value for this SObject type: "
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": " record made !System.TypeException: Invalid id value for this SObject type: "
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": " reference "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": " reference made "
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": " reference put "
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": " new key {=v}"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": " String "
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": " assigned "
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": " == itself true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": " == other false"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "merge true after 18"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "emptyRecycleBin true after 18"
+    }
+  ],
+  "exception": null
+}

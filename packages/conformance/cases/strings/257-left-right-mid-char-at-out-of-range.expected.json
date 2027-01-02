@@ -1,0 +1,1088 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" -4: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" -4: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 1: [a]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 2: [ab]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 3: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 4: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 9: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" -1: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" -1: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 1: [a]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 2: [ab]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 3: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 4: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 9: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" 0: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" 0: [97]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 1: [a]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 2: [ab]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 3: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 4: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 9: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" 1: [a]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" 1: [c]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" 1: [98]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 1: [b]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 2: [bc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 3: [bc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 4: [bc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 9: [bc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" 2: [ab]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" 2: [bc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" 2: [99]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 1: [c]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 2: [c]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 3: [c]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 4: [c]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 9: [c]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" 3: [abc]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" 3: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" 3: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" 4: [abc]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" 4: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" 4: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" 9: [abc]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" 9: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" 9: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"abc\" null null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" -4: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" -4: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" -1: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" -1: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" 0: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" 0: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" 1: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" 1: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" 2: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" 2: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" 3: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" 3: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" 4: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" 4: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" 9: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" 9: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 2: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 3: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 9: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "left \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "right \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "charAt \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "mid \"\" null null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

@@ -12,7 +12,7 @@ export function blobArg(v: Value | undefined): Uint8Array {
 
 export function utf8Text(bytes: Uint8Array): string {
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
   } catch {
     throw new ApexException('System.StringException', 'BLOB is not a valid UTF-8 string');
   }

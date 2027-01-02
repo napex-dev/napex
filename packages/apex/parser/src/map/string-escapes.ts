@@ -1,4 +1,4 @@
-// Mapper: string-escapes — what a backslash stands for in a string of Apex, of a query and of a search, and how each refuses one it does not take; the grammar, which knows one set for all, is not shown the others (cases soql/515 to 524, compile/320 to 322, tests/Tst_SoslLikeEscapes).
+// Mapper: string-escapes — what a backslash stands for in a string of Apex, of a query and of a search, and how each refuses one it does not take; the grammar, which knows one set for all, is not shown the others (cases soql/523 to 532, compile/323 to 325, tests/Tst_SoslLikeEscapes).
 
 import { NotImplementedError } from '@napex/apex-model';
 import { FieldExpressionContext, PrimaryExpressionContext, QueryContext, SoslLiteralContext, type ApexLexer } from '@apexdevtools/apex-parser';

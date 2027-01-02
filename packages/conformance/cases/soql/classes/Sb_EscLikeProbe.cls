@@ -1,4 +1,4 @@
-// Bracket queries with escapes, as a deployed class answers them (case soql/521).
+// Bracket queries with escapes, as a deployed class answers them (case soql/529).
 public class Sb_EscLikeProbe {
     static String keys(List<Account> rows) {
         String found = '';

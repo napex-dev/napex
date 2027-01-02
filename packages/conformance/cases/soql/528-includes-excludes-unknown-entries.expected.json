@@ -1,0 +1,453 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 holds Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "2 holds Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3 holds Red;Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 holds Reddish"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "5 holds x y"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "6 holds Reddish;x y"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "7 holds Red;Reddish"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "8 holds null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "9 holds Green;x y"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "BEFORE_INSERT new=(null/null/null/null/false, null/null/null/null/false, null/null/null/null/false, null/null/null/null/false) old=null"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "AFTER_INSERT new=(null/null/null/null/false, null/null/null/null/false, null/null/null/null/false, null/null/null/null/false) old=null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "1 holds A"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2 holds B"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "3 holds A;B"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "4 holds null"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Red' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Reddish' in=467 ex=123589 notin=12359 notex=467"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'zzz' in= ex=123456789 notin=123456789 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Dark Red' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'x y' in=569 ex=123478 notin=12347 notex=569"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Red;Red' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Red;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Red;Reddish' in=7 ex=12345689 notin=1234569 notex=7"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Red;zzz' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Blue;Red' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Blue;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Blue;Reddish' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Blue;zzz' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Reddish;Red' in=7 ex=12345689 notin=1234569 notex=7"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Reddish;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Reddish;Reddish' in=467 ex=123589 notin=12359 notex=467"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'Reddish;zzz' in=467 ex=123589 notin=12359 notex=467"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'zzz;Red' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'zzz;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'zzz;Reddish' in=467 ex=123589 notin=12359 notex=467"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "open 'zzz;zzz' in= ex=123456789 notin=123456789 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Green;Red' in=3 ex=12456789 notin=1245679 notex=3"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Blue;Dark Red' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Dark Red;Red' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'x y;Reddish' in=6 ex=12345789 notin=1234579 notex=6"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Reddish;x y' in=6 ex=12345789 notin=1234579 notex=6"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'zzz;yyy' in= ex=123456789 notin=123456789 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'yyy;zzz' in= ex=123456789 notin=123456789 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Reddish;Dark' in=467 ex=123589 notin=12359 notex=467"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Red;Blue;zzz' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Red;zzz;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Blue;Red;zzz' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Blue;zzz;Red' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'zzz;Red;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'zzz;Blue;Red' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Red;Reddish;zzz' in=7 ex=12345689 notin=1234569 notex=7"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Reddish;x y;zzz' in=6 ex=12345789 notin=1234579 notex=6"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Red;Green;zzz' in=3 ex=12456789 notin=1245679 notex=3"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Red;Green;Blue' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'zzz;yyy;qqq' in= ex=123456789 notin=123456789 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'zzz;yyy;Red' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'Dark Red;zzz' in= ex=123456789 notin=12345679 notex="
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "open 'red;ZZZ' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "open 'Red;zzz', 'Blue;zzz' in=137 ex=245689 notin=24569 notex=137"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "open 'zzz', 'Reddish;zzz' in=467 ex=123589 notin=12359 notex=467"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "open 'zzz;yyy', '' in=8 ex=12345679 notin=12345679 notex=8"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "open 'zzz', 'yyy' in= ex=123456789 notin=123456789 notex="
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "open 'Blue;zzz', 'Green' in=239 ex=145678 notin=14567 notex=239"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A' in=13 ex=24 notin=2 notex=13"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'C' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'zzz' in= ex=1234 notin=1234 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A;B' in=3 ex=124 notin=12 notex=3"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A;C' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'C;A' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A;zzz' in=13 ex=24 notin=2 notex=13"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'zzz;A' in=13 ex=24 notin=2 notex=13"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'C;zzz' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'zzz;C' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'zzz;yyy' in= ex=1234 notin=1234 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'zzz;zzz' in= ex=1234 notin=1234 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A;B;zzz' in=3 ex=124 notin=12 notex=3"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A;C;zzz' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'C;C' in= ex=1234 notin=123 notex="
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'a;ZZZ' in=13 ex=24 notin=2 notex=13"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "restricted 'A;zzz', 'C;zzz' in=13 ex=24 notin=2 notex=13"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Gone in= ex=123456789ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Was in= ex=123456789ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Elsewhere in= ex=123456789ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Red;Gone in= ex=123456789ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Red;Was in= ex=123456789ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Red;Elsewhere in=137 ex=245689ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Red;A in=137 ex=245689ow"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "held before Red;Never_Stored_520 in=137 ex=245689ow"
+    }
+  ],
+  "exception": null
+}

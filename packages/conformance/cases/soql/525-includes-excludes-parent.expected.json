@@ -56,7 +56,22 @@
     {
       "line": 19,
       "level": "DEBUG",
-      "message": "Kin__r.Multi__c EXCLUDES ('Red') OR Name = 'zzz' -> c2 c3 p1 p2"
+      "message": "Kin__r.Multi__c EXCLUDES ('Red') AND Name != 'zzz' -> c2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Name != 'zzz' AND (NOT Kin__r.Multi__c INCLUDES ('Red')) -> "
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c INCLUDES ('')) -> c1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c EXCLUDES ('')) -> c2 c3 p1 p2"
     },
     {
       "line": 25,

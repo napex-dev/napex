@@ -14,7 +14,7 @@ String say(List<Sb_Prior__c> found) {
     return String.join(names, ' ');
 }
 
-for (String condition : new List<String>{ 'Kin__r.Multi__c INCLUDES (\'Red\')', 'Kin__r.Multi__c EXCLUDES (\'Red\')', 'Kin__r.Multi__c INCLUDES (\'\')', 'Kin__r.Multi__c EXCLUDES (\'\')', 'Kin__r.Multi__c EXCLUDES (\'\', \'Red\')', '(NOT Kin__r.Multi__c INCLUDES (\'Red\'))', '(NOT Kin__r.Multi__c EXCLUDES (\'Red\'))', 'Kin__r.Multi__c = null', 'Kin__r.Multi__c != \'Red\'', 'Kin__r.Name != \'zzz\'', 'Kin__r.Multi__c EXCLUDES (\'Red\') OR Name = \'zzz\'' }) {
+for (String condition : new List<String>{ 'Kin__r.Multi__c INCLUDES (\'Red\')', 'Kin__r.Multi__c EXCLUDES (\'Red\')', 'Kin__r.Multi__c INCLUDES (\'\')', 'Kin__r.Multi__c EXCLUDES (\'\')', 'Kin__r.Multi__c EXCLUDES (\'\', \'Red\')', '(NOT Kin__r.Multi__c INCLUDES (\'Red\'))', '(NOT Kin__r.Multi__c EXCLUDES (\'Red\'))', 'Kin__r.Multi__c = null', 'Kin__r.Multi__c != \'Red\'', 'Kin__r.Name != \'zzz\'', 'Kin__r.Multi__c EXCLUDES (\'Red\') AND Name != \'zzz\'', 'Name != \'zzz\' AND (NOT Kin__r.Multi__c INCLUDES (\'Red\'))', '(NOT Kin__r.Multi__c INCLUDES (\'\'))', '(NOT Kin__r.Multi__c EXCLUDES (\'\'))' }) {
     try {
         System.debug(condition + ' -> ' + say(Database.query('SELECT Name FROM Sb_Prior__c WHERE ' + condition + ' ORDER BY Name')));
     } catch (Exception e) {

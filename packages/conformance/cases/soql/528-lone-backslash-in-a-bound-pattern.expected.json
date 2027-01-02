@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 [Sb c\\]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "2 [Sb c\\\\]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3 [Sb c]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 [Sb a\\qb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "5 [Sb aqb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "6 [Sb c\\d]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb c\\] {1}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb c\\\\] {1}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb c%\\] {12}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb c_] {1}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb c\\%] {}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb a\\qb] {4}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\qb] {4}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[%\\] {12}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[%\\\\] {12}"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[%\\\\%] {1246}"
+    }
+  ],
+  "exception": null
+}

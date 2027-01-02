@@ -1,0 +1,23 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_EscUnderscoreString","problem":{"message":"Illegal string literal: Invalid string literal 'a\\_b'. Illegal character sequence \\_' in string literal.","line":4}},
+    {"name":"Sb_EscUnderscoreTextBlock","problem":{"message":"Illegal string literal: Invalid string literal 'a\\_b'. Illegal character sequence \\_' in string literal.","line":3}},
+    {"name":"Sb_EscUnderscoreLike","problem":null},
+    {"name":"Sb_EscUnderscoreEquals","problem":{"message":"Invalid Escape Character","line":3}},
+    {"name":"Sb_EscUnderscoreSoslFind","problem":{"message":"Illegal string literal: Invalid string literal 'ab\\_b'. Illegal character sequence \\_' in string literal.","line":3},"others":[{"message":"Invalid string literal 'ab\\_b'. Illegal character sequence '\\_' in string literal.","line":3}]},
+    {"name":"Sb_EscUnderscoreSoslLike","problem":null},
+    {"name":"Sb_EscPercentString","problem":{"message":"Illegal string literal: Invalid string literal 'a\\%b'. Illegal character sequence \\%' in string literal.","line":3}},
+    {"name":"Sb_EscPercentTextBlock","problem":{"message":"Illegal string literal: Invalid string literal 'a\\%b'. Illegal character sequence \\%' in string literal.","line":3}},
+    {"name":"Sb_EscPercentLike","problem":null},
+    {"name":"Sb_EscPercentEquals","problem":{"message":"Invalid Escape Character","line":3}},
+    {"name":"Sb_EscPercentSoslFind","problem":{"message":"Illegal string literal: Invalid string literal 'ab\\%b'. Illegal character sequence \\%' in string literal.","line":3},"others":[{"message":"Invalid string literal 'ab\\%b'. Illegal character sequence '\\%' in string literal.","line":3}]},
+    {"name":"Sb_EscPercentSoslLike","problem":null},
+    {"name":"Sb_EscOtherString","problem":{"message":"Illegal string literal: Invalid string literal 'a\\qb'. Illegal character sequence \\q' in string literal.","line":3}},
+    {"name":"Sb_EscOtherTextBlock","problem":{"message":"Illegal string literal: Invalid string literal 'a\\qb'. Illegal character sequence \\q' in string literal.","line":3}},
+    {"name":"Sb_EscOtherLike","problem":{"message":"Invalid Escape Character","line":3}},
+    {"name":"Sb_EscOtherEquals","problem":{"message":"Invalid Escape Character","line":3}},
+    {"name":"Sb_EscOtherSoslFind","problem":{"message":"Illegal string literal: Invalid string literal 'ab\\qb'. Illegal character sequence \\q' in string literal.","line":3},"others":[{"message":"Invalid string literal 'ab\\qb'. Illegal character sequence '\\q' in string literal.","line":3}]},
+    {"name":"Sb_EscOtherSoslLike","problem":{"message":"Invalid string literal 'a\\qb'. Illegal character sequence '\\q' in string literal.","line":3}}
+  ]
+}

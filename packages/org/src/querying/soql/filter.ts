@@ -65,10 +65,13 @@ function equal(a: Value, b: Value): boolean {
   return compare(a, b) === 0;
 }
 
+const LONE_BACKSLASH = /(?<!\\)\\(?![\\%_])/g;
+const UNFINISHED = /(?<!\\)(?:\\\\)*\\$/;
+
 function like(text: string, pattern: string): boolean {
-  const re = pattern.replace(/\\([%_\\])|([%_])|([.*+?^${}()|[\]\\])/g, (_, esc: string, wild: string, meta: string) =>
-    esc ? `\\${esc}` : wild ? (wild === '%' ? '.*' : '.') : `\\${meta}`,
-  );
+  const escaped = pattern.replace(LONE_BACKSLASH, '\\\\');
+  if (UNFINISHED.test(escaped)) throw new NotImplementedError('a LIKE pattern that ends with an escape');
+  const re = escaped.replace(/\\([\s\S])|([%_])|[.*+?^${}()|[\]]/g, (char, literal: string, wild: string) => (wild ? (wild === '%' ? '.*' : '.') : (literal ?? char).replace(/[\\.*+?^${}()|[\]]/, '\\$&')));
   return new RegExp(`^${re}$`, 'is').test(text);
 }
 

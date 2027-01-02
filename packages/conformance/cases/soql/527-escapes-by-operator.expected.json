@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "= takes \\ ' \" n r t b f N R T B F "
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name != 'a\\%b' => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name < 'a\\_b' => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name IN ('a', 'a\\_b') => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name NOT IN ('a\\_b') => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE (NOT Name = 'a\\_b') => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE (NOT Name LIKE 'a\\_b') => ok"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name LIKE 'a\\_b' AND Site = 'a\\_b' => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Site = 'a\\_b' AND Name LIKE 'a\\_b' => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE toLabel(Industry) LIKE 'a\\_b' => ok"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Id IN (SELECT AccountId FROM Contact WHERE LastName LIKE 'a\\_b') => ok"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name LIKE 'a\\u00' => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name LIKE 'a\\uZZZZ' => System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name = 'a\\u005Fb' => ok"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "SELECT Name FROM Account GROUP BY Name HAVING Name LIKE 'a\\_b' => ok"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "SELECT Name FROM Account GROUP BY Name HAVING Name = 'a\\_b' => System.QueryException: Invalid Escape Character"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,153 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 [Sb a_b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "2 [Sb aXb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3 [Sb a%b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 [Sb a\\b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "5 [Sb a\\_b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "6 [Sb ab]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "7 [Sb a\\\\b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "8 [Sb a\\Xb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "9 [Sb a\\%b]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a_b] like {1234} query {1234} withBinds {1234} = {1} in {1}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\_b] like {1} query {1} withBinds {1} = {5} in {5}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a%b] like {123456789} query {123456789} withBinds {123456789} = {3} in {3}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\%b] like {3} query {3} withBinds {3} = {9} in {9}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\b] like {4} query {4} withBinds {4} = {4} in {4}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\b] like {4} query {4} withBinds {4} = {7} in {7}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\_b] like {5789} query {5789} withBinds {5789} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\\\_b] like {5} query {5} withBinds {5} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\%b] like {45789} query {45789} withBinds {45789} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\\\%b] like {9} query {9} withBinds {9} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\\\\\b] like {7} query {7} withBinds {7} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\qb] like {} query {} withBinds {} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\Xb] like {8} query {8} withBinds {8} = {8} in {8}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\nb] like {} query {} withBinds {} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb ab\\] like {} query {} withBinds {} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a%\\\\] like {} query {} withBinds {} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[\\] like {} query {} withBinds {} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[\\_] like {} query {} withBinds {} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[%\\_%] like {15} query {15} withBinds {15} = {} in {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[%\\\\%] like {45789} query {45789} withBinds {45789} = {} in {}"
+    }
+  ],
+  "exception": null
+}

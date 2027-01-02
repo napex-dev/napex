@@ -81,7 +81,7 @@ describe('a query', () => {
 
   it('matches LIKE with escaped wildcards literally', () => {
     const org = orgOf('50%', '500');
-    expect(org.column(`SELECT Name FROM Thing__c WHERE Name LIKE '50\\\\%'`)).toEqual(['50%']);
+    expect(org.column(`SELECT Name FROM Thing__c WHERE Name LIKE '50\\%'`)).toEqual(['50%']);
     expect(org.column(`SELECT Name FROM Thing__c WHERE Name LIKE '50%'`)).toEqual(['50%', '500']);
   });
 

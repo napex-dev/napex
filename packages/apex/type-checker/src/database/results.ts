@@ -18,10 +18,56 @@ export function queryResult(ck: Checker, value: A.Expr): StaticType | undefined 
 
 const itemOf = (t: Named, ...holders: string[]): StaticType | undefined => (t.args.length === 1 && holders.some((holder) => isNamed(t, holder)) ? t.args[0] : undefined);
 
-const holds = (t: StaticType, record: Named): boolean => t.kind !== 'named' || isNamed(t, record.name) || (!t.user && (isNamed(t, 'SObject') || isNamed(t, 'Object')));
+const isRecord = (t: Named): boolean => !!t.sobject || isNamed(t, 'SObject') || isNamed(t, 'AggregateResult');
+
+const holds = (t: StaticType, record: Named): boolean => t.kind !== 'named' || isNamed(t, record.name) || (isNamed(record, 'SObject') && isRecord(t)) || (!t.user && (isNamed(t, 'SObject') || isNamed(t, 'Object')));
+
+const DYNAMIC_ROWS = named('List', [named('SObject')]) as Named;
+
+const isNull = (ck: Checker, e: A.Expr): boolean => ck.types.get(e)?.kind === 'null';
+
+export function queriedRows(ck: Checker, e: A.Expr): Named | undefined {
+  if (e.kind === 'Conditional') return isNull(ck, e.else) ? queriedRows(ck, e.then) : isNull(ck, e.then) ? queriedRows(ck, e.else) : undefined;
+  if (e.kind === 'Binary') {
+    if (e.op !== '??') return undefined;
+    const joined = coalescedRows(ck, e);
+    if (!joined || joined === 'refused' || joined.kind !== 'named' || joined === ck.types.get(e.left) || joined === ck.types.get(e.right)) return undefined;
+    return itemOf(joined, 'List') ? joined : undefined;
+  }
+  if (isDatabaseCall(ck, e, 'query') || isDatabaseCall(ck, e, 'querywithbinds')) return DYNAMIC_ROWS;
+  const rows = e.kind === 'Soql' ? queryResult(ck, e) : undefined;
+  return rows?.kind === 'named' && isNamed(rows, 'List') ? rows : undefined;
+}
+
+export function coalescedRows(ck: Checker, e: A.BinaryExpr): StaticType | 'refused' | undefined {
+  const [left, right] = [queriedRows(ck, e.left), queriedRows(ck, e.right)];
+  if (left) return besideRows(left, right ?? ck.types.get(e.right) ?? UNKNOWN, true);
+  return right && besideRows(right, ck.types.get(e.left) ?? UNKNOWN, false);
+}
+
+function besideRows(rows: Named, other: StaticType, rowsFirst: boolean): StaticType | 'refused' {
+  if (other.kind === 'null') return rows;
+  if (other.kind !== 'named') return UNKNOWN;
+  if (isNamed(other, 'Object')) return other;
+  const record = rows.args[0] as Named;
+  if (isRecord(other)) return holds(other, record) ? other : 'refused';
+  const item = itemOf(other, 'List');
+  if (item) return !holds(item, record) ? 'refused' : rowsFirst && !isNamed(item, 'Object') ? rows : other;
+  const iterated = itemOf(other, 'Iterable');
+  if (iterated) return !rowsFirst || isNamed(iterated, 'SObject') || isNamed(iterated, 'Object') ? UNKNOWN : isNamed(iterated, record.name) ? other : 'refused';
+  return other.user || isScalar(other) || /^(set|map)$/i.test(bareName(other)) ? 'refused' : UNKNOWN;
+}
+
+export function storeRows(ck: Checker, value: A.Expr, to: StaticType) {
+  if (value.kind === 'Binary' && to.kind === 'named' && isRecord(to) && queriedRows(ck, value)) ck.types.set(value, to);
+}
+
+export function rowsShown(ck: Checker, e: A.Expr): StaticType {
+  return queriedRows(ck, e) ?? ck.types.get(e) ?? UNKNOWN;
+}
 
 export function soqlAssignment(ck: Checker, value: A.Expr, to: StaticType, loc: A.Loc, refusal: 'assignment' | 'conversion' = 'assignment') {
-  const from = queryResult(ck, value);
+  const from = value.kind === 'Binary' ? queriedRows(ck, value) : queryResult(ck, value);
   if (!from || from.kind !== 'named' || to.kind !== 'named' || isNamed(to, 'Object')) return;
   const refuse = () => ck.report(`Illegal ${refusal} from ${shownType(ck, from)} to ${shownType(ck, to)}`, loc);
   if (isNamed(from, 'Integer')) {
@@ -37,6 +83,7 @@ export function soqlAssignment(ck: Checker, value: A.Expr, to: StaticType, loc: 
   if (wanted) {
     if (!holds(wanted, element)) refuse();
   } else if (to.args.length || !holds(to, element)) refuse();
+  else storeRows(ck, value, to);
 }
 
 function loopProblem(ck: Checker, value: A.Expr, from: Named, variable: Named): string | undefined {

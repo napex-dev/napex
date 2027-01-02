@@ -3,7 +3,7 @@
 import type { CodeFrame } from '../program/scope.ts';
 import type { Run, Probe } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexSyntaxError, parseSoql } from '@napex/apex-parser';
+import { ApexSyntaxError, INVALID_ESCAPE, parseSoql } from '@napex/apex-parser';
 import { ApexException, NotImplementedError, nowMs, nullPointer, type Query, type QueryCondition, type QuerySelect, type SourceLoc, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { literal } from '../operators/literals.ts';
@@ -172,6 +172,7 @@ function dynamicSoql(rt: Run, text: string, loc: SourceLoc, map: Map<string, Val
     if (err.errors.some((x) => /^unexpected text after the query: HAVING\b/i.test(x.message))) throw new ApexException('System.QueryException', "unexpected token: 'HAVING'");
     const misplaced = err.errors.map((x) => /^unexpected text after the query: (WITH|WHERE)\b/i.exec(x.message)?.[1]).find((x) => x);
     if (misplaced) throw new ApexException('System.QueryException', `unexpected token: '${misplaced.toUpperCase()}'`);
+    if (err.errors.some((x) => x.message === INVALID_ESCAPE)) throw new ApexException('System.QueryException', INVALID_ESCAPE);
     const message = syntaxMessage(text);
     if (message !== undefined) throw new ApexException('System.QueryException', message);
     throw new NotImplementedError(`SOQL string the parser rejects: ${text}`, loc);

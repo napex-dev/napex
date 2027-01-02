@@ -1,0 +1,1808 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 -1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 -1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 0: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 0: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 2: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 2: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 3: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 3: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 9: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 9: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 9: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 9: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" 0: [97]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" 0: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 -4: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 -1: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 -1: System.StringException: Code point offset out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 0: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 0: [0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 1: [1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 1: [1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 2: [2]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 2: [2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 3: [3]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 3: [3]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 9: System.StringException: Code point offset out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" 1: [98]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" 1: [97]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 -4: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 -1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 -1: [0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 0: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 0: [1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 1: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 1: [2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 2: [1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 2: [3]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 3: [2]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 9: System.StringException: Code point offset out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" 2: [99]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" 2: [98]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 -4: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 -1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 -1: [1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 0: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 0: [2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 1: [3]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 2: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 2: System.StringException: Code point offset out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 3: [1]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 9: System.StringException: Code point offset out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" 3: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" 3: [99]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 -4: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 -1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 -1: [2]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 0: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 0: [3]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 1: System.StringException: Code point offset out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 2: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 2: System.StringException: Code point offset out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 3: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 9: System.StringException: Code point offset out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 -4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 -4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 -1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 -1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 0: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 0: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 2: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 2: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 3: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 3: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 9: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 -4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 -4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 -1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 -1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 0: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 0: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 2: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 2: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 3: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 3: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"abc\" null null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"abc\" null null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 -4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 -1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 -1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 0: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 0: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 1: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 2: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 2: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 3: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 3: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 4: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 9: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 9: System.StringException: Starting position out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 9: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 9: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" -1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" 0: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" 0: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 -4: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 -1: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 -1: System.StringException: Code point offset out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 0: [0]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 0: [0]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 1: System.StringException: End position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 1: System.StringException: Code point offset out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 2: System.StringException: End position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 2: System.StringException: Code point offset out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 3: System.StringException: End position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 9: System.StringException: Code point offset out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 0 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" 1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" 1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 -4: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 -4: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 -1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 -1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 0: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 0: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 1: System.StringException: End position out of bounds: 1"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 1: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 2: System.StringException: End position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 2: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 3: System.StringException: End position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 3: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 4: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 9: System.StringException: Starting position out of bounds: 1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 1 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" 2: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" 2: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 -4: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 -4: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 -1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 -1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 0: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 0: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 1: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 2: System.StringException: End position out of bounds: 2"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 2: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 3: System.StringException: End position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 3: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 4: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 9: System.StringException: Starting position out of bounds: 2"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 2 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" 3: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" 3: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 -4: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 -4: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 -1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 -1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 0: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 0: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 1: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 2: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 2: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 3: System.StringException: End position out of bounds: 3"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 3: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 4: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 9: System.StringException: Starting position out of bounds: 3"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 3 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 -4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 -4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 -1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 -1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 0: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 0: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 1: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 2: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 2: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 3: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 3: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 4: System.StringException: End position out of bounds: 4"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 9: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 4 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 -4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 -4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 -1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 -1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 0: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 0: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 1: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 2: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 2: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 3: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 3: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 4: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 9: System.StringException: End position out of bounds: 9"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 9: System.StringException: Starting position out of bounds: 9"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" 9 null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "codePointAt \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "codePointBefore \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null -4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null -1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null 0: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null 1: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null 2: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null 3: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null 4: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null 9: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointCount \"\" null null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints \"\" null null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

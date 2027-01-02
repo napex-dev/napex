@@ -1,0 +1,368 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" -4: [0]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" -4: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" -4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" -4: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" -1: [0]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" -1: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" -1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" -1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" 0: [0]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" 0: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" 0: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" 0: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" 1: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" 1: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" 1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" 1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" 2: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" 2: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" 2: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" 2: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" 3: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" 3: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" 3: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" 3: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" 4: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" 4: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" 4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" 4: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" 9: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" 9: [0]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" 9: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" 9: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" -4: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" -4: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" -4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" -4: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" -1: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" -1: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" -1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" -1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" 0: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" 0: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" 0: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" 0: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" 1: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" 1: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" 1: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" 1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" 2: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" 2: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" 2: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" 2: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" 3: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" 3: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" 3: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" 3: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" 4: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" 4: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" 4: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" 4: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" 9: [-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" 9: [-1]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" 9: [-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" 9: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "indexOfChar \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "indexOfChar of \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "lastIndexOfChar of \"\" null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

@@ -58,6 +58,7 @@ export { answeringMock, answeringWebServiceMock, refuseTestWithoutMock, setCallo
 export { emailInvocations } from './run/email-counts.ts';
 export { settingNamed, settingRows } from './setting-values.ts';
 export { hasCommunitySite, organizationName } from './org-rows.ts';
+export { staticResourceNamed } from './static-resources.ts';
 export { inRunAs } from './run/running-user.ts';
 export { inQueueableBody, queueableJobsAdded, runningJobKind } from './run/async-jobs-state.ts';
 export { addErrorShowsOnPage, runningTrigger } from './run/running-trigger.ts';

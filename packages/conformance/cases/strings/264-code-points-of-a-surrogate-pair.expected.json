@@ -1,0 +1,588 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "length: 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt -1: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 -4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 -3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 -2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 -1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 0: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 1: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 2: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 3: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 4: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount -1 5: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints -1 5: System.StringException: Starting position out of bounds: -1"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt 0: 97"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt 0: 97"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore 0: System.StringException: Starting position out of bounds: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 -3: System.StringException: Code point offset out of bounds: -3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 -2: System.StringException: Code point offset out of bounds: -2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 -1: System.StringException: Code point offset out of bounds: -1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 0 0: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 0: 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 0 1: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 1: 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 0 2: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 2: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 0 3: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 3: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 0 4: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 0 5: System.StringException: End position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 0 5: System.StringException: Code point offset out of bounds: 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt 1: 55357"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt 1: 128512"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore 1: 97"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 -3: System.StringException: Code point offset out of bounds: -3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 -2: System.StringException: Code point offset out of bounds: -2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 -1: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 0: 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 1 1: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 1: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 1 2: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 2: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 1 3: 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 1 4: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 1 5: System.StringException: End position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 1 5: System.StringException: Code point offset out of bounds: 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt 2: 56832"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt 2: 56832"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore 2: 55357"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 -3: System.StringException: Code point offset out of bounds: -3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 -2: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 -1: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 0: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 1: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 2 2: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 2: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 2 3: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 2 4: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 2 5: System.StringException: End position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 2 5: System.StringException: Code point offset out of bounds: 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt 3: 98"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt 3: 98"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore 3: 128512"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 -4: System.StringException: Code point offset out of bounds: -4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 -2: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 -1: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 0: 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 1: 4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 2: System.StringException: Code point offset out of bounds: 2"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 3 3: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 3 4: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 3 5: System.StringException: End position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 3 5: System.StringException: Code point offset out of bounds: 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt 4: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt 4: System.StringException: Starting position out of bounds: 4"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore 4: 98"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 -3: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 -2: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 -1: 3"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 0: 4"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 1: System.StringException: Code point offset out of bounds: 1"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 2: System.StringException: Code point offset out of bounds: 2"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 3: System.StringException: Code point offset out of bounds: 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 4 4: 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 4: System.StringException: Code point offset out of bounds: 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 4 5: System.StringException: End position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 4 5: System.StringException: Code point offset out of bounds: 5"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "charAt 5: System.StringException: Specified index is invalid."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "codePointAt 5: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "codePointBefore 5: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 -4: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 -3: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 -2: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 -1: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 0: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 1: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 2: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 3: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 4: System.StringException: Starting position out of bounds: 5"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "codePointCount 5 5: System.StringException: End position out of bounds: 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "offsetByCodePoints 5 5: System.StringException: Starting position out of bounds: 5"
+    }
+  ],
+  "exception": null
+}

@@ -7,6 +7,7 @@ import { checkCase } from '../regex/regex-case.ts';
 import { replaceMatches, translate } from '../regex/regex.ts';
 import { lowerCase, swapCase, upperCase } from './string-case.ts';
 import { indexOfAny, indexOfAnyBut, indexOfDifference, indexOfIgnoreCase, lastIndexOfIgnoreCase, levenshteinDistance } from './string-search.ts';
+import { abbreviate, charAt, codePointAt, codePointBefore, codePointCount, indexOfChar, lastIndexOfChar, mid, offsetByCodePoints, substring } from './string-index.ts';
 import { escapeHtml4, unescapeHtml4, unescapeXml } from './html-entities.ts';
 
 const text = (v: Value): string => (v as { t: 'String'; v: string }).v;
@@ -40,19 +41,9 @@ function unescapeJava(ctx: NativeContext, s: string): string {
   return out;
 }
 
-function index(ctx: NativeContext, self: Value, i: Value | undefined): number {
-  if (i?.t !== 'Integer' || i.v < 0 || i.v > text(self).length) throw new NotImplementedError('a String index that is null or out of range', ctx.loc);
-  return i.v;
-}
-
 function nonNull(v: Value | undefined): string {
   if (v === null || v === undefined) throw nullArgument();
   return (v as { v: string }).v;
-}
-
-function count(ctx: NativeContext, v: Value | undefined, method: string): number {
-  if (v?.t !== 'Integer') throw new NotImplementedError(`String.${method} with a null count`, ctx.loc);
-  return v.v;
 }
 
 function integerArgument(v: Value | undefined): number {
@@ -156,10 +147,7 @@ export const stringClasses = defineNativeClasses({
           } },
       },
       instance: {
-        left: { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => {
-            if (n?.t !== 'Integer' || n.v < 0) throw new NotImplementedError('String.left with a count that is null or negative', ctx.loc);
-            return string(text(self).slice(0, n.v));
-          } },
+        left: { params: ['Integer'], returns: 'String', impl: (_, self, [n]) => string(text(self).slice(0, Math.max(integerArgument(n), 0))) },
         to15: { params: [], returns: 'String', impl: (_, self) => string(text(self).slice(0, 15)) },
         trim: { ...s1((x) => string(x.replace(/^[\x00-\x20]+|[\x00-\x20]+$/g, ''))), returns: 'String' },
         replace: { params: ['String', 'String'], returns: 'String', impl: (_, self, [a, b]) => string(text(self).split(nonNull(a)).join(nonNull(b))) },
@@ -169,7 +157,7 @@ export const stringClasses = defineNativeClasses({
             string(replaceMatches(ctx.loc, translate(ctx.loc, nonNull(a)), text(self), nonNull(b), false)) },
         split: [
           { params: ['String'], returns: 'List<String>', impl: (ctx, self, [p]) => listOf(ctx, split(ctx, text(self), nonNull(p), 0)) },
-          { params: ['String', 'Integer'], returns: 'List<String>', impl: (ctx, self, [p, n]) => listOf(ctx, split(ctx, text(self), nonNull(p), count(ctx, n, 'split'))) },
+          { params: ['String', 'Integer'], returns: 'List<String>', impl: (ctx, self, [p, n]) => listOf(ctx, split(ctx, text(self), nonNull(p), integerArgument(n))) },
         ],
         contains: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).includes(nonNull(x))) },
         containsIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).toLowerCase().includes(nonNull(x).toLowerCase())) },
@@ -187,7 +175,7 @@ export const stringClasses = defineNativeClasses({
         ],
         indexOf: [
           { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(text(self).indexOf(nonNull(x))) },
-          { params: ['String', 'Integer'], returns: 'Integer', impl: (ctx, self, [x, i]) => integer(text(self).indexOf(nonNull(x), count(ctx, i, 'indexOf'))) },
+          { params: ['String', 'Integer'], returns: 'Integer', impl: (_, self, [x, i]) => integer(text(self).indexOf(nonNull(x), integerArgument(i))) },
         ],
         indexOfIgnoreCase: [
           { params: ['String'], returns: 'Integer', impl: (_, self, [x]) => integer(indexOfIgnoreCase(text(self), nonNull(x), 0)) },
@@ -210,13 +198,10 @@ export const stringClasses = defineNativeClasses({
         startsWithIgnoreCase: { params: ['String'], returns: 'Boolean', impl: (_, self, [x]) => boolean(text(self).toLowerCase().startsWith(nonNull(x).toLowerCase())) },
         capitalize: { params: [], returns: 'String', impl: (_, self) => string(text(self).charAt(0).toUpperCase() + text(self).slice(1)) },
         uncapitalize: { params: [], returns: 'String', impl: (_, self) => string(text(self).charAt(0).toLowerCase() + text(self).slice(1)) },
-        abbreviate: { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => {
-            if (n === null) throw nullArgument();
-            const max = count(ctx, n, 'abbreviate');
-            const t = text(self);
-            if (max < 4 && t !== '') throw new ApexException('System.StringException', 'Minimum abbreviation width is 4');
-            return string(t.length <= max ? t : `${t.slice(0, max - 3)}...`);
-          } },
+        abbreviate: [
+          { params: ['Integer'], returns: 'String', impl: (_, self, [width]) => string(abbreviate(text(self), integerArgument(width))) },
+          { params: ['Integer', 'Integer'], returns: 'String', impl: (_, self, [width, offset]) => string(abbreviate(text(self), integerArgument(width), integerArgument(offset))) },
+        ],
         removeEnd: { params: ['String'], returns: 'String', impl: (ctx, self, [x]) => {
             const [t, e] = [text(self), nonNull(x)];
             return string(e && t.endsWith(e) ? t.slice(0, t.length - e.length) : t);
@@ -259,29 +244,32 @@ export const stringClasses = defineNativeClasses({
           { params: ['String', 'String'], returns: 'String', impl: (_, self, [o, c]) => between(text(self), nonNull(o), nonNull(c)) },
         ],
         leftPad: [
-          { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => string(text(self).padStart(count(ctx, n, 'leftPad'), ' ')) },
-          { params: ['Integer', 'String'], returns: 'String', impl: (ctx, self, [n, p]) => string(text(self).padStart(count(ctx, n, 'leftPad'), nonNull(p) || ' ')) },
+          { params: ['Integer'], returns: 'String', impl: (_, self, [n]) => string(text(self).padStart(integerArgument(n), ' ')) },
+          { params: ['Integer', 'String'], returns: 'String', impl: (_, self, [n, p]) => string(text(self).padStart(integerArgument(n), nonNull(p) || ' ')) },
         ],
         rightPad: [
-          { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => string(text(self).padEnd(count(ctx, n, 'rightPad'), ' ')) },
-          { params: ['Integer', 'String'], returns: 'String', impl: (ctx, self, [n, p]) => string(text(self).padEnd(count(ctx, n, 'rightPad'), nonNull(p) || ' ')) },
+          { params: ['Integer'], returns: 'String', impl: (_, self, [n]) => string(text(self).padEnd(integerArgument(n), ' ')) },
+          { params: ['Integer', 'String'], returns: 'String', impl: (_, self, [n, p]) => string(text(self).padEnd(integerArgument(n), nonNull(p) || ' ')) },
         ],
-        right: { params: ['Integer'], returns: 'String', impl: (ctx, self, [n]) => {
-            const k = count(ctx, n, 'right');
-            if (k < 0) throw new NotImplementedError('String.right with a negative count', ctx.loc);
-            return string(k === 0 ? '' : text(self).slice(-k));
+        right: { params: ['Integer'], returns: 'String', impl: (_, self, [n]) => {
+            const k = integerArgument(n);
+            return string(k <= 0 ? '' : text(self).slice(-k));
           } },
-        mid: { params: ['Integer', 'Integer'], returns: 'String', impl: (ctx, self, [a, n]) => {
-            const [i, k] = [count(ctx, a, 'mid'), count(ctx, n, 'mid')];
-            if (i < 0 || k < 0) throw new NotImplementedError('String.mid with a negative argument', ctx.loc);
-            return string(text(self).slice(i, i + k));
-          } },
+        mid: { params: ['Integer', 'Integer'], returns: 'String', impl: (_, self, [i, n]) => string(mid(text(self), integerArgument(i), integerArgument(n))) },
         getChars: { params: [], returns: 'List<Integer>', impl: (ctx, self) => charsOf(ctx, text(self)) },
-        charAt: { params: ['Integer'], returns: 'Integer', impl: (ctx, self, [i]) => {
-            const k = count(ctx, i, 'charAt');
-            if (k < 0 || k >= text(self).length) throw new NotImplementedError('String.charAt out of range', ctx.loc);
-            return integer(text(self).charCodeAt(k));
-          } },
+        charAt: { params: ['Integer'], returns: 'Integer', impl: (_, self, [i]) => integer(charAt(text(self), integerArgument(i))) },
+        codePointAt: { params: ['Integer'], returns: 'Integer', impl: (_, self, [i]) => integer(codePointAt(text(self), integerArgument(i))) },
+        codePointBefore: { params: ['Integer'], returns: 'Integer', impl: (_, self, [i]) => integer(codePointBefore(text(self), integerArgument(i))) },
+        codePointCount: { params: ['Integer', 'Integer'], returns: 'Integer', impl: (_, self, [i, j]) => integer(codePointCount(text(self), integerArgument(i), integerArgument(j))) },
+        offsetByCodePoints: { params: ['Integer', 'Integer'], returns: 'Integer', impl: (ctx, self, [i, n]) => integer(offsetByCodePoints(ctx.loc, text(self), integerArgument(i), integerArgument(n))) },
+        indexOfChar: [
+          { params: ['Integer'], returns: 'Integer', impl: (ctx, self, [c]) => integer(indexOfChar(ctx.loc, text(self), integerArgument(c))) },
+          { params: ['Integer', 'Integer'], returns: 'Integer', impl: (ctx, self, [c, i]) => integer(indexOfChar(ctx.loc, text(self), integerArgument(c), integerArgument(i))) },
+        ],
+        lastIndexOfChar: [
+          { params: ['Integer'], returns: 'Integer', impl: (ctx, self, [c]) => integer(lastIndexOfChar(ctx.loc, text(self), integerArgument(c))) },
+          { params: ['Integer', 'Integer'], returns: 'Integer', impl: (ctx, self, [c, i]) => integer(lastIndexOfChar(ctx.loc, text(self), integerArgument(c), integerArgument(i))) },
+        ],
         normalizeSpace: { params: [], returns: 'String', impl: (_, self) => string(normalizeSpace(text(self))) },
         reverse: { params: [], returns: 'String', impl: (_, self) => string([...text(self)].reverse().join('')) },
         countMatches: { params: ['String'], returns: 'Integer', impl: (ctx, self, [x]) => {
@@ -324,12 +312,8 @@ export const stringClasses = defineNativeClasses({
             return listOf(ctx, parts);
           } },
         substring: [
-          { params: ['Integer'], returns: 'String', impl: (ctx, self, [i]) => string(text(self).slice(index(ctx, self, i))) },
-          { params: ['Integer', 'Integer'], returns: 'String', impl: (ctx, self, [i, j]) => {
-              const [a, b] = [index(ctx, self, i), index(ctx, self, j)];
-              if (a > b) throw new NotImplementedError('String.substring with its start after its end', ctx.loc);
-              return string(text(self).slice(a, b));
-            } },
+          { params: ['Integer'], returns: 'String', impl: (_, self, [i]) => string(substring(text(self), integerArgument(i))) },
+          { params: ['Integer', 'Integer'], returns: 'String', impl: (_, self, [i, j]) => string(substring(text(self), integerArgument(i), integerArgument(j))) },
         ],
         length: { params: [], returns: 'Integer', impl: (_, self) => integer(text(self).length) },
         repeat: [

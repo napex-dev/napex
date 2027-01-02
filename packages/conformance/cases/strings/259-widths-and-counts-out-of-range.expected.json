@@ -1,0 +1,998 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" -4: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" -4: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" -4: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" -4: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" -4: [abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" -4: [abc]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" -4: [abc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" -4: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" -4: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" -4: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" -4: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" -1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" -1: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" -1: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" -1: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" -1: [abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" -1: [abc]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" -1: [abc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" -1: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" -1: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" -1: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" -1: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" 0: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" 0: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" 0: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" 0: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" 0: [abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" 0: [abc]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" 0: [abc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" 0: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" 0: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" 0: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" 0: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" 1: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" 1: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" 1: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" 1: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" 1: [abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" 1: [abc]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" 1: [abc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" 1: [abc]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" 1: [abc]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" 1: [(abc)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" 1: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" 2: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" 2: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" 2: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" 2: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" 2: [abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" 2: [abc]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" 2: [abc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" 2: [abcabc]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" 2: [abc,abc]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" 2: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" 2: [2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" 3: System.StringException: Minimum abbreviation width is 4"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" 3: [abc]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" 3: [abc]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" 3: [abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" 3: [abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" 3: [abc]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" 3: [abc]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" 3: [abcabcabc]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" 3: [abc,abc,abc]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" 3: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" 3: [2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" 4: [abc]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" 4: [abc ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" 4: [abc*]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" 4: [ abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" 4: [*abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" 4: [abc ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" 4: [abc*]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" 4: [abcabcabcabc]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" 4: [abc,abc,abc,abc]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" 4: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" 4: [2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" 9: [abc]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" 9: [   abc   ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" 9: [***abc***]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" 9: [      abc]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" 9: [******abc]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" 9: [abc      ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" 9: [abc******]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" 9: [abcabcabcabcabcabcabcabcabc]"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" 9: [abc,abc,abc,abc,abc,abc,abc,abc,abc]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" 9: [(a, c)]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" 9: [2]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"abc\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" -4: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" -4: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" -4: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" -4: []"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" -4: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" -4: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" -4: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" -4: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" -4: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" -4: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" -1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" -1: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" -1: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" -1: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" -1: []"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" -1: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" -1: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" -1: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" -1: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" -1: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" -1: System.StringException: Threshold must not be negative"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 0: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" 0: []"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" 0: []"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" 0: []"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" 0: []"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" 0: []"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" 0: []"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" 0: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" 0: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" 0: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" 0: [-1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 1: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" 1: [ ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" 1: [*]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" 1: [ ]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" 1: [*]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" 1: [ ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" 1: [*]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" 1: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" 1: []"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" 1: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" 1: [1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 2: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" 2: [  ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" 2: [**]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" 2: [  ]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" 2: [**]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" 2: [  ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" 2: [**]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" 2: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" 2: [,]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" 2: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" 2: [1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 3: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" 3: [   ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" 3: [***]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" 3: [   ]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" 3: [***]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" 3: [   ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" 3: [***]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" 3: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" 3: [,,]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" 3: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" 3: [1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 4: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" 4: [    ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" 4: [****]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" 4: [    ]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" 4: [****]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" 4: [    ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" 4: [****]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" 4: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" 4: [,,,]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" 4: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" 4: [1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" 9: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" 9: [         ]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" 9: [*********]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" 9: [         ]"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" 9: [*********]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" 9: [         ]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" 9: [*********]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" 9: []"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" 9: [,,,,,,,,]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" 9: [()]"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" 9: [1]"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "abbreviate \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "center \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "center pad \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "leftPad \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "leftPad pad \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "rightPad \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "rightPad pad \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "repeat \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "repeat sep \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "split \"\" null: System.NullPointerException: Argument cannot be null."
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "levenshtein \"\" null: System.NullPointerException: Argument cannot be null."
+    }
+  ],
+  "exception": null
+}

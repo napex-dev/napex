@@ -13,7 +13,7 @@ import { shownType } from '../types/conversions.ts';
 import { field, fieldType, sobjectDescribe } from '../database/soql.ts';
 import { noteMissingField } from '../references/missing-fields.ts';
 import { noteNativeMember, noteNativeNew } from '../references/missing-members.ts';
-import { classType, enumName, fullNativeName, parseSig, platformEnum } from '../types/typing.ts';
+import { classType, enumName, fullNativeName, parseSig, valueOfSig, platformEnum } from '../types/typing.ts';
 import { labelType } from '../references/labels.ts';
 import { argumentFits } from '../references/native-arguments.ts';
 import { shownClass } from '../references/wrong-receiver.ts';
@@ -127,7 +127,7 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
     const constant = 'native' in left ? left.native.properties?.get(e.name.toLowerCase()) : undefined;
     if (constant?.final) {
       if (ck.stored.has(e)) reportFinal(ck, e);
-      return note(ck, e, { type: parseSig(ck, constant.type, () => undefined) });
+      return note(ck, e, { type: valueOfSig(ck, constant.type) });
     }
     const described = 'type' in left ? undefined : describeToken(ck, e, ctx);
     if (described) return note(ck, e, { type: described });
@@ -269,10 +269,10 @@ function nativeProperty(ck: Checker, type: string, name: string, loc: A.Loc): St
   if (/^(schema\.)?sobjectfield$/i.test(type)) ck.report(`Variable does not exist: ${name}`, loc);
   const lineage = ck.natives.lineage(ck.natives.findClass(type));
   const field = lineage.flatMap((c) => c.fields ?? []).find((f) => f.has(name.toLowerCase()));
-  if (field) return parseSig(ck, field.get(name.toLowerCase())!.type, () => undefined);
+  if (field) return valueOfSig(ck, field.get(name.toLowerCase())!.type);
   const listing = lineage.flatMap((c) => c.getters ?? []);
   const found = listing.find((g) => g.has(name.toLowerCase()))?.get(name.toLowerCase());
-  if (found) return parseSig(ck, found.type, () => undefined);
+  if (found) return valueOfSig(ck, found.type);
   if (listing.length) ck.report(`Variable does not exist: ${name}`, loc);
   return UNKNOWN;
 }

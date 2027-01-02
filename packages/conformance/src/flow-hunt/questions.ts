@@ -53,7 +53,8 @@ export async function readQuestions(): Promise<{ questions: Question[]; problems
   const problems: string[] = [];
   const written = everyAsk().map((one) => {
     const node = metadataOf(one.spec);
-    problems.push(...problemsOf(node).map((problem) => `${one.spec.name}: ${problem}`));
+    const found = problemsOf(node).filter((problem) => !(one.sharedNames && / is taken: /.test(problem)));
+    problems.push(...found.map((problem) => `${one.spec.name}: ${problem}`));
     return { ...one, name: one.spec.name, xml: xmlOf(node) };
   });
   const all: Needed = {

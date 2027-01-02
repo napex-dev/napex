@@ -9,6 +9,7 @@ export interface Ask {
   spec: FlowSpec;
   runs: Record<string, string>;
   child: boolean;
+  sharedNames: boolean;
 }
 
 export interface Metadata {
@@ -37,14 +38,15 @@ export function needs(named: { classes?: Record<string, string>; metadata?: read
   for (const one of named.metadata ?? []) files.set(one.member, one);
 }
 
-function add(ticket: number, name: string, parts: readonly object[], runs: Record<string, string>, isChild: boolean): string {
+function add(ticket: number, name: string, parts: readonly object[], runs: Record<string, string>, isChild: boolean, sharedNames = false): string {
   const full = `${PREFIX}${ticket}_${name}`;
   if (asked.has(full.toLowerCase())) throw new Error(`two questions are named ${full}`);
-  asked.set(full.toLowerCase(), { ticket, spec: flow(full, ...(parts as readonly FlowPart[])), runs, child: isChild });
+  asked.set(full.toLowerCase(), { ticket, spec: flow(full, ...(parts as readonly FlowPart[])), runs, child: isChild, sharedNames });
   return full;
 }
 
 export const ask = (ticket: number, name: string, parts: readonly object[], runs: Record<string, string>): string => add(ticket, name, parts, runs, false);
+export const askSharedName = (ticket: number, name: string, parts: readonly object[], runs: Record<string, string>): string => add(ticket, name, parts, runs, false, true);
 export const child = (ticket: number, name: string, parts: readonly object[]): string => add(ticket, name, parts, {}, true);
 
 export const v = (name: string, dataType: string, more: Part = {}): Part => ({ variables: [{ name, dataType, isInput: true, isOutput: true, ...more }] });

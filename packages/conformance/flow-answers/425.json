@@ -1,0 +1,1660 @@
+{
+  "open": {
+    "Alone_Constant_value/run": "gap",
+    "Alone_Constant_template/run": "gap",
+    "Alone_Constant_formula/run": "gap",
+    "Alone_Template_formula/run": "gap",
+    "Alone_Outcome_value/run": "gap",
+    "Alone_Outcome_template/run": "gap",
+    "Alone_Outcome_isNull/run": "gap",
+    "Alone_Loop_formula/run": "gap",
+    "Alone_Get_template/run": "differs",
+    "Alone_GetInto_value/run": "differs",
+    "Alone_GetInto_template/run": "differs",
+    "Alone_GetInto_isNull/run": "differs",
+    "Alone_Update_value/run": "differs",
+    "Alone_Update_template/run": "differs",
+    "Alone_Subflow_template/run": "differs",
+    "Alone_Action_template/run": "differs",
+    "Alone_Sort_declared/run": "gap",
+    "Alone_Sort_template/run": "gap",
+    "Alone_Transform_declared/run": "gap",
+    "Alone_Transform_value/run": "gap",
+    "Alone_Transform_template/run": "gap",
+    "Alone_Transform_isNull/run": "gap",
+    "Early_Found/run": "differs",
+    "Late_Found/run": "differs",
+    "Early_FoundAll/run": "differs",
+    "Late_FoundAll/run": "differs",
+    "Early_Into/run": "differs",
+    "Late_Into/run": "differs",
+    "Flag_Into/run": "gap",
+    "Equal_Into/run": "differs",
+    "Early_IntoNone/run": "differs",
+    "Late_IntoNone/run": "differs",
+    "Flag_IntoNone/run": "gap",
+    "Early_IntoRecord/run": "differs",
+    "Late_IntoRecord/run": "differs",
+    "Flag_IntoRecord/run": "gap",
+    "Equal_IntoRecord/run": "differs",
+    "Early_Update/run": "differs",
+    "Late_Update/run": "differs",
+    "Flag_Update/run": "gap",
+    "Equal_Update/run": "differs",
+    "Early_UpdateNone/run": "differs",
+    "Late_UpdateNone/run": "differs",
+    "Flag_UpdateNone/run": "gap",
+    "Early_UpdateFails/run": "differs",
+    "Late_UpdateFails/run": "differs",
+    "Flag_UpdateFails/run": "gap",
+    "Equal_Create/run": "gap",
+    "Early_CreateUnstored/run": "differs",
+    "Late_CreateUnstored/run": "differs",
+    "Flag_CreateUnstored/run": "gap",
+    "Equal_CreateUnstored/run": "differs",
+    "Early_Delete/run": "gap",
+    "Late_Delete/run": "gap",
+    "Flag_Delete/run": "gap",
+    "Equal_Delete/run": "gap",
+    "Early_DeleteNone/run": "gap",
+    "Late_DeleteNone/run": "gap",
+    "Flag_DeleteNone/run": "gap",
+    "Equal_DeleteNone/run": "gap",
+    "Early_ActionUnstored/run": "differs",
+    "Late_ActionUnstored/run": "differs",
+    "Flag_ActionUnstored/run": "gap",
+    "Equal_ActionUnstored/run": "differs",
+    "Early_Subflow/run": "differs",
+    "Late_Subflow/run": "differs",
+    "Early_Action/run": "differs",
+    "Late_Action/run": "differs",
+    "Early_Outcome/run": "gap",
+    "Late_Outcome/run": "gap",
+    "Flag_Outcome/run": "gap",
+    "Equal_Outcome/run": "gap",
+    "Around_Subflow/run": "differs",
+    "Around_Action/run": "differs"
+  },
+  "answers": {
+    "Alone_Variable_declared/run": {
+      "key": "9a2e31cffe2af19d",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Variable_value/run": {
+      "key": "6f9fcae57704496f",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = var\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Variable_field/run": {
+      "key": "e690beeeb3d8df2c",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Variable_template/run": {
+      "key": "64d71655a5304f18",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = [var]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Variable_formula/run": {
+      "key": "926a66a94e1086d8",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = var\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Variable_isNull/run": {
+      "key": "9907c9e274711ac2",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = not null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Constant_declared/run": {
+      "key": "40ceb7925266db1d",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Constant_value/run": {
+      "key": "44b8edd8eaf51bd6",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = const\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Constant_field/run": {
+      "key": "8aa897dfac95794b",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Constant_template/run": {
+      "key": "07449fcd6f4813f9",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = [const]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Constant_formula/run": {
+      "key": "326f0212788e311e",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = const\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Constant_isNull/run": {
+      "key": "2b3937fd5d568e11",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Formula_declared/run": {
+      "key": "161d50c4438ec0bf",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Formula_value/run": {
+      "key": "5b7bc57ecad31974",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = formula\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Formula_field/run": {
+      "key": "b8888e44cdf7dabd",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Formula_template/run": {
+      "key": "33b10a9b4564881b",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = [formula]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Formula_formula/run": {
+      "key": "ed09c92fbcf1c049",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = formula\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Formula_isNull/run": {
+      "key": "0ee258402be9da18",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = not null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Template_declared/run": {
+      "key": "a1257046f10e8da9",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Template_value/run": {
+      "key": "a47fd70cab8b9370",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = template\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Template_field/run": {
+      "key": "57b5053accb26fef",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Template_template/run": {
+      "key": "e61d595dfcf9b0fd",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = [template]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Template_formula/run": {
+      "key": "25acd4b7bb8001f3",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = template\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Template_isNull/run": {
+      "key": "2096065ebe293ad1",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Outcome_declared/run": {
+      "key": "c4407ac45d78ad7c",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Outcome_value/run": {
+      "key": "6dcde889e699f8e8",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Outcome_field/run": {
+      "key": "6e0f9b0ca808eede",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Outcome_template/run": {
+      "key": "5f3a107a2797b524",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = [true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Outcome_formula/run": {
+      "key": "5ef6e9333b3496be",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Formula result is data type (Boolean), incompatible with expected data type (Text).)"
+    },
+    "Alone_Outcome_isNull/run": {
+      "key": "aad7c43561860758",
+      "asked": "2027-01-02T13:01:10.576Z",
+      "said": "vOut = not null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Loop_declared/run": {
+      "key": "ae5320e281796eb2",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Loop_value/run": {
+      "key": "dfa02bce33f7dc9c",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Loop_field/run": {
+      "key": "85adf4a2dcad96b3",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Loop_template/run": {
+      "key": "1c88dd8a442e08d2",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Loop_formula/run": {
+      "key": "dfe24629164ff098",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Loop_isNull/run": {
+      "key": "030cbc17bc7f5239",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Get_declared/run": {
+      "key": "c77617c4e1d1ef76",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = done\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_Get_value/run": {
+      "key": "dd92c3503ea6a80f",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “Same” isn’t a valid reference for the value when the “vOut” variable is set with the Equals operator.)"
+    },
+    "Alone_Get_field/run": {
+      "key": "498c0565a129ff17",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = hq1\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_Get_template/run": {
+      "key": "ae87bccf4f964843",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = [0019V00002DdEQiQAN]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_Get_formula/run": {
+      "key": "e10f46576b6cb024",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Alone_Get_isNull/run": {
+      "key": "df3f56190ce16115",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = not null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_GetInto_declared/run": {
+      "key": "bddb9e8b162ba993",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = done\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_GetInto_value/run": {
+      "key": "c1bcb9e11f3daefe",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = true\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_GetInto_field/run": {
+      "key": "a4364d1e5547838e",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "End (Assignment) - When the StoreOutputAutomatically field is set to \"False\", the Same.Name reference isn't supported."
+    },
+    "Alone_GetInto_template/run": {
+      "key": "8ab989c8348206d6",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = [true]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_GetInto_formula/run": {
+      "key": "01de70a3f0ec48f8",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Formula result is data type (Boolean), incompatible with expected data type (Text).)"
+    },
+    "Alone_GetInto_isNull/run": {
+      "key": "df5b0937518569a0",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = not null\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Alone_Create_declared/run": {
+      "key": "94abe7096a63b23f",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Alone_Create_value/run": {
+      "key": "441cce15f1b0b4e9",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = 0019V00002DdEPqQAN\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Alone_Create_field/run": {
+      "key": "47a53cd26e934dc8",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Create_template/run": {
+      "key": "a76ebe0e68397a34",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = [0019V00002DdEQ0QAN]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Alone_Create_formula/run": {
+      "key": "08567ecb0261ea7b",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = 0019V00002DdEQ4QAN\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Alone_Create_isNull/run": {
+      "key": "a29dae8b57f2e22c",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Update_declared/run": {
+      "key": "c3f0d80a5f060287",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = done\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Alone_Update_value/run": {
+      "key": "f8dbd528b3a9fa79",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = true\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Alone_Update_field/run": {
+      "key": "2335be93e7702120",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Update_template/run": {
+      "key": "1fae6c88444505b1",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "said": "vOut = [true]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Alone_Update_formula/run": {
+      "key": "06cf81dc60965be5",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Formula result is data type (Boolean), incompatible with expected data type (Text).)"
+    },
+    "Alone_Update_isNull/run": {
+      "key": "6ba0fa013ccf0b30",
+      "asked": "2027-01-02T13:01:11.331Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Assignment_declared/run": {
+      "key": "ff1d48a8774a11f7",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Assignment_value/run": {
+      "key": "fb4f0e53d24fe30d",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “Same” isn’t a valid reference for the value when the “vOut” variable is set with the Equals operator.)"
+    },
+    "Alone_Assignment_field/run": {
+      "key": "0dd2f7be4c0e5b0c",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Assignment_template/run": {
+      "key": "30fa07864e2c76bf",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Assignment_formula/run": {
+      "key": "efd312f8934c523b",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Alone_Assignment_isNull/run": {
+      "key": "50488e0ef7f2b21a",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Decision_declared/run": {
+      "key": "a5f3ecbead45eff0",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Decision_value/run": {
+      "key": "44e3501555d5a896",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “Same” isn’t a valid reference for the value when the “vOut” variable is set with the Equals operator.)"
+    },
+    "Alone_Decision_field/run": {
+      "key": "0eaf19c62df4d69e",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Decision_template/run": {
+      "key": "5e4328b470574a1f",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Decision_formula/run": {
+      "key": "40b8c43c5e162886",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Alone_Decision_isNull/run": {
+      "key": "caa1d8b84342152c",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Subflow_declared/run": {
+      "key": "94687e046d903db5",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Subflow_value/run": {
+      "key": "9d06e310d70cf9c3",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “Same” isn’t a valid reference for the value when the “vOut” variable is set with the Equals operator.)"
+    },
+    "Alone_Subflow_field/run": {
+      "key": "3420f06e0427111f",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Subflow_template/run": {
+      "key": "7e6672ddc2ba00d7",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = [{out=sub}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Subflow_formula/run": {
+      "key": "0dd3aa1018b49a2a",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Alone_Subflow_isNull/run": {
+      "key": "66a08328fe6d0a37",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Action_declared/run": {
+      "key": "8f70e7469d0136dc",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Action_value/run": {
+      "key": "eed271ee1d7bbdf7",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “Same” isn’t a valid reference for the value when the “vOut” variable is set with the Equals operator.)"
+    },
+    "Alone_Action_field/run": {
+      "key": "27b2a7492aebe695",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Action_template/run": {
+      "key": "1fb362ba694f5edf",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = [{back=acted}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Action_formula/run": {
+      "key": "58492b4d6e219836",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Alone_Action_isNull/run": {
+      "key": "52a3de76f8a265e3",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Sort_declared/run": {
+      "key": "e6fc3d4ea6f46c84",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Sort_value/run": {
+      "key": "cd1408db02349f83",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (In an Assignment element, “Same” isn’t a valid reference for the value when the “vOut” variable is set with the Equals operator.)"
+    },
+    "Alone_Sort_field/run": {
+      "key": "459928144ca584a3",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Sort_template/run": {
+      "key": "98164df7c5ba4ff7",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Sort_formula/run": {
+      "key": "d58f8b02f4eb1ff8",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Alone_Sort_isNull/run": {
+      "key": "4f20f0e71961d28f",
+      "asked": "2027-01-02T13:00:51.880Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Is null. Remove the condition or change the resource.)"
+    },
+    "Alone_Transform_declared/run": {
+      "key": "033a40976057605e",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = done\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Transform_value/run": {
+      "key": "e3a50ff6d009ddff",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = 1\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Transform_field/run": {
+      "key": "ce80d86becb93ab6",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "field integrity exception: unknown (The element has an invalid reference to \"Same.Name\".)"
+    },
+    "Alone_Transform_template/run": {
+      "key": "d2cdb6ef2c425e1b",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = [1]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Alone_Transform_formula/run": {
+      "key": "e095bd06d3cd0f2d",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Formula result is data type (Number), incompatible with expected data type (Text).)"
+    },
+    "Alone_Transform_isNull/run": {
+      "key": "8be45faa32ab68c7",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = not null\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Pair_Variable_Variable/run": {
+      "key": "f945e31aaa1e2e4b",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Constant/run": {
+      "key": "3f9caeefb69544d8",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Formula/run": {
+      "key": "05673edc181a1eda",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Template/run": {
+      "key": "e8cd4d276aced900",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Outcome/run": {
+      "key": "b630067cb9792202",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Loop/run": {
+      "key": "942ef8099ddef8b7",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Get/run": {
+      "key": "ca47336b7549b7a8",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_GetInto/run": {
+      "key": "da87a7a3d3632832",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Create/run": {
+      "key": "10fc7f0df0fd8e20",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Update/run": {
+      "key": "abf45b8c2569496a",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Assignment/run": {
+      "key": "879be311a5d631ed",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Decision/run": {
+      "key": "cdd3bf8c676bde86",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Subflow/run": {
+      "key": "d50305da50ba1079",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Action/run": {
+      "key": "af744313fd6968de",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Sort/run": {
+      "key": "bcb7b507d6724acd",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Variable_Transform/run": {
+      "key": "6676b5a93a122d59",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Constant/run": {
+      "key": "91daf49e3c4583d8",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Formula/run": {
+      "key": "4ff58ea29121af65",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Template/run": {
+      "key": "f6cfc436d35b2d93",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Outcome/run": {
+      "key": "1a1074856044fe39",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Loop/run": {
+      "key": "e884d81b0e9538dc",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Get/run": {
+      "key": "10d3e52f3b33fa14",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_GetInto/run": {
+      "key": "c1c78c7e77627570",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Create/run": {
+      "key": "1f0cdf7663f8e6f3",
+      "asked": "2027-01-02T13:00:41.744Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Update/run": {
+      "key": "c1d0ce370b94f08a",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Assignment/run": {
+      "key": "a5397e065d625d13",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Decision/run": {
+      "key": "ed87856bf69a577c",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Subflow/run": {
+      "key": "8a0a87138223cf0e",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Action/run": {
+      "key": "cf2c17c076e770e7",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Sort/run": {
+      "key": "af30e36e3de99f13",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Constant_Transform/run": {
+      "key": "d3bf3ee2ce004908",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Formula/run": {
+      "key": "e626f79abc06a347",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Template/run": {
+      "key": "7c093e2d88186594",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Outcome/run": {
+      "key": "095b0fe5eb83c558",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Loop/run": {
+      "key": "01a6bb11e3d0da45",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Get/run": {
+      "key": "4a740a548287b100",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_GetInto/run": {
+      "key": "e24155821a545fbe",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Create/run": {
+      "key": "e740b13949c94fa9",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Update/run": {
+      "key": "b363c7c0df4f14e6",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Assignment/run": {
+      "key": "2119f11a16ccf120",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Decision/run": {
+      "key": "4cafa23c9359e83a",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Subflow/run": {
+      "key": "8947ed79a3d18223",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Action/run": {
+      "key": "ae04e9a095c3c6a7",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Sort/run": {
+      "key": "9ee7d0d73ee458d7",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Formula_Transform/run": {
+      "key": "4334977a48f66d24",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Template/run": {
+      "key": "fdaeee1e7a5151e1",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Outcome/run": {
+      "key": "0f6710492e3ab39c",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Loop/run": {
+      "key": "a6f50a698c25247b",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Get/run": {
+      "key": "19ff24183a4baeeb",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_GetInto/run": {
+      "key": "de87e1020911b22b",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Create/run": {
+      "key": "051ed1057168f8e8",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Update/run": {
+      "key": "e967f5e06b85784f",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Assignment/run": {
+      "key": "a42739ef84462385",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Decision/run": {
+      "key": "0ea5c2bc365ee441",
+      "asked": "2027-01-02T13:00:41.758Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Subflow/run": {
+      "key": "6583370a0001fcbc",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Action/run": {
+      "key": "6e07ce9968847c54",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Sort/run": {
+      "key": "1f6a731fb4d9603d",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Template_Transform/run": {
+      "key": "83773974a932d010",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Outcome/run": {
+      "key": "1212f2d60de549de",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Loop/run": {
+      "key": "54e4d698c91d9837",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Get/run": {
+      "key": "a1b021caa8f31559",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_GetInto/run": {
+      "key": "9979b5aa121ce76d",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Create/run": {
+      "key": "6a88ce96ca4f0c04",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Update/run": {
+      "key": "42cf8e809d5dc7c0",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Assignment/run": {
+      "key": "9bf2a440e71940d8",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Decision/run": {
+      "key": "ee847a970de2055e",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Subflow/run": {
+      "key": "9a2df7db77608967",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9O00000ZyvxdUAB"
+    },
+    "Pair_Outcome_Action/run": {
+      "key": "f132ebf4332ac478",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9O00000ZyvxSUAR"
+    },
+    "Pair_Outcome_Sort/run": {
+      "key": "27297b6077e7a502",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Outcome_Transform/run": {
+      "key": "6a5dba6ed32bc5f2",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Loop/run": {
+      "key": "bc1fe727e5a98bd7",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Get/run": {
+      "key": "760c1997c3eddb28",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_GetInto/run": {
+      "key": "64efe6cf1ca8cef8",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Create/run": {
+      "key": "8eac68a2a3516108",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Update/run": {
+      "key": "5ef3f7be9a641c1f",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Assignment/run": {
+      "key": "17f57d77b19e9b5e",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Decision/run": {
+      "key": "b6a1c2af4181b019",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Subflow/run": {
+      "key": "ab7706dee5e5d3b5",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9O00000ZyvxHUAR"
+    },
+    "Pair_Loop_Action/run": {
+      "key": "ee3348e56a79d57c",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9O00000Zyvx6UAB"
+    },
+    "Pair_Loop_Sort/run": {
+      "key": "1003e82653afa0ed",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Loop_Transform/run": {
+      "key": "cb767a260cd83b21",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Get/run": {
+      "key": "ab13f858a2fd1518",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_GetInto/run": {
+      "key": "6e500aa2e9a02456",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Create/run": {
+      "key": "c86b7826c76ce582",
+      "asked": "2027-01-02T13:00:43.806Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Update/run": {
+      "key": "395210dfc0d58cf4",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Assignment/run": {
+      "key": "02754d35a7f2fbbd",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Decision/run": {
+      "key": "f7da0d79fa8a5214",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Subflow/run": {
+      "key": "7d9e9d01968f273e",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012ooqLUAQ"
+    },
+    "Pair_Get_Action/run": {
+      "key": "97acfb4ec0efd94d",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012ooqDUAQ"
+    },
+    "Pair_Get_Sort/run": {
+      "key": "8c001c351b1512c1",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Get_Transform/run": {
+      "key": "103be018437b0d4e",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_GetInto/run": {
+      "key": "a3f0f881ef9653fd",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_Create/run": {
+      "key": "63f5c184c4fe651d",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_Update/run": {
+      "key": "c430b2c595599355",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_Assignment/run": {
+      "key": "8fce17c4ea9050a2",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_Decision/run": {
+      "key": "5254af15f405aa1c",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_Subflow/run": {
+      "key": "ffe14670e4632ebf",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012ooq5UAA"
+    },
+    "Pair_GetInto_Action/run": {
+      "key": "0c345aacdc0e6c40",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012oopxUAA"
+    },
+    "Pair_GetInto_Sort/run": {
+      "key": "a4f545f0f4ad5129",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_GetInto_Transform/run": {
+      "key": "18b266ab10faa942",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Create_Create/run": {
+      "key": "9aaff492c40d2be3",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Create_Update/run": {
+      "key": "82638044c8a5ebe9",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Create_Assignment/run": {
+      "key": "730c50ce5df3a06b",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Create_Decision/run": {
+      "key": "75eee00efc900d6b",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Create_Subflow/run": {
+      "key": "94544fc5d61856fa",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012ooppUAA"
+    },
+    "Pair_Create_Action/run": {
+      "key": "ed0a4514f59b0463",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012oophUAA"
+    },
+    "Pair_Create_Sort/run": {
+      "key": "1b87c50c9c279d38",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Create_Transform/run": {
+      "key": "c187c623f403efae",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Update_Update/run": {
+      "key": "2e349b7e67462c4c",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Update_Assignment/run": {
+      "key": "0a186bb011463a63",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Update_Decision/run": {
+      "key": "41ee879a6a1e693f",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Update_Subflow/run": {
+      "key": "bbd6cc17cab637f9",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012ooqbUAA"
+    },
+    "Pair_Update_Action/run": {
+      "key": "9f50e34a1079819b",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9M000012ooqTUAQ"
+    },
+    "Pair_Update_Sort/run": {
+      "key": "2e2760c660942892",
+      "asked": "2027-01-02T13:00:46.173Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Update_Transform/run": {
+      "key": "9beaa9d51bc1c717",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Assignment_Assignment/run": {
+      "key": "781dcdf448346ff9",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Assignment_Decision/run": {
+      "key": "50df864d2dbda246",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Assignment_Subflow/run": {
+      "key": "863dd8cca9a945f9",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmVLUAY"
+    },
+    "Pair_Assignment_Action/run": {
+      "key": "1a39e95b696d06ab",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmVDUAY"
+    },
+    "Pair_Assignment_Sort/run": {
+      "key": "af30efec47afd246",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Assignment_Transform/run": {
+      "key": "27471792ef9495d4",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Decision_Decision/run": {
+      "key": "f25f76b3bca8546c",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Decision_Subflow/run": {
+      "key": "186dcf79f021a107",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmVhUAI"
+    },
+    "Pair_Decision_Action/run": {
+      "key": "7eedd147bf1ab2fb",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmVWUAY"
+    },
+    "Pair_Decision_Sort/run": {
+      "key": "03ae311b7b33e16e",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Decision_Transform/run": {
+      "key": "8a4d5cee9d006254",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Subflow_Subflow/run": {
+      "key": "944dc3f517b39d3e",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmW6UAI"
+    },
+    "Pair_Subflow_Action/run": {
+      "key": "94495a3d2d4d86a6",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmVqUAI"
+    },
+    "Pair_Subflow_Sort/run": {
+      "key": "af8fc0ee1fa373de",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmVyUAI"
+    },
+    "Pair_Subflow_Transform/run": {
+      "key": "1b2176ad2daaa859",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9O00000Zyw3yUAB"
+    },
+    "Pair_Action_Action/run": {
+      "key": "ceec842fee83ce7e",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmUqUAI"
+    },
+    "Pair_Action_Sort/run": {
+      "key": "011106da43b8103c",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9X00000stmUyUAI"
+    },
+    "Pair_Action_Transform/run": {
+      "key": "1b7c260763d82478",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same | duplicate value found: FlowRecordVersionId duplicates value on record with id: 11M9O00000Zyw3qUAB"
+    },
+    "Pair_Sort_Sort/run": {
+      "key": "4f355ee70aeab883",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Sort_Transform/run": {
+      "key": "b23b1324fdbf4c64",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Pair_Transform_Transform/run": {
+      "key": "0e9b0b8725008926",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "Duplicate developer name: Same"
+    },
+    "Cased_Variable_Formula/run": {
+      "key": "d4520b2e481025b7",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: same"
+    },
+    "Cased_Variable_Constant/run": {
+      "key": "79a40f45105ab659",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: same"
+    },
+    "Cased_Variable_Loop/run": {
+      "key": "6f0cfdd35662bfe1",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: SAME"
+    },
+    "Cased_Variable_Outcome/run": {
+      "key": "df25a0f3883cf7bc",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: same"
+    },
+    "Cased_Formula_Get/run": {
+      "key": "5eea51a057a2d2e2",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: same"
+    },
+    "Cased_Assignment_Variable/run": {
+      "key": "4da6283589eb2aee",
+      "asked": "2027-01-02T13:00:54.855Z",
+      "refused": "Duplicate developer name: SAME"
+    },
+    "Early_Found/run": {
+      "key": "542d1a41def59152",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = []|[0019O000026LFYqQAO]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Late_Found/run": {
+      "key": "0de734171ebc36a6",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = [0019O000026LFYtQAO]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Flag_Found/run": {
+      "key": "cfaf7e231f44399d",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_Found/run": {
+      "key": "55c397a17b5b6fd1",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals true. Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Early_FoundNone/run": {
+      "key": "8d1879263a386f42",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = []|[]\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_FoundNone/run": {
+      "key": "0ad86916b1007dec",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "said": "vOut = []\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_FoundNone/run": {
+      "key": "fd9b2b3cbca9ac00",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_FoundNone/run": {
+      "key": "a9bf5fdf4294bf79",
+      "asked": "2027-01-02T13:03:08.114Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals true. Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Early_FoundAll/run": {
+      "key": "a70bceb58ef45950",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[[0019V00002DdCDkQAN]]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Late_FoundAll/run": {
+      "key": "917e670e27433318",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [[0019V00002DdCDnQAN]]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Flag_FoundAll/run": {
+      "key": "76a3407ef83a4cd6",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_FoundAll/run": {
+      "key": "bad7d5066fff17df",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals true. Remove the condition or ensure that the resource and value data types are compatible.)"
+    },
+    "Early_Into/run": {
+      "key": "199212b6f1a3c7b3",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[true]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Late_Into/run": {
+      "key": "f11ae377e78d227a",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [true]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Flag_Into/run": {
+      "key": "b6835be332cedc8d",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Equal_Into/run": {
+      "key": "b3c8894b78c14621",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = true\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Early_IntoNone/run": {
+      "key": "f7ae5c590f083438",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[false]\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_IntoNone/run": {
+      "key": "7f2e2369ab22d294",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [false]\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_IntoNone/run": {
+      "key": "88ea8de9a92dacd6",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = null\nvFlag = false\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_IntoNone/run": {
+      "key": "5b701823c795ec63",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = not true\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Early_IntoRecord/run": {
+      "key": "61e49e667bf70755",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[true]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Late_IntoRecord/run": {
+      "key": "2d2431c97a34a426",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [true]\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Flag_IntoRecord/run": {
+      "key": "f9a5eb875c451fec",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Equal_IntoRecord/run": {
+      "key": "86288e56df207fe6",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = true\nlimits: queries 1, query rows 1, dml 0, dml rows 0"
+    },
+    "Early_Update/run": {
+      "key": "ea864e1382785233",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[true]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Late_Update/run": {
+      "key": "45855ad483823ef5",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [true]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Flag_Update/run": {
+      "key": "73d28cb1ccbd8e25",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Equal_Update/run": {
+      "key": "cc3785dc59be755f",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = true\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Early_UpdateNone/run": {
+      "key": "735be9308eec7662",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[false]\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_UpdateNone/run": {
+      "key": "dd7e94b60a293ec9",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [false]\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_UpdateNone/run": {
+      "key": "08b9c623df8c1372",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = null\nvFlag = false\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_UpdateNone/run": {
+      "key": "930572750f5e50e8",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = not true\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Early_UpdateFails/run": {
+      "key": "b4bca9f39d3e08ca",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[false]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Late_UpdateFails/run": {
+      "key": "e45cdc8bac37cafe",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [false]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Flag_UpdateFails/run": {
+      "key": "eb6c399d465894fd",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = null\nvFlag = false\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Equal_UpdateFails/run": {
+      "key": "92ec426fdd79cf4e",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = not true\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Early_Create/run": {
+      "key": "164cabe35027efcc",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = []|[0019V00002DdCEoQAN]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Late_Create/run": {
+      "key": "fc995f17c2bce115",
+      "asked": "2027-01-02T13:04:13.493Z",
+      "said": "vOut = [0019V00002DdCEsQAN]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Flag_Create/run": {
+      "key": "ddd7a94d091f654b",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: Formula result is data type (Text), incompatible with expected data type (true or false).)"
+    },
+    "Equal_Create/run": {
+      "key": "90dc09632151dabc",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = not true\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Early_CreateUnstored/run": {
+      "key": "a17fdec99e8a6281",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = []|[true]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Late_CreateUnstored/run": {
+      "key": "d5d23144f2a08d7d",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [true]\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Flag_CreateUnstored/run": {
+      "key": "a6f8c55727e70358",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Equal_CreateUnstored/run": {
+      "key": "f9187bb3f412be84",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 1, dml rows 1"
+    },
+    "Early_Delete/run": {
+      "key": "2eea8842cd3fe481",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = []|[true]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Late_Delete/run": {
+      "key": "fab83503981a4fc4",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [true]\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Flag_Delete/run": {
+      "key": "cf1162f98be74534",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Equal_Delete/run": {
+      "key": "f1e10ca2cf77e706",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = true\nlimits: queries 1, query rows 1, dml 1, dml rows 1"
+    },
+    "Early_DeleteNone/run": {
+      "key": "e1f4c419eb086c0b",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = []|\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_DeleteNone/run": {
+      "key": "a482ff3046566b86",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_DeleteNone/run": {
+      "key": "d5c376690c4944d1",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nvFlag = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_DeleteNone/run": {
+      "key": "3fbcc3a32c59e735",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "threw System.FlowException: No records in Salesforce match your delete criteria.\nvOut = null\nlimits: queries 1, query rows 0, dml 0, dml rows 0"
+    },
+    "Early_ActionUnstored/run": {
+      "key": "e5b8e2e6eeb2afed",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = []|[true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_ActionUnstored/run": {
+      "key": "9301b4765cc89421",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_ActionUnstored/run": {
+      "key": "300a72805d825ae4",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_ActionUnstored/run": {
+      "key": "3e9fea61bc6d1eb9",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Early_SubflowUnstored/run": {
+      "key": "505c25d2f7d27d66",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = []|[]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_SubflowUnstored/run": {
+      "key": "2da704969a7d2e69",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_SubflowUnstored/run": {
+      "key": "cb40a4e9b0dbf3ff",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_SubflowUnstored/run": {
+      "key": "a5a8c20f2899e853",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals. Remove the condition or change the resource.)"
+    },
+    "Early_Subflow/run": {
+      "key": "ec41152fad11906c",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [{!Same}]|[{out=sub}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_Subflow/run": {
+      "key": "f110fc22867c3543",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [{out=sub}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_Subflow/run": {
+      "key": "8e1c880f8bd043eb",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_Subflow/run": {
+      "key": "5add2e00c7fa4558",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals. Remove the condition or change the resource.)"
+    },
+    "Early_Action/run": {
+      "key": "be3e272a7fbe3145",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [{!Same}]|[{back=acted}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_Action/run": {
+      "key": "323c4304ac652591",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "said": "vOut = [{back=acted}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_Action/run": {
+      "key": "7e45c8c6807ad2ca",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_Action/run": {
+      "key": "dd68587112d42f95",
+      "asked": "2027-01-02T13:03:34.237Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals. Remove the condition or change the resource.)"
+    },
+    "Early_Assignment/run": {
+      "key": "1469f519eaa95714",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = []|[]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_Assignment/run": {
+      "key": "ce1a12eb5c078059",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = []\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_Assignment/run": {
+      "key": "96e117f2fac71257",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "refused": "field integrity exception: unknown (The formula expression is invalid: It contains an invalid flow element Same.)"
+    },
+    "Equal_Assignment/run": {
+      "key": "4494aef91fb13a69",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "refused": "field integrity exception: unknown (A condition doesn't support \"Same\" Equals. Remove the condition or change the resource.)"
+    },
+    "Early_Outcome/run": {
+      "key": "86385a7160b2d27b",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = []|[true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Late_Outcome/run": {
+      "key": "6b78cf04154ab909",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = [true]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Flag_Outcome/run": {
+      "key": "bffddd977f29b3ba",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = null\nvFlag = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Equal_Outcome/run": {
+      "key": "e93103d1b0f28fab",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = true\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Around_Subflow/run": {
+      "key": "4c3a32157becb7a3",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = [{out=sub}]sub[{out=sub}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    },
+    "Around_Action/run": {
+      "key": "f6cd857f3b96933a",
+      "asked": "2027-01-02T13:03:06.680Z",
+      "said": "vOut = [{back=acted}]acted[{back=acted}]\nlimits: queries 0, query rows 0, dml 0, dml rows 0"
+    }
+  }
+}

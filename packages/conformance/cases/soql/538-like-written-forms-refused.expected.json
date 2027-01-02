@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "literal empty System.QueryException: invalid LIKE value: "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "literal empty not System.QueryException: invalid LIKE value: "
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written list with null System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written list with null not System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "literal null System.QueryException: unexpected token: 'null'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "literal null not System.QueryException: unexpected token: 'null'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "field NOT LIKE System.QueryException: unexpected token: 'Site NOT LIKE'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "NOT without brackets System.QueryException: unexpected token: 'NOT'"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written list System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written list not System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written one System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "written with bind System.QueryException: unexpected token: '('"
+    }
+  ],
+  "exception": null
+}

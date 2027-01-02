@@ -1,5 +1,5 @@
 import { parseSoql, parseSosl } from '@napex/apex-parser';
-import { sobjectOf, string, type Query, type SObjectDescribe } from '@napex/apex-model';
+import { sobjectOf, string, type Query, type QueryCondition, type QueryOperand, type SObjectDescribe } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import { createOrgRun, runAs } from '../records/index.ts';
 import { find, query, type Querier } from './index.ts';
@@ -83,6 +83,31 @@ describe('a query', () => {
     const org = orgOf('50%', '500');
     expect(org.column(`SELECT Name FROM Thing__c WHERE Name LIKE '50\\%'`)).toEqual(['50%']);
     expect(org.column(`SELECT Name FROM Thing__c WHERE Name LIKE '50%'`)).toEqual(['50%', '500']);
+  });
+
+  describe('LIKE a list of patterns', () => {
+    const like = (value: QueryOperand, path = ['Name'], elementType = 'String'): QueryCondition => ({ kind: 'compare', path, op: 'like', value, elementType });
+    const names = (where: QueryCondition) => {
+      const org = orgOf('apple', 'banana', 'cherry');
+      const all = parseSoql('SELECT Name FROM Thing__c', 'test').query as unknown as Query;
+      return query(org.run, org.querier, { ...all, where }).rows.map((row) => (sobjectOf(row)!.fields.get('name')?.value as { v: string }).v);
+    };
+
+    it('finds the records that match any of them, and under NOT the others', () => {
+      const patterns = [string('a%'), null, string('B%')];
+      expect(names(like(patterns))).toEqual(['apple', 'banana']);
+      expect(names({ kind: 'not', item: like(patterns) })).toEqual(['cherry']);
+    });
+
+    it('finds nothing for an empty list, and under NOT everything', () => {
+      expect(names(like([]))).toEqual([]);
+      expect(names({ kind: 'not', item: like([]) })).toEqual(['apple', 'banana', 'cherry']);
+    });
+
+    it('refuses a list of another type, and stops at a type no recording shows', () => {
+      expect(() => names(like([], ['Name'], 'Integer'))).toThrow('Invalid bind expression type of Integer for column of type String');
+      expect(() => names(like([], ['Name'], 'Date'))).toThrow('a LIKE pattern that is not text');
+    });
   });
 
   it('matches a 15-character Id and refuses a literal that is no Id', () => {

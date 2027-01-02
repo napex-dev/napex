@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map list {12}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map set {12}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map list not {34}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map empty {}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map null {4}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map {null} {4}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "single null string {4}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "single null string not {1234}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "single empty string {4}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "single null string equals {4}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "single empty string not {1234}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "NOT NOT {12}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "NOT of OR {4}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "NOT of AND {234}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "semi-join {12}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "anti-join {34}"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "toLabel {}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "List<Object> System.QueryException: Invalid bind expression type of ANY for column of type String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "List<Object> mixed System.QueryException: Invalid bind expression type of ANY for column of type String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "List<Integer> System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "List<Integer> empty System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Integer System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "List<Id> {}"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "List<Account> System.QueryException: Invalid bind expression type of Account for column of type String"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Id field System.QueryException: invalid operator on id field"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "number field System.QueryException: like operator only valid on string field"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "number field empty System.QueryException: like operator only valid on string field"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "child subquery 1100"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "count in brackets 2"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "countQuery 2"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "static single null {4} not {1234}"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "static single empty {4} not {1234}"
+    }
+  ],
+  "exception": null
+}

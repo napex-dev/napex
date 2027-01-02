@@ -1,4 +1,4 @@
-// Calls the org refuses for the records they name: BusinessHours takes no DML (cases dates/127, 134), nor does EntityDefinition (case soql/547), and an update or a delete names a record once (case dates/135).
+// Calls the org refuses for the records they name: BusinessHours takes no DML (cases dates/127, 134), nor does EntityDefinition (case soql/554), and an update or a delete names a record once (case dates/135).
 
 import { ApexException, NotImplementedError, isEntityDefinition, type SourceLoc } from '@napex/apex-model';
 import { idOf, isFromId, sobject } from '../order-of-execution/rows.ts';

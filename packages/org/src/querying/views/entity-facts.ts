@@ -1,4 +1,4 @@
-// The objects EntityDefinition has a row for, and what the row says of each (cases soql/543, 545, 551). A fact no recording gives is a Gap.
+// The objects EntityDefinition has a row for, and what the row says of each (cases soql/550, 552, 558). A fact no recording gives is a Gap.
 
 import { NotImplementedError, boolean, string, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';

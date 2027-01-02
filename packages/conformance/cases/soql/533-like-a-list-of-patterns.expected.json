@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "several list like {12} not {345} query like {12} not {345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "several set like {12} not {345} query like {12} not {345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "one list like {2} not {1345} query like {2} not {1345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "one set like {2} not {1345} query like {2} not {1345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "none list like {} not {12345} query like {} not {12345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "none set like {} not {12345} query like {} not {12345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "null collection list like {4} not {12345} query like {4} not {12345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "null collection set like {4} not {12345} query like {4} not {12345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{null} list like {4} not {12345} query like {4} not {12345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{null} set like {4} not {12345} query like {4} not {12345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{null,b%} list like {24} not {1345} query like {24} not {1345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{null,b%} set like {24} not {1345} query like {24} not {1345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{b%,null} list like {24} not {1345} query like {24} not {1345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{b%,null} set like {24} not {1345} query like {24} not {1345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{empty} list like {4} not {12345} query like {4} not {12345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{empty} set like {4} not {12345} query like {4} not {12345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{empty,b%} list like {24} not {1345} query like {24} not {1345}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{empty,b%} set like {24} not {1345} query like {24} not {1345}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{%} list like {1235} not {4} query like {1235} not {4}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{%} set like {1235} not {4} query like {1235} not {4}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "{null text} list like {5} not {1234} query like {5} not {1234}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "{null text} set like {5} not {1234} query like {5} not {1234}"
+    }
+  ],
+  "exception": null
+}

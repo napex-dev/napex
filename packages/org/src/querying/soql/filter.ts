@@ -1,4 +1,4 @@
-// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215).
+// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 533-539).
 
 import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
@@ -14,7 +14,16 @@ import { parentRow } from '../views/computed-views.ts';
 
 const ORDERINGS = new Set(['<', '>', '<=', '>=']);
 
-export function holds(at: Asking, d: SObjectDescribe, c: Extract<QueryCondition, { kind: 'compare' }>, v: Value): boolean {
+type Comparison = Extract<QueryCondition, { kind: 'compare' }>;
+
+export function groupHolds(at: Asking, d: SObjectDescribe, c: Comparison, v: Value, negated: boolean): boolean {
+  if (!negated) return holds(at, d, c, v);
+  if (c.op !== 'like') return !holds(at, d, c, v);
+  const patterns = patternsOf(at, c);
+  return !patterns.length || (v !== null && !likeAny(v, patterns));
+}
+
+function holds(at: Asking, d: SObjectDescribe, c: Comparison, v: Value): boolean {
   if (!c.fn && isIdCompare(c) && isIdField(fieldAt(at, d, c.path))) return idMatch(c, v);
   const bound = c.value;
   const ordersIds = ORDERINGS.has(c.op) && (!c.fn || c.fn === 'min' || c.fn === 'max') && isIdPath(at, d, c.path);
@@ -22,7 +31,7 @@ export function holds(at: Asking, d: SObjectDescribe, c: Extract<QueryCondition,
   return test(at, c, v);
 }
 
-function test(at: Asking, c: Extract<QueryCondition, { kind: 'compare' }>, v: Value): boolean {
+function test(at: Asking, c: Comparison, v: Value): boolean {
   if (!Array.isArray(c.value) && c.value?.t === 'LastNDays') return lastNDays(at, c.value, c.op, v);
   if (!Array.isArray(c.value) && c.value?.t === 'Period') return periodLiteral(at, c.value, c.op, v);
   const list = Array.isArray(c.value) ? c.value : [c.value];
@@ -36,7 +45,7 @@ function test(at: Asking, c: Extract<QueryCondition, { kind: 'compare' }>, v: Va
     case 'not in':
       return !list.some((x) => equal(v, x));
     case 'like':
-      return v?.t === 'String' && (c.value as Value)?.t === 'String' && like(v.v, ((c.value as Value) as { v: string }).v);
+      return v === null ? patternsOf(at, c).includes(BLANK) : likeAny(v, patternsOf(at, c));
     case '<':
     case '>':
     case '<=':
@@ -64,6 +73,33 @@ function equal(a: Value, b: Value): boolean {
   if (blank(a) || blank(b)) return blank(a) && blank(b);
   if (a === null || b === null) return a === b;
   return compare(a, b) === 0;
+}
+
+const BLANK = '';
+
+function patternsOf(at: Asking, c: Comparison): string[] {
+  return (Array.isArray(c.value) ? c.value : [c.value]).map((x) => {
+    if (x === null) return BLANK;
+    if (x.t === 'String') return x.v;
+    throw new NotImplementedError('a LIKE pattern that is not text', at.loc);
+  });
+}
+
+const likeAny = (v: Value, patterns: readonly string[]): boolean => v?.t === 'String' && patterns.some((p) => p !== BLANK && like(v.v, p));
+
+function unlike(at: Asking, d: SObjectDescribe, r: StoredRecord, c: Comparison, allRows: boolean | undefined): boolean {
+  const patterns = patternsOf(at, c);
+  if (patterns.includes(BLANK) && lacksParent(at, d, r, c.path, allRows)) return false;
+  return !likeAny(filteredValue(at, d, r, c, allRows), patterns);
+}
+
+function lacksParent(at: Asking, d: SObjectDescribe, r: StoredRecord, path: readonly string[], allRows: boolean | undefined): boolean {
+  if (path.length === 1) return false;
+  const lookup = findRelationship(d, path[0]!);
+  const parent = lookup && parentRow(at, r, lookup, allRows);
+  if (path.length === 2) return !parent;
+  if (!parent || lacksParent(at, parent.describe, parent, path.slice(1), allRows)) throw new NotImplementedError('NOT LIKE a null pattern through several relationships, one of them without a parent', at.loc);
+  return false;
 }
 
 interface OwnerPath {
@@ -111,11 +147,15 @@ export function filtered<R extends StoredRecord>(at: Asking, d: SObjectDescribe,
 
 function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: QueryCondition, allRows: boolean | undefined): boolean {
   if (c.kind === 'not') {
+    if (c.item.kind === 'compare' && c.item.op === 'like') return unlike(at, d, r, c.item, allRows);
     const negation = negationOf(c.item);
     return negation ? matches(at, d, r, negation, allRows) : !matches(at, d, r, c.item, allRows);
   }
   if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => matches(at, d, r, x, allRows)) : c.items.some((x) => matches(at, d, r, x, allRows));
+  return holds(at, d, c, filteredValue(at, d, r, c, allRows));
+}
+
+function filteredValue(at: Asking, d: SObjectDescribe, r: StoredRecord, c: Comparison, allRows: boolean | undefined): Value {
   const raw = valueAt(at, d, r, c.path, allRows, 'filtering on');
-  const v = c.toLabel ? labelOf(fieldAt(at, d, c.path), raw) : raw;
-  return holds(at, d, c, v);
+  return c.toLabel ? labelOf(fieldAt(at, d, c.path), raw) : raw;
 }

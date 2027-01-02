@@ -1,4 +1,4 @@
-// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 533-539).
+// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 533-539, 540-545).
 
 import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
@@ -161,8 +161,13 @@ function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: QueryCondit
     return negation ? matches(at, d, r, negation, allRows) : !matches(at, d, r, c.item, allRows);
   }
   if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => matches(at, d, r, x, allRows)) : c.items.some((x) => matches(at, d, r, x, allRows));
-  return holds(at, d, c, filteredValue(at, d, r, c, allRows));
+  const value = filteredValue(at, d, r, c, allRows);
+  return isCheckbox(at, d, c) ? test(at, { ...c, value: Array.isArray(c.value) ? c.value.map(checked) : checked(c.value) }, checked(value)) : holds(at, d, c, value);
 }
+
+const isCheckbox = (at: Asking, d: SObjectDescribe, c: Comparison): boolean => !c.fn && !c.toLabel && fieldAt(at, d, c.path)?.type === 'boolean';
+
+const checked = <T>(v: T): NonNullable<T> | Value => v ?? { t: 'Boolean', v: false };
 
 function filteredValue(at: Asking, d: SObjectDescribe, r: StoredRecord, c: Comparison, allRows: boolean | undefined): Value {
   const raw = valueAt(at, d, r, c.path, allRows, 'filtering on');

@@ -18,6 +18,7 @@ export interface Binds {
   owner: UserClass | undefined;
   dynamic: boolean;
   value(e: A.Expr): Value;
+  declaredType?(e: A.Expr): string | undefined;
   built?: Probe;
 }
 
@@ -67,6 +68,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     if (c.kind !== 'compare') return { kind: c.kind, items: c.items.map(cond) };
     const bound = (c.op === '=' || c.op === '!=') && c.value.kind === 'bind' ? soqlValue(c.value, binds, loc) : undefined;
     const collection = bound?.t === 'Ref' && (bound.v.type.name === 'Set' || bound.v.type.name === 'List');
+    if (bound === null && c.value.kind === 'bind' && binds.declaredType?.(c.value.expr) === 'list') throw nullPointer();
     if (collection) c = { ...c, op: c.op === '=' ? 'in' : 'not in' };
     if (c.op === 'like') return likeCondition(rt, c, binds, loc);
     const semiJoin = c.value.kind === 'subquery' ? buildQuery(rt, c.value.query, binds, loc) : undefined;
@@ -163,9 +165,16 @@ export function nameAt(rt: Run, name: string, caller: CodeFrame | undefined): Va
 function soqlList(rt: Run, v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
   if (v.kind === 'list') return v.items.map((x) => soqlValue(x, binds, loc));
   const c = soqlValue(v, binds, loc);
-  if (c === null && binds.dynamic) throw nullPointer();
-  if (c === null) throw new NotImplementedError('IN with a null bind', loc);
+  if (c === null) return nullCollection(v, binds, loc);
   return c.t === 'Ref' ? elementsOf(rt, c, loc) : [c];
+}
+
+function nullCollection(v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
+  if (v.kind === 'literal') throw new NotImplementedError('IN with a written null', loc);
+  const type = v.kind === 'bind' ? binds.declaredType?.(v.expr) : undefined;
+  if (binds.dynamic || type === 'list') throw nullPointer();
+  if (type === 'set') return [null];
+  throw new NotImplementedError('IN with a null bind that is neither a List nor a Set', loc);
 }
 
 function elementsOf(rt: Run, c: Exclude<Value, null>, loc: A.Loc): Value[] {

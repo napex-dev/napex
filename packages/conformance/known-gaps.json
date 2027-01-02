@@ -150,6 +150,7 @@
   "regex/161-case-insensitive-astral-splits.apex": "not-implemented: not implemented: the Java regular expression /(?i)(.)\\1/ (case-insensitive matching of emoji and other characters above U+FFFF) (regex/161-case-insensitive-astral-splits.apex:2:65)",
   "soql/518-coalesce-on-empty-child-rows.apex": "not-implemented: not implemented: ?? on a child relationship without rows (soql/518-coalesce-on-empty-child-rows.apex:4:31)",
   "soql/538-like-written-forms-refused.apex": "not-implemented: not implemented: SOQL string the parser rejects: SELECT AccountNumber FROM Account WHERE Name = 'Sb_list' AND Site NOT LIKE :v ORDER BY AccountNumber (soql/538-like-written-forms-refused.apex:19:41)",
+  "soql/546-a-null-written-as-a-bind.apex": "not-implemented: not implemented: a bind variable that is not a plain name, in SOQL given as a string (soql/546-a-null-written-as-a-bind.apex:7:26)",
   "strings/218-equality-of-sharp-s.apex": "not-implemented: not implemented: System.equals of texts equal in capitals only (strings/218-equality-of-sharp-s.apex:6:33)",
   "tests/Tst_ApexClassRows.cls": "fail",
   "tests/Tst_CacheSizes.cls": "not-implemented: not implemented: getCapacity() of a Platform Cache partition holding values (tests/Tst_CacheSizes.cls:25:47)",

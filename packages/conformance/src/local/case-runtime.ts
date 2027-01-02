@@ -4,10 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { runtimeFactory, type Runtime } from '@napex/apex-interpreter';
 import { diskFile, diskTree, flowDefinitionsUnder, slashed } from '@napex/schema';
-import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels } from '@napex/project';
-import { builtInClasses, dataWeaveScriptClasses, visualforceComponentsOf } from '@napex/apex-classes';
+import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels, readSignatures } from '@napex/project';
+import { builtInClasses, dataWeaveScriptClasses, packageStub, visualforceComponentsOf } from '@napex/apex-classes';
 import { CheckCache } from '@napex/apex-type-checker';
-import { ORG_SOURCE_DIR, VARIANT_SOURCE_DIR, scratchSchema } from './schema.ts';
+import { ORG_DATA_DIR, ORG_SOURCE_DIR, VARIANT_SOURCE_DIR, scratchSchema } from './schema.ts';
 import { variantNamespace } from '../scratch-orgs/variants.ts';
 import type { Case } from '../case.ts';
 
@@ -37,6 +37,7 @@ function readOrgSource() {
     components: visualforceComponentsOf(readComponents([tree])),
     pages: readPages([tree]),
     scripts: scriptsIn(ORG_SOURCE_DIR),
+    asyncLib: packageStub(readSignatures('packages/btcdev.json', ORG_DATA_DIR)),
   };
 }
 
@@ -69,10 +70,10 @@ function factoryFor(c: Case, casesDir: string, unknown?: Knowledge): () => Runti
   if (!factory) {
     let schema = schemas.get(schemaKey);
     if (!schema) schemas.set(schemaKey, (schema = scratchSchema(c.variant, casesDir, Object.fromEntries(c.switched.map((w) => [w.setting, w.value])))));
-    const { labels, ports, featureParameters, components, pages, scripts } = (orgSource ??= readOrgSource());
+    const { labels, ports, featureParameters, components, pages, scripts, asyncLib } = (orgSource ??= readOrgSource());
     const namespace = variantNamespace(c.variant);
     const dataWeave = dataWeaveScriptClasses(namespace ? scriptsIn(join(VARIANT_SOURCE_DIR, c.variant)) : scripts, namespace);
-    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, heap: 'strict', checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
+    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave, asyncLib], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, heap: 'strict', checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
     factories.set(key, (factory = () => made()));
   }
   return factory;

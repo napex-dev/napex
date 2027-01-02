@@ -14,7 +14,7 @@ export const CONFORMANCE_API_VERSION = '68.0';
 
 export const ORG_SOURCE_DIR = fileURLToPath(new URL('../../org/main', import.meta.url));
 export const VARIANT_SOURCE_DIR = fileURLToPath(new URL('../../org/variant-source', import.meta.url));
-const ORG_DATA_DIR = fileURLToPath(new URL('../../org-data', import.meta.url));
+export const ORG_DATA_DIR = fileURLToPath(new URL('../../org-data', import.meta.url));
 
 const ORG_ASSIGNED = JSON.parse(readFileSync(join(ORG_DATA_DIR, 'org-assigned.json'), 'utf8')) as { keyPrefixes: Record<string, string>; recordTypeIds: Record<string, string>; hiddenFields: string[] };
 const KEY_PREFIXES: Record<string, string> = Object.fromEntries(Object.entries(ORG_ASSIGNED.keyPrefixes).map(([n, p]) => [n.toLowerCase(), p]));

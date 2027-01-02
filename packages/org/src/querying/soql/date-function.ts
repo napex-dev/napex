@@ -1,4 +1,4 @@
-// SOQL date functions in a query: which fields each takes, what it may be compared with, and its value (cases soql/130-132, 245, 567-573, tests/Tst_DateFunction*).
+// SOQL date functions in a query: which fields each takes, what it may be compared with, and its value (cases soql/130-132, 245, 574-580, tests/Tst_DateFunction*).
 
 import { ApexException, MS_PER_DAY, NotImplementedError, civil, dateCallPath, dateCallRefusal, dateFunctionOf, dateGroupingRefusal, dateValue, dayNumber, integer, temporalOf, type DateCall, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
 import { offsetAt } from '@napex/apex-values';

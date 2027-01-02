@@ -1,4 +1,4 @@
-// Mapper: misplaced-calls — a function inside another one of a query, or convertTimezone alone: the grammar stops at its parenthesis, and the org names the call (cases compile/329, soql/569, 570, tests/Tst_DateFunctionForms).
+// Mapper: misplaced-calls — a function inside another one of a query, or convertTimezone alone: the grammar stops at its parenthesis, and the org names the call (cases compile/329, soql/576, 577, tests/Tst_DateFunctionForms).
 
 import { isDateFunction } from '@napex/apex-model';
 

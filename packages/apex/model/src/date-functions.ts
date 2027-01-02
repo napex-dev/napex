@@ -1,4 +1,4 @@
-// SOQL date functions as the query shape carries them: one path segment, `CALENDAR_YEAR(CloseDate)` or `DAY_ONLY(convertTimezone(CreatedDate))`, in the place of a field path (cases soql/567-573, compile/329).
+// SOQL date functions as the query shape carries them: one path segment, `CALENDAR_YEAR(CloseDate)` or `DAY_ONLY(convertTimezone(CreatedDate))`, in the place of a field path (cases soql/574-580, compile/329).
 
 const DATE_FUNCTIONS = [
   'calendar_month', 'calendar_quarter', 'calendar_year', 'day_in_month', 'day_in_week', 'day_in_year', 'day_only',

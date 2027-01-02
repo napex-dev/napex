@@ -11,6 +11,7 @@ export type Node = (
   | { k: 'obj'; entries: [string, Node][]; pos: number; fail?: ApexException }
 ) & {
   lead?: { ch: string; i: number; src: string };
+  token?: { src: string; end: number };
 };
 
 export const NULL: Node = { k: 'null' };

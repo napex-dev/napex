@@ -38,6 +38,10 @@ export function isIdText(text: string): boolean {
   return /^[0-9A-Za-z]{15}([0-9A-Za-z]{3})?$/.test(text) && text !== NO_ID && isRecordKey(text.slice(0, 15));
 }
 
+export function idOfAnyForm(text: string): string {
+  return text.length === 15 && isRecordKey(text) ? text + idSuffix(text) : text;
+}
+
 function isRecordKey(id15: string): boolean {
   return !/^[A-Z]/.test(id15) && (id15[4] === '0' || id15[6] === '0');
 }

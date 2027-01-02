@@ -6,7 +6,7 @@ import type { LaterChildren } from './later-children.ts';
 import { javaHashOrder } from './java-hash.ts';
 import { qualify, unprefixed } from './namespaces.ts';
 import type { ChildRelationship, FieldDescribe, SObjectDescribe } from './sobject-schema.ts';
-import { Decimal, boolean, decimal, long, ref, idValue, string, typeNameOf, type ApexObject, type Value } from './values.ts';
+import { Decimal, boolean, decimal, long, ref, fullId, idValue, string, typeNameOf, type ApexObject, type Value } from './values.ts';
 
 export interface Slot {
   name: string;
@@ -244,7 +244,7 @@ export function setField(s: SObjectState, f: FieldDescribe, value: Value): void 
     e.uncatchable = true;
     throw e;
   }
-  s.fields.set(lowerName(f.name), { name: f.name, value });
+  s.fields.set(lowerName(f.name), { name: f.name, value: fullId(value) });
 }
 
 export function isStored(s: SObjectState): boolean {

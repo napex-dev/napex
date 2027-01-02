@@ -9,6 +9,8 @@ import {
   formatType,
   sobjectOf,
   string,
+  NO_ID,
+  fullId,
   idFromText,
   toId,
   idsBesideTexts,
@@ -139,6 +141,17 @@ export const mapEntriesOf = (v: Value): [Value, Value][] | undefined =>
   isA(v, 'Map') ? mapState(v).store.entries().map((e) => [e.key, e.value]) : undefined;
 
 const OBJECT: ApexType = { name: 'Object', args: [] };
+
+const spelledOut = (v: Value): Value => (v?.t === 'String' && v.v.startsWith(NO_ID) ? v : fullId(v));
+
+export function spellOutIds(v: Value): void {
+  if (typeArg(v, 0).name !== 'Id') return;
+  if (isA(v, 'List')) {
+    const { items } = listState(v);
+    for (const [i, item] of items.entries()) items[i] = spelledOut(item);
+  } else if (isA(v, 'Set')) setState(v).store.visit((e) => void (e.key = spelledOut(e.key)));
+}
+
 const typeArg = (self: Value, i: number): ApexType => (self?.t === 'Ref' ? self.v.type.args[i] : undefined) ?? OBJECT;
 
 function elements(v: Value): Value[] {
@@ -391,7 +404,7 @@ const listMethods: Methods = {
     returns: 'Integer',
     impl: (ctx, self) => integer(listState(self).items.reduce<number>((h, x) => (Math.imul(31, h) + ctx.hashCode(x)) | 0, 1)),
   },
-  toString: { params: [], returns: 'String', impl: (ctx: NativeContext, self: Value) => string(listText(ctx, listState(self).items)) },
+  toString: { params: [], returns: 'String', impl: (ctx: NativeContext, self: Value) => (spellOutIds(self), string(listText(ctx, listState(self).items))) },
 };
 
 const setConstructors: NativeConstructor[] = [
@@ -491,6 +504,7 @@ const setMethods: Methods = {
     params: [],
     returns: 'String',
     impl: (ctx: NativeContext, self: Value) => {
+      spellOutIds(self);
       const keys = printOrder(setState(self).store.entries(), (e) => e.key);
       return string(`{${keys.map((e) => ctx.toString(e.key)).join(', ')}}`);
     },

@@ -7,10 +7,10 @@ import { isDigit, SIMPLE_ESCAPES } from './json-chars.ts';
 import { type Node } from './json-node.ts';
 
 
-export function at(text: string, pos: number): string {
+export function at(text: string, pos: number, readAhead = 0): string {
   const before = text.slice(0, pos + 1);
   const line = before.split('\n').length;
-  const column = pos + 1 - (before.lastIndexOf('\n') + 1) + 1;
+  const column = pos + 1 - (before.lastIndexOf('\n') + 1) + 1 + readAhead;
   return `[line:${line}, column:${column}]`;
 }
 
@@ -36,6 +36,7 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
     const lead = (leading = sep);
     const node = valueAt();
     if (lead) node.lead = { ...lead, src };
+    node.token ??= { src, end: i };
     return node;
   };
   const valueAt = (): Node => {
@@ -45,6 +46,7 @@ export function parse(ctx: NativeContext, text: Value, forType = false): Node {
     const lead = leading;
     const opened = (node: Extract<Node, { k: 'obj' | 'arr' }>) => {
       if (lead) node.lead = { ...lead, src };
+      node.token = { src, end: node.pos + 1 };
       open.push(node);
       return node;
     };

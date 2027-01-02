@@ -19,7 +19,7 @@ import {
   type SObjectState,
   type Value, refusePartialChildren
 } from '@napex/apex-model';
-import { jsonError, parse, NULL, type Node } from '@napex/apex-values';
+import { jsonError, parse, spellOutIds, NULL, type Node } from '@napex/apex-values';
 import { typed, typeOf, untyped } from './json-typed.ts';
 
 const API_VERSION = LATEST_API_VERSION.toFixed(1);
@@ -118,6 +118,7 @@ function objectNode(walk: Walk, v: Value & { t: 'Ref' }, root: boolean): Node {
       if (root) walk.step = `${type}[${i}]`;
       return valueNode(walk, x, held);
     });
+    spellOutIds(v);
     return { k: 'arr', items, pos: 0 };
   }
   if (isA(v, 'Map')) {

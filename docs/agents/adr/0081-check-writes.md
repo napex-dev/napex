@@ -6,7 +6,7 @@ napex check can write a package.xml manifest and can retrieve metadata from an o
 
 ## Decision
 
-Only --package-xml and --fetch-missing write. A manifest from an earlier run is removed when nothing is missing, one that check did not write (no marker comment) is refused, and a retrieved file does not replace an existing one, except an object file that says nothing of its object; labels are merged into the labels file.
+Only --package-xml and --fetch-missing write. A manifest from an earlier run is removed when nothing is missing, one that check did not write (no marker comment) is refused, and a retrieved file does not replace an existing one, except an object file that says nothing of its object; labels are merged into the labels file, or get a file each beside the split ones.
 
 ## Consequences
 
@@ -21,3 +21,5 @@ A script that retrieves from the manifest never retrieves stale names. The folde
 - `packages/project/src/check/fetch.ts`, `fetchMissing`: The folder retrieved files go to is a source folder from here on, so what lands in it is read by the next check.
 - `packages/project/src/check/fetch.ts`, `fetchMissing.taken`: A retrieved file never replaces one the project has, in any of its source folders.
 - `packages/project/src/check/fetch.ts`, `fetchMissing.fills`: An object file that says nothing of its object, as a retrieve of its fields writes, has nothing to lose to the object's own.
+- `packages/project/src/check/fetch.ts`, `splitLabelsFolderOf`: A project with one split label gets its fetched ones split too, since the Salesforce CLI sends no label of a `CustomLabels` file that stands beside split ones. Without a split label the file serves, whatever `sourceBehaviorOptions` says: the CLI reads it under both settings.
+- `packages/project/src/check/fetch.ts`, `splitLabels.xmlns`: The CLI writes the namespace in the `CustomLabels` folder (`decomposeCustomLabelsBeta`) and leaves it out in `labels` (`decomposeCustomLabelsBeta2`).

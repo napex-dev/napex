@@ -20,7 +20,7 @@ It only reports errors it is sure of.
 | `--target-org <org>` | The org to retrieve from. Default: your Salesforce CLI default |
 | `--verbose` | Show every error, not only the first 20 |
 
-`--fetch-missing` adds new labels to your labels file, and replaces an object file only when it holds no settings.
+`--fetch-missing` adds new labels to your labels file, or writes a file for each when your project splits its labels, and replaces an object file only when it holds no settings.
 
 ## `--json`
 

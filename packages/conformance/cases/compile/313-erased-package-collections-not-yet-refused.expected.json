@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Sb_ErasedNoCron",
+      "problem": {"message":"Illegal assignment from List<btcdev.CronBuilder> to Integer","line":4},
+      "others": [
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to String","line":7},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to Boolean","line":10},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to SObject","line":13},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to btcdev.CronBuilder","line":16},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to List<String>","line":19},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to List<Integer>","line":22},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to List<SObject>","line":25},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to List<List<String>>","line":28},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to Set<btcdev.CronBuilder>","line":31},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to Set<String>","line":34},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to Map<String,String>","line":37},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to Map<String,Integer>","line":40},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to Map<Integer,String>","line":43},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to System.Iterable<Integer>","line":46},
+        {"message":"Illegal assignment from List<btcdev.CronBuilder> to System.Iterator<String>","line":49}
+      ]
+    },
+    {"name":"Sb_ErasedNoFetch","problem":{"message":"Illegal assignment from List<SObject> to Integer","line":3},"others":[{"message":"Illegal assignment from List<SObject> to String","line":6},{"message":"Illegal assignment from List<SObject> to Boolean","line":9},{"message":"Illegal assignment from List<SObject> to SObject","line":12},{"message":"Illegal assignment from List<SObject> to btcdev.CronBuilder","line":15},{"message":"Illegal assignment from List<SObject> to List<String>","line":18},{"message":"Illegal assignment from List<SObject> to List<Integer>","line":21},{"message":"Illegal assignment from List<SObject> to List<List<String>>","line":27},{"message":"Illegal assignment from List<SObject> to Set<btcdev.CronBuilder>","line":30},{"message":"Illegal assignment from List<SObject> to Set<String>","line":33},{"message":"Illegal assignment from List<SObject> to Map<String,String>","line":36},{"message":"Illegal assignment from List<SObject> to Map<String,Integer>","line":39},{"message":"Illegal assignment from List<SObject> to Map<Integer,String>","line":42},{"message":"Illegal assignment from List<SObject> to System.Iterable<Integer>","line":45},{"message":"Illegal assignment from List<SObject> to System.Iterator<String>","line":48}]},
+    {
+      "name": "Sb_ErasedNoSkipped",
+      "problem": {"message":"Illegal assignment from Map<Id,String> to Integer","line":3},
+      "others": [{"message":"Illegal assignment from Map<Id,String> to String","line":6},{"message":"Illegal assignment from Map<Id,String> to Boolean","line":9},{"message":"Illegal assignment from Map<Id,String> to SObject","line":12},{"message":"Illegal assignment from Map<Id,String> to btcdev.CronBuilder","line":15},{"message":"Illegal assignment from Map<Id,String> to List<String>","line":18},{"message":"Illegal assignment from Map<Id,String> to List<Integer>","line":21},{"message":"Illegal assignment from Map<Id,String> to List<SObject>","line":24},{"message":"Illegal assignment from Map<Id,String> to List<List<String>>","line":27},{"message":"Illegal assignment from Map<Id,String> to Set<btcdev.CronBuilder>","line":30},{"message":"Illegal assignment from Map<Id,String> to Set<String>","line":33},{"message":"Illegal assignment from Map<Id,String> to Map<String,String>","line":36},{"message":"Illegal assignment from Map<Id,String> to Map<String,Integer>","line":39},{"message":"Illegal assignment from Map<Id,String> to Map<Integer,String>","line":42},{"message":"Illegal assignment from Map<Id,String> to System.Iterable<Integer>","line":45},{"message":"Illegal assignment from Map<Id,String> to System.Iterator<String>","line":48}]
+    },
+    {
+      "name": "Sb_ErasedNoUses",
+      "problem": {"message":"Invalid loop variable type expected btcdev.CronBuilder was Integer","line":4},
+      "others": [{"message":"Illegal assignment from btcdev.CronBuilder to String","line":7},{"message":"Illegal assignment from btcdev.CronBuilder to String","line":10},{"message":"Illegal assignment from String to Integer","line":13},{"message":"Method does not exist or incorrect signature: void takes(List<btcdev.CronBuilder>) from the type Sb_ErasedNoUses","line":16},{"message":"Incompatible types since an instance of List<btcdev.CronBuilder> is never an instance of List<String>","line":19},{"message":"Operation instanceof is always false since an instance of List<btcdev.CronBuilder> is never an instance of List<String>","line":22},{"message":"Illegal assignment from List<btcdev.CronBuilder> to List<String>","line":25},{"message":"Method does not exist or incorrect signature: void add(Integer) from the type List<btcdev.CronBuilder>","line":28},{"message":"Method does not exist or incorrect signature: void nope() from the type List<btcdev.CronBuilder>","line":31},{"message":"Method does not exist or incorrect signature: void addAll(List<btcdev.CronBuilder>) from the type List<String>","line":34},{"message":"Variable does not exist: nope","line":37},{"message":"Comparison arguments must be compatible types: List<btcdev.CronBuilder>, Integer","line":40}]
+    }
+  ]
+}

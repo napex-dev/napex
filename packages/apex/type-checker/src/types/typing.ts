@@ -77,6 +77,14 @@ export function parseSig(ck: Checker, s: string, bind: (v: string) => StaticType
   return sobject ? sobjectType(sobject) : UNKNOWN;
 }
 
+const TYPE_ARGUMENTS: Record<string, number> = { List: 1, Set: 1, Map: 2 };
+
+export function valueOfSig(ck: Checker, s: string, bind: (v: string) => StaticType | undefined = () => undefined): StaticType {
+  const t = parseSig(ck, s, bind);
+  const erased = t.kind === 'named' && !t.user && !t.args.length ? TYPE_ARGUMENTS[t.name] : undefined;
+  return erased ? named((t as Named).name, Array<StaticType>(erased).fill(UNKNOWN)) : t;
+}
+
 export function genericInterfaceMismatch(ck: Checker, from: StaticType, to: StaticType): boolean {
   if (from.kind !== 'named' || to.kind !== 'named' || !from.user || to.user || !to.args.length) return false;
   let mismatch = false;
@@ -166,9 +174,11 @@ export function elementFits(ck: Checker, from: StaticType, to: StaticType, inLis
 }
 
 export function genericFits(ck: Checker, from: StaticType, to: StaticType): boolean | undefined {
-  if (from.kind !== 'named' || to.kind !== 'named' || hasUnknown(from) || hasUnknown(to)) return undefined;
+  if (from.kind !== 'named' || to.kind !== 'named') return undefined;
   const source = kindOf(from);
   const target = kindOf(to);
+  if (isCollection(source) && isCollection(target) && source !== target) return false;
+  if (hasUnknown(from) || hasUnknown(to)) return undefined;
   if (isObject(to)) return true;
   if (!target) return source && to.user ? false : undefined;
   if (from.user) {

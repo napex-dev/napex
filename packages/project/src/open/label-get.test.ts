@@ -14,11 +14,16 @@ const label = (name: string, value: string, language = 'en_US') => `<labels><ful
 put('sfdx-project.json', JSON.stringify({ packageDirectories: [{ path: 'force-app', default: true }], namespace: 'own', sourceApiVersion: '68.0' }));
 put('force-app/labels/CustomLabels.labels-meta.xml', `<CustomLabels>${label('Plain', 'mine')}${label('Translated', 'hi')}${label('Danish', 'hej', 'da')}</CustomLabels>`);
 put('force-app/translations/es.translation-meta.xml', '<Translations><customLabels><label>hola</label><name>Translated</name></customLabels></Translations>');
+const split = (name: string, value: string, language: string) => `<CustomLabel><fullName>${name}</fullName><language>${language}</language><value>${value}</value></CustomLabel>`;
+put('force-app/labels/Split.label-meta.xml', split('Split', 'apart', 'en_US'));
+put('force-app/labels/SplitDanish.label-meta.xml', split('SplitDanish', 'hej', 'da'));
 const flags = { sources: [{ path: join(dir, 'pkg/src'), namespace: 'lib' }] };
 put('pkg/src/labels/CustomLabels.labels-meta.xml', `<CustomLabels>${label('Theirs', 'theirs')}</CustomLabels>`);
 
 const calls = {
   ownNamespace: `System.assertEquals('mine', Label.get('OWN', 'Plain'));`,
+  split: `System.assertEquals('apart', Label.Split + Label.get('', 'Split').removeStart('apart'));`,
+  splitNotWrittenInEnglish: `Label.translationExists('', 'SplitDanish', 'en_US');`,
   translatedInOwnLanguage: `System.assertEquals('hi', Label.get('', 'Translated', 'en_US'));`,
   translatedInAnother: `Label.get('', 'Translated', 'es');`,
   translationExistsOfTranslated: `Label.translationExists('', 'Translated', 'es');`,
@@ -32,6 +37,8 @@ describe('a label read by name', () => {
     const result = openSession({ folder: dir, flags }).run('LabelGetTest');
     expect(Object.fromEntries(result.methods.map((m) => [m.name, m.notImplemented ? 'Gap' : m.outcome]))).toEqual({
       ownNamespace: 'Pass',
+      split: 'Pass',
+      splitNotWrittenInEnglish: 'Gap',
       translatedInOwnLanguage: 'Pass',
       translatedInAnother: 'Gap',
       translationExistsOfTranslated: 'Gap',

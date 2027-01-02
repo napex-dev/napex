@@ -21,4 +21,18 @@ describe('--package and --fakes', () => {
     const fake = "global class Svc { global static String greet() { return 'hi'; } }";
     expect(await answered({ 'fakes/Acme/Svc.cls': fake, [`${CLASSES}/PkgTest.cls`]: TEST.replace('null,', "'hi',") }, 'fakes')).toEqual(['Pass']);
   });
+
+  const method = (name: string, returns: string) => ({ name, static: true, params: [], returns });
+  const ERASED: PackageSignatures = { namespace: 'Acme', classes: [{ name: 'Svc', constructors: [], methods: [method('byName', 'Map'), method('all', 'List')], properties: [], inner: [{ name: 'Item', constructors: [], methods: [], properties: [], inner: [] }] }] };
+  const assigning = (statement: string, files: Record<string, string> = {}) =>
+    answered({ 'acme.json': JSON.stringify(ERASED), [`${CLASSES}/PkgTest.cls`]: `@IsTest class PkgTest { @IsTest static void t() { ${statement} } }`, ...files }, Object.keys(files).length ? 'fakes' : undefined);
+
+  it.each(['Map<String, Acme.Svc.Item> m = Acme.Svc.byName();', 'List<Acme.Svc.Item> m = Acme.Svc.all();'])('a signatures file that names a Map or List without its type arguments takes %s', async (statement) => {
+    expect(await assigning(`${statement} System.assertEquals(null, m);`)).toEqual(['Pass']);
+  });
+
+  it('a typed Map of a fake goes where the signatures name a bare one', async () => {
+    const fake = "global class Svc { global static Map<String, Acme.Svc.Item> byName() { return new Map<String, Acme.Svc.Item>{ 'a' => null }; } }";
+    expect(await assigning('Map<String, Acme.Svc.Item> m = Acme.Svc.byName(); System.assertEquals(1, m.size());', { 'fakes/Acme/Svc.cls': fake })).toEqual(['Pass']);
+  });
 });

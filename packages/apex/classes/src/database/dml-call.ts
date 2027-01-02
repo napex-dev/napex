@@ -7,10 +7,10 @@ import { dmlOptionsOf } from './dml-options.ts';
 import type { ResultState } from './database-results.ts';
 
 export function dml(ctx: NativeContext, op: Verb, value: Value, allOrNone: boolean, options?: SaveOptions): RowResult[] {
-  return saveChecked(saveHost(ctx), { verb: op, rows: recordsOf(ctx, value), allOrNone, options, ...shapeOf(value) });
+  return saveChecked(saveHost(ctx), { verb: op, rows: recordsOf(ctx, value), allOrNone, options, ...argumentForm(value) });
 }
 
-export function shapeOf(value: Value): { asSObjects?: true; single?: true } {
+export function argumentForm(value: Value): { asSObjects?: true; single?: true } {
   if (value?.t === 'Ref' && sobjectOf(value.v)) return { single: true };
   const element = value?.t === 'Ref' ? value.v.type.args?.[0]?.name : undefined;
   return element?.toLowerCase() === 'sobject' ? { asSObjects: true } : {};

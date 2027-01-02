@@ -5,7 +5,7 @@ import type { Build, CodeFrame } from './scope.ts';
 import type { NativeClass } from './registry.ts';
 import { NotImplementedError, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { Program } from './program.ts';
-import { type UserClass, isStatic, labelKey, qualifiedName, writtenLabel } from '@napex/apex-type-checker';
+import { type UserClass, classOfObjectName, isStatic, labelKey, qualifiedName, writtenLabel } from '@napex/apex-type-checker';
 import { lineage, lookupClass, sobjectType } from './classes.ts';
 
 export type Member =
@@ -125,8 +125,7 @@ export function targetOfCall(program: Program, b: Build, owner: UserClass | unde
   if (qualified && !isValueName(program, b, owner, e, script)) {
     const cls = lookupClass(program, qualified, owner);
     if (cls && !shadowedByStatic(program, b, owner, e, script)) return { cls };
-    const beside = e.kind === 'Name' && sobjectType(program, qualified) ? program.natives.findClass(`System.${qualified}`) : undefined;
-    const native = program.natives.findClass(qualified) ?? beside;
+    const native = program.natives.findClass(qualified) ?? classOfObjectName(program.natives, qualified, e.kind === 'Name' && !!sobjectType(program, qualified));
     if (native) return { native, name: qualified };
     if (e.kind === 'Name') return { unknown: qualified };
     if (/^schema\.[^.]+$/i.test(qualified) && sobjectType(program, qualified)) return { unknown: qualified.replace(/^schema\./i, '') };

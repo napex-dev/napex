@@ -1,5 +1,5 @@
 // Business hours and holidays: what an org counts as open time.
 
 export { addOpenTime, isOpen, nextOpening, openTimeBetween, type Hours } from './calculation.ts';
-export { businessHoursOf, hoursClosedBy, recurrenceOf } from './hours-of-run.ts';
-export { firstOccurrence, type Recurrence } from './recurrence.ts';
+export { businessHoursOf, hoursClosedBy } from './hours-of-run.ts';
+export { firstOccurrence, fitting, recurrenceOf, unfitParts } from './recurrence.ts';

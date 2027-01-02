@@ -21,7 +21,7 @@ function refuseRepeated({ verb, rows, asSObjects, ofFlow }: SaveRequest): void {
   if (repeated) throw new ApexException('System.ListException', `Duplicate id in list: ${repeated}`);
 }
 
-export function refusedObject(request: SaveRequest, loc: SourceLoc): RowResult[] | null {
+export function refusedCall(request: SaveRequest, loc: SourceLoc): RowResult[] | null {
   refuseRepeated(request);
   return request.rows.some((r) => sobject(r).describe.name === 'BusinessHours') ? refuseBusinessHours(request, loc) : null;
 }

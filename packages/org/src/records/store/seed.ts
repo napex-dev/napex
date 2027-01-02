@@ -1,6 +1,6 @@
 // Seed data: CSV exports and setup records read from an org that a run sees as the org's existing data (tests only with SeeAllData=true).
 import { UNHELD } from './unheld.ts';
-import { HOLIDAY_HOURS, startWithTime } from './holiday-hours.ts';
+import { HOLIDAY_HOURS, setupHoliday } from './holiday-hours.ts';
 import {
   DECIMAL_FIELD_TYPES,
   blobValue,
@@ -16,7 +16,6 @@ import {
   integer,
   isId18,
   string,
-  temporalOf,
   timeValue,
   type FieldDescribe,
   type SeedRecord,
@@ -146,17 +145,12 @@ export function readSetupRecords(sets: { sobject: string; rows: Record<string, s
         }
         fields.push({ name: field.name, value: read });
       }
-      if (describe.name === 'Holiday' && row.IsRecurrence === true && row.IsAllDay === false) {
-        const start = fields.find((f) => f.name === 'RecurrenceStartDate');
-        const days = temporalOf(start?.value ?? null)?.key;
-        if (days !== undefined) start!.value = dateValue(startWithTime(days, Number(row.StartTimeInMinutes)));
-      }
       const id = toId18(String(row.Id), describe, where, false);
       for (const field of describe.fields) {
         if (field.type === 'boolean' && !held.has(field.name)) fields.push({ name: field.name, value: field.defaultValue === true ? TRUE : FALSE });
       }
-      const closes = describe.name === 'Holiday' && row[HOLIDAY_HOURS] ? { closes: JSON.parse(String(row[HOLIDAY_HOURS])) as string[] } : {};
-      records.push({ sobject: describe.name, id, ...closes, fields: [{ name: 'Id', value: string(id) }, ...fields] });
+      const read = describe.name === 'Holiday' ? setupHoliday(fields, row[HOLIDAY_HOURS]) : { fields };
+      records.push({ sobject: describe.name, id, ...read, fields: [{ name: 'Id', value: string(id) }, ...read.fields] });
     }
   }
   const warnings = [...unread].map(([object, names]) => `${object} records: ${[...names].join(', ')} hold values that are not read; a query that reads one stops with a Gap`);

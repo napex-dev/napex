@@ -16,6 +16,7 @@ type Given = ReadonlyMap<string, Value>;
 
 interface Checking {
   report(message: string, loc: A.Loc): void;
+  gap(feature: string, loc: A.Loc): void;
   resolveRef(type: A.TypeRef, owner: UserClass): StaticType;
   table: { lookup(name: string, from: UserClass): UserClass | undefined };
   natives: { findClass(name: string): { constructors?: readonly unknown[] } | undefined };
@@ -218,13 +219,16 @@ function checkValues(site: Site, annotation: string, written: A.Annotation, give
   }
 }
 
-function isComponent({ ck: { names }, cls }: Site, editor: string, loc: A.Loc): boolean {
+function isComponent({ ck, cls }: Site, editor: string, loc: A.Loc): boolean {
   const [, prefix, exact, hyphened] = COMPONENT_NAME.exec(editor) ?? [];
   const name = exact ?? hyphened?.replaceAll('-', '');
   if (!prefix || !name) return false;
-  if (prefix.toLowerCase() === 'lightning') throw new NotImplementedError('a configurationEditor of the namespace lightning', loc);
+  if (prefix.toLowerCase() === 'lightning') {
+    ck.gap('a configurationEditor of the namespace lightning', loc);
+    return true;
+  }
   if (prefix === 'C') return false;
-  return !names || names.hasLightningComponent(prefix === 'c' ? namespaceOf(cls) : prefix, name);
+  return !ck.names || ck.names.hasLightningComponent(prefix === 'c' ? namespaceOf(cls) : prefix, name);
 }
 
 function checkDefaultValue({ ck, cls, declared: { field }, report }: Site, value: string) {

@@ -98,7 +98,8 @@ export async function fetchMissing(opts: FetchOptions): Promise<FetchResult> {
     for (const f of files) {
       const roots = [opts.into, ...project.config.sources.map((s) => resolve(project.base, s.path))];
       if (f.path.endsWith('.labels-meta.xml')) {
-        const folder = splitLabelsFolderOf(roots);
+        const ownRoots = [opts.into, ...project.config.sources.filter((s) => !s.namespace).map((s) => resolve(project.base, s.path))];
+        const folder = splitLabelsFolderOf(ownRoots);
         if (folder) {
           for (const { name, content } of splitLabels(f.content, folder)) {
             if (project.labels.has(name.toLowerCase())) continue;
@@ -109,7 +110,7 @@ export async function fetchMissing(opts: FetchOptions): Promise<FetchResult> {
           }
           continue;
         }
-        const home = labelsFileOf(roots) ?? join(opts.into, f.path);
+        const home = labelsFileOf(ownRoots) ?? join(opts.into, f.path);
         if (existsSync(home)) {
           const merged = mergeLabels(readFileSync(home, 'utf8'), f.content);
           if (merged !== null) {

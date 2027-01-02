@@ -45,7 +45,7 @@ export { createRecordStore, type RecordStore, type SeedInput, STANDARD_PRICEBOOK
 export type { TriggerContext, TriggerOp } from './run/trigger-context.ts';
 export type { LastRunSaw, Subscriber, SubscriberRun } from './run/run-state.ts';
 export { subscriberOf } from './run/subscribers.ts';
-export { type FieldError, putField, stringField } from './store/stored-row.ts';
+export { type FieldError, fieldValue, integerField, isTrue, putField, stringField } from './store/stored-row.ts';
 export { describeDefault, fillDescribeDefaults, fillSystemFields, literalDefault } from './store/system-fields.ts';
 export { indexEntry, type UniqueField, uniqueFieldsOf } from './store/unique-values.ts';
 export { LIMITS, orgLimitOf } from './run/org-limit-table.ts';
@@ -62,5 +62,5 @@ export { inRunAs } from './run/running-user.ts';
 export { inQueueableBody, queueableJobsAdded, runningJobKind } from './run/async-jobs-state.ts';
 export { addErrorShowsOnPage, runningTrigger } from './run/running-trigger.ts';
 export { featureParameterNamed, featureValue } from './run/feature-parameters.ts';
-export { HOLIDAY_HOURS, startWithTime } from './store/holiday-hours.ts';
+export { closedHoursColumn, HOLIDAY_HOURS, startWithTime } from './store/holiday-hours.ts';
 export * from './business-hours/index.ts';

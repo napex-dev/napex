@@ -10,6 +10,8 @@ import { sobjectDescribe } from '../database/soql.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 import { kindOfValue, knowsEveryParent, mayImplement, refusedKind } from './conversions.ts';
 
+export const classOfObjectName = <T>(natives: { findClass(name: string): T | undefined }, name: string, isObject: boolean): T | undefined => (isObject ? natives.findClass(`System.${name}`) : undefined);
+
 export function isInvalidType(ck: Checker, t: A.TypeRef, from: UserClass | undefined): boolean {
   if (!ck.orgTypes || ck.invalid.has(t)) return false;
   const parts = t.name.split('.');

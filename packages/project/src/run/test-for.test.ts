@@ -40,13 +40,30 @@ describe('a test class that names its subject only in testFor', () => {
   it.each([
     ['ApexClass:Thingy', 'class Thingy'],
     ['ApexTrigger:Thing', 'trigger Thing'],
-    ['ApexClass:nope.Thing', 'class nope.Thing'],
-    ['ApexTrigger:nope.ThingT', 'trigger nope.ThingT'],
+    ['ApexClass:Thing.Nope', 'class Thing.Nope'],
+    ['ApexClass:c.Thing', 'class c.Thing'],
+    ['ApexClass:.Thing', 'class .Thing'],
+    ['ApexTrigger:c.ThingT', 'trigger c.ThingT'],
+    ['ApexTrigger:a.b.c', 'trigger a.b.c'],
+    ['ApexTrigger:System.ThingT', 'trigger System.ThingT'],
     ['ApexClass:System.String', 'class System.String'],
   ])('is refused with %s, which the project does not hold', async (targets, missing) => {
     const { run, check } = await outcome(targets);
     expect(run).toEqual([expect.stringContaining(refusal(missing))]);
     expect(check).toEqual([refusal(missing)]);
+  });
+
+  it.each(['ApexClass:Acme.Svc', 'ApexClass:Acme.Svc.Part', 'ApexTrigger:Acme.SvcT'])('runs with %s, of a package the project does not declare', async (targets) => {
+    expect(await outcome(targets)).toEqual(RUNS);
+  });
+
+  it('refuses a name its own namespace or a library does not hold', async () => {
+    expect((await outcome('ApexClass:own.Nope', OWN)).check).toEqual([refusal('class own.Nope')]);
+    const library = { 'lib/classes/Theirs.cls': 'global class Theirs {}' };
+    const flags = ['--source', 'lib=lib'];
+    expect(await outcome('ApexClass:lib.Theirs', library, ...flags)).toEqual(RUNS);
+    expect((await outcome('ApexClass:lib.Nope', library, ...flags)).check).toEqual([refusal('class lib.Nope')]);
+    expect((await outcome('ApexTrigger:lib.Nope', library, ...flags)).check).toEqual([refusal('trigger lib.Nope')]);
   });
 
   it('finds a class of a package by its signatures, and takes a trigger of it, which they do not list', async () => {

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { folderRetriever } from '../../test/folder-retriever.ts';
-import { projectFolder as project } from '../../test/project-folder.ts';
+import { flagsOf, projectFolder as project } from '../../test/project-folder.ts';
 import { checkProject } from './index.ts';
 
 process.env.NAPEX_CACHE_DIR = mkdtempSync(join(tmpdir(), 'napex-fetch-cache-'));
@@ -115,6 +115,22 @@ describe('napex check --fetch-missing', () => {
     expect(out.written).toEqual([`${labelsIn}/CustomLabels/Sb_Hello.label-meta.xml`]);
     expect(readFileSync(join(dir, labelsIn, 'CustomLabels/Sb_Hello.label-meta.xml'), 'utf8')).toBe(SPLIT('Sb_Hello', XMLNS));
     expect(readFileSync(join(dir, labelsIn, 'CustomLabels/CustomLabels.labels-meta.xml'), 'utf8')).toBe(empty);
+  });
+
+  it.each([
+    ['one split label', { 'lib/labels/Theirs.label-meta.xml': SPLIT('Theirs') }],
+    ['a CustomLabels file', { 'lib/labels/CustomLabels.labels-meta.xml': LABELS('Theirs') }],
+  ])('writes no label into a library that holds %s', async (_, library) => {
+    const own = `${labelsIn}/CustomLabels.labels-meta.xml`;
+    for (const held of [{}, { [own]: LABELS('Mine') }] as Record<string, string>[]) {
+      const dir = project({ 'force-app/main/default/classes/Svc.cls': CLS.replace(' + System.Label.Mine', ''), ...library, ...held });
+      const before = tree(join(dir, 'lib'));
+      const out = await checkProject({ folder: dir, flags: flagsOf(dir, '--source', 'lib=lib'), fetch: { retriever: folderRetriever(labelOrg()) } });
+      expect(out.missing).toEqual([]);
+      expect([...out.written!, ...out.merged!]).toEqual([own]);
+      expect(tree(join(dir, 'lib'))).toEqual(before);
+      for (const [path, text] of Object.entries(library)) expect(readFileSync(join(dir, path), 'utf8')).toBe(text);
+    }
   });
 
   it('retrieves the fields of relationship paths, record types, profiles and permission sets too', async () => {

@@ -6,7 +6,7 @@ napex check can write a package.xml manifest and can retrieve metadata from an o
 
 ## Decision
 
-Only --package-xml and --fetch-missing write. A manifest from an earlier run is removed when nothing is missing, one that check did not write (no marker comment) is refused, and a retrieved file does not replace an existing one, except an object file that says nothing of its object; labels are merged into the labels file, or get a file each beside the split ones.
+Only --package-xml and --fetch-missing write. A manifest from an earlier run is removed when nothing is missing, one that check did not write (no marker comment) is refused, and a retrieved file does not replace an existing one, except an object file that says nothing of its object; labels are merged into the project's own labels file, or get a file each beside its split ones, and never go to a library, whose labels have its namespace.
 
 ## Consequences
 

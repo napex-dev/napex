@@ -10,7 +10,7 @@ import { UnitProblem, type LaterUnit, type LaterUnits } from './program/later.ts
 import { Run, type CarriedStates, type DebugLine, type RunSettings } from './run/run.ts';
 import { Worlds } from './program/world.ts';
 import { NativeRegistry } from './program/registry.ts';
-import { Checker, allClasses, buildClass, type UserClass, type CheckCache, type Choices, type ProjectNames, type StaticTypes } from '@napex/apex-type-checker';
+import { Checker, allClasses, buildClass, type UserClass, type CheckCache, type Choices, type CompileProblem, type ProjectNames, type StaticTypes } from '@napex/apex-type-checker';
 import { runHost } from './host/run-host.ts';
 import { NativeBug } from './program/native-bug.ts';
 import type { LimitMode, OverLimit } from './run/heap-meter.ts';
@@ -188,7 +188,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
     const checker = new Checker(all, natives, { types, choices, orgTypes, labels, flows: flowNames, names, cache: options.checkCache });
     const { problems } = checker.checkLoaded(added.values());
     for (const t of found) problems.push(...checker.checkTrigger(t).problems);
-    const [p] = problems;
+    const p = firstProblem(problems);
     if (p) return new UnitProblem(compileError(p).text, compileError(p).at);
     for (const u of fresh) loadedFiles.add(u.file);
     for (const [key, cls] of added) {
@@ -216,7 +216,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
     if (!loadedCheck) {
       const loaded = new Checker(classes, natives, { orgTypes, labels, flows: flowNames, names, cache: options.checkCache }).checkLoaded();
       for (const t of triggers) loaded.problems.push(...new Checker(classes, natives, { types: loaded.types, choices: loaded.choices, orgTypes, labels, flows: flowNames, names }).checkTrigger(t).problems);
-      const [p] = loaded.problems;
+      const p = firstProblem(loaded.problems);
       const { types, choices } = loaded;
       programClasses = new Map(classes);
       programTriggers = [...triggers];
@@ -266,7 +266,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       const loaded = checkLoaded();
       if (loaded.problem) return { ...result, compiled: false, compileProblem: loaded.problem };
       const checked = new Checker(classes, natives, { types: loaded.types, choices: loaded.choices, orgTypes, labels, flows: flowNames, names }).checkAnonymous(unit);
-      const [problem] = checked.problems;
+      const problem = firstProblem(checked.problems);
       if (problem) return { ...result, compiled: false, compileProblem: problem.message };
       const program = new Program({ ...loaded.parts, types: checked.types, choices: checked.choices });
       const interp = new Run(runHost, program, { ...settings, orgData, liveIds: committing?.ids, user });
@@ -356,6 +356,12 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       return run;
     },
   };
+}
+
+function firstProblem(problems: readonly CompileProblem[]): CompileProblem | undefined {
+  const met = problems.find((p) => p.gap);
+  if (met) throw new NotImplementedError(met.gap!, met.loc);
+  return problems[0];
 }
 
 function compileError({ message, loc }: { message: string; loc: { file: string; line: number } }): { text: string; at: LoadedProblem } {

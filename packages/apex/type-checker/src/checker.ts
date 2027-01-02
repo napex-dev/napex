@@ -83,6 +83,7 @@ export interface CompileProblem {
   message: string;
   loc: A.Loc;
   rank?: number;
+  gap?: string;
 }
 
 export type StaticTypes = WeakMap<A.Expr, StaticType>;
@@ -248,6 +249,10 @@ export class Checker {
 
   report(message: string, loc: A.Loc, rank = this.rank) {
     this.problems.push({ message, loc, rank });
+  }
+
+  gap(feature: string, loc: A.Loc) {
+    this.problems.push({ message: `not implemented: ${feature}`, loc, rank: this.rank, gap: feature });
   }
 
   private structuralProblems = 0;

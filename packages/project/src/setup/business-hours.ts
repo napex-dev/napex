@@ -1,9 +1,9 @@
 // Business hours and holidays of source (`settings/BusinessHours.settings-meta.xml`) as the BusinessHours and Holiday rows a deploy of them leaves (cases dates/121, 125, 129).
 
-import { dateValue, integer, isoDate, MS_PER_DAY, NotImplementedError, string, type Value } from '@napex/apex-model';
-import { firstOccurrence, HOLIDAY_HOURS, recurrenceOf } from '@napex/org/records';
+import { MS_PER_DAY } from '@napex/apex-model';
+import { closedHoursColumn } from '@napex/org/records';
 import { childText, childrenNamed, type XmlNode } from '@napex/schema';
-import { parseIsoDate, parseIsoTime } from '@napex/apex-values';
+import { parseIsoTime } from '@napex/apex-values';
 import type { SetupBuilder } from './setup-users.ts';
 
 type Row = Record<string, string | number | boolean | null>;
@@ -29,36 +29,18 @@ function minutesOf(entry: XmlNode, name: string): number | null {
   return ms === undefined ? null : (ms % MS_PER_DAY) / MS_PER_MINUTE;
 }
 
-function firstDay(row: Row): string | null {
-  const fields = new Map<string, { name: string; value: Value }>();
-  for (const [name, value] of Object.entries(row)) {
-    const day = name === 'RecurrenceEndDateOnly' && value !== null ? parseIsoDate(String(value)) : undefined;
-    fields.set(name.toLowerCase(), { name, value: value === null ? null : day !== undefined ? dateValue(day) : typeof value === 'number' ? integer(value) : string(String(value)) });
-  }
-  const start = parseIsoDate(String(row.RecurrenceStartDate));
-  if (start === undefined) return null;
-  try {
-    const first = firstOccurrence(recurrenceOf(fields, start));
-    return first === undefined ? null : isoDate(first);
-  } catch (err) {
-    if (err instanceof NotImplementedError) return null;
-    throw err;
-  }
-}
-
 function holidayRow(entry: XmlNode): Row {
   const number = (name: string) => (childText(entry, name) === undefined ? null : Number(childText(entry, name)));
   const days = childrenNamed(entry, 'recurrenceDayOfWeek').map((node) => 1 << DAYS.indexOf(node.text.trim()));
   const [from, to] = [minutesOf(entry, 'startTime'), minutesOf(entry, 'endTime')];
-  const recurs = childText(entry, 'isRecurring') === 'true';
-  const row: Row = {
+  return {
     Name: childText(entry, 'name') ?? '',
     Description: childText(entry, 'description') ?? null,
     ActivityDate: childText(entry, 'activityDate') ?? null,
-    IsAllDay: from === null || to === null,
+    IsAllDay: from === null && to === null,
     StartTimeInMinutes: from,
     EndTimeInMinutes: to,
-    IsRecurrence: recurs,
+    IsRecurrence: childText(entry, 'isRecurring') === 'true',
     RecurrenceType: childText(entry, 'recurrenceType') ?? null,
     RecurrenceStartDate: childText(entry, 'recurrenceStartDate') ?? null,
     RecurrenceEndDateOnly: childText(entry, 'recurrenceEndDate') ?? null,
@@ -67,11 +49,8 @@ function holidayRow(entry: XmlNode): Row {
     RecurrenceDayOfMonth: number('recurrenceDayOfMonth'),
     RecurrenceInstance: childText(entry, 'recurrenceInstance') ?? null,
     RecurrenceMonthOfYear: childText(entry, 'recurrenceMonthOfYear') ?? null,
-    [HOLIDAY_HOURS]: JSON.stringify(childrenNamed(entry, 'businessHours').map((node) => node.text.trim())),
+    ...closedHoursColumn(childrenNamed(entry, 'businessHours').map((node) => node.text.trim())),
   };
-  if (!recurs) return row;
-  const first = firstDay(row);
-  return { ...row, ActivityDate: first, RecurrenceStartDate: first ?? row.RecurrenceStartDate! };
 }
 
 export function addBusinessHours({ add, idOf, find, rows }: SetupBuilder, settings: XmlNode): void {

@@ -11,8 +11,8 @@
 // | A Holiday refused for its time also misses the fields the org reckons from it        | before customValidation | none       | order/060, dates/135 | none                      |
 // | A deleted Holiday is gone: no recycle bin, and a second delete finds no such Id       | after write            | none        | order/060 | none                      |
 
-import { boolean, dateValue, NotImplementedError, temporalOf, type Value } from '@napex/apex-model';
-import { firstOccurrence, hoursClosedBy, putField, recurrenceOf, startWithTime, type Recurrence, type StoredFields } from '../../records/index.ts';
+import { boolean, dateValue, NotImplementedError, temporalOf } from '@napex/apex-model';
+import { fieldValue, firstOccurrence, fitting, hoursClosedBy, integerField, isTrue, putField, recurrenceOf, startWithTime, unfitParts, type StoredFields } from '../../records/index.ts';
 import { failRow } from '../order-of-execution/refusal.ts';
 import { sobject } from '../order-of-execution/rows.ts';
 import { STANDARD, type PlatformFamily } from '../order-of-execution/save-plan.ts';
@@ -25,29 +25,10 @@ const touches = ['IsAllDay', 'StartTimeInMinutes', 'EndTimeInMinutes', 'Activity
 
 const MINUTES_PER_DAY = 1440;
 
-type Part = 'interval' | 'weekdays' | 'dayOfMonth' | 'instance' | 'month';
-const PARTS: readonly Part[] = ['interval', 'weekdays', 'dayOfMonth', 'instance', 'month'];
-const PARTS_OF: Record<Recurrence['type'], readonly Part[]> = {
-  RecursDaily: ['interval'],
-  RecursEveryWeekday: ['weekdays'],
-  RecursWeekly: ['interval', 'weekdays'],
-  RecursMonthly: ['interval', 'dayOfMonth'],
-  RecursMonthlyNth: ['interval', 'weekdays', 'instance'],
-  RecursYearly: ['dayOfMonth', 'month'],
-  RecursYearlyNth: ['weekdays', 'instance', 'month'],
-};
-
 const refuse = (code: string, message: string, field: string): RowError => ({ code, message, fields: [field] });
 const missing = (field: string): RowError => refuse('REQUIRED_FIELD_MISSING', `Required fields are missing: [${field}]`, field);
 
-const valueOf = (fields: StoredFields, name: string): Value => fields.get(name.toLowerCase())?.value ?? null;
-const minutesOf = (fields: StoredFields, name: string): number | null => {
-  const value = valueOf(fields, name);
-  return value?.t === 'Integer' ? value.v : null;
-};
-const isTrue = (fields: StoredFields, name: string): boolean => valueOf(fields, name)?.v === true;
-
-function unsettled(at: Attempt, row: AttemptRow, fields: StoredFields): RowError[] {
+function unsettled(row: AttemptRow, fields: StoredFields): RowError[] {
   const recurs = isTrue(fields, 'IsRecurrence');
   if (row.kind === 'insert') return [missing('DurationInMinutes'), ...(recurs ? [missing('RecurrenceStartDateTime')] : [])];
   return recurs || !isTrue(row.prior!.fields, 'IsAllDay') ? [] : [missing('ActivityDateTime')];
@@ -60,36 +41,35 @@ function settleTime(at: Attempt, row: AttemptRow, fields: StoredFields): RowErro
     putField(fields, at.describe, 'EndTimeInMinutes', null);
     return [];
   }
-  const [start, end] = [minutesOf(fields, 'StartTimeInMinutes'), minutesOf(fields, 'EndTimeInMinutes')];
-  if (start === null || end === null) return [...(start === null ? [missing('StartTimeInMinutes')] : []), ...(end === null ? [missing('EndTimeInMinutes')] : []), ...unsettled(at, row, fields)];
+  const [start, end] = [integerField(fields, 'StartTimeInMinutes'), integerField(fields, 'EndTimeInMinutes')];
+  if (start === null || end === null) return [...(start === null ? [missing('StartTimeInMinutes')] : []), ...(end === null ? [missing('EndTimeInMinutes')] : []), ...unsettled(row, fields)];
   if (start < 0 || end < 0 || start >= MINUTES_PER_DAY) throw new NotImplementedError('a Holiday whose time in minutes lies outside the day', at.host.loc);
-  if (end >= MINUTES_PER_DAY) return [refuse('NUMBER_OUTSIDE_VALID_RANGE', 'The holiday end time must be between 0 and 1440 minute (24 hour)', 'EndTimeInMinutes'), ...unsettled(at, row, fields)];
-  if (end <= start) return [refuse('FIELD_INTEGRITY_EXCEPTION', 'The holiday end time must occur after the start time: End Time In Minutes From Midnight', 'EndTimeInMinutes'), ...unsettled(at, row, fields)];
+  if (end >= MINUTES_PER_DAY) return [refuse('NUMBER_OUTSIDE_VALID_RANGE', 'The holiday end time must be between 0 and 1440 minute (24 hour)', 'EndTimeInMinutes'), ...unsettled(row, fields)];
+  if (end <= start) return [refuse('FIELD_INTEGRITY_EXCEPTION', 'The holiday end time must occur after the start time: End Time In Minutes From Midnight', 'EndTimeInMinutes'), ...unsettled(row, fields)];
   return [];
 }
 
 function startOf(at: Attempt, fields: StoredFields): number {
-  const start = temporalOf(valueOf(fields, 'RecurrenceStartDate'));
+  const start = temporalOf(fieldValue(fields, 'RecurrenceStartDate'));
   if (!start) throw new NotImplementedError('a recurring Holiday without a RecurrenceStartDate', at.host.loc);
   return Math.floor(start.key);
 }
 
 function settleDays(at: Attempt, fields: StoredFields): RowError | undefined {
   if (!isTrue(fields, 'IsRecurrence')) {
-    if (!valueOf(fields, 'ActivityDate')) throw new NotImplementedError('a Holiday saved without an ActivityDate', at.host.loc);
+    if (!fieldValue(fields, 'ActivityDate')) throw new NotImplementedError('a Holiday saved without an ActivityDate', at.host.loc);
     for (const name of RECURRENCE_FIELDS) putField(fields, at.describe, name, null);
     return undefined;
   }
   const recurrence = recurrenceOf(fields, startOf(at, fields), at.host.loc);
-  const wrong = PARTS.filter((part) => (recurrence[part] !== null) !== PARTS_OF[recurrence.type].includes(part));
-  if (recurrence.type === 'RecursDaily' && wrong.length === 1 && wrong[0] === 'weekdays') {
+  const unfit = unfitParts(recurrence);
+  if (recurrence.type === 'RecursDaily' && unfit.length === 1 && unfit[0] === 'weekdays') {
     return refuse('INVALID_FIELD_FOR_INSERT_UPDATE', 'Day of week must be blank for type Recurs Daily.', 'RecurrenceDayOfWeekMask');
   }
-  if (wrong.length || (recurrence.interval ?? 1) < 1 || recurrence.weekdays === 0) throw new NotImplementedError(`a ${recurrence.type} Holiday whose recurrence fields do not fit its type`, at.host.loc);
-  const first = firstOccurrence(recurrence);
+  const first = firstOccurrence(fitting(recurrence, at.host.loc));
   if (first === undefined) return refuse('FIELD_INTEGRITY_EXCEPTION', 'The recurring holiday has no occurrence.: Recurrence End', 'RecurrenceEndDateOnly');
   putField(fields, at.describe, 'ActivityDate', dateValue(first));
-  putField(fields, at.describe, 'RecurrenceStartDate', dateValue(startWithTime(first, minutesOf(fields, 'StartTimeInMinutes') ?? 0)));
+  putField(fields, at.describe, 'RecurrenceStartDate', dateValue(startWithTime(first, integerField(fields, 'StartTimeInMinutes') ?? 0)));
   return undefined;
 }
 
@@ -97,7 +77,7 @@ const settle: Phase = (at) => {
   for (const row of liveRows(at)) {
     const { fields } = sobject(row.incoming!);
     const late = settleTime(at, row, fields);
-    const untimed = late.length && row.kind === 'insert' && !isTrue(fields, 'IsRecurrence') && !valueOf(fields, 'ActivityDate') ? [missing('ActivityDate'), ...late] : late;
+    const untimed = late.length && row.kind === 'insert' && !isTrue(fields, 'IsRecurrence') && !fieldValue(fields, 'ActivityDate') ? [missing('ActivityDate'), ...late] : late;
     const undated = untimed.length ? undefined : settleDays(at, fields);
     const refused = undated ? [undated] : untimed;
     if (refused.length) failRow(at, row, refused);

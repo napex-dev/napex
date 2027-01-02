@@ -17,7 +17,7 @@ import { refusesEnumThroughType, refusesInstanceThroughType, refusesStaticThroug
 import { chooseAt, takesArgument } from '../types/user-overloads.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 import { refusedKind, shownType } from '../types/conversions.ts';
-import { argumentAssignable, classType, enumName, nativeNamed, parseSig, valueOfSig } from '../types/typing.ts';
+import { argumentAssignable, classOfObjectName, classType, enumName, nativeNamed, parseSig, valueOfSig } from '../types/typing.ts';
 
 export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   ck.choices.delete(e);
@@ -26,8 +26,8 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     return superCall(ck, e, args, ctx);
   }
   const written = e.target ? targetOf(ck, e.target, e.target.kind === 'Name' ? { ...ctx, initializing: undefined } : ctx) : undefined;
-  const beside = written && 'foreign' in written && e.target!.kind === 'Name' && sobjectDescribe(ck, e.target!.name) ? ck.natives.findClass(`System.${e.target!.name}`) : undefined;
-  const target = beside ? { native: beside } : written;
+  const native = written && 'foreign' in written && e.target!.kind === 'Name' ? classOfObjectName(ck.natives, e.target!.name, !!sobjectDescribe(ck, e.target!.name)) : undefined;
+  const target = native ? { native } : written;
   const unsafe = !!target && !!e.safe && !('type' in target) && unknownBeforeSafeDot(ck, e.target!, ctx);
   if (unsafe && e.target!.kind === 'Name') missingName(ck, e.target!.name, e.loc, ctx);
   else if (!unsafe && target && 'foreign' in target) unknownQualifier(ck, e.target!, ctx);

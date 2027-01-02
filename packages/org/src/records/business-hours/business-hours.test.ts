@@ -20,7 +20,7 @@ describe('the hours a holiday closes', () => {
   const closedIn = (seeds: Partial<SeedRecord>[]) => hoursClosedBy({ host: { orgData: () => seeds } } as unknown as OrgRun, holiday, loc);
 
   it('are those its seed names, and none for one a test inserts', () => {
-    expect(closedIn([{ sobject: 'Holiday', id: holiday.id, closes: ['Day'] }])).toEqual(['Day']);
+    expect(closedIn([{ sobject: 'Holiday', id: holiday.id, closedHours: ['Day'] }])).toEqual(['Day']);
     expect(closedIn([])).toEqual([]);
   });
 

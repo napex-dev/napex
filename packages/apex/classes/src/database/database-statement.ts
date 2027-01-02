@@ -3,7 +3,7 @@
 import { undeleteTargets } from './database-undelete.ts';
 import { orgRun, saveHost } from '../apex-host/index.ts';
 import { NotImplementedError, defineNativeClasses, sobjectFieldOf, type NativeContext, type Value } from '@napex/apex-model';
-import { shapeOf, recordsOf } from './dml-call.ts';
+import { argumentForm, recordsOf } from './dml-call.ts';
 import { type Verb, saveChecked, undeleteRows } from '@napex/org/saving';
 import { inMode } from '@napex/org/access';
 import { countDml, runAs } from '@napex/org/records';
@@ -17,7 +17,7 @@ function statement(ctx: NativeContext, [verb, value, token]: Value[]): null {
   const matchOn = token === undefined ? undefined : token?.t === 'Ref' ? sobjectFieldOf(token.v) : undefined;
   if (token !== undefined && !matchOn) throw new NotImplementedError('an upsert statement on something that is no SObjectField', ctx.loc);
   const rows = op === 'undelete' ? undeleteRows(saveHost(ctx), undeleteTargets(ctx, value)) : recordsOf(ctx, value ?? null);
-  saveChecked(saveHost(ctx), { verb: op, rows, allOrNone: true, entry: 'statement', matchOn, ...shapeOf(value ?? null) });
+  saveChecked(saveHost(ctx), { verb: op, rows, allOrNone: true, entry: 'statement', matchOn, ...argumentForm(value ?? null) });
   return null;
 }
 

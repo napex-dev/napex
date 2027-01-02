@@ -61,12 +61,18 @@ function* openSpans(h: Hours, from: number, step: 1 | -1, repeated: Repeated): G
   throw new NotImplementedError('business hours counted over more than 400 years');
 }
 
+function fromSpans<T>(spans: Generator<Span, never>, answer: (span: Span) => T | undefined): T {
+  for (;;) {
+    const found = answer(spans.next().value);
+    if (found !== undefined) return found;
+  }
+}
+
 export function nextOpening(h: Hours, ms: number): number {
   const minute = wholeMinute(ms);
   if (alwaysOpen(h)) return minute;
   const from = settled(h.zone, minute, 'later');
-  for (const [a, b] of openSpans(h, from, 1, 'later')) if (b > from) return Math.max(a, from);
-  return minute;
+  return fromSpans(openSpans(h, from, 1, 'later'), ([a, b]) => (b > from ? Math.max(a, from) : undefined));
 }
 
 export const isOpen = (h: Hours, ms: number): boolean => nextOpening(h, ms) === wholeMinute(ms);
@@ -77,13 +83,13 @@ export function addOpenTime(h: Hours, ms: number, interval: number): number {
   const from = settled(h.zone, wholeMinute(ms), 'later') + (ms - Math.floor(ms / 1000) * 1000);
   const step = interval > 0 ? 1 : -1;
   let left = Math.abs(interval);
-  for (const [a, b] of openSpans(h, from, step, 'later')) {
+  return fromSpans(openSpans(h, from, step, 'later'), ([a, b]) => {
     const [start, end] = step === 1 ? [Math.max(a, from), b] : [a, Math.min(b, from)];
-    if (start >= end) continue;
+    if (start >= end) return undefined;
     if (end - start >= left) return step === 1 ? start + left : end - left;
     left -= end - start;
-  }
-  return ms;
+    return undefined;
+  });
 }
 
 export function openTimeBetween(h: Hours, start: number, end: number): number {

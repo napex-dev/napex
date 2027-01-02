@@ -40,7 +40,7 @@ describe('a configurationEditor', () => {
     expect(await outcome(editor)).toEqual(RUNS);
   });
 
-  it.each(['c:nope', 'c:myAura', 'acme:myEditor'])('is refused with %s, which the project does not hold', async (editor) => {
+  it.each(['c:nope', 'c-nope', 'c:myAura'])('is refused with %s, which the project does not hold', async (editor) => {
     const refusal = `Invalid value for property configurationEditor: ${editor} is not a valid Lightning Web Component name`;
     const { run, check } = await outcome(editor);
     expect(run).toEqual([expect.stringContaining(refusal)]);
@@ -55,12 +55,20 @@ describe('a configurationEditor', () => {
     expect(await outcome('acme:theirEditor', PACKAGE, '--package', 'acme.json')).toEqual(RUNS);
   });
 
+  it.each(['acme-their-editor', 'acme:theirEditor'])('takes %s, of a package the project does not declare', async (editor) => {
+    expect(await outcome(editor)).toEqual(RUNS);
+  });
+
   it('takes a component of a package by its namespace, and by c inside the source of that package', async () => {
     const source = { 'pkg/classes/Theirs.cls': actionWith('c:theirEditor').replace('Action', 'Theirs'), ...bundle('theirEditor', 'pkg/lwc') };
     expect(await outcome('lib:theirEditor', source, '--source', 'lib=pkg')).toEqual(RUNS);
   });
 
-  it('is a Gap with a component of lightning, on which an org fails', async () => {
-    expect(await outcomes(projectWith('lightning-input'), 'ActionTest')).toEqual([expect.stringContaining('configurationEditor of the namespace lightning')]);
+  it('is a Gap with a component of lightning, on which an org fails, and check reports the other errors too', async () => {
+    const broken = { [`${AT}/classes/Broken.cls`]: "public class Broken { Integer i = 'a'; }" };
+    const { run, check } = await outcome('lightning-input', broken);
+    expect(run).toEqual([expect.stringContaining('not implemented: a configurationEditor of the namespace lightning')]);
+    expect(check).toEqual(expect.arrayContaining([expect.stringContaining('not implemented: a configurationEditor of the namespace lightning'), 'Illegal assignment from String to Integer']));
+    expect(check).toHaveLength(2);
   });
 });

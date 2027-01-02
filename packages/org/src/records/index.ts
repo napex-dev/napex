@@ -6,7 +6,7 @@ export { gapOfHeld, UNHELD, unheldFields, unrecorded } from './store/unheld.ts';
 export { autoNumberFields, unmadeFields } from './store/auto-number.ts';
 export { callOut, callOutToWebService, callOutWithoutRequest, calloutLimit, calloutsMade, markDml } from './run/callouts.ts';
 export { closeTestContext, inBatchTransaction, inFinalizerContext, inLimitContext, openTestContext } from './run/limit-context.ts';
-export { ENTITY_DEFINITION, ENTITY_QUERY_MORE, entityId, entityName, entityRecord, FIELD_DEFINITION, fieldDefinitionValue, fieldRecord, isEntityLookup, isFieldLookup } from './entity-definition.ts';
+export { ENTITY_DEFINITION, ENTITY_QUERY_MORE, QUERY_BATCH_ROWS, entityId, entityName, entityRecord, FIELD_DEFINITION, fieldDefinitionValue, fieldRecord, isEntityLookup, isFieldLookup } from './entity-definition.ts';
 export { dropSetupRows, hiddenFromQuery } from './store/hidden-setup-rows.ts';
 export { claimSignature, countQueueable, jobAborted } from './run/async-jobs-state.ts';
 export {

@@ -4,6 +4,8 @@
   "labelPlural": "Async Results",
   "keyPrefix": "a01",
   "custom": true,
+  "sharingModel": "ReadWrite",
+  "externalSharingModel": "Private",
   "queryable": true,
   "createable": true,
   "updateable": true,

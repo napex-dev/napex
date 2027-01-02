@@ -1,8 +1,8 @@
-// Matcher state and searching (cases regex/002, 004-006): find, matches and lookingAt over a region.
+// Matcher state and searching (cases regex/002, 004-006, 163-165): find, matches and lookingAt over a region.
 import { ApexException, type SourceLoc } from '@napex/apex-model';
-import { endsOf, type Search } from './regex-ends.ts';
+import { backtrack, checkEnds, endsOf, type Search } from './regex-backtracking.ts';
 import { checkCase } from './regex-case.ts';
-import { hitOf, regexFor, type Bound, type Hit } from './regex-replace.ts';
+import { hitOf, hitOfExec, regexFor, type Hit } from './regex-replace.ts';
 import { gap } from './regex-syntax.ts';
 import type { Translated } from './regex-translate.ts';
 
@@ -13,6 +13,8 @@ export interface MatcherState {
   input: string;
   hit: Hit | null;
   next: number;
+  lastMatch: number | 'none found' | undefined;
+  failed: Search | undefined;
   from: number;
   to: number;
   anchoring: boolean;
@@ -23,12 +25,14 @@ export interface MatcherState {
 const noEnds = () => ({ hitEnd: false, requireEnd: false });
 
 export function newState(re: Translated, input: string): MatcherState {
-  return { re, input, hit: null, next: 0, from: 0, to: input.length, anchoring: true, transparent: false, ends: noEnds };
+  return { re, input, hit: null, next: 0, lastMatch: undefined, failed: undefined, from: 0, to: input.length, anchoring: true, transparent: false, ends: noEnds };
 }
 
 export function resetState(s: MatcherState, input?: string): void {
   if (input !== undefined) s.input = input;
   s.hit = null;
+  s.lastMatch = undefined;
+  s.failed = undefined;
   s.from = 0;
   s.to = s.input.length;
   s.next = 0;
@@ -47,42 +51,54 @@ export function setRegion(s: MatcherState, start: number, end: number): void {
   s.next = start;
 }
 
-function endsAfter(s: MatcherState, mode: Mode, from: number, unanchored: boolean): MatcherState['ends'] {
-  const { re: t, hit } = s;
-  const searched: Search = { text: s.input.slice(s.from, s.to), from, whole: mode === 'matches', find: mode === 'find' };
-  const at = hit && { start: hit.index - s.from, end: hit.end - s.from };
-  return (loc) => {
-    if (t.unpinnedEnds) throw gap(loc, t.pattern, 'hitEnd and requireEnd of a pattern with lookaround, \\b, ^, \\A or \\Z');
-    if (unanchored) throw gap(loc, t.pattern, 'hitEnd and requireEnd of an anchor under non-anchoring bounds');
-    return endsOf(loc, t, searched, at);
-  };
+function seesOutside(s: MatcherState): boolean {
+  if (s.from === 0 && s.to === s.input.length) return false;
+  return (s.re.hasLook && (s.transparent || !s.anchoring)) || (s.re.hasAnchors && (!s.anchoring || (s.from > 0 && s.input.startsWith('\r\n', s.from - 1))));
 }
 
 export function search(loc: SourceLoc | undefined, s: MatcherState, mode: Mode): Hit | null {
   const t = s.re;
   checkCase(loc, t, s.input);
-  const proper = s.from > 0 || s.to < s.input.length;
-  const seesOutside = t.hasAnchors || t.hasLook;
-  const sliced = !proper || !seesOutside || (s.anchoring && !s.transparent);
-  if (!sliced) {
-    if (s.transparent && s.anchoring && t.hasAnchors) throw gap(loc, t.pattern, 'anchors with transparent bounds around a region');
-    if (!s.transparent && !s.anchoring && t.hasLook) throw gap(loc, t.pattern, 'lookaround or \\b with opaque, non-anchoring bounds');
+  const start = mode === 'find' ? Math.max(s.next, s.from) : s.from;
+  if (t.usesLastMatch && s.lastMatch === 'none found') throw gap(loc, t.pattern, '\\G after a search that found nothing');
+  const lastMatch = typeof s.lastMatch === 'number' ? s.lastMatch : start;
+  let hit: Hit | null = null;
+  if (mode === 'find' && s.failed) searchAgain(s, s.failed);
+  else if (start <= s.to) {
+    const asked: Search = { text: s.input, from: s.from, to: s.to, start, anchoring: s.anchoring, transparent: s.transparent, lastMatch, mode };
+    hit = t.usesLastMatch || seesOutside(s) ? searchRegion(loc, s, asked) : searchAlone(s, asked);
+    s.failed = mode === 'find' && !hit ? asked : undefined;
   }
-  const text = sliced ? s.input.slice(s.from, s.to) : s.input;
-  const offset = sliced ? s.from : 0;
-  const bound: Bound = sliced
-    ? mode === 'matches' ? { whole: true } : {}
-    : mode === 'matches' ? { exactEnd: s.to } : { maxEnd: s.to };
-  let startAbs = mode === 'find' ? s.next : s.from;
-  let m: RegExpExecArray | null = null;
-  if (startAbs <= s.to) {
-    const re = regexFor(t, mode !== 'find', bound);
-    re.lastIndex = Math.max(startAbs, s.from) - offset;
-    m = re.exec(text);
-  }
-  s.hit = m ? hitOf(t, m, offset) : null;
-  if (mode === 'find') s.next = !s.hit ? s.to + 1 : s.hit.end === s.hit.index ? s.hit.end + 1 : s.hit.end;
-  else if (s.hit) s.next = s.hit.end;
-  if (startAbs <= s.to) s.ends = endsAfter(s, mode, Math.max(startAbs, s.from) - s.from, !sliced && !s.anchoring && t.hasAnchors);
-  return s.hit;
+  s.hit = hit;
+  s.lastMatch = hit?.end ?? s.lastMatch ?? 'none found';
+  if (mode === 'find') s.next = !hit ? s.to + 1 : hit.end === hit.index ? hit.end + 1 : hit.end;
+  else if (hit) s.next = hit.end;
+  return hit;
+}
+
+function searchAgain(s: MatcherState, failed: Search): void {
+  s.ends = (at) => {
+    checkEnds(at, s.re, failed);
+    return backtrack(at, s.re, { ...failed, start: backtrack(at, s.re, failed).resumesAt }).ends;
+  };
+}
+
+function searchRegion(loc: SourceLoc | undefined, s: MatcherState, asked: Search): Hit | null {
+  const t = s.re;
+  const { span, captures, ends } = backtrack(loc, t, asked);
+  s.ends = (at) => {
+    checkEnds(at, t, asked);
+    return ends;
+  };
+  return span ? hitOf(t, s.input, span, (name) => captures.get(name)) : null;
+}
+
+function searchAlone(s: MatcherState, asked: Search): Hit | null {
+  const t = s.re;
+  const re = regexFor(t, asked.mode !== 'find', asked.mode === 'matches');
+  re.lastIndex = asked.start - s.from;
+  const m = re.exec(s.input.slice(s.from, s.to));
+  const hit = m && hitOfExec(t, s.input, m, s.from);
+  s.ends = (at) => endsOf(at, t, asked, hit);
+  return hit;
 }

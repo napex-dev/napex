@@ -93,7 +93,7 @@ export const regexClasses = defineNativeClasses({
               const t = translate(ctx.loc, nonNull(p, 'Null regex'));
               const input = nonNull(s, 'Script-thrown exception');
               checkCase(ctx.loc, t, input);
-              return boolean(regexFor(t, true, { whole: true }).exec(input) !== null);
+              return boolean(regexFor(t, true, true).exec(input) !== null);
             },
           },
         ],

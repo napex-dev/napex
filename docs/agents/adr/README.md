@@ -144,7 +144,7 @@ An issue number in a record written before development moved to this repository,
 | [0196](0196-record-store-layers.md) | The record store is a shared frozen seed layer under a versioned run layer, and stored records are never changed in place |
 | [0197](0197-record-triggered-flows.md) | Record-triggered flows run in system mode, and a save nested in another of the same record runs no after-save flow |
 | [0198](0198-recording-safety.md) | The recorder runs only in a scratch org that it has verified and leaves it as the next case needs it |
-| [0199](0199-regex-hitend.md) | hitEnd and requireEnd are a gap for constructs the cases do not pin |
+| [0199](0199-regex-hitend.md) | hitEnd, requireEnd and a region's edges come from a backtracking pass of our own |
 | [0200](0200-regex-translation.md) | Java regular expressions are translated to JavaScript, and what cannot be matched faithfully is a gap |
 | [0201](0201-release.md) | A release is one pushed version tag |
 | [0202](0202-repo-gates.md) | Repository checks use lists of known exceptions that only shrink |

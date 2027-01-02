@@ -98,18 +98,26 @@ function orgData(variant: string): SchemaStore {
   });
 }
 
+function sharingModelsOf({ sharingModel, externalSharingModel }: SObjectDescribe): Pick<SObjectDescribe, 'sharingModel' | 'externalSharingModel'> {
+  return { ...(sharingModel && { sharingModel }), ...(externalSharingModel && { externalSharingModel }) };
+}
+
 export function scratchSchema(variant: string, classesDir: string, settings: Partial<OrgSettings> = {}): { org: OrgSchema; setup: SeedRecord[] } {
   const standard = openStandardSchema(CONFORMANCE_API_VERSION, variant);
-  const { schema, packaged } = projectSchema(standard, { sourceFolders: sourceFolders(variant), classNames: caseClassNames(classesDir), settings: { ...standard.orgSettings(), ...settings }, variantRecordTypes: variantRecordTypes(variant), permissionSets: RUNNING_USER_SETS });
+  const ownNamespace = variantNamespace(variant);
+  const { schema, packaged } = projectSchema(standard, { sourceFolders: sourceFolders(variant), ...(ownNamespace && { ownNamespace }), classNames: caseClassNames(classesDir), settings: { ...standard.orgSettings(), ...settings }, variantRecordTypes: variantRecordTypes(variant), permissionSets: RUNNING_USER_SETS });
   const data = orgData(variant);
   const recordTypes = data.setupRecords(RUNNING_USER_ID).filter((s) => s.sobject === 'RecordType').flatMap((s) => s.rows);
+  const lacked = new Set([...(variant === 'communities' ? [] : ['accountbrand']), ...(settings.productSchedules ? [] : ['opportunitylineitemschedule'])]);
+  const inTheOrg = (name: string) => !lacked.has(name.toLowerCase()) && !(ownNamespace && name.includes('__') && !name.toLowerCase().startsWith(`${ownNamespace.toLowerCase()}__`));
   const built = new Map<string, SObjectDescribe | undefined>();
   const listed = (name: string) => {
     const key = name.toLowerCase();
+    if (lacked.has(key)) return undefined;
     if (!built.has(key)) {
       const described = data.sobject(name);
       const own = schema.sobject(name);
-      const o = described && own ? rulesOnDescribe(withStandardChildren(described, standard.sobject(name) as SObjectSchema | undefined), own as SObjectSchema) : (described ?? own);
+      const o = described && own ? { ...rulesOnDescribe(withStandardChildren(described, standard.sobject(name) as SObjectSchema | undefined), own as SObjectSchema), ...sharingModelsOf(own) } : (described ?? own);
       const prefix = KEY_PREFIXES[key];
       built.set(key, o && withOrgRecordTypeIds(withOrgAssigned(prefix ? { ...o, keyPrefix: prefix } : o), recordTypes));
     }
@@ -121,7 +129,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
     hidesFields: true,
     mayBeType: (name) => data.objectName(name) !== undefined || schema.mayBeType(name),
     sobject,
-    sobjectNames: () => [...new Set([...schema.sobjectNames(), ...data.sobjectNames()])],
+    sobjectNames: () => [...new Set([...schema.sobjectNames(), ...data.sobjectNames()])].filter(inTheOrg),
     sobjectByKeyPrefix: (prefix) => {
       const named = Object.entries(KEY_PREFIXES).find(([, p]) => p === prefix)?.[0];
       const described = named ? { name: named } : data.sobjectByKeyPrefix(prefix);

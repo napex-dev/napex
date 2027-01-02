@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "missing in user mode 121"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "AIDataDefinition AIError AIInsightReasonMLModelFactor AIMetric AIModel AIModelDefinition AIModelGraph AIPredictionDefinition AIState ActivityRecurrence2 ActivityRecurrence2Exception ActivityRecurrence2ExceptionShare ActivityRecurrence2Share AgentAuthLinkCompleteEvent AgentHealthAlertEvent AiJobRunItem AiJobRunItemShare AiJobRunStatusEvent BackgroundOpOutcomeEvent BackgroundOpStatusEvent ChatterConversation ChatterConversationMember ChatterMessage CollabDocumentMetric CollabDocumentMetricRecord CollabTemplateMetric CollabTemplateMetricChangeEvent CollabTemplateMetricRecord CollabUserEngagementMetric CollabUserEngmtRecordLink ContentDocumentListViewMapping ContentHubItem ContentHubRepository DataAssetUsageTrackingInfo DirectMessage DirectMessageFeed DirectMessageMember EmailContent EmailContentFeed EngagementEvent ExperienceDiagnosticEvent FieldServiceMobileExtension FileBasedDataImport FileBasedDataImportShare FlowAppvlProcCmplEvent KnowledgeArticle KnowledgeArticleVersionHistory KnowledgeArticleViewStat KnowledgeArticleVoteStat MLMigration MLPipelineEvent McpTaskProgressEvent OrgDeleteRequest OrgDeleteRequestShare S2XEventMap SearchActivity SecurityDefenseActionEventStore TenantScrAIPrmptInjection TenantScrIstgnContainment TenantScrIstgnRmdnPlan TenantScrIstgnRmdnPlanItem TenantSecret TenantSecurityAIGtwyUsage TenantSecurityAlertRuleSelectedTenant TenantSecurityAnomaly TenantSecurityApiAnomaly TenantSecurityCertificate TenantSecurityClientApp TenantSecurityConfigAgent TenantSecurityConnectedApp TenantSecurityCredentialStuffing TenantSecurityCustomMetricDetail TenantSecurityCustomMetricSetup TenantSecurityCustomMetricStat TenantSecurityEncryptedField TenantSecurityEncryptionPolicy TenantSecurityFeature TenantSecurityFieldClsfn TenantSecurityFinding TenantSecurityGuestUserAnomaly TenantSecurityHealthCheckBaselineTrend TenantSecurityHealthCheckDetail TenantSecurityHealthCheckTrend TenantSecurityImpactedInst TenantSecurityInvestigation TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry TenantSecurityLicense TenantSecurityLogin TenantSecurityLoginIpRangeTrend TenantSecurityMcpServer TenantSecurityMetricDetail TenantSecurityMetricDetailLink TenantSecurityMobilePolicyTrend TenantSecurityMonitorMetric TenantSecurityNotification TenantSecurityNotificationRule TenantSecurityPackage TenantSecurityPolicy TenantSecurityPolicyChange TenantSecurityPolicyChangeLog TenantSecurityPolicyDeployment TenantSecurityPolicySelectedTenant TenantSecurityReportAnomaly TenantSecurityRiskSpec TenantSecuritySessionHijacking TenantSecurityTenantChangeLog TenantSecurityTenantInfo TenantSecurityTmlnEntry TenantSecurityTransactionPolicyTrend TenantSecurityTrigTransactionSecurityPol TenantSecurityTrustedIpRangeTrend TenantSecurityUserActivity TenantSecurityUserPerm TenantUsageTypeMultiplierDef TwoFactorInfo TwoFactorMethodsInfo TwoFactorTempCode WorkForecastDemogRun WorkForecastRun WorkForecastRunShare "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "missing in user mode equals rows not described false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "missing in user mode but described 117"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "AIDataDefinition AIError AIInsightReasonMLModelFactor AIMetric AIModel AIModelDefinition AIModelGraph AIPredictionDefinition AIState ActivityRecurrence2 ActivityRecurrence2Exception ActivityRecurrence2ExceptionShare ActivityRecurrence2Share AgentAuthLinkCompleteEvent AgentHealthAlertEvent AiJobRunItem AiJobRunItemShare AiJobRunStatusEvent BackgroundOpOutcomeEvent BackgroundOpStatusEvent ChatterConversation ChatterConversationMember ChatterMessage CollabDocumentMetric CollabDocumentMetricRecord CollabTemplateMetric CollabTemplateMetricChangeEvent CollabTemplateMetricRecord CollabUserEngagementMetric CollabUserEngmtRecordLink ContentDocumentListViewMapping ContentHubItem ContentHubRepository DataAssetUsageTrackingInfo DirectMessage DirectMessageFeed DirectMessageMember EmailContent EmailContentFeed EngagementEvent ExperienceDiagnosticEvent FieldServiceMobileExtension FileBasedDataImport FileBasedDataImportShare FlowAppvlProcCmplEvent MLMigration MLPipelineEvent McpTaskProgressEvent OrgDeleteRequest OrgDeleteRequestShare S2XEventMap SearchActivity SecurityDefenseActionEventStore TenantScrAIPrmptInjection TenantScrIstgnContainment TenantScrIstgnRmdnPlan TenantScrIstgnRmdnPlanItem TenantSecret TenantSecurityAIGtwyUsage TenantSecurityAlertRuleSelectedTenant TenantSecurityAnomaly TenantSecurityApiAnomaly TenantSecurityCertificate TenantSecurityClientApp TenantSecurityConfigAgent TenantSecurityConnectedApp TenantSecurityCredentialStuffing TenantSecurityCustomMetricDetail TenantSecurityCustomMetricSetup TenantSecurityCustomMetricStat TenantSecurityEncryptedField TenantSecurityEncryptionPolicy TenantSecurityFeature TenantSecurityFieldClsfn TenantSecurityFinding TenantSecurityGuestUserAnomaly TenantSecurityHealthCheckBaselineTrend TenantSecurityHealthCheckDetail TenantSecurityHealthCheckTrend TenantSecurityImpactedInst TenantSecurityInvestigation TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry TenantSecurityLicense TenantSecurityLogin TenantSecurityLoginIpRangeTrend TenantSecurityMcpServer TenantSecurityMetricDetail TenantSecurityMetricDetailLink TenantSecurityMobilePolicyTrend TenantSecurityMonitorMetric TenantSecurityNotification TenantSecurityNotificationRule TenantSecurityPackage TenantSecurityPolicy TenantSecurityPolicyChange TenantSecurityPolicyChangeLog TenantSecurityPolicyDeployment TenantSecurityPolicySelectedTenant TenantSecurityReportAnomaly TenantSecurityRiskSpec TenantSecuritySessionHijacking TenantSecurityTenantChangeLog TenantSecurityTenantInfo TenantSecurityTmlnEntry TenantSecurityTransactionPolicyTrend TenantSecurityTrigTransactionSecurityPol TenantSecurityTrustedIpRangeTrend TenantSecurityUserActivity TenantSecurityUserPerm TenantUsageTypeMultiplierDef TwoFactorInfo TwoFactorMethodsInfo TwoFactorTempCode WorkForecastDemogRun WorkForecastRun WorkForecastRunShare "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "in user mode but not described 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "described with no row 8"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ApprovalSubmissionDetailHistory DynamicDataCaptureFeed DynamicDataCaptureHistory DynamicDataCaptureShare LegalEntityFeed LegalEntityHistory RefundLinePaymentHistory ShiftAllocationRequestHistory "
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "4 user 175 system 176"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "4 beyond user mode 1"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "CollabTemplateMetricChangeEvent "
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "As% AsyncOperationLog=Async Operation Log, AsyncOperationStatus=Async Operation Status, btcdev__AsyncResult__c=Async Result, btcdev__AsyncResultLink__c=Async Result Link, AsyncThirdPartyPaymentGatewayEvent=Async Third Party Payment Gateway Event"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "S% SamlSsoConfig=SAML Single Sign-On Setting, Sb_Fed__c=Sb Fed, Sb_Open__c=Sb Open, Sb_Private__c=Sb Private, CronTrigger=Scheduled Jobs, SchedulingConstraint=Scheduling Constraint"
+    }
+  ],
+  "exception": null
+}

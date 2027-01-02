@@ -1,0 +1,568 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "no WHERE: no clause 1444 user 1444 system 1565 no clause is user true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "beyond user mode 121"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2 ActivityRecurrence2Exception ActivityRecurrence2ExceptionShare ActivityRecurrence2Share AgentAuthLinkCompleteEvent AgentHealthAlertEvent AIDataDefinition AIError AIInsightReasonMLModelFactor AiJobRunItem AiJobRunItemShare AiJobRunStatusEvent AIMetric AIModel AIModelDefinition AIModelGraph AIPredictionDefinition AIState BackgroundOpOutcomeEvent BackgroundOpStatusEvent ChatterConversation ChatterConversationMember ChatterMessage CollabDocumentMetric CollabDocumentMetricRecord CollabTemplateMetric CollabTemplateMetricChangeEvent CollabTemplateMetricRecord CollabUserEngagementMetric CollabUserEngmtRecordLink ContentDocumentListViewMapping ContentHubItem ContentHubRepository DataAssetUsageTrackingInfo DirectMessage DirectMessageFeed DirectMessageMember EmailContent EmailContentFeed EngagementEvent ExperienceDiagnosticEvent FieldServiceMobileExtension FileBasedDataImport FileBasedDataImportShare FlowAppvlProcCmplEvent KnowledgeArticle KnowledgeArticleVersionHistory KnowledgeArticleViewStat KnowledgeArticleVoteStat McpTaskProgressEvent MLMigration MLPipelineEvent OrgDeleteRequest OrgDeleteRequestShare S2XEventMap SearchActivity SecurityDefenseActionEventStore TenantScrAIPrmptInjection TenantScrIstgnContainment TenantScrIstgnRmdnPlan TenantScrIstgnRmdnPlanItem TenantSecret TenantSecurityAIGtwyUsage TenantSecurityAlertRuleSelectedTenant TenantSecurityAnomaly TenantSecurityApiAnomaly TenantSecurityCertificate TenantSecurityClientApp TenantSecurityConfigAgent TenantSecurityConnectedApp TenantSecurityCredentialStuffing TenantSecurityCustomMetricDetail TenantSecurityCustomMetricSetup TenantSecurityCustomMetricStat TenantSecurityEncryptedField TenantSecurityEncryptionPolicy TenantSecurityFeature TenantSecurityFieldClsfn TenantSecurityFinding TenantSecurityGuestUserAnomaly TenantSecurityHealthCheckBaselineTrend TenantSecurityHealthCheckDetail TenantSecurityHealthCheckTrend TenantSecurityImpactedInst TenantSecurityInvestigation TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry TenantSecurityLicense TenantSecurityLogin TenantSecurityLoginIpRangeTrend TenantSecurityMcpServer TenantSecurityMetricDetail TenantSecurityMetricDetailLink TenantSecurityMobilePolicyTrend TenantSecurityMonitorMetric TenantSecurityNotification TenantSecurityNotificationRule TenantSecurityPackage TenantSecurityPolicy TenantSecurityPolicyChange TenantSecurityPolicyChangeLog TenantSecurityPolicyDeployment TenantSecurityPolicySelectedTenant TenantSecurityReportAnomaly TenantSecurityRiskSpec TenantSecuritySessionHijacking TenantSecurityTenantChangeLog TenantSecurityTenantInfo TenantSecurityTmlnEntry TenantSecurityTransactionPolicyTrend TenantSecurityTrigTransactionSecurityPol TenantSecurityTrustedIpRangeTrend TenantSecurityUserActivity TenantSecurityUserPerm TenantUsageTypeMultiplierDef TwoFactorInfo TwoFactorMethodsInfo TwoFactorTempCode WorkForecastDemogRun WorkForecastRun WorkForecastRunShare "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "6 USER_MODE 185"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Account Address AppointmentTopicTimeSlot ApprovalSubmission ApprovalSubmissionDetail ApprovalWorkItem ApptBundleAggrDurDnscale ApptBundleAggrPolicy ApptBundleConfig ApptBundlePolicy ApptBundlePolicySvcTerr ApptBundlePropagatePolicy ApptBundleRestrictPolicy ApptBundleSortPolicy Asset AssetAccountParticipant AssetAction AssetActionSource AssetContactParticipant AssetDowntimePeriod AssetRelationship AssetStatePeriod AssetWarranty AssignedResource AssociatedLocation AttributeDefinition AttributePicklist AttributePicklistValue AuthorizationForm AuthorizationFormConsent AuthorizationFormDataUse AuthorizationFormText BusinessBrand Campaign CampaignMember Case CommSubscription CommSubscriptionChannelType CommSubscriptionConsent CommSubscriptionTiming ConsumptionRate ConsumptionSchedule Contact ContactPointAddress ContactPointConsent ContactPointEmail ContactPointOttSvc ContactPointPhone ContactPointTypeConsent ContactRequest ContentVersion Contract ContractLineItem ContractLineOutcome ContractLineOutcomeData ConvEntryRelatedRecordCopy ConversationEntryCopy CreditMemo CreditMemoInvApplication CreditMemoLine Customer DandBCompany DataMaskCustomValueLibrary DataUseLegalBasis DataUsePurpose DevopsActivityLog DuplicateRecordItem DuplicateRecordSet DynamicDataCapture EmailMessage EngagementChannelType Entitlement EntityMilestone Event Expense ExpenseReport ExpenseReportEntry GeolocationBasedAction Idea Image Individual Invoice InvoiceLine JobProfile Lead LegalEntity LiveAgentSession LiveChatTranscript LiveChatVisitor Location LocationGroup LocationGroupAssignment Macro MaintenanceAsset MaintenancePlan MaintenanceWorkRule MessagingEndUser MessagingSession MessagingSessionClient OperatingHours OperatingHoursHoliday Opportunity OpportunityContactRole OpportunityLineItem Order OrderItem OutboundEngagementTemplate OutboundEngmtContentRsrc PartyConsent PayGroup PayPeriod Pricebook2 PrivacyRTBFRequest ProcessException Product2 ProductConsumed ProductConsumedState ProductConsumptionSchedule ProductItem ProductItemTransaction ProductRequest ProductRequestLineItem ProductRequired ProductServiceCampaign ProductServiceCampaignItem ProductTransfer ProductTransferState ProductWarrantyTerm QuickText Recommendation RecordAction RecordsetFilterCriteria RecordsetFilterCriteriaRule RecordsetFltrCritMonitor ResourceAbsence ResourcePreference ReturnOrder ReturnOrderLineItem SchedulingWorkspace SchedulingWorkspaceTerritory Seller SerializedProduct SerializedProductTransaction ServiceAppointment ServiceContract ServiceCrew ServiceCrewMember ServiceResource ServiceResourceCapacity ServiceResourceSkill ServiceTerritory ServiceTerritoryLocation ServiceTerritoryMember Shift ShiftAllocationRequest ShiftPattern ShiftPatternEntry Shipment ShipmentItem SkillRequirement Solution Swarm SwarmMember Task TimeSheet TimeSheetEntry TimeSlot TravelMode UnitOfMeasure UnstructuredStorageSpace User UserProvisioningRequest WarrantyTerm WorkBadge WorkBadgeDefinition WorkOrder WorkOrderLineItem WorkPlan WorkPlanSelectionRule WorkPlanTemplate WorkPlanTemplateEntry WorkStep WorkStepTemplate WorkThanks WorkTypeGroup "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "6 SYSTEM_MODE 187"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Account Address AppointmentTopicTimeSlot ApprovalSubmission ApprovalSubmissionDetail ApprovalWorkItem ApptBundleAggrDurDnscale ApptBundleAggrPolicy ApptBundleConfig ApptBundlePolicy ApptBundlePolicySvcTerr ApptBundlePropagatePolicy ApptBundleRestrictPolicy ApptBundleSortPolicy Asset AssetAccountParticipant AssetAction AssetActionSource AssetContactParticipant AssetDowntimePeriod AssetRelationship AssetStatePeriod AssetWarranty AssignedResource AssociatedLocation AttributeDefinition AttributePicklist AttributePicklistValue AuthorizationForm AuthorizationFormConsent AuthorizationFormDataUse AuthorizationFormText BusinessBrand Campaign CampaignMember Case CommSubscription CommSubscriptionChannelType CommSubscriptionConsent CommSubscriptionTiming ConsumptionRate ConsumptionSchedule Contact ContactPointAddress ContactPointConsent ContactPointEmail ContactPointOttSvc ContactPointPhone ContactPointTypeConsent ContactRequest ContentVersion Contract ContractLineItem ContractLineOutcome ContractLineOutcomeData ConvEntryRelatedRecordCopy ConversationEntryCopy CreditMemo CreditMemoInvApplication CreditMemoLine Customer DandBCompany DataMaskCustomValueLibrary DataUseLegalBasis DataUsePurpose DevopsActivityLog DuplicateRecordItem DuplicateRecordSet DynamicDataCapture EmailMessage EngagementChannelType Entitlement EntityMilestone Event Expense ExpenseReport ExpenseReportEntry GeolocationBasedAction Idea Image Individual Invoice InvoiceLine JobProfile Lead LegalEntity LiveAgentSession LiveChatTranscript LiveChatVisitor Location LocationGroup LocationGroupAssignment Macro MaintenanceAsset MaintenancePlan MaintenanceWorkRule MessagingEndUser MessagingSession MessagingSessionClient OperatingHours OperatingHoursHoliday Opportunity OpportunityContactRole OpportunityLineItem Order OrderItem OutboundEngagementTemplate OutboundEngmtContentRsrc PartyConsent PayGroup PayPeriod Pricebook2 PrivacyRTBFRequest ProcessException Product2 ProductConsumed ProductConsumedState ProductConsumptionSchedule ProductItem ProductItemTransaction ProductRequest ProductRequestLineItem ProductRequired ProductServiceCampaign ProductServiceCampaignItem ProductTransfer ProductTransferState ProductWarrantyTerm QuickText Recommendation RecordAction RecordsetFilterCriteria RecordsetFilterCriteriaRule RecordsetFltrCritMonitor ResourceAbsence ResourcePreference ReturnOrder ReturnOrderLineItem SchedulingWorkspace SchedulingWorkspaceTerritory Seller SerializedProduct SerializedProductTransaction ServiceAppointment ServiceContract ServiceCrew ServiceCrewMember ServiceResource ServiceResourceCapacity ServiceResourceSkill ServiceTerritory ServiceTerritoryLocation ServiceTerritoryMember Shift ShiftAllocationRequest ShiftPattern ShiftPatternEntry Shipment ShipmentItem SkillRequirement Solution Swarm SwarmMember Task TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry TimeSheet TimeSheetEntry TimeSlot TravelMode UnitOfMeasure UnstructuredStorageSpace User UserProvisioningRequest WarrantyTerm WorkBadge WorkBadgeDefinition WorkOrder WorkOrderLineItem WorkPlan WorkPlanSelectionRule WorkPlanTemplate WorkPlanTemplateEntry WorkStep WorkStepTemplate WorkThanks WorkTypeGroup "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "6 beyond user mode 2"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry "
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "KeyPrefix LIKE e% standard: no clause 0 system 0"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "KeyPrefix LIKE E% standard: no clause 0 system 0"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "KeyPrefix LIKE 0D% standard: no clause 167 system 171"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "KeyPrefix LIKE 0d% standard: no clause 167 system 171"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "KeyPrefix LIKE A0% standard: no clause 0 system 0"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "KeyPrefix = null 32"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AcceptedEventRelation ActivityHistory AggregateResult AttachedContentDocument CaseStatus CombinedAttachment ContentFolderItem ContractStatus DeclinedEventRelation FieldSecurityClassification FolderedContentDocument LookedUpFromActivity Name NoteAndAttachment OpenActivity OrderStatus OwnedContentDocument PartnerRole ProcessInstanceHistory ProductServiceCampaignItemStatus ProductServiceCampaignStatus RecentlyViewed ServiceAppointmentStatus ShiftStatus SolutionStatus TaskPriority TaskStatus UndecidedEventRelation UserRecordAccess WorkOrderLineItemStatus WorkOrderStatus WorkStepStatus "
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "KeyPrefix = null SYSTEM_MODE beyond 0"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "single rows, Database.query LIMIT 200 ran 200"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "single rows, Database.query LIMIT 201 ran 0 then System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "single rows, Database.query ran 0 then System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "single rows [] LIMIT 200 ran 200"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "single rows [] LIMIT 201 ran 0 then System.QueryException"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "single rows [] no LIMIT ran 0 then System.QueryException"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "lists [] LIMIT 200 ran 1 rows 200"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "lists [] LIMIT 201 ran 0 rows 0 then System.QueryException"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "lists [] no LIMIT ran 0 rows 0 then System.QueryException"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__c ControlledByParent/ControlledByParent"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__ChangeEvent ControlledByParent/ControlledByParent"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__c by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__Share by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__Feed by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__History by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResultLink__ChangeEvent by name true in a scan false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c ReadWrite/Private"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__ChangeEvent ReadWrite/Private"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__Share ReadWrite/Private"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__Share by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__Feed by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__History by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__ChangeEvent by name true in a scan false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c ReadWrite/Private"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_Formula__ChangeEvent ReadWrite/Private"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_Formula__Share ReadWrite/Private"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Formula__Share by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Formula__Feed by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Formula__History by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Formula__ChangeEvent by name true in a scan false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c ReadWrite/ReadWrite"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_Hier__ChangeEvent ReadWrite/ReadWrite"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Hier__Share by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Hier__Feed by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Hier__History by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Hier__ChangeEvent by name true in a scan false"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_List__c ReadWrite/ReadWrite"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "Sb_List__ChangeEvent ReadWrite/ReadWrite"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_List__c by name true in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_List__Share by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_List__Feed by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_List__History by name false in a scan false"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_List__ChangeEvent by name true in a scan false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "described, no row in a scan 8"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ApprovalSubmissionDetailHistory DynamicDataCaptureFeed DynamicDataCaptureHistory DynamicDataCaptureShare LegalEntityFeed LegalEntityHistory RefundLinePaymentHistory ShiftAllocationRequestHistory "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE IN hidden of 121 found 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE IN unrowed of 8 found 8"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ApprovalSubmissionDetailHistory DynamicDataCaptureFeed DynamicDataCaptureHistory DynamicDataCaptureShare LegalEntityFeed LegalEntityHistory RefundLinePaymentHistory ShiftAllocationRequestHistory "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE IN others of 3 found 0"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE QualifiedApiName = TwoFactorInfo => ()"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE DurableId = TwoFactorInfo => ()"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE DeveloperName = TwoFactorInfo => ()"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE QualifiedApiName = LegalEntityFeed => (LegalEntityFeed)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE DurableId = LegalEntityFeed => (LegalEntityFeed)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE DeveloperName = LegalEntityFeed => ()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE LIKE LegalEntity% 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "LegalEntity LegalEntityShare "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE range LegalEntity 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "LegalEntity LegalEntityShare "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "WITH USER_MODE lines of the unrowed 8"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ApprovalSubmissionDetailHistory|Approval Submission Detail History|Approval Submission Detail History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "DynamicDataCaptureFeed|__MISSING LABEL__ PropertyFile - val DynamicDataCapture not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val DynamicDataCapture not found in section StandardFeedLabel|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "DynamicDataCaptureHistory|Form History|Form History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "DynamicDataCaptureShare|Form Share|Form Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "LegalEntityFeed|Legal Entity Feed|Legal Entity Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "LegalEntityHistory|Legal Entity History|Legal Entity History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "RefundLinePaymentHistory|Refund Line Payment History|Refund Line Payment History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ShiftAllocationRequestHistory|Shift Allocation Request History|Shift Allocation Request History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE IN hidden of 121 found 121"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ActivityRecurrence2 ActivityRecurrence2Exception ActivityRecurrence2ExceptionShare ActivityRecurrence2Share AgentAuthLinkCompleteEvent AgentHealthAlertEvent AIDataDefinition AIError AIInsightReasonMLModelFactor AiJobRunItem AiJobRunItemShare AiJobRunStatusEvent AIMetric AIModel AIModelDefinition AIModelGraph AIPredictionDefinition AIState BackgroundOpOutcomeEvent BackgroundOpStatusEvent ChatterConversation ChatterConversationMember ChatterMessage CollabDocumentMetric CollabDocumentMetricRecord CollabTemplateMetric CollabTemplateMetricChangeEvent CollabTemplateMetricRecord CollabUserEngagementMetric CollabUserEngmtRecordLink ContentDocumentListViewMapping ContentHubItem ContentHubRepository DataAssetUsageTrackingInfo DirectMessage DirectMessageFeed DirectMessageMember EmailContent EmailContentFeed EngagementEvent ExperienceDiagnosticEvent FieldServiceMobileExtension FileBasedDataImport FileBasedDataImportShare FlowAppvlProcCmplEvent KnowledgeArticle KnowledgeArticleVersionHistory KnowledgeArticleViewStat KnowledgeArticleVoteStat McpTaskProgressEvent MLMigration MLPipelineEvent OrgDeleteRequest OrgDeleteRequestShare S2XEventMap SearchActivity SecurityDefenseActionEventStore TenantScrAIPrmptInjection TenantScrIstgnContainment TenantScrIstgnRmdnPlan TenantScrIstgnRmdnPlanItem TenantSecret TenantSecurityAIGtwyUsage TenantSecurityAlertRuleSelectedTenant TenantSecurityAnomaly TenantSecurityApiAnomaly TenantSecurityCertificate TenantSecurityClientApp TenantSecurityConfigAgent TenantSecurityConnectedApp TenantSecurityCredentialStuffing TenantSecurityCustomMetricDetail TenantSecurityCustomMetricSetup TenantSecurityCustomMetricStat TenantSecurityEncryptedField TenantSecurityEncryptionPolicy TenantSecurityFeature TenantSecurityFieldClsfn TenantSecurityFinding TenantSecurityGuestUserAnomaly TenantSecurityHealthCheckBaselineTrend TenantSecurityHealthCheckDetail TenantSecurityHealthCheckTrend TenantSecurityImpactedInst TenantSecurityInvestigation TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry TenantSecurityLicense TenantSecurityLogin TenantSecurityLoginIpRangeTrend TenantSecurityMcpServer TenantSecurityMetricDetail TenantSecurityMetricDetailLink TenantSecurityMobilePolicyTrend TenantSecurityMonitorMetric TenantSecurityNotification TenantSecurityNotificationRule TenantSecurityPackage TenantSecurityPolicy TenantSecurityPolicyChange TenantSecurityPolicyChangeLog TenantSecurityPolicyDeployment TenantSecurityPolicySelectedTenant TenantSecurityReportAnomaly TenantSecurityRiskSpec TenantSecuritySessionHijacking TenantSecurityTenantChangeLog TenantSecurityTenantInfo TenantSecurityTmlnEntry TenantSecurityTransactionPolicyTrend TenantSecurityTrigTransactionSecurityPol TenantSecurityTrustedIpRangeTrend TenantSecurityUserActivity TenantSecurityUserPerm TenantUsageTypeMultiplierDef TwoFactorInfo TwoFactorMethodsInfo TwoFactorTempCode WorkForecastDemogRun WorkForecastRun WorkForecastRunShare "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE IN unrowed of 8 found 8"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "ApprovalSubmissionDetailHistory DynamicDataCaptureFeed DynamicDataCaptureHistory DynamicDataCaptureShare LegalEntityFeed LegalEntityHistory RefundLinePaymentHistory ShiftAllocationRequestHistory "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE IN others of 3 found 0"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE QualifiedApiName = TwoFactorInfo => (TwoFactorInfo)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE DurableId = TwoFactorInfo => (TwoFactorInfo)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE DeveloperName = TwoFactorInfo => (TwoFactorInfo)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE QualifiedApiName = LegalEntityFeed => (LegalEntityFeed)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE DurableId = LegalEntityFeed => (LegalEntityFeed)"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE DeveloperName = LegalEntityFeed => ()"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE LIKE LegalEntity% 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "LegalEntity LegalEntityShare "
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE range LegalEntity 2"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "LegalEntity LegalEntityShare "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "WITH SYSTEM_MODE lines of the unrowed 8"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ApprovalSubmissionDetailHistory|Approval Submission Detail History|Approval Submission Detail History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "DynamicDataCaptureFeed|__MISSING LABEL__ PropertyFile - val DynamicDataCapture not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val DynamicDataCapture not found in section StandardFeedLabel|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "DynamicDataCaptureHistory|Form History|Form History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "DynamicDataCaptureShare|Form Share|Form Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "LegalEntityFeed|Legal Entity Feed|Legal Entity Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "LegalEntityHistory|Legal Entity History|Legal Entity History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "RefundLinePaymentHistory|Refund Line Payment History|Refund Line Payment History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "ShiftAllocationRequestHistory|Shift Allocation Request History|Shift Allocation Request History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    }
+  ],
+  "exception": null
+}

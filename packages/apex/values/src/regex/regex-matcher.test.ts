@@ -8,16 +8,14 @@ const found = (pattern: string) => {
 };
 
 describe('Matcher.hitEnd where no recording settles it', () => {
-  it.each([
-    ['\\R', 'hitEnd and requireEnd of \\R'],
-    ['a\\b', 'hitEnd and requireEnd of a pattern with lookaround'],
-  ])('stops with a Gap for %s', (pattern, feature) => {
-    const { matcher } = found(pattern);
-    expect(() => matcher.ends(undefined)).toThrow(feature);
+  it('stops with a Gap for \\R', () => {
+    const { matcher } = found('\\R');
+    expect(() => matcher.ends(undefined)).toThrow('hitEnd and requireEnd of \\R');
   });
 
-  it('finds in such a pattern as long as hitEnd is not asked', () => {
-    expect(found('a\\b').hit).toMatchObject({ index: 0, end: 1 });
+  it('stops with a Gap for \\G after a search that found nothing', () => {
+    const { matcher } = found('\\Gb');
+    expect(() => search(undefined, matcher, 'lookingAt')).toThrow('\\G after a search that found nothing');
   });
 });
 
@@ -41,5 +39,14 @@ describe('a region with transparent, non-anchoring bounds', () => {
 
   it('still sees the text outside the region through a lookahead', () => {
     expect(search(undefined, inRegion('a(?=b)', 'ab', 0, 1), 'find')).toMatchObject({ index: 0, end: 1 });
+  });
+
+  it('keeps what a possessive repeat took up to the end of the region', () => {
+    expect(search(undefined, inRegion('a++(?=b)', 'aaab', 0, 3), 'find')).toMatchObject({ index: 0, end: 3 });
+    expect(search(undefined, inRegion('a++(?=a)', 'aaab', 0, 2), 'find')).toMatchObject({ index: 0, end: 2 });
+  });
+
+  it('forgets a group of an attempt it gave up', () => {
+    expect(search(undefined, inRegion('(?:(a)b|ac)(?=d)', 'acd', 0, 2), 'find')).toMatchObject({ end: 2, groups: ['ac', undefined] });
   });
 });

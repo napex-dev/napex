@@ -18,9 +18,12 @@ const CASED = [
   ['Lowercase', 'Uppercase'],
 ];
 
+export const BEGIN = '(?<![\\s\\S])';
 export const END = '(?![\\s\\S])';
-export const AT_END = `(?=(?:\\r\\n|[${TERMINATORS}])?${END})`;
+export const LAST_MATCH = '(?:(?:))';
+export const AT_END = `(?=(?:\\r\\n|(?<!\\r)\\n|[\\r\\u0085\\u2028\\u2029])?${END})`;
 export const LINE_END = `(?=(?<!\\r)\\n|[\\r\\u0085\\u2028\\u2029]|${END})`;
+export const LINE_START = `(?!${END})(?:${BEGIN}|(?<=[\\n\\u0085\\u2028\\u2029])|(?<=\\r)(?!\\n))`;
 export const TERMINATOR_SET = new RegExp(`^[${TERMINATORS}]$`);
 
 export function translate(loc: SourceLoc | undefined, pattern: string): Translated {
@@ -44,7 +47,7 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
   let hasLook = false;
   let usesDollar = false;
   let looseCaptures = false;
-  let unpinnedEnds = false;
+  let usesLastMatch = false;
   let helpers = 0;
   const names: string[] = [];
   const root: Scope = { s: false, m: false, x: false, i: false, u: false, closer: '', start: 0, capStart: 0, risky: false };
@@ -110,12 +113,13 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
       case 'b': case 'B':
         if (inClass) throw gap(loc, pattern, `\\${c} in a class`);
         hasLook = true;
-        unpinnedEnds = true;
         return `\\${c}`;
+      case 'G':
+        usesLastMatch = true;
+        return LAST_MATCH;
       case 'A': case 'z': case 'Z':
         hasAnchors = true;
-        if (c !== 'z') unpinnedEnds = true;
-        return c === 'A' ? '(?<![\\s\\S])' : c === 'z' ? END : AT_END;
+        return c === 'A' ? BEGIN : c === 'z' ? END : AT_END;
       case 'e': return [0x1b];
       case 'a': return [7];
       case 'c': {
@@ -337,7 +341,6 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
             pushScope(`(?<${kind[2]}>`, ')');
           } else {
             hasLook = true;
-            unpinnedEnds = true;
             pushScope(`(?${k}`, ')');
           }
           i += kind[0].length;
@@ -375,9 +378,8 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
         break;
       case '^':
         hasAnchors = true;
-        unpinnedEnds = true;
         atomStart = out.length;
-        out += scope.m ? `(?!${END})(?:(?<![\\s\\S])|(?<=[\\n\\u0085\\u2028\\u2029])|(?<=\\r)(?!\\n))` : '^';
+        out += scope.m ? LINE_START : '^';
         i++;
         break;
       case '$':
@@ -438,5 +440,5 @@ function run(loc: SourceLoc | undefined, pattern: string, sets: boolean): Transl
   }
   if (looseCaptures && /\\[1-9]|\\k</.test(pattern)) throw gap(loc, pattern, 'a backreference beside a repeated group with an optional or alternative capture');
   if (mayReferUnset(out)) throw gap(loc, pattern, 'a backreference to a group that may have captured nothing');
-  return { pattern, source: out, flags, groups: names.length, names, anyCase, splitsPairs, asciiRefs, unicodeRefs, hasAnchors, hasLook, usesDollar, looseCaptures, unpinnedEnds };
+  return { pattern, source: out, flags, groups: names.length, names, anyCase, splitsPairs, asciiRefs, unicodeRefs, hasAnchors, hasLook, usesDollar, looseCaptures, usesLastMatch };
 }

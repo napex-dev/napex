@@ -1,12 +1,14 @@
-// The objects EntityDefinition has a row for, and what the row says of each (cases soql/550, 552, 558). A fact no recording gives is a Gap.
+// The objects EntityDefinition has a row for, and what the row says of each (cases soql/550, 552, 558, 591-604, namespaced/010-011). A fact no recording gives is a Gap.
 
 import { NotImplementedError, boolean, string, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import { entityId, entityName, externalModelOf, hasShareTable, isShareableCustom } from '../../records/index.ts';
+import { FLAGS, LABELS_THE_SCHEMA_LACKS, ONLY_BY_NAME, ONLY_IN_SYSTEM_MODE, STANDARD_ENTITIES, type StandardEntity } from './standard-entities.ts';
 
 export interface Entity {
   name: string;
-  object: SObjectDescribe;
+  object: Pick<SObjectDescribe, 'name'> & Partial<SObjectDescribe>;
+  standard?: StandardEntity;
   derived?: Derived;
   unsettled?: string;
 }
@@ -17,37 +19,46 @@ const DERIVED_NAME = /^(.+)__(Share|History|ChangeEvent|Feed)$/i;
 const DERIVED: readonly Derived[] = ['Share', 'History', 'ChangeEvent', 'Feed'];
 const DERIVED_LABEL: Record<Derived, string> = { Share: 'Share', History: 'History', ChangeEvent: 'Change Event', Feed: 'Feed' };
 
-const STANDARD_MODELS = new Map(Object.entries({
-  'ReadWrite|Private': 'Account AccountChangeEvent AccountHistory Asset Contact Contract Opportunity Order',
-  'ReadWrite|ReadWrite': 'AccountShare ActivityHistory ApexClass EmailMessage EntityDefinition Group Name OpportunityLineItem OrderItem Organization Product2 Profile RecordType Solution',
-  'ReadWriteTransfer|Private': 'Case Lead',
-  'Private|Private': 'ContentDocument ContentVersion Event Task',
-  'FullAccess|Private': 'Campaign',
-  'Read|Private': 'User',
-  'ReadSelect|ReadSelect': 'Pricebook2',
-  'ControlledByParent|ControlledByParent': 'AccountContactRole',
-  'ControlledByCampaign|ControlledByCampaign': 'CampaignMember',
-}).flatMap(([models, names]) => names.split(' ').map((name) => [name, models.split('|') as [string, string]] as const)));
+const OF_OTHER_ORGS = new Set(['AccountBrand']);
+
+const STANDARD_NAMES = new Map([...STANDARD_ENTITIES.keys()].map((name) => [name.toLowerCase(), name]));
 
 export const entityGap = (at: Asking, what: string): NotImplementedError => new NotImplementedError(`a query of EntityDefinition ${what}`, at.loc);
 
 const isCustom = (name: string): boolean => name.includes('__');
 
-function derivedOf(object: SObjectDescribe, derived: Derived, exists: boolean): Entity | undefined {
+const scanned = new WeakSet<Asking['run']>();
+
+function derivedOf(at: Asking, object: SObjectDescribe, derived: Derived, exists: boolean): Entity | undefined {
   const entity: Entity = { name: `${object.name.slice(0, -'__c'.length)}__${derived}`, object, derived };
   if (exists || derived === 'ChangeEvent') return entity;
-  if (derived === 'Feed') return object.feedEnabled ? { ...entity, unsettled: 'whose Feed object the schema lacks' } : undefined;
-  if (derived === 'Share' && isShareableCustom(object) && !object.sharingModel && !hasShareTable(object)) return { ...entity, unsettled: 'whose object file states no sharingModel' };
-  return undefined;
+  if (derived === 'Feed') return object.feedEnabled ? entity : undefined;
+  if (derived === 'History' && !scanned.has(at.run)) return { ...entity, unsettled: `made for ${object.name}, which tracks no history, before a query by something else than names` };
+  if (derived !== 'Share' || !isShareableCustom(object)) return undefined;
+  if (hasShareTable(object)) return entity;
+  return object.sharingModel ? undefined : { ...entity, unsettled: `made for ${object.name}, whose object file states no sharingModel` };
 }
 
 function objectNamed(at: Asking, name: string): SObjectDescribe | undefined {
   const object = at.sobject(name);
-  if (object?.ownNamespace && isCustom(name)) throw entityGap(at, 'in a project with a namespace of its own');
-  return object?.name.toLowerCase() === name.toLowerCase() ? object : undefined;
+  if (!object) return undefined;
+  const spellings = [object.name.toLowerCase()];
+  if (object.ownNamespace && /__c$/i.test(object.name)) spellings.push(object.name.slice(`${object.ownNamespace}__`.length).toLowerCase());
+  return spellings.includes(name.toLowerCase()) ? object : undefined;
+}
+
+function standardNamed(at: Asking, written: string): Entity | undefined {
+  const object = objectNamed(at, written);
+  const name = STANDARD_NAMES.get(written.toLowerCase()) ?? object?.name;
+  if (!name) return undefined;
+  const entity: Entity = { name, object: object ?? { name }, standard: STANDARD_ENTITIES.get(name) };
+  if (OF_OTHER_ORGS.has(name)) return { ...entity, unsettled: 'an object of orgs with a feature no recording has' };
+  if (!ONLY_IN_SYSTEM_MODE.has(name) || at.access.inSystemMode()) return entity;
+  return at.access.securityEnforced() ? { ...entity, unsettled: 'WITH SECURITY_ENFORCED' } : undefined;
 }
 
 export function entityNamed(at: Asking, name: string): Entity | undefined {
+  if (!isCustom(name) && !isCustom(at.sobject(name)?.name ?? '')) return standardNamed(at, name);
   const parts = DERIVED_NAME.exec(name);
   if (!parts) {
     const object = objectNamed(at, name);
@@ -55,9 +66,7 @@ export function entityNamed(at: Asking, name: string): Entity | undefined {
   }
   const parent = objectNamed(at, `${parts[1]}__c`);
   const derived = DERIVED.find((kind) => kind.toLowerCase() === parts[2]!.toLowerCase())!;
-  const entity = parent ? derivedOf(parent, derived, false) : undefined;
-  if (entity || !parent) return entity;
-  return at.sobject(name) ? derivedOf(parent, derived, true) : undefined;
+  return parent && derivedOf(at, parent, derived, !!at.sobject(name));
 }
 
 export function entityWithId(at: Asking, id: string): Entity | undefined {
@@ -68,8 +77,11 @@ export function entityWithId(at: Asking, id: string): Entity | undefined {
   return entityNamed(at, derived ? `${name.slice(0, -'__c'.length)}__${derived}` : name);
 }
 
+const missingFromScans = (name: string): boolean => ONLY_BY_NAME.has(name) || OF_OTHER_ORGS.has(name);
+
 export function allEntities(at: Asking): Entity[] {
-  const names = at.run.host.sobjectNames();
+  scanned.add(at.run);
+  const names = [...STANDARD_ENTITIES.keys(), ...at.run.host.sobjectNames()].filter((name) => !missingFromScans(name));
   const made = names.filter((name) => /__c$/i.test(name)).flatMap((name) => DERIVED.map((derived) => `${name.slice(0, -'__c'.length)}__${derived}`));
   return [...new Map([...names, ...made].map((name) => [name.toLowerCase(), name])).values()].flatMap((name) => entityNamed(at, name) ?? []);
 }
@@ -85,6 +97,7 @@ function nameParts(at: Asking, { name, derived }: Entity): { developerName: stri
 
 function developerNamesOf(at: Asking, entity: Entity): string[] {
   const { developerName, namespace } = nameParts(at, entity);
+  if (entity.derived && namespace && namespace === entity.object.ownNamespace) return [developerName.slice(`${namespace}__`.length)];
   return entity.derived && namespace ? [developerName, developerName.slice(`${namespace}__`.length)] : [developerName];
 }
 
@@ -95,12 +108,13 @@ function developerNameOf(at: Asking, entity: Entity): string {
 }
 
 function labelOf(at: Asking, { name, object, derived }: Entity, plural = false): string {
-  const label = plural && !derived ? object.labelPlural : object.label;
+  const [lacked, lackedPlural] = LABELS_THE_SCHEMA_LACKS[name] ?? [];
+  const label = (plural && !derived ? (object.labelPlural ?? lackedPlural) : (object.label ?? lacked))?.trim();
   if (label === undefined) throw entityGap(at, `for the label of ${name}, which the schema lacks`);
   return derived ? `${DERIVED_LABEL[derived]}: ${label}` : label;
 }
 
-function modelsOf(at: Asking, { name, object }: Entity): readonly [internal: string, external: string] {
+function modelsOf(at: Asking, { name, object, standard }: Entity): readonly [internal: string, external: string] {
   const unrecorded = () => entityGap(at, `for the sharing model of ${name}`);
   if (/__(mdt|e)$/i.test(object.name)) return ['ReadWrite', 'Private'];
   if (object.customSetting) return ['ReadWrite', 'ReadWrite'];
@@ -108,19 +122,48 @@ function modelsOf(at: Asking, { name, object }: Entity): readonly [internal: str
     if (!object.sharingModel || !/__c$/i.test(object.name)) throw unrecorded();
     return [object.sharingModel, externalModelOf(object)];
   }
-  const standard = STANDARD_MODELS.get(name);
-  if (!standard || (object.sharingModel && object.sharingModel !== standard[0] && !object.externalSharingModel)) throw unrecorded();
-  return [object.sharingModel ?? standard[0], object.externalSharingModel ?? standard[1]];
+  const models = standard?.models;
+  if (!models || (object.sharingModel && object.sharingModel !== models[0] && !object.externalSharingModel)) throw unrecorded();
+  return [object.sharingModel ?? models[0], object.externalSharingModel ?? models[1]];
 }
 
-const PREFIXES_THE_SCHEMA_LACKS = new Map([['ActivityHistory', null], ['Name', null], ['AccountChangeEvent', '1CE'], ['AccountHistory', '017']]);
+const DERIVED_PREFIX: Record<Derived, string> = { Share: '02c', History: '017', Feed: '0D5', ChangeEvent: '1CE' };
 
-function keyPrefixOf(at: Asking, { name, object, derived }: Entity): string | null {
-  const prefix = derived ? at.sobject(name)?.keyPrefix : object.keyPrefix;
-  if (prefix) return prefix;
-  const recorded = PREFIXES_THE_SCHEMA_LACKS.get(name);
-  if (recorded === undefined) throw entityGap(at, `for the KeyPrefix of ${name}, which the schema lacks`);
-  return recorded;
+const givenKeyPrefix = ({ object, derived, standard }: Entity): string | null | undefined => (standard ? standard.keyPrefix : derived ? DERIVED_PREFIX[derived] : object.keyPrefix);
+
+function keyPrefixOf(at: Asking, entity: Entity): string | null {
+  const prefix = givenKeyPrefix(entity);
+  if (prefix === undefined) throw entityGap(at, `for the KeyPrefix of ${entity.name}, which the schema lacks`);
+  return prefix;
+}
+
+export const hasUnknownKeyPrefix = (entity: Entity): boolean => givenKeyPrefix(entity) === undefined;
+
+export const startOfKeyPrefix = ({ name }: Entity): string | undefined => ({ c: 'a', e: 'e', mdt: 'm' })[name.slice(name.lastIndexOf('__') + 2).toLowerCase()];
+
+const DERIVED_FLAGS: Record<Derived, string> = { ChangeEvent: '0110000111', Share: '0001010111', History: '0001010101', Feed: '0001010001' };
+
+function flagsOf(at: Asking, { name, object, derived, standard }: Entity): string {
+  if (standard) return standard.flags;
+  if (derived) return DERIVED_FLAGS[derived];
+  if (object.customSetting) return '1001110111';
+  if (/__mdt$/i.test(name)) return '1001010110';
+  if (/__e$/i.test(name)) return '1110000100';
+  if (!/__c$/i.test(name)) throw entityGap(at, `for the flags of ${name}`);
+  return `1111${object.searchable ? 1 : 0}1${object.feedEnabled ? 1 : 0}111`;
+}
+
+const flagFact = (place: number) => (at: Asking, entity: Entity): Value => boolean(flagsOf(at, entity)[place] === '1');
+
+function feedEnabledOf(at: Asking, entity: Entity): Value {
+  const filed = entity.standard && entity.object.feedEnabled;
+  return filed === undefined ? flagFact(FLAGS.indexOf('isfeedenabled'))(at, entity) : boolean(filed);
+}
+
+function publisherOf(at: Asking, entity: Entity): string {
+  if (entity.standard || entity.derived) return 'System';
+  if (!isCustom(entity.name)) throw entityGap(at, `for the PublisherId of ${entity.name}`);
+  return nameParts(at, entity).namespace ?? '<local>';
 }
 
 function deploymentStatusOf(at: Asking, { name, object, derived }: Entity): string | null {
@@ -150,6 +193,9 @@ const FACTS: Record<string, (at: Asking, entity: Entity) => Value> = {
   internalsharingmodel: (at, entity) => string(modelsOf(at, entity)[0]),
   externalsharingmodel: (at, entity) => string(modelsOf(at, entity)[1]),
   deploymentstatus: (at, entity) => text(deploymentStatusOf(at, entity)),
+  ...Object.fromEntries(FLAGS.map((flag, place) => [flag, flagFact(place)])),
+  isfeedenabled: feedEnabledOf,
+  publisherid: (at, entity) => string(publisherOf(at, entity)),
   iscustomsetting: (_, { object, derived }) => boolean(!derived && !!object.customSetting),
 };
 

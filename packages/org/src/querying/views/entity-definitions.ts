@@ -1,11 +1,12 @@
 // A query of EntityDefinition: a row per object, which the org finds, compares and orders by rules of its own (the soql cases named entitydefinition). A shape no recording shows is a Gap.
 
-import { ApexException, conjunction, findField, integer, string, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, conjunction, findField, integer, string, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
-import { ENTITY_QUERY_MORE, type StoredRecord } from '../../records/index.ts';
+import { ENTITY_QUERY_MORE, QUERY_BATCH_ROWS, type StoredRecord } from '../../records/index.ts';
 import { compare, sortedBy } from '../ordering/order.ts';
 import { like } from '../soql/like.ts';
-import { allEntities, entityFact, entityGap, entityNamed, entityWithId, possibleFacts, type Entity } from './entity-facts.ts';
+import { allEntities, entityFact, entityGap, entityNamed, entityWithId, hasUnknownKeyPrefix, possibleFacts, startOfKeyPrefix, type Entity } from './entity-facts.ts';
+import { TIED_BY_LABEL } from './standard-entities.ts';
 
 type Compare = Extract<QueryCondition, { kind: 'compare' }>;
 
@@ -14,7 +15,7 @@ const NEVER_EQUAL = new Set(['id', 'internalsharingmodel', 'externalsharingmodel
 const SHARING_MODELS = new Set(['internalsharingmodel', 'externalsharingmodel']);
 const MODELS_IN_ORDER = ['Private', 'ReadSelect', 'ReadWrite', 'ReadWriteTransfer', 'FullAccess', 'ControlledByParent'];
 const ORDERED_BY = new Set(['qualifiedapiname', 'durableid', 'developername', 'namespaceprefix', 'label', 'masterlabel', 'plurallabel', 'keyprefix', 'iscustomsetting', 'deploymentstatus', 'internalsharingmodel']);
-const MOST_ROWS_RECORDED = 200;
+const MOST_ROWS_RECORDED = 2000;
 
 const fieldOf = (c: { path: string[] }): string => c.path.join('.').toLowerCase();
 
@@ -56,7 +57,7 @@ const keyPrefixes = new WeakMap<Asking['run'], ReadonlySet<string>>();
 
 function isPrefixOfAnother(at: Asking, prefix: string): boolean {
   let known = keyPrefixes.get(at.run);
-  if (!known) keyPrefixes.set(at.run, (known = new Set(allEntities(at).flatMap(({ object, derived }) => (derived || !object.keyPrefix ? [] : [object.keyPrefix.toLowerCase()])))));
+  if (!known) keyPrefixes.set(at.run, (known = new Set(allEntities(at).flatMap(({ object, derived, standard }) => ((standard ? standard.keyPrefix : derived ? undefined : object.keyPrefix)?.toLowerCase() ?? [])))));
   return prefix.length !== 3 || known.has(prefix.toLowerCase());
 }
 
@@ -83,13 +84,24 @@ function passes(at: Asking, fact: Value, c: Compare): boolean {
   return c.op === '<' ? n < 0 : c.op === '>' ? n > 0 : c.op === '<=' ? n <= 0 : n >= 0;
 }
 
+function cannotStart(entity: Entity, v: Value): boolean {
+  const start = startOfKeyPrefix(entity);
+  return start !== undefined && v?.t === 'String' && /^[a-z0-9]/i.test(v.v) && v.v[0]!.toLowerCase() !== start;
+}
+
+function missesKeyPrefix(at: Asking, entity: Entity, c: Compare): boolean {
+  if (!hasUnknownKeyPrefix(entity)) return false;
+  const alone = isEquality(c) || isNegated(c);
+  return (alone || c.op === 'like') && valuesOf(c).every((v) => cannotStart(entity, v) || (alone && v?.t === 'String' && isPrefixOfAnother(at, v.v)));
+}
+
 function meets(at: Asking, entity: Entity, c: QueryCondition): boolean {
   if (c.kind === 'not') return !meets(at, entity, c.item);
   if (c.kind !== 'compare') throw entityGap(at, 'with an AND or OR inside another condition');
   const field = fieldOf(c);
   const values = valuesOf(c);
   if (NEVER_EQUAL.has(field) && values.every((v) => v !== null) && (isEquality(c) || isNegated(c))) return isNegated(c);
-  if (field === 'keyprefix' && (entity.derived || !entity.object.keyPrefix) && (isEquality(c) || isNegated(c)) && values.every((v) => v?.t === 'String' && isPrefixOfAnother(at, v.v))) return isNegated(c);
+  if (field === 'keyprefix' && missesKeyPrefix(at, entity, c)) return isNegated(c);
   const facts = possibleFacts(at, entity, field);
   if (field === 'durableid' && !isOne(facts[0]!, values) && isOne(string(entity.name), values)) throw entityGap(at, 'with the name of a custom object as DurableId beside another name');
   const passed = new Set(facts.map((fact) => passes(at, fact, c)));
@@ -123,7 +135,7 @@ function foundBy(at: Asking, conditions: QueryCondition[]): Found {
   });
   const entities = (naming ? namedBy(at, naming) : allEntities(at)).filter((entity) => tests.every((test) => test(entity)));
   const unsettled = entities.find((entity) => entity.unsettled);
-  if (unsettled) throw entityGap(at, `that finds ${unsettled.name}, made for ${unsettled.object.name}, ${unsettled.unsettled}`);
+  if (unsettled) throw entityGap(at, `that finds ${unsettled.name}, ${unsettled.unsettled}`);
   return { entities, named: !!naming };
 }
 
@@ -148,16 +160,24 @@ function sortKeys(at: Asking, q: Query, fields: string[]): Query['orderBy'] {
   });
 }
 
-function inOrder(at: Asking, orderBy: Query['orderBy'], conditions: QueryCondition[], { entities, named }: Found): Entity[] {
+function unordered(at: Asking, rows: number): NotImplementedError {
+  const gap = entityGap(at, 'that finds several objects by something else than their names, with no ORDER BY of a selected field');
+  if (rows > QUERY_BATCH_ROWS) gap.inQueryLoop = new ApexException('System.QueryException', ENTITY_QUERY_MORE);
+  return gap;
+}
+
+function inOrder(at: Asking, { orderBy, limit = Infinity }: Pick<Query, 'orderBy' | 'limit'>, conditions: QueryCondition[], { entities, named }: Found): Entity[] {
   if (entities.length < 2) return entities;
   if (!orderBy.length) {
-    if (!named) throw entityGap(at, 'that finds several objects by something else than their names, with no ORDER BY of a selected field');
+    if (!named) throw unordered(at, Math.min(entities.length, limit));
     if (conditions.flatMap(comparesOf).some((c) => SHARING_MODELS.has(fieldOf(c)))) throw entityGap(at, 'that finds several objects with a filter on a sharing model and no ORDER BY');
     return entities;
   }
-  const keyed = entities.map((entity) => ({ entity, keys: orderBy.map((o) => orderKey(at, entity, fieldOf(o))) }));
+  const placed = [...entities].sort((a, b) => TIED_BY_LABEL.indexOf(a.name) - TIED_BY_LABEL.indexOf(b.name));
+  const keyed = placed.map((entity) => ({ entity, keys: orderBy.map((o) => orderKey(at, entity, fieldOf(o))) }));
   const sorted = sortedBy(keyed, orderBy, ({ keys }, o) => keys[orderBy.indexOf(o)]!);
-  if (sorted.some(({ keys }, i) => i > 0 && keys.every((key, k) => sameKey(key, sorted[i - 1]!.keys[k]!)))) throw entityGap(at, 'with an ORDER BY that leaves objects tied');
+  const tiedAt = (i: number): boolean => i > 0 && sorted[i]!.keys.every((key, k) => sameKey(key, sorted[i - 1]!.keys[k]!));
+  if (sorted.some(({ entity }, i) => tiedAt(i) && !(orderBy.every((o) => fieldOf(o) === 'label') && [entity, sorted[i - 1]!.entity].every(({ name }) => TIED_BY_LABEL.includes(name))))) throw entityGap(at, 'with an ORDER BY that leaves objects tied');
   return sorted.map(({ entity }) => entity);
 }
 
@@ -169,14 +189,10 @@ function selectedFields(at: Asking, q: Query): string[] {
   });
 }
 
-function refuseShape(at: Asking, q: Query, conditions: QueryCondition[], counting: boolean): void {
+function refuseShape(at: Asking, q: Query): void {
   if (q.forUpdate) throw new ApexException('System.QueryException', 'SObject type does not allow locking rows');
-  if (!conditions.length) throw entityGap(at, 'with no WHERE');
   if (q.offset !== undefined) throw entityGap(at, 'with OFFSET');
   if (q.limit === 0) throw entityGap(at, 'with LIMIT 0');
-  if (counting || q.limit !== undefined || !conditions.every(isNegated)) return;
-  if (conditions.length > 1) throw entityGap(at, 'with several conditions, all negated');
-  throw new ApexException('System.QueryException', ENTITY_QUERY_MORE);
 }
 
 export function refuseEntityAggregate(at: Asking, q: Query): void {
@@ -186,10 +202,10 @@ export function refuseEntityAggregate(at: Asking, q: Query): void {
 export function entityRows(at: Asking, d: SObjectDescribe, q: Query): StoredRecord[] {
   const conditions = conditionsOf(at, q.where);
   const counting = q.select.some((s) => s.kind === 'count');
-  refuseShape(at, q, conditions, counting);
+  refuseShape(at, q);
   const fields = selectedFields(at, q);
   const found = foundBy(at, conditions);
-  const entities = counting ? found.entities : inOrder(at, sortKeys(at, q, fields), conditions, found).slice(0, q.limit);
+  const entities = counting ? found.entities : inOrder(at, { ...q, orderBy: sortKeys(at, q, fields) }, conditions, found).slice(0, q.limit);
   if (!counting && entities.length > MOST_ROWS_RECORDED) throw entityGap(at, `that returns more than ${MOST_ROWS_RECORDED} objects`);
   return entities.map((entity) => ({
     id: '',

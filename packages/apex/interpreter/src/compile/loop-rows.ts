@@ -1,7 +1,7 @@
 // Compiling what a for loop goes over: a query written in the loop, Database.query and the child rows of a record come in batches, anything else as one collection (cases soql/501-513).
 
 import type * as A from '@napex/apex-parser';
-import { ApexException, IncompleteChildren, type LoopBatches, type LoopedRows, type Value } from '@napex/apex-model';
+import { ApexException, IncompleteChildren, NotImplementedError, type LoopBatches, type LoopedRows, type Value } from '@napex/apex-model';
 import type { Build, Frame } from '../program/scope.ts';
 import type { Run } from '../run/run.ts';
 import { compileExpr } from './compile.ts';
@@ -35,6 +35,7 @@ export function rowsCode(b: Build, s: A.ForEachStmt): (rt: Run, f: Frame) => Loo
     try {
       rows = code(rt, f);
     } catch (e) {
+      if (from.source === 'query' && e instanceof NotImplementedError && e.inQueryLoop) throw e.inQueryLoop;
       if (from.dynamic && e instanceof ApexException && e.caughtInQueryLoop) throw new ApexException('System.QueryException', e.message, e.loc);
       if (!(e instanceof IncompleteChildren) || e.readAt !== s.iterable.loc || !e.later) throw e;
       return inBatches(rt, e.atHand, e.later);

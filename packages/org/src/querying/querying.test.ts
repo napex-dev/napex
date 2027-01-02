@@ -2,7 +2,7 @@ import { parseSoql, parseSosl } from '@napex/apex-parser';
 import { sobjectOf, string, type Query, type QueryCondition, type QueryOperand, type SObjectDescribe } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
 import { createOrgRun, runAs } from '../records/index.ts';
-import { find, query, type Querier } from './index.ts';
+import { find, query, queryBatches, type Querier } from './index.ts';
 import { fakeOrgHost } from '../../test/org-host.ts';
 
 const describeOf = (name: string, keyPrefix: string, ...fields: string[]) => ({ name, keyPrefix, fields: ['Id', ...fields].map((n: string) => ({ name: n, type: n === 'Id' ? 'id' : 'string' })) }) as unknown as SObjectDescribe;
@@ -162,7 +162,7 @@ describe('a search', () => {
 });
 
 describe('a query of EntityDefinition', () => {
-  const entity = describeOf('EntityDefinition', '4ie', 'DurableId', 'QualifiedApiName', 'Label', 'IsCustomizable');
+  const entity = describeOf('EntityDefinition', '4ie', 'DurableId', 'QualifiedApiName', 'DeveloperName', 'Label', 'IsCustomizable', 'RecordTypesSupported');
   const open = { ...describeOf('Open__c', 'a05'), label: 'Open', labelPlural: 'Open', sharingModel: 'ReadWrite', externalSharingModel: 'ReadWrite' };
   const names = (where: string, ...held: SObjectDescribe[]) => orgWith([entity, open, ...held]).column(`SELECT QualifiedApiName FROM EntityDefinition${where}`, 'qualifiedapiname');
 
@@ -171,8 +171,8 @@ describe('a query of EntityDefinition', () => {
   });
 
   it.each([
-    ['no WHERE', '', 'with no WHERE'],
-    ['a field no recording explains', " WHERE IsCustomizable = 'true'", 'for the field iscustomizable'],
+    ['no WHERE and no order', '', 'with no ORDER BY'],
+    ['a field no recording explains', " WHERE RecordTypesSupported = 'x'", 'for the field recordtypessupported'],
     ['several objects a pattern finds, in no order', " WHERE QualifiedApiName LIKE 'Open%'", 'with no ORDER BY'],
     ['an escape on a field no recording shows', " WHERE Label LIKE 'O\\_pen'", 'with an escape in LIKE'],
     ['an escape under NOT', " WHERE (NOT QualifiedApiName LIKE 'O\\_pen')", 'with an escape in LIKE'],
@@ -186,7 +186,39 @@ describe('a query of EntityDefinition', () => {
     expect(() => names(" WHERE QualifiedApiName = 'Silent__Share'", silent)).toThrow('whose object file states no sharingModel');
   });
 
-  it('stops at a custom object of a project with a namespace', () => {
-    expect(() => names(" WHERE QualifiedApiName = 'Mine__c'", { ...describeOf('Mine__c', 'a07'), ownNamespace: 'acme' })).toThrow('a namespace of its own');
+  it("finds a derived object of the project's own namespace by a DeveloperName without the prefix", () => {
+    const own = { ...describeOf('acme__Mine__c', 'a07'), ownNamespace: 'acme' };
+    expect(names(" WHERE DeveloperName = 'Mine__ChangeEvent'", own)).toEqual(['acme__Mine__ChangeEvent']);
+    expect(names(" WHERE DeveloperName = 'acme__Mine__ChangeEvent'", own)).toEqual([]);
+  });
+
+  it('stops at the History object of an untracked object, which the org finds by name until it has listed every object', () => {
+    const org = orgWith([entity, open]);
+    const history = () => org.column("SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName = 'Open__History'", 'qualifiedapiname');
+    expect(history).toThrow('which tracks no history');
+    org.column("SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName LIKE 'Nothing%'", 'qualifiedapiname');
+    expect(history()).toEqual([]);
+  });
+
+  it('finds LegalEntityFeed by its name only', () => {
+    expect(names(" WHERE QualifiedApiName = 'LegalEntityFeed'")).toEqual(['LegalEntityFeed']);
+    expect(names(" WHERE QualifiedApiName LIKE 'LegalEntity%' ORDER BY QualifiedApiName")).toEqual(['LegalEntity', 'LegalEntityShare']);
+  });
+
+  it('finds TwoFactorInfo in system mode only', () => {
+    const org = orgWith([entity]);
+    const found = (apiVersion: number) => query(org.run, { ...org.querier, callerApiVersion: () => apiVersion }, { ...parseSoql('SELECT COUNT() FROM EntityDefinition', 'test').query, where: { kind: 'compare', path: ['QualifiedApiName'], op: '=', value: string('TwoFactorInfo') } } as unknown as Query).count;
+    expect([found(50), found(68)]).toEqual([1, 0]);
+  });
+
+  it('refuses a for loop over more than one batch before its first row', () => {
+    const { run, querier } = orgWith([entity]);
+    const looped = (limit: number) => {
+      const asked = parseSoql(`SELECT QualifiedApiName FROM EntityDefinition ORDER BY QualifiedApiName LIMIT ${limit}`, 'test').query as unknown as Query;
+      const q = { ...asked, limit };
+      return queryBatches({ run, querier, query: q, answer: query(run, querier, q) }, false);
+    };
+    expect(looped(200).first).toHaveLength(200);
+    expect(() => looped(201)).toThrow('does not support queryMore()');
   });
 });

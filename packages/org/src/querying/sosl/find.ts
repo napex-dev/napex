@@ -1,5 +1,5 @@
-// SOSL: each RETURNING clause is a query over the Ids a test fixed, with its share of the overall LIMIT; unrecorded shapes outside a test are a gap (cases soql/102, 244, tests/Tst_Sosl, tests/Tst_SoslOverallLimitShapes).
-import { ApexException, NotImplementedError, type SoslSearch, type SourceLoc, type Value } from '@napex/apex-model';
+// SOSL: each RETURNING clause is a query over the Ids a test fixed, with its share of the overall LIMIT; unrecorded shapes outside a test are a gap (cases soql/102, 244, tests/Tst_Sosl, tests/Tst_FixedSearchMadeIds, tests/Tst_SoslOverallLimitShapes).
+import { ApexException, NO_ID, NotImplementedError, uncatchableException, validId18, type SoslSearch, type SourceLoc, type Value } from '@napex/apex-model';
 import { accessView, inMode, type Caller } from '../../access/index.ts';
 import { countSosl, uncountedQuery, type OrgRun } from '../../records/index.ts';
 import { notSupported } from '../soql/errors.ts';
@@ -36,9 +36,11 @@ export function find(run: OrgRun, caller: Caller, search: SoslSearch, { inTest, 
     const denied = level ? undefined : search.returning.find((r) => !readable(r.object));
     if (denied) throw new ApexException('System.SecurityException', `Access to entity '${run.host.sobject(denied.object)!.name}' denied`);
     const limits = limitsOf(run, search, dynamic, loc);
+    if (ids.some((id) => id.length !== 18 && id !== NO_ID)) throw uncatchableException('System.UnexpectedException', 'Search unavailable');
+    const known = ids.filter((id) => validId18(id));
     const groups = search.returning.map((r, i) => {
       if (level === 'user' && !readable(r.object)) throw notSupported(r.object.toLowerCase());
-      const found = () => uncountedQuery(run, () => ask(soqlOf(r, ids.length ? ids : [NO_RECORD], limits[i])));
+      const found = () => uncountedQuery(run, () => ask(soqlOf(r, known.length ? known : [NO_RECORD], limits[i])));
       if (ids.length) return found();
       if (level === 'user') found();
       return undefined;

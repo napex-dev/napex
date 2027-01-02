@@ -4,7 +4,7 @@ import { resultValue } from './database-results.ts';
 import { NotImplementedError, defineNativeClasses, nullPointer, sobjectOf, type NativeContext, type Value } from '@napex/apex-model';
 import { orgRun } from '../apex-host/index.ts';
 import { emptyRecycleBin } from '@napex/org/saving';
-import { spellOutIds } from '@napex/apex-values';
+import { spelledItemsOf } from '@napex/apex-values';
 
 function idsOf(ctx: NativeContext, v: Value | undefined): string[] {
   if (v === null || v === undefined) throw nullPointer();
@@ -12,8 +12,7 @@ function idsOf(ctx: NativeContext, v: Value | undefined): string[] {
   if (v.t !== 'Ref') throw new NotImplementedError(`Database.emptyRecycleBin of a ${v.t}`, ctx.loc);
   const own = sobjectOf(v.v);
   if (own) return [idOfRecord(ctx, own.fields.get('id')?.value)];
-  spellOutIds(v);
-  const items = ctx.items(v);
+  const items = spelledItemsOf(v);
   if (!items) throw new NotImplementedError(`Database.emptyRecycleBin of a ${v.v.type.name}`, ctx.loc);
   return items.map((item) => {
     if (item === null) throw nullPointer();

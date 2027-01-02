@@ -249,7 +249,7 @@ function typedValue(ctx: NativeContext, n: Node, type: ApexType, strict: boolean
       const keyOfType = (k: string, lead: NonNullable<Node['lead']>): Value =>
         keyType === 'string' ? string(k) : keyType === 'id' ? readIdKey(k, lead) : readWholeText(k, keyType === 'integer' ? 32 : 64, lead);
       const out = ctx.construct(type, []);
-      for (const [k, v] of [...n.entries]) ctx.call(out, 'put', [keyOfType(k, v.lead!), member(ctx, v, type.args[1] ?? OBJECT, strict)]);
+      for (const [k, v] of n.entries) ctx.call(out, 'put', [keyOfType(k, v.lead!), member(ctx, v, type.args[1] ?? OBJECT, strict)]);
       return out;
     }
   }

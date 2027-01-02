@@ -23,15 +23,15 @@ import type { Node } from '@napex/apex-values';
 export type { ReadValue };
 type Obj = Extract<Node, { k: 'obj' }>;
 
-const TYPED: RowPlace = { tree: false, polymorphic: false, refusedAs: 'field' };
-const TREE: RowPlace = { ...TYPED, tree: true };
+const TYPED: RowPlace = { throughTree: false, polymorphic: false, below: 'no parent' };
+const AS_SOBJECT: RowPlace = { ...TYPED, throughTree: true };
 
-function parentPlace({ tree, polymorphic: within, refusedAs }: RowPlace, polymorphic: boolean): RowPlace {
-  if (polymorphic) return { tree: true, polymorphic, ...(!tree && refusedAs === 'field' && { refusedAs: 'nothing' as const }) };
-  return { tree, polymorphic, ...(!within && refusedAs && { refusedAs: 'unknown' as const }) };
+function parentPlace({ throughTree, below }: RowPlace, polymorphic: boolean): RowPlace {
+  if (polymorphic) return { throughTree: true, polymorphic, below: throughTree ? 'a polymorphic parent in a tree' : 'a polymorphic parent' };
+  return { throughTree, polymorphic, below: below === 'no parent' ? 'a parent' : below };
 }
 
-const childPlace = ({ tree, refusedAs }: RowPlace): RowPlace => ({ tree, polymorphic: false, ...(refusedAs === 'field' && { refusedAs }) });
+const childPlace = (row: RowPlace): RowPlace => ({ ...row, polymorphic: false });
 
 const rowFailed = () => jsonError("Json Deserialization failed on token 'null' and has left off in the middle of parsing a row. Will go to end of row to begin parsing the next row");
 const unknownParent = () => jsonError('Cannot deserialize instance of <unknown> from null value null or request may be missing a required field');
@@ -99,7 +99,7 @@ export function deserializeNamedSObject(ctx: NativeContext, n: Node, strict: boo
   if (n.k !== 'obj') throw rowFailed();
   const named = typeNamed(n);
   if (!named || !ctx.sobject(named)) throw jsonError('Nested object for polymorphic foreign key must have an attributes field before any other fields.');
-  return deserializeSObject(ctx, n, named, strict, read, TREE);
+  return deserializeSObject(ctx, n, named, strict, read, AS_SOBJECT);
 }
 
 function typeNamed(n: Obj): string | undefined {

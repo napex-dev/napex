@@ -1,5 +1,5 @@
 // The System class and its neighbours: System.debug and the like, Assert, LoggingLevel, Comparable, AccessLevel.
-import { ApexException, NotImplementedError, defineNativeClasses, denotedType, double, enumConstant, formatType, idFromText, idValue, idsBesideTexts, integer, isId, isIdText, nullArgumentAt, nullPointer, boolean, readAsIds, runtimeTypeName, sameBoxed, string, type ApexObject, type NativeContext, type NativeMethod, uncatchableException, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, defineNativeClasses, denotedType, double, enumConstant, formatType, idFromText, idValue, idsBesideTexts, integer, isId, isIdText, nullArgumentAt, nullPointer, boolean, readAsIds, runtimeTypeName, sameBoxed, string, type ApexObject, type NativeContext, type NativeMethod, systemError, type Value } from '@napex/apex-model';
 
 const LOGGING_LEVELS = ['NONE', 'INTERNAL', 'FINEST', 'FINER', 'FINE', 'DEBUG', 'INFO', 'WARN', 'ERROR'];
 const LOGGED_LEVELS = ['DEBUG', 'INFO', 'WARN', 'ERROR'];
@@ -67,7 +67,7 @@ function messageParameter(message: Value | undefined): void {
 }
 
 function messageOfTypeCheck(message: Value | undefined): void {
-  if (message === null) throw uncatchableException('System.UnexpectedException', 'Salesforce System Error: 0-0 (0) (0)');
+  if (message === null) throw systemError();
 }
 
 function assertEquals(ctx: NativeContext, args: Value[], message: Value | undefined, failed: (expected: string, actual: string) => void): void {

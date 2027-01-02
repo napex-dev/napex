@@ -26,7 +26,7 @@ export function runQueued(host: JobHost): void {
   for (let job = nextJob(host.run); job; job = nextJob(host.run)) {
     if (job.link > LONGEST_RECORDED_CHAIN) throw new NotImplementedError(`more than ${LONGEST_RECORDED_CHAIN} jobs that each queue the next in a test`, job.loc);
     const { running: outer, link } = state;
-    commitWork(host.run);
+    if (!job.aborted?.(host.run)) commitWork(host.run);
     state.running = job.kind;
     state.link = job.link;
     try {
@@ -76,6 +76,7 @@ export function failAtStopTest(host: JobHost, refused: string, waiting: (run: Or
   enqueue(host, {
     kind: 'scheduled',
     name: 'job',
+    aborted: (run) => !waiting(run),
     run: (at) => {
       if (!waiting(at.run)) return;
       if (!at.run.jobs.stopped) throw new NotImplementedError('a scheduled job that cannot be serialized in a test without Test.stopTest', at.loc);

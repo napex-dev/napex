@@ -19,7 +19,7 @@ import {
   type SObjectState,
   type Value, refusePartialChildren
 } from '@napex/apex-model';
-import { jsonError, parse, spellOutIds, NULL, type Node } from '@napex/apex-values';
+import { jsonError, parse, spelledItemsOf, NULL, type Node } from '@napex/apex-values';
 import { typed, typeOf, untyped } from './json-typed.ts';
 
 const API_VERSION = LATEST_API_VERSION.toFixed(1);
@@ -114,8 +114,7 @@ function objectNode(walk: Walk, v: Value & { t: 'Ref' }, root: boolean): Node {
   if (constant !== undefined) return str(constant);
   if (isA(v, 'List') || isA(v, 'Set')) {
     const type = v.v.type.name === 'List' ? 'java.util.ArrayList' : 'java.util.LinkedHashSet';
-    spellOutIds(v);
-    const items = collect(walk, ctx.items(v)!, (x, i) => {
+    const items = collect(walk, spelledItemsOf(v)!, (x, i) => {
       if (root) walk.step = `${type}[${i}]`;
       return valueNode(walk, x, held);
     });

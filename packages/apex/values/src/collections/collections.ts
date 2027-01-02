@@ -148,6 +148,11 @@ export function spellOutIds(v: Value): void {
   } else if (isA(v, 'Set')) setState(v).store.visit((e) => void (e.key = spelledOut(e.key)));
 }
 
+export function spelledItemsOf(v: Value): readonly Value[] | undefined {
+  spellOutIds(v);
+  return itemsOf(v);
+}
+
 const typeArg = (self: Value, i: number): ApexType => (self?.t === 'Ref' ? self.v.type.args[i] : undefined) ?? OBJECT;
 
 function elements(v: Value): Value[] {

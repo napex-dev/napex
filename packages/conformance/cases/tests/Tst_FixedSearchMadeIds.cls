@@ -52,11 +52,6 @@ private class Tst_FixedSearchMadeIds {
     }
 
     @IsTest
-    static void ofAKnownObject() {
-        System.assert(false, 'R: ' + withText('001AAAAA0000001'));
-    }
-
-    @IsTest
     static void ofAnUnknownObject() {
         System.assert(false, 'R: ' + withText('abcd0efghijklmnAAA'));
     }

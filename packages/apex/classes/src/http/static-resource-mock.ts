@@ -1,4 +1,4 @@
-// StaticResourceCalloutMock and MultiStaticResourceCalloutMock: a mock that answers each callout with one response object, its body a static resource (cases tests/Tst_StaticResourceMock, http/012).
+// StaticResourceCalloutMock and MultiStaticResourceCalloutMock: a mock that answers each callout with one response object, its body a static resource (cases tests/Tst_StaticResourceMock, http/012, 013).
 import { identityMethods } from '@napex/apex-values';
 import {
   ApexException,
@@ -7,13 +7,14 @@ import {
   nativeState as stateOf,
   nullArgumentAt,
   string,
+  stringIn,
   type NativeClassDef,
   type NativeContext,
   type Value,
 } from '@napex/apex-model';
 import { staticResourceNamed } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
-import type { RequestState, ResponseState } from './http.ts';
+import { changeResponse, okResponse, setResponseHeader, type RequestState } from './http.ts';
 
 interface MockState {
   readonly response: NonNullable<Value>;
@@ -27,9 +28,7 @@ interface MultiState extends MockState {
 
 const single = (self: Value) => stateOf<SingleState>(self);
 const multi = (self: Value) => stateOf<MultiState>(self);
-const responseOf = (self: Value) => stateOf<ResponseState>(stateOf<MockState>(self).response);
-
-const textOf = (value: Value | undefined): string | null => (value?.t === 'String' ? value.v : null);
+const responseOf = (self: Value) => stateOf<MockState>(self).response;
 
 function given<T extends NonNullable<Value>['t']>(args: Value[], i: number, type: T): Extract<Value, { t: T }> {
   const value = args[i] ?? null;
@@ -37,9 +36,6 @@ function given<T extends NonNullable<Value>['t']>(args: Value[], i: number, type
   if (value.t !== type) throw new Error(`expected a ${type} argument, got ${value.t}`);
   return value as Extract<Value, { t: T }>;
 }
-
-const newResponse = (ctx: NativeContext): NonNullable<Value> =>
-  ctx.newObject({ name: 'HttpResponse', args: [] }, { status: 'OK', statusCode: 200, body: '', headers: new Map() } satisfies ResponseState)!;
 
 function atSystemLine<T>(systemLine: number, run: () => T): T {
   try {
@@ -50,8 +46,9 @@ function atSystemLine<T>(systemLine: number, run: () => T): T {
 }
 
 function answer(ctx: NativeContext, self: Value, resource: string | null, systemLine: number): Value {
-  responseOf(self).body = atSystemLine(systemLine, () => staticResourceNamed(orgRun(ctx), resource, 'a callout mock', ctx.loc)).body();
-  return stateOf<MockState>(self).response;
+  const { body } = atSystemLine(systemLine, () => staticResourceNamed(orgRun(ctx), resource, 'a callout mock', ctx.loc));
+  changeResponse(responseOf(self), { body: body() });
+  return responseOf(self);
 }
 
 function endpointOf(request: Value | undefined): string | null {
@@ -60,9 +57,9 @@ function endpointOf(request: Value | undefined): string | null {
 }
 
 const answerSettings: NativeClassDef['instance'] = {
-  setStatusCode: { params: ['Integer'], returns: 'void', impl: (_c, self, a) => void (responseOf(self).statusCode = given(a, 0, 'Integer').v) },
-  setStatus: { params: ['String'], returns: 'void', impl: (_c, self, a) => void (responseOf(self).status = given(a, 0, 'String').v) },
-  setHeader: { params: ['String', 'String'], returns: 'void', impl: (_c, self, a) => void responseOf(self).headers.set(given(a, 0, 'String').v, given(a, 1, 'String').v) },
+  setStatusCode: { params: ['Integer'], returns: 'void', impl: (_c, self, a) => changeResponse(responseOf(self), { statusCode: given(a, 0, 'Integer').v }) },
+  setStatus: { params: ['String'], returns: 'void', impl: (_c, self, a) => changeResponse(responseOf(self), { status: given(a, 0, 'String').v }) },
+  setHeader: { params: ['String', 'String'], returns: 'void', impl: (_c, self, a) => setResponseHeader(responseOf(self), given(a, 0, 'String').v, given(a, 1, 'String').v) },
 };
 
 export const staticResourceMockClasses = defineNativeClasses({
@@ -71,7 +68,7 @@ export const staticResourceMockClasses = defineNativeClasses({
     r.defineClass('StaticResourceCalloutMock', {
       namespace: 'System',
       interfaces: ['HttpCalloutMock'],
-      constructors: [{ params: [], impl: (ctx, self) => void (self.native = { response: newResponse(ctx), resource: null } satisfies SingleState) }],
+      constructors: [{ params: [], impl: (ctx, self) => void (self.native = { response: okResponse(ctx), resource: null } satisfies SingleState) }],
       heapSize: (self, held) => {
         const { response, resource } = self.native as SingleState;
         held(response);
@@ -80,7 +77,7 @@ export const staticResourceMockClasses = defineNativeClasses({
       instance: {
         ...identityMethods,
         ...answerSettings,
-        setStaticResource: { params: ['String'], returns: 'void', impl: (_c, self, [name]) => void (single(self).resource = textOf(name)) },
+        setStaticResource: { params: ['String'], returns: 'void', impl: (_c, self, [name]) => void (single(self).resource = stringIn(name)) },
         respond: { params: ['HttpRequest'], returns: 'HttpResponse', impl: (ctx, self) => answer(ctx, self, single(self).resource, 28) },
         toString: {
           params: [],
@@ -93,7 +90,7 @@ export const staticResourceMockClasses = defineNativeClasses({
     r.defineClass('MultiStaticResourceCalloutMock', {
       namespace: 'System',
       interfaces: ['HttpCalloutMock'],
-      constructors: [{ params: [], impl: (ctx, self) => void (self.native = { response: newResponse(ctx), resources: new Map() } satisfies MultiState) }],
+      constructors: [{ params: [], impl: (ctx, self) => void (self.native = { response: okResponse(ctx), resources: new Map() } satisfies MultiState) }],
       heapSize: (self, held) => {
         const { response, resources } = self.native as MultiState;
         held(response);
@@ -102,7 +99,7 @@ export const staticResourceMockClasses = defineNativeClasses({
       instance: {
         ...identityMethods,
         ...answerSettings,
-        setStaticResource: { params: ['String', 'String'], returns: 'void', impl: (_c, self, [endpoint, name]) => void multi(self).resources.set(textOf(endpoint), textOf(name)) },
+        setStaticResource: { params: ['String', 'String'], returns: 'void', impl: (_c, self, [endpoint, name]) => void multi(self).resources.set(stringIn(endpoint), stringIn(name)) },
         respond: {
           params: ['HttpRequest'],
           returns: 'HttpResponse',

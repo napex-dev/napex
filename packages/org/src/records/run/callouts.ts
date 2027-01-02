@@ -26,14 +26,18 @@ function countWithinLimit(run: OrgRun, loc: SourceLoc): void {
   count(run);
 }
 
+function refuseWhilePending({ callouts }: OrgRun): void {
+  if (callouts.pendingDml) throw new ApexException('System.CalloutException', 'You have uncommitted work pending. Please commit or rollback before calling out');
+  if (callouts.savepoint) throw new ApexException('System.CalloutException', 'All active Savepoints must be released before making callouts.');
+}
+
 export function callOut(run: OrgRun, loc: SourceLoc): void {
-  const { refusal, pendingDml, savepoint } = run.callouts;
+  const { refusal } = run.callouts;
   if (refusal) {
     if (workPending(run)) throw new NotImplementedError('a callout after DML or a savepoint in a job that may not call out', loc);
     throw refusedCallout(refusal);
   }
-  if (pendingDml) throw new ApexException('System.CalloutException', 'You have uncommitted work pending. Please commit or rollback before calling out');
-  if (savepoint) throw new ApexException('System.CalloutException', 'All active Savepoints must be released before making callouts.');
+  refuseWhilePending(run);
   countWithinLimit(run, loc);
 }
 
@@ -43,8 +47,8 @@ export function callOutWithoutRequest(run: OrgRun, loc: SourceLoc): void {
 }
 
 export function callOutToWebService(run: OrgRun, loc: SourceLoc): void {
-  if (workPending(run)) throw new NotImplementedError('a web service callout after DML or a savepoint', loc);
   if (run.callouts.refusal) throw new NotImplementedError('a web service callout in a job that may not call out', loc);
+  refuseWhilePending(run);
   count(run);
 }
 

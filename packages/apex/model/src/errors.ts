@@ -45,6 +45,8 @@ export function uncatchableException(type: string, message: string): ApexExcepti
   return err;
 }
 
+export const systemError = (): ApexException => uncatchableException('System.UnexpectedException', 'Salesforce System Error: 0-0 (0) (0)');
+
 export function notADecimal(double: 'NaN' | 'Infinity' = 'NaN', uncatchable = false): ApexException {
   const err = new ApexException('System.MathException', `Cannot represent Double '${double}' as a Decimal`);
   err.uncatchable = uncatchable;

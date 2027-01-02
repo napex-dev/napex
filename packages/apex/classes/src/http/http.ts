@@ -29,7 +29,7 @@ export interface RequestState {
   compressed: boolean;
   headers: Map<string, string>;
 }
-export interface ResponseState {
+interface ResponseState {
   status: string | null;
   statusCode: number;
   body: string | Uint8Array | null;
@@ -38,6 +38,12 @@ export interface ResponseState {
 
 const req = (self: Value) => stateOf<RequestState>(self);
 const res = (self: Value) => stateOf<ResponseState>(self);
+
+export const okResponse = (ctx: NativeContext): NonNullable<Value> =>
+  ctx.newObject({ name: 'HttpResponse', args: [] }, { status: 'OK', statusCode: 200, body: '', headers: new Map() } satisfies ResponseState)!;
+
+export const changeResponse = (response: Value, change: Partial<Omit<ResponseState, 'headers'>>): void => void Object.assign(res(response), change);
+export const setResponseHeader = (response: Value, name: string, value: string): void => void res(response).headers.set(name, value);
 
 function str(args: Value[], i: number): string {
   const a = args[i];

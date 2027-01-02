@@ -6,7 +6,7 @@ The org blocks a callout after DML or a savepoint, and jobs without Database.All
 
 ## Decision
 
-Callout state (count, pending DML, savepoint, refusal) is opened afresh for each async job, and Test.startTest and stopTest clear the blocks. `@TestSetup` and each job it queues are transactions in a row: starting one commits the one before, and what the last one left pending blocks the test method until Test.startTest. A finalizer belongs to the transaction of its job.
+Callout state (count, pending DML, savepoint, refusal) is opened afresh for each async job, and Test.startTest and stopTest clear the blocks. `@TestSetup` and each job it queues are transactions in a row: starting one commits the one before, and what the last one left pending blocks the test method until Test.startTest. A finalizer belongs to the transaction of its job. Queueing any job but a future leaves work pending, and an aborted job commits nothing. A publish callback runs after Test.stopTest has closed its context, in that of the test method.
 
 ## Consequences
 
@@ -29,4 +29,8 @@ A job's DML does not block the test's callouts after Test.stopTest and the test'
 - `packages/org/src/records/run/org-run.ts`, `pendingDml`: Database.rollback: DML since the savepoint is undone, so only what was pending at the savepoint still is; the savepoint stays active. A refused DML stays pending.
 - `packages/org/src/records/run/limit-context.ts`, `openCallouts`: Gives an async job callout state of its own: the test's DML, savepoints and counts do not reach it (case tests/Tst_AsyncIsolation). What it leaves pending stays so until the next commit.
 - `packages/org/src/records/run/limit-context.ts`, `commitWork`: Nothing is pending after a commit: before each queued job, before each transaction of a batch and at both ends of a test (cases tests/Tst_CalloutSetupSavesThenIdle, Tst_CalloutSetupIdleThenSaves, Tst_CalloutSetupBatchStart, Tst_CalloutSetupBatchFinish).
+- `packages/org/src/jobs/job-host.ts`, `Job.aborted`: Whether the job was aborted before its turn: it then starts no transaction, so what was pending stays pending (cases tests/Tst_CalloutSetupAbort, Tst_CalloutSetupInsertAbort, Tst_CalloutSetupAbortBatch, Tst_CalloutSetupAbortSchedule).
+- `packages/org/src/records/run/callouts.ts`, `markDml`: Also called when a Queueable, batch or scheduled job is queued; a future leaves nothing pending (case tests/Tst_CalloutAfterQueueing).
+- `packages/org/src/records/run/callouts.ts`, `callOutToWebService`: Pending DML and savepoints block it as they block Http.send (cases tests/Tst_CalloutWebServicePending, Tst_CalloutSetupWebService).
+- `packages/org/src/jobs/start-stop.ts`, `stopTest`: Publish callbacks run once the jobs are committed. They share one transaction, so a save in one blocks a callout in the next, and it is committed before the test goes on (case tests/Tst_PublishCallbackCallout).
 - `packages/org/src/jobs/scheduled.ts`, `enqueueScheduled`: A job of an inner class does nothing at Test.stopTest, yet setup's work is committed before it (case tests/Tst_CalloutSetupInsertSchedule).

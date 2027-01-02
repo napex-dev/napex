@@ -106,4 +106,34 @@ private class Tst_PublishCallbackCallout {
         Test.stopTest();
         System.assert(false, 'R: ' + seen + ' then ' + callout());
     }
+
+    static List<String> several = new List<String>();
+
+    class CallsThenSaves implements EventBus.EventPublishSuccessCallback {
+        public void onSuccess(EventBus.SuccessResult result) {
+            several.add(callout() + ' count ' + Limits.getCallouts());
+            insert new Account(Name = 'c');
+            several.add(callout());
+        }
+    }
+
+    @IsTest
+    static void calloutFirst() {
+        Test.setMock(HttpCalloutMock.class, new Ok());
+        Test.startTest();
+        callout();
+        EventBus.publishWithAccessLevel(new Sb_Event2__e(Note__c = 'a'), new Calls(), AccessLevel.SYSTEM_MODE);
+        Test.stopTest();
+        System.assert(false, 'R: ' + seen + ' then ' + Limits.getCallouts());
+    }
+
+    @IsTest
+    static void twoThatSave() {
+        Test.setMock(HttpCalloutMock.class, new Ok());
+        Test.startTest();
+        EventBus.publishWithAccessLevel(new Sb_Event2__e(Note__c = 'a'), new CallsThenSaves(), AccessLevel.SYSTEM_MODE);
+        EventBus.publishWithAccessLevel(new Sb_Event2__e(Note__c = 'a'), new CallsThenSaves(), AccessLevel.SYSTEM_MODE);
+        Test.stopTest();
+        System.assert(false, 'R: ' + several + ' then ' + callout());
+    }
 }

@@ -13,7 +13,7 @@ import { dateLiteral, datetimeLiteral } from './soql-literals.ts';
 import { syntaxMessage } from './soql-syntax.ts';
 import { memberNamed } from '../program/names.ts';
 import { accessOf } from '../calls/members.ts';
-import { spellOutIds } from '@napex/apex-values';
+import { spelledItemsOf } from '@napex/apex-values';
 
 export interface Binds {
   owner: UserClass | undefined;
@@ -142,7 +142,8 @@ function soqlList(rt: Run, v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
   if (c === null && binds.dynamic) throw nullPointer();
   if (c === null) throw new NotImplementedError('IN with a null bind', loc);
   if (c.t !== 'Ref') return [c];
-  spellOutIds(c);
+  const items = spelledItemsOf(c);
+  if (items) return [...items];
   const out: Value[] = [];
   const it = callMethod(rt, c, 'iterator', [], loc)!;
   while ((callMethod(rt, it, 'hasNext', [], loc) as { v: boolean }).v) out.push(callMethod(rt, it, 'next', [], loc));

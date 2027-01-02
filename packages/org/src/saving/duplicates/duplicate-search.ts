@@ -86,6 +86,7 @@ export function storedToCheck(host: SaveHost, ids: readonly Value[], sobjectByKe
   if (distinct.length > BATCH) throw overBatch();
   const records = distinct.map((id): Checked => {
     if (id?.t !== 'String') throw new NotImplementedError('findDuplicatesByIds of a list holding null', host.loc);
+    if (id.v.length !== 18) throw new ApexException('System.HandledException', `Invalid ID:${id.v}`);
     const held = host.run.store.records.get(id.v);
     if (held?.deleted) throw new NotImplementedError('findDuplicatesByIds of a deleted record', host.loc);
     if (held) return { describe: held.describe, fields: held.fields, id: held.id };

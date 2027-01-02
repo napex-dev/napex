@@ -16,11 +16,11 @@ const valueOf = (whole: bigint, bits: Bits): Value => (bits === 32 ? integer(Num
 
 const isWhole = (text: string): boolean => /^[+-]?\d+$/.test(text);
 
-export function holds(whole: bigint, bits: Bits): boolean {
+function holds(whole: bigint, bits: Bits): boolean {
   return whole >= ENDS[bits].min && whole <= ENDS[bits].max;
 }
 
-export function truncatedDouble(text: string, bits: Bits): bigint | undefined {
+function truncatedDouble(text: string, bits: Bits): bigint | undefined {
   const d = Number(text);
   return d < Number(ENDS[bits].min) || d > Number(ENDS[bits].max) ? undefined : wholeOfDouble(d, bits);
 }
@@ -42,8 +42,23 @@ export function readWhole(n: Scalar, bits: Bits): Value {
   return n.k === 'num' ? readNumber(n, bits) : readText(n, bits);
 }
 
+export const typeNameOf = (bits: Bits): string => ENDS[bits].type;
+
+export const trimmed = (text: string): string => text.replace(/^[\0- ]+|[\0- ]+$/g, '');
+
+export function wrappedWhole(text: string, bits: Bits): Value {
+  return valueOf(isWhole(text) ? BigInt.asIntN(bits, BigInt(text)) : wholeOfDouble(Number(text), bits), bits);
+}
+
+export function heldWhole(n: Scalar, bits: Bits): Value | undefined {
+  if (n.k === 'str') return parsed(trimmed(n.v), bits);
+  if (isWhole(n.text)) return parsed(n.text, bits);
+  const whole = truncatedDouble(n.text, bits);
+  return whole === undefined ? undefined : valueOf(whole, bits);
+}
+
 function readText(n: Extract<Node, { k: 'str' }>, bits: Bits): Value {
-  const text = n.v.replace(/^[\0- ]+|[\0- ]+$/g, '');
+  const text = trimmed(n.v);
   if (text === '') return null;
   const value = parsed(text, bits);
   if (value === undefined) throw jsonError(`Value does not match expected type at ${placeBefore(n)}`);
@@ -51,10 +66,9 @@ function readText(n: Extract<Node, { k: 'str' }>, bits: Bits): Value {
 }
 
 function readNumber(n: Extract<Node, { k: 'num' }>, bits: Bits): Value {
-  const exact = isWhole(n.text) ? BigInt(n.text) : undefined;
-  const whole = exact ?? truncatedDouble(n.text, bits);
-  if (whole !== undefined && holds(whole, bits)) return valueOf(whole, bits);
+  const value = heldWhole(n, bits);
+  if (value !== undefined) return value;
   const { type, min, max } = ENDS[bits];
-  const ends = exact !== undefined && holds(exact, 64) ? '' : ` (${min} - ${max})`;
+  const ends = isWhole(n.text) && holds(BigInt(n.text), 64) ? '' : ` (${min} - ${max})`;
   throw jsonError(`Numeric value (${n.text}) out of range of ${type}${ends} at ${placeAfter(n)}`);
 }

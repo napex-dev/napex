@@ -1,4 +1,4 @@
-import { ApexException, Decimal, NotImplementedError, decimal, findField, getField, isCustomMetadata, isPlatformEvent, newSObject, setField, sobjectOf, temporalOf, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { ApexException, Decimal, NotImplementedError, decimal, findField, getField, isCustomMetadata, isPlatformEvent, newSObject, setField, sobjectOf, stringIn, temporalOf, type ApexObject, type SObjectDescribe } from '@napex/apex-model';
 import type { Querier } from '../../querying/index.ts';
 import { padToScale, runningJob, staticResourceNamed, undoPoint } from '../../records/index.ts';
 import type { RowError } from '../order-of-execution/types.ts';
@@ -13,15 +13,11 @@ const CONTENT_TYPES = new Set(['text/csv', 'text/plain', 'application/vnd.ms-exc
 const SET_AFTER_THE_SAVE = new Set(['CreatedDate', 'LastModifiedDate']);
 const NOT_SET = new Set([...SET_AFTER_THE_SAVE, 'SystemModstamp']);
 
-const textOf = (value: Value | undefined): string | null => (value?.t === 'String' ? value.v : null);
-
 function csvOf({ run, loc }: SaveHost, resource: string): string {
   const { contentType: type, body } = staticResourceNamed(run, resource, 'Test.loadData', loc);
   if (type === 'application/json') throw loadError('System.TypeException', `Content type not allowed for Test.loadData(): ${type}`);
   if (!CONTENT_TYPES.has(type)) throw new NotImplementedError(`Test.loadData of a static resource of the content type ${type}`, loc);
-  const bytes = body();
-  if (!bytes.length) throw new NotImplementedError(`Test.loadData of ${resource}, an empty static resource`, loc);
-  const text = Buffer.from(bytes).toString('utf8');
+  const text = Buffer.from(body()).toString('utf8');
   if (text.includes('\ufffd')) throw new NotImplementedError(`Test.loadData of ${resource}, which is not UTF-8`, loc);
   return text;
 }
@@ -90,7 +86,7 @@ export function loadData(host: SaveHost, querier: Querier, object: string | null
   const loaded = isCustomMetadata(d) ? loadCustomMetadata(host, querier, d, records) : loadRecords(host, querier, d, records);
   const id = findField(d, 'Id')!;
   records.forEach((record, i) => {
-    if (record.id !== null) run.loadedIds.set(record.id, textOf(getField(sobjectOf(loaded[i]!)!, id))!);
+    if (record.id !== null) run.loadedIds.set(record.id, stringIn(getField(sobjectOf(loaded[i]!)!, id))!);
   });
   return loaded;
 }

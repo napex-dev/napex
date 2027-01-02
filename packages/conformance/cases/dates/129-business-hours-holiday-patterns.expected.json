@@ -1,0 +1,273 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Forever date 2080-12-25 00:00:00 allday true min null null RecursYearly 2080-12-25 00:00:00 to null every null mask null dom 25 null December"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Forever Nth date 2080-11-28 00:00:00 allday true min null null RecursYearlyNth 2080-11-28 00:00:00 to null every null mask 16 dom null Fourth November"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh MNth First date 2050-01-04 00:00:00 allday true min null null RecursMonthlyNth 2050-01-04 00:00:00 to 2050-12-31 00:00:00 every 1 mask 4 dom null First null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh MNth Fourth date 2052-01-26 00:00:00 allday true min null null RecursMonthlyNth 2052-01-26 00:00:00 to 2052-12-31 00:00:00 every 1 mask 32 dom null Fourth null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh MNth Third date 2051-02-15 00:00:00 allday true min null null RecursMonthlyNth 2051-02-15 00:00:00 to 2051-12-31 00:00:00 every 2 mask 8 dom null Third null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Month Late date 2063-02-10 00:00:00 allday true min null null RecursMonthly 2063-02-10 00:00:00 to 2063-12-31 00:00:00 every 2 mask null dom 10 null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Timed date 2061-01-03 00:00:00 allday false min 600 720 RecursDaily 2061-01-03 10:00:00 to 2061-01-05 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Weekend date 2060-01-03 00:00:00 allday true min null null RecursEveryWeekday 2060-01-03 00:00:00 to 2060-02-29 00:00:00 every null mask 65 dom null null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Wk Earlier date 2057-01-08 00:00:00 allday true min null null RecursWeekly 2057-01-08 00:00:00 to 2057-03-31 00:00:00 every 2 mask 2 dom null null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Wk Sunday date 2058-01-06 00:00:00 allday true min null null RecursWeekly 2058-01-06 00:00:00 to 2058-03-31 00:00:00 every 2 mask 9 dom null null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Wk Three date 2059-01-05 00:00:00 allday true min null null RecursWeekly 2059-01-05 00:00:00 to 2059-03-31 00:00:00 every 3 mask 5 dom null null null"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Year Late date 2065-03-01 00:00:00 allday true min null null RecursYearly 2065-03-01 00:00:00 to 2067-12-31 00:00:00 every null mask null dom 1 null March"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh Year Leap date 2069-02-28 00:00:00 allday true min null null RecursYearly 2069-02-28 00:00:00 to 2072-12-31 00:00:00 every null mask null dom 29 null February"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh YNth First date 2053-03-03 00:00:00 allday true min null null RecursYearlyNth 2053-03-03 00:00:00 to 2056-12-31 00:00:00 every null mask 2 dom null First March"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh YNth Fourth date 2053-05-22 00:00:00 allday true min null null RecursYearlyNth 2053-05-22 00:00:00 to 2056-12-31 00:00:00 every null mask 16 dom null Fourth May"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh YNth Last date 2053-10-26 00:00:00 allday true min null null RecursYearlyNth 2053-10-26 00:00:00 to 2056-12-31 00:00:00 every null mask 1 dom null Last October"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "row Sbh YNth Third date 2054-04-17 00:00:00 allday true min null null RecursYearlyNth 2054-04-17 00:00:00 to 2056-12-31 00:00:00 every null mask 32 dom null Third April"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2050 closed 12: 1/4 2/1 3/1 4/5 5/3 6/7 7/5 8/2 9/6 10/4 11/1 12/6"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2051 closed 6: 2/15 4/19 6/21 8/16 10/18 12/20"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2052 closed 12: 1/26 2/23 3/22 4/26 5/24 6/28 7/26 8/23 9/27 10/25 11/22 12/27"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2053 closed 3: 3/3 5/22 10/26"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2054 closed 4: 3/2 4/17 5/28 10/25"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2055 closed 4: 3/1 4/16 5/27 10/31"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "2056 closed 4: 3/6 4/21 5/25 10/29"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2057 closed 6: 1/8 1/22 2/5 2/19 3/5 3/19"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2058 closed 13: 1/6 1/9 1/20 1/23 2/3 2/6 2/17 2/20 3/3 3/6 3/17 3/20 3/31"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2059 closed 9: 1/5 1/7 1/26 1/28 2/16 2/18 3/9 3/11 3/30"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2060 closed 18: 1/3 1/4 1/10 1/11 1/17 1/18 1/24 1/25 1/31 2/1 2/7 2/8 2/14 2/15 2/21 2/22 2/28 2/29"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2061 closed 0: "
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2062 closed 0: "
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "2063 closed 6: 2/10 4/10 6/10 8/10 10/10 12/10"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2064 closed 0: "
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2065 closed 1: 3/1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2067 closed 1: 3/1"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2068 closed 0: "
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2069 closed 1: 2/28"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2070 closed 1: 2/28"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2072 closed 1: 2/29"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "2073 closed 0: "
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "2079 closed 0: "
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "2080 closed 2: 11/28 12/25"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "2081 closed 2: 11/27 12/25"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "2150 closed 2: 11/26 12/25"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "2400 closed 2: 11/23 12/25"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-02 11:00:00 within true next 2061-01-02 11:00:00 add 2061-01-02 12:00:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-03 09:59:00 within true next 2061-01-03 09:59:00 add 2061-01-03 12:59:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-03 10:00:00 within false next 2061-01-03 12:00:00 add 2061-01-03 13:00:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-03 11:59:00 within false next 2061-01-03 12:00:00 add 2061-01-03 13:00:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-03 12:00:00 within true next 2061-01-03 12:00:00 add 2061-01-03 13:00:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-03 12:01:00 within true next 2061-01-03 12:01:00 add 2061-01-03 13:01:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-05 11:00:00 within false next 2061-01-05 12:00:00 add 2061-01-05 13:00:00"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2061-01-06 11:00:00 within true next 2061-01-06 11:00:00 add 2061-01-06 12:00:00"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "diff of five days 410400000"
+    }
+  ],
+  "exception": null
+}

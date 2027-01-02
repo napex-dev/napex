@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "weekly Monday from a Wednesday = Sbh Dml date 2057-01-08 00:00:00 allday true min null null RecursWeekly 2057-01-08 00:00:00 to 2070-12-31 00:00:00 every 2 mask 2 dom null null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "monthly day 10 from the 15th = Sbh Dml date 2063-02-10 00:00:00 allday true min null null RecursMonthly 2063-02-10 00:00:00 to 2070-12-31 00:00:00 every 2 mask null dom 10 null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "monthly day 31 from February = Sbh Dml date 2063-02-28 00:00:00 allday true min null null RecursMonthly 2063-02-28 00:00:00 to 2070-12-31 00:00:00 every 1 mask null dom 31 null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "third Wednesday after it = Sbh Dml date 2051-02-15 00:00:00 allday true min null null RecursMonthlyNth 2051-02-15 00:00:00 to 2070-12-31 00:00:00 every 2 mask 8 dom null Third null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "yearly March after it = Sbh Dml date 2065-03-01 00:00:00 allday true min null null RecursYearly 2065-03-01 00:00:00 to 2070-12-31 00:00:00 every null mask null dom 1 null March"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "yearly February 29 from a common year = Sbh Dml date 2069-02-28 00:00:00 allday true min null null RecursYearly 2069-02-28 00:00:00 to 2070-12-31 00:00:00 every null mask null dom 29 null February"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "yearly Nth after it = Sbh Dml date 2054-04-17 00:00:00 allday true min null null RecursYearlyNth 2054-04-17 00:00:00 to 2070-12-31 00:00:00 every null mask 32 dom null Third April"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "every weekday from a Saturday = Sbh Dml date 2060-01-05 00:00:00 allday true min null null RecursEveryWeekday 2060-01-05 00:00:00 to 2070-12-31 00:00:00 every null mask 62 dom null null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "weekend days = Sbh Dml date 2060-01-03 00:00:00 allday true min null null RecursEveryWeekday 2060-01-03 00:00:00 to 2070-12-31 00:00:00 every null mask 65 dom null null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "no end date = Sbh Dml date 2080-12-25 00:00:00 allday true min null null RecursYearly 2080-12-25 00:00:00 to null every null mask null dom 25 null December"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "no occurrence before the end = System.DmlException: Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, The recurring holiday has no occurrence.: Recurrence End: [RecurrenceEndDateOnly]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "activity date beside the start = Sbh Dml date 2061-01-03 00:00:00 allday true min null null RecursDaily 2061-01-03 00:00:00 to 2070-12-31 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 1080 0 = System.DmlException: Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 1080 1440 = System.DmlException: Insert failed. First exception on row 0; first error: NUMBER_OUTSIDE_VALID_RANGE, The holiday end time must be between 0 and 1440 minute (24 hour): [EndTimeInMinutes]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "partial 1080 1439 = Sbh Dml date 2062-03-01 00:00:00 allday false min 1080 1439 null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 0 0 = System.DmlException: Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 600 600 = System.DmlException: Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 720 600 = System.DmlException: Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial 600 null = System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [EndTimeInMinutes]: [EndTimeInMinutes]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "partial null 600 = System.DmlException: Insert failed. First exception on row 0; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [StartTimeInMinutes]: [StartTimeInMinutes]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "all day with minutes = Sbh Dml date 2062-03-01 00:00:00 allday true min null null null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "minutes and no IsAllDay = Sbh Dml date 2062-03-01 00:00:00 allday true min null null null null to null every null mask null dom null null null"
+    }
+  ],
+  "exception": null
+}

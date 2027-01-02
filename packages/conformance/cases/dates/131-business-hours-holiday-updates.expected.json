@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "before open 06-05 0 06-10 300"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "later minutes row Sb Part date 2025-06-10 00:00:00 allday false min 600 660 null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "later minutes open 06-05 0 06-10 300"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "end only row Sb Part date 2025-06-10 00:00:00 allday false min 720 960 null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "end only open 06-05 0 06-10 240"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "end before start System.DmlException: Update failed. First exception on row 0 with id <holiday>; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "end before start open 06-05 0 06-10 300"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "ends at midnight System.DmlException: Update failed. First exception on row 0 with id <holiday>; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ends at midnight open 06-05 0 06-10 300"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "ends at 1440 System.DmlException: Update failed. First exception on row 0 with id <holiday>; first error: NUMBER_OUTSIDE_VALID_RANGE, The holiday end time must be between 0 and 1440 minute (24 hour): [EndTimeInMinutes]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "ends at 1440 open 06-05 0 06-10 300"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "all day on row Sb Part date 2025-06-10 00:00:00 allday true min null null null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "all day on open 06-05 0 06-10 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "all day on with minutes row Sb Part date 2025-06-10 00:00:00 allday true min null null null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "all day on with minutes open 06-05 0 06-10 0"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "all day off System.DmlException: Update failed. First exception on row 0 with id <holiday>; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [StartTimeInMinutes]: [StartTimeInMinutes]"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "all day off open 06-05 0 06-10 300"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "all day off with minutes row Sb Full date 2025-06-05 00:00:00 allday false min 600 660 null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "all day off with minutes open 06-05 420 06-10 300"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "timed as it was row Sbh Timed date 2061-01-03 00:00:00 allday false min 600 720 RecursDaily 2061-01-03 10:00:00 to 2061-01-05 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "timed as it was closed 3: 1/3 1/4 1/5 open 1320 1320 1320 1440 1440"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "timed minutes row Sbh Timed date 2061-01-03 00:00:00 allday false min 780 960 RecursDaily 2061-01-03 13:00:00 to 2061-01-05 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "timed minutes closed 0:  open 1260 1260 1260 1440 1440"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "timed all day row Sbh Timed date 2061-01-03 00:00:00 allday true min null null RecursDaily 2061-01-03 00:00:00 to 2061-01-05 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "timed all day closed 3: 1/3 1/4 1/5 open 0 0 0 1440 1440"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "later end date row Sbh Timed date 2061-01-03 00:00:00 allday false min 600 720 RecursDaily 2061-01-03 10:00:00 to 2061-01-08 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "later end date closed 6: 1/3 1/4 1/5 1/6 1/7 1/8 open 1320 1320 1320 1320 1320"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "no end date row Sbh Timed date 2061-01-03 00:00:00 allday false min 600 720 RecursDaily 2061-01-03 10:00:00 to null every 1 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "no end date closed 8: 1/3 1/4 1/5 1/6 1/7 1/8 1/9 1/10 open 1320 1320 1320 1320 1320"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "interval row Sbh Timed date 2061-01-03 00:00:00 allday false min 600 720 RecursDaily 2061-01-03 10:00:00 to 2061-01-05 00:00:00 every 2 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "interval closed 2: 1/3 1/5 open 1320 1440 1320 1440 1440"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "later start date row Sbh Timed date 2061-01-04 00:00:00 allday false min 600 720 RecursDaily 2061-01-04 10:00:00 to 2061-01-05 00:00:00 every 1 mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "later start date closed 2: 1/4 1/5 open 1440 1320 1320 1440 1440"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "weekly day row Sb Weekly date 2033-01-05 00:00:00 allday true min null null RecursWeekly 2033-01-05 00:00:00 to 2033-12-31 00:00:00 every 2 mask 8 dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "weekly day closed 2: 1/5 1/19"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "weekly interval row Sb Weekly date 2033-01-04 00:00:00 allday true min null null RecursWeekly 2033-01-04 00:00:00 to 2033-12-31 00:00:00 every 3 mask 36 dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "weekly interval closed 4: 1/4 1/7 1/25 1/28"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "weekly start row Sb Weekly date 2033-01-11 00:00:00 allday true min null null RecursWeekly 2033-01-11 00:00:00 to 2033-12-31 00:00:00 every 2 mask 36 dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "weekly start closed 4: 1/11 1/14 1/25 1/28"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "monthly day row Sb Monthly date 2034-02-15 00:00:00 allday true min null null RecursMonthly 2034-02-15 00:00:00 to 2034-12-31 00:00:00 every 2 mask null dom 15 null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "monthly day closed 3: 2/15 4/15 6/15"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "monthly nth instance row Sb Monthly Nth date 2035-02-05 00:00:00 allday true min null null RecursMonthlyNth 2035-02-05 00:00:00 to 2035-12-31 00:00:00 every 3 mask 2 dom null First null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "monthly nth instance closed 2: 2/5 5/7"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "type System.DmlException: Update failed. First exception on row 0 with id <holiday>; first error: INVALID_FIELD_FOR_INSERT_UPDATE, Day of week must be blank for type Recurs Daily.: [RecurrenceDayOfWeekMask]"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "type closed 4: 1/4 1/7 1/18 1/21"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "no longer recurring row Sb Weekly date 2033-01-12 00:00:00 allday true min null null null null to null every null mask null dom null null null"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "no longer recurring closed 1: 1/12"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "after rollback 300 3: 1/3 1/4 1/5"
+    }
+  ],
+  "exception": null
+}

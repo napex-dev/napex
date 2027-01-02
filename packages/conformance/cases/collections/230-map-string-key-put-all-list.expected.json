@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "size 1 key length 18 is the 18 id true"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "get 18 A get Id A get 15 null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "get lower null get upper null"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "containsKey 18 true 15 false lower false upper false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "keySet contains 18 true 15 false lower false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "same instance true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "same record twice 2 B"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "two instances one id 2 Last original A"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "after put 15 3 B Last"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "putAll again 3 B A"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "empty list 4"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "mixed 6 Contact Sb_Parent__c"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "null list System.NullPointerException: Argument 1 cannot be null"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "widened 2 A"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "typed 2 B"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "custom 1 1"
+    }
+  ],
+  "exception": null
+}

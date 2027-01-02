@@ -5,6 +5,7 @@ import type { Token as SourceToken } from 'antlr4';
 import { NotImplementedError } from '@napex/apex-model';
 import type * as A from '../ast.ts';
 import type { Mapper } from './mapper.ts';
+import { unreadString } from './string-escapes.ts';
 
 type Token = { type: number; channel: number; text: string };
 type Written = { inner: string[]; followedBy: string };
@@ -72,6 +73,7 @@ export function mapAnnotation(mp: Mapper, ctx: AnnotationContext): A.Annotation 
   const pairs = inner[0]?.startsWith("'") ? [] : values;
   const params = Object.fromEntries(pairs.map((v) => [v.name.toLowerCase(), v.text.replace(/^'(.*)'$/s, '$1')]));
   const loc = mp.loc(ctx);
+  for (const text of inner) unreadString(text, 'an annotation', loc);
   if (flaw && mp.unworded) throw new NotImplementedError(`an annotation list refused in ${mp.unworded}`, loc);
   return { name: ctx.id().getText(), params, values, ...(flaw && { flaw }), followedBy, loc };
 }

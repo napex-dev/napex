@@ -1,0 +1,198 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\tb' {1}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\tb' {1}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\tb' {1}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\tb' {1}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\bb' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\bb' {3}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\bb' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\bb' {3}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\fb' {5}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\fb' {5}"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\fb' {5}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\fb' {5}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\Tb' {1}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\Tb' {1}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\Tb' {1}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\Tb' {1}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\Bb' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\Bb' {3}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\Bb' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\Bb' {3}"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\Fb' {5}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\Fb' {5}"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\Fb' {5}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\Fb' {5}"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "apex \\n is the control character, the letter true false"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "apex \\r is the control character, the letter true false"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "apex \\t is the control character, the letter true false"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "apex \\b is the control character, the letter true false"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "apex \\f is the control character, the letter true false"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "apex \\N is the control character, the letter true false"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "apex \\R is the control character, the letter true false"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "apex \\T is the control character, the letter true false"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "apex \\B is the control character, the letter true false"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "apex \\F is the control character, the letter true false"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "apex \\u005Cb is \\\\b true 3"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "apex \\u005C\\u005Cb is \\\\b false 4"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "apex \\u005Cnb is \\\\nb true 4"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "apex \\u0027b is \\'b true 3"
+    }
+  ],
+  "exception": null
+}

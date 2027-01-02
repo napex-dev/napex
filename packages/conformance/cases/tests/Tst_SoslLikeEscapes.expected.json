@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "inBrackets",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: Name LIKE 'Sb a_b' {1,2,3,4,}; Name LIKE 'Sb a\\_b' {5,6,7,}; Name LIKE 'Sb a\\%b' {4,5,6,7,}; Name LIKE 'Sb a\\\\b' {6,}; Name LIKE 'Sb a\\\\_b' {}; Name LIKE 'Sb a\\u005C_b' {5,6,7,}; Name = 'Sb a\\\\b' {4,}",
+      "stackTrace": "Class.Tst_SoslLikeEscapes.inBrackets: line 27, column 1"
+    },
+    {
+      "name": "throughSearchQuery",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Expected: , Actual: Name LIKE 'Sb a_b' {1,2,3,4,}; Name LIKE 'Sb a\\_b' {1,}; Name LIKE 'Sb a\\%b' {3,}; Name LIKE 'Sb a\\\\b' {4,}; Name LIKE 'Sb a\\\\_b' {5,6,7,}; Name LIKE 'Sb a\\u005C_b' {1,}; Name = 'Sb a\\\\b' {4,}; Name = 'Sb a\\_b' System.QueryException: Invalid string literal 'Sb a\\_b'. Illegal character sequence '\\_' in string literal.; Name = 'Sb a\\%b' System.QueryException: Invalid string literal 'Sb a\\%b'. Illegal character sequence '\\%' in string literal.",
+      "stackTrace": "Class.Tst_SoslLikeEscapes.throughSearchQuery: line 40, column 1"
+    }
+  ]
+}

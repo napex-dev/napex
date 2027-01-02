@@ -1,4 +1,4 @@
-// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 525, 529).
+// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 535, 538).
 
 import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
@@ -68,10 +68,13 @@ function equal(a: Value, b: Value): boolean {
   return compare(a, b) === 0;
 }
 
+const LONE_BACKSLASH = /(?<!\\)\\(?![\\%_])/g;
+const UNFINISHED = /(?<!\\)(?:\\\\)*\\$/;
+
 function like(text: string, pattern: string): boolean {
-  const re = pattern.replace(/\\([%_\\])|([%_])|([.*+?^${}()|[\]\\])/g, (_, esc: string, wild: string, meta: string) =>
-    esc ? `\\${esc}` : wild ? (wild === '%' ? '.*' : '.') : `\\${meta}`,
-  );
+  const escaped = pattern.replace(LONE_BACKSLASH, '\\\\');
+  if (UNFINISHED.test(escaped)) throw new NotImplementedError('a LIKE pattern that ends with an escape');
+  const re = escaped.replace(/\\([\s\S])|([%_])|[.*+?^${}()|[\]]/g, (char, literal: string, wild: string) => (wild ? (wild === '%' ? '.*' : '.') : (literal ?? char).replace(/[\\.*+?^${}()|[\]]/, '\\$&')));
   return new RegExp(`^${re}$`, 'is').test(text);
 }
 

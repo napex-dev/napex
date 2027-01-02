@@ -1,4 +1,4 @@
-// Which values of a multi-select picklist the org knows though its value set lacks them: those a save ever put in the field (cases workflow/020, soql/530).
+// Which values of a multi-select picklist the org knows though its value set lacks them: those a save ever put in the field (cases workflow/020, soql/539).
 
 import type { FieldDescribe, SObjectDescribe, Value } from '@napex/apex-model';
 import { atMark } from '../store/held-store.ts';

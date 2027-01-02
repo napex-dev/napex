@@ -1,4 +1,4 @@
-// INCLUDES and EXCLUDES: which fields they filter, what the written values ask for, and whether a multi-select picklist meets them (cases soql/523-530, workflow/020).
+// INCLUDES and EXCLUDES: which fields they filter, what the written values ask for, and whether a multi-select picklist meets them (cases soql/533-539, workflow/020).
 
 import { ApexException, NotImplementedError, type FieldDescribe, type QueryCondition, type SObjectDescribe, type SourceLoc, type Value } from '@napex/apex-model';
 import { entriesOf, entryKnowledge } from '../../records/index.ts';

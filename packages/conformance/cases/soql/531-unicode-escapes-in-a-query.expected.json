@@ -1,0 +1,278 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005Cb' {2}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005Cb' {2}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005Cb' {2}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005Cb' {2}"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005C_b' {3,7,9,11,12}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C_b' {4}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005C_b' {7}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C_b' {7}"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005C%b' {2,3,7,8,9,11,12,14}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C%b' {6}"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005C%b' {9}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C%b' {9}"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005C\\u005Cb' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C\\u005Cb' {2}"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005C\\u005Cb' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C\\u005Cb' {3}"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005C\\u005C_b' {8}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C\\u005C_b' {3,7,9,11,12}"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005C\\u005C_b' {8}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C\\u005C_b' {8}"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005Cqb' {12}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005Cqb' {12}"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005Cqb' {12}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005Cqb' {12}"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\\\u005Cb' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\\\u005Cb' {14}"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\\\u005Cb' {14}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\\\u005Cb' {14}"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005C\\\\b' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C\\\\b' {2}"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005C\\\\b' {3}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C\\\\b' {3}"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u0027b' {10}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u0027b' {10}"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u0027b' {10}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u0027b' {10}"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005C\\u0027b' {11}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C\\u0027b' {11}"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005C\\u0027b' {11}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C\\u0027b' {11}"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a_\\u005C' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a_\\u005C' {}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a_\\u005C' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a_\\u005C' {}"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u005F' {1}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005F' {1}"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u005F' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005F' {}"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "brackets Name LIKE 'Sb a\\u0025' {1,2,3,4,5,6,7,8,9,10,11,12,13,14}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u0025' {1,2,3,4,5,6,7,8,9,10,11,12,13,14}"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "brackets Name = 'Sb a\\u0025' {}"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u0025' {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "text Name LIKE 'Sb a\\u005C'b' System.QueryException: unexpected token: '''"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "text Name = 'Sb a\\u005C'b' System.QueryException: unexpected token: '''"
+    }
+  ],
+  "exception": null
+}

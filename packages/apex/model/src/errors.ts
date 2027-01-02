@@ -24,6 +24,8 @@ export class ApexException extends Error {
 
   systemCode?: boolean;
 
+  systemLine?: number;
+
   bareInTestResult?: boolean;
 
   triggerChain?: TriggerChain;

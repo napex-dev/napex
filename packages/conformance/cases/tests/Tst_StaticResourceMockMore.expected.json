@@ -22,6 +22,12 @@
       "stackTrace": "Class.Tst_StaticResourceMockMore.done: line 7, column 1\nClass.Tst_StaticResourceMockMore.halfStatus: line 42, column 1"
     },
     {
+      "name": "markInBlob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 3 3 efbbbf6162 3 efbbbf6162",
+      "stackTrace": "Class.Tst_StaticResourceMockMore.done: line 7, column 1\nClass.Tst_StaticResourceMockMore.markInBlob: line 152, column 1"
+    },
+    {
       "name": "noEndpoint",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: R: no endpoint: System.NullPointerException: Static Resource not found: <null> | null request: System.NullPointerException: Attempt to de-reference a null object | null key, no endpoint: 200 OK [﻿ab] () | null key, null request: System.NullPointerException: Attempt to de-reference a null object | one, no endpoint: 200 OK [﻿ab] () | status: Argument 1 cannot be null | code: Argument 1 cannot be null | hname: Argument 1 cannot be null | hvalue: Argument 2 cannot be null",
@@ -38,6 +44,12 @@
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: R: true a=1 s [﻿ab] (R) b=1 s [﻿ab] (R) | true 1 s [﻿ab] (R, S, M) | true d=200 OK [héllo €\\nline two\\n] (D) e=200 OK [héllo €\\nline two\\n] (D)",
       "stackTrace": "Class.Tst_StaticResourceMockMore.done: line 7, column 1\nClass.Tst_StaticResourceMockMore.sameResponse: line 67, column 1"
+    },
+    {
+      "name": "traces",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: one: 28 (System Code) / Class.Tst_StaticResourceMockMore.trace: line 130, column 1 / Class.Tst_StaticResourceMockMore.traces: line 138, column 1 | multi: 30 (System Code) / Class.Tst_StaticResourceMockMore.trace: line 130, column 1 / Class.Tst_StaticResourceMockMore.traces: line 139, column 1 | multi, null request: 29 (System Code) / Class.Tst_StaticResourceMockMore.trace: line 130, column 1 / Class.Tst_StaticResourceMockMore.traces: line 140, column 1",
+      "stackTrace": "Class.Tst_StaticResourceMockMore.done: line 7, column 1\nClass.Tst_StaticResourceMockMore.traces: line 141, column 1"
     }
   ]
 }

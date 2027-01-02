@@ -79,7 +79,7 @@ private class Tst_StaticResourceMockMore {
     static String codes(String name) {
         HttpResponse r = one(name).respond(get('https://x.test'));
         List<Integer> points = new List<Integer>();
-        for (Integer i = 0; i < r.getBody().length(); i++) points.add(r.getBody().codePointAt(i));
+        for (Integer i = 0; i < r.getBody().length(); i++) points.add(r.getBody().charAt(i));
         String text;
         try {
             text = 'ok ' + r.getBodyAsBlob().toString().length();
@@ -122,6 +122,33 @@ private class Tst_StaticResourceMockMore {
         MultiStaticResourceCalloutMock mm = new MultiStaticResourceCalloutMock();
         log.add(String.valueOf(mm));
         log.add((m == one('Sb_Mock_Bom')) + ' ' + (mm == new MultiStaticResourceCalloutMock()));
+        done();
+    }
+
+    static void trace(String label, HttpCalloutMock m, HttpRequest req) {
+        try {
+            m.respond(req);
+        } catch (Exception e) {
+            log.add(label + ': ' + e.getLineNumber() + ' ' + e.getStackTraceString().replace('\n', ' / '));
+        }
+    }
+
+    @IsTest
+    static void traces() {
+        trace('one', new StaticResourceCalloutMock(), get('https://x.test'));
+        trace('multi', new MultiStaticResourceCalloutMock(), get('https://x.test'));
+        trace('multi, null request', new MultiStaticResourceCalloutMock(), null);
+        done();
+    }
+
+    @IsTest
+    static void markInBlob() {
+        Blob b = EncodingUtil.convertFromHex('efbbbf6162');
+        HttpResponse r = new HttpResponse();
+        r.setBodyAsBlob(b);
+        HttpRequest q = new HttpRequest();
+        q.setBodyAsBlob(b);
+        log.add(b.toString().length() + ' ' + r.getBody().length() + ' ' + EncodingUtil.convertToHex(r.getBodyAsBlob()) + ' ' + q.getBody().length() + ' ' + EncodingUtil.convertToHex(q.getBodyAsBlob()));
         done();
     }
 }

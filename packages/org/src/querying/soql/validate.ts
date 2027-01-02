@@ -94,7 +94,7 @@ function validate(at: Asking, d: SObjectDescribe, q: Query, found: Refusals): vo
   }
   for (const p of paths(q.where)) check(d, p, 'filter');
   if (q.where && !found.first) checkPicklistFilters(q.where, (path) => columnFieldAt(at, d, path), at.loc);
-  if (q.where && !found.first) checkWhereIds(q.where, (path) => fieldAt(at, d, path));
+  if (q.where && !found.first) checkWhereIds(at, q.where, (path) => fieldAt(at, d, path));
   for (const o of q.orderBy) check(d, o.path, o.fn ? undefined : 'sort');
   if (!found.first && isCustomMetadata(d) && q.orderBy.some((o) => o.path.length > 1)) throw unsupportedOrder();
   for (const g of q.groupBy ?? []) check(d, g, 'group');

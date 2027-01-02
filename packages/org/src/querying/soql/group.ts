@@ -5,7 +5,7 @@ import type { Answer, Asking } from '../querier.ts';
 import { page, sortedBy } from '../ordering/order.ts';
 import { aggregate, groupMatches, differOnlyInCase, groupKeyOf, groupRecords, groupingSets, shownSpelling } from './aggregate-functions.ts';
 import { uncatchable } from './errors.ts';
-import { holds } from './filter.ts';
+import { groupHolds } from './filter.ts';
 import { columnFieldAt, fieldAt, isIdPath, orderKeyAt, valueAt } from './paths.ts';
 import { noRelationship } from './relationships.ts';
 
@@ -147,7 +147,7 @@ export function grouped(at: Asking, d: SObjectDescribe, records: StoredRecord[],
     if (g.kept && i >= 0 && !g.kept[i]) return null;
     return shownSpelling(valuesOf(g, path));
   };
-  const kept = q.having ? groups.filter((g) => groupMatches(q.having!, (c) => holds(at, d, c, valueOf(g, c.path, c.fn)))) : groups;
+  const kept = q.having ? groups.filter((g) => groupMatches(q.having!, (c, negated) => groupHolds(at, d, c, valueOf(g, c.path, c.fn), negated))) : groups;
   const byFunction = new Set<AggregateFn>(['count', 'count_distinct', 'sum', 'avg', 'grouping']);
   const sorted = sortedBy(kept, q.orderBy, (g, o) => (o.fn && byFunction.has(o.fn) ? valueOf(g, o.path, o.fn) : orderKeyAt(at, d, o.path, valueOf(g, o.path, o.fn))));
   const describe: SObjectDescribe = { name: 'AggregateResult', fields: columns.map((c) => ({ name: c.name, type: 'anyType' })) };

@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "1 [Sb a_b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "2 [Sb aXb]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "3 [Sb a%b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "4 [Sb a\\b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "5 [Sb a\\_b]"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "6 [Sb ab]"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a_b] single {1234} list {1234} not {56} query {1234}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\_b] single {1} list {1} not {23456} query {1}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a%b] single {123456} list {123456} not {} query {123456}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\%b] single {3} list {3} not {12456} query {3}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\b] single {4} list {4} not {12356} query {4}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\b] single {4} list {4} not {12356} query {4}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\_b] single {5} list {5} not {12346} query {5}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\\\\\_b] single {5} list {5} not {12346} query {5}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\qb] single {} list {} not {123456} query {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb ab\\] single {} list {} not {123456} query {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[\\] single {} list {} not {123456} query {}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\_b|Sb a\\%b] single {3} list {13} not {2456} query {13}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb a\\%b|Sb a\\_b] single {1} list {13} not {2456} query {13}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb ab\\|Sb ab] single {6} list {6} not {12345} query {6}"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "[Sb ab|Sb ab\\] single {} list {6} not {12345} query {6}"
+    }
+  ],
+  "exception": null
+}

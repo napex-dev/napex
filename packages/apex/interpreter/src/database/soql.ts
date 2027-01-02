@@ -69,6 +69,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     const bound = (c.op === '=' || c.op === '!=') && c.value.kind === 'bind' ? soqlValue(c.value, binds, loc) : undefined;
     const collection = bound?.t === 'Ref' && (bound.v.type.name === 'Set' || bound.v.type.name === 'List');
     if (collection) c = { ...c, op: c.op === '=' ? 'in' : 'not in' };
+    if (c.op === 'like') return likeCondition(rt, c, binds, loc);
     const picks = c.op === 'includes' || c.op === 'excludes';
     const semiJoin = c.value.kind === 'subquery' && !picks ? buildQuery(rt, c.value.query, binds, loc) : undefined;
     const value = picks
@@ -112,6 +113,30 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
   };
 }
 
+function likeCondition(rt: Run, c: Extract<A.SoqlCondition, { kind: 'compare' }>, binds: Binds, loc: A.Loc): QueryCondition {
+  const refused = refusedPattern(c.value);
+  if (refused !== undefined && !binds.dynamic) throw new NotImplementedError(`inline SOQL the org refuses: ${refused}`, loc);
+  if (refused !== undefined) throw new ApexException('System.QueryException', refused);
+  const bound = soqlValue(c.value, binds, loc);
+  const collection = bound?.t === 'Ref' && (bound.v.type.name === 'Set' || bound.v.type.name === 'List') ? bound : undefined;
+  return {
+    kind: 'compare',
+    path: c.path,
+    op: c.op,
+    ...(collection ? { value: elementsOf(rt, collection, loc), elementType: collection.v.type.args[0]?.name ?? 'Object' } : { value: bound }),
+    ...(c.fn ? { fn: c.fn } : {}),
+    ...(c.toLabel ? { toLabel: true as const } : {}),
+    ...(c.value.kind === 'literal' ? { literal: true as const } : {}),
+  };
+}
+
+function refusedPattern(v: A.SoqlValue): string | undefined {
+  if (v.kind === 'list') return "unexpected token: '('";
+  if (v.kind !== 'literal') return undefined;
+  if (v.literal.type === 'Null') return "unexpected token: 'null'";
+  return v.literal.value === '' ? 'invalid LIKE value: ' : undefined;
+}
+
 function soqlValue(v: A.SoqlValue, binds: Binds, loc: A.Loc): Value {
   if (v.kind === 'literal') return literal(v.literal);
   if (v.kind === 'date') return dateLiteral(v.text, loc);
@@ -144,7 +169,10 @@ function soqlList(rt: Run, v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
   const c = soqlValue(v, binds, loc);
   if (c === null && binds.dynamic) throw nullPointer();
   if (c === null) throw new NotImplementedError('IN with a null bind', loc);
-  if (c.t !== 'Ref') return [c];
+  return c.t === 'Ref' ? elementsOf(rt, c, loc) : [c];
+}
+
+function elementsOf(rt: Run, c: Exclude<Value, null>, loc: A.Loc): Value[] {
   const out: Value[] = [];
   const it = callMethod(rt, c, 'iterator', [], loc)!;
   while ((callMethod(rt, it, 'hasNext', [], loc) as { v: boolean }).v) out.push(callMethod(rt, it, 'next', [], loc));

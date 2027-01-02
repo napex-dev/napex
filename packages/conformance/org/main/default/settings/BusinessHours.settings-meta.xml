@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessHoursSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <businessHours>
+        <active>true</active>
+        <default>true</default>
+        <fridayEndTime>00:00:00.000Z</fridayEndTime>
+        <fridayStartTime>00:00:00.000Z</fridayStartTime>
+        <mondayEndTime>00:00:00.000Z</mondayEndTime>
+        <mondayStartTime>00:00:00.000Z</mondayStartTime>
+        <name>Default</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>00:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>00:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>00:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>00:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>00:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>00:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>17:00:00.000Z</fridayEndTime>
+        <fridayStartTime>09:00:00.000Z</fridayStartTime>
+        <mondayEndTime>17:00:00.000Z</mondayEndTime>
+        <mondayStartTime>09:00:00.000Z</mondayStartTime>
+        <name>Sb Day</name>
+        <thursdayEndTime>17:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>09:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Europe/Copenhagen</timeZoneId>
+        <tuesdayEndTime>17:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>09:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>17:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>09:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>05:00:00.000Z</fridayEndTime>
+        <fridayStartTime>01:00:00.000Z</fridayStartTime>
+        <mondayEndTime>05:00:00.000Z</mondayEndTime>
+        <mondayStartTime>01:00:00.000Z</mondayStartTime>
+        <name>Sb Dawn</name>
+        <saturdayEndTime>05:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>01:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>05:00:00.000Z</sundayEndTime>
+        <sundayStartTime>01:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>05:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>01:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>05:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>01:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>05:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>01:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>00:00:00.000Z</fridayEndTime>
+        <fridayStartTime>18:00:00.000Z</fridayStartTime>
+        <mondayEndTime>00:00:00.000Z</mondayEndTime>
+        <mondayStartTime>18:00:00.000Z</mondayStartTime>
+        <name>Sb Evening</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>18:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>18:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>00:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>18:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>00:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>18:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>00:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>18:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>02:30:00.000Z</fridayEndTime>
+        <fridayStartTime>01:00:00.000Z</fridayStartTime>
+        <mondayEndTime>02:30:00.000Z</mondayEndTime>
+        <mondayStartTime>01:00:00.000Z</mondayStartTime>
+        <name>Sb Gap End</name>
+        <saturdayEndTime>02:30:00.000Z</saturdayEndTime>
+        <saturdayStartTime>01:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>02:30:00.000Z</sundayEndTime>
+        <sundayStartTime>01:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>02:30:00.000Z</thursdayEndTime>
+        <thursdayStartTime>01:00:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>02:30:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>01:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>02:30:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>01:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>04:00:00.000Z</fridayEndTime>
+        <fridayStartTime>02:30:00.000Z</fridayStartTime>
+        <mondayEndTime>04:00:00.000Z</mondayEndTime>
+        <mondayStartTime>02:30:00.000Z</mondayStartTime>
+        <name>Sb Gap Start</name>
+        <saturdayEndTime>04:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>02:30:00.000Z</saturdayStartTime>
+        <sundayEndTime>04:00:00.000Z</sundayEndTime>
+        <sundayStartTime>02:30:00.000Z</sundayStartTime>
+        <thursdayEndTime>04:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>02:30:00.000Z</thursdayStartTime>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
+        <tuesdayEndTime>04:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>02:30:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>04:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>02:30:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>false</active>
+        <default>false</default>
+        <fridayEndTime>17:00:00.000Z</fridayEndTime>
+        <fridayStartTime>09:00:00.000Z</fridayStartTime>
+        <mondayEndTime>17:00:00.000Z</mondayEndTime>
+        <mondayStartTime>09:00:00.000Z</mondayStartTime>
+        <name>Sb Off</name>
+        <thursdayEndTime>17:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>09:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Europe/Copenhagen</timeZoneId>
+        <tuesdayEndTime>17:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>09:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>17:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>09:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>17:00:00.000Z</fridayEndTime>
+        <fridayStartTime>09:00:00.000Z</fridayStartTime>
+        <mondayEndTime>17:00:00.000Z</mondayEndTime>
+        <mondayStartTime>09:00:00.000Z</mondayStartTime>
+        <name>Sb Plain</name>
+        <thursdayEndTime>17:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>09:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Europe/Copenhagen</timeZoneId>
+        <tuesdayEndTime>17:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>09:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>17:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>09:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>00:00:00.000Z</fridayEndTime>
+        <fridayStartTime>00:00:00.000Z</fridayStartTime>
+        <mondayEndTime>00:00:00.000Z</mondayEndTime>
+        <mondayStartTime>00:00:00.000Z</mondayStartTime>
+        <name>Sb Recur</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>00:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>00:00:00.000Z</thursdayStartTime>
+        <timeZoneId>GMT</timeZoneId>
+        <tuesdayEndTime>00:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>00:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>00:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>00:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <fridayEndTime>00:00:00.000Z</fridayEndTime>
+        <fridayStartTime>00:00:00.000Z</fridayStartTime>
+        <mondayEndTime>00:00:00.000Z</mondayEndTime>
+        <mondayStartTime>00:00:00.000Z</mondayStartTime>
+        <name>Sb Round</name>
+        <saturdayEndTime>00:00:00.000Z</saturdayEndTime>
+        <saturdayStartTime>00:00:00.000Z</saturdayStartTime>
+        <sundayEndTime>00:00:00.000Z</sundayEndTime>
+        <sundayStartTime>00:00:00.000Z</sundayStartTime>
+        <thursdayEndTime>00:00:00.000Z</thursdayEndTime>
+        <thursdayStartTime>00:00:00.000Z</thursdayStartTime>
+        <timeZoneId>Europe/Copenhagen</timeZoneId>
+        <tuesdayEndTime>00:00:00.000Z</tuesdayEndTime>
+        <tuesdayStartTime>00:00:00.000Z</tuesdayStartTime>
+        <wednesdayEndTime>00:00:00.000Z</wednesdayEndTime>
+        <wednesdayStartTime>00:00:00.000Z</wednesdayStartTime>
+    </businessHours>
+    <businessHours>
+        <active>true</active>
+        <default>false</default>
+        <name>Sb Sunday</name>
+        <sundayEndTime>12:00:00.000Z</sundayEndTime>
+        <sundayStartTime>10:00:00.000Z</sundayStartTime>
+        <timeZoneId>GMT</timeZoneId>
+    </businessHours>
+    <holidays>
+        <activityDate>2025-06-05</activityDate>
+        <businessHours>Sb Day</businessHours>
+        <businessHours>Sb Round</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Sb Full</name>
+    </holidays>
+    <holidays>
+        <activityDate>2025-06-10</activityDate>
+        <businessHours>Sb Day</businessHours>
+        <businessHours>Sb Round</businessHours>
+        <endTime>14:00:00.000Z</endTime>
+        <isRecurring>false</isRecurring>
+        <name>Sb Part</name>
+        <startTime>12:00:00.000Z</startTime>
+    </holidays>
+    <holidays>
+        <activityDate>2025-06-10</activityDate>
+        <businessHours>Sb Day</businessHours>
+        <endTime>15:00:00.000Z</endTime>
+        <isRecurring>false</isRecurring>
+        <name>Sb Lap</name>
+        <startTime>13:00:00.000Z</startTime>
+    </holidays>
+    <holidays>
+        <activityDate>2025-03-30</activityDate>
+        <businessHours>Sb Round</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>Sb Spring</name>
+    </holidays>
+    <holidays>
+        <activityDate>2025-06-12</activityDate>
+        <isRecurring>false</isRecurring>
+        <name>Sb Loose</name>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Daily</name>
+        <recurrenceEndDate>2031-12-31</recurrenceEndDate>
+        <recurrenceInterval>3</recurrenceInterval>
+        <recurrenceStartDate>2031-01-01</recurrenceStartDate>
+        <recurrenceType>RecursDaily</recurrenceType>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Weekday</name>
+        <recurrenceDayOfWeek>Monday</recurrenceDayOfWeek>
+        <recurrenceDayOfWeek>Tuesday</recurrenceDayOfWeek>
+        <recurrenceDayOfWeek>Wednesday</recurrenceDayOfWeek>
+        <recurrenceDayOfWeek>Thursday</recurrenceDayOfWeek>
+        <recurrenceDayOfWeek>Friday</recurrenceDayOfWeek>
+        <recurrenceEndDate>2032-12-31</recurrenceEndDate>
+        <recurrenceStartDate>2032-01-01</recurrenceStartDate>
+        <recurrenceType>RecursEveryWeekday</recurrenceType>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Weekly</name>
+        <recurrenceDayOfWeek>Tuesday</recurrenceDayOfWeek>
+        <recurrenceDayOfWeek>Friday</recurrenceDayOfWeek>
+        <recurrenceEndDate>2033-12-31</recurrenceEndDate>
+        <recurrenceInterval>2</recurrenceInterval>
+        <recurrenceStartDate>2033-01-01</recurrenceStartDate>
+        <recurrenceType>RecursWeekly</recurrenceType>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Monthly</name>
+        <recurrenceDayOfMonth>31</recurrenceDayOfMonth>
+        <recurrenceEndDate>2034-12-31</recurrenceEndDate>
+        <recurrenceInterval>2</recurrenceInterval>
+        <recurrenceStartDate>2034-01-01</recurrenceStartDate>
+        <recurrenceType>RecursMonthly</recurrenceType>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Monthly Nth</name>
+        <recurrenceDayOfWeek>Monday</recurrenceDayOfWeek>
+        <recurrenceEndDate>2035-12-31</recurrenceEndDate>
+        <recurrenceInstance>Last</recurrenceInstance>
+        <recurrenceInterval>3</recurrenceInterval>
+        <recurrenceStartDate>2035-01-01</recurrenceStartDate>
+        <recurrenceType>RecursMonthlyNth</recurrenceType>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Yearly</name>
+        <recurrenceDayOfMonth>29</recurrenceDayOfMonth>
+        <recurrenceEndDate>2041-12-31</recurrenceEndDate>
+        <recurrenceMonthOfYear>February</recurrenceMonthOfYear>
+        <recurrenceStartDate>2036-01-01</recurrenceStartDate>
+        <recurrenceType>RecursYearly</recurrenceType>
+    </holidays>
+    <holidays>
+        <businessHours>Sb Recur</businessHours>
+        <isRecurring>true</isRecurring>
+        <name>Sb Yearly Nth</name>
+        <recurrenceDayOfWeek>Thursday</recurrenceDayOfWeek>
+        <recurrenceEndDate>2044-12-31</recurrenceEndDate>
+        <recurrenceInstance>Second</recurrenceInstance>
+        <recurrenceMonthOfYear>November</recurrenceMonthOfYear>
+        <recurrenceStartDate>2042-01-01</recurrenceStartDate>
+        <recurrenceType>RecursYearlyNth</recurrenceType>
+    </holidays>
+</BusinessHoursSettings>

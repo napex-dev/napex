@@ -14,7 +14,7 @@ import { type Ctx, Checker } from '../checker.ts';
 import { noteQueryFields } from '../references/missing-fields.ts';
 import { queryProblem, unknownChildRelationship } from './soql-columns.ts';
 import { boundsProblem, queryRuleProblem, unsupportedObject } from './query-rules.ts';
-import type { Problem } from './filters.ts';
+import { isPicklistOperator, type Problem } from './filters.ts';
 
 const SECURITY_ENFORCED_REMOVED = 67;
 
@@ -22,6 +22,14 @@ export type QueryText = Pick<A.SoqlExpr, 'text' | 'lead' | 'loc'>;
 
 export function reportQuery(ck: Checker, e: QueryText, { col, message }: Problem) {
   ck.report(col === undefined ? message : queryProblem(e, col, message), e.loc);
+}
+
+function missingParentheses(ck: Checker, v: A.SoqlValue) {
+  const text = v.kind === 'literal' && v.literal.type === 'String' ? v.literal : undefined;
+  const loc = v.kind === 'bind' ? v.expr.loc : text?.loc;
+  if (!loc) return;
+  ck.report(`Missing '(' at '${text ? text.value : ':'}'`, loc);
+  ck.report("Missing ')' at ']'", loc);
 }
 
 export function typeBinds(ck: Checker, q: A.SoqlQuery, ctx: Ctx, subquery: (query: A.SoqlQuery) => void) {
@@ -32,8 +40,10 @@ export function typeBinds(ck: Checker, q: A.SoqlQuery, ctx: Ctx, subquery: (quer
   };
   const conds = (c: A.SoqlCondition | undefined): void => {
     if (!c) return;
-    if (c.kind === 'compare') values(c.value);
-    else if (c.kind === 'not') conds(c.item);
+    if (c.kind === 'compare') {
+      if (isPicklistOperator(c.op)) missingParentheses(ck, c.value);
+      values(c.value);
+    } else if (c.kind === 'not') conds(c.item);
     else c.items.forEach(conds);
   };
   conds(q.where);

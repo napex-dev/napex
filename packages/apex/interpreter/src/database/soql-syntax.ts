@@ -1,4 +1,4 @@
-// Interpreter: soql-syntax — the message the org gives in a QueryException when a WHERE condition is not SOQL (cases soql/190, 191).
+// Interpreter: soql-syntax — the message the org gives in a QueryException when a WHERE condition is not SOQL (cases soql/190, 191, 523).
 
 const WORDS = new Set([
   'AND', 'OR', 'NOT', 'LIKE', 'IN', 'INCLUDES', 'EXCLUDES', 'WHERE', 'ORDER', 'BY', 'GROUP', 'HAVING', 'LIMIT', 'OFFSET', 'FOR', 'WITH', 'ASC', 'DESC', 'NULLS', 'FIRST', 'LAST', 'SECURITY_ENFORCED', 'USER_MODE', 'SYSTEM_MODE', 'TRUE', 'FALSE', 'NULL', 'UPDATE', 'VIEW', 'REFERENCE', 'ALL', 'ROWS', 'FROM', 'SELECT',
@@ -13,6 +13,7 @@ export function syntaxMessage(text: string): string | undefined {
   if (/==/.test(body)) return unexpected('=');
   const empty = /[A-Za-z_][\w.]*\s+(?:NOT\s+)?IN\s*\(\s*\)/i.exec(body)?.[0];
   if (empty) return unexpected(empty);
+  if (/\b(?:INCLUDES|EXCLUDES)\s*\(\s*\)/i.test(body)) return unexpected(')');
   for (const m of body.matchAll(/(?<![\w.:])([A-Za-z_][\w.]*)(?=\s+([A-Za-z_]\w*)(?![\w(:]))/g)) {
     const [, left, word] = m;
     if (!WORDS.has(left!.toUpperCase()) && !WORDS.has(word!.toUpperCase())) return unexpected(`${left} ${word}`);

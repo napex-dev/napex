@@ -10,6 +10,7 @@ import { literal } from '../operators/literals.ts';
 import { callMethod } from '../calls/calls.ts';
 import { nested } from '../calls/frames.ts';
 import { dateLiteral, datetimeLiteral } from './soql-literals.ts';
+import { picklistValues } from './soql-picklist-values.ts';
 import { syntaxMessage } from './soql-syntax.ts';
 import { memberNamed } from '../program/names.ts';
 import { accessOf } from '../calls/members.ts';
@@ -68,8 +69,11 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     const bound = (c.op === '=' || c.op === '!=') && c.value.kind === 'bind' ? soqlValue(c.value, binds, loc) : undefined;
     const collection = bound?.t === 'Ref' && (bound.v.type.name === 'Set' || bound.v.type.name === 'List');
     if (collection) c = { ...c, op: c.op === '=' ? 'in' : 'not in' };
-    const semiJoin = c.value.kind === 'subquery' ? buildQuery(rt, c.value.query, binds, loc) : undefined;
-    const value = c.value.kind === 'subquery'
+    const picks = c.op === 'includes' || c.op === 'excludes';
+    const semiJoin = c.value.kind === 'subquery' && !picks ? buildQuery(rt, c.value.query, binds, loc) : undefined;
+    const value = picks
+      ? picklistValues(c.value, dynamic, (v) => soqlValue(v, binds, loc), loc)
+      : c.value.kind === 'subquery'
       ? []
       : c.value.kind === 'lastNDays'
       ? { t: 'LastNDays' as const, days: c.value.days, now: now ??= nowMs() }
@@ -160,10 +164,13 @@ function parsedSoql(text: string, file: string): A.SoqlExpr {
   return e;
 }
 
+const ESCAPED_SEMICOLON = /'(?:[^'\\]|\\[^;])*\\;/;
+
 function dynamicSoql(rt: Run, text: string, loc: SourceLoc, map: Map<string, Value> | null, caller: CodeFrame | undefined): [A.SoqlExpr, Binds] {
   let e: A.SoqlExpr;
   const eof = () => new ApexException('System.QueryException', "unexpected token: '<EOF>'");
   if (/\swhere\s*$/i.test(text)) throw eof();
+  if (ESCAPED_SEMICOLON.test(text)) throw new ApexException('System.QueryException', 'Invalid Escape Character');
   try {
     e = parsedSoql(text, loc.file);
   } catch (err) {

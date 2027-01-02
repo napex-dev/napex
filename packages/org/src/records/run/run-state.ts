@@ -74,6 +74,7 @@ export interface OrgState {
   loadedIds: Map<string, string>;
   entityCache: EntityCache;
   loadedMetadata: Map<string, readonly MetadataRow[]>;
+  picklistEntries: { readonly saved: Set<string>; readonly tried: Set<string> };
 }
 
 export type OrgRun = Readonly<OrgState> & {

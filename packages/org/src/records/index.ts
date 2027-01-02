@@ -36,6 +36,7 @@ export { padToScale } from './store/number-scale.ts';
 export { fiscalYearStartsInJanuary, todayOf, weekStart } from './org-calendar.ts';
 export { adoptRecords, createOrgRun, type Kind, type Kinds, splitRun, undoPoint, type UndoPoint } from './run/org-run.ts';
 export { atContextStart, atMark, type Mark, orgZone, rowsNamed, type Snapshot, type StoredRecord } from './store/held-store.ts';
+export { entriesOf, entryKnowledge, noteEntries } from './run/picklist-entries.ts';
 export { noteReferenced, referencedOnly } from './run/referenced-objects.ts';
 export { ORGANIZATION_ID, ownUserId, runAs, runAsUser, RUNNING_USER_ID, runningLanguage, runningLocale, runningTimeZone, runningUserId, userField } from './run/running-user.ts';
 export { parseCsv, readSeed, readSetupRecords, SeedError, MISSING_CONTENT, ZIPPED_FOLDER } from './store/seed.ts';

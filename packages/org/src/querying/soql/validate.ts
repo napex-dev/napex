@@ -8,7 +8,8 @@ import { noColumn, noRelation, notSupported, refusal, uncatchable, unsupportedOr
 import { Refusals } from './inaccessible-fields.ts';
 import { checkWhereIds } from './ids.ts';
 import { checkDuplicateFields, checkLabelTargets } from './label.ts';
-import { describeOf, fieldAt, paths } from './paths.ts';
+import { checkPicklistFilters } from './multi-picklist.ts';
+import { columnFieldAt, describeOf, fieldAt, paths } from './paths.ts';
 import { checkPolymorphicPath, checkTypeOfSelect, isPolymorphic } from './polymorphic.ts';
 import { unqualified } from './qualified.ts';
 import { checkRelationshipNames, noChildRelationship, noRelationship } from './relationships.ts';
@@ -92,6 +93,7 @@ function validate(at: Asking, d: SObjectDescribe, q: Query, found: Refusals): vo
     if (s.kind === 'children') validateChildren(at, d, s.query, found);
   }
   for (const p of paths(q.where)) check(d, p, 'filter');
+  if (q.where && !found.first) checkPicklistFilters(q.where, (path) => columnFieldAt(at, d, path), at.loc);
   if (q.where && !found.first) checkWhereIds(q.where, (path) => fieldAt(at, d, path));
   for (const o of q.orderBy) check(d, o.path, o.fn ? undefined : 'sort');
   if (!found.first && isCustomMetadata(d) && q.orderBy.some((o) => o.path.length > 1)) throw unsupportedOrder();

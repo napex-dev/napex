@@ -1,7 +1,7 @@
-// Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (case compile/300).
+// Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (cases compile/300, 323, 324).
 
 import type * as A from '@napex/apex-parser';
-import { dateFunctionOf, type FieldDescribe } from '@napex/apex-model';
+import { dateFunctionOf, type FieldDescribe, type QueryOp } from '@napex/apex-model';
 import { isNamed, type Named, type StaticType } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { declaredByUser } from '../types/narrowing.ts';
@@ -74,12 +74,14 @@ export function boundType(ck: Checker, expr: A.Expr): Named | undefined {
 
 const listItem = (t: StaticType): StaticType | undefined => (t.kind === 'named' && !t.user && t.args.length === 1 && /^(system\.)?(list|set)$/i.test(t.name) ? t.args[0] : undefined);
 
+export const isPicklistOperator = (op: QueryOp): boolean => op === 'includes' || op === 'excludes';
+
 function operatorProblem(op: A.SoqlCondition & { kind: 'compare' }, column: ColumnClass): string | undefined {
   if (op.op === 'like') {
     if (column === 'id') return 'invalid operator on id field';
     return column === 'string' || column === 'multipicklist' ? undefined : 'like operator only valid on string field';
   }
-  if (op.op === 'includes' || op.op === 'excludes') {
+  if (isPicklistOperator(op.op)) {
     if (column === 'id') return 'invalid operator on id field';
     if (column === 'boolean') return 'boolean fields can only use the = or != operator';
     return column === 'multipicklist' ? undefined : 'includes or excludes operator only valid on multipicklist field';
@@ -142,10 +144,11 @@ function boundProblem(ck: Checker, column: Column, wanted: ColumnClass, expr: A.
 
 export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c: Extract<A.SoqlCondition, { kind: 'compare' }>): Problem | undefined {
   const several = c.op === 'in' || c.op === 'not in';
+  const picks = isPicklistOperator(c.op);
   if (c.value.kind === 'bind') {
     const t = boundType(ck, c.value.expr);
     if (several && t?.kind === 'named' && !listItem(t) && !isNamed(t, 'Iterable')) return { message: 'IN operator must be used with an iterable expression' };
-    const message = boundProblem(ck, column, wanted, c.value.expr, false);
+    const message = boundProblem(ck, column, wanted, c.value.expr, picks);
     return message ? { message } : undefined;
   }
   const items = c.value.kind === 'list' ? c.value.items : [c.value];
@@ -155,7 +158,7 @@ export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c
       if (message) return { message };
       continue;
     }
-    const message = literalProblem(column.field, wanted, item);
+    const message = picks && item.kind === 'literal' && item.literal.type === 'Null' ? 'invalid operator' : literalProblem(column.field, wanted, item);
     if (message) return { message, col: c.col };
   }
   return undefined;

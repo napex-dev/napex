@@ -1,4 +1,4 @@
-// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215).
+// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 525, 529).
 
 import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
@@ -7,13 +7,16 @@ import { compare, idBound, idOrderKey } from '../ordering/order.ts';
 import { lastNDays, periodLiteral } from './date-literals.ts';
 import { idMatch, isIdCompare, isIdField } from './ids.ts';
 import { labelOf } from './label.ts';
-import { describeOf, fieldAt, isIdPath, valueAt } from './paths.ts';
+import { askedEntries, isPicklistFilter, meets, type AskedEntries, type PicklistFilter } from './multi-picklist.ts';
+import { describeOf, fieldAt, isIdPath, objectAt, valueAt } from './paths.ts';
 import { isHiddenAsName, isPolymorphic, pointsToUsers } from './polymorphic.ts';
 import { parentRow } from '../views/computed-views.ts';
 
+type Comparison = Extract<QueryCondition, { kind: 'compare' }>;
+
 const ORDERINGS = new Set(['<', '>', '<=', '>=']);
 
-export function holds(at: Asking, d: SObjectDescribe, c: Extract<QueryCondition, { kind: 'compare' }>, v: Value): boolean {
+export function holds(at: Asking, d: SObjectDescribe, c: Comparison, v: Value): boolean {
   if (!c.fn && isIdCompare(c) && isIdField(fieldAt(at, d, c.path))) return idMatch(c, v);
   const bound = c.value;
   const ordersIds = ORDERINGS.has(c.op) && (!c.fn || c.fn === 'min' || c.fn === 'max') && isIdPath(at, d, c.path);
@@ -21,7 +24,7 @@ export function holds(at: Asking, d: SObjectDescribe, c: Extract<QueryCondition,
   return test(at, c, v);
 }
 
-function test(at: Asking, c: Extract<QueryCondition, { kind: 'compare' }>, v: Value): boolean {
+function test(at: Asking, c: Comparison, v: Value): boolean {
   if (!Array.isArray(c.value) && c.value?.t === 'LastNDays') return lastNDays(at, c.value, c.op, v);
   if (!Array.isArray(c.value) && c.value?.t === 'Period') return periodLiteral(at, c.value, c.op, v);
   const list = Array.isArray(c.value) ? c.value : [c.value];
@@ -112,16 +115,76 @@ function ownerShows(at: Asking, r: StoredRecord, { hops, owner }: OwnerPath, all
 
 export function filtered<R extends StoredRecord>(at: Asking, d: SObjectDescribe, rows: readonly R[], where: QueryCondition, allRows: boolean | undefined): R[] {
   const owners = at.run.host.isolatedTest() ? ownerPaths(at, d, where) : [];
-  return rows.filter((r) => matches(at, d, r, where, allRows) && owners.every((o) => ownerShows(at, r, o, allRows)));
+  const filter: Filter = { at, d, allRows, asked: new Map() };
+  const parents = excludesOnParent(where) ? [...requiredParents(filter, where).values()] : [];
+  return rows.filter((r) => parents.every((path) => hasParent(filter, r, path)) && matches(filter, r, where) && owners.every((o) => ownerShows(at, r, o, allRows)));
 }
 
-function matches(at: Asking, d: SObjectDescribe, r: StoredRecord, c: QueryCondition, allRows: boolean | undefined): boolean {
+interface Filter {
+  at: Asking;
+  d: SObjectDescribe;
+  allRows: boolean | undefined;
+  asked: Map<PicklistFilter, AskedEntries>;
+}
+
+function askedBy({ at, d, asked }: Filter, c: PicklistFilter): AskedEntries {
+  if (c.toLabel) throw new NotImplementedError(`toLabel with ${c.op.toUpperCase()}`, at.loc);
+  let out = asked.get(c);
+  if (!out) asked.set(c, (out = askedEntries(at, objectAt(at, d, c.path), fieldAt(at, d, c.path)!, c.value as Value[])));
+  return out;
+}
+
+function matches(filter: Filter, r: StoredRecord, c: QueryCondition): boolean {
+  const { at, d, allRows } = filter;
+  const inner = c.kind === 'not' ? c.item : c;
+  if (isPicklistFilter(inner)) return meets(inner.op, c.kind === 'not', valueAt(at, d, r, inner.path, allRows, 'filtering on'), askedBy(filter, inner));
   if (c.kind === 'not') {
     const negation = negationOf(c.item);
-    return negation ? matches(at, d, r, negation, allRows) : !matches(at, d, r, c.item, allRows);
+    return negation ? matches(filter, r, negation) : !matches(filter, r, c.item);
   }
-  if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => matches(at, d, r, x, allRows)) : c.items.some((x) => matches(at, d, r, x, allRows));
+  if (c.kind !== 'compare') return c.kind === 'and' ? c.items.every((x) => matches(filter, r, x)) : c.items.some((x) => matches(filter, r, x));
   const raw = valueAt(at, d, r, c.path, allRows, 'filtering on');
   const v = c.toLabel ? labelOf(fieldAt(at, d, c.path), raw) : raw;
   return holds(at, d, c, v);
+}
+
+function excludesOnParent(c: QueryCondition): boolean {
+  if (c.kind === 'compare') return c.op === 'excludes' && c.path.length > 1;
+  return c.kind === 'not' ? excludesOnParent(c.item) : c.items.some(excludesOnParent);
+}
+
+type ParentPaths = ReadonlyMap<string, readonly string[]>;
+
+const NO_PARENTS: ParentPaths = new Map();
+
+function requiredParents(filter: Filter, c: QueryCondition, negated = false): ParentPaths {
+  if (c.kind === 'not') {
+    const negation = negationOf(c.item);
+    return negation ? requiredParents(filter, negation) : requiredParents(filter, c.item, true);
+  }
+  if (c.kind !== 'compare') {
+    const required = c.items.map((x) => requiredParents(filter, x));
+    if (c.kind === 'and') return new Map(required.flatMap((paths) => [...paths]));
+    const [first = NO_PARENTS, ...rest] = required;
+    return new Map([...first].filter(([key]) => rest.every((paths) => paths.has(key))));
+  }
+  const path = dateFunctionOf(c.path)?.path ?? c.path;
+  if (path.length < 2 || metWithoutParent(filter, c, negated)) return NO_PARENTS;
+  return new Map(path.slice(0, -1).map((_, i) => [path.slice(0, i + 1).join('.').toLowerCase(), path.slice(0, i + 1)]));
+}
+
+function metWithoutParent(filter: Filter, c: Comparison, negated: boolean): boolean {
+  if (!isPicklistFilter(c)) return holds(filter.at, filter.d, c, null) !== negated;
+  return (negated || c.op === 'includes') && meets(c.op, negated, null, askedBy(filter, c));
+}
+
+function hasParent({ at, d, allRows }: Filter, r: StoredRecord, path: readonly string[]): boolean {
+  let row: StoredRecord | undefined = r;
+  let on = d;
+  for (const name of path) {
+    row = parentRow(at, row, findRelationship(on, name)!, allRows);
+    if (!row) return false;
+    on = row.describe;
+  }
+  return true;
 }

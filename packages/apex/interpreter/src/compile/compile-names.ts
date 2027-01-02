@@ -14,6 +14,7 @@ import { after, before, chainProbe, probeOf } from '../coverage/probes.ts';
 import { instanceMember, labelValue, leftOfDot, storageKey, type InstanceMember, memberNamed, staticMember } from '../program/names.ts';
 import { sobjectTypeMember, memberPlace, nativeStaticPlace } from '../calls/places.ts';
 import { ready, readProperty, accessOf, optionalAccess } from '../calls/members.ts';
+import { foundNoRow } from '../types/typing.ts';
 import { staticType } from '../types/static-types.ts';
 import type { UserClass } from '@napex/apex-type-checker';
 import type { ClassInfo } from '../program/world.ts';
@@ -101,7 +102,7 @@ function valueDot(b: Build, e: A.DotExpr, keep: boolean, hit: Probe | undefined)
   return (rt, f) => {
     const v = left(rt, f);
     if (v === null) return e.safe ? cut : nullAt(rt, e.loc);
-    if (v === CUT) return cut;
+    if (v === CUT || (e.safe && foundNoRow(v))) return cut;
     if (v === NO_PARENT) return e.safe ? cut : !keep && unchecked(typed(rt, f)) ? boolean(false) : noParent;
     rt.at(e.loc);
     const out = read(rt, v);

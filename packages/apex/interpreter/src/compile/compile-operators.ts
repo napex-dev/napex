@@ -9,6 +9,8 @@ import { compileExpr } from './compile.ts';
 import { binary, isNumber, negate } from '../operators/ops.ts';
 import type { Build } from '../program/scope.ts';
 import { convert } from '../types/convert.ts';
+import { sobjectType } from '../program/classes.ts';
+import { foundNoRow, onlyRow } from '../types/typing.ts';
 import { after, chainProbe, probeOf } from '../coverage/probes.ts';
 import { placeCode } from './compile-assign.ts';
 import { arith, equals, joined, numberObjectEquals, truthy } from '../operators/value-semantics.ts';
@@ -93,6 +95,14 @@ function coalesce(b: Build, e: A.BinaryExpr): Code {
   return (rt, f) => {
     const at = place?.(rt, f);
     const left = at ? at.get() : value!(rt, f);
+    if (left?.t === 'Ref' && left.v.queryResult) {
+      const rows = foundNoRow(left) ? right(rt, f) : left;
+      rt.at(e.loc);
+      const joined = staticType(rt.program, e, f.owner, b, rt.scriptFrame);
+      if (joined && rows?.t === 'Ref' && rows.v.type.name === 'List' && (joined.toLowerCase() === 'sobject' || sobjectType(rt.program, joined))) return onlyRow(rows.v);
+      return joined ? convert(rt.program, rows, joined) : rows;
+    }
+    if (at?.childRows && left?.t === 'Ref' && (left.v.native as { items: Value[] }).items.length === 0) throw new NotImplementedError('?? on a child relationship without rows', e.loc);
     if (left !== null) return left;
     const other = right(rt, f);
     rt.at(e.loc);

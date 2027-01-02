@@ -17,6 +17,7 @@ import { instanceMember, labelValue, leftOfDot, storageKey, memberNamed, staticM
 import { sobjectTypeMember, memberPlace, nativeStaticPlace, writeField, type Place } from '../calls/places.ts';
 import { type Access, ready, optionalAccess } from '../calls/members.ts';
 import { arith } from '../operators/value-semantics.ts';
+import { foundNoRow } from '../types/typing.ts';
 import { staticType } from '../types/static-types.ts';
 import type { ClassInfo } from '../program/world.ts';
 import { Program } from '../program/program.ts';
@@ -170,7 +171,7 @@ function memberWriter(b: Build, e: A.AssignExpr, target: A.DotExpr, rhs: Code): 
 }
 
 function memberTarget(rt: Run, on: Value, target: A.DotExpr): Place {
-  if (on === CUT || ((on === null || on === NO_PARENT) && target.safe)) return { type: anyType(target.loc), get: () => null, set: () => {} };
+  if (on === CUT || (target.safe && (on === null || on === NO_PARENT || foundNoRow(on)))) return { type: anyType(target.loc), get: () => null, set: () => {} };
   if (on === NO_PARENT) {
     return {
       type: anyType(target.loc),

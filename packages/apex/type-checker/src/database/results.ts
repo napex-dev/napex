@@ -18,10 +18,44 @@ export function queryResult(ck: Checker, value: A.Expr): StaticType | undefined 
 
 const itemOf = (t: Named, ...holders: string[]): StaticType | undefined => (t.args.length === 1 && holders.some((holder) => isNamed(t, holder)) ? t.args[0] : undefined);
 
-const holds = (t: StaticType, record: Named): boolean => t.kind !== 'named' || isNamed(t, record.name) || (!t.user && (isNamed(t, 'SObject') || isNamed(t, 'Object')));
+const holds = (t: StaticType, record: Named): boolean => t.kind !== 'named' || isNamed(t, record.name) || (isNamed(record, 'SObject') && !!t.sobject) || (!t.user && (isNamed(t, 'SObject') || isNamed(t, 'Object')));
+
+export function queriedRows(ck: Checker, e: A.Expr): Named | undefined {
+  if (e.kind === 'Binary') {
+    const joined = e.op === '??' ? coalescedRows(ck, e) : undefined;
+    return joined && joined !== 'refused' && itemOf(joined as Named, 'List') ? (joined as Named) : undefined;
+  }
+  if (isDatabaseCall(ck, e, 'query') || isDatabaseCall(ck, e, 'querywithbinds')) return named('List', [named('SObject')]) as Named;
+  const rows = e.kind === 'Soql' ? queryResult(ck, e) : undefined;
+  return rows?.kind === 'named' && isNamed(rows, 'List') ? rows : undefined;
+}
+
+export function coalescedRows(ck: Checker, e: A.BinaryExpr): StaticType | 'refused' | undefined {
+  const [left, right] = [queriedRows(ck, e.left), queriedRows(ck, e.right)];
+  if (left) return besideRows(left, right ?? ck.types.get(e.right) ?? UNKNOWN);
+  if (!right) return undefined;
+  const joined = besideRows(right, ck.types.get(e.left) ?? UNKNOWN);
+  return joined === 'refused' ? UNKNOWN : joined;
+}
+
+function besideRows(rows: Named, other: StaticType): StaticType | 'refused' {
+  if (other.kind === 'null') return rows;
+  if (other.kind !== 'named') return UNKNOWN;
+  if (isNamed(other, 'Object')) return other;
+  const record = rows.args[0] as Named;
+  const item = itemOf(other, 'List');
+  const beside = item ?? other;
+  if (beside.kind !== 'named' || isNamed(beside, 'Object')) return UNKNOWN;
+  if (beside.sobject || isNamed(beside, 'SObject') || isNamed(beside, record.name)) return holds(beside, record) ? (item ? rows : other) : 'refused';
+  return isScalar(other) ? 'refused' : UNKNOWN;
+}
+
+export function rowsShown(ck: Checker, e: A.Expr): StaticType {
+  return queriedRows(ck, e) ?? ck.types.get(e) ?? UNKNOWN;
+}
 
 export function soqlAssignment(ck: Checker, value: A.Expr, to: StaticType, loc: A.Loc, refusal: 'assignment' | 'conversion' = 'assignment') {
-  const from = queryResult(ck, value);
+  const from = value.kind === 'Binary' ? queriedRows(ck, value) : queryResult(ck, value);
   if (!from || from.kind !== 'named' || to.kind !== 'named' || isNamed(to, 'Object')) return;
   const refuse = () => ck.report(`Illegal ${refusal} from ${shownType(ck, from)} to ${shownType(ck, to)}`, loc);
   if (isNamed(from, 'Integer')) {
@@ -37,6 +71,7 @@ export function soqlAssignment(ck: Checker, value: A.Expr, to: StaticType, loc: 
   if (wanted) {
     if (!holds(wanted, element)) refuse();
   } else if (to.args.length || !holds(to, element)) refuse();
+  else if (value.kind === 'Binary') ck.types.set(value, to);
 }
 
 function loopProblem(ck: Checker, value: A.Expr, from: Named, variable: Named): string | undefined {

@@ -17,6 +17,7 @@ import { refusesEnumThroughType, refusesInstanceThroughType, refusesStaticThroug
 import { chooseAt, takesArgument } from '../types/user-overloads.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 import { refusedKind, shownType } from '../types/conversions.ts';
+import { queriedRows } from '../database/results.ts';
 import { argumentAssignable, classOfObjectName, classType, enumName, nativeNamed, parseSig, valueOfSig } from '../types/typing.ts';
 
 export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
@@ -100,7 +101,8 @@ export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
     if (object) return missing(object.name), UNKNOWN;
     return settingInstance(ck, e) ?? UNKNOWN;
   }
-  return instanceCall(ck, target.type, e.name, args, missing, e);
+  const rows = e.safe || e.target!.kind === 'Binary' ? queriedRows(ck, e.target!) : undefined;
+  return instanceCall(ck, rows ?? target.type, e.name, args, missing, e);
 }
 
 function outerStatics(ck: Checker, cls: UserClass, name: string): Candidate[] {

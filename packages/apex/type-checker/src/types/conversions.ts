@@ -69,7 +69,7 @@ export function refusedKind(ck: Checker, from: Named, to: Named): boolean {
 
 export function shownType(ck: Checker, t: StaticType): string {
   if (t.kind === 'named' && t.args.length) return formatStatic(t).replace(/<.*/, () => `<${t.args.map((a) => shownType(ck, a)).join(',')}>`);
-  if (t.kind === 'named' && ['platform', 'native'].includes(kindOfValue(ck, t)!)) {
+  if (t.kind === 'named' && (['platform', 'native'].includes(kindOfValue(ck, t)!) || (!t.user && /^sobject(type|field)$/i.test(t.name)))) {
     const native = ck.natives.findClass(t.name);
     if (native) return fullNativeName(native);
   }

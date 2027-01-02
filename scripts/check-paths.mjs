@@ -21,8 +21,10 @@ for (const path of known) {
 }
 
 function there(doc, path, link) {
-  if (known.has(posix.join(posix.dirname(doc), path)) || existsSync(join(root, path))) return true;
-  return !link && !path.startsWith(".") && endings.has(path);
+  if (known.has(posix.join(posix.dirname(doc), path))) return true;
+  if (link) return false;
+  if (existsSync(join(root, path))) return true;
+  return !path.startsWith(".") && endings.has(path);
 }
 
 function namesOfPath(path) {

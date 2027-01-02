@@ -16,6 +16,7 @@ describe('the paths named in documents', () => {
     'the whole path, `packages/org/src/records/limits.ts`',
     'the end of one, `records/limits.ts` or `limits.ts`',
     'a folder, `packages/org/src/records/` or `packages/org`',
+    'a link up to the repository root, [script](../scripts/a.mjs#usage)',
     'a link beside the document, [saves](explanation/design/saves.md#order)',
     'a pattern, `packages/*/src/index.ts`, and a placeholder, `cases/<area>/NNN-<slug>.apex`',
     'a file of the reader, `force-app/main/default/classes/A.cls` or `.napexrc`',
@@ -32,6 +33,7 @@ describe('the paths named in documents', () => {
     ['a bare file name', '`save-limits.ts`'],
     ['a folder', '`packages/stdlib`'],
     ['a link', '[gone](explanation/gone.md)'],
+    ['a link missing its parent traversal', '[script](scripts/a.mjs#usage)'],
   ])('refuses %s of a file that is gone, and says where', (_, text) => {
     const r = check('docs/a.md', `one\n${text}`);
     expect(r.stderr).toContain('docs/a.md:2');

@@ -6,7 +6,7 @@ export { gapOfHeld, UNHELD, unheldFields, unrecorded } from './store/unheld.ts';
 export { autoNumberFields, unmadeFields } from './store/auto-number.ts';
 export { callOut, callOutToWebService, callOutWithoutRequest, calloutLimit, calloutsMade, markDml } from './run/callouts.ts';
 export { closeTestContext, commitWork, inBatchTransaction, inFinalizerContext, inLimitContext, openTestContext } from './run/limit-context.ts';
-export { ENTITY_DEFINITION, entityId, entityName, entityRecord, FIELD_DEFINITION, fieldDefinitionValue, fieldRecord, isEntityLookup, isFieldLookup } from './entity-definition.ts';
+export { ENTITY_DEFINITION, ENTITY_QUERY_MORE, QUERY_BATCH_ROWS, entityId, entityName, entityRecord, FIELD_DEFINITION, fieldDefinitionValue, fieldRecord, isEntityLookup, isFieldLookup } from './entity-definition.ts';
 export { dropSetupRows, hiddenFromQuery } from './store/hidden-setup-rows.ts';
 export { claimSignature, countQueueable, jobAborted } from './run/async-jobs-state.ts';
 export {
@@ -36,6 +36,7 @@ export { padToScale } from './store/number-scale.ts';
 export { fiscalYearStartsInJanuary, todayOf, weekStart } from './org-calendar.ts';
 export { adoptRecords, createOrgRun, type Kind, type Kinds, splitRun, undoPoint, type UndoPoint } from './run/org-run.ts';
 export { atContextStart, atMark, type Mark, orgZone, rowsNamed, type Snapshot, type StoredRecord } from './store/held-store.ts';
+export { entriesOf, entryKnowledge, noteEntries } from './run/picklist-entries.ts';
 export { noteReferenced, referencedOnly } from './run/referenced-objects.ts';
 export { ORGANIZATION_ID, ownUserId, runAs, runAsUser, RUNNING_USER_ID, runningLanguage, runningLocale, runningTimeZone, runningUserId, userField } from './run/running-user.ts';
 export { parseCsv, readSeed, readSetupRecords, SeedError, MISSING_CONTENT, ZIPPED_FOLDER } from './store/seed.ts';

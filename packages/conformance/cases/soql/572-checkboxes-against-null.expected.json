@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "custom own = null brackets {2} query {2} not brackets {1} not query {1}"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "custom own != null brackets {1} query {1} not brackets {2} not query {2}"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "custom own = nullBoolean brackets {2} query {2} not brackets {1} not query {1}"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "custom own != nullBoolean brackets {1} query {1} not brackets {2} not query {2}"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "custom own IN null Set brackets {2} query System.NullPointerException: Attempt to de-reference a null object not brackets {1} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "custom own NOT IN null Set brackets {1} query System.NullPointerException: Attempt to de-reference a null object not brackets {2} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "custom own IN {null} List brackets {2} query {2} not brackets {1} not query {1}"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "custom own NOT IN {null} List brackets {1} query {1} not brackets {2} not query {2}"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "custom own IN {null} Set brackets {2} query {2} not brackets {1} not query {1}"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "custom own NOT IN {null} Set brackets {1} query {1} not brackets {2} not query {2}"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "custom own IN {null,true} List brackets {12} query {12} not brackets {} not query {}"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "custom own NOT IN {null,true} List brackets {} query {} not brackets {12} not query {12}"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "custom own IN {null,true} Set brackets {12} query {12} not brackets {} not query {}"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "custom own NOT IN {null,true} Set brackets {} query {} not brackets {12} not query {12}"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "custom own = true brackets {1} query {1} not brackets {2} not query {2}"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "custom own = false brackets {2} query {2} not brackets {1} not query {1}"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "custom parent = null brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 142,
+      "level": "DEBUG",
+      "message": "custom parent != null brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "custom parent = nullBoolean brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "custom parent != nullBoolean brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "custom parent IN null Set brackets {23} query System.NullPointerException: Attempt to de-reference a null object not brackets {1} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 166,
+      "level": "DEBUG",
+      "message": "custom parent NOT IN null Set brackets {1} query System.NullPointerException: Attempt to de-reference a null object not brackets {23} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 172,
+      "level": "DEBUG",
+      "message": "custom parent IN {null} List brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 178,
+      "level": "DEBUG",
+      "message": "custom parent NOT IN {null} List brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 184,
+      "level": "DEBUG",
+      "message": "custom parent IN {null} Set brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 190,
+      "level": "DEBUG",
+      "message": "custom parent NOT IN {null} Set brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 196,
+      "level": "DEBUG",
+      "message": "custom parent IN {null,true} List brackets {123} query {123} not brackets {} not query {}"
+    },
+    {
+      "line": 202,
+      "level": "DEBUG",
+      "message": "custom parent NOT IN {null,true} List brackets {} query {} not brackets {123} not query {123}"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "custom parent IN {null,true} Set brackets {123} query {123} not brackets {} not query {}"
+    },
+    {
+      "line": 214,
+      "level": "DEBUG",
+      "message": "custom parent NOT IN {null,true} Set brackets {} query {} not brackets {123} not query {123}"
+    },
+    {
+      "line": 220,
+      "level": "DEBUG",
+      "message": "custom parent = true brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 226,
+      "level": "DEBUG",
+      "message": "custom parent = false brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "standard own = null brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 256,
+      "level": "DEBUG",
+      "message": "standard own != null brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 262,
+      "level": "DEBUG",
+      "message": "standard own = nullBoolean brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 268,
+      "level": "DEBUG",
+      "message": "standard own != nullBoolean brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 274,
+      "level": "DEBUG",
+      "message": "standard own IN null Set brackets {23} query System.NullPointerException: Attempt to de-reference a null object not brackets {1} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 280,
+      "level": "DEBUG",
+      "message": "standard own NOT IN null Set brackets {1} query System.NullPointerException: Attempt to de-reference a null object not brackets {23} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 286,
+      "level": "DEBUG",
+      "message": "standard own IN {null} List brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 292,
+      "level": "DEBUG",
+      "message": "standard own NOT IN {null} List brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 298,
+      "level": "DEBUG",
+      "message": "standard own IN {null} Set brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 304,
+      "level": "DEBUG",
+      "message": "standard own NOT IN {null} Set brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 310,
+      "level": "DEBUG",
+      "message": "standard own IN {null,true} List brackets {123} query {123} not brackets {} not query {}"
+    },
+    {
+      "line": 316,
+      "level": "DEBUG",
+      "message": "standard own NOT IN {null,true} List brackets {} query {} not brackets {123} not query {123}"
+    },
+    {
+      "line": 322,
+      "level": "DEBUG",
+      "message": "standard own IN {null,true} Set brackets {123} query {123} not brackets {} not query {}"
+    },
+    {
+      "line": 328,
+      "level": "DEBUG",
+      "message": "standard own NOT IN {null,true} Set brackets {} query {} not brackets {123} not query {123}"
+    },
+    {
+      "line": 334,
+      "level": "DEBUG",
+      "message": "standard own = true brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 340,
+      "level": "DEBUG",
+      "message": "standard own = false brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 364,
+      "level": "DEBUG",
+      "message": "standard parent = null brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 370,
+      "level": "DEBUG",
+      "message": "standard parent != null brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 376,
+      "level": "DEBUG",
+      "message": "standard parent = nullBoolean brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 382,
+      "level": "DEBUG",
+      "message": "standard parent != nullBoolean brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 388,
+      "level": "DEBUG",
+      "message": "standard parent IN null Set brackets {23} query System.NullPointerException: Attempt to de-reference a null object not brackets {1} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "standard parent NOT IN null Set brackets {1} query System.NullPointerException: Attempt to de-reference a null object not brackets {23} not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 400,
+      "level": "DEBUG",
+      "message": "standard parent IN {null} List brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 406,
+      "level": "DEBUG",
+      "message": "standard parent NOT IN {null} List brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 412,
+      "level": "DEBUG",
+      "message": "standard parent IN {null} Set brackets {23} query {23} not brackets {1} not query {1}"
+    },
+    {
+      "line": 418,
+      "level": "DEBUG",
+      "message": "standard parent NOT IN {null} Set brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 424,
+      "level": "DEBUG",
+      "message": "standard parent IN {null,true} List brackets {123} query {123} not brackets {} not query {}"
+    },
+    {
+      "line": 430,
+      "level": "DEBUG",
+      "message": "standard parent NOT IN {null,true} List brackets {} query {} not brackets {123} not query {123}"
+    },
+    {
+      "line": 436,
+      "level": "DEBUG",
+      "message": "standard parent IN {null,true} Set brackets {123} query {123} not brackets {} not query {}"
+    },
+    {
+      "line": 442,
+      "level": "DEBUG",
+      "message": "standard parent NOT IN {null,true} Set brackets {} query {} not brackets {123} not query {123}"
+    },
+    {
+      "line": 448,
+      "level": "DEBUG",
+      "message": "standard parent = true brackets {1} query {1} not brackets {23} not query {23}"
+    },
+    {
+      "line": 454,
+      "level": "DEBUG",
+      "message": "standard parent = false brackets {23} query {23} not brackets {1} not query {1}"
+    }
+  ],
+  "exception": null
+}

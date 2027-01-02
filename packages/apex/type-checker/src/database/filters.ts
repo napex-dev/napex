@@ -1,7 +1,7 @@
-// Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (case compile/300).
+// Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (cases compile/300, 327, 328).
 
 import type * as A from '@napex/apex-parser';
-import { dateFunctionOf, type FieldDescribe } from '@napex/apex-model';
+import { LIKE_FOR_TEXT, NOT_FOR_IDS, ORDERINGS, dateFunctionOf, type FieldDescribe, type QueryOp } from '@napex/apex-model';
 import { isNamed, type Named, type StaticType } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { declaredByUser } from '../types/narrowing.ts';
@@ -62,8 +62,6 @@ const LITERAL_TYPES: Partial<Record<ColumnClass, string>> = { decimal: 'double',
 
 const RECORD_ID = /^([a-z0-9]{15}|[a-z0-9]{18})$/i;
 
-const ORDERING = new Set(['<', '>', '<=', '>=']);
-
 const WRITTEN = new Set<A.Expr['kind']>(['Literal', 'Cast', 'Binary', 'Unary', 'Dot']);
 
 export function boundType(ck: Checker, expr: A.Expr): Named | undefined {
@@ -74,17 +72,19 @@ export function boundType(ck: Checker, expr: A.Expr): Named | undefined {
 
 const listItem = (t: StaticType): StaticType | undefined => (t.kind === 'named' && !t.user && t.args.length === 1 && /^(system\.)?(list|set)$/i.test(t.name) ? t.args[0] : undefined);
 
+export const isPicklistOperator = (op: QueryOp): boolean => op === 'includes' || op === 'excludes';
+
 function operatorProblem(op: A.SoqlCondition & { kind: 'compare' }, column: ColumnClass): string | undefined {
   if (op.op === 'like') {
-    if (column === 'id') return 'invalid operator on id field';
-    return column === 'string' || column === 'multipicklist' ? undefined : 'like operator only valid on string field';
+    if (column === 'id') return NOT_FOR_IDS;
+    return column === 'string' || column === 'multipicklist' ? undefined : LIKE_FOR_TEXT;
   }
-  if (op.op === 'includes' || op.op === 'excludes') {
-    if (column === 'id') return 'invalid operator on id field';
+  if (isPicklistOperator(op.op)) {
+    if (column === 'id') return NOT_FOR_IDS;
     if (column === 'boolean') return 'boolean fields can only use the = or != operator';
     return column === 'multipicklist' ? undefined : 'includes or excludes operator only valid on multipicklist field';
   }
-  if (!ORDERING.has(op.op)) return undefined;
+  if (!ORDERINGS.has(op.op)) return undefined;
   if (column === 'boolean') return 'boolean fields can only use the = or != operator';
   return op.value.kind === 'literal' && op.value.literal.type === 'Null' ? 'invalid operator' : undefined;
 }
@@ -108,11 +108,11 @@ function literalFits(column: ColumnClass, value: A.SoqlValue): boolean {
 
 const isTime = (value: A.SoqlValue): boolean => value.kind === 'unsupported' && /\d\d:\d\d/.test(value.feature);
 
-function literalProblem(f: FieldDescribe, column: ColumnClass, value: A.SoqlValue): string | undefined {
+function literalProblem(subject: string, column: ColumnClass, value: A.SoqlValue): string | undefined {
   if (!(value.kind === 'literal' || DATES.has(value.kind) || isTime(value))) return undefined;
   if (!literalFits(column, value)) {
     const wanted = LITERAL_TYPES[column];
-    return wanted ? `value of filter criterion for field '${f.name}' must be of type ${wanted} and should not be enclosed in quotes` : `value of filter criterion for field '${f.name}' must be of type string and should be enclosed in quotes`;
+    return wanted ? `value of filter criterion for ${subject} must be of type ${wanted} and should not be enclosed in quotes` : `value of filter criterion for ${subject} must be of type string and should be enclosed in quotes`;
   }
   if (column !== 'id' || value.kind !== 'literal' || value.literal.type !== 'String') return undefined;
   const written = String(value.literal.value);
@@ -140,12 +140,13 @@ function boundProblem(ck: Checker, column: Column, wanted: ColumnClass, expr: A.
   return `Invalid bind expression type of ${boundName(ck, t)} for column of type ${name}`;
 }
 
-export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c: Extract<A.SoqlCondition, { kind: 'compare' }>): Problem | undefined {
+export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c: Extract<A.SoqlCondition, { kind: 'compare' }>, subject = `field '${column.field.name}'`): Problem | undefined {
   const several = c.op === 'in' || c.op === 'not in';
+  const picks = isPicklistOperator(c.op);
   if (c.value.kind === 'bind') {
     const t = boundType(ck, c.value.expr);
     if (several && t?.kind === 'named' && !listItem(t) && !isNamed(t, 'Iterable')) return { message: 'IN operator must be used with an iterable expression' };
-    const message = boundProblem(ck, column, wanted, c.value.expr, false);
+    const message = boundProblem(ck, column, wanted, c.value.expr, picks);
     return message ? { message } : undefined;
   }
   const items = c.value.kind === 'list' ? c.value.items : [c.value];
@@ -155,7 +156,7 @@ export function valueProblem(ck: Checker, column: Column, wanted: ColumnClass, c
       if (message) return { message };
       continue;
     }
-    const message = literalProblem(column.field, wanted, item);
+    const message = picks && item.kind === 'literal' && item.literal.type === 'Null' ? 'invalid operator' : literalProblem(subject, wanted, item);
     if (message) return { message, col: c.col };
   }
   return undefined;
@@ -168,6 +169,15 @@ export function filterProblem(ck: Checker, column: Column, c: Extract<A.SoqlCond
   if (wanted === 'unfilterable') return { message: `field '${column.field.name}' can not be filtered in a query call`, col: c.col };
   const operator = operatorProblem(c, wanted);
   return operator ? { message: operator, col: c.col } : valueProblem(ck, column, wanted, c);
+}
+
+export function dateCallProblem(ck: Checker, d: Column['object'], c: Extract<A.SoqlCondition, { kind: 'compare' }>): Problem | undefined {
+  const call = dateFunctionOf(c.path);
+  const column = call && columnOf(ck, d, call.path);
+  if (!column) return undefined;
+  const wanted = call.fn === 'day_only' ? 'date' : 'integer';
+  const operator = operatorProblem(c, wanted);
+  return operator ? { message: operator, col: c.col } : valueProblem(ck, column, wanted, c, `expression ${c.path[0]}`);
 }
 
 export function conditionColumn(ck: Checker, d: Column['object'], path: string[]): Column | undefined {

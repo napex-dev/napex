@@ -1,6 +1,7 @@
 // SOQL Id comparison: the 18-character form of an Id, and the refusal of a literal that is no Id (case soql/079).
 
-import { ApexException, idSuffix, sobjectOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
+import { ApexException, LIKE_FOR_TEXT, NOT_FOR_IDS, NotImplementedError, idSuffix, sobjectOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
+import type { Asking } from '../querier.ts';
 
 type Compare = Pick<Extract<QueryCondition, { kind: 'compare' }>, 'op' | 'value' | 'literal'>;
 
@@ -41,6 +42,19 @@ function checkBindTypes(c: Compare, field: FieldDescribe | undefined): void {
   if (record && column) throw new ApexException('System.QueryException', `Invalid bind expression type of ${record.describe.name} for column of type ${column}`);
 }
 
+const NOT_TEXT = new Set(['boolean', 'int', 'long', 'double', 'currency', 'percent', 'date', 'datetime', 'time']);
+
+function checkLike(at: Asking, c: Extract<QueryCondition, { kind: 'compare' }>, field: FieldDescribe | undefined): void {
+  if (c.op !== 'like' || !field) return;
+  if (isIdField(field)) throw new ApexException('System.QueryException', NOT_FOR_IDS);
+  if (NOT_TEXT.has(field.type)) throw new ApexException('System.QueryException', LIKE_FOR_TEXT);
+  const type = c.elementType ?? (Array.isArray(c.value) ? undefined : c.value?.t);
+  if (!type || /^(system\.)?(string|id)$/i.test(type)) return;
+  const shown = /^(system\.)?object$/i.test(type) ? 'ANY' : /^(system\.)?integer$/i.test(type) ? 'Integer' : at.sobject(type)?.name;
+  if (!shown) throw new NotImplementedError('a LIKE pattern that is not text', at.loc);
+  throw new ApexException('System.QueryException', `Invalid bind expression type of ${shown} for column of type String`);
+}
+
 export const isIdField = (f: FieldDescribe | undefined): boolean => f?.type === 'id' || f?.type === 'reference';
 
 function checkTemporalLiteral(c: Extract<QueryCondition, { kind: 'compare' }>, f: FieldDescribe | undefined): void {
@@ -49,11 +63,12 @@ function checkTemporalLiteral(c: Extract<QueryCondition, { kind: 'compare' }>, f
   throw new ApexException('System.QueryException', `value of filter criterion for field '${f.name}' must be of type ${type} and should not be enclosed in quotes`);
 }
 
-export function checkWhereIds(c: QueryCondition, fieldAt: (path: readonly string[]) => FieldDescribe | undefined): void {
-  if (c.kind === 'not') return checkWhereIds(c.item, fieldAt);
-  if (c.kind !== 'compare') return c.items.forEach((x) => checkWhereIds(x, fieldAt));
+export function checkWhereIds(at: Asking, c: QueryCondition, fieldAt: (path: readonly string[]) => FieldDescribe | undefined): void {
+  if (c.kind === 'not') return checkWhereIds(at, c.item, fieldAt);
+  if (c.kind !== 'compare') return c.items.forEach((x) => checkWhereIds(at, x, fieldAt));
   if (c.fn) return;
   checkTemporalLiteral(c, fieldAt(c.path));
   checkBindTypes(c, fieldAt(c.path));
+  checkLike(at, c, fieldAt(c.path));
   if (isIdField(fieldAt(c.path))) checkIdLiterals(c);
 }

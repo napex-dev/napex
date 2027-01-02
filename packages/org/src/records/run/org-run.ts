@@ -139,6 +139,7 @@ const KINDS: Kinds<OrgState> = {
     },
     carry: (loaded) => new Map(loaded),
   },
+  picklistEntries: { fresh: () => ({ saved: new Set(), tried: new Set() }), undo: 'stays', carry: ({ saved, tried }) => ({ saved: new Set(), tried: new Set([...tried, ...saved]) }) },
 };
 
 const NAMES = Object.keys(KINDS) as (keyof OrgState)[];

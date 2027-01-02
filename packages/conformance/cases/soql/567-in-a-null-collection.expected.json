@@ -1,0 +1,128 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "text null List in brackets System.NullPointerException: Attempt to de-reference a null object query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "text null List not in brackets System.NullPointerException: Attempt to de-reference a null object query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "text null Set in brackets {3} query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "text null Set not in brackets {124} query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "text empty List in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "text empty List not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "text empty Set in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "text empty Set not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "text {null} List in brackets {3} query {3} withBinds {3}"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "text {null} List not in brackets {124} query {124} withBinds {124}"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "text {null} Set in brackets {3} query {3} withBinds {3}"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "text {null} Set not in brackets {124} query {124} withBinds {124}"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "id null List in brackets System.NullPointerException: Attempt to de-reference a null object query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "id null List not in brackets System.NullPointerException: Attempt to de-reference a null object query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "id null Set in brackets {} query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "id null Set not in brackets {1234} query System.NullPointerException: Attempt to de-reference a null object withBinds System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "id empty List in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "id empty List not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "id empty Set in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 118,
+      "level": "DEBUG",
+      "message": "id empty Set not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "id {null} List in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "id {null} List not in brackets {1234} query {1234} withBinds {1234}"
+    },
+    {
+      "line": 132,
+      "level": "DEBUG",
+      "message": "id {null} Set in brackets {} query {} withBinds {}"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "id {null} Set not in brackets {1234} query {1234} withBinds {1234}"
+    }
+  ],
+  "exception": null
+}

@@ -1,7 +1,7 @@
-// The batches a for loop over a query reads its rows in: which rows are fixed when the query runs, and what they hold is read batch by batch (cases soql/501-512, limits/028).
+// The batches a for loop over a query reads its rows in: which rows are fixed when the query runs, and what they hold is read batch by batch (cases soql/501-512, 603, limits/028).
 
-import { NotImplementedError, sobjectOf, type ApexObject, type LaterChildren, type Query, type SObjectState } from '@napex/apex-model';
-import { countQueryRows, type OrgRun } from '../../records/index.ts';
+import { ApexException, NotImplementedError, sobjectOf, type ApexObject, type LaterChildren, type Query, type SObjectState } from '@napex/apex-model';
+import { countQueryRows, ENTITY_DEFINITION, ENTITY_QUERY_MORE, QUERY_BATCH_ROWS as BATCH_ROWS, type OrgRun } from '../../records/index.ts';
 import type { Answer, Querier } from '../querier.ts';
 import { isActivityView } from '../views/activity-views.ts';
 import { rowsById } from '../views/computed-views.ts';
@@ -12,7 +12,6 @@ import { unqualified } from './qualified.ts';
 import { inQueryMode } from './query.ts';
 import { childQuery } from './shape.ts';
 
-const BATCH_ROWS = 200;
 const CHILD_ROWS_AT_HAND = BATCH_ROWS - 1;
 
 export type Batches = () => readonly ApexObject[];
@@ -31,6 +30,7 @@ const idOf = (row: ApexObject): string | undefined => {
 
 export function queryBatches(looped: LoopedQuery, inLists: boolean): { first: readonly ApexObject[]; rest: Batches } {
   const { run, querier, query, answer } = looped;
+  if (answer.type === ENTITY_DEFINITION && answer.rows.length > BATCH_ROWS) throw new ApexException('System.QueryException', ENTITY_QUERY_MORE);
   const ids = answer.rows.flatMap((row) => idOf(row) ?? []);
   const withoutIds = ids.length < answer.rows.length;
   if (withoutIds && !isAggregate(query) && answer.rows.length > BATCH_ROWS) throw new NotImplementedError(`a for loop over more than ${BATCH_ROWS} rows with no Id`, querier.loc);

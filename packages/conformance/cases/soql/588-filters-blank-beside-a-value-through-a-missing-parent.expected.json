@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('', 'Red') -> f"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('', 'Red') OR Kin__r.Flag__c = false -> bfgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('', 'Red') OR Kin__r.Flag__c = true -> f"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c EXCLUDES ('', 'Red') OR Name = 'n' -> fn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c EXCLUDES ('', 'Red')) -> "
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c EXCLUDES ('', 'Red')) OR Kin__r.Flag__c = false -> bgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c EXCLUDES ('', 'Red')) OR Kin__r.Flag__c = true -> f"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c EXCLUDES ('', 'Red')) OR Name = 'n' -> n"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c INCLUDES ('', 'Red') -> bfgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c INCLUDES ('', 'Red') OR Kin__r.Flag__c = false -> bfgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c INCLUDES ('', 'Red') OR Kin__r.Flag__c = true -> bfgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "Kin__r.Multi__c INCLUDES ('', 'Red') OR Name = 'n' -> bfgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c INCLUDES ('', 'Red')) -> "
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c INCLUDES ('', 'Red')) OR Kin__r.Flag__c = false -> bgn"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c INCLUDES ('', 'Red')) OR Kin__r.Flag__c = true -> f"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "(NOT Kin__r.Multi__c INCLUDES ('', 'Red')) OR Name = 'n' -> n"
+    }
+  ],
+  "exception": null
+}

@@ -33,6 +33,7 @@ function withStandardChildren(described: SObjectSchema, standard: SObjectSchema 
 
 export const RUNNING_USER_SETS = [
   'Sb_Conformance',
+  'Sb_Conformance_Hist',
   'Sb_Conformance_Lead',
   'Sb_Conformance_Readonly',
   'Sb_Conformance_Stop',
@@ -97,18 +98,26 @@ function orgData(variant: string): SchemaStore {
   });
 }
 
+function sharingModelsOf({ sharingModel, externalSharingModel }: SObjectDescribe): Pick<SObjectDescribe, 'sharingModel' | 'externalSharingModel'> {
+  return { ...(sharingModel && { sharingModel }), ...(externalSharingModel && { externalSharingModel }) };
+}
+
 export function scratchSchema(variant: string, classesDir: string, settings: Partial<OrgSettings> = {}): { org: OrgSchema; setup: SeedRecord[] } {
   const standard = openStandardSchema(CONFORMANCE_API_VERSION, variant);
-  const { schema, packaged } = projectSchema(standard, { sourceFolders: sourceFolders(variant), classNames: caseClassNames(classesDir), settings: { ...standard.orgSettings(), ...settings }, variantRecordTypes: variantRecordTypes(variant), permissionSets: RUNNING_USER_SETS });
+  const ownNamespace = variantNamespace(variant);
+  const { schema, packaged } = projectSchema(standard, { sourceFolders: sourceFolders(variant), ...(ownNamespace && { ownNamespace }), classNames: caseClassNames(classesDir), settings: { ...standard.orgSettings(), ...settings }, variantRecordTypes: variantRecordTypes(variant), permissionSets: RUNNING_USER_SETS });
   const data = orgData(variant);
   const recordTypes = data.setupRecords(RUNNING_USER_ID).filter((s) => s.sobject === 'RecordType').flatMap((s) => s.rows);
+  const lacked = new Set([...(variant === 'communities' ? [] : ['accountbrand']), ...(settings.productSchedules ? [] : ['opportunitylineitemschedule'])]);
+  const inTheOrg = (name: string) => !lacked.has(name.toLowerCase()) && !(ownNamespace && name.includes('__') && !name.toLowerCase().startsWith(`${ownNamespace.toLowerCase()}__`));
   const built = new Map<string, SObjectDescribe | undefined>();
   const listed = (name: string) => {
     const key = name.toLowerCase();
+    if (lacked.has(key)) return undefined;
     if (!built.has(key)) {
       const described = data.sobject(name);
       const own = schema.sobject(name);
-      const o = described && own ? rulesOnDescribe(withStandardChildren(described, standard.sobject(name) as SObjectSchema | undefined), own as SObjectSchema) : (described ?? own);
+      const o = described && own ? { ...rulesOnDescribe(withStandardChildren(described, standard.sobject(name) as SObjectSchema | undefined), own as SObjectSchema), ...sharingModelsOf(own) } : (described ?? own);
       const prefix = KEY_PREFIXES[key];
       built.set(key, o && withOrgRecordTypeIds(withOrgAssigned(prefix ? { ...o, keyPrefix: prefix } : o), recordTypes));
     }
@@ -120,7 +129,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
     hidesFields: true,
     mayBeType: (name) => data.objectName(name) !== undefined || schema.mayBeType(name),
     sobject,
-    sobjectNames: () => [...new Set([...schema.sobjectNames(), ...data.sobjectNames()])],
+    sobjectNames: () => [...new Set([...schema.sobjectNames(), ...data.sobjectNames()])].filter(inTheOrg),
     sobjectByKeyPrefix: (prefix) => {
       const named = Object.entries(KEY_PREFIXES).find(([, p]) => p === prefix)?.[0];
       const described = named ? { name: named } : data.sobjectByKeyPrefix(prefix);
@@ -134,7 +143,7 @@ export function scratchSchema(variant: string, classesDir: string, settings: Par
   };
   const exported = variantInstall(variant) ? withoutOwnProfiles(data.setupRecords(RUNNING_USER_ID)) : data.setupRecords(RUNNING_USER_ID);
   const fromSource = withRunningUser(setupRecords(sourceFolders(variant)), RUNNING_USER_ID);
-  return { org, setup: readSetupRecords([...withHolidayHours(exported, fromSource), ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), profileGrants(exported), ...packageRows(exported, variant, installGrantsOf(packaged))], (n) => org.sobject(n)).records };
+  return { org, setup: readSetupRecords([...withHolidayHours(exported, fromSource), ...rowsOnlyInSource(fromSource), ...conformanceGrants(exported, fromSource), ...setsNotExported(fromSource), profileGrants(exported), ...packageRows(exported, variant, installGrantsOf(packaged))], (n) => org.sobject(n)).records };
 }
 
 function withOrgRecordTypeIds(o: SObjectDescribe, rows: readonly CustomMetadataRecord[]): SObjectDescribe {
@@ -149,6 +158,17 @@ function profileGrants(exported: { sobject: string; rows: CustomMetadataRecord[]
   const sets = of('PermissionSet').filter((s) => s.IsOwnedByProfile === true && s.IsCustom === false);
   const rows = sets.flatMap((s) => builtInObjectPermissions(profiles.get(s.ProfileId) ?? '', String(s.Id))).map((r, i) => ({ Id: `110SB3${String(i + 1).padStart(9, '0')}`, ...r }));
   return { sobject: 'ObjectPermissions', rows: rows as unknown as CustomMetadataRecord[] };
+}
+
+const SETS_NOT_EXPORTED = ['Sb_Conformance_Hist'];
+
+function setsNotExported(fromSource: ReturnType<typeof setupRecords>): Rows[] {
+  const of = (sobject: string) => (fromSource.find((s) => s.sobject === sobject)?.rows ?? []) as CustomMetadataRecord[];
+  const sets = of('PermissionSet').filter((s) => SETS_NOT_EXPORTED.includes(String(s.Name)));
+  const ids = new Set(sets.map((s) => s.Id));
+  const assignments = sets.map((s, i) => ({ Id: `0PaSB3${String(i + 1).padStart(9, '0')}`, AssigneeId: RUNNING_USER_ID, PermissionSetId: s.Id }) as CustomMetadataRecord);
+  const grants = ['ObjectPermissions', 'FieldPermissions'].map((sobject) => ({ sobject, rows: of(sobject).filter((r) => ids.has(r.ParentId)) }));
+  return [{ sobject: 'PermissionSet', rows: sets }, ...grants, { sobject: 'PermissionSetAssignment', rows: assignments }];
 }
 
 type Rows = { sobject: string; rows: CustomMetadataRecord[] };

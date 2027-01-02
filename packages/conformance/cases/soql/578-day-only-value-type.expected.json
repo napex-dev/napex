@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "2031-03-15 00:00:00"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "AggregateResult:{o=Sat Mar 15 00:00:00 GMT 2031, x=Sat Mar 15 00:00:00 GMT 2031, m=3}"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"AggregateResult\"},\"o\":\"2031-03-15\",\"x\":\"2031-03-15\",\"m\":3}"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "2031-03-15 00:00:00"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "true 2031-03-15 00:00:00"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "datetime 2031-03-15 00:00:00"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "3 3"
+    }
+  ],
+  "exception": null
+}

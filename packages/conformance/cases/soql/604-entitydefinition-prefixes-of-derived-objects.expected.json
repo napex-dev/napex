@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__Share 02c"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Fed__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Fed__Feed 0D5"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Fed__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Fed__Share 02c"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Formula__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Formula__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Formula__Share 02c"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Hier__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Hier__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Hist__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Hist__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Hist__Share 02c"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Open__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Open__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Private__ChangeEvent 1CE"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Private__History 017"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb_Private__Share 02c"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "= 02c 137 standard: btcdev__AsyncResult__Share Sb_Fed__Share Sb_Formula__Share Sb_Hist__Share Sb_Private__Share"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "= 017 150 standard: btcdev__AsyncResult__History Sb_Fed__History Sb_Formula__History Sb_Hier__History Sb_Hist__History Sb_Open__History Sb_Private__History"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "= 0D5 154 standard: Sb_Fed__Feed"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "= 1CE 173 standard: btcdev__AsyncResult__ChangeEvent Sb_Fed__ChangeEvent Sb_Formula__ChangeEvent Sb_Hier__ChangeEvent Sb_Hist__ChangeEvent Sb_Open__ChangeEvent Sb_Private__ChangeEvent"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "LIKE 02c 137 standard: btcdev__AsyncResult__Share Sb_Fed__Share Sb_Formula__Share Sb_Hist__Share Sb_Private__Share"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "LIKE 017 150 standard: btcdev__AsyncResult__History Sb_Fed__History Sb_Formula__History Sb_Hier__History Sb_Hist__History Sb_Open__History Sb_Private__History"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "LIKE 0D5 154 standard: Sb_Fed__Feed"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "LIKE 1CE 173 standard: btcdev__AsyncResult__ChangeEvent Sb_Fed__ChangeEvent Sb_Formula__ChangeEvent Sb_Hier__ChangeEvent Sb_Hist__ChangeEvent Sb_Open__ChangeEvent Sb_Private__ChangeEvent"
+    }
+  ],
+  "exception": null
+}

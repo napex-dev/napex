@@ -3,7 +3,7 @@
 import * as A from '@napex/apex-parser';
 import { findChildRelationship, findField, findRelationship, isEventId, isReadOnlyYetSettable, isWriteable, sharingReason, type SObjectDescribe } from '@napex/apex-model';
 import { isStatic, type UserClass } from '../classes/classes.ts';
-import { UNKNOWN, formatStatic, named, sobjectType, type StaticType, bareName } from '../types/static-type.ts';
+import { UNKNOWN, formatStatic, named, sobjectType, type Named, type StaticType, bareName } from '../types/static-type.ts';
 import { type Ctx, type Target, type NativeTypeInfo, Checker } from '../checker.ts';
 import { qualifiedName } from '../classes/qualified-name.ts';
 import { condition, storedValue } from './statements.ts';
@@ -13,6 +13,7 @@ import { shownType } from '../types/conversions.ts';
 import { field, fieldType, sobjectDescribe } from '../database/soql.ts';
 import { noteMissingField } from '../references/missing-fields.ts';
 import { noteNativeMember, noteNativeNew } from '../references/missing-members.ts';
+import { coalescedRows, queriedRows, queryResult, rowsShown } from '../database/results.ts';
 import { classType, enumName, fullNativeName, parseSig, valueOfSig, platformEnum } from '../types/typing.ts';
 import { labelType } from '../references/labels.ts';
 import { argumentFits } from '../references/native-arguments.ts';
@@ -109,6 +110,8 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
     const token = fieldToken(ck, e.target, ctx);
     if (token) return note(ck, e, { type: tokenMember(ck, token, e.name, e.loc) });
     const left = targetOf(ck, e.target, ctx);
+    const queried = e.safe ? queriedRows(ck, e.target) : undefined;
+    if (queried) return note(ck, e, { type: fieldOfRows(ck, e, queried, ctx) });
     checkSplitAfterType(ck, e, left, ctx);
     if (e.safe && !('type' in left) && unknownBeforeSafeDot(ck, e.target, ctx)) {
       if (e.target.kind === 'Name') missingName(ck, e.target.name, e.loc, ctx);
@@ -140,6 +143,16 @@ export function targetOf(ck: Checker, e: A.Expr, ctx: Ctx): Target {
     return note(ck, e, { type: member(ck, left.type, e, ctx) });
   }
   return { type: ck.expr(e, ctx) };
+}
+
+function fieldOfRows(ck: Checker, e: A.DotExpr, rows: Named, ctx: Ctx): StaticType {
+  const record = rows.args[0] as Named;
+  if (record.sobject) {
+    readable(ck, record, e.name, e.loc);
+    return member(ck, record, e, ctx);
+  }
+  if (e.target.kind === 'Call') ck.report(`Variable does not exist: ${e.name}`, e.loc);
+  return UNKNOWN;
 }
 
 function describeToken(ck: Checker, e: A.DotExpr, ctx: Ctx): StaticType | undefined {
@@ -445,7 +458,13 @@ export function binary(ck: Checker, e: A.BinaryExpr, ctx: Ctx): StaticType {
     case '>=':
       return comparisonExpr(ck, e, sound, l, r);
     case '??': {
-      const joined = joinedType(ck, e.left, l, e.right, r);
+      const rows = coalescedRows(ck, e);
+      if (rows === 'refused') {
+        if (sound) ck.report(`Incompatible types in null coalescing operator: ${shownType(ck, rowsShown(ck, e.left))}, ${shownType(ck, rowsShown(ck, e.right))}`, e.loc);
+        return UNKNOWN;
+      }
+      if (rows) return queriedRows(ck, e) ? UNKNOWN : rows;
+      const joined = joinedType(ck, e.left, e.left.kind === 'Soql' ? (queryResult(ck, e.left) ?? l) : l, e.right, r);
       if (!joined && sound) ck.report(`Incompatible types in null coalescing operator: ${shownType(ck, l)}, ${shownType(ck, r)}`, e.loc);
       return joined ?? UNKNOWN;
     }

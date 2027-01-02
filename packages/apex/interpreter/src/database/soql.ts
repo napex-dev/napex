@@ -3,13 +3,14 @@
 import type { CodeFrame } from '../program/scope.ts';
 import type { Run, Probe } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexSyntaxError, parseSoql } from '@napex/apex-parser';
-import { ApexException, NotImplementedError, nowMs, nullPointer, type Query, type QueryCondition, type QuerySelect, type SourceLoc, type Value } from '@napex/apex-model';
+import { ApexSyntaxError, INVALID_ESCAPE, parseSoql } from '@napex/apex-parser';
+import { ApexException, NotImplementedError, dateFunctionOf, nowMs, nullPointer, queryUnexpected, type Query, type QueryCondition, type QuerySelect, type SourceLoc, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { literal } from '../operators/literals.ts';
 import { callMethod } from '../calls/calls.ts';
 import { nested } from '../calls/frames.ts';
 import { dateLiteral, datetimeLiteral } from './soql-literals.ts';
+import { boundCollection, picklistValues } from './soql-picklist-values.ts';
 import { syntaxMessage } from './soql-syntax.ts';
 import { memberNamed } from '../program/names.ts';
 import { accessOf } from '../calls/members.ts';
@@ -19,6 +20,7 @@ export interface Binds {
   owner: UserClass | undefined;
   dynamic: boolean;
   value(e: A.Expr): Value;
+  declaredType?(e: A.Expr): string | undefined;
   built?: Probe;
 }
 
@@ -44,18 +46,17 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
   }
   if (q.aggregateInWhere) {
     if (!dynamic) throw new NotImplementedError('inline SOQL with an aggregate function in WHERE', loc);
-    const e = new ApexException('System.UnexpectedException', 'WHERE expressions cannot use an aggregate operator, use a HAVING clause instead');
-    e.uncatchable = true;
-    throw e;
+    throw queryUnexpected('WHERE expressions cannot use an aggregate operator, use a HAVING clause instead', 'caught');
   }
   if (q.invalidAggregate && dynamic) throw new ApexException('System.QueryException', `Invalid aggregate function: ${q.invalidAggregate}`);
   if (q.securityEnforced && (!owner || (dynamic && (owner.apiVersion ?? Infinity) >= 67))) {
     if (!dynamic) throw new NotImplementedError('inline SOQL with WITH SECURITY_ENFORCED', loc);
     throw new ApexException('System.QueryException', 'WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead.');
   }
-  if (q.accessMode === 'system' && dynamic && !owner) {
+  if (q.accessMode === 'system' && dynamic && !owner && q.from.toLowerCase() !== 'entitydefinition') {
     throw new ApexException('System.SecurityException', 'Cannot use SYSTEM_MODE access level in anonymous execution of Apex.');
   }
+  if (!dynamic && q.select.some((s) => s.kind === 'children' && s.query.select.some((x) => x.kind === 'field' && dateFunctionOf(x.path)))) throw new NotImplementedError('inline SOQL with a date function selected in a subquery', loc);
   const count = (v: A.SoqlValue | undefined): number | undefined => {
     if (!v) return undefined;
     const n = soqlValue(v, binds, loc);
@@ -67,18 +68,22 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     if (c.kind === 'not') return { kind: 'not', item: cond(c.item) };
     if (c.kind !== 'compare') return { kind: c.kind, items: c.items.map(cond) };
     const bound = (c.op === '=' || c.op === '!=') && c.value.kind === 'bind' ? soqlValue(c.value, binds, loc) : undefined;
-    const collection = bound?.t === 'Ref' && (bound.v.type.name === 'Set' || bound.v.type.name === 'List');
-    if (collection) c = { ...c, op: c.op === '=' ? 'in' : 'not in' };
-    const semiJoin = c.value.kind === 'subquery' ? buildQuery(rt, c.value.query, binds, loc) : undefined;
-    const value = c.value.kind === 'subquery'
+    if (bound === null && c.value.kind === 'bind' && binds.declaredType?.(c.value.expr) === 'list') throw nullPointer();
+    if (boundCollection(bound)) c = { ...c, op: c.op === '=' ? 'in' : 'not in' };
+    if (c.op === 'like') return likeCondition(rt, c, binds, loc);
+    const picks = c.op === 'includes' || c.op === 'excludes';
+    const semiJoin = c.value.kind === 'subquery' && !picks ? buildQuery(rt, c.value.query, binds, loc) : undefined;
+    const value = picks
+      ? picklistValues(c.value, dynamic, (v) => soqlValue(v, binds, loc), loc)
+      : c.value.kind === 'subquery'
       ? []
       : c.value.kind === 'lastNDays'
       ? { t: 'LastNDays' as const, days: c.value.days, now: now ??= nowMs() }
       : c.value.kind === 'period'
         ? { t: 'Period' as const, name: c.value.name, unit: c.value.unit, from: c.value.from, to: c.value.to, now: now ??= nowMs() }
         : c.op === 'in' || c.op === 'not in' ? soqlList(rt, c.value, binds, loc) : soqlValue(c.value, binds, loc);
-    const literal = c.value.kind === 'literal' || (c.value.kind === 'list' && c.value.items.every((x) => x.kind === 'literal'));
-    return { kind: 'compare', path: c.path, op: c.op, value, ...(semiJoin ? { semiJoin } : {}), ...(c.fn ? { fn: c.fn } : {}), ...(c.toLabel ? { toLabel: true as const } : {}), ...(literal ? { literal: true as const } : {}), ...(c.value.kind === 'date' || c.value.kind === 'datetime' ? { temporalLiteral: c.value.kind } : {}) };
+    const literal = c.value.kind === 'literal' || (c.value.kind === 'list' && c.value.items.every((x) => x.kind !== 'bind'));
+    return { ...comparing(c), value, ...(semiJoin ? { semiJoin } : {}), ...(literal ? { literal: true as const } : {}), ...(c.value.kind === 'date' || c.value.kind === 'datetime' ? { temporalLiteral: c.value.kind } : {}) };
   };
   return {
     from: q.from,
@@ -103,10 +108,35 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     ...(q.accessMode === 'system' ? { mode: 'system' as const } : {}),
     ...(q.accessMode === 'user' ? { userMode: true as const } : {}),
     ...(q.securityEnforced ? { securityEnforced: true as const } : {}),
+    ...(q.forUpdate ? { forUpdate: true as const } : {}),
     orderBy: q.orderBy,
     limit: count(q.limit),
     offset: count(q.offset),
   };
+}
+
+type Compared = Extract<A.SoqlCondition, { kind: 'compare' }>;
+
+const comparing = (c: Compared) => ({ kind: 'compare' as const, path: c.path, op: c.op, ...(c.fn ? { fn: c.fn } : {}), ...(c.toLabel ? { toLabel: true as const } : {}) });
+
+function likeCondition(rt: Run, c: Compared, binds: Binds, loc: A.Loc): QueryCondition {
+  const refused = refusedPattern(c.value);
+  if (refused !== undefined && !binds.dynamic) throw new NotImplementedError(`inline SOQL the org refuses: ${refused}`, loc);
+  if (refused !== undefined) throw new ApexException('System.QueryException', refused);
+  const bound = soqlValue(c.value, binds, loc);
+  const collection = boundCollection(bound);
+  return {
+    ...comparing(c),
+    ...(collection ? { value: elementsOf(rt, collection, loc), elementType: collection.v.type.args[0]?.name ?? 'Object' } : { value: bound }),
+    ...(c.value.kind === 'literal' ? { literal: true as const } : {}),
+  };
+}
+
+function refusedPattern(v: A.SoqlValue): string | undefined {
+  if (v.kind === 'list') return "unexpected token: '('";
+  if (v.kind !== 'literal') return undefined;
+  if (v.literal.type === 'Null') return "unexpected token: 'null'";
+  return v.literal.value === '' ? 'invalid LIKE value: ' : undefined;
 }
 
 function soqlValue(v: A.SoqlValue, binds: Binds, loc: A.Loc): Value {
@@ -139,9 +169,19 @@ export function nameAt(rt: Run, name: string, caller: CodeFrame | undefined): Va
 function soqlList(rt: Run, v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
   if (v.kind === 'list') return v.items.map((x) => soqlValue(x, binds, loc));
   const c = soqlValue(v, binds, loc);
-  if (c === null && binds.dynamic) throw nullPointer();
-  if (c === null) throw new NotImplementedError('IN with a null bind', loc);
-  if (c.t !== 'Ref') return [c];
+  if (c === null) return nullCollection(v, binds, loc);
+  return c.t === 'Ref' ? elementsOf(rt, c, loc) : [c];
+}
+
+function nullCollection(v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
+  if (v.kind === 'literal') throw new NotImplementedError('IN with a written null', loc);
+  const type = v.kind === 'bind' ? binds.declaredType?.(v.expr) : undefined;
+  if (binds.dynamic || type === 'list') throw nullPointer();
+  if (type === 'set') return [null];
+  throw new NotImplementedError('IN with a null bind that is neither a List nor a Set', loc);
+}
+
+function elementsOf(rt: Run, c: Exclude<Value, null>, loc: A.Loc): Value[] {
   const items = spelledItemsOf(c);
   if (items) return [...items];
   const out: Value[] = [];
@@ -175,6 +215,10 @@ function dynamicSoql(rt: Run, text: string, loc: SourceLoc, map: Map<string, Val
     if (err.errors.some((x) => /^unexpected text after the query: HAVING\b/i.test(x.message))) throw new ApexException('System.QueryException', "unexpected token: 'HAVING'");
     const misplaced = err.errors.map((x) => /^unexpected text after the query: (WITH|WHERE)\b/i.exec(x.message)?.[1]).find((x) => x);
     if (misplaced) throw new ApexException('System.QueryException', `unexpected token: '${misplaced.toUpperCase()}'`);
+    if (err.errors.some((x) => x.message === INVALID_ESCAPE)) throw new ApexException('System.QueryException', INVALID_ESCAPE);
+    const call = err.errors.find((x) => x.nestedIn);
+    if (call?.nestedIn === 'select') throw new ApexException('System.QueryException', call.message);
+    if (call) throw queryUnexpected(call.message, 'caught');
     const message = syntaxMessage(text);
     if (message !== undefined) throw new ApexException('System.QueryException', message);
     throw new NotImplementedError(`SOQL string the parser rejects: ${text}`, loc);

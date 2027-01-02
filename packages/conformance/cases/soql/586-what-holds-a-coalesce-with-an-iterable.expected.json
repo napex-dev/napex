@@ -1,0 +1,548 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "== Sb586 none"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "account right iterable (Account:{Name=held})"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "account right object (Account:{Name=held})"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(Account:{Name=held})"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "account right loop 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "account right iterator true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account right null iterable null"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "account right null object null"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "account right null loop ! System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account right null iterator ! System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "account left iterable (Account:{Name=held})"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "account left object (Account:{Name=held})"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "(Account:{Name=held})"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "account left loop 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "account left iterator true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "account left null iterable ()"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "account left null object ()"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "account left null loop 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "account left null iterator false"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "object right iterable (Account:{Name=held})"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "object right object (Account:{Name=held})"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "(Account:{Name=held})"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object right loop 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "object right iterator true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "sobject dynamic iterable (Account:{Name=held})"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "sobject dynamic object (Account:{Name=held})"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(Account:{Name=held})"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "sobject dynamic loop 1"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "sobject dynamic iterator true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "variable rows iterable ()"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "variable rows object ()"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "()"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "variable rows loop 0"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "variable rows iterator false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "== Sb586 one"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "account right iterable (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "account right object (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "account right loop 1"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "account right iterator true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account right null iterable (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "account right null object (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "account right null loop 1"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account right null iterator true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "account left iterable (Account:{Name=held})"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "account left object (Account:{Name=held})"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "(Account:{Name=held})"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "account left loop 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "account left iterator true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "account left null iterable (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "account left null object (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "account left null loop 1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "account left null iterator true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "object right iterable (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "object right object (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object right loop 1"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "object right iterator true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "sobject dynamic iterable (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "sobject dynamic object (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "sobject dynamic loop 1"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "sobject dynamic iterator true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "variable rows iterable (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "variable rows object (Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 one, Id=0019O000026LbTKQA0})"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "variable rows loop 1"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "variable rows iterator true"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "== Sb586 two"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "account right iterable (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "account right object (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "account right loop 2"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "account right iterator true"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "account right null iterable (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "account right null object (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "account right null loop 2"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account right null iterator true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "account left iterable (Account:{Name=held})"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "account left object (Account:{Name=held})"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "(Account:{Name=held})"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "account left loop 1"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "account left iterator true"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "account left null iterable (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "account left null object (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "account left null loop 2"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "account left null iterator true"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "object right iterable (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "object right object (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object right loop 2"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "object right iterator true"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "sobject dynamic iterable (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "sobject dynamic object (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "sobject dynamic loop 2"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "sobject dynamic iterator true"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "variable rows iterable (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "variable rows object (Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "(Account:{Name=Sb586 two, Id=0019O000026LbTLQA0}, Account:{Name=Sb586 two, Id=0019O000026LbTMQA0})"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "variable rows loop 2"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "variable rows iterator true"
+    }
+  ],
+  "exception": null
+}

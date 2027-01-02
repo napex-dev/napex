@@ -1,10 +1,11 @@
 // The query engine: a field written with the name of the queried object in front (`Account.Name` on Account), in SELECT, WHERE, ORDER BY, GROUP BY and HAVING, is the field itself (case soql/141).
 
-import { findRelationship, type Query, type QueryCondition, type QuerySelect, type SObjectDescribe } from '@napex/apex-model';
+import { findRelationship, overField, type Query, type QueryCondition, type QuerySelect, type SObjectDescribe } from '@napex/apex-model';
 
 export function unqualified(d: SObjectDescribe, q: Query): Query {
   const own = d.name.toLowerCase();
-  const short = (path: string[]): string[] => (path.length > 1 && path[0]!.toLowerCase() === own && !findRelationship(d, path[0]!) ? path.slice(1) : path);
+  const withoutOwn = (path: string[]): string[] => (path.length > 1 && path[0]!.toLowerCase() === own && !findRelationship(d, path[0]!) ? path.slice(1) : path);
+  const short = (path: string[]): string[] => overField(path, withoutOwn);
   const condition = (c: QueryCondition | undefined): QueryCondition | undefined => {
     if (!c) return c;
     switch (c.kind) {

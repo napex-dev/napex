@@ -23,6 +23,10 @@ export function fieldAt(at: Asking, d: SObjectDescribe, path: readonly string[])
   return lookup && !isPolymorphic(lookup) ? fieldAt(at, describeOf(at, relationshipType(lookup)), rest) : undefined;
 }
 
+export function objectAt(at: Asking, d: SObjectDescribe, path: readonly string[]): SObjectDescribe {
+  return path.length < 2 ? d : objectAt(at, describeOf(at, relationshipType(findRelationship(d, path[0]!)!)), path.slice(1));
+}
+
 export function columnFieldAt(at: Asking, d: SObjectDescribe, path: readonly string[]): FieldDescribe | undefined {
   const lookup = path.length === 2 ? findRelationship(d, path[0]!) : undefined;
   return lookup && isPolymorphic(lookup) ? polymorphicField(at, lookup, path[1]!) : fieldAt(at, d, path);
@@ -45,10 +49,16 @@ export function paths(c: QueryCondition | undefined): string[][] {
   return c.items.flatMap(paths);
 }
 
+export function valueWithoutParent(at: Asking, d: SObjectDescribe, path: readonly string[]): Value {
+  if (dateFunctionOf(path)) return null;
+  const lookup = findRelationship(objectAt(at, d, path.slice(0, -1)), path.at(-2)!);
+  return lookup && isPolymorphic(lookup) ? polymorphicValue(at, undefined, path.at(-1)!) : null;
+}
+
 export function valueAt(at: Asking, d: SObjectDescribe, r: StoredRecord | undefined, path: readonly string[], allRows: boolean | undefined, use?: 'filtering on' | 'grouping by'): Value {
   if (!r) return null;
   const date = dateFunctionOf(path);
-  if (date) return dateFunctionValue(at, date.fn, valueAt(at, d, r, date.path, allRows, use));
+  if (date) return dateFunctionValue(at, date, valueAt(at, d, r, date.path, allRows, use));
   const [head, ...rest] = path;
   if (!rest.length) {
     const f = findField(d, head!);

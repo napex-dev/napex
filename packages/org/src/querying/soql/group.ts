@@ -1,11 +1,10 @@
-// Grouping: an aggregate query's columns and what the org refuses of them, its groups, and the AggregateResult rows (cases soql/049-061, 125, 195).
-import { ApexException, NotImplementedError, dateFunctionOf, findRelationship, idValue, integer, isCustomMetadata, newSObject, setField, sobjectOf, type AggregateFn, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
+// Grouping: an aggregate query's columns and what the org refuses of them, its groups, and the AggregateResult rows (cases soql/049-061, 125, 195, 584, 589).
+import { ApexException, NotImplementedError, dateFunctionOf, findRelationship, idValue, integer, isCustomMetadata, queryUnexpected, refusesAggregates, newSObject, setField, sobjectOf, type AggregateFn, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { filterableType, type StoredRecord } from '../../records/index.ts';
 import type { Answer, Asking } from '../querier.ts';
 import { page, sortedBy } from '../ordering/order.ts';
 import { aggregate, groupMatches, differOnlyInCase, groupKeyOf, groupRecords, groupingSets, shownSpelling } from './aggregate-functions.ts';
-import { uncatchable } from './errors.ts';
-import { holds } from './filter.ts';
+import { groupHolds } from './filter.ts';
 import { columnFieldAt, fieldAt, isIdPath, orderKeyAt, valueAt } from './paths.ts';
 import { noRelationship } from './relationships.ts';
 
@@ -22,6 +21,7 @@ interface Column {
   name: string;
   path: string[];
   fn?: AggregateFn;
+  formatted?: true;
 }
 
 interface Group {
@@ -31,14 +31,22 @@ interface Group {
 
 export function aggregateColumns(at: Asking, d: SObjectDescribe, q: Query): Column[] {
   const groupBy = q.groupBy ?? [];
-  if (q.select.some((s) => s.kind === 'count')) throw uncatchable('COUNT() cannot be used with GROUP BY - use COUNT(Id) instead');
+  if (q.select.some((s) => s.kind === 'count')) throw queryUnexpected('COUNT() cannot be used with GROUP BY - use COUNT(Id) instead', 'caught');
   for (const g of groupBy) {
     const rollup = fieldAt(at, d, g);
-    if (rollup?.rollup && !rollup.rollup.groupable) throw uncatchable(`field '${rollup.name}' can not be grouped in a query call`);
+    if (rollup?.rollup && !rollup.rollup.groupable) throw queryUnexpected(`field '${rollup.name}' can not be grouped in a query call`, 'uncaught');
   }
   const isGrouped = (path: readonly string[]) => groupBy.some((g) => samePath(g, path));
+  const isWorkable = (path: readonly string[]): boolean => {
+    if (isGrouped(path)) return true;
+    const call = dateFunctionOf(path);
+    if (!call || !isGrouped(call.path)) return false;
+    if (q.grouping || call.converted) throw new NotImplementedError(`${path[0]} where its field is grouped${q.grouping ? ` by ${q.grouping.toUpperCase()}` : ''}`, at.loc);
+    return true;
+  };
+  const mustBeGrouped = (path: readonly string[], what: string) => (dateFunctionOf(path) ? queryUnexpected(`${what} must be grouped: ${path[0]}`, 'caught') : refused(path, `${what} must be grouped or aggregated: ${named(path)}`));
   const named = (path: readonly string[]) => (path.length > 1 ? columnFieldAt(at, d, path)!.name : path[0]!);
-  const refused = (path: readonly string[], message: string) => (path.length > 1 ? new ApexException('System.QueryException', message) : uncatchable(message));
+  const refused = (path: readonly string[], message: string) => (path.length > 1 ? new ApexException('System.QueryException', message) : queryUnexpected(message, 'caught'));
 
   const columns: Column[] = [];
   const aliases = new Map<string, string>();
@@ -55,13 +63,13 @@ export function aggregateColumns(at: Asking, d: SObjectDescribe, q: Query): Colu
       aliases.set(s.alias.toLowerCase(), s.alias);
     }
     if (s.kind === 'field') {
-      if (!isGrouped(s.path)) throw refused(s.path, `Field must be grouped or aggregated: ${named(s.path)}`);
+      if (!isWorkable(s.path)) throw mustBeGrouped(s.path, 'Field');
       const name = s.alias ?? (dateFunctionOf(s.path) ? `expr${expr++}` : columnFieldAt(at, d, s.path)!.name);
       if (!s.alias) {
         if (unaliased.has(name)) throw new ApexException('System.QueryException', `duplicate alias: ${name}`);
         unaliased.add(name);
       }
-      columns.push({ name, path: s.path });
+      columns.push({ name, path: s.path, ...(s.format && dateFunctionOf(s.path) ? { formatted: true as const } : {}) });
       continue;
     }
     if (s.fn === 'grouping') {
@@ -77,15 +85,17 @@ export function aggregateColumns(at: Asking, d: SObjectDescribe, q: Query): Colu
     columns.push({ name: s.alias ?? `expr${expr++}`, path: s.path, fn: s.fn });
   }
 
+  const repeated = groupBy.find((g, i) => groupBy.slice(0, i).some((before) => samePath(before, g)));
+  if (repeated) throw queryUnexpected(`duplicate grouping expression: ${repeated.join('.')}`, 'uncaught');
   for (const o of q.orderBy) {
-    if (!o.fn && !isGrouped(o.path)) throw refused(o.path, `Ordered field must be grouped or aggregated: ${named(o.path)}`);
+    if (!o.fn && !isWorkable(o.path)) throw mustBeGrouped(o.path, 'Ordered field');
     if (o.fn) checkAggregate(at, d, o.fn, o.path);
   }
   const having = (c: QueryCondition): void => {
     if (c.kind === 'not') return having(c.item);
     if (c.kind !== 'compare') return c.items.forEach(having);
     if (!c.fn) {
-      if (!isGrouped(c.path)) throw refused(c.path, 'HAVING expression must be grouped or aggregated');
+      if (!isWorkable(c.path)) throw refused(c.path, 'HAVING expression must be grouped or aggregated');
       return;
     }
     checkAggregate(at, d, c.fn, c.path);
@@ -147,13 +157,16 @@ export function grouped(at: Asking, d: SObjectDescribe, records: StoredRecord[],
     if (g.kept && i >= 0 && !g.kept[i]) return null;
     return shownSpelling(valuesOf(g, path));
   };
-  const kept = q.having ? groups.filter((g) => groupMatches(q.having!, (c) => holds(at, d, c, valueOf(g, c.path, c.fn)))) : groups;
+  const kept = q.having ? groups.filter((g) => groupMatches(q.having!, (c, negated) => groupHolds(at, d, c, valueOf(g, c.path, c.fn), negated))) : groups;
   const byFunction = new Set<AggregateFn>(['count', 'count_distinct', 'sum', 'avg', 'grouping']);
   const sorted = sortedBy(kept, q.orderBy, (g, o) => (o.fn && byFunction.has(o.fn) ? valueOf(g, o.path, o.fn) : orderKeyAt(at, d, o.path, valueOf(g, o.path, o.fn))));
   const describe: SObjectDescribe = { name: 'AggregateResult', fields: columns.map((c) => ({ name: c.name, type: 'anyType' })) };
   const functions = columns.flatMap((c) => (c.fn && c.fn !== 'grouping' ? [c.fn] : []));
   let queryRows = 0;
-  const rows = page(sorted, q).map((g) => {
+  const shown = page(sorted, q);
+  const formatted = shown.length ? columns.find((c) => c.formatted) : undefined;
+  if (formatted) throw new NotImplementedError(`the text of FORMAT(${formatted.path[0]})`, at.loc);
+  const rows = shown.map((g) => {
     const row = newSObject(describe);
     const state = sobjectOf(row)!;
     for (const [i, c] of columns.entries()) {
@@ -181,7 +194,7 @@ function checkAggregate(at: Asking, d: SObjectDescribe, fn: AggregateFn, path: r
     if (path.length > 1) throw new NotImplementedError(`${fn.toUpperCase()} of ${path.join('.')}, which the schema does not list`, at.loc, 'project-data');
     throw new ApexException('System.QueryException', `Invalid field: '${path[0]}'`);
   }
-  if (isCustomMetadata(d)) throw unsupportedAggregate(path.length > 1 ? path.join('.') : f.name, fn);
+  if (refusesAggregates(d)) throw unsupportedAggregate(path.length > 1 ? path.join('.') : f.name, fn);
   if ((f.type === 'textarea' && !filterableType(f)) || f.type === 'multipicklist') throw unsupportedAggregate(f.name, fn);
   if (fn === 'count' || fn === 'count_distinct') return;
   const numeric = fn === 'sum' || fn === 'avg';

@@ -1,6 +1,7 @@
 // Order of execution, phase custom validation: the errors a trigger added to a row, then the validation rules, the required fields and the save path's own checks, on the record the before triggers left.
 
 import { NotImplementedError, isPlatformEvent } from '@napex/apex-model';
+import { noteEntries } from '../../records/index.ts';
 import { checkedOrg } from '../checks/checked-org.ts';
 import { fieldErrors, truncateText } from '../checks/field-checks.ts';
 import { canonicalMultiPicklists } from '../order-of-execution/picklist-values.ts';
@@ -33,10 +34,12 @@ export const customValidation: Phase = (at) => {
     const check = checkOf(at, row);
     const incoming = sobject(row.incoming);
     canonicalMultiPicklists(at.describe, row.incoming);
+    noteEntries(at.host.run, at.describe, incoming.fields, 'tried');
     if (at.options?.allowFieldTruncation || sobject(row.record).allowFieldTruncation) truncateText(incoming);
     const failed = customValidationErrors(check, () => fieldErrors(check.org, incoming, at.entry === 'testData' ? sobject(row.record) : undefined, row.prior));
     const errors = failed.length ? failed : lookupFilterRefusals(check.org, incoming);
     if (errors.length) failRow(at, row, errors);
+    else noteEntries(at.host.run, at.describe, incoming.fields, 'saved');
   }
 };
 

@@ -1,0 +1,718 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"token\":\"ab\", \"n\":1}      "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9: T0A0 f - 10 l - 10 | T0A1 f 1-9o0 11 l 1-9o0 11 | T1A0 f - 10 l - 10 | T1A1 f 1-9o0 11 l 1-9o0 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10o1 10 l 1-10o1 10 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10o1 10 l 1-10o1 10 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10o1 10 l 1-10o1 10 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-13s 11 l 1-13s 11 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "27: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"password\" : -12.5e3}     "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13: T0A0 f - 10 l - 10 | T0A1 f 1-13o0 11 l 1-13o0 11 | T1A0 f - 10 l - 10 | T1A1 f 1-13o0 11 l 1-13o0 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14: T0A0 f - 10 l - 10 | T0A1 f 1-14o0 11 l 1-14o0 11 | T1A0 f - 10 l - 10 | T1A1 f 1-14o0 11 l 1-14o0 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15: T0A0 f 1-15o1 10 l 1-15o1 10 | T0A1 f 1-15o1 10 l 1-15o1 10 | T1A0 f 1-15o1 10 l 1-15o1 10 | T1A1 f 1-15o1 10 l 1-15o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16: T0A0 f 1-15o1 10 l 1-15o1 10 | T0A1 f 1-16s 11 l 1-16s 11 | T1A0 f 1-15o1 10 l 1-15o1 10 | T1A1 f 1-15o1 10 l 1-15o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17: T0A0 f 1-15o1 10 l 1-15o1 10 | T0A1 f 1-17s 11 l 1-17s 11 | T1A0 f 1-15o1 10 l 1-15o1 10 | T1A1 f 1-15o1 10 l 1-15o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18: T0A0 f 1-15o1 10 l 1-15o1 10 | T0A1 f 1-15o1 10 l 1-15o1 10 | T1A0 f 1-15o1 10 l 1-15o1 10 | T1A1 f 1-15o1 10 l 1-15o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19: T0A0 f 1-15o1 10 l 1-15o1 10 | T0A1 f 1-19s 11 l 1-19s 11 | T1A0 f 1-15o1 10 l 1-15o1 10 | T1A1 f 1-15o1 10 l 1-15o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20: T0A0 f 1-15o1 10 l 1-15o1 10 | T0A1 f 1-15o1 10 l 1-15o1 10 | T1A0 f 1-15o1 10 l 1-15o1 10 | T1A1 f 1-15o1 10 l 1-15o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "27: T0A0 f 1-21s 00 l 1-21s 00 | T0A1 f 1-21s 00 l 1-21s 00 | T1A0 f 1-21s 00 l 1-21s 00 | T1A1 f 1-21s 00 l 1-21s 00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"token\":true}             "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9: T0A0 f - 10 l - 10 | T0A1 f 1-9o0 11 l 1-9o0 11 | T1A0 f - 10 l - 10 | T1A1 f 1-9o0 11 l 1-9o0 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10o1 10 l 1-10o1 10 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10o1 10 l 1-10o1 10 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10o1 10 l 1-10o1 10 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-13s 11 l 1-13s 11 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "27: T0A0 f 1-13s 00 l 1-13s 00 | T0A1 f 1-13s 00 l 1-13s 00 | T1A0 f 1-13s 00 l 1-13s 00 | T1A1 f 1-13s 00 l 1-13s 00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"a\\\"b\":\"c\"}              "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8: T0A0 f - 10 l - 10 | T0A1 f 1-8o0k 11 l 1-8o0k 11 | T1A0 f - 10 l - 10 | T1A1 f 1-8o0k 11 l 1-8o0k 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9: T0A0 f 1-9o1k 10 l 1-9o1k 10 | T0A1 f 1-9o1k 10 l 1-9o1k 10 | T1A0 f 1-9o1k 10 l 1-9o1k 10 | T1A1 f 1-9o1k 10 l 1-9o1k 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10: T0A0 f 1-9o1k 10 l 1-9o1k 10 | T0A1 f 1-9o1k 10 l 1-9o1k 10 | T1A0 f 1-9o1k 10 l 1-9o1k 10 | T1A1 f 1-9o1k 10 l 1-9o1k 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11: T0A0 f 1-9o1k 10 l 1-9o1k 10 | T0A1 f 1-11sk 11 l 1-11sk 11 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "27: T0A0 f 1-11sk 00 l 1-11sk 00 | T0A1 f 1-11sk 00 l 1-11sk 00 | T1A0 f 1-11sk 00 l 1-11sk 00 | T1A1 f 1-11sk 00 l 1-11sk 00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"token\":[1]}              "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9: T0A0 f - 10 l - 10 | T0A1 f 1-9o0 11 l 1-9o0 11 | T1A0 f - 10 l - 10 | T1A1 f 1-9o0 11 l 1-9o0 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "27: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "{\"token\":12x}              "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "1: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "2: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "3: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "4: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "5: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "6: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "7: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "8: T0A0 f - 10 l - 10 | T0A1 f - 10 l - 10 | T1A0 f - 10 l - 10 | T1A1 f - 10 l - 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "9: T0A0 f - 10 l - 10 | T0A1 f 1-9o0 11 l 1-9o0 11 | T1A0 f - 10 l - 10 | T1A1 f 1-9o0 11 l 1-9o0 11"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "10: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-10s 11 l 1-10s 11 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "11: T0A0 f 1-10o1 10 l 1-10o1 10 | T0A1 f 1-11s 11 l 1-11s 11 | T1A0 f 1-10o1 10 l 1-10o1 10 | T1A1 f 1-10o1 10 l 1-10o1 10"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "12: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "13: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "14: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "15: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "16: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "17: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "18: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "19: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "20: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "27: T0A0 f 1-10o1 00 l 1-10o1 00 | T0A1 f 1-10o1 00 l 1-10o1 00 | T1A0 f 1-10o1 00 l 1-10o1 00 | T1A1 f 1-10o1 00 l 1-10o1 00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "no region"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":\"ab\" f 0-12s 11 l 0-12s 11"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":\"ab\", f 0-12s 00 l 0-12s 00"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":\"ab f 0-9o1 10 l 0-9o1 10"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":\"ab\"x f 0-9o1 00 l 0-9o1 00"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\": f 0-8o0 11 l 0-8o0 11"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":12 f 0-10s 11 l 0-10s 11"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":tru f 0-9o1 10 l 0-9o1 10"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "\"token\":\"ab\"\\n f 0-12s 00 l 0-12s 00"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "x\"a\\\"b\":1  f 1-9sk 00 l - 00"
+    }
+  ],
+  "exception": null
+}

@@ -20,6 +20,8 @@ export class ApexException extends Error {
 
   uncatchable = false;
 
+  caughtInQueryLoop?: boolean;
+
   data?: unknown;
 
   systemCode?: boolean;
@@ -43,6 +45,10 @@ export function uncatchableException(type: string, message: string): ApexExcepti
   const err = new ApexException(type, message);
   err.uncatchable = true;
   return err;
+}
+
+export function queryUnexpected(message: string, inQueryLoop: 'caught' | 'uncaught'): ApexException {
+  return Object.assign(uncatchableException('System.UnexpectedException', message), { caughtInQueryLoop: inQueryLoop === 'caught' });
 }
 
 export const systemError = (): ApexException => uncatchableException('System.UnexpectedException', 'Salesforce System Error: 0-0 (0) (0)');

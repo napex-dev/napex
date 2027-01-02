@@ -1,0 +1,528 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "^ T0A0: f  m0 l- | f 0-0 m0 l0 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "^ T0A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "^ T1A0: f  m0 l- | f 0-0 m0 l0 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "^ T1A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "$ T0A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "$ T0A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "$ T1A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "$ T1A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\A T0A0: f  m0 l- | f 0-0 m0 l0 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\A T0A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\A T1A0: f  m0 l- | f 0-0 m0 l0 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\A T1A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\z T0A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\z T0A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\z T1A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\z T1A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Z T0A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Z T0A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Z T1A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Z T1A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\G T0A0: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\G T0A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\G T1A0: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\G T1A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Ga T0A0: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Ga T0A1: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Ga T1A0: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\Ga T1A1: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)^ T0A0: f  m0 l- | f 0-0 m0 l0 | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 2-2 m0 l2 | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)^ T0A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)^ T1A0: f  m0 l- | f 0-0 m0 l0 | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 2-2 m0 l2 | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)^ T1A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)$ T0A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f  m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)$ T0A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)$ T1A0: f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f  m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?m)$ T1A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\b T0A0: f 2-2,4-4 m0 l2 | f 0-0,2-2 m0 l0 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\b T0A1: f 2-2,4-4 m0 l2 | f 0-0,2-2 m0 l0 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,4-4 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\b T1A0: f  m0 l- | f 0-0 m0 l0 | f 4-4 m0 l- | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f  m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f 2-2 m0 l2 | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\b T1A1: f  m0 l- | f 0-0 m0 l0 | f 4-4 m0 l- | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f  m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f 2-2 m0 l2 | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\B T0A0: f 3-3 m0 l- | f 1-1 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f  m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\B T0A1: f 3-3 m0 l- | f 1-1 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f  m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\B T1A0: f 2-2,3-3,4-4 m0 l2 | f 1-1,2-2 m0 l- | f 2-2,3-3 m0 l2 | f 3-3 m0 l- | f  m0 l- | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 3-3,4-4 m0 l- | f 2-2,3-3,4-4 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "\\B T1A1: f 2-2,3-3,4-4 m0 l2 | f 1-1,2-2 m0 l- | f 2-2,3-3 m0 l2 | f 3-3 m0 l- | f  m0 l- | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3,4-4 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2,3-3 m0 l2 | f 3-3,4-4 m0 l- | f 2-2,3-3,4-4 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=a) T0A0: f 2-2,3-3 m0 l2 | f 0-0,1-1 m0 l0 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=a) T0A1: f 2-2,3-3 m0 l2 | f 0-0,1-1 m0 l0 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=a) T1A0: f 2-2,3-3 m0 l2 | f 0-0,1-1 m0 l0 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3,4-4 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=a) T1A1: f 2-2,3-3 m0 l2 | f 0-0,1-1 m0 l0 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3 m0 l2 | f 2-2,3-3,4-4 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?!a) T0A0: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?!a) T0A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?!a) T1A0: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?!a) T1A1: f 4-4 m0 l- | f 2-2 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f 3-3,4-4 m0 l- | f 4-4 m0 l- | f 4-4 m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=a) T0A0: f 3-3,4-4 m0 l- | f 1-1,2-2 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=a) T0A1: f 3-3,4-4 m0 l- | f 1-1,2-2 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=a) T1A0: f 3-3,4-4 m0 l- | f 1-1,2-2 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=a) T1A1: f 3-3,4-4 m0 l- | f 1-1,2-2 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l- | f 3-3,4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!a) T0A0: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!a) T0A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!a) T1A0: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!a) T1A1: f 2-2 m0 l2 | f 0-0 m0 l0 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2,4-4 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=x) T0A0: f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=x) T0A1: f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=x) T1A0: f 4-4 m0 l- | f 2-2 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=x) T1A1: f 4-4 m0 l- | f 2-2 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=x) T0A0: f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=x) T0A1: f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=x) T1A0: f 2-2 m0 l2 | f  m0 l- | f 2-2 m0 l2 | f  m0 l- | f  m0 l- | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f  m0 l- | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=x) T1A1: f 2-2 m0 l2 | f  m0 l- | f 2-2 m0 l2 | f  m0 l- | f  m0 l- | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f 2-2 m0 l2 | f  m0 l- | f 2-2 m0 l2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=[,]|$) T0A0: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=[,]|$) T0A1: f 3-4 m0 l- | f 1-2 m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f 2-3 m1 l3 | f 2-3 m0 l3 | f 3-4 m0 l- | f 3-4 m0 l- | f 2-3 m0 l3 | f 3-4 m0 l- | f 3-4 m0 l- | f 3-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=[,]|$) T1A0: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f 2-3 m1 l3 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=[,]|$) T1A1: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f 2-3 m1 l3 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=$) T0A0: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=$) T0A1: f 3-4 m0 l- | f 1-2 m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f 2-3 m1 l3 | f 2-3 m0 l3 | f 3-4 m0 l- | f 3-4 m0 l- | f 2-3 m0 l3 | f 3-4 m0 l- | f 3-4 m0 l- | f 3-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=$) T1A0: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=$) T1A1: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=.$) T0A0: f  m0 l- | f  m0 l- | f 3-3 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 3-3 m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=.$) T0A1: f 3-3 m0 l- | f 1-1 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 2-2 m0 l2 | f 2-2 m0 l2 | f 3-3 m0 l- | f 3-3 m0 l- | f 2-2 m0 l2 | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=.$) T1A0: f  m0 l- | f  m0 l- | f 3-3 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f 3-3 m0 l- | f  m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?=.$) T1A1: f  m0 l- | f  m0 l- | f 3-3 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f 4-4 m0 l- | f  m0 l- | f 3-3 m0 l- | f  m0 l- | f 4-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^a) T0A0: f  m0 l- | f 1-1 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^a) T0A1: f 3-3 m0 l- | f 1-1 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l- | f 3-3 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^a) T1A0: f  m0 l- | f 1-1 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^a) T1A1: f  m0 l- | f 1-1 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^)a T0A0: f  m0 l- | f 0-1 m0 l1 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^)a T0A1: f 2-3 m0 l3 | f 0-1 m0 l1 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^)a T1A0: f  m0 l- | f 0-1 m0 l1 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=^)a T1A1: f  m0 l- | f 0-1 m0 l1 | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!^)a T0A0: f 2-3,3-4 m0 l3 | f 1-2 m0 l- | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!^)a T0A1: f 3-4 m0 l- | f 1-2 m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f  m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f 3-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!^)a T1A0: f 2-3,3-4 m0 l3 | f 1-2 m0 l- | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<!^)a T1A1: f 2-3,3-4 m0 l3 | f 1-2 m0 l- | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=\\Aa)a T0A0: f  m0 l- | f 1-2 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=\\Aa)a T0A1: f 3-4 m0 l- | f 1-2 m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f  m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f 3-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=\\Aa)a T1A0: f  m0 l- | f 1-2 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(?<=\\Aa)a T1A1: f  m0 l- | f 1-2 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=\\z) T0A0: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=\\z) T0A1: f 3-4 m0 l- | f 1-2 m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f 2-3 m1 l3 | f  m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f  m0 l- | f 3-4 m0 l- | f 3-4 m0 l- | f 3-4 m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=\\z) T1A0: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?=\\z) T1A1: f  m0 l- | f  m0 l- | f 3-4 m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l- | f  m0 l-"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?!$) T0A0: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?!$) T0A1: f 2-3 m0 l3 | f 0-1 m0 l1 | f 2-3 m0 l3 | f 2-3 m0 l3 | f  m0 l- | f  m0 l- | f 2-3 m0 l3 | f 2-3 m0 l3 | f  m0 l- | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?!$) T1A0: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "a(?!$) T1A1: f 2-3,3-4 m0 l3 | f 0-1,1-2 m0 l1 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m1 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3 m0 l3 | f 2-3 m0 l3 | f 2-3,3-4 m0 l3 | f 2-3,3-4 m0 l3"
+    }
+  ],
+  "exception": null
+}

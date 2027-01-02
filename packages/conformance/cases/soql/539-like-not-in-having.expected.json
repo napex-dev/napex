@@ -1,0 +1,38 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "\"a%\" having apple; not banana; not not apple;"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "[\"a%\"] having apple; not banana; not not apple;"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "null having null; not apple;banana; not not null;"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "[null] having null; not apple;banana; not not null;"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "[] having  not null;apple;banana; not not "
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "having != null;banana;"
+    }
+  ],
+  "exception": null
+}

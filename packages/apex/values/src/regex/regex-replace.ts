@@ -8,34 +8,29 @@ export interface Hit {
   index: number;
   end: number;
   groups: (string | undefined)[];
-  spans: ([number, number] | undefined)[];
+  spans: (readonly [number, number] | undefined)[];
   named: Record<string, string | undefined>;
 }
 
-export interface Bound {
-  whole?: boolean;
-  exactEnd?: number;
-  maxEnd?: number;
-}
-
-export function regexFor(t: Translated, sticky: boolean, bound: Bound = {}): RegExp {
-  let source = t.source;
-  if (bound.whole) source = `(?:${source})(?![\\s\\S])`;
-  else if (bound.exactEnd !== undefined) source = `(?:${source})(?<=^[\\s\\S]{${bound.exactEnd}})`;
-  else if (bound.maxEnd !== undefined) source = `(?:${source})(?<=^[\\s\\S]{0,${bound.maxEnd}})`;
+export function regexFor(t: Translated, sticky: boolean, whole = false): RegExp {
+  if (t.usesLastMatch) throw gap(undefined, t.pattern, '\\G outside a Matcher');
+  const source = whole ? `(?:${t.source})(?![\\s\\S])` : t.source;
   return new RegExp(source, `${t.flags}d${sticky ? 'y' : 'g'}`);
 }
 
-export function hitOf(t: Translated, m: RegExpExecArray, offset = 0): Hit {
-  const groups: Hit['groups'] = [m[0]];
-  const spans: Hit['spans'] = [[m.index + offset, m.index + offset + m[0].length]];
+type SpanOf = (name: string) => readonly [number, number] | undefined;
+
+export function hitOf(t: Translated, input: string, whole: readonly [number, number], spanOf: SpanOf): Hit {
+  const textAt = (span: readonly [number, number] | undefined) => span && input.slice(...span);
+  const groups: Hit['groups'] = [textAt(whole)];
+  const spans: Hit['spans'] = [whole];
   const named: Hit['named'] = {};
-  t.names.forEach((name, n) => {
-    groups.push(m.groups?.[name]);
-    const span = m.indices?.groups?.[name];
-    spans.push(span ? [span[0] + offset, span[1] + offset] : undefined);
-    if (!name.startsWith('_g')) named[name] = m.groups?.[name];
-  });
+  for (const name of t.names) {
+    const span = spanOf(name);
+    spans.push(span);
+    groups.push(textAt(span));
+    if (!name.startsWith('_g')) named[name] = textAt(span);
+  }
   if (t.looseCaptures) {
     const unread = () => {
       throw gap(undefined, t.pattern, 'a group of a pattern with a repeated group with an optional or alternative capture');
@@ -46,7 +41,12 @@ export function hitOf(t: Translated, m: RegExpExecArray, offset = 0): Hit {
     }
     for (const name of Object.keys(named)) Object.defineProperty(named, name, { get: unread });
   }
-  return { index: spans[0]![0], end: spans[0]![1], groups, spans, named };
+  return { index: whole[0], end: whole[1], groups, spans, named };
+}
+
+export function hitOfExec(t: Translated, input: string, m: RegExpExecArray, offset = 0): Hit {
+  const shifted = (span: [number, number] | undefined) => span && ([span[0] + offset, span[1] + offset] as const);
+  return hitOf(t, input, shifted(m.indices![0])!, (name) => shifted(m.indices!.groups?.[name]));
 }
 
 function expandReplacement(loc: SourceLoc | undefined, repl: string, hit: Hit): string {
@@ -90,7 +90,7 @@ export function* matchesOf(t: Translated, input: string): Generator<Hit> {
     re.lastIndex = from;
     const m = re.exec(input);
     if (!m) return;
-    yield hitOf(t, m);
+    yield hitOfExec(t, input, m);
     from = m[0] === '' ? m.index + 1 : m.index + m[0].length;
   }
 }

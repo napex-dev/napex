@@ -1,0 +1,1968 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LocationGroupFeed|Location Group Feed|Location Group Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LocationGroupHistory|Location Group History|Location Group History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LocationGroupShare|Location Group Share|Location Group Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LocationHistory|Location History|Location History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LocationShare|Location Share|Location Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginAnomalyEvent|Login Anomaly Event|Login Anomaly Events|1Rt|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginAnomalyEventStore|Login Anomaly Event Store|Login Anomaly Event Stores|1S0|0111010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginAnomalyEventStoreFeed|Login Anomaly Event Store Feed|Login Anomaly Event Store Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginAsEvent|LoginAs Event|LoginAs Events|0VX|0001000001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginAsEventStream|LoginAs Event Stream|LoginAs Event Streams|0VY|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginEvent|Login Event|Login Events|1HB|0001000001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginEventStream|Login Event Stream|Login Event Streams|0Ll|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginGeo|Login Geo Data|Login Geo Data|04F|0001010011|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginHistory|Login History|Login History|0Ya|0001010011|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LoginIp|Login IP|Login IP|710|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LogoutEvent|Logout Event|Logout Events|06M|0001000001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LogoutEventStream|Logout Event Stream|Logout Event Streams|0PH|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "LookedUpFromActivity|Lookups from Activity|Lookups from Activities||0000010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Macro|Macro|Macros|0JZ|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroChangeEvent|Macro Change Event|Macro Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroHistory|Macro History|Macro History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroInstruction|Macro Instruction|Macro Instructions|0Ji|0001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroInstructionChangeEvent|Macro Instruction Change Event|Macro Instruction Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroShare|Macro Share|Macro Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroUsage|Macro Usage|Macro Usages|5ML|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MacroUsageShare|Macro Usage Share|Macro Usage Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MailmergeTemplate|Mail Merge Template|Mail Merge Template|01H|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceAsset|Maintenance Asset|Maintenance Assets|1MA|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceAssetChangeEvent|Maintenance Asset Change Event|Maintenance Asset Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceAssetFeed|Maintenance Asset Feed|Maintenance Asset Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceAssetHistory|Maintenance Asset History|Maintenance Asset History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenancePlan|Maintenance Plan|Maintenance Plans|1MP|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenancePlanChangeEvent|Maintenance Plan Change Event|Maintenance Plan Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenancePlanFeed|Maintenance Plan Feed|Maintenance Plan Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenancePlanHistory|Maintenance Plan History|Maintenance Plan History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenancePlanShare|Maintenance Plan Share|Maintenance Plan Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceWorkRule|Maintenance Work Rule|Maintenance Work Rules|7fc|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceWorkRuleChangeEvent|Maintenance Work Rule Change Event|Maintenance Work Rule Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceWorkRuleFeed|Maintenance Work Rule Feed|Maintenance Work Rule Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceWorkRuleHistory|Maintenance Work Rule History|Maintenance Work Rule History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MaintenanceWorkRuleShare|Maintenance Work Rule Share|Maintenance Work Rule Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ManagedContent|Managed Content|Managed Contents|20Y|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ManagedContentChangeEvent|Managed Content Change Event|Managed Content Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ManagedContentChannel|Managed Content Channel|Managed Content Channels|0ap|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ManagedContentSpace|Managed Content Space|Managed Content Spaces|0Zu|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ManagedContentVariant|Managed Content Variant|Managed Content Variants|9Ps|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ManagedContentVariantChangeEvent|Managed Content Variant Change Event|Managed Content Variant Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MatchingInformation|Matching Information|Matching Information|0Ib|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MatchingRule|Matching Rule|Matching Rules|0JD|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MatchingRuleItem|Matching Rule Item|Matching Rule Items|0JE|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "McpServerConfigurationEvent|MCP Server Configuration Event|MCP Server Configuration Events|1nD|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "McpTaskProgressEvent|MCP Task Progress Event|MCP Task Progress Events|1ly|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingChannel|Messaging Channel|Is Unified Messaging Enabled|0Mj|0001110110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingChannelUsage|Messaging Channel Usage|Messaging Channel Usages|0gL|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingEndUser|Messaging User|Messaging Users|0PA|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingEndUserChangeEvent|Messaging User Change Event|Messaging User Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingEndUserHistory|Messaging User History|Messaging User History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingEndUserShare|Messaging User Share|Messaging User Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSession|Messaging Session|Messaging Sessions|0Mw|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSessionChangeEvent|Messaging Session Change Event|Messaging Session Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSessionClient|Messaging Session Client|Messaging Session Client|6Mc|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSessionFeed|Messaging Session Feed|Messaging Session Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSessionHistory|Messaging Session History|Messaging Session History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSessionMetrics|Messaging Session Metrics|Messaging Session Metrics|5Mw|0001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MessagingSessionShare|Messaging Session Share|Messaging Session Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MilestoneType|Milestone|Milestones|557|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLEngagementEvent|ML Engagement Event|ML Engagement Events|9Qb|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MlFeatureValueMetric|ML Feature Value Metric|ML Feature Value Metrics|48i|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLMigration|ML Migration|ML Migrations|9zO|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLModel|ML Model|ML Models|873|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLModelFactor|ML Model Factor|ML Model Factors|876|0111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLModelFactorComponent|ML Model Factor Component|ML Model Factor Components|877|0111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLModelMetric|ML Model Metric|ML Model Metrics|874|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLPipelineEvent|MLPipelineEvent|MLPipelineEvents|3s1|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLPredictionDefinition|ML Prediction Definition|ML Prediction Definitions|6gt|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MLRecommendationDefinition|ML Recommendation Definition|ML Recommendation Definitions|7gh|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MobileApplicationDetail|Mobile Application Detail|Mobile Application Details|0IW|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MobilePushServiceDevice|Mobile Push Service Device|Mobile Push Service Devices|0FG|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MobileSettingsAssignment|Mobile Settings Assignment|Mobile Settings Assignments|00M|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MsgChannelAvailability|Messaging Channel Availability|Messaging Channel Availabilities|1Lp|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MsgChannelLanguageKeyword|Messaging Channel Language Keyword|Messaging Channel Language Keywords|3Or|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MsgChannelUsageExternalOrg|Messaging Channel Usage External Org|Messaging Channel Usage External Orgs|0od|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MsgSessStatusChangedEvent|Messaging Session Status Changed Event|Messaging Session Status Changed Events|1JJ|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MutingPermissionSet|Muting Permission Set|Muting Permission Set|0QM|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "MyDomainDiscoverableLogin|My Domain Discoverable Login|My Domain Discoverable Logins|4hy|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Name|Name|Names||0000010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NamedCredential|Named Credential|Named Credentials|0XA|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Note|Note|Notes|002|0111110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "NoteAndAttachment|Note and Attachment|Notes and Attachments||0000010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OauthCustomScope|Oauth Custom Scope|Oauth Custom Scopes|7ud|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OauthCustomScopeApp|OAuth Custom Scope App|OAuth Custom Scope Apps|7ue|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OauthToken|OAuth Token|OAuth Tokens|0CQ|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OauthTokenExchangeHandler|Oauth Token Exchange Handler|Oauth Token Exchange Handlers|17Z|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OauthTokenExchHandlerApp|Oauth Token Exchange Handler App|Oauth Token Exchange Handler Apps|17z|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ObjectMilestonePauseTime|Milestone Pause Time Item|Milestone Pause Time Item|1YR|0001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ObjectPermissions|Object Permissions|Object Permissions|110|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OnboardingMetrics|Onboarding Metrics|Onboarding Metrics|0UG|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpenActivity|Open Activity|Open Activities||0000010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHours|Operating Hours|Operating Hours|0OH|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursChangeEvent|Operating Hours Change Event|Operating Hours Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursFeed|Operating Hours Feed|Operating Hours Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursHistory|Operating Hours History|Operating Hours History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursHoliday|Operating Hours Holiday|Operating Hours Holidays|0jG|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursHolidayChangeEvent|Operating Hours Holiday Change Event|Operating Hours Holiday Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursHolidayFeed|Operating Hours Holiday Feed|Operating Hours Holiday Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursHolidayHistory|Operating Hours Holiday History|Operating Hours Holiday History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OperatingHoursShare|Operating Hours Share|Operating Hours Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Opportunity|Opportunity|Opportunities|006|1111111111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityChangeEvent|Opportunity Change Event|Opportunity Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityCompetitor|Opportunity: Competitor|Opportunity: Competitor|00J|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityContactRole|Opportunity Contact Role|Opportunity Contact Role|00K|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityContactRoleChangeEvent|Opportunity Contact Role Change Event|Opportunity Contact Role Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityFeed|Opportunity Feed|Opportunity Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityFieldHistory|Opportunity Field History|Opportunity Field History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityHistory|Opportunity History|Opportunity History|008|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityLineItem|Opportunity Product|Opportunity Products|00k|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityLineItemChangeEvent|Opportunity Product Change Event|Opportunity Product Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityPartner|Opportunity Partner|Opportunity Partner|00I|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityRelatedDeleteLog|Opportunity Related Delete Log|Opportunity Related Delete Log|0oe|0111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityShare|Opportunity Share|Opportunity Share|00t|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OpportunityStage|Opportunity Stage|Opportunity Stage|01J|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Order|Order|Orders|801|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderChangeEvent|Order Change Event|Order Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderFeed|Order Feed|Order Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderHistory|Order History|Order History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderItem|Order Product|Order Products|802|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderItemChangeEvent|Order Product Change Event|Order Product Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderItemFeed|Order Product Feed|Order Product Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderItemHistory|Order Product History|Order Product History|017|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderShare|Order Share|Order Share|0Fy|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrderStatus|Order Status Value|Order Status Values||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Organization|Organization|Organizations|00D|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgDeleteRequest|Org Delete Request|Org Delete Requests|0dr|0111010110|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgDeleteRequestShare|Org Delete Request Share|Org Delete Request Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgEmailAddressSecurity|Organization Email Address Security|Organization Email Address Security|0D3|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgLifecycleNotification|Org Lifecycle Notification|Org Lifecycle Notification|0OL|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgMetric|Org Metric|Org Metrics|3v1|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgMetricScanSummary|Org Metric Scan Summary|Org Metric Scan Summaries|6mX|0111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OrgWideEmailAddress|Organization-wide From Email Address|Organization-wide From Email Addresses|0D2|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutboundEngagementTemplate|Outbound Engagement Template|Outbound Engagement Templates|20q|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutboundEngagementTemplateShare|Outbound Engagement Template Share|Outbound Engagement Template Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutboundEngagementTmplView|Outbound Engagement Template View|Outbound Engagement Template View|1z9|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutboundEngmtContentRsrc|Outbound Engagement Content Resource|Outbound Engagement Content Resources|1Pk|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutboundEngmtContentRsrcFeed|__MISSING LABEL__ PropertyFile - val OutboundEngmtContentRsrc not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val OutboundEngmtContentRsrc not found in section StandardFeedLabel|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutboundEngmtContentRsrcShare|Outbound Engagement Content Resource Share|Outbound Engagement Content Resource Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutgoingEmail|Outgoing Email|Outgoing Emails|0Q1|0001000110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OutgoingEmailRelation|Outgoing Email Relation|Outgoing Email Relations|0Q3|0001000110|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OwnedContentDocument|User Owned File|User Owned File||0000010000|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "OwnerChangeOptionInfo|Change Owner Option Info|Change Owner Options Info|0Cy|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PackageConversion|First to Second Generation Package Conversion|First to Second Generation Package Conversions|2pc|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PackageLicense|Package License|Package License|050|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Participant|Participant|Participants|0lH|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Partner|Partner|Partner|00I|0111010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PartnerRole|Partner Role Value|Partner Role Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PartyConsent|Party Consent|Party Consents|0g8|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PartyConsentChangeEvent|Party Consent Change Event|Party Consent Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PartyConsentFeed|Party Consent Feed|Party Consent Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PartyConsentHistory|Party Consent History|Party Consent History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PartyConsentShare|Party Consent Share|Party Consent Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayGroup|Pay Group|Pay Groups|2PG|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayGroupChangeEvent|Pay Group Change Event|Pay Group Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayGroupFeed|Pay Group Feed|Pay Group Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayGroupHistory|Pay Group History|Pay Group History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayGroupShare|Pay Group Share|Pay Group Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Payment|Payment|Payments|0aQ|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentAuthAdjustment|Payment Authorization Adjustment|Payment Authorization Adjustments|9tv|1001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentAuthorization|Payment Authorization|Payment Authorizations|0Xc|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentFeed|__MISSING LABEL__ PropertyFile - val Payment not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val Payment not found in section StandardFeedLabel|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentGateway|Payment Gateway|Payment Gateways|0b0|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentGatewayLog|Payment Gateway Log|Payment Gateway Logs|0Xt|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentGatewayProvider|Payment Gateway Provider|Payment Gateway Providers|0cJ|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentGroup|Payment Group|Payment Groups|9zx|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentLineInvoice|Payment Line Invoice|Payment Line Invoices|1PL|1001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentLineInvoiceHistory|Payment Line Invoice History|Payment Line Invoice History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentMethod|Payment Method|Payment Methods|0aa|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PaymentPageChangeEvent|Payment Page Change Event|Payment Page Change Events|0CI|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayPeriod|Pay Period|Pay Periods|2PP|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayPeriodChangeEvent|Pay Period Change Event|Pay Period Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayPeriodFeed|Pay Period Feed|Pay Period Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayPeriodHistory|Pay Period History|Pay Period History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PayPeriodShare|Pay Period Share|Pay Period Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Period|Period|Period|026|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSet|Permission Set|Permission Sets|0PS|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetAssignment|Permission Set Assignment|Permission Set Assignments|0Pa|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetEvent|Permission Set Event|Permission Set Events|0f3|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetEventStore|Permission Set Event Store|Permission Set Event Stores|0f9|0001000001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetGroup|Permission Set Group|Permission Set Groups|0PG|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetGroupComponent|Permission Set Group Component|Permission Set Group Components|0PM|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetLicense|Permission Set License|Permission Set Licenses|0PL|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetLicenseAssign|Permission Set License Assignment|Permission Set License Assignments|2LA|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetLicenseDefinition|Custom Permission Set License Definition|Custom Permission Set License Definitions|8CL|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PermissionSetTabSetting|Permission Set Tab Setting|Permission Set Tab Setting|01P|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PicklistValueInfo|Picklist Value Info|Picklist Value Info|4pv|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PlatformAction|Platform Action|Platform Actions|0JV|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PlatformCachePartition|Platform Cache Partition|Platform Cache Partitions|0Er|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PlatformCachePartitionType|Platform Cache Partition Type|Platform Cache Partition Types|0Ev|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PlatformEventUsageMetric|Platform Event Usage Metric|Platform Event Usage Metrics|8Kk|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PlatformStatusAlertEvent|Platform Status Alert Event|Platform Status Alert Events|0V2|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Pricebook2|Price Book|Price Books|01s|1111110111|ReadSelect|ReadSelect|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Pricebook2ChangeEvent|Price Book Change Event|Price Book Change Event|1CE|0110000111|ReadSelect|ReadSelect|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Pricebook2History|Price Book History|Price Book History|017|0001010101|ReadSelect|ReadSelect|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PricebookEntry|Price Book Entry|Price Book Entries|01u|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PricebookEntryChangeEvent|Price Book Entry Change Event|Price Book Entry Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PricebookEntryHistory|Price Book Entry History|Price Book Entry History|017|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyJobSession|Privacy Job Session|Privacy Job Session|8sp|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyJobSessionShare|Privacy Job Session Share|Privacy Job Session Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyObjectSession|Privacy Object Session|Privacy Object Session|8sq|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyObjectSessionShare|Privacy Object Session Share|Privacy Object Session Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyPolicy|Privacy Policy|Privacy Policies|8so|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyPolicyDefinition|Privacy Policy Definition|Privacy Policy Definition|8sk|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyRTBFRequest|Privacy RTBF Request|Privacy RTBF Request|13q|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyRTBFRequestFeed|Privacy RTBF Request|Privacy RTBF Request|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyRTBFRequestHistory|Privacy RTBF Request History|Privacy RTBF Request History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacyRTBFRequestShare|Privacy RTBF Request Share|Privacy RTBF Request Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacySessionRecordFailure|Privacy Session Record Failure|Privacy Session Record Failure|138|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PrivacySessionRecordFailureShare|Privacy Session Record Failure Share|Privacy Session Record Failure Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessDefinition|Process Definition|Process Definition|04a|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessException|Process Exception|Process Exceptions|2Pe|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessExceptionChangeEvent|Process Exception Change Event|Process Exception Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessExceptionEvent|Process Exception Event|Process Exception Events|4v2|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessExceptionShare|Process Exception Share|Process Exception Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessFlowMigration|Process Flow Migration|Process Flow Migrations|11Q|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstance|Process Instance|Process Instance|04g|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstanceChangeEvent|Process Instance Change Event|Process Instance Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstanceHistory|Process Instance History|Process Instance History||0000010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstanceNode|Process Instance Node|Process Instance Node|0OO|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstanceStep|Process Instance Step|Process Instance Step|04h|0001010100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstanceStepChangeEvent|Process Instance Step Change Event|Process Instance Step Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessInstanceWorkitem|Approval Request|Approval Requests|04i|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProcessNode|Process Node|Process Node|04b|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Product2|Product|Products|01t|1111110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Product2ChangeEvent|Product Change Event|Product Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Product2Feed|Product Feed|Product Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Product2History|Product History|Product History|017|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumed|Product Consumed|Products Consumed|0Gv|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumedChangeEvent|Product Consumed Change Event|Product Consumed Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumedFeed|Product Consumed Feed|Product Consumed Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumedHistory|Product Consumed History|Product Consumed History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumedState|Product Consumed State|Product Consumed States|0pY|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumedStateChangeEvent|Product Consumed State Change Event|Product Consumed State Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumedStateHistory|Product Consumed State History|Product Consumed State History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductConsumptionSchedule|Product Consumption Schedule|Product Consumption Schedules|0Mq|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductEntitlementTemplate|Product Entitlement Template|Product Entitlement Template|0E9|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItem|Product Item|Product Items|0Co|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemChangeEvent|Product Item Change Event|Product Item Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemFeed|Product Item Feed|Product Item Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemHistory|Product Item History|Product Item History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemShare|Product Item Share|Product Item Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemTransaction|Product Item Transaction|Product Item Transactions|0TR|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemTransactionChangeEvent|Product Item Transaction Change Event|Product Item Transaction Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemTransactionFeed|Product Item Transaction Feed|Product Item Transaction Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductItemTransactionHistory|Product Item Transaction History|Product Item Transaction History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequest|Product Request|Product Requests|0TS|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestChangeEvent|Product Request Change Event|Product Request Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestFeed|Product Request Feed|Product Request Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestHistory|Product Request History|Product Request History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestLineItem|Product Request Line Item|Product Request Line Items|0Tw|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestLineItemChangeEvent|Product Request Line Item Change Event|Product Request Line Item Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestLineItemFeed|Product Request Line Item Feed|Product Request Line Item Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestLineItemHistory|Product Request Line Item History|Product Request Line Item History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequestShare|Product Request Share|Product Request Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequired|Product Required|Products Required|0Gn|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequiredChangeEvent|Product Required Change Event|Product Required Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequiredFeed|Product Required Feed|Product Required Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductRequiredHistory|Product Required History|Product Required History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaign|Product Service Campaign|Product Service Campaigns|0iR|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignFeed|Product Service Campaign Feed|Product Service Campaign Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignHistory|Product Service Campaign History|Product Service Campaign History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignItem|Product Service Campaign Item|Product Service Campaign Items|23N|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignItemFeed|Product Service Campaign Item Feed|Product Service Campaign Item Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignItemHistory|Product Service Campaign Item History|Product Service Campaign Item History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignItemStatus|Product Service Campaign Item Status|Product Service Campaign Item Status||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignShare|Product Service Campaign Share|Product Service Campaign Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductServiceCampaignStatus|Product Service Campaign Status|Product Service Campaign Status||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransfer|Product Transfer|Product Transfers|0Lu|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferChangeEvent|Product Transfer Change Event|Product Transfer Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferFeed|Product Transfer Feed|Product Transfer Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferHistory|Product Transfer History|Product Transfer History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferShare|Product Transfer Share|Product Transfer Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferState|Product Transfer State|Product Transfer States|0nw|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferStateChangeEvent|Product Transfer State Change Event|Product Transfer State Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductTransferStateHistory|Product Transfer State History|Product Transfer State History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductWarrantyTerm|Product Warranty Term|Product Warranty Terms|5Uj|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductWarrantyTermChangeEvent|Product Warranty Term Change Event|Product Warranty Term Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductWarrantyTermFeed|Product Warranty Term Feed|Product Warranty Term Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ProductWarrantyTermHistory|Product Warranty Term History|Product Warranty Term History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Profile|Profile|Profiles|00e|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Prompt|Prompt|Prompts|0bs|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptAction|Prompt Action|Prompt Actions|0bu|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptActionShare|Prompt Action Share|Prompt Action Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptError|Prompt Error|Prompt Errors|4Dr|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptErrorShare|Prompt Error Share|Prompt Error Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptLocalization|Translation|Translation|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptVersion|Prompt Version|Prompt Versions|0bt|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PromptVersionLocalization|Translation|Translation|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Publisher|Publisher|Publishers|4pb|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "PushTopic|Push Topic|Push Topics|0IF|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QueueSobject|Queue sObject|Queue sObjects|03g|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickText|Quick Text|Quick Text|574|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickTextChangeEvent|Quick Text Change Event|Quick Text Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickTextHistory|Quick Text History|Quick Text History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickTextShare|Quick Text Share|Quick Text Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickTextUsage|Quick Text Usage|Quick Text Usages|5QL|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickTextUsageChangeEvent|Quick Text Usage Change Event|Quick Text Usage Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuickTextUsageShare|Quick Text Usage Share|Quick Text Usage Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QuoteTemplateRichTextData|Quote Template Rich Text Data|Quote Template Rich Text Data|0QR|0000010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecentlyViewed|Recently Viewed|Recently Viewed||0001010011|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Recommendation|Recommendation|Recommendations|0pr|1111110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecommendationChangeEvent|Recommendation Change Event|Recommendation Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecommendationResponse|Recommendation Response|Recommendation Responses|0rr|0111010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordAction|Record Action|Record Actions|0Rw|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordActionHistory|RecordActionHistory|RecordActionHistories|0Ub|0001000110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteria|Recordset Filter Criteria|Recordset Filter Criteria|0hr|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteriaChangeEvent|Recordset Filter Criteria Change Event|Recordset Filter Criteria Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteriaFeed|__MISSING LABEL__ PropertyFile - val RecordsetFilterCriteria not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val RecordsetFilterCriteria not found in section StandardFeedLabel|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteriaHistory|Recordset Filter Criteria History|Recordset Filter Criteria History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteriaRule|Recordset Filter Criteria Rule|Recordset Filter Criteria Rules|0hK|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteriaRuleChangeEvent|Recordset Filter Criteria Rule Change Event|Recordset Filter Criteria Rule Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFilterCriteriaShare|Recordset Filter Criteria Share|Recordset Filter Criteria Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFltrCritMonitor|Recordset Filter Criteria Monitor|Recordset Filter Criteria Monitors|0yH|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFltrCritMonitorChangeEvent|Recordset Filter Criteria Monitor Change Event|Recordset Filter Criteria Monitor Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFltrCritMonitorFeed|Recordset Filter Criteria Monitor Feed|Recordset Filter Criteria Monitor Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordsetFltrCritMonitorHistory|Recordset Filter Criteria Monitor History|Recordset Filter Criteria Monitor History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordType|Record Type|Record Types|012|0001110110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RecordTypeLocalization|Translation|Translation|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RedirectWhitelistUrl|Allow URL for Redirects|Allow URLs for Redirects|9V6|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Refund|Refund|Refunds|0cb|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RefundLinePayment|Refund Line Payment|Refund Line Payments|0dR|1001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RelatedListColumnDefinition|Related List Column Definition|Related List Column Definition|0rc|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RelatedListDefinition|Related List Definition|Related List Definition|0rl|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RelationshipDomain|Relationship Domain|Relationship Domains|0Jv|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RelationshipInfo|Relationship|Relationships|0Ju|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RemoteKeyCalloutEvent|Remote Key Callout Event|Remote Key Callout Events|0VA|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReplyEmailSettings|Generic Reply Email Setting Result|Generic Reply Email Setting Results|20l|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Report|Report|Reports|00O|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportAnomalyEvent|Report Anomaly Event|Report Anomaly Events|0Yv|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportAnomalyEventStore|Report Anomaly Event Store|Report Anomaly Event Stores|0Z7|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportAnomalyEventStoreFeed|Report Anomaly Event Store Feed|Report Anomaly Event Store Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportEvent|Report Event|Report Events|0Qu|0001000001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportEventStream|Report Event Stream|Report Event Streams|0Ol|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportFeed|Report Feed|Report Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportHierarchyObjectField|Report Hierarchy Object Field|Report Hierarchy Object Fields|1jh|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReportLocalization|Translation|Translation|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourceAbsence|Resource Absence|Resource Absences|0Hw|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourceAbsenceChangeEvent|Resource Absence Change Event|Resource Absence Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourceAbsenceFeed|Resource Absence Feed|Resource Absence Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourceAbsenceHistory|Resource Absence History|Resource Absence History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourcePreference|Resource Preference|Resource Preferences|0Kz|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourcePreferenceChangeEvent|Resource Preference Change Event|Resource Preference Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourcePreferenceFeed|Resource Preference Feed|Resource Preference Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ResourcePreferenceHistory|Resource Preference History|Resource Preference History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RetentionStoreUsage|Retention Store Usage|Retention Store Usage|1FD|0111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "RetentionStoreUsageShare|Retention Store Usage Share|Retention Store Usage Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrder|Return Order|Return Orders|2oN|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderChangeEvent|Return Order Change Event|Return Order Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderFeed|Return Order Feed|Return Order Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderHistory|Return Order History|Return Order History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderLineItem|Return Order Line Item|Return Order Line Items|0Sn|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderLineItemChangeEvent|Return Order Line Item Change Event|Return Order Line Item Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderLineItemFeed|Return Order Line Item Feed|Return Order Line Item Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderLineItemHistory|Return Order Line Item History|Return Order Line Item History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ReturnOrderShare|Return Order Share|Return Order Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "S2XEventMap|S2XEventMap|S2XEventMaps|0GS|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SamlSsoConfig|SAML Single Sign-On Setting|SAML Single Sign-On Settings|0LE|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingConstraint|Scheduling Constraint|Scheduling Constraints|0hA|1001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingConstraintShare|Scheduling Constraint Share|Scheduling Constraint Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingObjective|Scheduling Objective|Scheduling Objectives|0no|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingObjectiveParameter|Scheduling Objective Parameter|Scheduling Objective Parameters|0np|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingRule|Scheduling Rule|Scheduling Rules|0Md|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingRuleParameter|Scheduling Rule Parameter|Scheduling Rule Parameters|0hm|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingWorkspace|Scheduling Workspace|Scheduling Workspaces|19D|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingWorkspaceFeed|Scheduling Workspace Feed|Scheduling Workspace Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingWorkspaceShare|Scheduling Workspace Share|Scheduling Workspace Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingWorkspaceTerritory|Scheduling Workspace Territory|Scheduling Workspace Territories|19E|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SchedulingWorkspaceTerritoryFeed|Scheduling Workspace Territory Feed|Scheduling Workspace Territory Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Scontrol|Custom S-Control|Custom S-Controls|01N|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ScontrolLocalization|Scontrol Localization|Scontrol Localization|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Scorecard|Scorecard|Scorecards|01f|1001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ScorecardAssociation|Scorecard Association|Scorecard Associations|0Qn|1001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ScorecardMetric|Scorecard Metric|Scorecard Metrics|0Om|1001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ScorecardShare|Scorecard Share|Scorecard Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SearchActivity|Knowledge Search Activity|Knowledge Search Activities|0JO|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SearchLayout|Search Layout|Search Layouts|4co|0001000110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SearchPromotionRule|Search Promotion Rule|Search Promotion Rules|0MD|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SecurityCustomBaseline|Security Custom Baseline|Security Custom Baselines|09v|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SecurityDefenseActionEvent|Security Defense Action Event|Security Defense Action Events|9ne|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SecurityDefenseActionEventStore|Security Defense Action Event Store|Security Defense Action Event Stores|9nc|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SecurityHealthCheckAlertRecipient|Security Health Check Alert Recipient|Security Health Check Alert Recipients|1d2|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SecurityHealthCheckResult|Security Health Check Result|Security Health Check Results|2XZ|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Seller|Seller|Sellers|0q6|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SellerHistory|Seller History|Seller History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SPSamlAttributes|Service Provider SAML Attribute|Service Provider SAML Attributes|0J4|0001010111|ReadWrite|ReadWrite|System"
+    }
+  ],
+  "exception": null
+}

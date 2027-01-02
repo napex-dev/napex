@@ -1,6 +1,6 @@
 // Flow runner: the record filters that look inside a text (Contains, StartsWith, EndsWith) and in a list (In, NotIn), as conditions of a query, by the type of the field (cases dml/1184-1213).
 
-import { idSuffix, isIdText, string, temporalOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
+import { NOT_FOR_IDS, idSuffix, isIdText, string, temporalOf, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
 import { holdsGivenItem, itemsOf, kindOf } from '../../resources/collections.ts';
 import { likeText, negatable, type Compared } from './compared.ts';
 import { containsInMultiSelect } from './multi-select-contains.ts';
@@ -61,7 +61,7 @@ const textFilter = (before: '%' | '', after: '%' | '') => (c: Comparing): Compar
   const { field, gap } = c;
   if (holdsId(field)) {
     return {
-      problem: 'invalid operator on id field',
+      problem: NOT_FOR_IDS,
       written: () => `${field.name} LIKE '${before}${asWritten(soughtText(c), gap)}${after}'`,
     };
   }

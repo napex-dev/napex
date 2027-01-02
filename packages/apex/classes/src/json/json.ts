@@ -1,5 +1,6 @@
 // System.JSON: serialize, serializePretty, deserializeUntyped, deserialize and deserializeStrict, with Jackson's messages and format (cases json/*).
 import {
+  isEntityDefinition,
   LATEST_API_VERSION,
   NotImplementedError,
   gmtDatetime,
@@ -182,7 +183,7 @@ function blobFieldNode(bytes: Uint8Array): Node {
 function sobjectNode(walk: Walk, s: SObjectState): Node {
   const { ctx } = walk;
   refusePartialChildren(s, 'JSON', ctx.loc);
-  const id = s.fields.get('id')?.value;
+  const id = s.fields.get(isEntityDefinition(s.describe) ? 'durableid' : 'id')?.value;
   const attributes: [string, Node][] = [['type', str(s.describe.name)]];
   if (id?.t === 'String') attributes.push(['url', str(`/services/data/v${API_VERSION}/sobjects/${s.describe.name}/${id.v}`)]);
   const entries: [string, Node][] = [['attributes', { k: 'obj', entries: attributes, pos: 0 }]];

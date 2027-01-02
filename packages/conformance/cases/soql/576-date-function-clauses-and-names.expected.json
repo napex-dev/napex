@@ -1,0 +1,168 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "0: System.QueryException: Date-aggregate functions can only be selected in grouped queries"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "1: System.QueryException: Date-aggregate functions can only be selected in grouped queries"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "2: System.QueryException: Date-aggregate functions can only be selected in grouped queries"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "3: System.QueryException: Field must be grouped: CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "4: expr0=1 | expr0=11 | expr0=3 | expr0=3 | expr0=null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "5: Date__c=2031-03-15 00:00:00,expr0=3 | Date__c=2031-11-02 00:00:00,expr0=11 | Date__c=2032-01-04 00:00:00,expr0=1 | Date__c=2032-03-01 00:00:00,expr0=3 | Date__c=null,expr0=null"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "6: System.QueryException: Field must be grouped or aggregated: Date__c"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "7: Name=Sb_dc 1 | Name=Sb_dc 4"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "8: Name=Sb_dc 1"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "9: System.QueryException: use countQuery() for [select count()...] queries"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "10: System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "11: System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: DAY_IN_MONTH(Date__c)"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "12: System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: HOUR_IN_DAY(When__c)"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "13: expr0=2"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "14: expr0=1,expr1=1 | expr0=11,expr1=1 | expr0=3,expr1=2 | expr0=null,expr1=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "15: expr0=null,expr1=1 | expr0=11,expr1=1 | expr0=3,expr1=2 | expr0=1,expr1=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "16: expr0=1,expr1=1 | expr0=3,expr1=2 | expr0=11,expr1=1 | expr0=null,expr1=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "17: expr0=null,expr1=1 | expr0=2032-03-01 00:00:00,expr1=1 | expr0=2032-01-04 00:00:00,expr1=1 | expr0=2031-11-02 00:00:00,expr1=1 | expr0=2031-03-15 00:00:00,expr1=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "18: expr0=null,expr1=null,expr2=5.0,expr3=null | expr0=2031,expr1=3,expr2=1.0,expr3=2031-03-15 00:00:00 | expr0=2031,expr1=11,expr2=2.0,expr3=2031-11-02 00:00:00 | expr0=2032,expr1=1,expr2=3.0,expr3=2032-01-04 00:00:00 | expr0=2032,expr1=3,expr2=4.0,expr3=2032-03-01 00:00:00"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "19: expr0=1 | expr0=3 | expr0=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "20: expr0=null,expr1=1 | expr0=2031,expr1=2 | expr0=2032,expr1=2"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "21: System.QueryException: Ordered field must be grouped: CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "22: expr0=1 | expr0=1 | expr0=1 | expr0=1 | expr0=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "23: expr0=1,expr1=1,m=1 | expr0=11,expr1=1,m=11 | expr0=3,expr1=2,m=3 | expr0=null,expr1=1,m=null"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "24: expr0=2032,expr1=2"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "25: expr0=2032-01-04 00:00:00,expr1=1 | expr0=2032-03-01 00:00:00,expr1=1"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "26: expr0=2031,expr1=2 | expr0=2032,expr1=2"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "27: System.QueryException: nested functional syntax can only be used in the following manner: date_function(convertTimezone(columnName)): CALENDAR_MONTH"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "28: expr0=null,expr1=1 | expr0=2031-03-14 00:00:00,expr1=1 | expr0=2031-11-02 00:00:00,expr1=1 | expr0=2032-01-04 00:00:00,expr1=1 | expr0=2032-02-29 00:00:00,expr1=1"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "count 2"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "AggregateResult:{expr0=3, expr1=Sat Mar 15 00:00:00 GMT 2031, expr2=1}"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "null AggregateResult:{m=null} keys {m} null"
+    }
+  ],
+  "exception": null
+}

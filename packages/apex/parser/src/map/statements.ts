@@ -14,7 +14,8 @@ import {
 } from '@apexdevtools/apex-parser';
 import type { ParserRuleContext } from 'antlr4';
 import type * as A from '../ast.ts';
-import { Mapper, unescapeString } from './mapper.ts';
+import { Mapper } from './mapper.ts';
+import { apexString } from './string-escapes.ts';
 import { mapTypeRef } from './type-ref.ts';
 import { mapExpr } from './expressions.ts';
 import { writtenModifiers } from './declarations.ts';
@@ -184,7 +185,7 @@ function mapWhenLiteral(mp: Mapper, ctx: WhenLiteralContext): A.WhenValue | A.Un
   const negative = ctx.SUB_list().length % 2 === 1 ? '-' : '';
   if (ctx.IntegerLiteral()) return { kind: 'Literal', literal: { kind: 'Literal', type: 'Integer', value: negative + ctx.IntegerLiteral().getText(), loc } };
   if (ctx.LongLiteral()) return { kind: 'Literal', literal: { kind: 'Literal', type: 'Long', value: negative + ctx.LongLiteral().getText().slice(0, -1), loc } };
-  if (ctx.StringLiteral()) return { kind: 'Literal', literal: { kind: 'Literal', type: 'String', value: unescapeString(ctx.StringLiteral().getText().slice(1, -1)), loc } };
+  if (ctx.StringLiteral()) return { kind: 'Literal', literal: { kind: 'Literal', type: 'String', value: apexString(mp, ctx.StringLiteral().getText().slice(1, -1), ctx), loc } };
   const name = ctx.qualifiedName();
   if (name && !name.getText().includes('.')) return { kind: 'Enum', name: name.getText(), loc };
   return mp.unsupported(feature`when value '${ctx.getText()}'`, ctx);

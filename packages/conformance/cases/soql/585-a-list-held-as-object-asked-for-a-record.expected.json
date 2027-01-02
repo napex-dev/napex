@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "instanceof SObject true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "instanceof Iterable<Account> true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "instanceof Iterable<SObject> true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cast Iterable<SObject> true"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cast SObject ! System.TypeException: Invalid conversion from runtime type List<Account> to SObject"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ternary ! System.TypeException: Invalid conversion from runtime type List<Account> to SObject"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "instanceof SObject true"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "instanceof Iterable<Account> true"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "instanceof Iterable<SObject> true"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "cast Iterable<SObject> false"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "cast SObject ! System.TypeException: Invalid conversion from runtime type List<Account> to SObject"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "ternary ! System.TypeException: Invalid conversion from runtime type List<Account> to SObject"
+    }
+  ],
+  "exception": null
+}

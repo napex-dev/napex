@@ -1,0 +1,498 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account defaultcompactlayoutid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c defaultcompactlayoutid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account defaultimplementation null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c defaultimplementation null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account deploymentstatus null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c deploymentstatus set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account detailurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c detailurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account developername set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c developername set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account durableid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c durableid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account editdefinitionurl null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c editdefinitionurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Account editurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "Sb_Open__c editurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account extendedby null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c extendedby null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account extendsinterfaces null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c extendsinterfaces null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account externalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c externalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account hassubtypes set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c hassubtypes set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account helpsettingpageurl null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c helpsettingpageurl null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account id set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c id set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account implementedby null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c implementedby null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Account implementsinterfaces null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "Sb_Open__c implementsinterfaces null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account internalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c internalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account isapextriggerable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isapextriggerable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account isautoactivitycaptureenabled set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isautoactivitycaptureenabled set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account iscompactlayoutable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c iscompactlayoutable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account iscustomizable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c iscustomizable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account iscustomsetting set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c iscustomsetting set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account isdeprecatedandhidden set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isdeprecatedandhidden set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Account isevercreatable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 103,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isevercreatable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account iseverdeletable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c iseverdeletable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account iseverupdatable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c iseverupdatable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account isfeedenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isfeedenabled set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account isidenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isidenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account isinterface set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isinterface set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account islayoutable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c islayoutable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account ismruenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c ismruenabled set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Account isprocessenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isprocessenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account isqueryable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isqueryable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account isreplicateable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isreplicateable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account isretrieveable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isretrieveable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account issearchable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c issearchable set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account issearchlayoutable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c issearchlayoutable set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account issubtype set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c issubtype set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account istriggerable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c istriggerable set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Account isworkflowenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 173,
+      "level": "DEBUG",
+      "message": "Sb_Open__c isworkflowenabled set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account keyprefix set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c keyprefix set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account label set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c label set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account masterlabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c masterlabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account namespaceprefix null eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c namespaceprefix null eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account newurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c newurl set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account plurallabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c plurallabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account publisherid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c publisherid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Account qualifiedapiname set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 208,
+      "level": "DEBUG",
+      "message": "Sb_Open__c qualifiedapiname set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "Account runninguserentityaccessid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 243,
+      "level": "DEBUG",
+      "message": "Sb_Open__c runninguserentityaccessid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    }
+  ],
+  "exception": null
+}

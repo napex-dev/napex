@@ -1,0 +1,93 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = 'maxm' => 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__c | Sb_Ns | maxm | maxm | 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__ChangeEvent | Sb_Ns__ChangeEvent | maxm | System | 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__Share | Sb_Ns__Share | maxm | System | 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'maxm%' => 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__c | Sb_Ns | maxm | maxm | 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__ChangeEvent | Sb_Ns__ChangeEvent | maxm | System | 3"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__Share | Sb_Ns__Share | maxm | System | 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb%' => 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Sb_Ns__ChangeEvent' => 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__ChangeEvent | Sb_Ns__ChangeEvent | maxm | System | 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Sb_Ns__Share' => 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__Share | Sb_Ns__Share | maxm | System | 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'maxm__Sb_Ns__ChangeEvent' => 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__ChangeEvent | Sb_Ns__ChangeEvent | maxm | System | 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'maxm__Sb_Ns__Share' => 1"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "  maxm__Sb_Ns__Share | Sb_Ns__Share | maxm | System | 3"
+    }
+  ],
+  "exception": null
+}

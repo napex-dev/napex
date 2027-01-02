@@ -1,0 +1,32 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException: Ordered field must be grouped: CALENDAR_MONTH(convertTimezone(When__c))"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException: Field must be grouped: CALENDAR_MONTH(When__c)"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "System.QueryException: Date-aggregate functions can only be selected in grouped queries"
+    }
+  ],
+  "exception": {
+    "type": "System.UnexpectedException",
+    "message": "Ordered field cannot be aggregated in a query that is not grouped: CALENDAR_MONTH(Date__c)",
+    "line": 16
+  }
+}

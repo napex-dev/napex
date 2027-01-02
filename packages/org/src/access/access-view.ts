@@ -53,6 +53,10 @@ export class AccessView {
     return !systemMode(this.run) && !securityEnforced(this.run) && systemByVersion(this.run, this.caller);
   }
 
+  inSystemMode(): boolean {
+    return systemMode(this.run);
+  }
+
   securityEnforced(): boolean {
     return securityEnforced(this.run);
   }

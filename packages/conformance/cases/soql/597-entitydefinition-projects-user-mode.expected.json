@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "6 [] 185 standard: Account Address AppointmentTopicTimeSlot ApprovalSubmission ApprovalSubmissionDetail ApprovalWorkItem ApptBundleAggrDurDnscale ApptBundleAggrPolicy ApptBundleConfig ApptBundlePolicy ApptBundlePolicySvcTerr ApptBundlePropagatePolicy ApptBundleRestrictPolicy ApptBundleSortPolicy Asset AssetAccountParticipant AssetAction AssetActionSource AssetContactParticipant AssetDowntimePeriod AssetRelationship AssetStatePeriod AssetWarranty AssignedResource AssociatedLocation AttributeDefinition AttributePicklist AttributePicklistValue AuthorizationForm AuthorizationFormConsent AuthorizationFormDataUse AuthorizationFormText BusinessBrand Campaign CampaignMember Case CommSubscription CommSubscriptionChannelType CommSubscriptionConsent CommSubscriptionTiming ConsumptionRate ConsumptionSchedule Contact ContactPointAddress ContactPointConsent ContactPointEmail ContactPointOttSvc ContactPointPhone ContactPointTypeConsent ContactRequest ContentVersion Contract ContractLineItem ContractLineOutcome ContractLineOutcomeData ConvEntryRelatedRecordCopy ConversationEntryCopy CreditMemo CreditMemoInvApplication CreditMemoLine Customer DandBCompany DataMaskCustomValueLibrary DataUseLegalBasis DataUsePurpose DevopsActivityLog DuplicateRecordItem DuplicateRecordSet DynamicDataCapture EmailMessage EngagementChannelType Entitlement EntityMilestone Event Expense ExpenseReport ExpenseReportEntry GeolocationBasedAction Idea Image Individual Invoice InvoiceLine JobProfile Lead LegalEntity LiveAgentSession LiveChatTranscript LiveChatVisitor Location LocationGroup LocationGroupAssignment Macro MaintenanceAsset MaintenancePlan MaintenanceWorkRule MessagingEndUser MessagingSession MessagingSessionClient OperatingHours OperatingHoursHoliday Opportunity OpportunityContactRole OpportunityLineItem Order OrderItem OutboundEngagementTemplate OutboundEngmtContentRsrc PartyConsent PayGroup PayPeriod Pricebook2 PrivacyRTBFRequest ProcessException Product2 ProductConsumed ProductConsumedState ProductConsumptionSchedule ProductItem ProductItemTransaction ProductRequest ProductRequestLineItem ProductRequired ProductServiceCampaign ProductServiceCampaignItem ProductTransfer ProductTransferState ProductWarrantyTerm QuickText Recommendation RecordAction RecordsetFilterCriteria RecordsetFilterCriteriaRule RecordsetFltrCritMonitor ResourceAbsence ResourcePreference ReturnOrder ReturnOrderLineItem Sb_Event2__e Sb_Event__e Sb_Fed__c Sb_Flow_Event2__e Sb_Flow_Event__e Sb_Hist__c Sb_Imm__e Sb_Open__c Sb_Private__c SchedulingWorkspace SchedulingWorkspaceTerritory Seller SerializedProduct SerializedProductTransaction ServiceAppointment ServiceContract ServiceCrew ServiceCrewMember ServiceResource ServiceResourceCapacity ServiceResourceSkill ServiceTerritory ServiceTerritoryLocation ServiceTerritoryMember Shift ShiftAllocationRequest ShiftPattern ShiftPatternEntry Shipment ShipmentItem SkillRequirement Solution Swarm SwarmMember Task TimeSheet TimeSheetEntry TimeSlot TravelMode UnitOfMeasure UnstructuredStorageSpace User UserProvisioningRequest WarrantyTerm WorkBadge WorkBadgeDefinition WorkOrder WorkOrderLineItem WorkPlan WorkPlanSelectionRule WorkPlanTemplate WorkPlanTemplateEntry WorkStep WorkStepTemplate WorkThanks WorkTypeGroup btcdev__AsyncResult__c"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "6 query the same true"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "6 no clause the same true"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "6 SYSTEM_MODE 187 standard: Account Address AppointmentTopicTimeSlot ApprovalSubmission ApprovalSubmissionDetail ApprovalWorkItem ApptBundleAggrDurDnscale ApptBundleAggrPolicy ApptBundleConfig ApptBundlePolicy ApptBundlePolicySvcTerr ApptBundlePropagatePolicy ApptBundleRestrictPolicy ApptBundleSortPolicy Asset AssetAccountParticipant AssetAction AssetActionSource AssetContactParticipant AssetDowntimePeriod AssetRelationship AssetStatePeriod AssetWarranty AssignedResource AssociatedLocation AttributeDefinition AttributePicklist AttributePicklistValue AuthorizationForm AuthorizationFormConsent AuthorizationFormDataUse AuthorizationFormText BusinessBrand Campaign CampaignMember Case CommSubscription CommSubscriptionChannelType CommSubscriptionConsent CommSubscriptionTiming ConsumptionRate ConsumptionSchedule Contact ContactPointAddress ContactPointConsent ContactPointEmail ContactPointOttSvc ContactPointPhone ContactPointTypeConsent ContactRequest ContentVersion Contract ContractLineItem ContractLineOutcome ContractLineOutcomeData ConvEntryRelatedRecordCopy ConversationEntryCopy CreditMemo CreditMemoInvApplication CreditMemoLine Customer DandBCompany DataMaskCustomValueLibrary DataUseLegalBasis DataUsePurpose DevopsActivityLog DuplicateRecordItem DuplicateRecordSet DynamicDataCapture EmailMessage EngagementChannelType Entitlement EntityMilestone Event Expense ExpenseReport ExpenseReportEntry GeolocationBasedAction Idea Image Individual Invoice InvoiceLine JobProfile Lead LegalEntity LiveAgentSession LiveChatTranscript LiveChatVisitor Location LocationGroup LocationGroupAssignment Macro MaintenanceAsset MaintenancePlan MaintenanceWorkRule MessagingEndUser MessagingSession MessagingSessionClient OperatingHours OperatingHoursHoliday Opportunity OpportunityContactRole OpportunityLineItem Order OrderItem OutboundEngagementTemplate OutboundEngmtContentRsrc PartyConsent PayGroup PayPeriod Pricebook2 PrivacyRTBFRequest ProcessException Product2 ProductConsumed ProductConsumedState ProductConsumptionSchedule ProductItem ProductItemTransaction ProductRequest ProductRequestLineItem ProductRequired ProductServiceCampaign ProductServiceCampaignItem ProductTransfer ProductTransferState ProductWarrantyTerm QuickText Recommendation RecordAction RecordsetFilterCriteria RecordsetFilterCriteriaRule RecordsetFltrCritMonitor ResourceAbsence ResourcePreference ReturnOrder ReturnOrderLineItem Sb_Event2__e Sb_Event__e Sb_Fed__c Sb_Flow_Event2__e Sb_Flow_Event__e Sb_Hist__c Sb_Imm__e Sb_Open__c Sb_Private__c SchedulingWorkspace SchedulingWorkspaceTerritory Seller SerializedProduct SerializedProductTransaction ServiceAppointment ServiceContract ServiceCrew ServiceCrewMember ServiceResource ServiceResourceCapacity ServiceResourceSkill ServiceTerritory ServiceTerritoryLocation ServiceTerritoryMember Shift ShiftAllocationRequest ShiftPattern ShiftPatternEntry Shipment ShipmentItem SkillRequirement Solution Swarm SwarmMember Task TenantSecurityIstgnFinding TenantSecurityIstgnTmlnEntry TimeSheet TimeSheetEntry TimeSlot TravelMode UnitOfMeasure UnstructuredStorageSpace User UserProvisioningRequest WarrantyTerm WorkBadge WorkBadgeDefinition WorkOrder WorkOrderLineItem WorkPlan WorkPlanSelectionRule WorkPlanTemplate WorkPlanTemplateEntry WorkStep WorkStepTemplate WorkThanks WorkTypeGroup btcdev__AsyncResult__c"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "all, no clause 1444"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "all, system mode 1565"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "all, user mode 1444"
+    }
+  ],
+  "exception": null
+}

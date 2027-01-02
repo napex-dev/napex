@@ -14,7 +14,7 @@ export interface Translated {
   hasLook: boolean;
   usesDollar: boolean;
   looseCaptures: boolean;
-  unpinnedEnds: boolean;
+  usesLastMatch: boolean;
 }
 
 export interface Scope {

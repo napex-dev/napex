@@ -1,0 +1,413 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m1 holds Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m2 holds Red;Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m3 holds Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m4 holds null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m5 holds Blue"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m6 holds null"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('') -> m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('')) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES (''))) -> m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('') -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('')) -> m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES (''))) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('', 'Red') -> m1 m2 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('', 'Red')) -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('', 'Red'))) -> m1 m2 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('', 'Red') -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('', 'Red')) -> "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('', 'Red'))) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red') -> m1 m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red')) -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('Red'))) -> m1 m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red') -> m3 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red')) -> m1 m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('Red'))) -> m3 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;Green') -> m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red;Green')) -> m1 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('Red;Green'))) -> m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;Green') -> m1 m3 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red;Green')) -> m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('Red;Green'))) -> m1 m3 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red', 'Blue') -> m1 m2 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red', 'Blue')) -> m3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('Red', 'Blue'))) -> m1 m2 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red', 'Blue') -> m3 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red', 'Blue')) -> m1 m2 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('Red', 'Blue'))) -> m3 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red', 'Green') -> m1 m2 m3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red', 'Green')) -> m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('Red', 'Green'))) -> m1 m2 m3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red', 'Green') -> m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red', 'Green')) -> m1 m2 m3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('Red', 'Green'))) -> m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('', ';') -> m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('', ';')) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('', ';'))) -> m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('', ';') -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('', ';')) -> m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('', ';'))) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('', 'Red', 'Blue') -> m1 m2 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('', 'Red', 'Blue')) -> m3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('', 'Red', 'Blue'))) -> m1 m2 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('', 'Red', 'Blue') -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('', 'Red', 'Blue')) -> "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('', 'Red', 'Blue'))) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red', '') -> m1 m2 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red', '')) -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('Red', ''))) -> m1 m2 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red', '') -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red', '')) -> "
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('Red', ''))) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;Green', 'Blue') -> m2 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red;Green', 'Blue')) -> m1 m3"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c INCLUDES ('Red;Green', 'Blue'))) -> m2 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;Green', 'Blue') -> m1 m3 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red;Green', 'Blue')) -> m2 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT (NOT Multi__c EXCLUDES ('Red;Green', 'Blue'))) -> m1 m3 m4 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NOT (Multi__c INCLUDES ('Red') OR Name = 'm6') -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NOT (Multi__c EXCLUDES ('Red') OR Name = 'm1') -> m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NOT (Multi__c EXCLUDES ('Red') AND Name != 'zzz') -> m1 m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NOT (Multi__c INCLUDES ('Red') AND Name != 'zzz') -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NOT ((NOT Multi__c INCLUDES ('Red')) AND Name != 'zzz') -> m1 m2"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "NOT ((NOT Multi__c EXCLUDES ('Red')) AND Name != 'zzz') -> m3 m4 m5 m6"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red')) OR Name = 'zzz' -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red')) AND Name != 'zzz' -> m3 m5"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red') OR Name = 'zzz' -> m3 m4 m5 m6"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "brackets not includes m3 m5"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "brackets not excludes m1 m2"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "brackets not not includes m1 m2"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "brackets not not excludes m3 m4 m5 m6"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "brackets not (includes or name) m3 m5"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "brackets not (excludes and name) m1 m2"
+    }
+  ],
+  "exception": null
+}

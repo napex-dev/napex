@@ -1,6 +1,6 @@
-// The exceptions a query is refused with (cases soql/*).
+// The exceptions a query is refused with (cases soql/*, tests/Tst_MdtParentOrderLoop).
 
-import { ApexException } from '@napex/apex-model';
+import { ApexException, queryUnexpected } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 
 export function notSupported(name: string): ApexException {
@@ -24,14 +24,4 @@ export function noRelation(name: string, entity: string): ApexException {
   return new ApexException('System.QueryException', noColumn(name, entity).message.replace('No such column', 'No such relation'));
 }
 
-export function unsupportedOrder(): ApexException {
-  const e = uncatchable('Not supported for this sObject type');
-  e.bareInTestResult = true;
-  return e;
-}
-
-export function uncatchable(message: string): ApexException {
-  const e = new ApexException('System.UnexpectedException', message);
-  e.uncatchable = true;
-  return e;
-}
+export const unsupportedOrder = (): ApexException => Object.assign(queryUnexpected('Not supported for this sObject type', 'uncaught'), { bareInTestResult: true });

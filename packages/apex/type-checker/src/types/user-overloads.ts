@@ -4,6 +4,7 @@ import type * as A from '@napex/apex-parser';
 import type { UserClass } from '../classes/classes.ts';
 import { UNKNOWN, bareName, formatStatic, isNamed, type StaticType } from './static-type.ts';
 import { hasUnknown, type Candidate, type Ctx, type Checker } from '../checker.ts';
+import { storeRows } from '../database/results.ts';
 import { argumentAssignable } from './typing.ts';
 import { narrowsTrusted } from './narrowing.ts';
 import { chooseOverload, takenAsWritten, takesAnyArgument, type Rank, type Subtype } from './overload-rules.ts';
@@ -48,7 +49,10 @@ export function takesArgument(ck: Checker, written: A.Expr | undefined, arg: Sta
 
 export function chooseAt<C extends Overload>(ck: Checker, at: A.Expr, fits: C[], args: StaticType[]): C | undefined {
   const chosen = fits.length ? chosenOf(ck, fits, args) : undefined;
-  if (chosen) ck.choices.set(at, chosen.m);
+  if (chosen) {
+    ck.choices.set(at, chosen.m);
+    if ('args' in at) at.args.forEach((value, i) => storeRows(ck, value, ck.resolveRef(chosen.m.params[i]!.type, chosen.owner)));
+  }
   else ck.choices.delete(at);
   return chosen;
 }

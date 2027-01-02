@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "list over 1500 true"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "count is size true"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "LIMIT 2000 is size true"
+    },
+    {
+      "line": 136,
+      "level": "DEBUG",
+      "message": "LIMIT 2001 is size true"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "LIMIT 50000 is size true"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "for LIMIT 200 200"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "for LIMIT 201 System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 138,
+      "level": "DEBUG",
+      "message": "for System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "batch 201 System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "locator 201 System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": " LIMIT 3 OFFSET 2000 0"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": " LIMIT 3 OFFSET 2001 0"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": " LIMIT 3 OFFSET 200 3"
+    }
+  ],
+  "exception": null
+}

@@ -86,11 +86,3 @@ export function aggregateOf(f: SoqlFunctionContext): AggregateFn | undefined {
   if (f.GROUPING()) return 'grouping';
   return undefined;
 }
-
-const ESCAPES: Record<string, string> = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', "'": "'", '"': '"', '\\': '\\' };
-
-export function unescapeString(raw: string): string {
-  return raw.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e: string) =>
-    e.length === 5 ? String.fromCharCode(parseInt(e.slice(1), 16)) : (ESCAPES[e] ?? e),
-  );
-}

@@ -6,6 +6,7 @@ import {
   findChildRelationship,
   findField,
   findRelationship,
+  hiddenFromApex,
   relationshipType,
   type SObjectDescribe,
 } from '@napex/apex-model';
@@ -13,8 +14,8 @@ import { PRIMITIVES, UNKNOWN, named, sobjectType, type StaticType } from '../typ
 import { type Ctx, Checker } from '../checker.ts';
 import { noteQueryFields } from '../references/missing-fields.ts';
 import { queryProblem, unknownChildRelationship } from './soql-columns.ts';
-import { boundsProblem, queryRuleProblem, unsupportedObject } from './query-rules.ts';
-import type { Problem } from './filters.ts';
+import { boundsProblem, lockRefusals, queryRuleProblem, unsupportedObject } from './query-rules.ts';
+import { isPicklistOperator, type Problem } from './filters.ts';
 
 const SECURITY_ENFORCED_REMOVED = 67;
 
@@ -22,6 +23,14 @@ export type QueryText = Pick<A.SoqlExpr, 'text' | 'lead' | 'loc'>;
 
 export function reportQuery(ck: Checker, e: QueryText, { col, message }: Problem) {
   ck.report(col === undefined ? message : queryProblem(e, col, message), e.loc);
+}
+
+function missingParentheses(ck: Checker, v: A.SoqlValue) {
+  const text = v.kind === 'literal' && v.literal.type === 'String' ? v.literal : undefined;
+  const loc = v.kind === 'bind' ? v.expr.loc : text?.loc;
+  if (!loc) return;
+  ck.report(`Missing '(' at '${text ? text.value : ':'}'`, loc);
+  ck.report("Missing ')' at ']'", loc);
 }
 
 export function typeBinds(ck: Checker, q: A.SoqlQuery, ctx: Ctx, subquery: (query: A.SoqlQuery) => void) {
@@ -32,8 +41,10 @@ export function typeBinds(ck: Checker, q: A.SoqlQuery, ctx: Ctx, subquery: (quer
   };
   const conds = (c: A.SoqlCondition | undefined): void => {
     if (!c) return;
-    if (c.kind === 'compare') values(c.value);
-    else if (c.kind === 'not') conds(c.item);
+    if (c.kind === 'compare') {
+      if (isPicklistOperator(c.op)) missingParentheses(ck, c.value);
+      values(c.value);
+    } else if (c.kind === 'not') conds(c.item);
     else c.items.forEach(conds);
   };
   conds(q.where);
@@ -57,8 +68,8 @@ export function soql(ck: Checker, e: QueryText, q: A.SoqlQuery, ctx: Ctx, child 
   if (refused) return reportQuery(ck, e, refused);
   for (const s of q.select) if (s.kind === 'children') childQuery(ck, e, s.query, ctx, d);
   if (!d || d.partial) return;
-  const problem = queryRuleProblem(ck, q, d);
-  if (problem) reportQuery(ck, e, problem);
+  const problem = queryRuleProblem(ck, q, d, child);
+  for (const refusal of problem ? [problem] : lockRefusals(q, d)) reportQuery(ck, e, refusal);
 }
 
 function queryRefusal(ck: Checker, q: A.SoqlQuery, ctx: Ctx, child: boolean, d: SObjectDescribe | undefined): Problem | undefined {
@@ -91,7 +102,7 @@ function semiJoinField(ck: Checker, e: QueryText, sub: A.SoqlQuery) {
 
 export function field(ck: Checker, d: SObjectDescribe, name: string) {
   const f = findField(d, name);
-  return f?.hidden && ck.hidesFields ? undefined : f;
+  return f && ((f.hidden && ck.hidesFields) || hiddenFromApex(d, f)) ? undefined : f;
 }
 
 export const isCountQuery = (q: A.SoqlQuery): boolean => q.select.some((s) => s.kind === 'count');

@@ -22,7 +22,7 @@ These stop the test with `not implemented`:
 - Teams, territories and external users in [record sharing](permissions.md#what-raises-a-gap).
 - Multi-currency orgs.
 - Some flow elements. [Flows](#flows) has the table.
-- Some [SOQL clauses and functions](https://napex.dev/features#soql-and-sosl), such as `FIELDS(ALL)`, `INCLUDES` and `CALENDAR_MONTH`.
+- Some [SOQL clauses and functions](https://napex.dev/features#soql-and-sosl), such as `FIELDS(ALL)`. The date functions, such as `CALENDAR_MONTH` and `DAY_ONLY`, run, except the `FISCAL_` ones with a fiscal year that does not start in January and `DAY_ONLY(convertTimezone())` against a date literal other than `= TODAY`. `INCLUDES` and `EXCLUDES` run, except with `toLabel` and with a value the picklist does not define that only an earlier transaction or a refused record held.
 
 > [!NOTE]
 > `Blob.toPdf` makes the org's own file for plain text in paragraphs. For other markup the file has the text without its layout, so its size and number of pages differ from the org's.

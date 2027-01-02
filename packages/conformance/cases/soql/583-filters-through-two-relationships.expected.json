@@ -1,0 +1,683 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "0&20=bgn 0|20=bgn 0&21= 0|21=bfgn 0&22= 0|22=bfgn 0&23=bgn 0|23=bgn 0&24= 0|24=bfgn "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "0&25=bgn 0|25=bgn 0&26= 0|26=bfgn 0&27=bgn 0|27=bgn 0&28=bgn 0|28=bgn 0&29=g 0|29=bfgn "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "0&30=bgn 0|30=bgn 0&31= 0|31=bfgn 0&32=bgn 0|32=bgn 0&33= 0|33=bfgn 0&34=bgn 0|34=bfgn "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "0&35= 0|35=bgn 0&36= 0|36=bfgn 0&37= 0|37=bgn 0&38=g 0|38=bgn 0&39= 0|39=bfgn "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "1&20= 1|20=bfgn 1&21=f 1|21=f 1&22=f 1|22=f 1&23= 1|23=bfgn 1&24=f 1|24=f "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "1&25= 1|25=bfgn 1&26=f 1|26=f 1&27= 1|27=bfgn 1&28= 1|28=bfgn 1&29=f 1|29=bfg "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "1&30= 1|30=bfgn 1&31=f 1|31=f 1&32= 1|32=bfgn 1&33=f 1|33=f 1&34=f 1|34=bfgn "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "1&35= 1|35=f 1&36=f 1|36=f 1&37= 1|37=f 1&38= 1|38=bfg 1&39=f 1|39=f "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "2&20= 2|20=bfgn 2&21=f 2|21=f 2&22=f 2|22=f 2&23= 2|23=bfgn 2&24=f 2|24=f "
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "2&25= 2|25=bfgn 2&26=f 2|26=f 2&27= "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "2|27=bfgn 2&28= 2|28=bfgn 2&29=f 2|29=bfg 2&30= 2|30=bfgn 2&31=f 2|31=f 2&32= "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "2|32=bfgn 2&33=f 2|33=f 2&34=f 2|34=bfgn 2&35= 2|35=f 2&36=f 2|36=f 2&37= "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "2|37=f 2&38= 2|38=bfg 2&39=f 2|39=f 3&20=bgn 3|20=bgn 3&21= 3|21=bfgn 3&22= "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "3|22=bfgn 3&23=bgn 3|23=bgn 3&24= 3|24=bfgn 3&25=bgn 3|25=bgn 3&26= 3|26=bfgn 3&27=bgn "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "3|27=bgn 3&28=bgn 3|28=bgn 3&29=g 3|29=bfgn 3&30=bgn 3|30=bgn 3&31= 3|31=bfgn 3&32=bgn "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "3|32=bgn 3&33= 3|33=bfgn 3&34=bgn 3|34=bfgn 3&35= 3|35=bgn 3&36= 3|36=bfgn 3&37= "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "3|37=bgn 3&38=g 3|38=bgn 3&39= 3|39=bfgn 4&20= 4|20=bfgn 4&22=f 4|22=f 4&24=f "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "4|24=f 4&26=f 4|26=f 4&28= 4|28=bfgn 4&30= 4|30=bfgn 4&32= 4|32=bfgn 4&34=f "
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "4|34=bfgn 4&36=f 4|36=f 4&38= 4|38=bfg 5&21= 5|21=bfgn 5&23=bgn 5|23=bgn 5&25=bgn "
+    },
+    {
+      "line": 163,
+      "level": "DEBUG",
+      "message": "5|25=bgn 5&27=bgn 5|27=bgn 5&29=g 5|29=bfgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "5&31= 5|31=bfgn 5&33= 5|33=bfgn 5&35= 5|35=bgn 5&37= 5|37=bgn 5&39= 5|39=bfgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "6&20= 6|20=bfgn 6&22=f 6|22=f 6&24=f 6|24=f 6&26=f 6|26=f 6&28= 6|28=bfgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "6&30= 6|30=bfgn 6&32= 6|32=bfgn 6&34=f 6|34=bfgn 6&36=f 6|36=f 6&38= 6|38=bfg "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "7&21= 7|21=bfgn 7&23=bgn 7|23=bgn 7&25=bgn 7|25=bgn 7&27=bgn 7|27=bgn 7&29=g 7|29=bfgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "7&31= 7|31=bfgn 7&33= 7|33=bfgn 7&35= 7|35=bgn 7&37= 7|37=bgn 7&39= 7|39=bfgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "8&20=bgn 8|20=bgn 8&22= 8|22=bfgn 8&24= 8|24=bfgn 8&26= 8|26=bfgn 8&28=bgn 8|28=bgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "8&30=bgn 8|30=bgn 8&32=bgn 8|32=bgn 8&34=bgn 8|34=bfgn 8&36= 8|36=bfgn 8&38=g 8|38=bgn "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "9&21=f 9|21=bfg 9&23=bg 9|23=bfgn 9&25=bg 9|25=bfgn 9&27=bg 9|27=bfgn 9&29=fg 9|29=bfg "
+    },
+    {
+      "line": 236,
+      "level": "DEBUG",
+      "message": "9&31=f 9|31=bfg 9&33=f 9|33=bfg 9&35= 9|35=bfg 9&37= 9|37=bfgn 9&39=f 9|39=bfgn "
+    },
+    {
+      "line": 240,
+      "level": "DEBUG",
+      "message": "10&20=bgn 10|20=bgn 10&22= 10|22=bfgn 10&24= "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "10|24=bfgn 10&26= 10|26=bfgn 10&28=bgn 10|28=bgn 10&30=bgn 10|30=bgn 10&32=bgn 10|32=bgn 10&34=bgn "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "10|34=bfgn 10&36= 10|36=bfgn 10&38=g 10|38=bgn 11&21=f 11|21=f 11&23= 11|23=bfgn 11&25= "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "11|25=bfgn 11&27= 11|27=bfgn 11&29=f 11|29=bfg 11&31=f 11|31=f 11&33=f 11|33=f 11&35= "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "11|35=f 11&37= 11|37=f 11&39=f 11|39=f 12&20=bgn 12|20=bgn 12&22= 12|22=bfgn 12&24= "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "12|24=bfgn 12&26= 12|26=bfgn 12&28=bgn 12|28=bgn 12&30=bgn 12|30=bgn 12&32=bgn 12|32=bgn 12&34=bgn "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "12|34=bfgn 12&36= 12|36=bfgn 12&38=g 12|38=bgn 13&21=f 13|21=f 13&23= 13|23=bfgn 13&25= "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "13|25=bfgn 13&27= 13|27=bfgn 13&29=f 13|29=bfg 13&31=f 13|31=f 13&33=f 13|33=f 13&35= "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "13|35=f 13&37= 13|37=f 13&39=f 13|39=f 14&20=bgn 14|20=bfgn 14&22=f 14|22=bfgn 14&24=f "
+    },
+    {
+      "line": 313,
+      "level": "DEBUG",
+      "message": "14|24=bfgn 14&26=f 14|26=bfgn 14&28=bgn 14|28=bfgn 14&30=bgn 14|30=bfgn 14&32=bgn 14|32=bfgn 14&34=bfgn "
+    },
+    {
+      "line": 317,
+      "level": "DEBUG",
+      "message": "14|34=bfgn 14&36=f 14|36=bfgn 14&38=g 14|38=bfgn "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "15&21= 15|21=f 15&23= 15|23=bgn 15&25= 15|25=bgn 15&27= 15|27=bgn 15&29= 15|29=bfg "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "15&31= 15|31=f 15&33= 15|33=f 15&35= 15|35= 15&37= 15|37= 15&39= 15|39=f "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "16&20= 16|20=bfgn 16&22=f 16|22=f 16&24=f 16|24=f 16&26=f 16|26=f 16&28= 16|28=bfgn "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "16&30= 16|30=bfgn 16&32= 16|32=bfgn 16&34=f 16|34=bfgn 16&36=f 16|36=f 16&38= 16|38=bfg "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "17&21= 17|21=f 17&23= 17|23=bgn 17&25= 17|25=bgn 17&27= 17|27=bgn 17&29= 17|29=bfgn "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "17&31= 17|31=f 17&33= 17|33=f 17&35= 17|35= 17&37= 17|37= 17&39= 17|39=f "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "18&20=bg 18|20=bgn 18&22= 18|22=bfg 18&24= 18|24=bfg 18&26= 18|26=bfg 18&28=bg 18|28=bgn "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "18&30=bg 18|30=bgn 18&32=bg 18|32=bgn 18&34=bg 18|34=bfgn 18&36= 18|36=bfg 18&38=g 18|38=bg "
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "19&21=f 19|21=f 19&23= 19|23=bfgn 19&25= 19|25=bfgn 19&27= 19|27=bfgn 19&29=f 19|29=bfgn "
+    },
+    {
+      "line": 394,
+      "level": "DEBUG",
+      "message": "19&31=f 19|31=f 19&33=f 19|33=f 19&35= "
+    },
+    {
+      "line": 471,
+      "level": "DEBUG",
+      "message": "19|35=f 19&37= 19|37=f 19&39=f 19|39=f "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "0=aenrsx 1=cfy 2=cfy 3=aenrsx 4=cfy 5=aenrsx 6=aenrsx 7=acefxy "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "8=aenrsx 9=cfy 10=cfy 11=aenrsx 12=acefnrsxy 13= 14=acenry 15=fsx "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "16=fsx 17=acenry 18=fsx 19=acenry 20=acenry 21=efrsxy 22=acenry 23=fsx "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "24=acefnrsxy 25= 26=acefnrsxy 27= 28= 29=acefnrsxy 30= 31=acefnrsxy "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "0&14=aenr 0|14=acenrsxy 0&15=sx 0|15=aefnrsx 0&16=sx 0|16=aefnrsx 0&17=aenr 0|17=acenrsxy "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "0&18=sx 0|18=aefnrsx 0&19=aenr 0|19=acenrsxy 0&20=aenr 0|20=acenrsxy 0&21=ersx 0|21=acefnrsxy "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "0&22=aenr 0|22=acenrsxy 0&23=sx 0|23=aefnrsx 0&24=aenrsx 0|24=acefnrsxy 0&25= 0|25=aenrsx "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "0&26=aenrsx 0|26=acefnrsxy 0&27= 0|27=aenrsx 0&28= 0|28=aenrsx 0&29=aenrsx 0|29=acefnrsxy "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "0&30= 0|30=aenrsx 0&31=aenrsx 0|31=acefnrsxy 1&14=cy 1|14=acefnry 1&15=f 1|15=cfsxy "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "1&16=f 1|16=cfsxy 1&17=cy 1|17=acefnry 1&18=f 1|18=cfsxy 1&19=cy 1|19=acefnry "
+    },
+    {
+      "line": 547,
+      "level": "DEBUG",
+      "message": "1&20=cy 1|20=acefnry 1&21=fy 1|21=acefnrsxy 1&22=cy 1|22=acefnry 1&23=f 1|23=cfsxy "
+    },
+    {
+      "line": 551,
+      "level": "DEBUG",
+      "message": "1&24=cfy 1|24=acefnrsxy 1&25= 1|25=cfy 1&26=cfy 1|26=acefnrsxy 1&27= "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "1|27=cfy 1&28= 1|28=cfy 1&29=cfy 1|29=acefnrsxy 1&30= 1|30=cfy 1&31=cfy "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "1|31=acefnrsxy 2&14=cy 2|14=acefnry 2&15=f 2|15=cfsxy 2&16=f 2|16=cfsxy 2&17=cy "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "2|17=acefnry 2&18=f 2|18=cfsxy 2&19=cy 2|19=acefnry 2&20=cy 2|20=acefnry 2&21=fy "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "2|21=acefnrsxy 2&22=cy 2|22=acefnry 2&23=f 2|23=cfsxy 2&24=cfy 2|24=acefnrsxy 2&25= "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "2|25=cfy 2&26=cfy 2|26=acefnrsxy 2&27= 2|27=cfy 2&28= 2|28=cfy 2&29=cfy "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "2|29=acefnrsxy 2&30= 2|30=cfy 2&31=cfy 2|31=acefnrsxy 3&14=aenr 3|14=acenrsxy 3&15=sx "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "3|15=aefnrsx 3&16=sx 3|16=aefnrsx 3&17=aenr 3|17=acenrsxy 3&18=sx 3|18=aefnrsx 3&19=aenr "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "3|19=acenrsxy 3&20=aenr 3|20=acenrsxy 3&21=ersx 3|21=acefnrsxy 3&22=aenr 3|22=acenrsxy 3&23=sx "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "3|23=aefnrsx 3&24=aenrsx 3|24=acefnrsxy 3&25= 3|25=aenrsx 3&26=aenrsx 3|26=acefnrsxy 3&27= "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "3|27=aenrsx 3&28= 3|28=aenrsx 3&29=aenrsx 3|29=acefnrsxy 3&30= 3|30=aenrsx 3&31=aenrsx "
+    },
+    {
+      "line": 613,
+      "level": "DEBUG",
+      "message": "3|31=acefnrsxy 4&14=cy 4|14=acefnry 4&15=f 4|15=cfsxy 4&16=f 4|16=cfsxy 4&17=cy "
+    },
+    {
+      "line": 617,
+      "level": "DEBUG",
+      "message": "4|17=acefnry 4&18=f 4|18=cfsxy 4&19=cy 4|19=acefnry 4&20=cy 4|20=acefnry "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "4&21=fy 4|21=acefnrsxy 4&22=cy 4|22=acefnry 4&23=f 4|23=cfsxy 4&24=cfy 4|24=acefnrsxy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "4&25= 4|25=cfy 4&26=cfy 4|26=acefnrsxy 4&27= 4|27=cfy 4&28= 4|28=cfy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "4&29=cfy 4|29=acefnrsxy 4&30= 4|30=cfy 4&31=cfy 4|31=acefnrsxy 5&14=aenr 5|14=acenrsxy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "5&15=sx 5|15=aefnrsx 5&16=sx 5|16=aefnrsx 5&17=aenr 5|17=acenrsxy 5&18=sx 5|18=aefnrsx "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "5&19=aenr 5|19=acenrsxy 5&20=aenr 5|20=acenrsxy 5&21=ersx 5|21=acefnrsxy 5&22=aenr 5|22=acenrsxy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "5&23=sx 5|23=aefnrsx 5&24=aenrsx 5|24=acefnrsxy 5&25= 5|25=aenrsx 5&26=aenrsx 5|26=acefnrsxy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "5&27= 5|27=aenrsx 5&28= 5|28=aenrsx 5&29=aenrsx 5|29=acefnrsxy 5&30= 5|30=aenrsx "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "5&31=aenrsx 5|31=acefnrsxy 6&14=aenr 6|14=acenrsxy 6&15=sx 6|15=aefnrsx 6&16=sx 6|16=aefnrsx "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "6&17=aenr 6|17=acenrsxy 6&18=sx 6|18=aefnrsx 6&19=aenr 6|19=acenrsxy 6&20=aenr 6|20=acenrsxy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "6&21=ersx 6|21=acefnrsxy 6&22=aenr 6|22=acenrsxy 6&23=sx 6|23=aefnrsx 6&24=aenrsx 6|24=acefnrsxy "
+    },
+    {
+      "line": 679,
+      "level": "DEBUG",
+      "message": "6&25= 6|25=aenrsx 6&26=aenrsx 6|26=acefnrsxy 6&27= 6|27=aenrsx 6&28= 6|28=aenrsx "
+    },
+    {
+      "line": 683,
+      "level": "DEBUG",
+      "message": "6&29=aenrsx 6|29=acefnrsxy 6&30= 6|30=aenrsx 6&31=aenrsx 6|31=acefnrsxy 7&14=acey "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "7|14=acefnrsxy 7&15=fx 7|15=acefnrsxy 7&16=fx 7|16=acefnrsxy 7&17=acey 7|17=acefnrsxy 7&18=fx "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "7|18=acefnrsxy 7&19=acey 7|19=acefnrsxy 7&20=acey 7|20=acefnrsxy 7&21=efxy 7|21=acefnrsxy 7&22=acey "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "7|22=acefnrsxy 7&23=fx 7|23=acefnrsxy 7&24=acefxy 7|24=acefnrsxy 7&25= 7|25=acefnrsxy 7&26=acefxy "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "7|26=acefnrsxy 7&27= 7|27=acefnrsxy 7&28= 7|28=acefnrsxy 7&29=acefxy 7|29=acefnrsxy 7&30= "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "7|30=acefnrsxy 7&31=acefxy 7|31=acefnrsxy 8&14=aenr 8|14=acenrsxy 8&15=sx 8|15=aefnrsx 8&16=sx "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "8|16=aefnrsx 8&17=aenr 8|17=acenrsxy 8&18=sx 8|18=aefnrsx 8&19=aenr 8|19=acenrsxy 8&20=aenr "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "8|20=acenrsxy 8&21=ersx 8|21=acefnrsxy 8&22=aenr 8|22=acenrsxy 8&23=sx 8|23=aefnrsx 8&24=aenrsx "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "8|24=acefnrsxy 8&25= 8|25=aenrsx 8&26=aenrsx 8|26=acefnrsxy 8&27= 8|27=aenrsx 8&28= "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "8|28=aenrsx 8&29=aenrsx 8|29=acefnrsxy 8&30= 8|30=aenrsx 8&31=aenrsx 8|31=acefnrsxy 9&14=cy "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "9|14=acefnry 9&15=f 9|15=cfsxy 9&16=f 9|16=cfsxy 9&17=cy 9|17=acefnry 9&18=f "
+    },
+    {
+      "line": 745,
+      "level": "DEBUG",
+      "message": "9|18=cfsxy 9&19=cy 9|19=acefnry 9&20=cy 9|20=acefnry 9&21=fy 9|21=acefnrsxy 9&22=cy "
+    },
+    {
+      "line": 749,
+      "level": "DEBUG",
+      "message": "9|22=acefnry 9&23=f 9|23=cfsxy 9&24=cfy 9|24=acefnrsxy 9&25= 9|25=cfy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "9&26=cfy 9|26=acefnrsxy 9&27= 9|27=cfy 9&28= 9|28=cfy 9&29=cfy 9|29=acefnrsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "9&30= 9|30=cfy 9&31=cfy 9|31=acefnrsxy 10&14=cy 10|14=acefnry 10&15=f 10|15=cfsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "10&16=f 10|16=cfsxy 10&17=cy 10|17=acefnry 10&18=f 10|18=cfsxy 10&19=cy 10|19=acefnry "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "10&20=cy 10|20=acefnry 10&21=fy 10|21=acefnrsxy 10&22=cy 10|22=acefnry 10&23=f 10|23=cfsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "10&24=cfy 10|24=acefnrsxy 10&25= 10|25=cfy 10&26=cfy 10|26=acefnrsxy 10&27= 10|27=cfy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "10&28= 10|28=cfy 10&29=cfy 10|29=acefnrsxy 10&30= 10|30=cfy 10&31=cfy 10|31=acefnrsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "11&14=aenr 11|14=acenrsxy 11&15=sx 11|15=aefnrsx 11&16=sx 11|16=aefnrsx 11&17=aenr 11|17=acenrsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "11&18=sx 11|18=aefnrsx 11&19=aenr 11|19=acenrsxy 11&20=aenr 11|20=acenrsxy 11&21=ersx 11|21=acefnrsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "11&22=aenr 11|22=acenrsxy 11&23=sx 11|23=aefnrsx 11&24=aenrsx 11|24=acefnrsxy 11&25= 11|25=aenrsx "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "11&26=aenrsx 11|26=acefnrsxy 11&27= 11|27=aenrsx 11&28= 11|28=aenrsx 11&29=aenrsx 11|29=acefnrsxy "
+    },
+    {
+      "line": 811,
+      "level": "DEBUG",
+      "message": "11&30= 11|30=aenrsx 11&31=aenrsx 11|31=acefnrsxy 12&14=acenry 12|14=acefnrsxy 12&15=fsx 12|15=acefnrsxy "
+    },
+    {
+      "line": 815,
+      "level": "DEBUG",
+      "message": "12&16=fsx 12|16=acefnrsxy 12&17=acenry 12|17=acefnrsxy 12&18=fsx 12|18=acefnrsxy 12&19=acenry "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "12|19=acefnrsxy 12&20=acenry 12|20=acefnrsxy 12&21=efrsxy 12|21=acefnrsxy 12&22=acenry 12|22=acefnrsxy 12&23=fsx "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "12|23=acefnrsxy 12&24=acefnrsxy 12|24=acefnrsxy 12&25= 12|25=acefnrsxy 12&26=acefnrsxy 12|26=acefnrsxy 12&27= "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "12|27=acefnrsxy 12&28= 12|28=acefnrsxy 12&29=acefnrsxy 12|29=acefnrsxy 12&30= 12|30=acefnrsxy 12&31=acefnrsxy "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "12|31=acefnrsxy 13&14= 13|14=acenry 13&15= 13|15=fsx 13&16= 13|16=fsx 13&17= "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "13|17=acenry 13&18= 13|18=fsx 13&19= 13|19=acenry 13&20= 13|20=acenry 13&21= "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "13|21=acefnrsxy 13&22= 13|22=acenry 13&23= 13|23=fsx 13&24= 13|24=acefnrsxy 13&25= "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "13|25= 13&26= 13|26=acefnrsxy 13&27= 13|27= 13&28= 13|28= 13&29= "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "13|29=acefnrsxy 13&30= 13|30= 13&31= 13|31=acefnrsxy ~0&14=cfsxy ~0|14=f ~0&16=acefnry "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "~0|16=cy ~0&18=acefnry ~0|18=cy ~0&20=acefnrsxy ~0|20=fy ~0&22=cfsxy ~0|22=f ~0&24=cfy "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "~0|24= ~0&26=cfy ~0|26= ~0&28=acefnrsxy ~0|28=cfy ~0&30=acefnrsxy ~0|30=cfy ~2&14=aefnrsx "
+    },
+    {
+      "line": 877,
+      "level": "DEBUG",
+      "message": "~2|14=sx ~2&16=acenrsxy ~2|16=aenr ~2&18=acenrsxy ~2|18=aenr ~2&20=acefnrsxy ~2|20=ersx ~2&22=aefnrsx "
+    },
+    {
+      "line": 881,
+      "level": "DEBUG",
+      "message": "~2|22=sx ~2&24=aenrsx ~2|24= ~2&26=aenrsx ~2|26= ~2&28=acefnrsxy ~2|28=aenrsx "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~2&30=acefnrsxy ~2|30=aenrsx ~4&14=aefnrsx ~4|14=sx ~4&16=acenrsxy ~4|16=aenr ~4&18=acenrsxy ~4|18=aenr "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~4&20=acefnrsxy ~4|20=ersx ~4&22=aefnrsx ~4|22=sx ~4&24=aenrsx ~4|24= ~4&26=aenrsx ~4|26= "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~4&28=acefnrsxy ~4|28=aenrsx ~4&30=acefnrsxy ~4|30=aenrsx ~6&14=acefnrsxy ~6|14=fx ~6&16=acefnrsxy ~6|16=acey "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~6&18=acefnrsxy ~6|18=acey ~6&20=acefnrsxy ~6|20=efxy ~6&22=acefnrsxy ~6|22=fx ~6&24=acefnrsxy ~6|24= "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~6&26=acefnrsxy ~6|26= ~6&28=acefnrsxy ~6|28=acefxy ~6&30=acefnrsxy ~6|30=acefxy ~8&14=cfsxy ~8|14=f "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~8&16=acefnry ~8|16=cy ~8&18=acefnry ~8|18=cy ~8&20=acefnrsxy ~8|20=fy ~8&22=cfsxy ~8|22=f "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~8&24=cfy ~8|24= ~8&26=cfy ~8|26= ~8&28=acefnrsxy ~8|28=cfy ~8&30=acefnrsxy ~8|30=cfy "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~10&14=aefnrsx ~10|14=sx ~10&16=acenrsxy ~10|16=aenr ~10&18=acenrsxy ~10|18=aenr ~10&20=acefnrsxy ~10|20=ersx "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~10&22=aefnrsx ~10|22=sx ~10&24=aenrsx ~10|24= ~10&26=aenrsx ~10|26= ~10&28=acefnrsxy ~10|28=aenrsx "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~10&30=acefnrsxy ~10|30=aenrsx ~12&14=fsx ~12|14= ~12&16=acenry ~12|16= ~12&18=acenry ~12|18= "
+    },
+    {
+      "line": 943,
+      "level": "DEBUG",
+      "message": "~12&20=acefnrsxy ~12|20= ~12&22=fsx ~12|22= ~12&24= ~12|24= ~12&26= ~12|26= "
+    },
+    {
+      "line": 947,
+      "level": "DEBUG",
+      "message": "~12&28=acefnrsxy ~12|28= ~12&30=acefnrsxy ~12|30= "
+    }
+  ],
+  "exception": null
+}

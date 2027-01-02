@@ -18,16 +18,26 @@ import { mapSoql } from './map/soql.ts';
 import { mapSosl } from './map/sosl.ts';
 import { textBlockOpeningProblem } from './map/text-block.ts';
 import { blankFromAs } from './map/from-as.ts';
+import { hideEscapes, showEscapes } from './map/string-escapes.ts';
 import { parsedAroundReserved, reservedAt, type Token } from './map/reserved-names.ts';
 import { nameCollectionReceivers } from './map/collection-receiver.ts';
 import { readArrayCreators } from './map/array-creator.ts';
+import { misplacedCall } from './map/misplaced-calls.ts';
 import { readAnnotationLists } from './map/annotations.ts';
 
+interface SyntaxProblem {
+  line: number;
+  col: number;
+  message: string;
+  org?: true;
+  nestedIn?: 'select' | 'clause';
+}
+
 export class ApexSyntaxError extends Error {
-  readonly errors: { line: number; col: number; message: string; org?: true }[];
+  readonly errors: SyntaxProblem[];
   readonly file: string;
 
-  constructor(errors: { line: number; col: number; message: string; org?: true }[], file: string) {
+  constructor(errors: SyntaxProblem[], file: string) {
     const first = errors.find((e) => e.org) ?? errors[0]!;
     super(first.org ? first.message : `${file}:${first.line}:${first.col} ${first.message}`);
     this.errors = [first, ...errors.filter((e) => e !== first)];
@@ -37,13 +47,18 @@ export class ApexSyntaxError extends Error {
 }
 
 class CollectingListener extends ApexErrorListener {
-  errors: { line: number; col: number; message: string; org?: true }[] = [];
+  errors: SyntaxProblem[] = [];
   reserved: Token | undefined;
   override syntaxError(recognizer: Parameters<ApexErrorListener['syntaxError']>[0], offending: Parameters<ApexErrorListener['syntaxError']>[1], line: number, column: number, msg: string, e: Parameters<ApexErrorListener['syntaxError']>[5]): void {
     const stream = (recognizer as { _input?: { LT?(k: number): { text: string } | undefined } })._input;
     const before = typeof offending === 'object' ? stream?.LT?.(-1)?.text : undefined;
     if (/^extraneous input .* expecting 'from'$/i.test(msg) && before?.toUpperCase() === 'AS') {
       this.errors.push({ line, col: column + 1, message: `Expecting 'FROM' but was: '${before.toUpperCase()}'`, org: true });
+      return;
+    }
+    const call = misplacedCall(recognizer, offending);
+    if (call) {
+      this.errors.push({ line, col: column + 1, org: true, ...call });
       return;
     }
     const found = typeof offending === 'object' ? (offending as { text?: string } | undefined)?.text : undefined;
@@ -72,7 +87,10 @@ function shortened(msg: string, found: string | undefined): string {
 
 function makeParser(source: string, file: string, { asWritten = false, unworded }: { asWritten?: boolean; unworded?: string } = {}) {
   const listener = new CollectingListener(source, asWritten);
-  const { parser } = ApexParserFactory.createLexerAndParser(blankFromAs(source), listener);
+  const read = blankFromAs(source);
+  const shown = hideEscapes(read);
+  const { lexer, parser } = ApexParserFactory.createLexerAndParser(shown, listener);
+  if (shown !== read) showEscapes(lexer, read);
   nameCollectionReceivers(parser);
   readAnnotationLists(parser);
   listener.errors.push(...readArrayCreators(parser, unworded));
@@ -102,8 +120,15 @@ function namedUnit<U, R>(source: string, file: string, read: (parser: ApexParser
     return { ...made, unit: read(made.parser) };
   });
   const m = new Mapper(file, words, unworded);
-  const mapped = map(m, parsed.unit);
-  confirm(m.restored);
+  return unlessRefused(m, file, () => {
+    const mapped = map(m, parsed.unit);
+    confirm(m.restored);
+    return mapped;
+  });
+}
+
+function unlessRefused<R>(m: Mapper, file: string, map: (m: Mapper) => R): R {
+  const mapped = map(m);
   if (m.refusals.length) throw new ApexSyntaxError(m.refusals.sort((a, b) => a.line - b.line || a.col - b.col), file);
   return mapped;
 }
@@ -122,7 +147,7 @@ export function parseSoql(text: string, file = '<soql>'): A.SoqlExpr {
   check();
   const rest = text.slice((q.stop?.stop ?? -1) + 1).trim();
   if (rest) throw new ApexSyntaxError([{ line: 1, col: text.length - rest.length + 1, message: `unexpected text after the query: ${rest}` }], file);
-  return mapSoql(new Mapper(file), q, { file, line: 1, col: 1 });
+  return unlessRefused(new Mapper(file), file, (m) => mapSoql(m, q, { file, line: 1, col: 1 }));
 }
 
 export function parseSosl(text: string, file = '<sosl>'): A.SoslExpr {
@@ -134,7 +159,7 @@ export function parseSosl(text: string, file = '<sosl>'): A.SoslExpr {
   if (!(primary instanceof SoslPrimaryContext) || (e.stop?.stop ?? -1) + 1 !== source.length) {
     throw new ApexSyntaxError([{ line: 1, col: 1, message: `not a SOSL query: ${text}` }], file);
   }
-  const sosl = mapSosl(new Mapper(file), primary.soslLiteral(), { file, line: 1, col: 1 });
+  const sosl = unlessRefused(new Mapper(file), file, (m) => mapSosl(m, primary.soslLiteral(), { file, line: 1, col: 1 }));
   if (sosl.kind === 'Unsupported') throw new ApexSyntaxError([{ line: 1, col: 1, message: `not implemented: ${sosl.feature}` }], file);
   return sosl;
 }

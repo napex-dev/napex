@@ -1,0 +1,19 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "kiritimati",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Pacific/Kiritimati | Sb_tz 1 2023-12-31 00:00:00 20 / 2024-01-01 00:00:00 10 2024 2 | Sb_tz 2 2024-03-10 00:00:00 9 / 2024-03-10 00:00:00 23 2024 1 | today 1 1",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionZone.report: line 23, column 1\nClass.Tst_DateFunctionZone.kiritimati: line 34, column 1"
+    },
+    {
+      "name": "kolkata",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: Asia/Kolkata | Sb_tz 1 2023-12-31 00:00:00 20 / 2024-01-01 00:00:00 1 2024 2 | Sb_tz 2 2024-03-10 00:00:00 9 / 2024-03-10 00:00:00 15 2024 1 | today 1 1",
+      "stackTrace": "External entry point\nClass.Tst_DateFunctionZone.report: line 23, column 1\nClass.Tst_DateFunctionZone.kolkata: line 29, column 1"
+    }
+  ]
+}

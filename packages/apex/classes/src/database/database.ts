@@ -58,8 +58,9 @@ export const databaseClasses = defineNativeClasses({
       throw new ApexException('System.QueryException', 'use countQuery() for [select count()...] queries');
     };
     const counted = (ctx: NativeContext, q: string, binds?: Map<string, Value>): Value => {
+      const count = ctx.query(q, binds);
       if (!countOnly.test(q)) throw new NotImplementedError('Database.countQuery of a query that is not SELECT COUNT()', ctx.loc);
-      return ctx.query(q, binds);
+      return count;
     };
     const queries = {
       query: [

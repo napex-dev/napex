@@ -1,5 +1,6 @@
 // Governor limits: the counts Limits.get* report per limit context, and the LimitException that follows a limit (cases limits/*, tests/Tst_Limits).
 import { ApexException, NotImplementedError, sobjectOf, type SourceLoc, type Value } from '@napex/apex-model';
+import { ENTITY_DEFINITION, ENTITY_QUERY_MORE } from '../entity-definition.ts';
 import type { Counts, OrgRun } from './run-state.ts';
 
 const current = ({ limits }: OrgRun): Counts => limits.jobs.at(-1) ?? limits.contexts.at(-1)!;
@@ -123,15 +124,22 @@ function moveToLocator(run: OrgRun, result: Value, queryRowsBefore: number, loc:
   if (c.queryLocatorRows > LIMIT_QUERY_LOCATOR_ROWS) throw new NotImplementedError(`going over the query locator rows limit (${c.queryLocatorRows} of ${LIMIT_QUERY_LOCATOR_ROWS})`, loc);
 }
 
-export function locatorQuery(run: OrgRun, query: () => Value, loc: SourceLoc): Value {
+const holdsEntities = (result: Value): boolean => result?.t === 'Ref' && result.v.type.args[0]?.name === ENTITY_DEFINITION;
+
+export function locatorQuery(run: OrgRun, query: () => Value, isLimited: (rows: Value) => boolean, loc: SourceLoc): Value {
   const before = current(run).queryRows;
   const result = query();
+  if (holdsEntities(result)) {
+    if (isLimited(result)) throw new NotImplementedError('a query locator of EntityDefinition with LIMIT', loc);
+    throw new ApexException('System.QueryException', ENTITY_QUERY_MORE);
+  }
   moveToLocator(run, result, before, loc);
   return result;
 }
 
 export function locatorOfResult(run: OrgRun, rows: Value | undefined, loc: SourceLoc): Value {
   const value = rows ?? null;
+  if (holdsEntities(value)) throw new NotImplementedError('a query locator of EntityDefinition from a query in brackets', loc);
   const last = run.limits.lastResult;
   const added = rows !== undefined && rows === last?.result ? last.rows : 0;
   if (added === 0 || current(run).queryRows < added) return value;

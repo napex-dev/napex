@@ -1,0 +1,623 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m1 holds Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m2 holds Red;Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m3 holds Blue;Dark Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m4 holds null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m5 holds Red;Green;Blue"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m6 holds Green"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "brackets includes (:one) m1 m2 m5"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "brackets excludes (:one) m3 m4 m6"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "brackets includes (:both) m2 m5"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "brackets includes (:both, :blue) m2 m3 m5"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "brackets excludes (:both, 'Blue') m1 m4 m6"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "brackets includes ('Red', 'Blue') m1 m2 m3 m5"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "brackets excludes ('Green;Red') m1 m3 m4 m6"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "brackets includes (:nothing) m4"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "string INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "string INCLUDES (:v) -> m1 m2 m5"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "string EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "string EXCLUDES (:v) -> m3 m4 m6"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "joined string INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "joined string INCLUDES (:v) -> m2 m5"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "joined string EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "joined string EXCLUDES (:v) -> m1 m3 m4 m6"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty string INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "empty string INCLUDES (:v) -> m4"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty string EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "empty string EXCLUDES (:v) -> m1 m2 m3 m5 m6"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "semicolon string INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "semicolon string INCLUDES (:v) -> m4"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "semicolon string EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "semicolon string EXCLUDES (:v) -> m1 m2 m3 m5 m6"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "null INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "null INCLUDES (:v) -> m4"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "null EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "null EXCLUDES (:v) -> m1 m2 m3 m5 m6"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of one INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of one INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of one EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of one EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of two INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of two INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of two EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of two EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of joined INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of joined INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of joined EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of joined EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list other case INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list other case INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list other case EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list other case EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "set of two INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "set of two INCLUDES (:v) -> System.QueryException: Invalid bind expression type of Set<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "set of two EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "set of two EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of Set<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty list INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty list INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty list EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty list EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty set INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty set INCLUDES (:v) -> System.QueryException: Invalid bind expression type of Set<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty set EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "empty set EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of Set<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "null list INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "null list INCLUDES (:v) -> m4"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "null list EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "null list EXCLUDES (:v) -> m1 m2 m3 m5 m6"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null and Red INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null and Red INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null and Red EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of null and Red EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty and Red INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty and Red INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty and Red EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of empty and Red EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "integer INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "integer INCLUDES (:v) -> System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "integer EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "integer EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of integers INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of integers INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<Integer> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of integers EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of integers EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<Integer> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of objects INCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of objects INCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<ANY> for column of type String"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of objects EXCLUDES :v -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "list of objects EXCLUDES (:v) -> System.QueryException: Invalid bind expression type of List<ANY> for column of type String"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query INCLUDES :two -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query EXCLUDES :two -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query INCLUDES (:two) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query INCLUDES :none -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query EXCLUDES :none -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query INCLUDES :unset -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query EXCLUDES :unset -> System.QueryException: missing value at ':'"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "query INCLUDES (:one, :blue) -> m1 m2 m3 m5"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "query INCLUDES (:two, 'Red') -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "query INCLUDES (:nothing, 'Red') -> m1 m2 m4 m5"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "query EXCLUDES (:nothing) -> m1 m2 m3 m5 m6"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "brackets includes (:recordId) "
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "brackets excludes (:recordId) m1 m2 m3 m4 m5 m6"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:recordId) -> "
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:boxed) -> m1 m2 m5"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:pair) -> System.QueryException: Invalid bind expression type of Set<String> for column of type String"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:amount) -> System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:unset) -> m4"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:none) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again EXCLUDES (:two) -> System.QueryException: Invalid bind expression type of List<String> for column of type String"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "again EXCLUDES (:nothing, 'Red') -> m1 m2 m3 m5 m6"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again INCLUDES ('Red', :pair) -> System.QueryException: Invalid bind expression type of Set<String> for column of type String"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:amount, 'Red') -> System.QueryException: Invalid bind expression type of Integer for column of type String"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "again INCLUDES (:missing) -> System.QueryException: Variable does not exist: missing"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "again INCLUDES ('\tRed\n') -> m1 m2 m5"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "again INCLUDES ('Red\t;\nGreen') -> m2 m5"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "Name = 'a\\;b' -> System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "Name IN ('a\\;b') -> System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "Name LIKE 'a\\;b' -> System.QueryException: Invalid Escape Character"
+    }
+  ],
+  "exception": null
+}

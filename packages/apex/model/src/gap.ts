@@ -17,6 +17,7 @@ export class NotImplementedError extends Error {
   readonly kind: GapKind;
   loc?: SourceLoc;
   canLeaveOut?: Leavable;
+  inQueryLoop?: Error;
 
   constructor(feature: string, loc?: SourceLoc, kind: GapKind = 'platform') {
     super(`not implemented: ${feature}${loc ? ` (${loc.file}:${loc.line}:${loc.col})` : ''}`);

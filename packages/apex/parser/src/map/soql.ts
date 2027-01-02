@@ -16,9 +16,10 @@ import {
   WhereLogicalExpressionContext,
 } from '@apexdevtools/apex-parser';
 import type { ParserRuleContext, TerminalNode } from 'antlr4';
-import type { AggregateFn, QueryOp } from '@napex/apex-model';
+import { dateCallPath, dateFunctionOf, type AggregateFn, type QueryOp } from '@napex/apex-model';
 import type * as A from '../ast.ts';
-import { Mapper, AGGREGATE_IN_WHERE, aggregateOf, unescapeString } from './mapper.ts';
+import { Mapper, AGGREGATE_IN_WHERE, aggregateOf } from './mapper.ts';
+import { queryString } from './string-escapes.ts';
 import { mapExpr } from './expressions.ts';
 import { mapSoqlDateLiteral } from './soql-dates.ts';
 import { mapSoqlFrom, resolveAliases } from './soql-from.ts';
@@ -28,22 +29,13 @@ function isToLabel(fn: { getText(): string } | null | undefined): boolean {
 }
 
 function dateFunctionPath(mp: Mapper, fn: SoqlFunctionContext | null | undefined): { path: string[]; field: FieldNameContext } | undefined {
-  const name = fn?.CALENDAR_YEAR() ? 'CALENDAR_YEAR' : fn?.FISCAL_YEAR() ? 'FISCAL_YEAR' : undefined;
-  const arg = name ? fn!.dateFieldName() : undefined;
-  if (!arg || arg.CONVERT_TIMEZONE() || !arg.fieldName()) return undefined;
-  return { path: [`${name}(${mapSoqlPath(mp, arg.fieldName()).join('.')})`], field: arg.fieldName() };
+  const arg = fn?.dateFieldName();
+  if (!arg?.fieldName()) return undefined;
+  const call = dateFunctionOf([`${fn!.getChild(0)!.getText()}(${arg.getText()})`]);
+  return call && { path: dateCallPath({ ...call, path: mapSoqlPath(mp, arg.fieldName()) }), field: arg.fieldName() };
 }
 
 const LEAD_LOOKBACK = 200;
-
-const DATE_CALL = /^(calendar_(?:month|quarter|year)|day_in_(?:month|week|year)|day_only|fiscal_(?:month|quarter|year)|hour_in_day|week_in_(?:month|year))\(/i;
-
-function noteDateCall(mp: Mapper, out: A.SoqlQuery, fn: SoqlFunctionContext | null | undefined, clause: A.SoqlDateCall['clause'], col: (ctx: ParserRuleContext) => number, value?: A.SoqlValue) {
-  const name = DATE_CALL.exec(fn?.getText() ?? '')?.[1];
-  const arg = name ? fn!.dateFieldName() : undefined;
-  if (!arg || arg.CONVERT_TIMEZONE() || !arg.fieldName()) return;
-  (out.dateCalls ??= []).push({ fn: name!.toUpperCase(), path: mapSoqlPath(mp, arg.fieldName()), col: col(arg.fieldName()), clause, ...(value && { value }) });
-}
 
 export function mapSoql(mp: Mapper, q: QueryContext, loc: A.Loc): A.SoqlExpr {
   const start = q.start.start;
@@ -62,13 +54,14 @@ function mapQuery(mp: Mapper, q: QueryContext | SubQueryContext, col: (ctx: Pars
     if (e.soqlId() && alias === undefined) gap('an alias in SELECT');
     const fn = e.soqlFunction();
     const agg = fn ? aggregateOf(fn) : undefined;
-    const date = q instanceof QueryContext ? dateFunctionPath(mp, fn) : undefined;
-    if (q instanceof QueryContext) noteDateCall(mp, out, fn, 'select', col);
+    const date = dateFunctionPath(mp, fn);
+    const formatted = q instanceof QueryContext && /^format\(/i.test(fn?.getText() ?? '') ? dateFunctionPath(mp, fn!.soqlFunction()) : undefined;
     if (/^fields\((all|custom)\)$/i.test(fn?.getText() ?? '')) out.allFields = true;
     if (e.fieldName()) out.select.push({ kind: 'field', path: mapSoqlPath(mp, e.fieldName()), col: col(e.fieldName()), ...(alias ? { alias } : {}) });
     else if (fn?.COUNT() && !fn.fieldName()) out.select.push({ kind: 'count' });
     else if (fn && agg && !(q instanceof SubQueryContext)) out.select.push({ kind: 'aggregate', fn: agg, path: mapSoqlPath(mp, fn.fieldName()), col: col(fn.fieldName()), ...(alias ? { alias } : {}) });
     else if (date) out.select.push({ kind: 'field', path: date.path, col: col(date.field), ...(alias ? { alias } : {}) });
+    else if (formatted) out.select.push({ kind: 'field', path: formatted.path, col: col(formatted.field), format: true, ...(alias ? { alias } : {}) });
     else if (e.typeOf() && q instanceof QueryContext) out.select.push(mapTypeOf(mp, e.typeOf(), col));
     else if (e.subQuery()) out.select.push({ kind: 'children', query: mapQuery(mp, e.subQuery(), col) });
     else if (fn?.fieldName() && isToLabel(fn)) out.select.push({ kind: 'field', path: mapSoqlPath(mp, fn.fieldName()), col: col(fn.fieldName()), toLabel: true, ...(alias ? { alias } : {}) });
@@ -86,13 +79,14 @@ function mapQuery(mp: Mapper, q: QueryContext | SubQueryContext, col: (ctx: Pars
   if (forClause.includes('FORUPDATE')) out.forUpdate = true;
   if (forClause && forClause !== 'FORUPDATE') gap('FOR VIEW, FOR REFERENCE or FOR UPDATE');
   const whereGap = (feature: string) => (feature === AGGREGATE_IN_WHERE ? (out.aggregateInWhere = true) : gap(feature));
-  if (q.whereClause()) out.where = mapSoqlWhere(mp, q.whereClause().whereLogicalExpression(), col, whereGap, (fn, value) => noteDateCall(mp, out, fn, 'where', col, value));
+  if (q.whereClause()) out.where = mapSoqlWhere(mp, q.whereClause().whereLogicalExpression(), col, whereGap);
   for (const o of q.orderByClause()?.fieldOrderList().fieldOrder_list() ?? []) {
     const agg = o.soqlFunction() ? aggregateOf(o.soqlFunction()) : undefined;
     if (o.fieldName()) out.orderBy.push({ path: mapSoqlPath(mp, o.fieldName()), col: col(o.fieldName()), desc: !!o.DESC(), nullsLast: !!o.LAST() });
     else if (agg) out.orderBy.push({ path: mapSoqlPath(mp, o.soqlFunction().fieldName()), col: col(o.soqlFunction()), desc: !!o.DESC(), nullsLast: !!o.LAST(), fn: agg });
     else if (dateFunctionPath(mp, o.soqlFunction())) out.orderBy.push({ path: dateFunctionPath(mp, o.soqlFunction())!.path, col: col(o.soqlFunction()), desc: !!o.DESC(), nullsLast: !!o.LAST() });
     else if (isToLabel(o.soqlFunction())) out.invalidAggregate = 'toLabel';
+    else if (/^count\(\)$/i.test(o.soqlFunction().getText())) out.refused ??= `unexpected token: '${o.soqlFunction().getText()}'`;
     else gap('ORDER BY a function');
   }
   const bound = (c: { IntegerLiteral(): TerminalNode | null; boundExpression(): BoundExpressionContext | null }): A.SoqlValue =>
@@ -116,7 +110,6 @@ function mapQuery(mp: Mapper, q: QueryContext | SubQueryContext, col: (ctx: Pars
       out.groupBy = [];
       for (const g of group.fieldGroupByList().fieldGroupBy_list()) {
         (out.groupByCols ??= []).push(col(g));
-        noteDateCall(mp, out, g.soqlFunction(), 'group', col);
         if (g.fieldName()) out.groupBy.push(mapSoqlPath(mp, g.fieldName()));
         else if (dateFunctionPath(mp, g.soqlFunction())) out.groupBy.push(dateFunctionPath(mp, g.soqlFunction())!.path);
         else gap('GROUP BY a function');
@@ -155,6 +148,8 @@ function mapSoqlHavingCond(mp: Mapper, c: ConditionalExpressionContext, col: (ct
   if (c.logicalExpression()) return mapSoqlHaving(mp, c.logicalExpression(), col, gap);
   const f = c.fieldExpression();
   const fn = f.soqlFunction() ? aggregateOf(f.soqlFunction()) : undefined;
+  const date = dateFunctionPath(mp, f.soqlFunction());
+  if (date) return mapSoqlCompare(mp, date.field, f.comparisonOperator(), f.value(), { col, gap, path: date.path });
   const field = fn ? f.soqlFunction().fieldName() : f.fieldName();
   if (!field) {
     gap('a HAVING condition on a function or formula');
@@ -167,18 +162,16 @@ export function mapSoqlPath(mp: Mapper, f: FieldNameContext): string[] {
   return f.soqlId_list().map((id) => id.getText());
 }
 
-type NoteCall = (fn: SoqlFunctionContext, value: A.SoqlValue) => void;
-
-function mapSoqlWhere(mp: Mapper, e: WhereLogicalExpressionContext, col: (ctx: ParserRuleContext) => number, gap: (f: string) => void, note: NoteCall): A.SoqlCondition {
-  const items = e.whereConditionalExpression_list().map((c) => mapSoqlCond(mp, c, col, gap, note));
+function mapSoqlWhere(mp: Mapper, e: WhereLogicalExpressionContext, col: (ctx: ParserRuleContext) => number, gap: (f: string) => void): A.SoqlCondition {
+  const items = e.whereConditionalExpression_list().map((c) => mapSoqlCond(mp, c, col, gap));
   if (e.NOT()) items[0] = { kind: 'not', item: items[0]! };
   if (items.length === 1) return items[0]!;
   if (e.SOQLAND_list().length && e.SOQLOR_list().length) gap('AND and OR in one condition without parentheses');
   return { kind: e.SOQLOR_list().length ? 'or' : 'and', items };
 }
 
-function mapSoqlCond(mp: Mapper, c: WhereConditionalExpressionContext, col: (ctx: ParserRuleContext) => number, gap: (f: string) => void, note: NoteCall): A.SoqlCondition {
-  if (c.whereLogicalExpression()) return mapSoqlWhere(mp, c.whereLogicalExpression(), col, gap, note);
+function mapSoqlCond(mp: Mapper, c: WhereConditionalExpressionContext, col: (ctx: ParserRuleContext) => number, gap: (f: string) => void): A.SoqlCondition {
+  if (c.whereLogicalExpression()) return mapSoqlWhere(mp, c.whereLogicalExpression(), col, gap);
   const w = c.whereFieldExpression();
   const f = w.fieldExpression();
   const field = f?.fieldName() ?? null;
@@ -190,7 +183,6 @@ function mapSoqlCond(mp: Mapper, c: WhereConditionalExpressionContext, col: (ctx
   if (f && label) return mapSoqlCompare(mp, label, f.comparisonOperator(), f.value(), { col, gap, toLabel: true });
   const date = dateFunctionPath(mp, f?.soqlFunction());
   if (f && date) return mapSoqlCompare(mp, date.field, f.comparisonOperator(), f.value(), { col, gap, path: date.path });
-  if (f?.soqlFunction() && f.value()) note(f.soqlFunction(), mapSoqlValue(mp, f.value(), col));
   if (!f || !field) {
     gap('a WHERE condition on a function or formula');
     return { kind: 'and', items: [] };
@@ -211,15 +203,15 @@ function mapSoqlCompare(mp: Mapper, field: FieldNameContext, operator: Compariso
   const ops: Record<string, QueryOp> = { '=': '=', '!=': '!=', '<>': '!=', '<': '<', '>': '>', '<=': '<=', '>=': '>=', like: 'like', in: 'in', notin: 'not in', includes: 'includes', excludes: 'excludes' };
   const op = ops[opText];
   if (!op) gap(`the SOQL operator ${opText}`);
-  return { kind: 'compare', path: path ?? mapSoqlPath(mp, field), col: col(field), op: op ?? '=', value: mapSoqlValue(mp, value, col), ...(fn ? { fn } : {}), ...(toLabel ? { toLabel } : {}) };
+  return { kind: 'compare', path: path ?? mapSoqlPath(mp, field), col: col(field), op: op ?? '=', value: mapSoqlValue(mp, value, col, operator), ...(fn ? { fn } : {}), ...(toLabel ? { toLabel } : {}) };
 }
 
-function mapSoqlValue(mp: Mapper, v: ValueContext, col: (ctx: ParserRuleContext) => number): A.SoqlValue {
+function mapSoqlValue(mp: Mapper, v: ValueContext, col: (ctx: ParserRuleContext) => number, operator: ComparisonOperatorContext): A.SoqlValue {
   const loc = mp.loc(v);
   const lit = (type: A.LiteralType, value: string | boolean | null): A.SoqlValue => ({ kind: 'literal', literal: { kind: 'Literal', type, value, loc } });
   if (v.NULL()) return lit('Null', null);
   if (v.BooleanLiteral()) return lit('Boolean', v.BooleanLiteral().getText().toLowerCase() === 'true');
-  if (v.StringLiteral()) return lit('String', unescapeString(v.StringLiteral().getText().slice(1, -1)));
+  if (v.StringLiteral()) return lit('String', queryString(mp, v.StringLiteral().getText().slice(1, -1), v, !!operator.LIKE()));
   if (v.IntegerLiteral()) return lit('Integer', v.IntegerLiteral().getText());
   if (v.signedNumber()) {
     const t = v.signedNumber().getText();
@@ -234,6 +226,6 @@ function mapSoqlValue(mp: Mapper, v: ValueContext, col: (ctx: ParserRuleContext)
   }
   if (v.subQuery()) return { kind: 'subquery', query: mapQuery(mp, v.subQuery(), col) };
   if (v.boundExpression()) return { kind: 'bind', expr: mapExpr(mp, v.boundExpression().expression()) };
-  if (v.valueList()) return { kind: 'list', items: v.valueList().value_list().map((x) => mapSoqlValue(mp, x, col)) };
+  if (v.valueList()) return { kind: 'list', items: v.valueList().value_list().map((x) => mapSoqlValue(mp, x, col, operator)) };
   return { kind: 'unsupported', feature: `the SOQL value ${v.getText()}` };
 }

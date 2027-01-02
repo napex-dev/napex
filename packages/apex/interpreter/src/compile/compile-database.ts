@@ -1,8 +1,8 @@
 // Compiling what reads or writes the org: DML statements, System.runAs, inline SOQL and SOSL.
 
 import type * as A from '@napex/apex-parser';
-import type { Build } from '../program/scope.ts';
-import { type Code, type Exec, NORMAL } from '../run/run.ts';
+import type { Build, Frame } from '../program/scope.ts';
+import { type Code, type Exec, type Run, NORMAL } from '../run/run.ts';
 import { NotImplementedError, type Value } from '@napex/apex-model';
 import { after, probeOf } from '../coverage/probes.ts';
 import { bindsOf } from '../database/soql-binds.ts';
@@ -41,7 +41,11 @@ export function dmlStmt(b: Build, s: A.DmlStmt): Exec {
 
 export function soqlCode(b: Build, e: A.SoqlExpr): Code {
   const binds = new Map<A.Expr, Code>();
-  for (const expr of bindsOf(e.query)) binds.set(expr, compileExpr(b, expr));
+  const types = new Map<A.Expr, (rt: Run, f: Frame) => string | undefined>();
+  for (const expr of bindsOf(e.query)) {
+    binds.set(expr, compileExpr(b, expr));
+    types.set(expr, linked(b, (program, owner, script) => declaredTypeOf(program, expr, owner, b, script)));
+  }
   const built = probeOf(b, e);
   return (rt, f) => {
     rt.at(e.loc);
@@ -50,7 +54,7 @@ export function soqlCode(b: Build, e: A.SoqlExpr): Code {
       rt.at(e.loc);
       return v;
     };
-    return runQuery(rt, e, { owner: f.owner, dynamic: false, value, built });
+    return runQuery(rt, e, { owner: f.owner, dynamic: false, value, declaredType: (expr) => types.get(expr)!(rt, f), built });
   };
 }
 

@@ -1,10 +1,10 @@
 // Checker: the rules of a query as a whole — what it may select, group, order, limit and lock (case compile/300).
 
 import type * as A from '@napex/apex-parser';
-import { dateFunctionOf, findField, findRelationship, isCustomMetadata, type AggregateFn, type SObjectDescribe } from '@napex/apex-model';
+import { dateCallRefusal, dateFunctionOf, findField, findRelationship, isEntityDefinition, overField, refusesAggregates, type AggregateFn, type SObjectDescribe } from '@napex/apex-model';
 import { isNamed } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
-import { boundType, columnClass, conditionColumn, filterProblem, valueProblem, type ColumnClass, type Problem } from './filters.ts';
+import { boundType, columnClass, conditionColumn, dateCallProblem, filterProblem, valueProblem, type ColumnClass, type Problem } from './filters.ts';
 import { columnKey, columnOf, columnProblem, custom, lookupObject, type Column } from './soql-columns.ts';
 import { isAggregateQuery, isCountQuery, sobjectDescribe } from './soql.ts';
 
@@ -47,30 +47,26 @@ function operatorProblem({ ck, d }: Query, fn: AggregateFn, path: string[], col:
   const column = columnOf(ck, d, path);
   if (!column) return path.length > 1 || having ? at(col, columnProblem(ck, d, path)) : at(col, d.partial ? undefined : `Invalid field: '${path[0]}'`);
   const wanted = columnClass(column.field);
-  if (isCustomMetadata(column.object)) return at(col, `field ${path.length > 1 ? path.join('.') : column.field.name} does not support aggregate operator ${fn.toUpperCase()}`);
+  if (refusesAggregates(column.object)) return at(col, `field ${path.length > 1 ? path.join('.') : column.field.name} does not support aggregate operator ${fn.toUpperCase()}`);
   if (!wanted) return undefined;
   const refused = fn === 'sum' || fn === 'avg' ? !SUMMED.has(wanted) : UNCOUNTED.has(wanted);
   return refused ? at(col, `field ${column.field.name} does not support aggregate operator ${fn.toUpperCase()}`) : undefined;
 }
 
-function dateCallProblem({ ck, q, d }: Query, call: A.SoqlDateCall): Problem | undefined {
-  const column = columnOf(ck, d, call.path);
-  if (!column) return undefined;
-  const type = column.field.type.toLowerCase();
-  const refused = at(call.col, `field ${column.field.name} does not support date function ${call.fn}`);
-  if (call.fn === 'HOUR_IN_DAY') {
-    if (type !== 'datetime' && type !== 'time') return at(call.col, `only datetime and time fields support: ${call.fn}`);
-  } else if (type !== 'date' && type !== 'datetime') return refused;
-  if (call.fn === 'DAY_ONLY') {
-    if (type === 'date') return at(call.col, `only datetime fields support: ${call.fn}`);
-    if (call.value?.kind === 'literal' && call.value.literal.type !== 'Null') return at(call.col, `value of filter criterion for expression ${call.fn}(${column.field.name}) must be of type date and should not be enclosed in quotes`);
-  }
-  return call.clause === 'select' && !q.groupBy ? { message: 'Date-aggregate functions can only be selected in grouped queries' } : undefined;
+function dateCallField({ ck, d }: Query, path: string[], col: number): Problem | undefined {
+  const call = dateFunctionOf(path);
+  const column = call && columnOf(ck, d, call.path);
+  if (!call) return undefined;
+  return at(col, column ? dateCallRefusal(call, column.field) : columnProblem(ck, d, call.path));
 }
+
+const isGroupedCall = ({ d, grouped }: Query, path: string[]): boolean => grouped.has(callKey(d, path)) || grouped.has(columnKey(d, dateFunctionOf(path)!.path));
+
+const callKey = (d: SObjectDescribe, path: string[]): string => overField(path, (field) => [columnKey(d, field)])[0]!.toLowerCase();
 
 function fieldSelected(query: Query, s: Selected<'field'>, seen: Set<string>): Problem | undefined {
   const { ck, d, aggregate, grouped } = query;
-  if (dateFunctionOf(s.path)) return undefined;
+  if (dateFunctionOf(s.path)) return aggregate && !isGroupedCall(query, s.path) ? { message: `Field must be grouped: ${s.path[0]}` } : undefined;
   const unknown = at(s.col, columnProblem(ck, d, s.path));
   if (unknown) return unknown;
   const key = columnKey(d, s.path);
@@ -127,6 +123,7 @@ function selected(query: Query): Problem | undefined {
 
 function whereProblem({ ck, d }: Query, c: Condition): Problem | undefined {
   if (c.fn) return undefined;
+  if (dateFunctionOf(c.path)) return dateCallProblem(ck, d, c);
   const unknown = at(c.col, columnProblem(ck, d, c.path));
   if (unknown) return unknown;
   const column = conditionColumn(ck, d, c.path);
@@ -146,14 +143,19 @@ function havingProblem(query: Query, c: Condition): Problem | undefined {
     return column && wanted ? valueProblem(ck, column, wanted, c) : undefined;
   }
   const problem = whereProblem(query, c);
-  return problem ?? (grouped.has(columnKey(d, c.path)) ? undefined : { message: 'HAVING expression must be grouped or aggregated' });
+  return problem ?? ((dateFunctionOf(c.path) ? isGroupedCall(query, c.path) : grouped.has(columnKey(d, c.path))) ? undefined : { message: 'HAVING expression must be grouped or aggregated' });
 }
 
-function ordered({ ck, q, d, aggregate, grouped }: Query): Problem | undefined {
+function ordered(query: Query): Problem | undefined {
+  const { ck, q, d, aggregate, grouped } = query;
   return found(q.orderBy, (o) => {
     if (o.fn) return aggregate ? undefined : { message: `Ordered field cannot be aggregated in a query that is not grouped: ${o.fn.toUpperCase()}(${o.path.join('.')})` };
+    if (dateFunctionOf(o.path)) {
+      if (!aggregate) return { message: `Ordered field cannot be aggregated in a query that is not grouped: ${o.path[0]}` };
+      return isGroupedCall(query, o.path) ? undefined : { message: `Ordered field must be grouped: ${o.path[0]}` };
+    }
     const unknown = at(o.col, columnProblem(ck, d, o.path));
-    if (unknown || !aggregate || dateFunctionOf(o.path) || grouped.has(columnKey(d, o.path))) return unknown;
+    if (unknown || !aggregate || grouped.has(columnKey(d, o.path))) return unknown;
     return { message: `Ordered field must be grouped or aggregated: ${findField(d, o.path.at(-1)!)?.name ?? o.path.at(-1)}` };
   });
 }
@@ -172,6 +174,9 @@ function lockProblem({ q, aggregate }: Query): Problem | undefined {
   return q.orderBy.length ? { message: 'Explicit ORDER BY not allowed when locking rows (Id order is implied)' } : undefined;
 }
 
+export const lockRefusals = (q: A.SoqlQuery, d: SObjectDescribe): readonly Problem[] =>
+  q.forUpdate && isEntityDefinition(d) ? [{ message: 'SObject type does not allow locking rows' }, { message: `Cannot lock rows for an SObject type that can not be updated: ${d.name}` }] : [];
+
 export function boundsProblem(ck: Checker, q: A.SoqlQuery): Problem | undefined {
   const refused = (value: A.SoqlValue | undefined, name: string): Problem | undefined => {
     const t = value?.kind === 'bind' ? boundType(ck, value.expr) : undefined;
@@ -180,13 +185,14 @@ export function boundsProblem(ck: Checker, q: A.SoqlQuery): Problem | undefined 
   return refused(q.limit, 'Limit') ?? refused(q.offset, 'Offset');
 }
 
-export function queryRuleProblem(ck: Checker, q: A.SoqlQuery, d: SObjectDescribe): Problem | undefined {
+export function queryRuleProblem(ck: Checker, q: A.SoqlQuery, d: SObjectDescribe, child = false): Problem | undefined {
   const aggregate = isAggregateQuery(q) || isCountQuery(q);
-  const grouped = new Set((q.groupBy ?? []).map((path) => columnKey(d, path)));
+  const grouped = new Set((q.groupBy ?? []).map((path) => (dateFunctionOf(path) ? callKey(d, path) : columnKey(d, path))));
   const query: Query = { ck, q, d, aggregate, grouped };
-  const calls = q.aliases?.length ? [] : (q.dateCalls ?? []);
   return (
-    found(calls, (call) => dateCallProblem(query, call)) ??
+    found(q.select, (s) => (s.kind === 'field' ? dateCallField(query, s.path, s.col) : undefined)) ??
+    firstCondition(q.where, (c) => dateCallField(query, c.path, c.col)) ??
+    (!aggregate && !child && q.select.some((s) => s.kind === 'field' && dateFunctionOf(s.path)) ? { message: 'Date-aggregate functions can only be selected in grouped queries' } : undefined) ??
     found(q.groupBy ?? [], (path) => (dateFunctionOf(path) ? undefined : at(q.groupByCols?.[q.groupBy!.indexOf(path)] ?? 1, columnProblem(ck, d, path)))) ??
     firstCondition(q.having, (c) => (c.fn ? operatorProblem(query, c.fn, c.path, c.col, true) : undefined)) ??
     selected(query) ??

@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "labels A% 185 standard: AcceptedEventRelation WorkAccess WorkAccessChangeEvent WorkAccessShare Account AccountChangeEvent AccountCleanInfo AccountCleanInfoChangeEvent AccountContactRole AccountContactRoleChangeEvent AccountFeed AccountHistory AccountPartner AccountShare ActionLinkGroupTemplate ActionLinkTemplate ActiveFeatureLicenseMetric ActivePermSetLicenseMetric ActiveProfileMetric ActivityFieldHistory ActivityHistory DevopsActivityLog DevopsActivityLogShare ActorReactiveAskRespEvent AdditionalNumber Address AddressChangeEvent AddressHistory AggregateResult AIApplication AIApplicationConfig AIInsightFeedback AIInsightReason AIInsightValue AiJobRun AiJobRunShare AIPredictionEvent AIRecordInsight AIInsightAction RedirectWhitelistUrl AlternativePaymentMethod AlternativePaymentMethodShare AnalyticsUserAttrFuncTkn AnalyticsUserAttrFuncTknShare AnalyticsTaskStatusEvent Announcement ApexClass ApexLog ApexEmailNotification AsyncApexJob ApexPageInfo ApexTestQueueItem ApexTestResultLimits ApexTestRunResult ApexTestSuite ApexTrigger ApexTypeImplementor ApiAnomalyEvent ApiAnomalyEventStore ApiAnomalyEventStoreFeed ApiEvent ApiEventStream ApiPrtcPolicyChangeEvent AppAnalyticsQueryRequest AppDefinition AppExtension AppExtensionChangeEvent AppTabMember UserAppMenuItem ApexTestResult AppUsageAssignment AppMenuItem ApptBundleAggrDurDnscale ApptBundleAggrDurDnscaleFeed ApptBundleAggrPolicy ApptBundleAggrPolicyFeed ApptBundleConfig ApptBundleConfigFeed ApptBundleConfigHistory ApptBundleConfigShare ApptBundlePolicy ApptBundlePolicyFeed ApptBundlePolicySvcTerr ApptBundlePolicySvcTerrFeed ApptBundlePolicyShare ApptBundlePropagatePolicy ApptBundlePropagatePolicyFeed ApptBundleRestrictPolicy ApptBundleRestrictPolicyFeed ApptBundleSortPolicy ApptBundleSortPolicyFeed AppointmentTopicTimeSlot AppointmentTopicTimeSlotHistory ProcessInstanceWorkitem ApprovalSubmission ApprovalSubmissionDetail ApprovalSubmissionHistory ApprovalSubmissionShare ApprovalWorkItem ApprovalWorkItemHistory ApprovalWorkItemShare Asset AssetAccountParticipant AssetAccountParticipantChangeEvent AssetAccountParticipantFeed AssetAccountParticipantHistory AssetAction AssetActionSource AssetAttribute AssetAttributeChangeEvent AssetChangeEvent AssetContactParticipant AssetContactParticipantChangeEvent AssetContactParticipantFeed AssetContactParticipantHistory AssetDowntimePeriod AssetDowntimePeriodFeed AssetDowntimePeriodHistory AssetFeed ContentAsset AssetHistory AssetRelationship AssetRelationshipChangeEvent AssetRelationshipFeed AssetRelationshipHistory AssetShare AssetStatePeriod AssetStatePeriodAttribute AssetTokenEvent AssetWarranty AssetWarrantyChangeEvent AssetWarrantyFeed AssetWarrantyHistory AssignedResource AssignedResourceChangeEvent AssignedResourceFeed AssignedResourceHistory AssignmentRule AssociatedLocation AssociatedLocationChangeEvent AssociatedLocationHistory AsyncOperationEvent AsyncOperationLog AsyncOperationStatus btcdev__AsyncResult__c AsyncThirdPartyPaymentGatewayEvent AttachedContentDocument Attachment AttributeDefinition AttributeDefinitionChangeEvent AttributeDefinitionFeed AttributeDefinitionHistory AttributeDefinitionShare AttributePicklist AttributePicklistChangeEvent AttributePicklistFeed AttributePicklistHistory AttributePicklistShare AttributePicklistValue AttributePicklistValueChangeEvent AttributePicklistValueFeed AttributePicklistValueHistory AuraDefinitionBundle AuraDefinitionBundleInfo AuraDefinitionInfo AuthConfig AuthProvParamFwdAllowlist AuthSession AuthConfigProviders AuthProvider AuthorizationForm AuthorizationFormChangeEvent AuthorizationFormConsent AuthorizationFormConsentChangeEvent AuthorizationFormConsentHistory AuthorizationFormConsentShare AuthorizationFormDataUse AuthorizationFormDataUseChangeEvent AuthorizationFormDataUseHistory AuthorizationFormDataUseShare AuthorizationFormHistory AuthorizationFormShare AuthorizationFormText AuthorizationFormTextChangeEvent AuthorizationFormTextFeed AuthorizationFormTextHistory"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "labels D% 39 standard: DandBCompany DatacloudDandBCompany Dashboard DashboardComponent DashboardComponentFeed DashboardFeed DataAssessmentFieldMetric DataAssessmentValueMetric DataAssessmentMetric DataEncryptionKey DataObjectDataChgEvent DataStatistics DataType DataUseLegalBasis DataUseLegalBasisChangeEvent DataUseLegalBasisHistory DataUseLegalBasisShare DataUsePurpose DataUsePurposeChangeEvent DataUsePurposeHistory DataUsePurposeShare DatacloudAddress DatacloudCompany DatacloudContact DatacloudOwnedEntity DatacloudPurchaseUsage DataWeaveResource DeclinedEventRelation DevopsRequestInfoEvent DigitalSignature DigitalSignatureChangeEvent DigitalWallet Document DocumentAttachmentMap Domain DominoAppActivityEvent DuplicateRecordItem DuplicateRecordSet DuplicateRule"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "ties Label 30 standard: ActivityHistory DevopsActivityLog Calendar CalendarView CaseHistory CaseHistory2 DandBCompany DatacloudDandBCompany FlowVersionView FlowRecordVersion CollaborationGroup Group CollaborationGroupMember GroupMember PrivacyRTBFRequest PrivacyRTBFRequestFeed Site SiteFeed RecordTypeLocalization ReportLocalization CustomReportTypeLocalization DashboardLocalization DashboardComponentLocalization TopicLocalization StampLocalization ChatterExtensionLocalization PromptLocalization PromptVersionLocalization WorkCapacityLimitHistory WorkCapacityLimitFeed"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "ties Label DESC 30 standard: WorkCapacityLimitHistory WorkCapacityLimitFeed RecordTypeLocalization ReportLocalization CustomReportTypeLocalization DashboardLocalization DashboardComponentLocalization TopicLocalization StampLocalization ChatterExtensionLocalization PromptLocalization PromptVersionLocalization Site SiteFeed PrivacyRTBFRequest PrivacyRTBFRequestFeed CollaborationGroupMember GroupMember CollaborationGroup Group FlowVersionView FlowRecordVersion DandBCompany DatacloudDandBCompany CaseHistory CaseHistory2 Calendar CalendarView ActivityHistory DevopsActivityLog"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "ties Label, QualifiedApiName 30 standard: ActivityHistory DevopsActivityLog Calendar CalendarView CaseHistory CaseHistory2 DandBCompany DatacloudDandBCompany FlowRecordVersion FlowVersionView CollaborationGroup Group CollaborationGroupMember GroupMember PrivacyRTBFRequest PrivacyRTBFRequestFeed Site SiteFeed ChatterExtensionLocalization CustomReportTypeLocalization DashboardComponentLocalization DashboardLocalization PromptLocalization PromptVersionLocalization RecordTypeLocalization ReportLocalization StampLocalization TopicLocalization WorkCapacityLimitFeed WorkCapacityLimitHistory"
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "ties named 6 standard: CollaborationGroup Group CollaborationGroupMember GroupMember RecordTypeLocalization TopicLocalization"
+    },
+    {
+      "line": 151,
+      "level": "DEBUG",
+      "message": "unselected key 39 standard: Document DocumentAttachmentMap Dashboard DashboardFeed DashboardComponent DashboardComponentFeed DeclinedEventRelation Domain DataType DataStatistics DigitalSignature DigitalSignatureChangeEvent DandBCompany DatacloudContact DatacloudPurchaseUsage DatacloudOwnedEntity DatacloudCompany DatacloudDandBCompany DatacloudAddress DuplicateRule DuplicateRecordSet DuplicateRecordItem DataAssessmentMetric DataAssessmentFieldMetric DataAssessmentValueMetric DataUseLegalBasis DataUseLegalBasisShare DataUseLegalBasisHistory DataUseLegalBasisChangeEvent DataUsePurpose DataUsePurposeShare DataUsePurposeHistory DataUsePurposeChangeEvent DigitalWallet DataObjectDataChgEvent DataWeaveResource DataEncryptionKey DevopsRequestInfoEvent DominoAppActivityEvent"
+    },
+    {
+      "line": 152,
+      "level": "DEBUG",
+      "message": "prefix null 32 standard: AcceptedEventRelation ActivityHistory AggregateResult AttachedContentDocument CaseStatus CombinedAttachment ContentFolderItem ContractStatus DeclinedEventRelation FieldSecurityClassification FolderedContentDocument LookedUpFromActivity Name NoteAndAttachment OpenActivity OrderStatus OwnedContentDocument PartnerRole ProcessInstanceHistory ProductServiceCampaignItemStatus ProductServiceCampaignStatus RecentlyViewed ServiceAppointmentStatus ShiftStatus SolutionStatus TaskPriority TaskStatus UndecidedEventRelation UserRecordAccess WorkOrderLineItemStatus WorkOrderStatus WorkStepStatus"
+    },
+    {
+      "line": 153,
+      "level": "DEBUG",
+      "message": "prefix like any is not null true"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "AcceptedEventRelation null"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "0D% standard 167"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "0d% standard 167"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "A0% standard 0"
+    }
+  ],
+  "exception": null
+}

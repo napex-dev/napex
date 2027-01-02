@@ -1,8 +1,8 @@
 // Checker: SOQL columns — the fields and relationships a query names that its object lacks, and the compile error the org shows for one (cases soql/319-336).
 
-import { SHOWN_AROUND, dateFunctionOf, findField, findRelationship, located, windowEnd, windowStart, type FieldDescribe, type SObjectDescribe } from '@napex/apex-model';
+import { SHOWN_AROUND, dateFunctionOf, findRelationship, located, windowEnd, windowStart, type FieldDescribe, type SObjectDescribe } from '@napex/apex-model';
 import type { Checker } from '../checker.ts';
-import { sobjectDescribe } from './soql.ts';
+import { field as fieldOf, sobjectDescribe } from './soql.ts';
 
 export const custom = (kind: 'field' | 'relationship' | 'object', suffix: string) =>
   `If you are attempting to use a custom ${kind}, be sure to append the '${suffix}' after the custom ${kind} name. Please reference your WSDL or the describe call for the appropriate names.`;
@@ -60,7 +60,7 @@ function walk(ck: Checker, d: SObjectDescribe, path: string[]): Walked {
   while (at && !at.partial) {
     const [head, ...tail] = rest;
     if (!tail.length) {
-      const field = findField(at, head!);
+      const field = fieldOf(ck, at, head!);
       return field ? { column: { object: at, field } } : { problem: unknownColumn(head!, at.name) };
     }
     const lookup = findRelationship(at, head!);

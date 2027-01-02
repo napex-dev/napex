@@ -1,6 +1,6 @@
 import { type AsyncKind, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { describe, expect, it } from 'vitest';
-import { createOrgRun, undoPoint } from '../records/index.ts';
+import { createOrgRun, markDml, undoPoint } from '../records/index.ts';
 import { abortJob, callFuture, enqueue, enqueueQueueable, jobsAtEnd, runQueued, schedule, startTest, stopTest, type JobHost } from './index.ts';
 import { fakeOrgHost } from '../../test/org-host.ts';
 
@@ -46,6 +46,17 @@ describe('running the queue', () => {
     runQueued(host);
     expect(ran).toEqual(['running queueable', 'batch', 'scheduled']);
     expect(run.jobs.running).toBeNull();
+  });
+
+  it('commits the work before each job, so only what the last one wrote stays pending', () => {
+    const pendingAfter = (writes: boolean[]) => {
+      const { host, run } = fakeRunner();
+      markDml(run);
+      for (const write of writes) enqueue(host, { kind: 'queueable', name: 'job', run: (at) => void (write && markDml(at.run)) });
+      runQueued(host);
+      return run.callouts.pendingDml;
+    };
+    expect([pendingAfter([]), pendingAfter([false]), pendingAfter([true, false]), pendingAfter([false, true])]).toEqual([true, false, false, true]);
   });
 
   it('runs the futures a test calls before its Queueables', () => {

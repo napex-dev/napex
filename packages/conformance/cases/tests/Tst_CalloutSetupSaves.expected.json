@@ -1,0 +1,25 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "afterStopTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 1 sent",
+      "stackTrace": "Class.Tst_CalloutSetupSaves.afterStopTest: line 44, column 1"
+    },
+    {
+      "name": "beforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 1 System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out",
+      "stackTrace": "Class.Tst_CalloutSetupSaves.beforeStartTest: line 28, column 1"
+    },
+    {
+      "name": "insideStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 1 sent",
+      "stackTrace": "Class.Tst_CalloutSetupSaves.insideStartTest: line 35, column 1"
+    }
+  ]
+}

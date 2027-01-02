@@ -39,7 +39,7 @@ for (String c : new List<String>{
     'QualifiedApiName IN (\'Account\', \'Lead\') AND DurableId NOT IN (\'lead\', \'x\')',
     'QualifiedApiName != \'account\' AND DeveloperName = \'Account\'',
     'QualifiedApiName NOT IN (\'account\') AND DeveloperName = \'Account\'',
-    'QualifiedApiName NOT IN (\'ACCOUNT\', \'x\') AND DeveloperName IN (\'Account\', \'Lead\')',
+    'QualifiedApiName NOT IN (\'ACCOUNT\', \'x\') AND DeveloperName IN (\'Account\', \'Lead\') ORDER BY QualifiedApiName',
     'DeveloperName IN (\'Lead\', null)',
     'DeveloperName IN (null)',
     'NamespacePrefix IN (\'btcdev\', null) AND QualifiedApiName IN (\'Account\', \'btcdev__AsyncResult__c\')',

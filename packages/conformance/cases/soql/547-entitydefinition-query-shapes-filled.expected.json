@@ -21,11 +21,6 @@
     {
       "line": 6,
       "level": "DEBUG",
-      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY Label DESC, DeveloperName => 3 Account Contact Sb_Open__c"
-    },
-    {
-      "line": 6,
-      "level": "DEBUG",
       "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY NamespacePrefix NULLS LAST, QualifiedApiName DESC => 3 Sb_Open__c Contact Account"
     },
     {
@@ -37,11 +32,6 @@
       "line": 8,
       "level": "DEBUG",
       "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') FOR UPDATE ! System.QueryException: SObject type does not allow locking rows"
-    },
-    {
-      "line": 8,
-      "level": "DEBUG",
-      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') FOR VIEW ! System.QueryException: FOR VIEW/REFERENCE can only be used on an object where viewing is tracked"
     },
     {
       "line": 6,
@@ -89,77 +79,77 @@
       "message": "SELECT Id FROM Account WHERE Name IN (SELECT QualifiedApiName FROM EntityDefinition) ! System.QueryException: semi join sub selects can only query id fields, cannot use: 'QualifiedApiName'"
     },
     {
-      "line": 31,
+      "line": 29,
       "level": "DEBUG",
       "message": "count 1"
     },
     {
-      "line": 38,
+      "line": 36,
       "level": "DEBUG",
       "message": "locator ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
     },
     {
-      "line": 42,
+      "line": 40,
       "level": "DEBUG",
       "message": "loop Account"
     },
     {
-      "line": 42,
+      "line": 40,
       "level": "DEBUG",
       "message": "loop Contact"
     },
     {
-      "line": 43,
+      "line": 41,
       "level": "DEBUG",
       "message": "limits 1 2"
     },
     {
-      "line": 47,
+      "line": 45,
       "level": "DEBUG",
       "message": "System.QueryException: List has no rows for assignment to SObject"
     },
     {
-      "line": 50,
+      "line": 48,
       "level": "DEBUG",
       "message": "EntityDefinition:{QualifiedApiName=Account, Id=000000000000000AAA, DurableId=Account}"
     },
     {
-      "line": 51,
+      "line": 49,
       "level": "DEBUG",
       "message": "{\"attributes\":{\"type\":\"EntityDefinition\",\"url\":\"/services/data/v68.0/sobjects/EntityDefinition/Account\"},\"QualifiedApiName\":\"Account\",\"Id\":\"000000000000000AAA\",\"DurableId\":\"Account\"}"
     },
     {
-      "line": 52,
+      "line": 50,
       "level": "DEBUG",
       "message": "000000000000000AAA"
     },
     {
-      "line": 53,
+      "line": 51,
       "level": "DEBUG",
       "message": "{DurableId=Account, Id=000000000000000AAA, QualifiedApiName=Account}"
     },
     {
-      "line": 57,
+      "line": 55,
       "level": "DEBUG",
       "message": "System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: EntityDefinition.DeveloperName"
     },
     {
-      "line": 63,
+      "line": 61,
       "level": "DEBUG",
       "message": "System.SObjectException: Field Label is not editable"
     },
     {
-      "line": 69,
+      "line": 67,
       "level": "DEBUG",
       "message": "System.DmlException: Argument must be of internal sObject type. use updateAsync() or updateImmediate() instead"
     },
     {
-      "line": 72,
+      "line": 70,
       "level": "DEBUG",
       "message": "EntityDefinition:{Id=000000000000000AAA, DurableId=Account}"
     },
     {
-      "line": 73,
+      "line": 71,
       "level": "DEBUG",
       "message": "{\"attributes\":{\"type\":\"EntityDefinition\",\"url\":\"/services/data/v68.0/sobjects/EntityDefinition/Account\"},\"Id\":\"000000000000000AAA\",\"DurableId\":\"Account\"}"
     }

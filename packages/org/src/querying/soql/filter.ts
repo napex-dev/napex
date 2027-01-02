@@ -7,6 +7,7 @@ import { compare, idBound, idOrderKey } from '../ordering/order.ts';
 import { lastNDays, periodLiteral } from './date-literals.ts';
 import { idMatch, isIdCompare, isIdField } from './ids.ts';
 import { labelOf } from './label.ts';
+import { like } from './like.ts';
 import { describeOf, fieldAt, isIdPath, valueAt } from './paths.ts';
 import { isHiddenAsName, isPolymorphic, pointsToUsers } from './polymorphic.ts';
 import { parentRow } from '../views/computed-views.ts';
@@ -63,16 +64,6 @@ function equal(a: Value, b: Value): boolean {
   if (blank(a) || blank(b)) return blank(a) && blank(b);
   if (a === null || b === null) return a === b;
   return compare(a, b) === 0;
-}
-
-const LONE_BACKSLASH = /(?<!\\)\\(?![\\%_])/g;
-const UNFINISHED = /(?<!\\)(?:\\\\)*\\$/;
-
-function like(text: string, pattern: string): boolean {
-  const escaped = pattern.replace(LONE_BACKSLASH, '\\\\');
-  if (UNFINISHED.test(escaped)) throw new NotImplementedError('a LIKE pattern that ends with an escape');
-  const re = escaped.replace(/\\([\s\S])|([%_])|[.*+?^${}()|[\]]/g, (char, literal: string, wild: string) => (wild ? (wild === '%' ? '.*' : '.') : (literal ?? char).replace(/[\\.*+?^${}()|[\]]/, '\\$&')));
-  return new RegExp(`^${re}$`, 'is').test(text);
 }
 
 interface OwnerPath {

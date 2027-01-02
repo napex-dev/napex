@@ -156,7 +156,7 @@
     {
       "line": 6,
       "level": "DEBUG",
-      "message": "QualifiedApiName NOT IN ('ACCOUNT', 'x') AND DeveloperName IN ('Account', 'Lead') => 2 Account Lead"
+      "message": "QualifiedApiName NOT IN ('ACCOUNT', 'x') AND DeveloperName IN ('Account', 'Lead') ORDER BY QualifiedApiName => 2 Account Lead"
     },
     {
       "line": 6,

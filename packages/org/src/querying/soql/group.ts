@@ -1,5 +1,5 @@
 // Grouping: an aggregate query's columns and what the org refuses of them, its groups, and the AggregateResult rows (cases soql/049-061, 125, 195).
-import { ApexException, NotImplementedError, dateFunctionOf, findRelationship, idValue, integer, isCustomMetadata, newSObject, setField, sobjectOf, type AggregateFn, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, dateFunctionOf, findRelationship, idValue, integer, isCustomMetadata, refusesAggregates, newSObject, setField, sobjectOf, type AggregateFn, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { filterableType, type StoredRecord } from '../../records/index.ts';
 import type { Answer, Asking } from '../querier.ts';
 import { page, sortedBy } from '../ordering/order.ts';
@@ -181,7 +181,7 @@ function checkAggregate(at: Asking, d: SObjectDescribe, fn: AggregateFn, path: r
     if (path.length > 1) throw new NotImplementedError(`${fn.toUpperCase()} of ${path.join('.')}, which the schema does not list`, at.loc, 'project-data');
     throw new ApexException('System.QueryException', `Invalid field: '${path[0]}'`);
   }
-  if (isCustomMetadata(d)) throw unsupportedAggregate(path.length > 1 ? path.join('.') : f.name, fn);
+  if (refusesAggregates(d)) throw unsupportedAggregate(path.length > 1 ? path.join('.') : f.name, fn);
   if ((f.type === 'textarea' && !filterableType(f)) || f.type === 'multipicklist') throw unsupportedAggregate(f.name, fn);
   if (fn === 'count' || fn === 'count_distinct') return;
   const numeric = fn === 'sum' || fn === 'avg';

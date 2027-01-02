@@ -1,11 +1,11 @@
 // A query of EntityDefinition: a row per object, which the org finds, compares and orders by rules of its own (the soql cases named entitydefinition). A shape no recording shows is a Gap.
 
-import { ApexException, conjunction, findField, integer, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
+import { ApexException, conjunction, findField, integer, string, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import { ENTITY_QUERY_MORE, type StoredRecord } from '../../records/index.ts';
 import { compare, sortedBy } from '../ordering/order.ts';
 import { like } from '../soql/like.ts';
-import { allEntities, entityFact, entityGap, entityNamed, entityWithId, type Entity } from './entity-facts.ts';
+import { allEntities, entityFact, entityGap, entityNamed, entityWithId, possibleFacts, type Entity } from './entity-facts.ts';
 
 type Compare = Extract<QueryCondition, { kind: 'compare' }>;
 
@@ -54,42 +54,43 @@ function isPrefixOfAnother(at: Asking, prefix: string): boolean {
   return prefix.length !== 3 || known.has(prefix.toLowerCase());
 }
 
-function equalsNull(at: Asking, entity: Entity, field: string): boolean {
-  const fact = entityFact(at, entity, field);
-  return fact?.t === 'Boolean' ? !fact.v : fact === null && field !== 'namespaceprefix';
+const byCharacterCode = (a: string, b: string): number => Number(a > b) - Number(a < b);
+
+const isOne = (fact: Value, values: Value[]): boolean => values.some((v) => v !== null && fact !== null && v.t === fact.t && 'v' in v && 'v' in fact && v.v === fact.v);
+
+function equals(fact: Value, c: Compare): boolean {
+  const field = fieldOf(c);
+  if (c.value === null) return fact?.t === 'Boolean' ? !fact.v : fact === null && field !== 'namespaceprefix';
+  return !NEVER_EQUAL.has(field) && isOne(fact, valuesOf(c));
 }
 
-function equalsOne(at: Asking, entity: Entity, c: Compare): boolean {
-  const field = fieldOf(c);
-  const values = valuesOf(c);
-  if (field === 'keyprefix' && entity.derived && values.every((v) => v?.t === 'String' && isPrefixOfAnother(at, v.v))) return false;
-  if (c.value === null) return equalsNull(at, entity, field);
-  const fact = entityFact(at, entity, field);
-  if (NEVER_EQUAL.has(field) || fact === null) return false;
-  const isOne = (fact: Value): boolean => values.some((v) => v !== null && fact !== null && v.t === fact.t && 'v' in v && 'v' in fact && v.v === fact.v);
-  if (field === 'durableid' && !isOne(fact) && isOne(entityFact(at, entity, 'QualifiedApiName'))) throw entityGap(at, 'with the name of a custom object as DurableId beside another name');
-  return isOne(fact);
+function passes(at: Asking, fact: Value, c: Compare): boolean {
+  if (isEquality(c)) return equals(fact, c);
+  if (isNegated(c)) return !equals(fact, c);
+  const bound = c.value as Value;
+  if (bound?.t !== 'String') throw entityGap(at, `with ${c.op.toUpperCase()} and no text`);
+  if (c.op === 'like') {
+    if (bound.v.includes('\\')) throw entityGap(at, 'with an escape in LIKE');
+    return !NEVER_EQUAL.has(fieldOf(c)) && fact?.t === 'String' && like(fact.v, bound.v);
+  }
+  if (fieldOf(c) !== 'qualifiedapiname') throw entityGap(at, `with ${c.op} on ${c.path[0]}`);
+  const n = byCharacterCode((fact as { v: string }).v, bound.v);
+  return c.op === '<' ? n < 0 : c.op === '>' ? n > 0 : c.op === '<=' ? n <= 0 : n >= 0;
 }
 
 function meets(at: Asking, entity: Entity, c: QueryCondition): boolean {
   if (c.kind === 'not') return !meets(at, entity, c.item);
   if (c.kind !== 'compare') throw entityGap(at, 'with an AND or OR inside another condition');
-  if (isEquality(c)) return equalsOne(at, entity, c);
-  if (isNegated(c)) return !equalsOne(at, entity, c);
   const field = fieldOf(c);
-  const bound = c.value as Value;
-  if (bound?.t !== 'String') throw entityGap(at, `with ${c.op.toUpperCase()} and no text`);
-  const fact = entityFact(at, entity, field);
-  if (c.op === 'like') {
-    if (bound.v.includes('\\')) throw entityGap(at, 'with an escape in LIKE');
-    return !NEVER_EQUAL.has(field) && fact?.t === 'String' && like(fact.v, bound.v);
-  }
-  if (field !== 'qualifiedapiname') throw entityGap(at, `with ${c.op} on ${c.path[0]}`);
-  const n = compare(fact, bound)!;
-  return c.op === '<' ? n < 0 : c.op === '>' ? n > 0 : c.op === '<=' ? n <= 0 : n >= 0;
+  const values = valuesOf(c);
+  if (NEVER_EQUAL.has(field) && values.every((v) => v !== null) && (isEquality(c) || isNegated(c))) return isNegated(c);
+  if (field === 'keyprefix' && (entity.derived || !entity.object.keyPrefix) && (isEquality(c) || isNegated(c)) && values.every((v) => v?.t === 'String' && isPrefixOfAnother(at, v.v))) return isNegated(c);
+  const facts = possibleFacts(at, entity, field);
+  if (field === 'durableid' && !isOne(facts[0]!, values) && isOne(string(entity.name), values)) throw entityGap(at, 'with the name of a custom object as DurableId beside another name');
+  const passed = new Set(facts.map((fact) => passes(at, fact, c)));
+  if (passed.size > 1) throw entityGap(at, `filtered by the DeveloperName of ${entity.name}, made for an object of a package`);
+  return passed.has(true);
 }
-
-const byCharacterCode = (a: string, b: string): number => Number(a > b) - Number(a < b);
 
 function namedBy(at: Asking, c: Compare): Entity[] {
   const written = valuesOf(c).flatMap((v) => (v?.t === 'String' ? [v.v] : [])).sort(byCharacterCode);
@@ -123,8 +124,8 @@ function foundBy(at: Asking, conditions: QueryCondition[]): Found {
 
 function orderKey(at: Asking, entity: Entity, field: string): Value {
   if (!ORDERED_BY.has(field)) throw entityGap(at, `ordered by ${field}`);
-  if (field === 'developername' && entity.derived) throw entityGap(at, 'ordered by DeveloperName with a Share, History or ChangeEvent object');
   const fact = entityFact(at, entity, field);
+  if (field === 'namespaceprefix') return fact ?? string('');
   if (field !== 'internalsharingmodel' || fact?.t !== 'String') return fact;
   const place = MODELS_IN_ORDER.indexOf(fact.v);
   if (place < 0) throw entityGap(at, `ordered by InternalSharingModel with the model ${fact.v}`);
@@ -133,15 +134,24 @@ function orderKey(at: Asking, entity: Entity, field: string): Value {
 
 const sameKey = (a: Value, b: Value): boolean => (a === null || b === null ? a === b : compare(a, b) === 0);
 
-function inOrder(at: Asking, q: Query, conditions: QueryCondition[], { entities, named }: Found): Entity[] {
+function sortKeys(at: Asking, q: Query, fields: string[]): Query['orderBy'] {
+  const selected = new Set(['durableid', ...fields.map((field) => field.toLowerCase())]);
+  return q.orderBy.filter((o) => {
+    if (selected.has(fieldOf(o))) return true;
+    if (!ORDERED_BY.has(fieldOf(o))) throw entityGap(at, `ordered by ${fieldOf(o)}`);
+    return false;
+  });
+}
+
+function inOrder(at: Asking, orderBy: Query['orderBy'], conditions: QueryCondition[], { entities, named }: Found): Entity[] {
   if (entities.length < 2) return entities;
-  if (!q.orderBy.length) {
-    if (!named) throw entityGap(at, 'that finds several objects by something else than their names, with no ORDER BY');
+  if (!orderBy.length) {
+    if (!named) throw entityGap(at, 'that finds several objects by something else than their names, with no ORDER BY of a selected field');
     if (conditions.flatMap(comparesOf).some((c) => SHARING_MODELS.has(fieldOf(c)))) throw entityGap(at, 'that finds several objects with a filter on a sharing model and no ORDER BY');
     return entities;
   }
-  const keyed = entities.map((entity) => ({ entity, keys: q.orderBy.map((o) => orderKey(at, entity, fieldOf(o))) }));
-  const sorted = sortedBy(keyed, q.orderBy, ({ keys }, o) => keys[q.orderBy.indexOf(o)]!);
+  const keyed = entities.map((entity) => ({ entity, keys: orderBy.map((o) => orderKey(at, entity, fieldOf(o))) }));
+  const sorted = sortedBy(keyed, orderBy, ({ keys }, o) => keys[orderBy.indexOf(o)]!);
   if (sorted.some(({ keys }, i) => i > 0 && keys.every((key, k) => sameKey(key, sorted[i - 1]!.keys[k]!)))) throw entityGap(at, 'with an ORDER BY that leaves objects tied');
   return sorted.map(({ entity }) => entity);
 }
@@ -164,13 +174,17 @@ function refuseShape(at: Asking, q: Query, conditions: QueryCondition[], countin
   throw new ApexException('System.QueryException', ENTITY_QUERY_MORE);
 }
 
+export function refuseEntityAggregate(at: Asking, q: Query): void {
+  if (!q.select.some((s) => s.kind === 'aggregate') || q.select.some((s) => s.kind === 'aggregate' && s.fn === 'grouping')) throw entityGap(at, 'with GROUP BY and no aggregate function');
+}
+
 export function entityRows(at: Asking, d: SObjectDescribe, q: Query): StoredRecord[] {
   const conditions = conditionsOf(at, q.where);
   const counting = q.select.some((s) => s.kind === 'count');
   refuseShape(at, q, conditions, counting);
   const fields = selectedFields(at, q);
   const found = foundBy(at, conditions);
-  const entities = counting ? found.entities : inOrder(at, q, conditions, found).slice(0, q.limit);
+  const entities = counting ? found.entities : inOrder(at, sortKeys(at, q, fields), conditions, found).slice(0, q.limit);
   if (!counting && entities.length > MOST_ROWS_RECORDED) throw entityGap(at, `that returns more than ${MOST_ROWS_RECORDED} objects`);
   return entities.map((entity) => ({
     id: '',

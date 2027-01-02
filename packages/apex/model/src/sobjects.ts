@@ -313,7 +313,8 @@ export function checkedId(d: SObjectDescribe, value: Value): Value {
 
 export function readField(s: SObjectState, f: FieldDescribe): Value {
   const key = lowerName(f.name);
-  if (s.queried && !s.fields.has(key) && !s.queried.has(key)) {
+  const comesUnasked = key === 'durableid' && isEntityDefinition(s.describe);
+  if (s.queried && !s.queried.has(key) && (comesUnasked || !s.fields.has(key))) {
     throw new ApexException('System.SObjectException', `SObject row was retrieved via SOQL without querying the requested field: ${s.describe.name}.${f.name}`);
   }
   return getField(s, f);

@@ -16,6 +16,7 @@ export interface Query {
   mode?: 'system';
   userMode?: true;
   securityEnforced?: true;
+  forUpdate?: true;
 }
 
 export type QuerySelect =

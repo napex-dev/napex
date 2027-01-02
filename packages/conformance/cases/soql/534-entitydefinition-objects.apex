@@ -8,10 +8,13 @@ List<String> names = new List<String>{ 'Account', 'AccountContactRole', 'Account
     'Sb_Open__c', 'Sb_Open__Share', 'Sb_OpenRead__c', 'Sb_Private__c', 'Sb_Private__Share', 'Sb_Readonly__c', 'Sb_Child__c', 'Sb_Hist__c', 'Sb_Hist__History', 'Sb_Hier__c', 'Sb_List__c', 'Sb_Entity__mdt', 'Sb_Event__e', 'btcdev__QueueableJobSetting__mdt' };
 List<EntityDefinition> rows = [SELECT QualifiedApiName, DeveloperName, NamespacePrefix, MasterLabel, Label, PluralLabel, DurableId, KeyPrefix, InternalSharingModel, ExternalSharingModel, DeploymentStatus, IsCustomSetting, IsCustomizable, IsApexTriggerable, IsTriggerable, IsQueryable, IsSearchable, IsIdEnabled, IsFeedEnabled, IsEverCreatable, IsEverUpdatable, IsEverDeletable FROM EntityDefinition WHERE QualifiedApiName IN :names];
 System.debug(rows.size());
+List<String> lines = new List<String>();
 for (EntityDefinition e : rows) {
     String prefix = e.KeyPrefix != null && e.QualifiedApiName.contains('__') ? '..' + e.KeyPrefix.length() : e.KeyPrefix;
-    System.debug(e.QualifiedApiName + ' | ' + e.DeveloperName + ' | ' + e.NamespacePrefix + ' | ' + e.MasterLabel + ' | ' + e.Label + ' | ' + e.PluralLabel + ' | ' + mask(e.DurableId) + ' | ' + prefix + ' | ' + e.InternalSharingModel + ' | ' + e.ExternalSharingModel + ' | ' + e.DeploymentStatus + ' | ' + e.IsCustomSetting + e.IsCustomizable + e.IsApexTriggerable + e.IsTriggerable + e.IsQueryable + e.IsSearchable + e.IsIdEnabled + e.IsFeedEnabled + e.IsEverCreatable + e.IsEverUpdatable + e.IsEverDeletable);
+    lines.add(e.QualifiedApiName + ' | ' + e.DeveloperName + ' | ' + e.NamespacePrefix + ' | ' + e.MasterLabel + ' | ' + e.Label + ' | ' + e.PluralLabel + ' | ' + mask(e.DurableId) + ' | ' + prefix + ' | ' + e.InternalSharingModel + ' | ' + e.ExternalSharingModel + ' | ' + e.DeploymentStatus + ' | ' + e.IsCustomSetting + e.IsCustomizable + e.IsApexTriggerable + e.IsTriggerable + e.IsQueryable + e.IsSearchable + e.IsIdEnabled + e.IsFeedEnabled + e.IsEverCreatable + e.IsEverUpdatable + e.IsEverDeletable);
 }
+lines.sort();
+for (String line : lines) System.debug(line);
 Set<String> found = new Set<String>();
 for (EntityDefinition e : rows) found.add(e.QualifiedApiName);
 for (String n : names) if (!found.contains(n)) System.debug('missing ' + n);

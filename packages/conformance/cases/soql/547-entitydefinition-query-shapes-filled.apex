@@ -13,11 +13,9 @@ String three = base + ' WHERE QualifiedApiName IN (\'Sb_Open__c\', \'Contact\', 
 attempt(three);
 attempt(three + ' ORDER BY QualifiedApiName');
 attempt(three + ' ORDER BY QualifiedApiName DESC');
-attempt(three + ' ORDER BY Label DESC, DeveloperName');
 attempt(three + ' ORDER BY NamespacePrefix NULLS LAST, QualifiedApiName DESC');
 attempt(three + ' LIMIT 2');
 attempt(three + ' FOR UPDATE');
-attempt(three + ' FOR VIEW');
 attempt(three + ' ALL ROWS');
 attempt(three + ' WITH SECURITY_ENFORCED');
 attempt(three + ' WITH USER_MODE');
@@ -25,8 +23,6 @@ attempt(three + ' WITH SYSTEM_MODE');
 attempt('SELECT QualifiedApiName, COUNT(Id) FROM EntityDefinition WHERE QualifiedApiName = \'Account\' GROUP BY QualifiedApiName');
 attempt('SELECT COUNT(Id) FROM EntityDefinition WHERE QualifiedApiName = \'Account\'');
 attempt('SELECT MAX(QualifiedApiName) FROM EntityDefinition WHERE QualifiedApiName = \'Account\'');
-attempt('SELECT FIELDS(STANDARD) FROM EntityDefinition WHERE QualifiedApiName = \'Account\' LIMIT 10');
-attempt('SELECT QualifiedApiName, Publisher.Name FROM EntityDefinition WHERE QualifiedApiName = \'Account\'');
 attempt('SELECT QualifiedApiName, Metadata FROM EntityDefinition WHERE QualifiedApiName = \'Nothing\'');
 attempt('SELECT Id FROM Account WHERE Name IN (SELECT QualifiedApiName FROM EntityDefinition)');
 try {

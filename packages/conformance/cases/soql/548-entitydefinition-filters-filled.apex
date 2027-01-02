@@ -1,4 +1,4 @@
-// Conditions that name the objects of a query of EntityDefinition, written and bound: each one's rows, or its refusal.
+// Conditions that name the objects of a query of EntityDefinition, and that compare the fields Napex fills, written and bound: each one's rows, or its refusal.
 void attempt(String condition) {
     try {
         List<String> names = new List<String>();
@@ -31,7 +31,23 @@ for (String c : new List<String>{
     'Id = null AND QualifiedApiName = \'Account\'',
     'QualifiedApiName = \'AsyncResult__c\'',
     'QualifiedApiName = \'btcdev__AsyncResult__c\'',
-    'QualifiedApiName = \'Sb_Open__Share\''
+    'QualifiedApiName = \'Sb_Open__Share\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND InternalSharingModel = \'Private\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND InternalSharingModel = \'ReadWrite\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND InternalSharingModel IN (\'Private\')',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND InternalSharingModel LIKE \'Priv%\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND ExternalSharingModel = \'Private\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND DeploymentStatus = \'Deployed\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND Label LIKE \'acc%\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND Label IN (\'account\', \'task\')',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND DeveloperName = \'sb_open\'',
+    'QualifiedApiName IN (\'Account\', \'Task\', \'Sb_Private__c\', \'Sb_Open__c\') AND IsCustomSetting = false',
+    'QualifiedApiName = \'Task\' AND InternalSharingModel = \'Private\'',
+    'QualifiedApiName IN (\'Sb_Open__c\', \'Contact\', \'Account\') ORDER BY QualifiedApiName DESC',
+    'QualifiedApiName IN (\'Task\', \'Sb_Private__c\', \'Order\', \'OrderItem\', \'Order__c\', \'Account\') ORDER BY NamespacePrefix, QualifiedApiName',
+    'DurableId IN (\'Account\', \'Contact\')',
+    'DurableId IN (\'Contact\', \'Account\')',
+    'DurableId IN (\'Task\', \'Account\', \'Lead\')'
 }) attempt(c);
 String open = 'Sb_Open__c';
 Set<String> two = new Set<String>{ 'Contact', 'Account' };

@@ -1,4 +1,4 @@
-// The objects EntityDefinition has a row for, and what the row says of each (cases soql/516, 523, 533, 535). A fact no recording gives is a Gap.
+// The objects EntityDefinition has a row for, and what the row says of each (cases soql/543, 545, 551). A fact no recording gives is a Gap.
 
 import { NotImplementedError, boolean, string, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
@@ -41,23 +41,31 @@ function derivedOf(object: SObjectDescribe, derived: Derived, exists: boolean): 
   return undefined;
 }
 
+function objectNamed(at: Asking, name: string): SObjectDescribe | undefined {
+  const object = at.sobject(name);
+  if (object?.ownNamespace && isCustom(name)) throw entityGap(at, 'in a project with a namespace of its own');
+  return object?.name.toLowerCase() === name.toLowerCase() ? object : undefined;
+}
+
 export function entityNamed(at: Asking, name: string): Entity | undefined {
   const parts = DERIVED_NAME.exec(name);
   if (!parts) {
-    const object = at.sobject(name);
+    const object = objectNamed(at, name);
     return object && { name: object.name, object };
   }
-  const parent = at.sobject(`${parts[1]}__c`);
+  const parent = objectNamed(at, `${parts[1]}__c`);
   const derived = DERIVED.find((kind) => kind.toLowerCase() === parts[2]!.toLowerCase())!;
-  const entity = parent && derivedOf(parent, derived, false);
-  return parent && (entity ?? derivedOf(parent, derived, !!at.sobject(name)));
+  const entity = parent ? derivedOf(parent, derived, false) : undefined;
+  if (entity || !parent) return entity;
+  return at.sobject(name) ? derivedOf(parent, derived, true) : undefined;
 }
 
 export function entityWithId(at: Asking, id: string): Entity | undefined {
   if (/^01I\w{15}$/i.test(id)) throw entityGap(at, 'by a DurableId of 18 characters');
   const [own, derived] = id.split('.');
   const name = /^01I\w{12}$/i.test(own!) ? entityName(at.run, own!) : undefined;
-  return name && entityNamed(at, derived ? `${name.slice(0, -'__c'.length)}__${derived}` : name);
+  if (!name || (derived && !/__c$/i.test(name))) return undefined;
+  return entityNamed(at, derived ? `${name.slice(0, -'__c'.length)}__${derived}` : name);
 }
 
 export function allEntities(at: Asking): Entity[] {
@@ -66,9 +74,8 @@ export function allEntities(at: Asking): Entity[] {
   return [...new Map([...names, ...made].map((name) => [name.toLowerCase(), name])).values()].flatMap((name) => entityNamed(at, name) ?? []);
 }
 
-function nameParts(at: Asking, { name, object, derived }: Entity): { developerName: string; namespace: string | null } {
+function nameParts(at: Asking, { name, derived }: Entity): { developerName: string; namespace: string | null } {
   if (!isCustom(name)) return { developerName: name, namespace: null };
-  if (object.ownNamespace) throw entityGap(at, 'in a project with a namespace of its own');
   const parts = name.split('__');
   const namespace = parts.length > 2 ? parts[0]! : null;
   if (derived) return { developerName: name, namespace };
@@ -76,10 +83,15 @@ function nameParts(at: Asking, { name, object, derived }: Entity): { developerNa
   return { developerName: parts.at(-2)!, namespace };
 }
 
-function developerNameOf(at: Asking, entity: Entity): string {
+function developerNamesOf(at: Asking, entity: Entity): string[] {
   const { developerName, namespace } = nameParts(at, entity);
-  if (entity.derived && namespace) throw entityGap(at, `.DeveloperName of ${entity.name}, which a package's object brings`);
-  return developerName;
+  return entity.derived && namespace ? [developerName, developerName.slice(`${namespace}__`.length)] : [developerName];
+}
+
+function developerNameOf(at: Asking, entity: Entity): string {
+  const [developerName, other] = developerNamesOf(at, entity);
+  if (other) throw entityGap(at, `for the DeveloperName of ${entity.name}, made for an object of a package`);
+  return developerName!;
 }
 
 function labelOf(at: Asking, { name, object, derived }: Entity, plural = false): string {
@@ -101,10 +113,14 @@ function modelsOf(at: Asking, { name, object }: Entity): readonly [internal: str
   return [object.sharingModel ?? standard[0], object.externalSharingModel ?? standard[1]];
 }
 
+const PREFIXES_THE_SCHEMA_LACKS = new Map([['ActivityHistory', null], ['Name', null], ['AccountChangeEvent', '1CE'], ['AccountHistory', '017']]);
+
 function keyPrefixOf(at: Asking, { name, object, derived }: Entity): string | null {
-  const described = derived ? at.sobject(name) : object;
-  if (!described?.keyPrefix && isCustom(name)) throw entityGap(at, `for the KeyPrefix of ${name}`);
-  return described?.keyPrefix ?? null;
+  const prefix = derived ? at.sobject(name)?.keyPrefix : object.keyPrefix;
+  if (prefix) return prefix;
+  const recorded = PREFIXES_THE_SCHEMA_LACKS.get(name);
+  if (recorded === undefined) throw entityGap(at, `for the KeyPrefix of ${name}, which the schema lacks`);
+  return recorded;
 }
 
 function deploymentStatusOf(at: Asking, { name, object, derived }: Entity): string | null {
@@ -113,7 +129,11 @@ function deploymentStatusOf(at: Asking, { name, object, derived }: Entity): stri
   return 'Deployed';
 }
 
-const durableIdOf = ({ name, object, derived }: Entity): string => (derived ? `${entityId(object.name)}.${derived}` : entityId(name));
+function durableIdOf(at: Asking, entity: Entity): string {
+  nameParts(at, entity);
+  const id = entityId(entity.object.name);
+  return entity.derived ? `${id}.${entity.derived}` : id;
+}
 
 const text = (v: string | null): Value => (v === null ? null : string(v));
 
@@ -125,7 +145,7 @@ const FACTS: Record<string, (at: Asking, entity: Entity) => Value> = {
   label: (at, entity) => string(labelOf(at, entity)),
   masterlabel: (at, entity) => string(labelOf(at, entity)),
   plurallabel: (at, entity) => string(labelOf(at, entity, true)),
-  durableid: (_, entity) => string(durableIdOf(entity)),
+  durableid: (at, entity) => string(durableIdOf(at, entity)),
   keyprefix: (at, entity) => text(keyPrefixOf(at, entity)),
   internalsharingmodel: (at, entity) => string(modelsOf(at, entity)[0]),
   externalsharingmodel: (at, entity) => string(modelsOf(at, entity)[1]),
@@ -138,3 +158,6 @@ export function entityFact(at: Asking, entity: Entity, field: string): Value {
   if (!fact) throw entityGap(at, `for the field ${field}`);
   return fact(at, entity);
 }
+
+export const possibleFacts = (at: Asking, entity: Entity, field: string): Value[] =>
+  field.toLowerCase() === 'developername' ? developerNamesOf(at, entity).map(string) : [entityFact(at, entity, field)];

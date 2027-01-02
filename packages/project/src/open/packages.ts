@@ -18,6 +18,10 @@ export function readSignatures(file: string, base: string): PackageSignatures {
   return read as PackageSignatures;
 }
 
+const namesUnder = (prefix: string, classes: PackageSignatures['classes']): string[] => classes.flatMap((c) => [`${prefix}.${c.name}`.toLowerCase(), ...namesUnder(`${prefix}.${c.name}`, c.inner)]);
+
+export const signedClasses = ({ namespace, classes }: PackageSignatures): ReadonlySet<string> => new Set(namesUnder(namespace, classes));
+
 export function packageFlags(files: string[], fakes?: string): ManagedPackage[] {
   if (fakes && !statSync(expand(fakes, process.cwd()), { throwIfNoEntry: false })?.isDirectory()) throw new FlagError(`no such folder: ${fakes}`);
   return files.map((file) => {

@@ -1,0 +1,3210 @@
+{
+  "namespace": "btcdev",
+  "classes": [
+    {
+      "name": "Async",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "queueable",
+          "static": true,
+          "params": [
+            {
+              "name": "job",
+              "type": "btcdev.QueueableJob"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "queueable",
+          "static": true,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "chunk",
+          "static": true,
+          "params": [
+            {
+              "name": "job",
+              "type": "btcdev.ChunkJob"
+            },
+            {
+              "name": "source",
+              "type": "btcdev.ChunkSource"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "batchable",
+          "static": true,
+          "params": [
+            {
+              "name": "job",
+              "type": "Object"
+            }
+          ],
+          "returns": "btcdev.BatchableBuilder"
+        },
+        {
+          "name": "schedulable",
+          "static": true,
+          "params": [
+            {
+              "name": "scheduleJob",
+              "type": "Schedulable"
+            }
+          ],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "after",
+          "static": true,
+          "params": [
+            {
+              "name": "customJobId",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.Async.Dependency"
+        },
+        {
+          "name": "after",
+          "static": true,
+          "params": [
+            {
+              "name": "dependency",
+              "type": "btcdev.Async.Result"
+            }
+          ],
+          "returns": "btcdev.Async.Dependency"
+        },
+        {
+          "name": "afterPrevious",
+          "static": true,
+          "params": [],
+          "returns": "btcdev.Async.Dependency"
+        },
+        {
+          "name": "getQueueableJobContext",
+          "static": true,
+          "params": [],
+          "returns": "btcdev.Async.QueueableJobContext"
+        },
+        {
+          "name": "getQueueableChainSchedulableId",
+          "static": true,
+          "params": [],
+          "returns": "Id"
+        },
+        {
+          "name": "getCurrentQueueableChainState",
+          "static": true,
+          "params": [],
+          "returns": "btcdev.Async.QueueableChainState"
+        },
+        {
+          "name": "stopChain",
+          "static": true,
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "skipJob",
+          "static": true,
+          "params": [
+            {
+              "name": "customJobId",
+              "type": "String"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkRecord",
+          "static": true,
+          "params": [
+            {
+              "name": "record",
+              "type": "SObject"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkRecord",
+          "static": true,
+          "params": [
+            {
+              "name": "recordId",
+              "type": "Id"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkRecords",
+          "static": true,
+          "params": [
+            {
+              "name": "records",
+              "type": "List"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkRecords",
+          "static": true,
+          "params": [
+            {
+              "name": "recordIds",
+              "type": "List"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkRecords",
+          "static": true,
+          "params": [
+            {
+              "name": "recordIds",
+              "type": "Set"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkExternalRecord",
+          "static": true,
+          "params": [
+            {
+              "name": "source",
+              "type": "String"
+            },
+            {
+              "name": "objectName",
+              "type": "String"
+            },
+            {
+              "name": "key",
+              "type": "String"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "linkExternalRecords",
+          "static": true,
+          "params": [
+            {
+              "name": "links",
+              "type": "List"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "requeue",
+          "static": true,
+          "params": [
+            {
+              "name": "resultId",
+              "type": "Id"
+            }
+          ],
+          "returns": "btcdev.Async.RequeueSummary"
+        },
+        {
+          "name": "requeue",
+          "static": true,
+          "params": [
+            {
+              "name": "resultIds",
+              "type": "Set"
+            }
+          ],
+          "returns": "btcdev.Async.RequeueSummary"
+        },
+        {
+          "name": "requeueBatchFailures",
+          "static": true,
+          "params": [
+            {
+              "name": "batch",
+              "type": "Object"
+            },
+            {
+              "name": "batchJobId",
+              "type": "Id"
+            },
+            {
+              "name": "fieldsToReload",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.Async.RequeueSummary"
+        },
+        {
+          "name": "requeueBatchFailures",
+          "static": true,
+          "params": [
+            {
+              "name": "batch",
+              "type": "Object"
+            },
+            {
+              "name": "batchJobId",
+              "type": "Id"
+            },
+            {
+              "name": "fieldsToReload",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.Async.RequeueSummary"
+        },
+        {
+          "name": "requeueBatchFailures",
+          "static": true,
+          "params": [
+            {
+              "name": "batch",
+              "type": "Object"
+            },
+            {
+              "name": "batchJobId",
+              "type": "Id"
+            },
+            {
+              "name": "loader",
+              "type": "btcdev.Async.BatchRecordLoader"
+            }
+          ],
+          "returns": "btcdev.Async.RequeueSummary"
+        }
+      ],
+      "properties": [],
+      "inner": [
+        {
+          "name": "OnJobEnqueued",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "onJobEnqueued",
+              "static": false,
+              "params": [
+                {
+                  "name": "ctx",
+                  "type": "btcdev.Async.JobContext"
+                }
+              ],
+              "returns": "void"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "OnJobSucceeded",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "onJobSucceeded",
+              "static": false,
+              "params": [
+                {
+                  "name": "ctx",
+                  "type": "btcdev.Async.JobContext"
+                }
+              ],
+              "returns": "void"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "OnJobFailed",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "onJobFailed",
+              "static": false,
+              "params": [
+                {
+                  "name": "ctx",
+                  "type": "btcdev.Async.FailureContext"
+                }
+              ],
+              "returns": "void"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "OnRetryEnqueued",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "onRetryEnqueued",
+              "static": false,
+              "params": [
+                {
+                  "name": "ctx",
+                  "type": "btcdev.Async.FailureContext"
+                }
+              ],
+              "returns": "void"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "JobSerializer",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "serialize",
+              "static": false,
+              "params": [
+                {
+                  "name": "job",
+                  "type": "btcdev.QueueableJob"
+                }
+              ],
+              "returns": "String"
+            },
+            {
+              "name": "deserialize",
+              "static": false,
+              "params": [
+                {
+                  "name": "className",
+                  "type": "String"
+                },
+                {
+                  "name": "payload",
+                  "type": "String"
+                }
+              ],
+              "returns": "btcdev.QueueableJob"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "BatchRecordLoader",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "load",
+              "static": false,
+              "params": [
+                {
+                  "name": "failedRecordIds",
+                  "type": "Set"
+                }
+              ],
+              "returns": "List"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "Retryable",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "resetBeforeRetry",
+              "static": false,
+              "params": [
+                {
+                  "name": "attempt",
+                  "type": "Integer"
+                }
+              ],
+              "returns": "void"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "ChunkResettable",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "resetBeforeNextChunk",
+              "static": false,
+              "params": [
+                {
+                  "name": "pageNumber",
+                  "type": "Integer"
+                }
+              ],
+              "returns": "void"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "QueueableJobContext",
+          "constructors": [],
+          "methods": [],
+          "properties": [
+            {
+              "name": "currentJob",
+              "type": "btcdev.QueueableJob",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "Result",
+          "constructors": [
+            {
+              "params": [
+                {
+                  "name": "salesforceJobId",
+                  "type": "Id"
+                }
+              ]
+            },
+            {
+              "params": [
+                {
+                  "name": "job",
+                  "type": "btcdev.QueueableJob"
+                }
+              ]
+            }
+          ],
+          "methods": [
+            {
+              "name": "setAsyncType",
+              "static": false,
+              "params": [
+                {
+                  "name": "asyncType",
+                  "type": "btcdev.Async.AsyncType"
+                }
+              ],
+              "returns": "btcdev.Async.Result"
+            },
+            {
+              "name": "setQueueableChainState",
+              "static": false,
+              "params": [
+                {
+                  "name": "queueableChainState",
+                  "type": "btcdev.Async.QueueableChainState"
+                }
+              ],
+              "returns": "btcdev.Async.Result"
+            },
+            {
+              "name": "setCurrentQueueableChainState",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.Result"
+            }
+          ],
+          "properties": [
+            {
+              "name": "salesforceJobId",
+              "type": "Id",
+              "static": false
+            },
+            {
+              "name": "asyncType",
+              "type": "btcdev.Async.AsyncType",
+              "static": false
+            },
+            {
+              "name": "customJobId",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "queueableChainState",
+              "type": "btcdev.Async.QueueableChainState",
+              "static": false
+            },
+            {
+              "name": "job",
+              "type": "btcdev.QueueableJob",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "QueueableChainState",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "setCurrentQueueableChainState",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.QueueableChainState"
+            },
+            {
+              "name": "setJobs",
+              "static": false,
+              "params": [
+                {
+                  "name": "jobs",
+                  "type": "List"
+                }
+              ],
+              "returns": "btcdev.Async.QueueableChainState"
+            },
+            {
+              "name": "setNextSalesforceJobIdFromFirstJob",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.QueueableChainState"
+            },
+            {
+              "name": "setNextSalesforceJobId",
+              "static": false,
+              "params": [
+                {
+                  "name": "jobId",
+                  "type": "Id"
+                }
+              ],
+              "returns": "btcdev.Async.QueueableChainState"
+            },
+            {
+              "name": "setNextCustomJobIdFromFirstJob",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.QueueableChainState"
+            }
+          ],
+          "properties": [
+            {
+              "name": "jobs",
+              "type": "List",
+              "static": false
+            },
+            {
+              "name": "nextSalesforceJobId",
+              "type": "Id",
+              "static": false
+            },
+            {
+              "name": "nextCustomJobId",
+              "type": "String",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "RequeueSummary",
+          "constructors": [],
+          "methods": [],
+          "properties": [
+            {
+              "name": "requeued",
+              "type": "List",
+              "static": false
+            },
+            {
+              "name": "skipReasonByResultId",
+              "type": "Map",
+              "static": false
+            },
+            {
+              "name": "droppedDependencyByResultId",
+              "type": "Map",
+              "static": false
+            },
+            {
+              "name": "enqueueResult",
+              "type": "btcdev.Async.Result",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "AsyncType",
+          "constructors": [],
+          "methods": [],
+          "properties": [
+            {
+              "name": "QUEUEABLE",
+              "type": "btcdev.Async.AsyncType",
+              "static": true
+            },
+            {
+              "name": "BATCHABLE",
+              "type": "btcdev.Async.AsyncType",
+              "static": true
+            },
+            {
+              "name": "SCHEDULABLE",
+              "type": "btcdev.Async.AsyncType",
+              "static": true
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "Outcome",
+          "constructors": [],
+          "methods": [],
+          "properties": [
+            {
+              "name": "SUCCESS",
+              "type": "btcdev.Async.Outcome",
+              "static": true
+            },
+            {
+              "name": "FAILURE",
+              "type": "btcdev.Async.Outcome",
+              "static": true
+            },
+            {
+              "name": "COMPLETED",
+              "type": "btcdev.Async.Outcome",
+              "static": true
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "RetryOutcome",
+          "constructors": [],
+          "methods": [],
+          "properties": [
+            {
+              "name": "NOT_CONFIGURED",
+              "type": "btcdev.Async.RetryOutcome",
+              "static": true
+            },
+            {
+              "name": "NOT_RETRYABLE",
+              "type": "btcdev.Async.RetryOutcome",
+              "static": true
+            },
+            {
+              "name": "EXHAUSTED",
+              "type": "btcdev.Async.RetryOutcome",
+              "static": true
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "JobContext",
+          "constructors": [
+            {
+              "params": [
+                {
+                  "name": "job",
+                  "type": "btcdev.QueueableJob"
+                }
+              ]
+            }
+          ],
+          "methods": [],
+          "properties": [
+            {
+              "name": "customJobId",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "className",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "salesforceJobId",
+              "type": "Id",
+              "static": false
+            },
+            {
+              "name": "chainId",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "priority",
+              "type": "Integer",
+              "static": false
+            },
+            {
+              "name": "retryAttempt",
+              "type": "Integer",
+              "static": false
+            },
+            {
+              "name": "info",
+              "type": "Map",
+              "static": false
+            },
+            {
+              "name": "jobName",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "chainName",
+              "type": "String",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "FailureContext",
+          "constructors": [
+            {
+              "params": [
+                {
+                  "name": "job",
+                  "type": "btcdev.QueueableJob"
+                }
+              ]
+            }
+          ],
+          "methods": [],
+          "properties": [
+            {
+              "name": "retryOutcome",
+              "type": "btcdev.Async.RetryOutcome",
+              "static": false
+            },
+            {
+              "name": "failure",
+              "type": "FailureInfo",
+              "static": false
+            },
+            {
+              "name": "customJobId",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "className",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "retryAttempt",
+              "type": "Integer",
+              "static": false
+            },
+            {
+              "name": "maxRetries",
+              "type": "Integer",
+              "static": false
+            },
+            {
+              "name": "retryHistory",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "nextAttemptDelayMinutes",
+              "type": "Integer",
+              "static": false
+            },
+            {
+              "name": "info",
+              "type": "Map",
+              "static": false
+            },
+            {
+              "name": "asyncType",
+              "type": "btcdev.Async.AsyncType",
+              "static": false
+            },
+            {
+              "name": "salesforceJobId",
+              "type": "Id",
+              "static": false
+            },
+            {
+              "name": "batchPhase",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "batchScope",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "batchScopeTruncated",
+              "type": "Boolean",
+              "static": false
+            },
+            {
+              "name": "jobName",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "chainName",
+              "type": "String",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "Dependency",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "onCustomJobId",
+              "static": false,
+              "params": [
+                {
+                  "name": "customJobId",
+                  "type": "String"
+                }
+              ],
+              "returns": "btcdev.Async.Dependency"
+            },
+            {
+              "name": "onPrevious",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.Dependency"
+            },
+            {
+              "name": "succeeded",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.Dependency"
+            },
+            {
+              "name": "failed",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.Dependency"
+            },
+            {
+              "name": "finished",
+              "static": false,
+              "params": [],
+              "returns": "btcdev.Async.Dependency"
+            }
+          ],
+          "properties": [
+            {
+              "name": "previous",
+              "type": "Boolean",
+              "static": false
+            },
+            {
+              "name": "resolvedTargetCustomJobId",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "requiredOutcome",
+              "type": "btcdev.Async.Outcome",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "RecordLink",
+          "constructors": [
+            {
+              "params": [
+                {
+                  "name": "source",
+                  "type": "String"
+                },
+                {
+                  "name": "objectName",
+                  "type": "String"
+                },
+                {
+                  "name": "key",
+                  "type": "String"
+                }
+              ]
+            }
+          ],
+          "methods": [],
+          "properties": [
+            {
+              "name": "source",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "objectName",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "key",
+              "type": "String",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "IllegalArgumentException",
+          "constructors": [],
+          "methods": [],
+          "properties": [],
+          "inner": [],
+          "superclass": "Exception"
+        }
+      ]
+    },
+    {
+      "name": "AsyncMock",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "jobSettings",
+          "static": true,
+          "params": [
+            {
+              "name": "settings",
+              "type": "List"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "whenFinalizer",
+          "static": true,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.AsyncMock.FinalizerMockSetup"
+        },
+        {
+          "name": "whenFinalizerDefault",
+          "static": true,
+          "params": [],
+          "returns": "btcdev.AsyncMock.FinalizerMockSetup"
+        },
+        {
+          "name": "whenQueueable",
+          "static": true,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.AsyncMock.QueueableMockSetup"
+        },
+        {
+          "name": "whenQueueableDefault",
+          "static": true,
+          "params": [],
+          "returns": "btcdev.AsyncMock.QueueableMockSetup"
+        },
+        {
+          "name": "getFinalizerContext",
+          "static": true,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "FinalizerContext"
+        },
+        {
+          "name": "getQueueableContext",
+          "static": true,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "QueueableContext"
+        },
+        {
+          "name": "hasQueueableMock",
+          "static": true,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "Boolean"
+        },
+        {
+          "name": "hasFinalizerMock",
+          "static": true,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "Boolean"
+        },
+        {
+          "name": "reset",
+          "static": true,
+          "params": [],
+          "returns": "void"
+        }
+      ],
+      "properties": [],
+      "inner": [
+        {
+          "name": "FinalizerMockSetup",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "thenReturn",
+              "static": false,
+              "params": [
+                {
+                  "name": "ctx",
+                  "type": "FinalizerContext"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.FinalizerMockSetup"
+            },
+            {
+              "name": "thenReturn",
+              "static": false,
+              "params": [
+                {
+                  "name": "result",
+                  "type": "ParentJobResult"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.FinalizerMockSetup"
+            },
+            {
+              "name": "thenThrow",
+              "static": false,
+              "params": [
+                {
+                  "name": "ex",
+                  "type": "Exception"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.FinalizerMockSetup"
+            },
+            {
+              "name": "getNext",
+              "static": false,
+              "params": [],
+              "returns": "FinalizerContext"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "QueueableMockSetup",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "thenReturn",
+              "static": false,
+              "params": [
+                {
+                  "name": "ctx",
+                  "type": "QueueableContext"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.QueueableMockSetup"
+            },
+            {
+              "name": "thenReturn",
+              "static": false,
+              "params": [
+                {
+                  "name": "jobId",
+                  "type": "Id"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.QueueableMockSetup"
+            },
+            {
+              "name": "thenThrow",
+              "static": false,
+              "params": [
+                {
+                  "name": "ex",
+                  "type": "Exception"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.QueueableMockSetup"
+            },
+            {
+              "name": "getNext",
+              "static": false,
+              "params": [],
+              "returns": "QueueableContext"
+            }
+          ],
+          "properties": [],
+          "inner": []
+        },
+        {
+          "name": "MockFinalizerContext",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "setResult",
+              "static": false,
+              "params": [
+                {
+                  "name": "result",
+                  "type": "ParentJobResult"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.MockFinalizerContext"
+            },
+            {
+              "name": "setException",
+              "static": false,
+              "params": [
+                {
+                  "name": "ex",
+                  "type": "Exception"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.MockFinalizerContext"
+            },
+            {
+              "name": "setJobId",
+              "static": false,
+              "params": [
+                {
+                  "name": "jobId",
+                  "type": "Id"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.MockFinalizerContext"
+            },
+            {
+              "name": "getResult",
+              "static": false,
+              "params": [],
+              "returns": "ParentJobResult"
+            },
+            {
+              "name": "getException",
+              "static": false,
+              "params": [],
+              "returns": "Exception"
+            },
+            {
+              "name": "getAsyncApexJobId",
+              "static": false,
+              "params": [],
+              "returns": "Id"
+            },
+            {
+              "name": "getRequestId",
+              "static": false,
+              "params": [],
+              "returns": "String"
+            }
+          ],
+          "properties": [],
+          "inner": [],
+          "interfaces": [
+            "System.FinalizerContext"
+          ]
+        },
+        {
+          "name": "MockQueueableContext",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "setJobId",
+              "static": false,
+              "params": [
+                {
+                  "name": "jobId",
+                  "type": "Id"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.MockQueueableContext"
+            },
+            {
+              "name": "setException",
+              "static": false,
+              "params": [
+                {
+                  "name": "ex",
+                  "type": "Exception"
+                }
+              ],
+              "returns": "btcdev.AsyncMock.MockQueueableContext"
+            },
+            {
+              "name": "getJobId",
+              "static": false,
+              "params": [],
+              "returns": "Id"
+            },
+            {
+              "name": "getException",
+              "static": false,
+              "params": [],
+              "returns": "Exception"
+            }
+          ],
+          "properties": [],
+          "inner": [],
+          "interfaces": [
+            "System.QueueableContext"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AsyncResultCleanupBatch",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "failedOlderThanDays",
+          "static": false,
+          "params": [
+            {
+              "name": "days",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.AsyncResultCleanupBatch"
+        },
+        {
+          "name": "othersOlderThanDays",
+          "static": false,
+          "params": [
+            {
+              "name": "days",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.AsyncResultCleanupBatch"
+        },
+        {
+          "name": "start",
+          "static": false,
+          "params": [
+            {
+              "name": "ctx",
+              "type": "BatchableContext"
+            }
+          ],
+          "returns": "Database.QueryLocator"
+        },
+        {
+          "name": "execute",
+          "static": false,
+          "params": [
+            {
+              "name": "ctx",
+              "type": "BatchableContext"
+            },
+            {
+              "name": "scope",
+              "type": "List"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "finish",
+          "static": false,
+          "params": [
+            {
+              "name": "ctx",
+              "type": "BatchableContext"
+            }
+          ],
+          "returns": "void"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ERROR_MESSAGE_NO_RETENTION_CONFIGURED",
+          "type": "String",
+          "static": true
+        },
+        {
+          "name": "ERROR_MESSAGE_INVALID_RETENTION_DAYS",
+          "type": "String",
+          "static": true
+        },
+        {
+          "name": "failedRetentionDays",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "othersRetentionDays",
+          "type": "Integer",
+          "static": false
+        }
+      ],
+      "inner": [],
+      "interfaces": [
+        "Database.Batchable"
+      ]
+    },
+    {
+      "name": "Backoff",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "fixed",
+          "static": true,
+          "params": [
+            {
+              "name": "minutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        },
+        {
+          "name": "exponential",
+          "static": true,
+          "params": [
+            {
+              "name": "baseMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        },
+        {
+          "name": "exponentialWithJitter",
+          "static": true,
+          "params": [
+            {
+              "name": "baseMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        },
+        {
+          "name": "fromName",
+          "static": true,
+          "params": [
+            {
+              "name": "strategy",
+              "type": "String"
+            },
+            {
+              "name": "baseMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        },
+        {
+          "name": "delayMinutes",
+          "static": false,
+          "params": [
+            {
+              "name": "attempt",
+              "type": "Integer"
+            }
+          ],
+          "returns": "Integer"
+        }
+      ],
+      "properties": [
+        {
+          "name": "MAX_DELAY_MINUTES",
+          "type": "Integer",
+          "static": true
+        },
+        {
+          "name": "KNOWN_STRATEGIES",
+          "type": "String",
+          "static": true
+        }
+      ],
+      "inner": [
+        {
+          "name": "Strategy",
+          "constructors": [],
+          "methods": [],
+          "properties": [
+            {
+              "name": "FIXED",
+              "type": "btcdev.Backoff.Strategy",
+              "static": true
+            },
+            {
+              "name": "EXPONENTIAL",
+              "type": "btcdev.Backoff.Strategy",
+              "static": true
+            },
+            {
+              "name": "EXPONENTIAL_JITTER",
+              "type": "btcdev.Backoff.Strategy",
+              "static": true
+            }
+          ],
+          "inner": []
+        }
+      ]
+    },
+    {
+      "name": "BackoffFactory",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "fixed",
+          "static": false,
+          "params": [
+            {
+              "name": "minutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        },
+        {
+          "name": "exponential",
+          "static": false,
+          "params": [
+            {
+              "name": "baseMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        },
+        {
+          "name": "exponentialWithJitter",
+          "static": false,
+          "params": [
+            {
+              "name": "baseMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.Backoff"
+        }
+      ],
+      "properties": [],
+      "inner": []
+    },
+    {
+      "name": "BatchableBuilder",
+      "constructors": [
+        {
+          "params": [
+            {
+              "name": "job",
+              "type": "Object"
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "scopeSize",
+          "static": false,
+          "params": [
+            {
+              "name": "scopeSize",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.BatchableBuilder"
+        },
+        {
+          "name": "minutesFromNow",
+          "static": false,
+          "params": [
+            {
+              "name": "minutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.BatchableBuilder"
+        },
+        {
+          "name": "asSchedulable",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "execute",
+          "static": false,
+          "params": [],
+          "returns": "Result"
+        }
+      ],
+      "properties": [
+        {
+          "name": "job",
+          "type": "Batchable",
+          "static": false
+        },
+        {
+          "name": "scopeSize",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "minutesFromNow",
+          "type": "Integer",
+          "static": false
+        }
+      ],
+      "inner": []
+    },
+    {
+      "name": "ChunkBuilder",
+      "constructors": [
+        {
+          "params": [
+            {
+              "name": "job",
+              "type": "btcdev.ChunkJob"
+            },
+            {
+              "name": "source",
+              "type": "btcdev.ChunkSource"
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "chunkSize",
+          "static": false,
+          "params": [
+            {
+              "name": "chunkSize",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "stopRemainingChunksOnFailure",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "dependsOn",
+          "static": false,
+          "params": [
+            {
+              "name": "dependency",
+              "type": "Dependency"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "priority",
+          "static": false,
+          "params": [
+            {
+              "name": "priority",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "name",
+          "static": false,
+          "params": [
+            {
+              "name": "jobName",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "chainName",
+          "static": false,
+          "params": [
+            {
+              "name": "chainName",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkRecord",
+          "static": false,
+          "params": [
+            {
+              "name": "record",
+              "type": "SObject"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkRecord",
+          "static": false,
+          "params": [
+            {
+              "name": "recordId",
+              "type": "Id"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "records",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "recordIds",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "recordIds",
+              "type": "Set"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkExternalRecord",
+          "static": false,
+          "params": [
+            {
+              "name": "source",
+              "type": "String"
+            },
+            {
+              "name": "objectName",
+              "type": "String"
+            },
+            {
+              "name": "key",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "linkExternalRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "links",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "nextInChain",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "delay",
+          "static": false,
+          "params": [
+            {
+              "name": "delay",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "delayBetweenChunks",
+          "static": false,
+          "params": [
+            {
+              "name": "minutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "keepChunkPages",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "retry",
+          "static": false,
+          "params": [
+            {
+              "name": "maxRetries",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "restoreStateOnRetry",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "restoreStateOnNextChunk",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "backoff",
+          "static": false,
+          "params": [
+            {
+              "name": "backoff",
+              "type": "btcdev.Backoff"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "retryOn",
+          "static": false,
+          "params": [
+            {
+              "name": "exceptionType",
+              "type": "Type"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "retryOn",
+          "static": false,
+          "params": [
+            {
+              "name": "exceptionTypes",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "info",
+          "static": false,
+          "params": [
+            {
+              "name": "key",
+              "type": "String"
+            },
+            {
+              "name": "value",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "info",
+          "static": false,
+          "params": [
+            {
+              "name": "info",
+              "type": "Map"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "mockId",
+          "static": false,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "chain",
+          "static": false,
+          "params": [
+            {
+              "name": "nextJob",
+              "type": "btcdev.QueueableJob"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "chunk",
+          "static": false,
+          "params": [
+            {
+              "name": "nextChunkJob",
+              "type": "btcdev.ChunkJob"
+            },
+            {
+              "name": "nextSource",
+              "type": "btcdev.ChunkSource"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "chain",
+          "static": false,
+          "params": [],
+          "returns": "Result"
+        },
+        {
+          "name": "enqueue",
+          "static": false,
+          "params": [],
+          "returns": "Result"
+        }
+      ],
+      "properties": [],
+      "inner": []
+    },
+    {
+      "name": "ChunkJob",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "work",
+          "static": false,
+          "params": [
+            {
+              "name": "chunk",
+              "type": "List"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "work",
+          "static": false,
+          "params": [],
+          "returns": "void"
+        }
+      ],
+      "properties": [],
+      "inner": [],
+      "superclass": "btcdev.QueueableJob"
+    },
+    {
+      "name": "ChunkSource",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "getNumRecords",
+          "static": false,
+          "params": [],
+          "returns": "Integer"
+        },
+        {
+          "name": "fetch",
+          "static": false,
+          "params": [
+            {
+              "name": "position",
+              "type": "Integer"
+            },
+            {
+              "name": "count",
+              "type": "Integer"
+            }
+          ],
+          "returns": "List"
+        },
+        {
+          "name": "maxChunkSize",
+          "static": false,
+          "params": [],
+          "returns": "Integer"
+        },
+        {
+          "name": "of",
+          "static": true,
+          "params": [
+            {
+              "name": "records",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        },
+        {
+          "name": "ofIds",
+          "static": true,
+          "params": [
+            {
+              "name": "ids",
+              "type": "Set"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        },
+        {
+          "name": "cursor",
+          "static": true,
+          "params": [
+            {
+              "name": "cursor",
+              "type": "Cursor"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        },
+        {
+          "name": "query",
+          "static": true,
+          "params": [
+            {
+              "name": "soql",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        },
+        {
+          "name": "query",
+          "static": true,
+          "params": [
+            {
+              "name": "soql",
+              "type": "String"
+            },
+            {
+              "name": "accessLevel",
+              "type": "AccessLevel"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        },
+        {
+          "name": "query",
+          "static": true,
+          "params": [
+            {
+              "name": "soql",
+              "type": "String"
+            },
+            {
+              "name": "binds",
+              "type": "Map"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        },
+        {
+          "name": "query",
+          "static": true,
+          "params": [
+            {
+              "name": "soql",
+              "type": "String"
+            },
+            {
+              "name": "binds",
+              "type": "Map"
+            },
+            {
+              "name": "accessLevel",
+              "type": "AccessLevel"
+            }
+          ],
+          "returns": "btcdev.ChunkSource"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ERROR_MESSAGE_NULL_CURSOR",
+          "type": "String",
+          "static": true
+        },
+        {
+          "name": "ERROR_MESSAGE_BLANK_QUERY",
+          "type": "String",
+          "static": true
+        }
+      ],
+      "inner": []
+    },
+    {
+      "name": "CronBuilder",
+      "constructors": [
+        {
+          "params": []
+        },
+        {
+          "params": [
+            {
+              "name": "cronExpression",
+              "type": "String"
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "second",
+          "static": false,
+          "params": [
+            {
+              "name": "second",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "minute",
+          "static": false,
+          "params": [
+            {
+              "name": "minute",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "hour",
+          "static": false,
+          "params": [
+            {
+              "name": "hour",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "dayOfMonth",
+          "static": false,
+          "params": [
+            {
+              "name": "dayOfMonth",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "month",
+          "static": false,
+          "params": [
+            {
+              "name": "month",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "dayOfWeek",
+          "static": false,
+          "params": [
+            {
+              "name": "dayOfWeek",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "optionalYear",
+          "static": false,
+          "params": [
+            {
+              "name": "optionalYear",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "buildForEveryXMinutes",
+          "static": false,
+          "params": [
+            {
+              "name": "everyXMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "List"
+        },
+        {
+          "name": "everyHour",
+          "static": false,
+          "params": [
+            {
+              "name": "minute",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "everyXHours",
+          "static": false,
+          "params": [
+            {
+              "name": "everyXHours",
+              "type": "Integer"
+            },
+            {
+              "name": "minute",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "everyDay",
+          "static": false,
+          "params": [
+            {
+              "name": "hour",
+              "type": "Integer"
+            },
+            {
+              "name": "minute",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "everyXDays",
+          "static": false,
+          "params": [
+            {
+              "name": "everyXDays",
+              "type": "Integer"
+            },
+            {
+              "name": "hour",
+              "type": "Integer"
+            },
+            {
+              "name": "minute",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "everyMonth",
+          "static": false,
+          "params": [
+            {
+              "name": "day",
+              "type": "Integer"
+            },
+            {
+              "name": "hour",
+              "type": "Integer"
+            },
+            {
+              "name": "minute",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "everyXMonths",
+          "static": false,
+          "params": [
+            {
+              "name": "everyXMonths",
+              "type": "Integer"
+            },
+            {
+              "name": "dayOfMonth",
+              "type": "Integer"
+            },
+            {
+              "name": "hour",
+              "type": "Integer"
+            },
+            {
+              "name": "minute",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.CronBuilder"
+        },
+        {
+          "name": "getCronExpression",
+          "static": false,
+          "params": [],
+          "returns": "String"
+        }
+      ],
+      "properties": [
+        {
+          "name": "second",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "minute",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "hour",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "dayOfMonth",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "month",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "dayOfWeek",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "optionalYear",
+          "type": "String",
+          "static": false
+        }
+      ],
+      "inner": []
+    },
+    {
+      "name": "QueueableBuilder",
+      "constructors": [
+        {
+          "params": [
+            {
+              "name": "job",
+              "type": "btcdev.QueueableJob"
+            }
+          ]
+        },
+        {
+          "params": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "dependsOn",
+          "static": false,
+          "params": [
+            {
+              "name": "dependency",
+              "type": "Dependency"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "asyncOptions",
+          "static": false,
+          "params": [
+            {
+              "name": "asyncOptions",
+              "type": "AsyncOptions"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "delay",
+          "static": false,
+          "params": [
+            {
+              "name": "delay",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "priority",
+          "static": false,
+          "params": [
+            {
+              "name": "priority",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "name",
+          "static": false,
+          "params": [
+            {
+              "name": "jobName",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "chainName",
+          "static": false,
+          "params": [
+            {
+              "name": "chainName",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkRecord",
+          "static": false,
+          "params": [
+            {
+              "name": "record",
+              "type": "SObject"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkRecord",
+          "static": false,
+          "params": [
+            {
+              "name": "recordId",
+              "type": "Id"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "records",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "recordIds",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "recordIds",
+              "type": "Set"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkExternalRecord",
+          "static": false,
+          "params": [
+            {
+              "name": "source",
+              "type": "String"
+            },
+            {
+              "name": "objectName",
+              "type": "String"
+            },
+            {
+              "name": "key",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "linkExternalRecords",
+          "static": false,
+          "params": [
+            {
+              "name": "links",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "nextInChain",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "continueOnJobEnqueueFail",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "continueOnJobExecuteFail",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "rollbackOnJobExecuteFail",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "restoreStateOnRetry",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "deepClone",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "retry",
+          "static": false,
+          "params": [
+            {
+              "name": "maxRetries",
+              "type": "Integer"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "backoff",
+          "static": false,
+          "params": [
+            {
+              "name": "backoff",
+              "type": "btcdev.Backoff"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "retryOn",
+          "static": false,
+          "params": [
+            {
+              "name": "exceptionType",
+              "type": "Type"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "retryOn",
+          "static": false,
+          "params": [
+            {
+              "name": "exceptionTypes",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "info",
+          "static": false,
+          "params": [
+            {
+              "name": "key",
+              "type": "String"
+            },
+            {
+              "name": "value",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "info",
+          "static": false,
+          "params": [
+            {
+              "name": "info",
+              "type": "Map"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "mockId",
+          "static": false,
+          "params": [
+            {
+              "name": "mockId",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "chain",
+          "static": false,
+          "params": [
+            {
+              "name": "job",
+              "type": "btcdev.QueueableJob"
+            }
+          ],
+          "returns": "btcdev.QueueableBuilder"
+        },
+        {
+          "name": "chunk",
+          "static": false,
+          "params": [
+            {
+              "name": "chunkJob",
+              "type": "btcdev.ChunkJob"
+            },
+            {
+              "name": "source",
+              "type": "btcdev.ChunkSource"
+            }
+          ],
+          "returns": "btcdev.ChunkBuilder"
+        },
+        {
+          "name": "asSchedulable",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "chain",
+          "static": false,
+          "params": [],
+          "returns": "Result"
+        },
+        {
+          "name": "attachFinalizer",
+          "static": false,
+          "params": [],
+          "returns": "Result"
+        },
+        {
+          "name": "enqueue",
+          "static": false,
+          "params": [],
+          "returns": "Result"
+        }
+      ],
+      "properties": [],
+      "inner": []
+    },
+    {
+      "name": "QueueableJob",
+      "constructors": [],
+      "methods": [
+        {
+          "name": "work",
+          "static": false,
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "isRetryable",
+          "static": false,
+          "params": [
+            {
+              "name": "ex",
+              "type": "Exception"
+            }
+          ],
+          "returns": "Boolean"
+        },
+        {
+          "name": "resetForRetry",
+          "static": false,
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "onFinalFailure",
+          "static": false,
+          "params": [
+            {
+              "name": "failureCtx",
+              "type": "FailureContext"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "safeOnFinalFailure",
+          "static": false,
+          "params": [
+            {
+              "name": "failureCtx",
+              "type": "FailureContext"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "cloneForDeepCopy",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableJob"
+        },
+        {
+          "name": "execute",
+          "static": false,
+          "params": [
+            {
+              "name": "ctx",
+              "type": "QueueableContext"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "compareTo",
+          "static": false,
+          "params": [
+            {
+              "name": "compareTo",
+              "type": "Object"
+            }
+          ],
+          "returns": "Integer"
+        },
+        {
+          "name": "setMainAttributes",
+          "static": false,
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "setChainCounterToName",
+          "static": false,
+          "params": [
+            {
+              "name": "chainCounter",
+              "type": "Integer"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "canRetry",
+          "static": false,
+          "params": [],
+          "returns": "Boolean"
+        },
+        {
+          "name": "recordFailure",
+          "static": false,
+          "params": [
+            {
+              "name": "ex",
+              "type": "Exception"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "recordUnknownFailure",
+          "static": false,
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "matchesRetryOnTypes",
+          "static": false,
+          "params": [
+            {
+              "name": "typeName",
+              "type": "String"
+            }
+          ],
+          "returns": "Boolean"
+        },
+        {
+          "name": "safeIsRetryable",
+          "static": false,
+          "params": [
+            {
+              "name": "ex",
+              "type": "Exception"
+            }
+          ],
+          "returns": "Boolean"
+        },
+        {
+          "name": "recordRetryHistory",
+          "static": false,
+          "params": [
+            {
+              "name": "attemptNumber",
+              "type": "Integer"
+            },
+            {
+              "name": "delayMinutes",
+              "type": "Integer"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "cloneJob",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.QueueableJob"
+        },
+        {
+          "name": "recordRetryNotEnqueued",
+          "static": false,
+          "params": [
+            {
+              "name": "attemptNumber",
+              "type": "Integer"
+            },
+            {
+              "name": "ex",
+              "type": "Exception"
+            }
+          ],
+          "returns": "void"
+        }
+      ],
+      "properties": [
+        {
+          "name": "salesforceJobId",
+          "type": "Id",
+          "static": false
+        },
+        {
+          "name": "customJobId",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "uniqueName",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "delay",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "priority",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "asyncOptions",
+          "type": "AsyncOptions",
+          "static": false
+        },
+        {
+          "name": "isProcessed",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "continueOnJobEnqueueFail",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "continueOnJobExecuteFail",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "rollbackOnJobExecuteFail",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "deepClone",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "restoreStateOnRetry",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "restoreStateOnNextChunk",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "queueableCtx",
+          "type": "QueueableContext",
+          "static": false
+        },
+        {
+          "name": "dependencies",
+          "type": "List",
+          "static": false
+        },
+        {
+          "name": "chainId",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "chainSequence",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "skipStatus",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "skipReason",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "resultCreated",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "maxRetries",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "retryAttempt",
+          "type": "Integer",
+          "static": false
+        },
+        {
+          "name": "backoff",
+          "type": "btcdev.Backoff",
+          "static": false
+        },
+        {
+          "name": "retryOnExceptionTypes",
+          "type": "Set",
+          "static": false
+        },
+        {
+          "name": "hasFailed",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "failure",
+          "type": "btcdev.QueueableJob.FailureInfo",
+          "static": false
+        },
+        {
+          "name": "retryDecision",
+          "type": "Boolean",
+          "static": false
+        },
+        {
+          "name": "retryHistory",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "info",
+          "type": "Map",
+          "static": false
+        },
+        {
+          "name": "parentCustomJobId",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "finalizerCtx",
+          "type": "FinalizerContext",
+          "static": false
+        },
+        {
+          "name": "mockId",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "jobName",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "chainName",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "links",
+          "type": "List",
+          "static": false
+        }
+      ],
+      "inner": [
+        {
+          "name": "FailureInfo",
+          "constructors": [
+            {
+              "params": [
+                {
+                  "name": "type",
+                  "type": "String"
+                },
+                {
+                  "name": "message",
+                  "type": "String"
+                }
+              ]
+            }
+          ],
+          "methods": [],
+          "properties": [
+            {
+              "name": "type",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "message",
+              "type": "String",
+              "static": false
+            },
+            {
+              "name": "stackTrace",
+              "type": "String",
+              "static": false
+            }
+          ],
+          "inner": []
+        },
+        {
+          "name": "AllowsCallouts",
+          "constructors": [],
+          "methods": [],
+          "properties": [],
+          "inner": [],
+          "superclass": "btcdev.QueueableJob",
+          "interfaces": [
+            "Database.AllowsCallouts"
+          ]
+        },
+        {
+          "name": "Finalizer",
+          "constructors": [],
+          "methods": [],
+          "properties": [],
+          "inner": [],
+          "superclass": "btcdev.QueueableJob.AllowsCallouts"
+        }
+      ],
+      "interfaces": [
+        "System.Queueable",
+        "System.Comparable"
+      ]
+    },
+    {
+      "name": "SchedulableBuilder",
+      "constructors": [
+        {
+          "params": [
+            {
+              "name": "builder",
+              "type": "btcdev.QueueableBuilder"
+            }
+          ]
+        },
+        {
+          "params": [
+            {
+              "name": "builder",
+              "type": "btcdev.BatchableBuilder"
+            }
+          ]
+        },
+        {
+          "params": [
+            {
+              "name": "scheduleJob",
+              "type": "Schedulable"
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "name",
+          "static": false,
+          "params": [
+            {
+              "name": "name",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "cronExpression",
+          "static": false,
+          "params": [
+            {
+              "name": "cronExpression",
+              "type": "String"
+            }
+          ],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "cronExpression",
+          "static": false,
+          "params": [
+            {
+              "name": "builder",
+              "type": "btcdev.CronBuilder"
+            }
+          ],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "cronExpression",
+          "static": false,
+          "params": [
+            {
+              "name": "builders",
+              "type": "List"
+            }
+          ],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "skipWhenAlreadyScheduled",
+          "static": false,
+          "params": [],
+          "returns": "btcdev.SchedulableBuilder"
+        },
+        {
+          "name": "schedule",
+          "static": false,
+          "params": [],
+          "returns": "List"
+        }
+      ],
+      "properties": [
+        {
+          "name": "scheduleJob",
+          "type": "Schedulable",
+          "static": false
+        },
+        {
+          "name": "batchableBuilder",
+          "type": "btcdev.BatchableBuilder",
+          "static": false
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "static": false
+        },
+        {
+          "name": "crons",
+          "type": "List",
+          "static": false
+        },
+        {
+          "name": "skipWhenAlreadyScheduled",
+          "type": "Boolean",
+          "static": false
+        }
+      ],
+      "inner": []
+    }
+  ]
+}

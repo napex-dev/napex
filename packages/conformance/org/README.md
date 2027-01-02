@@ -66,6 +66,7 @@ A scratch org allows 15 single emails a day (`sf limits api display`, `SingleEma
 
 `main/` holds the custom objects of the cases, plus what the platform-gap cases (cases/orgsmoke and later) record against:
 
+- `lwc/sbHidden` (not exposed) and `aura/sbAura`, the components an annotation may or may not name (cases/compile/316, 317), beside `lwc/sbProbe`
 - `dw/sbHello.dwl`, the DataWeave script whose `DataWeaveScriptResource` class cases/dataweave and compile/269 and 270 use; the `namespaced` variant has its own, `sbNsHello`, in its variant source (cases/namespaced/006-008)
 - `Sb_Hier__c` (hierarchy) and `Sb_List__c` (list) custom settings, fields `Note__c`, `Count__c`
 - `Sb_Reason__c`, an Apex sharing reason of `Sb_Private__c` (case dml/301)
@@ -242,6 +243,6 @@ sf package install -o <alias> -p 04tP6000003qA4nIAE -w 15 -r --no-prompt
 
 Install it before deploying `main/default/customMetadata/btcdev__QueueableJobSetting.Sb_Sub.md-meta.xml`, a subscriber-org record of the package's `btcdev__QueueableJobSetting__mdt`. The package ships one record of its own, `All`.
 
-After installing, `conformance/org-data/` holds `objects/btcdev__QueueableJobSetting__mdt.json` and `customMetadata/btcdev__QueueableJobSetting__mdt.json`, copied from `node scripts/read-org.ts sandbar-conformance <folder>`.
+After installing, `conformance/org-data/` holds `objects/btcdev__QueueableJobSetting__mdt.json` and `customMetadata/btcdev__QueueableJobSetting__mdt.json`, copied from `node scripts/read-org.ts sandbar-conformance <folder>`. `packages/btcdev.json` holds the package's signatures, which every case runs with: `napex package add btcdev --target-org <alias> --output packages/conformance/org-data/packages/btcdev.json`.
 - `Sb_Reader__c` (lookups `Contact__c`, `Lead__c`, `User__c`; `Held__c` and `Far__c` over the Contact's mailing address; the validation rule `Sb_Held_Address`), and the flows `Sb_Reader_Parents` (before-save) and `Sb_Reader_After` (after-save) that write its parents' names, with access in `Sb_Conformance_Reader`: what each reader of a formula sees of a derived field (cases/metadata, cases/formulaeval). The org refuses `Name` and `IsDeleted` of a Contact, Lead or User in a formula field, a validation rule and a lookup filter, and `$User.Name` in a flow; a flow formula that reads an address gives an internal error
 - `Sb_FlowDate__c` (`Mode__c`, `At__c` Datetime, `Day__c` and `Now__c` Date) and its flows `Sb_FlowDate_Before` and `_After`: each way a flow writes a Datetime to a Date field, by `Mode__c` (cases dml); access is the permission set `Sb_FlowDates`, to be assigned to the running user after the first deploy

@@ -22,4 +22,26 @@ describe('readLabels', () => {
     expect(labels.get('site.login')).toBe('Login');
     expect(labels.get('site.email_us')).toBe('email us');
   });
+
+  const split = (name: string, value: string) => `<?xml version="1.0" encoding="UTF-8"?>\n<CustomLabel>\n    <fullName>${name}</fullName>\n    <language>en_US</language>\n    <protected>false</protected>\n    <shortDescription>${name}</shortDescription>\n    <value>${value}</value>\n</CustomLabel>\n`;
+  const whole = (name: string, value: string) => `<labels><fullName>${name}</fullName><value>${value}</value></labels>`;
+
+  it('reads labels that stand in a file each, in both folders the Salesforce CLI writes them to', () => {
+    const labels = readLabels([{ tree: memoryTree({
+      'labels/Mine.label-meta.xml': split('Mine', 'Tom &amp; Jerry'),
+      'labels/CustomLabels/CustomLabels.labels-meta.xml': '<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata"></CustomLabels>',
+      'labels/CustomLabels/Other.label-meta.xml': split('Other', 'other'),
+    }) }]);
+    expect(labels.get('mine')).toBe('Tom & Jerry');
+    expect(labels.get('other')).toBe('other');
+  });
+
+  it('reads them beside a CustomLabels file, and takes the split one of a name in both, as the Salesforce CLI sends it', () => {
+    const labels = readLabels([{ tree: memoryTree({
+      'labels/CustomLabels.labels-meta.xml': `<CustomLabels>${whole('Alpha', 'file')}${whole('OnlyFile', 'file')}${whole('Zulu', 'file')}</CustomLabels>`,
+      'labels/Alpha.label-meta.xml': split('Alpha', 'split'),
+      'labels/Zulu.label-meta.xml': split('Zulu', 'split'),
+    }) }]);
+    expect(['alpha', 'onlyfile', 'zulu'].map((name) => labels.get(name))).toEqual(['split', 'file', 'split']);
+  });
 });

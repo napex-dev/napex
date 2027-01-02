@@ -10,7 +10,7 @@ import { UnitProblem, type LaterUnit, type LaterUnits } from './program/later.ts
 import { Run, type CarriedStates, type DebugLine, type RunSettings } from './run/run.ts';
 import { Worlds } from './program/world.ts';
 import { NativeRegistry } from './program/registry.ts';
-import { Checker, allClasses, buildClass, type UserClass, type CheckCache, type Choices, type StaticTypes } from '@napex/apex-type-checker';
+import { Checker, allClasses, buildClass, type UserClass, type CheckCache, type Choices, type ProjectNames, type StaticTypes } from '@napex/apex-type-checker';
 import { runHost } from './host/run-host.ts';
 import { NativeBug } from './program/native-bug.ts';
 import type { LimitMode, OverLimit } from './run/heap-meter.ts';
@@ -83,6 +83,7 @@ export interface RuntimeOptions {
   namespace?: string;
   featureParameters?: ReadonlyMap<string, FeatureParameter>;
   pages?: ReadonlySet<string>;
+  names?: ProjectNames;
   flows?: FlowRunnerPort;
   jobs: JobRunnerPort;
   /** Told what the user should hear about a run that is neither its result nor a gap: a rule of the org that did not run (docs/explanation/design/project.md). The same message may come more than once. */
@@ -152,6 +153,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
   const census = options.census ? new Census() : undefined;
   const classes = new Map<string, UserClass>();
   const triggers: LoadedTrigger[] = [];
+  const names = options.names && { ...options.names, hasTrigger: (name: string) => triggers.some((t) => t.name.toLowerCase() === name.toLowerCase()) || options.names!.hasTrigger(name) };
   const settings: RunSettings = { existingIds, warn, trace: options.trace, heap: options.heap, leaveOut: new Set(options.leaveOut?.map((what) => what.toLowerCase())) };
   const loadedFiles = new Set<string | undefined>();
   const askedFor = new Map<string, UnitProblem | null>();
@@ -183,7 +185,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       return new UnitProblem(err.message, { message: err.errors[0]!.message, file: err.file, line: err.errors[0]!.line });
     }
     const added = new Map([...all].filter(([key, cls]) => classes.get(key) !== cls));
-    const checker = new Checker(all, natives, { types, choices, orgTypes, labels, flows: flowNames, cache: options.checkCache });
+    const checker = new Checker(all, natives, { types, choices, orgTypes, labels, flows: flowNames, names, cache: options.checkCache });
     const { problems } = checker.checkLoaded(added.values());
     for (const t of found) problems.push(...checker.checkTrigger(t).problems);
     const [p] = problems;
@@ -212,8 +214,8 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
 
   const checkLoaded = () => {
     if (!loadedCheck) {
-      const loaded = new Checker(classes, natives, { orgTypes, labels, flows: flowNames, cache: options.checkCache }).checkLoaded();
-      for (const t of triggers) loaded.problems.push(...new Checker(classes, natives, { types: loaded.types, choices: loaded.choices, orgTypes, labels, flows: flowNames }).checkTrigger(t).problems);
+      const loaded = new Checker(classes, natives, { orgTypes, labels, flows: flowNames, names, cache: options.checkCache }).checkLoaded();
+      for (const t of triggers) loaded.problems.push(...new Checker(classes, natives, { types: loaded.types, choices: loaded.choices, orgTypes, labels, flows: flowNames, names }).checkTrigger(t).problems);
       const [p] = loaded.problems;
       const { types, choices } = loaded;
       programClasses = new Map(classes);
@@ -263,7 +265,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       }
       const loaded = checkLoaded();
       if (loaded.problem) return { ...result, compiled: false, compileProblem: loaded.problem };
-      const checked = new Checker(classes, natives, { types: loaded.types, choices: loaded.choices, orgTypes, labels, flows: flowNames }).checkAnonymous(unit);
+      const checked = new Checker(classes, natives, { types: loaded.types, choices: loaded.choices, orgTypes, labels, flows: flowNames, names }).checkAnonymous(unit);
       const [problem] = checked.problems;
       if (problem) return { ...result, compiled: false, compileProblem: problem.message };
       const program = new Program({ ...loaded.parts, types: checked.types, choices: checked.choices });

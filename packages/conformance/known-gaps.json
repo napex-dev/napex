@@ -13,6 +13,8 @@
   "compile/241-a-mixed-id-and-string-not-yet-refused.compile.cls": "fail",
   "compile/243-native-results-not-yet-refused.compile.cls": "fail",
   "compile/245-native-interfaces-as-first-values-not-yet-refused.compile.cls": "fail",
+  "compile/313-erased-package-collections-not-yet-refused.compile.cls": "fail",
+  "compile/315-test-for-in-one-deploy-not-yet-refused.compile.cls": "fail",
   "connectapi/008-serialize-inputs.apex": "not-implemented: not implemented: JSON of a ConnectApi.CredentialValueInput (connectapi/008-serialize-inputs.apex:4:22)",
   "connectapi/009-deserialize.apex": "not-implemented: not implemented: JSON.deserialize of an object into ConnectApi.CredentialValueInput (connectapi/009-deserialize.apex:4:69)",
   "connectapi/011-exceptions.apex": "not-implemented: not implemented: type ConnectApi.NamedCredentials (connectapi/011-exceptions.apex:19:5)",

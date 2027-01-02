@@ -83,9 +83,9 @@ function namedBy(unit: CompileUnit, units: CompileUnit[]): CompileUnit[] {
 function problemsOf(c: Case, unit: CompileUnit, units: CompileUnit[], unknown?: Knowledge): CompileProblem[] {
   const runtime = runtimeForCase(c, CASES_DIR, unknown);
   try {
-    for (const u of namedBy(unit, units)) runtime.loadClass(u.body, `${c.id}#${u.name}`, undefined, u.apiVersion);
-    if (unit.trigger) runtime.loadTrigger(unit.body, c.id, unit.apiVersion);
-    else runtime.loadClass(unit.body, c.id, undefined, unit.apiVersion);
+    const load = (u: CompileUnit, file: string) => (u.trigger ? runtime.loadTrigger(u.body, file, u.apiVersion) : runtime.loadClass(u.body, file, undefined, u.apiVersion));
+    for (const u of namedBy(unit, units)) load(u, `${c.id}#${u.name}`);
+    load(unit, c.id);
   } catch (err) {
     if (!(err instanceof ApexSyntaxError)) throw err;
     return [{ message: err.message, line: err.errors[0]!.line }, ...err.errors.slice(1).filter((e) => e.org).map(({ message, line }) => ({ message, line }))];

@@ -4,10 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { runtimeFactory, type Runtime } from '@napex/apex-interpreter';
 import { diskFile, diskTree, flowDefinitionsUnder, slashed } from '@napex/schema';
-import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels } from '@napex/project';
-import { builtInClasses, dataWeaveScriptClasses, visualforceComponentsOf } from '@napex/apex-classes';
-import { CheckCache } from '@napex/apex-type-checker';
-import { ORG_SOURCE_DIR, VARIANT_SOURCE_DIR, scratchSchema } from './schema.ts';
+import { apiVersionOf, connectedPorts, readComponents, readPages, readFeatureParameters, readLabels, readLightningComponents, readSignatures, signedClasses } from '@napex/project';
+import { builtInClasses, dataWeaveScriptClasses, packageStub, visualforceComponentsOf } from '@napex/apex-classes';
+import { CheckCache, type ProjectNames } from '@napex/apex-type-checker';
+import { ORG_DATA_DIR, ORG_SOURCE_DIR, VARIANT_SOURCE_DIR, scratchSchema } from './schema.ts';
 import { variantNamespace } from '../scratch-orgs/variants.ts';
 import type { Case } from '../case.ts';
 
@@ -15,7 +15,10 @@ export const SCRATCH_USER = { timeZone: 'America/Los_Angeles', locale: 'en_US' }
 export const DANISH_USER = { timeZone: 'Europe/Paris', locale: 'da_DK' };
 const ORG_TRIGGERS_DIR = join(ORG_SOURCE_DIR, 'default', 'triggers');
 
-export type Knowledge = 'labels' | 'flows' | 'orgTypes';
+export type Knowledge = 'labels' | 'flows' | 'orgTypes' | 'names';
+
+const ASYNC_LIB_TRIGGER = 'btcdev.asyncbatchfailuretrigger';
+const ASYNC_LIB_COMPONENTS = new Set(['asyncbadgestyles', 'asyncchainmap', 'asyncjobsequence', 'asyncjobstep', 'asyncjobtimeline', 'asyncjobtimelinemodel']);
 
 interface SourceFile {
   path: string;
@@ -30,6 +33,9 @@ let orgSource: ReturnType<typeof readOrgSource> | undefined;
 
 function readOrgSource() {
   const tree = diskTree(ORG_SOURCE_DIR);
+  const signatures = readSignatures('packages/btcdev.json', ORG_DATA_DIR);
+  const packageClasses = signedClasses(signatures);
+  const components = readLightningComponents([tree]);
   return {
     labels: readLabels([{ tree }]),
     ports: connectedPorts(flowDefinitionsUnder(tree)),
@@ -37,6 +43,12 @@ function readOrgSource() {
     components: visualforceComponentsOf(readComponents([tree])),
     pages: readPages([tree]),
     scripts: scriptsIn(ORG_SOURCE_DIR),
+    asyncLib: packageStub(signatures),
+    names: {
+      hasPackageClass: (name) => packageClasses.has(name.toLowerCase()),
+      hasTrigger: (name) => name.toLowerCase() === ASYNC_LIB_TRIGGER,
+      hasLightningComponent: (namespace, name) => (namespace ? namespace.toLowerCase() === signatures.namespace.toLowerCase() && ASYNC_LIB_COMPONENTS.has(name.toLowerCase()) : components.has(name.toLowerCase())),
+    } satisfies ProjectNames,
   };
 }
 
@@ -69,10 +81,10 @@ function factoryFor(c: Case, casesDir: string, unknown?: Knowledge): () => Runti
   if (!factory) {
     let schema = schemas.get(schemaKey);
     if (!schema) schemas.set(schemaKey, (schema = scratchSchema(c.variant, casesDir, Object.fromEntries(c.switched.map((w) => [w.setting, w.value])))));
-    const { labels, ports, featureParameters, components, pages, scripts } = (orgSource ??= readOrgSource());
+    const { labels, ports, featureParameters, components, pages, scripts, asyncLib, names } = (orgSource ??= readOrgSource());
     const namespace = variantNamespace(c.variant);
     const dataWeave = dataWeaveScriptClasses(namespace ? scriptsIn(join(VARIANT_SOURCE_DIR, c.variant)) : scripts, namespace);
-    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, ...ports, coverage: c.coverage, heap: 'strict', checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
+    const made = runtimeFactory({ nativeClasses: [...builtInClasses, components, dataWeave, asyncLib], orgTypes: schema.org, setupData: schema.setup, user, labels: namespace ? variantLabels(c.variant) : labels, namespace, featureParameters, pages, names: { ...names, namespace }, ...ports, coverage: c.coverage, heap: 'strict', checkCache: new CheckCache(), ...(unknown && { [unknown]: undefined }) });
     factories.set(key, (factory = () => made()));
   }
   return factory;

@@ -23,6 +23,7 @@ import {
 import { checkClass, checkMethod } from './classes/declarations.ts';
 import { checkLoadedClass, type CheckCache } from './walk/cache.ts';
 import { assignExpr, block } from './walk/statements.ts';
+import type { ProjectNames } from './classes/project-names.ts';
 import { missingName, targetOf, binary, castExpr, conditional, instanceOf, newExpr } from './walk/expressions.ts';
 import { call } from './walk/calls.ts';
 import { unknownRead, unknownStore } from './walk/unknown-names.ts';
@@ -188,14 +189,17 @@ export class Checker {
 
   readonly flows?: ReadonlySet<string>;
 
+  readonly names?: ProjectNames;
+
   readonly natives: NativeTypes;
 
   constructor(
     loaded: Map<string, UserClass>,
     natives: NativeTypes,
-    options: { types?: StaticTypes; choices?: Choices; orgTypes?: OrgSchema; labels?: ReadonlyMap<string, string>; flows?: ReadonlySet<string>; cache?: CheckCache } = {},
+    options: { types?: StaticTypes; choices?: Choices; orgTypes?: OrgSchema; labels?: ReadonlyMap<string, string>; flows?: ReadonlySet<string>; names?: ProjectNames; cache?: CheckCache } = {},
   ) {
     this.flows = options.flows;
+    this.names = options.names;
     this.natives = natives;
     this.table = new ClassTable(loaded);
     this.cache = options.cache;

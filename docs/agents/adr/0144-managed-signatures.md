@@ -6,11 +6,11 @@ A managed package hides its source, so its global API is read from ApexClass.Sym
 
 ## Decision
 
-Only global members are kept and same-package type names are qualified with the namespace. An answer with classes but no symbol table is asked for again. Erased collections get Object arguments, and stubs are extensible so a fake can extend them.
+Only global members are kept and same-package type names are qualified with the namespace. An answer with classes but no symbol table is asked for again. Erased collections get Object arguments in a fake. To the checker their arguments are unknown: such a value goes to any collection of its kind, and is refused where a value of another kind is wanted. Stubs are extensible so a fake can extend them.
 
 ## Consequences
 
-A null SymbolTable on only some classes is normal and must not fail a pull. Overloads differing only in an erased argument render once.
+A null SymbolTable on only some classes is normal and must not fail a pull. Overloads differing only in an erased argument render once. A mismatch of elements alone is not refused, and a refusal shows `Object` where the org names the element (case compile/313).
 
 ## In the code
 
@@ -21,3 +21,4 @@ A null SymbolTable on only some classes is normal and must not fail a pull. Over
 - `packages/apex/classes/src/managed-packages/signatures.ts`, `Param.type`: Apex type name; same-package types are namespace-qualified. Generic arguments may be missing: the org's SymbolTable reports `List<SObject>` as `List`.
 - `packages/real-org/src/managed-package.ts`, `fromSymbolTables`: Signatures from the SymbolTables of a namespace's classes. Keeps only global classes and members: what a subscriber org can call. Same-package type names are qualified with the namespace, so they resolve to the package's classes and not to an org class of the same name.
 - `packages/apex/classes/src/managed-packages/package-stubs.ts`, `classDef.extensible`: Fakes extend their stub implicitly; Apex code may extend a virtual package class too.
+- `packages/apex/type-checker/src/types/typing.ts`, `valueOfSig`: The type of a value that a signature names, a result or a field. Parameters keep the bare name, because platform signatures use it for one that takes any argument (cases compile/272, 277, 312).

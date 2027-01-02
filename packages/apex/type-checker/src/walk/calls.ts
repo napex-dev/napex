@@ -17,7 +17,7 @@ import { refusesEnumThroughType, refusesInstanceThroughType, refusesStaticThroug
 import { chooseAt, takesArgument } from '../types/user-overloads.ts';
 import { exceptionBase } from '../classes/declarations.ts';
 import { refusedKind, shownType } from '../types/conversions.ts';
-import { argumentAssignable, classType, enumName, nativeNamed, parseSig } from '../types/typing.ts';
+import { argumentAssignable, classType, enumName, nativeNamed, parseSig, valueOfSig } from '../types/typing.ts';
 
 export function call(ck: Checker, e: A.CallExpr, ctx: Ctx): StaticType {
   ck.choices.delete(e);
@@ -301,6 +301,6 @@ function nativeCall(ck: Checker, methods: ReadonlyMap<string, NativeSig[]>, name
   const nearest = args.every((a) => a.kind === 'named') ? nearestNative(fits) : undefined;
   const chosen = nearest ? [nearest] : fits;
   const sure = chosen.every((s) => s.params.every((p, i) => surelyTakes(ck, args[i]!, parseSig(ck, p, bind))));
-  const returns = (sure ? chosen : sigs).map((s) => parseSig(ck, s.returns, bind));
-  return returns.every((r) => sameStatic(r, returns[0]!)) ? returns[0]! : UNKNOWN;
+  const returns = (sure ? chosen : sigs).map((s) => valueOfSig(ck, s.returns, bind));
+  return returns.length === 1 || returns.every((r) => sameStatic(r, returns[0]!)) ? returns[0]! : UNKNOWN;
 }

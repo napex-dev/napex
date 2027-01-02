@@ -3,5 +3,6 @@
 export { commitTransaction } from './commit.ts';
 export { gaps, type Gap } from './gaps.ts';
 export { connectedPorts } from './ports.ts';
+export { projectNames } from './project-names.ts';
 export { isTestClass, namedBy, namesUnit, reachable } from './reach.ts';
 export { assembleRun, projectClasses, runScript, type ProjectRun } from './run.ts';

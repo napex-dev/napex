@@ -1,0 +1,558 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Default true true America/Los_Angeles mon 00:00:00.000Z 00:00:00.000Z sat 00:00:00.000Z 00:00:00.000Z sun 00:00:00.000Z 00:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Dawn true false America/Los_Angeles mon 01:00:00.000Z 05:00:00.000Z sat 01:00:00.000Z 05:00:00.000Z sun 01:00:00.000Z 05:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Day true false Europe/Copenhagen mon 09:00:00.000Z 17:00:00.000Z sat null null sun null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Evening true false America/Los_Angeles mon 18:00:00.000Z 00:00:00.000Z sat 18:00:00.000Z 00:00:00.000Z sun 18:00:00.000Z 00:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Gap End true false America/Los_Angeles mon 01:00:00.000Z 02:30:00.000Z sat 01:00:00.000Z 02:30:00.000Z sun 01:00:00.000Z 02:30:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Gap Start true false America/Los_Angeles mon 02:30:00.000Z 04:00:00.000Z sat 02:30:00.000Z 04:00:00.000Z sun 02:30:00.000Z 04:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Off false false Europe/Copenhagen mon 09:00:00.000Z 17:00:00.000Z sat null null sun null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Open true false America/Los_Angeles mon 00:00:00.000Z 00:00:00.000Z sat 00:00:00.000Z 00:00:00.000Z sun 00:00:00.000Z 00:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Plain true false Europe/Copenhagen mon 09:00:00.000Z 17:00:00.000Z sat null null sun null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Recur true false GMT mon 00:00:00.000Z 00:00:00.000Z sat 00:00:00.000Z 00:00:00.000Z sun 00:00:00.000Z 00:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Round true false Europe/Copenhagen mon 00:00:00.000Z 00:00:00.000Z sat 00:00:00.000Z 00:00:00.000Z sun 00:00:00.000Z 00:00:00.000Z"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Sunday true false GMT mon null null sat null null sun 10:00:00.000Z 12:00:00.000Z"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-04 Wed 00:00:00.000 | true | 2025-06-04 Wed 00:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-07 Sat 19:00:00.000 | true | 2025-06-07 Sat 19:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-08 Sun 06:59:59.999 | true | 2025-06-08 Sun 06:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-08 Sun 07:00:00.000 | true | 2025-06-08 Sun 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-05 Thu 12:00:00.000 | true | 2025-06-05 Thu 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-10 Tue 20:00:00.000 | true | 2025-06-10 Tue 20:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Default | 2025-06-04 Wed 10:20:30.456 | true | 2025-06-04 Wed 10:20:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 06:00:00.000 | false | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 06:59:00.000 | false | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 06:59:59.000 | false | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 06:59:59.999 | false | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 07:00:00.000 | true | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 07:00:00.001 | true | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 10:20:30.456 | true | 2025-06-04 Wed 10:20:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 14:59:00.000 | true | 2025-06-04 Wed 14:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 14:59:59.999 | true | 2025-06-04 Wed 14:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 15:00:00.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 15:00:00.001 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 15:00:30.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 15:00:59.999 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 15:01:00.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-06 Fri 16:00:00.000 | false | 2025-06-09 Mon 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-07 Sat 10:00:00.000 | false | 2025-06-09 Mon 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-08 Sun 22:00:00.000 | false | 2025-06-09 Mon 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 22:00:00.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-05 Thu 08:00:00.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-04 Wed 21:59:59.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-05 Thu 21:59:59.000 | false | 2025-06-06 Fri 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 09:59:00.000 | true | 2025-06-10 Tue 09:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 09:59:59.999 | true | 2025-06-10 Tue 09:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 10:00:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 10:00:00.001 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 10:00:30.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 10:01:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 11:00:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 11:30:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 12:00:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 12:00:30.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 12:01:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 12:59:00.000 | false | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 13:00:00.000 | true | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 13:00:30.000 | true | 2025-06-10 Tue 13:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-10 Tue 13:01:00.000 | true | 2025-06-10 Tue 13:01:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2025-06-12 Thu 10:00:00.000 | true | 2025-06-12 Thu 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2024-06-05 Wed 10:00:00.000 | true | 2024-06-05 Wed 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2026-06-05 Fri 10:00:00.000 | true | 2026-06-05 Fri 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Day | 2026-06-10 Wed 11:00:00.000 | true | 2026-06-10 Wed 11:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Plain | 2025-06-04 Wed 06:59:59.999 | false | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Plain | 2025-06-04 Wed 07:00:00.000 | true | 2025-06-04 Wed 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Plain | 2025-06-04 Wed 15:00:00.000 | false | 2025-06-05 Thu 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Plain | 2025-06-04 Wed 15:01:00.000 | false | 2025-06-05 Thu 07:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Plain | 2025-06-05 Thu 08:00:00.000 | true | 2025-06-05 Thu 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Plain | 2025-06-10 Tue 11:00:00.000 | true | 2025-06-10 Tue 11:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-07 Sat 07:59:59.999 | false | 2025-06-07 Sat 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-07 Sat 08:00:00.000 | true | 2025-06-07 Sat 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-07 Sat 12:00:00.000 | false | 2025-06-08 Sun 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-07 Sat 12:00:59.000 | false | 2025-06-08 Sun 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-07 Sat 12:01:00.000 | false | 2025-06-08 Sun 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-08 Sun 20:00:00.000 | false | 2025-06-09 Mon 08:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Dawn | 2025-06-05 Thu 09:00:00.000 | true | 2025-06-05 Thu 09:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 00:59:59.999 | false | 2025-06-08 Sun 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 01:00:00.000 | true | 2025-06-08 Sun 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 06:59:00.000 | true | 2025-06-08 Sun 06:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 06:59:59.999 | true | 2025-06-08 Sun 06:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 07:00:00.000 | false | 2025-06-09 Mon 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 07:00:00.001 | false | 2025-06-09 Mon 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 07:00:59.000 | false | 2025-06-09 Mon 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-08 Sun 07:01:00.000 | false | 2025-06-09 Mon 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Evening | 2025-06-07 Sat 19:00:00.000 | false | 2025-06-08 Sun 01:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Sunday | 2025-06-01 Sun 09:59:00.000 | false | 2025-06-01 Sun 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Sunday | 2025-06-01 Sun 10:00:00.000 | true | 2025-06-01 Sun 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Sunday | 2025-06-01 Sun 12:00:00.000 | false | 2025-06-08 Sun 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Sunday | 2025-06-01 Sun 12:01:00.000 | false | 2025-06-08 Sun 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Sunday | 2025-06-02 Mon 10:00:00.000 | false | 2025-06-08 Sun 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Sunday | 2025-06-07 Sat 23:59:59.000 | false | 2025-06-08 Sun 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-04 Wed 21:59:59.999 | true | 2025-06-04 Wed 21:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-04 Wed 22:00:00.000 | false | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-04 Wed 22:00:00.001 | false | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-04 Wed 22:00:30.000 | false | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-04 Wed 22:01:00.000 | false | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-05 Thu 12:00:00.000 | false | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-05 Thu 21:59:59.999 | false | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-05 Thu 22:00:00.000 | true | 2025-06-05 Thu 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 09:59:59.999 | true | 2025-06-10 Tue 09:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 10:00:00.000 | false | 2025-06-10 Tue 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 10:00:30.000 | false | 2025-06-10 Tue 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 10:01:00.000 | false | 2025-06-10 Tue 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 11:59:00.000 | false | 2025-06-10 Tue 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 12:00:00.000 | true | 2025-06-10 Tue 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 12:00:30.000 | true | 2025-06-10 Tue 12:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-06-10 Tue 12:30:00.000 | true | 2025-06-10 Tue 12:30:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-03-29 Sat 22:59:00.000 | true | 2025-03-29 Sat 22:59:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-03-29 Sat 23:00:00.000 | false | 2025-03-30 Sun 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-03-30 Sun 12:00:00.000 | false | 2025-03-30 Sun 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-03-30 Sun 21:59:00.000 | false | 2025-03-30 Sun 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Round | 2025-03-30 Sun 22:00:00.000 | true | 2025-03-30 Sun 22:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Off | 2025-06-04 Wed 10:00:00.000 | true | 2025-06-04 Wed 10:00:00.000"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "Sb Off | 2025-06-07 Sat 10:00:00.000 | false | 2025-06-09 Mon 07:00:00.000"
+    }
+  ],
+  "exception": null
+}

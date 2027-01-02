@@ -1,0 +1,17 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_BhSchemaUses","problem":null},
+    {"name":"Sb_BhSystemType","problem":{"message":"Illegal assignment from BusinessHours to System.BusinessHours","line":2}},
+    {"name":"Sb_BhSystemDeclared","problem":null},
+    {"name":"Sb_BhSystemNew","problem":null},
+    {"name":"Sb_BhGetSObjectType","problem":{"message":"Method does not exist or incorrect signature: void getSObjectType() from the type System.BusinessHours","line":2}},
+    {"name":"Sb_BhSameNameVariableStatic","problem":{"message":"Method does not exist or incorrect signature: void isWithin(Id, Datetime) from the type BusinessHours","line":4},"others":[{"message":"Method does not exist or incorrect signature: void nextStartDate(Id, Datetime) from the type BusinessHours","line":5}]},
+    {"name":"Sb_BhOnARow","problem":{"message":"Method does not exist or incorrect signature: void isWithin(NULL, Datetime) from the type BusinessHours","line":2}},
+    {"name":"Sb_BhOnSchema","problem":{"message":"Method does not exist or incorrect signature: void isWithin(NULL, Datetime) from the type BusinessHours","line":2}},
+    {"name":"Sb_BhOnInstance","problem":{"message":"Method does not exist or incorrect signature: void diff(NULL, NULL, NULL) from the type BusinessHours","line":2}},
+    {"name":"Sb_BhProperty","problem":{"message":"Variable does not exist: isWithin","line":2}},
+    {"name":"Sb_BhNullArguments","problem":null},
+    {"name":"Sb_BhIdForObject","problem":null}
+  ]
+}

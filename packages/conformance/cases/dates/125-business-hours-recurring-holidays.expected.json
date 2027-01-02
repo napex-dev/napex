@@ -1,0 +1,163 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Daily date 2031-01-01 00:00:00 allday true recurring true min null null RecursDaily 2031-01-01 00:00:00 2031-12-31 00:00:00 every 3 mask null dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Full date 2025-06-05 00:00:00 allday true recurring false min null null null null null every null mask null dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Lap date 2025-06-10 00:00:00 allday false recurring false min 780 900 null null null every null mask null dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Loose date 2025-06-12 00:00:00 allday true recurring false min null null null null null every null mask null dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Monthly date 2034-01-31 00:00:00 allday true recurring true min null null RecursMonthly 2034-01-31 00:00:00 2034-12-31 00:00:00 every 2 mask null dom 31 null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Monthly Nth date 2035-01-29 00:00:00 allday true recurring true min null null RecursMonthlyNth 2035-01-29 00:00:00 2035-12-31 00:00:00 every 3 mask 2 dom null Last null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Part date 2025-06-10 00:00:00 allday false recurring false min 720 840 null null null every null mask null dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Spring date 2025-03-30 00:00:00 allday true recurring false min null null null null null every null mask null dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Weekday date 2032-01-01 00:00:00 allday true recurring true min null null RecursEveryWeekday 2032-01-01 00:00:00 2032-12-31 00:00:00 every null mask 62 dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Weekly date 2033-01-04 00:00:00 allday true recurring true min null null RecursWeekly 2033-01-04 00:00:00 2033-12-31 00:00:00 every 2 mask 36 dom null null null"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Yearly date 2036-02-29 00:00:00 allday true recurring true min null null RecursYearly 2036-02-29 00:00:00 2041-12-31 00:00:00 every null mask null dom 29 null February"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "row Sb Yearly Nth date 2042-11-13 00:00:00 allday true recurring true min null null RecursYearlyNth 2042-11-13 00:00:00 2044-12-31 00:00:00 every null mask 16 dom null Second November"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2030 closed 0: "
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2031 closed 122: 1/1 1/4 1/7 1/10 1/13 1/16 1/19 1/22 1/25 1/28 1/31 2/3 2/6 2/9 2/12 2/15 2/18 2/21 2/24 2/27 3/2 3/5 3/8 3/11 12/9 12/12 12/15 12/18 12/21 12/24 12/27 12/30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2032 closed 262: 1/1 1/2 1/5 1/6 1/7 1/8 1/9 1/12 1/13 1/14 1/15 1/16 1/19 1/20 1/21 1/22 1/23 1/26 1/27 1/28 1/29 1/30 2/2 2/3 12/22 12/23 12/24 12/27 12/28 12/29 12/30 12/31"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2033 closed 52: 1/4 1/7 1/18 1/21 2/1 2/4 2/15 2/18 3/1 3/4 3/15 3/18 3/29 4/1 4/12 4/15 4/26 4/29 5/10 5/13 5/24 5/27 6/7 6/10 11/8 11/11 11/22 11/25 12/6 12/9 12/20 12/23"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2034 closed 6: 1/31 3/31 5/31 7/31 9/30 11/30"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2035 closed 4: 1/29 4/30 7/30 10/29"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2036 closed 1: 2/29"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "2037 closed 1: 2/28"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2038 closed 1: 2/28"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2039 closed 1: 2/28"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2040 closed 1: 2/29"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2041 closed 1: 2/28"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2042 closed 1: 11/13"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2043 closed 1: 11/12"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2044 closed 1: 11/10"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "2045 closed 0: "
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "2033-01-03 23:00 next 2033-01-05 00:00 add 2033-01-05 01:00 diff 172800000 within truefalsetrue"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "2034-01-30 23:00 next 2034-02-01 00:00 add 2034-02-01 01:00 diff 172800000 within truefalsetrue"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "2042-11-12 23:00 next 2042-11-14 00:00 add 2042-11-14 01:00 diff 172800000 within truefalsetrue"
+    }
+  ],
+  "exception": null
+}

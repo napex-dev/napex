@@ -1,0 +1,608 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "good add = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "good addGmt = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "good diff = 3600000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "good isWithin = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "good nextStartDate = 2025-06-04 10:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short id add = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short id addGmt = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short id diff = 3600000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short id isWithin = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short id nextStartDate = 2025-06-04 10:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lower-case id add = System.MathException: invalid id: <id>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lower-case id addGmt = System.MathException: invalid id: <id>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lower-case id diff = System.MathException: invalid id: <id>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lower-case id isWithin = System.MathException: invalid id: <id>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "lower-case id nextStartDate = System.MathException: invalid id: <id>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null id add = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null id addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null id diff = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null id isWithin = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null id nextStartDate = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id add = System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id addGmt = System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id nextStartDate = System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id add = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id addGmt = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id nextStartDate = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "name add = System.StringException: Invalid id: Default"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "name addGmt = System.StringException: Invalid id: Default"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "name diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "name isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "name nextStartDate = System.StringException: Invalid id: Default"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id add = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id nextStartDate = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id add = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id nextStartDate = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start add = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start addGmt = System.MathException: Cannot invoke \"java.util.Calendar.clone()\" because \"startDateCal\" is null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start diff = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start isWithin = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start nextStartDate = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null end add = System.NullPointerException: Interval cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null end addGmt = System.MathException: Cannot invoke \"java.lang.Long.longValue()\" because \"interval\" is null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null end diff = System.NullPointerException: End date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null end isWithin = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null end nextStartDate = 2025-06-04 10:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start, null id add = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start, null id addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start, null id diff = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start, null id isWithin = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "null start, null id nextStartDate = System.NullPointerException: Business Hours Id cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "inactive add = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "inactive addGmt = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "inactive diff = 3600000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "inactive isWithin = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "inactive nextStartDate = 2025-06-04 10:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "default row add = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "default row addGmt = 2025-06-04 11:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "default row diff = 3600000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "default row isWithin = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "default row nextStartDate = 2025-06-04 10:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id, null start add = System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id, null start addGmt = System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id, null start diff = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id, null start isWithin = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "empty id, null start nextStartDate = System.StringException: Invalid id: "
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null start add = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null start addGmt = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null start diff = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null start isWithin = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null start nextStartDate = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null start add = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null start addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null start diff = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null start isWithin = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null start nextStartDate = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id, null start add = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id, null start addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id, null start diff = System.NullPointerException: Start date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id, null start isWithin = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "account id, null start nextStartDate = System.NullPointerException: Target date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null end add = System.NullPointerException: Interval cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null end addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null end diff = System.NullPointerException: End date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null end isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "unknown id, null end nextStartDate = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null end add = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null end addGmt = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null end diff = System.NullPointerException: End date cannot be null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null end isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "text id, null end nextStartDate = System.StringException: Invalid id: abc"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short unknown id add = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short unknown id addGmt = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short unknown id diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short unknown id isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "short unknown id nextStartDate = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sixteen characters add = System.StringException: Invalid id: 01m000000000000A"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sixteen characters addGmt = System.StringException: Invalid id: 01m000000000000A"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sixteen characters diff = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sixteen characters isWithin = System.MathException: BusinessHours record not found.This may indicate: 1) Invalid BusinessHours ID, 2) Data corruption, or 3) Missing setup."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "sixteen characters nextStartDate = System.StringException: Invalid id: 01m000000000000A"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "wrong suffix add = System.MathException: invalid id: 01m000000000000ZZZ"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "wrong suffix addGmt = System.MathException: invalid id: 01m000000000000ZZZ"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "wrong suffix diff = System.MathException: invalid id: 01m000000000000ZZZ"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "wrong suffix isWithin = System.MathException: invalid id: 01m000000000000ZZZ"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "wrong suffix nextStartDate = System.MathException: invalid id: 01m000000000000ZZZ"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "end before start add = 2025-06-04 09:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "end before start addGmt = 2025-06-04 09:00:00"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "end before start diff = -3600000"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "end before start isWithin = true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "end before start nextStartDate = 2025-06-04 10:00:00"
+    }
+  ],
+  "exception": null
+}

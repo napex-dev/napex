@@ -1,0 +1,443 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 06-04 10:20:30.000 within true next 06-04 10:20:00.000 add0 06-04 10:20:30.000 add1ms 06-04 10:20:30.001 add30m 06-04 10:50:30.000 sub1ms 06-04 10:20:29.999 sub30m 06-04 09:50:30.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 06-08 02:20:30.456 within true next 06-08 02:20:00.000 add0 06-08 02:20:30.456 add1ms 06-08 02:20:30.457 add30m 06-08 02:50:30.456 sub1ms 06-08 02:20:30.455 sub30m 06-08 01:50:30.456 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 06-04 10:20:30.000 within true next 06-04 10:20:00.000 add0 06-04 10:20:30.000 add1ms 06-04 10:20:30.001 add30m 06-04 10:50:30.000 sub1ms 06-04 10:20:29.999 sub30m 06-04 09:50:30.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 06-08 02:20:30.456 within true next 06-08 02:20:00.000 add0 06-08 02:20:30.456 add1ms 06-08 02:20:30.457 add30m 06-08 02:50:30.456 sub1ms 06-08 02:20:30.455 sub30m 06-08 01:50:30.456 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Recur 06-04 10:20:30.000 within true next 06-04 10:20:00.000 add0 06-04 10:20:30.000 add1ms 06-04 10:20:00.001 add30m 06-04 10:50:00.000 sub1ms 06-04 10:19:59.999 sub30m 06-04 09:50:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Recur 06-08 02:20:30.456 within true next 06-08 02:20:00.000 add0 06-08 02:20:30.456 add1ms 06-08 02:20:00.457 add30m 06-08 02:50:00.456 sub1ms 06-08 02:20:00.455 sub30m 06-08 01:50:00.456 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 06-04 10:20:30.000 within true next 06-04 10:20:00.000 add0 06-04 10:20:30.000 add1ms 06-04 10:20:00.001 add30m 06-04 10:50:00.000 sub1ms 06-04 10:19:59.999 sub30m 06-04 09:50:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 06-08 02:20:30.456 within true next 06-08 02:20:00.000 add0 06-08 02:20:30.456 add1ms 06-08 02:20:00.457 add30m 06-08 02:50:00.456 sub1ms 06-08 02:20:00.455 sub30m 06-08 01:50:00.456 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 06-04 10:20:30.000 within true next 06-04 10:20:00.000 add0 06-04 10:20:30.000 add1ms 06-04 10:20:00.001 add30m 06-04 10:50:00.000 sub1ms 06-04 10:19:59.999 sub30m 06-04 09:50:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 06-08 02:20:30.456 within false next 06-08 08:00:00.000 add0 06-08 02:20:30.456 add1ms 06-08 08:00:00.001 add30m 06-08 08:30:00.000 sub1ms 06-07 11:59:59.999 sub30m 06-07 11:30:00.000 diff30m 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Evening 06-04 10:20:30.000 within false next 06-05 01:00:00.000 add0 06-04 10:20:30.000 add1ms 06-05 01:00:00.001 add30m 06-05 01:30:00.000 sub1ms 06-04 06:59:59.999 sub30m 06-04 06:30:00.000 diff30m 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Evening 06-08 02:20:30.456 within true next 06-08 02:20:00.000 add0 06-08 02:20:30.456 add1ms 06-08 02:20:00.457 add30m 06-08 02:50:00.456 sub1ms 06-08 02:20:00.455 sub30m 06-08 01:50:00.456 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Off 06-04 10:20:30.000 within true next 06-04 10:20:00.000 add0 06-04 10:20:30.000 add1ms 06-04 10:20:00.001 add30m 06-04 10:50:00.000 sub1ms 06-04 10:19:59.999 sub30m 06-04 09:50:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Off 06-08 02:20:30.456 within false next 06-09 07:00:00.000 add0 06-08 02:20:30.456 add1ms 06-09 07:00:00.001 add30m 06-09 07:30:00.000 sub1ms 06-06 14:59:59.999 sub30m 06-06 14:30:00.000 diff30m 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 11-02 07:30:00.000 within true next 11-02 07:30:00.000 add0 11-02 07:30:00.000 add1ms 11-02 07:30:00.001 add30m 11-02 08:00:00.000 sub1ms 11-02 07:29:59.999 sub30m 11-02 07:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 11-02 08:00:00.000 within true next 11-02 08:00:00.000 add0 11-02 08:00:00.000 add1ms 11-02 08:00:00.001 add30m 11-02 08:30:00.000 sub1ms 11-02 07:59:59.999 sub30m 11-02 07:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 11-02 08:30:00.000 within true next 11-02 08:30:00.000 add0 11-02 08:30:00.000 add1ms 11-02 08:30:00.001 add30m 11-02 09:00:00.000 sub1ms 11-02 08:29:59.999 sub30m 11-02 08:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 11-02 09:00:00.000 within true next 11-02 09:00:00.000 add0 11-02 09:00:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-02 08:59:59.999 sub30m 11-02 08:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 11-02 09:30:00.000 within true next 11-02 09:30:00.000 add0 11-02 09:30:00.000 add1ms 11-02 09:30:00.001 add30m 11-02 10:00:00.000 sub1ms 11-02 09:29:59.999 sub30m 11-02 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 11-02 10:00:00.000 within true next 11-02 10:00:00.000 add0 11-02 10:00:00.000 add1ms 11-02 10:00:00.001 add30m 11-02 10:30:00.000 sub1ms 11-02 09:59:59.999 sub30m 11-02 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 03-09 09:30:00.000 within true next 03-09 09:30:00.000 add0 03-09 09:30:00.000 add1ms 03-09 09:30:00.001 add30m 03-09 10:00:00.000 sub1ms 03-09 09:29:59.999 sub30m 03-09 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 03-09 10:00:00.000 within true next 03-09 10:00:00.000 add0 03-09 10:00:00.000 add1ms 03-09 10:00:00.001 add30m 03-09 10:30:00.000 sub1ms 03-09 09:59:59.999 sub30m 03-09 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Default 03-09 10:30:00.000 within true next 03-09 10:30:00.000 add0 03-09 10:30:00.000 add1ms 03-09 10:30:00.001 add30m 03-09 11:00:00.000 sub1ms 03-09 10:29:59.999 sub30m 03-09 10:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 11-02 07:30:00.000 within true next 11-02 07:30:00.000 add0 11-02 07:30:00.000 add1ms 11-02 07:30:00.001 add30m 11-02 08:00:00.000 sub1ms 11-02 07:29:59.999 sub30m 11-02 07:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 11-02 08:00:00.000 within true next 11-02 08:00:00.000 add0 11-02 08:00:00.000 add1ms 11-02 08:00:00.001 add30m 11-02 08:30:00.000 sub1ms 11-02 07:59:59.999 sub30m 11-02 07:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 11-02 08:30:00.000 within true next 11-02 08:30:00.000 add0 11-02 08:30:00.000 add1ms 11-02 08:30:00.001 add30m 11-02 09:00:00.000 sub1ms 11-02 08:29:59.999 sub30m 11-02 08:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 11-02 09:00:00.000 within true next 11-02 09:00:00.000 add0 11-02 09:00:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-02 08:59:59.999 sub30m 11-02 08:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 11-02 09:30:00.000 within true next 11-02 09:30:00.000 add0 11-02 09:30:00.000 add1ms 11-02 09:30:00.001 add30m 11-02 10:00:00.000 sub1ms 11-02 09:29:59.999 sub30m 11-02 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 11-02 10:00:00.000 within true next 11-02 10:00:00.000 add0 11-02 10:00:00.000 add1ms 11-02 10:00:00.001 add30m 11-02 10:30:00.000 sub1ms 11-02 09:59:59.999 sub30m 11-02 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 03-09 09:30:00.000 within true next 03-09 09:30:00.000 add0 03-09 09:30:00.000 add1ms 03-09 09:30:00.001 add30m 03-09 10:00:00.000 sub1ms 03-09 09:29:59.999 sub30m 03-09 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 03-09 10:00:00.000 within true next 03-09 10:00:00.000 add0 03-09 10:00:00.000 add1ms 03-09 10:00:00.001 add30m 03-09 10:30:00.000 sub1ms 03-09 09:59:59.999 sub30m 03-09 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Open 03-09 10:30:00.000 within true next 03-09 10:30:00.000 add0 03-09 10:30:00.000 add1ms 03-09 10:30:00.001 add30m 03-09 11:00:00.000 sub1ms 03-09 10:29:59.999 sub30m 03-09 10:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 11-02 07:30:00.000 within false next 11-02 09:00:00.000 add0 11-02 07:30:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-01 11:59:59.999 sub30m 11-01 11:30:00.000 diff30m 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 11-02 08:00:00.000 within false next 11-02 09:00:00.000 add0 11-02 08:00:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-01 11:59:59.999 sub30m 11-01 11:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 11-02 08:30:00.000 within false next 11-02 09:30:00.000 add0 11-02 08:30:00.000 add1ms 11-02 09:30:00.001 add30m 11-02 10:00:00.000 sub1ms 11-02 09:29:59.999 sub30m 11-02 09:00:00.000 diff30m -1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 11-02 09:00:00.000 within true next 11-02 09:00:00.000 add0 11-02 09:00:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-01 11:59:59.999 sub30m 11-01 11:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 11-02 09:30:00.000 within true next 11-02 09:30:00.000 add0 11-02 09:30:00.000 add1ms 11-02 09:30:00.001 add30m 11-02 10:00:00.000 sub1ms 11-02 09:29:59.999 sub30m 11-02 09:00:00.000 diff30m 5400000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 11-02 10:00:00.000 within true next 11-02 10:00:00.000 add0 11-02 10:00:00.000 add1ms 11-02 10:00:00.001 add30m 11-02 10:30:00.000 sub1ms 11-02 09:59:59.999 sub30m 11-02 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 03-09 09:30:00.000 within true next 03-09 09:30:00.000 add0 03-09 09:30:00.000 add1ms 03-09 09:30:00.001 add30m 03-09 10:00:00.000 sub1ms 03-09 09:29:59.999 sub30m 03-09 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 03-09 10:00:00.000 within true next 03-09 10:00:00.000 add0 03-09 10:00:00.000 add1ms 03-09 10:00:00.001 add30m 03-09 10:30:00.000 sub1ms 03-09 09:59:59.999 sub30m 03-09 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Dawn 03-09 10:30:00.000 within true next 03-09 10:30:00.000 add0 03-09 10:30:00.000 add1ms 03-09 10:30:00.001 add30m 03-09 11:00:00.000 sub1ms 03-09 10:29:59.999 sub30m 03-09 10:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 11-02 07:30:00.000 within false next 11-02 09:00:00.000 add0 11-02 07:30:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-01 09:29:59.999 sub30m 11-01 09:00:00.000 diff30m 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 11-02 08:00:00.000 within false next 11-02 09:00:00.000 add0 11-02 08:00:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-01 09:29:59.999 sub30m 11-01 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 11-02 08:30:00.000 within false next 11-02 09:30:00.000 add0 11-02 08:30:00.000 add1ms 11-02 09:30:00.001 add30m 11-02 10:00:00.000 sub1ms 11-02 09:29:59.999 sub30m 11-02 09:00:00.000 diff30m -1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 11-02 09:00:00.000 within true next 11-02 09:00:00.000 add0 11-02 09:00:00.000 add1ms 11-02 09:00:00.001 add30m 11-02 09:30:00.000 sub1ms 11-01 09:29:59.999 sub30m 11-01 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 11-02 09:30:00.000 within true next 11-02 09:30:00.000 add0 11-02 09:30:00.000 add1ms 11-02 09:30:00.001 add30m 11-02 10:00:00.000 sub1ms 11-02 09:29:59.999 sub30m 11-02 09:00:00.000 diff30m 5400000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 11-02 10:00:00.000 within true next 11-02 10:00:00.000 add0 11-02 10:00:00.000 add1ms 11-02 10:00:00.001 add30m 11-02 10:30:00.000 sub1ms 11-02 09:59:59.999 sub30m 11-02 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 03-09 09:30:00.000 within true next 03-09 09:30:00.000 add0 03-09 09:30:00.000 add1ms 03-09 09:30:00.001 add30m 03-09 10:00:00.000 sub1ms 03-09 09:29:59.999 sub30m 03-09 09:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 03-09 10:00:00.000 within true next 03-09 10:00:00.000 add0 03-09 10:00:00.000 add1ms 03-09 10:00:00.001 add30m 03-09 10:30:00.000 sub1ms 03-09 09:59:59.999 sub30m 03-09 09:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Gap End 03-09 10:30:00.000 within false next 03-10 08:00:00.000 add0 03-09 10:30:00.000 add1ms 03-10 08:00:00.001 add30m 03-10 08:30:00.000 sub1ms 03-09 10:29:59.999 sub30m 03-09 10:00:00.000 diff30m 0"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 10-24 23:30:00.000 within true next 10-24 23:30:00.000 add0 10-24 23:30:00.000 add1ms 10-24 23:30:00.001 add30m 10-25 00:00:00.000 sub1ms 10-24 23:29:59.999 sub30m 10-24 23:00:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 10-25 00:00:00.000 within false next 10-25 01:00:00.000 add0 10-25 00:00:00.000 add1ms 10-25 01:00:00.001 add30m 10-25 01:30:00.000 sub1ms 10-25 00:59:59.999 sub30m 10-25 00:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 10-25 00:30:00.000 within false next 10-25 01:30:00.000 add0 10-25 00:30:00.000 add1ms 10-25 01:30:00.001 add30m 10-25 02:00:00.000 sub1ms 10-25 01:29:59.999 sub30m 10-25 01:00:00.000 diff30m -1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 10-25 01:00:00.000 within true next 10-25 01:00:00.000 add0 10-25 01:00:00.000 add1ms 10-25 01:00:00.001 add30m 10-25 01:30:00.000 sub1ms 10-25 00:59:59.999 sub30m 10-25 00:30:00.000 diff30m 1800000"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Sb Round 10-25 01:30:00.000 within true next 10-25 01:30:00.000 add0 10-25 01:30:00.000 add1ms 10-25 01:30:00.001 add30m 10-25 02:00:00.000 sub1ms 10-25 01:29:59.999 sub30m 10-25 01:00:00.000 diff30m 5400000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff 0 60 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff -60 0 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff -60 60 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff 0 120 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff 60 120 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff 30 90 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff -1440 1440 172800000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Default diff 60 -60 -7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff 0 60 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff -60 0 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff -60 60 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff 0 120 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff 60 120 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff 30 90 3600000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff -1440 1440 172800000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Open diff 60 -60 -7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff 0 60 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff -60 0 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff -60 60 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff 0 120 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff 60 120 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff 30 90 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff -1440 1440 32400000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Dawn diff 60 -60 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff 0 60 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff -60 0 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff -60 60 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff 0 120 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff 60 120 7200000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff 30 90 0"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff -1440 1440 14400000"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "Sb Gap End diff 60 -60 0"
+    }
+  ],
+  "exception": null
+}

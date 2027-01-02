@@ -1,0 +1,1048 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Default spring open from 03-09 07:00 11111111111111111111111111111111 next "
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Default spring diff 72h 259200000 day 86400000 in window 28800000 back -28800000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 0.5h add 03-09 05:30 gmt 03-09 05:30 sub 03-09 16:30 gmt 03-09 16:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 1h add 03-09 06:00 gmt 03-09 06:00 sub 03-09 16:00 gmt 03-09 16:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 1.5h add 03-09 06:30 gmt 03-09 06:30 sub 03-09 15:30 gmt 03-09 15:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 2h add 03-09 07:00 gmt 03-09 07:00 sub 03-09 15:00 gmt 03-09 15:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 3h add 03-09 08:00 gmt 03-09 08:00 sub 03-09 14:00 gmt 03-09 14:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 4h add 03-09 09:00 gmt 03-09 09:00 sub 03-09 13:00 gmt 03-09 13:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 5h add 03-09 10:00 gmt 03-09 10:00 sub 03-09 12:00 gmt 03-09 12:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 8h add 03-09 13:00 gmt 03-09 13:00 sub 03-09 09:00 gmt 03-09 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default spring 24h add 03-10 05:00 gmt 03-10 05:00 sub 03-08 17:00 gmt 03-08 17:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 07:00 +30m 03-09 07:30 +1h 03-09 08:00 -30m 03-09 06:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 07:30 +30m 03-09 08:00 +1h 03-09 08:30 -30m 03-09 07:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 08:00 +30m 03-09 08:30 +1h 03-09 09:00 -30m 03-09 07:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 08:30 +30m 03-09 09:00 +1h 03-09 09:30 -30m 03-09 08:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 09:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-09 08:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 09:30 +30m 03-09 10:00 +1h 03-09 10:30 -30m 03-09 09:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default spring from 03-09 10:00 +30m 03-09 10:30 +1h 03-09 11:00 -30m 03-09 09:30 diff1h 3600000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Default autumn open from 11-02 06:00 11111111111111111111111111111111 next "
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Default autumn diff 72h 259200000 day 86400000 in window 28800000 back -28800000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 0.5h add 11-02 04:30 gmt 11-02 04:30 sub 11-02 15:30 gmt 11-02 15:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 1h add 11-02 05:00 gmt 11-02 05:00 sub 11-02 15:00 gmt 11-02 15:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 1.5h add 11-02 05:30 gmt 11-02 05:30 sub 11-02 14:30 gmt 11-02 14:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 2h add 11-02 06:00 gmt 11-02 06:00 sub 11-02 14:00 gmt 11-02 14:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 3h add 11-02 07:00 gmt 11-02 07:00 sub 11-02 13:00 gmt 11-02 13:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 4h add 11-02 08:00 gmt 11-02 08:00 sub 11-02 12:00 gmt 11-02 12:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 5h add 11-02 09:00 gmt 11-02 09:00 sub 11-02 11:00 gmt 11-02 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 8h add 11-02 12:00 gmt 11-02 12:00 sub 11-02 08:00 gmt 11-02 08:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Default autumn 24h add 11-03 04:00 gmt 11-03 04:00 sub 11-01 16:00 gmt 11-01 16:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 06:00 +30m 11-02 06:30 +1h 11-02 07:00 -30m 11-02 05:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 06:30 +30m 11-02 07:00 +1h 11-02 07:30 -30m 11-02 06:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 07:00 +30m 11-02 07:30 +1h 11-02 08:00 -30m 11-02 06:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 07:30 +30m 11-02 08:00 +1h 11-02 08:30 -30m 11-02 07:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 08:00 +30m 11-02 08:30 +1h 11-02 09:00 -30m 11-02 07:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 08:30 +30m 11-02 09:00 +1h 11-02 09:30 -30m 11-02 08:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Default autumn from 11-02 09:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-02 08:30 diff1h 3600000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring open from 03-09 07:00 00000000111111111111000000000000 next 03-09 09:00, 03-10 08:00"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring diff 72h 39600000 day 10800000 in window 10800000 back -10800000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 0.5h add 03-09 09:30 gmt 03-09 09:30 sub 03-09 11:30 gmt 03-09 11:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 1h add 03-09 10:00 gmt 03-09 10:00 sub 03-09 11:00 gmt 03-09 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 1.5h add 03-09 10:30 gmt 03-09 10:30 sub 03-09 10:30 gmt 03-09 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 2h add 03-09 11:00 gmt 03-09 11:00 sub 03-09 10:00 gmt 03-09 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 3h add 03-09 12:00 gmt 03-09 12:00 sub 03-09 09:00 gmt 03-09 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 4h add 03-10 09:00 gmt 03-10 09:00 sub 03-08 12:00 gmt 03-08 12:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 5h add 03-10 10:00 gmt 03-10 10:00 sub 03-08 11:00 gmt 03-08 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 8h add 03-11 09:00 gmt 03-11 09:00 sub 03-07 12:00 gmt 03-07 12:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring 24h add 03-15 09:00 gmt 03-15 09:00 sub 03-03 12:00 gmt 03-03 12:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 07:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 12:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 07:30 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 12:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 08:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 12:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 08:30 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 12:30 diff1h 1800000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 09:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 12:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 09:30 +30m 03-09 10:00 +1h 03-09 10:30 -30m 03-09 09:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn spring from 03-09 10:00 +30m 03-09 10:30 +1h 03-09 11:00 -30m 03-09 09:30 diff1h 3600000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn open from 11-02 06:00 00000000000011111111111111110000 next 11-02 09:00, 11-02 09:15, 11-02 09:30, 11-02 09:45, 11-03 09:00"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn diff 72h 46800000 day 18000000 in window 18000000 back -18000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 0.5h add 11-02 09:30 gmt 11-02 09:30 sub 11-02 12:30 gmt 11-02 12:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 1h add 11-02 10:00 gmt 11-02 10:00 sub 11-02 12:00 gmt 11-02 12:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 1.5h add 11-02 10:30 gmt 11-02 10:30 sub 11-02 11:30 gmt 11-02 11:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 2h add 11-02 11:00 gmt 11-02 11:00 sub 11-02 11:00 gmt 11-02 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 3h add 11-02 12:00 gmt 11-02 12:00 sub 11-02 10:00 gmt 11-02 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 4h add 11-02 13:00 gmt 11-02 13:00 sub 11-02 09:00 gmt 11-02 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 5h add 11-03 10:00 gmt 11-03 10:00 sub 11-01 11:00 gmt 11-01 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 8h add 11-03 13:00 gmt 11-03 13:00 sub 11-01 08:00 gmt 11-01 08:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn 24h add 11-07 13:00 gmt 11-07 13:00 sub 10-28 08:00 gmt 10-28 08:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 06:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 06:30 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 07:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 07:30 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 11:30 diff1h 1800000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 08:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 08:30 +30m 11-02 10:00 +1h 11-02 10:30 -30m 11-02 09:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Dawn autumn from 11-02 09:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 11:30 diff1h 7200000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring open from 03-09 07:00 00000000111111000000000000000000 next 03-09 09:00, 03-10 08:00"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring diff 72h 16200000 day 5400000 in window 5400000 back -5400000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 0.5h add 03-09 09:30 gmt 03-09 09:30 sub 03-09 10:00 gmt 03-09 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 1h add 03-09 10:00 gmt 03-09 10:00 sub 03-09 09:30 gmt 03-09 09:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 1.5h add 03-09 10:30 gmt 03-09 10:30 sub 03-09 09:00 gmt 03-09 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 2h add 03-10 08:30 gmt 03-10 08:30 sub 03-08 10:00 gmt 03-08 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 3h add 03-10 09:30 gmt 03-10 09:30 sub 03-08 09:00 gmt 03-08 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 4h add 03-11 09:00 gmt 03-11 09:00 sub 03-07 09:30 gmt 03-07 09:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 5h add 03-12 08:30 gmt 03-12 08:30 sub 03-06 10:00 gmt 03-06 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 8h add 03-14 08:30 gmt 03-14 08:30 sub 03-04 10:00 gmt 03-04 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring 24h add 03-24 09:30 gmt 03-24 09:30 sub 02-22 09:00 gmt 02-22 09:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 07:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 10:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 07:30 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 10:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 08:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 10:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 08:30 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 10:00 diff1h 1800000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 09:00 +30m 03-09 09:30 +1h 03-09 10:00 -30m 03-08 10:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 09:30 +30m 03-09 10:00 +1h 03-09 10:30 -30m 03-09 09:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End spring from 03-09 10:00 +30m 03-09 10:30 +1h 03-10 08:30 -30m 03-09 09:30 diff1h 1800000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn open from 11-02 06:00 00000000000011111100000000000000 next 11-02 09:00, 11-02 09:15, 11-02 09:30, 11-02 09:45, 11-03 09:00"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn diff 72h 19800000 day 9000000 in window 9000000 back -9000000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 0.5h add 11-02 09:30 gmt 11-02 09:30 sub 11-02 10:00 gmt 11-02 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 1h add 11-02 10:00 gmt 11-02 10:00 sub 11-02 09:30 gmt 11-02 09:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 1.5h add 11-02 10:30 gmt 11-02 10:30 sub 11-02 09:00 gmt 11-02 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 2h add 11-03 09:30 gmt 11-03 09:30 sub 11-01 09:00 gmt 11-01 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 3h add 11-03 10:30 gmt 11-03 10:30 sub 11-01 08:00 gmt 11-01 08:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 4h add 11-04 10:00 gmt 11-04 10:00 sub 10-31 08:30 gmt 10-31 08:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 5h add 11-05 09:30 gmt 11-05 09:30 sub 10-30 09:00 gmt 10-30 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 8h add 11-07 09:30 gmt 11-07 09:30 sub 10-28 09:00 gmt 10-28 09:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn 24h add 11-17 10:30 gmt 11-17 10:30 sub 10-18 08:00 gmt 10-18 08:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 06:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 09:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 06:30 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 09:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 07:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 09:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 07:30 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 09:00 diff1h 1800000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 08:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 09:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 08:30 +30m 11-02 10:00 +1h 11-02 10:30 -30m 11-02 09:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap End autumn from 11-02 09:00 +30m 11-02 09:30 +1h 11-02 10:00 -30m 11-01 09:00 diff1h 7200000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring open from 03-09 07:00 00000000000000110000000000000000 next 03-09 10:30, 03-10 09:30"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring diff 72h 12600000 day 1800000 in window 1800000 back -1800000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 0.5h add 03-09 11:00 gmt 03-09 11:00 sub 03-09 10:30 gmt 03-09 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 1h add 03-10 10:00 gmt 03-10 10:00 sub 03-08 11:30 gmt 03-08 11:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 1.5h add 03-10 10:30 gmt 03-10 10:30 sub 03-08 11:00 gmt 03-08 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 2h add 03-10 11:00 gmt 03-10 11:00 sub 03-08 10:30 gmt 03-08 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 3h add 03-11 10:30 gmt 03-11 10:30 sub 03-07 11:00 gmt 03-07 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 4h add 03-12 10:00 gmt 03-12 10:00 sub 03-06 11:30 gmt 03-06 11:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 5h add 03-12 11:00 gmt 03-12 11:00 sub 03-06 10:30 gmt 03-06 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 8h add 03-14 11:00 gmt 03-14 11:00 sub 03-04 10:30 gmt 03-04 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring 24h add 03-25 10:30 gmt 03-25 10:30 sub 02-21 11:00 gmt 02-21 11:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 07:00 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 07:30 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 08:00 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 08:30 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 09:00 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 09:30 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start spring from 03-09 10:00 +30m 03-09 11:00 +1h 03-10 10:00 -30m 03-08 11:30 diff1h 1800000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn open from 11-02 06:00 00000000000000000011111100000000 next 11-02 10:30, 11-03 10:30"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn diff 72h 16200000 day 5400000 in window 5400000 back -5400000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 0.5h add 11-02 11:00 gmt 11-02 11:00 sub 11-02 11:30 gmt 11-02 11:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 1h add 11-02 11:30 gmt 11-02 11:30 sub 11-02 11:00 gmt 11-02 11:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 1.5h add 11-02 12:00 gmt 11-02 12:00 sub 11-02 10:30 gmt 11-02 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 2h add 11-03 11:00 gmt 11-03 11:00 sub 11-01 10:30 gmt 11-01 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 3h add 11-03 12:00 gmt 11-03 12:00 sub 11-01 09:30 gmt 11-01 09:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 4h add 11-04 11:30 gmt 11-04 11:30 sub 10-31 10:00 gmt 10-31 10:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 5h add 11-05 11:00 gmt 11-05 11:00 sub 10-30 10:30 gmt 10-30 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 8h add 11-07 11:00 gmt 11-07 11:00 sub 10-28 10:30 gmt 10-28 10:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn 24h add 11-17 12:00 gmt 11-17 12:00 sub 10-18 09:30 gmt 10-18 09:30"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 06:00 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 06:30 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 07:00 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 07:30 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 08:00 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 08:30 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Gap Start autumn from 11-02 09:00 +30m 11-02 11:00 +1h 11-02 11:30 -30m 11-01 10:30 diff1h 0"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Round spring open from 03-28 22:00 11111111111111111111111111111111 next "
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Round spring diff 72h 259200000 day 86400000 in window 28800000 back -28800000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 0.5h add 03-28 20:30 gmt 03-28 20:30 sub 03-29 07:30 gmt 03-29 07:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 1h add 03-28 21:00 gmt 03-28 21:00 sub 03-29 07:00 gmt 03-29 07:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 1.5h add 03-28 21:30 gmt 03-28 21:30 sub 03-29 06:30 gmt 03-29 06:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 2h add 03-28 22:00 gmt 03-28 22:00 sub 03-29 06:00 gmt 03-29 06:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 3h add 03-28 23:00 gmt 03-28 23:00 sub 03-29 05:00 gmt 03-29 05:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 4h add 03-29 00:00 gmt 03-29 00:00 sub 03-29 04:00 gmt 03-29 04:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 5h add 03-29 01:00 gmt 03-29 01:00 sub 03-29 03:00 gmt 03-29 03:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 8h add 03-29 04:00 gmt 03-29 04:00 sub 03-29 00:00 gmt 03-29 00:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round spring 24h add 03-29 20:00 gmt 03-29 20:00 sub 03-28 08:00 gmt 03-28 08:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-28 22:00 +30m 03-28 22:30 +1h 03-28 23:00 -30m 03-28 21:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-28 22:30 +30m 03-28 23:00 +1h 03-28 23:30 -30m 03-28 22:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-28 23:00 +30m 03-28 23:30 +1h 03-29 00:00 -30m 03-28 22:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-28 23:30 +30m 03-29 00:00 +1h 03-29 00:30 -30m 03-28 23:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-29 00:00 +30m 03-29 00:30 +1h 03-29 01:00 -30m 03-28 23:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-29 00:30 +30m 03-29 01:00 +1h 03-29 01:30 -30m 03-29 00:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round spring from 03-29 01:00 +30m 03-29 01:30 +1h 03-29 02:00 -30m 03-29 00:30 diff1h 3600000"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb Round autumn open from 10-24 22:00 11111111000011111111111111111111 next 10-25 01:00, 10-25 01:15, 10-25 01:30, 10-25 01:45"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Sb Round autumn diff 72h 259200000 day 86400000 in window 28800000 back -28800000"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 0.5h add 10-24 20:30 gmt 10-24 20:30 sub 10-25 07:30 gmt 10-25 07:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 1h add 10-24 21:00 gmt 10-24 21:00 sub 10-25 07:00 gmt 10-25 07:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 1.5h add 10-24 21:30 gmt 10-24 21:30 sub 10-25 06:30 gmt 10-25 06:30"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 2h add 10-24 22:00 gmt 10-24 22:00 sub 10-25 06:00 gmt 10-25 06:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 3h add 10-24 23:00 gmt 10-24 23:00 sub 10-25 05:00 gmt 10-25 05:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 4h add 10-25 00:00 gmt 10-25 00:00 sub 10-25 04:00 gmt 10-25 04:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 5h add 10-25 01:00 gmt 10-25 01:00 sub 10-25 03:00 gmt 10-25 03:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 8h add 10-25 04:00 gmt 10-25 04:00 sub 10-25 00:00 gmt 10-25 00:00"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "Sb Round autumn 24h add 10-25 20:00 gmt 10-25 20:00 sub 10-24 08:00 gmt 10-24 08:00"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-24 22:00 +30m 10-24 22:30 +1h 10-24 23:00 -30m 10-24 21:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-24 22:30 +30m 10-24 23:00 +1h 10-24 23:30 -30m 10-24 22:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-24 23:00 +30m 10-24 23:30 +1h 10-25 00:00 -30m 10-24 22:30 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-24 23:30 +30m 10-25 00:00 +1h 10-25 00:30 -30m 10-24 23:00 diff1h 3600000"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-25 00:00 +30m 10-25 01:30 +1h 10-25 02:00 -30m 10-25 00:30 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-25 00:30 +30m 10-25 02:00 +1h 10-25 02:30 -30m 10-25 01:00 diff1h 0"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "Sb Round autumn from 10-25 01:00 +30m 10-25 01:30 +1h 10-25 02:00 -30m 10-25 00:30 diff1h 7200000"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Day 2025-03-07 Fri 14:00 diff 28800000 add1h 2025-03-07 Fri 15:00 add9h 2025-03-10 Mon 15:00 addGmt9h 2025-03-10 Mon 15:00 sub9h 2025-03-07 Fri 13:00 next 2025-03-10 Mon 08:00 2025-03-10 Mon 08:00 within truetrue"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Day 2025-03-28 Fri 14:00 diff 32400000 add1h 2025-03-28 Fri 15:00 add9h 2025-03-31 Mon 14:00 addGmt9h 2025-03-31 Mon 14:00 sub9h 2025-03-28 Fri 14:00 next 2025-03-31 Mon 07:00 2025-03-31 Mon 07:00 within truetrue"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Day 2025-10-24 Fri 13:00 diff 25200000 add1h 2025-10-24 Fri 14:00 add9h 2025-10-27 Mon 15:00 addGmt9h 2025-10-27 Mon 15:00 sub9h 2025-10-24 Fri 11:00 next 2025-10-27 Mon 08:00 2025-10-27 Mon 08:00 within truetrue"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Day 2025-10-31 Fri 14:00 diff 28800000 add1h 2025-10-31 Fri 15:00 add9h 2025-11-03 Mon 15:00 addGmt9h 2025-11-03 Mon 15:00 sub9h 2025-10-31 Fri 13:00 next 2025-11-03 Mon 08:00 2025-11-03 Mon 08:00 within truetrue"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Evening 2025-03-07 Fri 14:00 diff 64800000 add1h 2025-03-08 Sat 03:00 add9h 2025-03-09 Sun 05:00 addGmt9h 2025-03-09 Sun 05:00 sub9h 2025-03-09 Sun 05:00 next 2025-03-09 Sun 02:00 2025-03-10 Mon 01:00 within falsefalse"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Evening 2025-03-28 Fri 14:00 diff 64800000 add1h 2025-03-29 Sat 02:00 add9h 2025-03-30 Sun 04:00 addGmt9h 2025-03-30 Sun 04:00 sub9h 2025-03-30 Sun 04:00 next 2025-03-30 Sun 01:00 2025-03-31 Mon 01:00 within falsefalse"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Evening 2025-10-24 Fri 13:00 diff 64800000 add1h 2025-10-25 Sat 02:00 add9h 2025-10-26 Sun 04:00 addGmt9h 2025-10-26 Sun 04:00 sub9h 2025-10-26 Sun 04:00 next 2025-10-26 Sun 01:00 2025-10-27 Mon 01:00 within falsefalse"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb Evening 2025-10-31 Fri 14:00 diff 64800000 add1h 2025-11-01 Sat 02:00 add9h 2025-11-02 Sun 04:00 addGmt9h 2025-11-02 Sun 04:00 sub9h 2025-11-02 Sun 04:00 next 2025-11-02 Sun 01:00 2025-11-03 Mon 02:00 within falsefalse"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Default +100h 2026-01-09 Fri 16:00 gmt 2026-01-09 Fri 16:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Default +500h 2026-01-26 Mon 08:00 gmt 2026-01-26 Mon 08:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Default +2000h 2026-03-29 Sun 20:00 gmt 2026-03-29 Sun 20:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Default +6000h 2026-09-12 Sat 12:00 gmt 2026-09-12 Sat 12:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Default year 31536000000"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Round +100h 2026-01-09 Fri 16:00 gmt 2026-01-09 Fri 16:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Round +500h 2026-01-26 Mon 08:00 gmt 2026-01-26 Mon 08:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Round +2000h 2026-03-29 Sun 20:00 gmt 2026-03-29 Sun 20:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Round +6000h 2026-09-12 Sat 12:00 gmt 2026-09-12 Sat 12:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Sb Round year 31536000000"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Day +100h 2026-01-21 Wed 16:00 gmt 2026-01-21 Wed 16:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Day +500h 2026-04-01 Wed 15:00 gmt 2026-04-01 Wed 15:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Day +2000h 2026-12-21 Mon 12:00 gmt 2026-12-21 Mon 12:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Day +6000h 2028-11-20 Mon 12:00 gmt 2028-11-20 Mon 12:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Sb Day year 7516800000"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Dawn +100h 2026-01-30 Fri 12:00 gmt 2026-01-30 Fri 12:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Dawn +500h 2026-05-10 Sun 12:00 gmt 2026-05-10 Sun 12:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Dawn +2000h 2027-05-21 Fri 09:00 gmt 2027-05-21 Fri 09:00"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "Sb Dawn +6000h 2030-02-14 Thu 12:00 gmt 2030-02-14 Thu 12:00"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "Sb Dawn year 5256000000"
+    }
+  ],
+  "exception": null
+}

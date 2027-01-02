@@ -1,0 +1,83 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "BusinessHours 01m create false update false delete false query true custom false"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Holiday 0C0 create true update true delete true query true custom false"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "row Sb Full 2025-06-05 00:00:00 allday true min null null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "row Sb Lap 2025-06-10 00:00:00 allday false min 780 900"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "row Sb Loose 2025-06-12 00:00:00 allday true min null null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "row Sb Part 2025-06-10 00:00:00 allday false min 720 840"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "row Sb Spring 2025-03-30 00:00:00 allday true min null null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "unlinked and linked 12"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "before plain true default true day 06-04 true 06-05 false 06-10 false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "inserted plain true default true day 06-04 true 06-05 false 06-10 false"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "moved plain true default true day 06-04 false 06-05 true 06-10 false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "delete System.DmlException: Delete failed. First exception on row 0 with id <holiday>; first error: DELETE_FAILED, The holiday you are attempting to delete is in use by business hours. To delete the holiday, you must first remove it from all business hours through the <A href=/<holiday>>holiday detail page</A>.: \n: []"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "rolled back plain true default true day 06-04 true 06-05 false 06-10 false"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "new row System.TypeException: DML not allowed on BusinessHours"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "insert hours System.TypeException: DML not allowed on BusinessHours"
+    }
+  ],
+  "exception": null
+}

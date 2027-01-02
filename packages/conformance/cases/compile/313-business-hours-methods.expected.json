@@ -1,0 +1,16 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_BhMethods","problem":null},
+    {"name":"Sb_BhObject","problem":{"message":"Method does not exist or incorrect signature: void getSObjectType() from the type System.BusinessHours","line":7},"others":[{"message":"Illegal assignment from BusinessHours to System.BusinessHours","line":12}]},
+    {"name":"Sb_BhSameNameVariable","problem":{"message":"Method does not exist or incorrect signature: void isWithin(Id, Datetime) from the type BusinessHours","line":4},"others":[{"message":"Method does not exist or incorrect signature: void nextStartDate(Id, Datetime) from the type BusinessHours","line":6}]},
+    {
+      "name": "Sb_BhArgumentTypes",
+      "problem": {"message":"Method does not exist or incorrect signature: void isWithin(Object, Datetime) from the type System.BusinessHours","line":3},
+      "others": [{"message":"Method does not exist or incorrect signature: void isWithin(Integer, Datetime) from the type System.BusinessHours","line":4},{"message":"Method does not exist or incorrect signature: void isWithin(BusinessHours, Datetime) from the type System.BusinessHours","line":5},{"message":"Method does not exist or incorrect signature: void isWithin(Id) from the type System.BusinessHours","line":6},{"message":"Method does not exist or incorrect signature: void nextStartDate(Id, Datetime, Integer) from the type System.BusinessHours","line":7},{"message":"Method does not exist or incorrect signature: void add() from the type System.BusinessHours","line":8},{"message":"Method does not exist or incorrect signature: void add(Id, Datetime, Decimal) from the type System.BusinessHours","line":9},{"message":"Method does not exist or incorrect signature: void addGmt(Id, Datetime, Double) from the type System.BusinessHours","line":10},{"message":"Method does not exist or incorrect signature: void diff(Id, Datetime, Long) from the type System.BusinessHours","line":11},{"message":"Illegal assignment from Long to Integer","line":12},{"message":"Illegal assignment from Datetime to Time","line":13},{"message":"Illegal assignment from Boolean to String","line":14}]
+    },
+    {"name":"Sb_BhUnknownMethods","problem":{"message":"Method does not exist or incorrect signature: void isOpen(NULL, NULL) from the type System.BusinessHours","line":2},"others":[{"message":"Method does not exist or incorrect signature: void subtract(NULL, NULL, Integer) from the type System.BusinessHours","line":3},{"message":"Method does not exist or incorrect signature: void isWithin(NULL, Datetime) from the type BusinessHours","line":4},{"message":"Method does not exist or incorrect signature: void isWithin(NULL, Datetime) from the type BusinessHours","line":5},{"message":"Method does not exist or incorrect signature: void diff(NULL, NULL, NULL) from the type BusinessHours","line":6},{"message":"Variable does not exist: isWithin","line":7}]},
+    {"name":"Sb_BhDate","problem":null},
+    {"name":"Sb_BhAccountArgument","problem":null}
+  ]
+}

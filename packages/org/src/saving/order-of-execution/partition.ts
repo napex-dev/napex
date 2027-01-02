@@ -13,7 +13,7 @@ export function kindsOf(verb: Verb, rows: readonly ApexObject[], batch: readonly
 }
 
 const MAX_CHUNKS = 10;
-const BATCH_SIZE = 200;
+export const BATCH_SIZE = 200;
 
 const objectOf = (row: ApexObject): string => sobject(row).describe.name;
 

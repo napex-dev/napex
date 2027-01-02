@@ -6,6 +6,7 @@ import type { OrgRun } from '../../records/index.ts';
 import { accessView, idOf } from '../../access/index.ts';
 import { traceRefused } from '../order-of-execution/trace.ts';
 import { dmlException } from '../order-of-execution/exception.ts';
+import { BATCH_SIZE } from '../order-of-execution/partition.ts';
 import { save } from '../order-of-execution/save.ts';
 import { isFromId, recordFromId } from '../order-of-execution/rows.ts';
 import type { DmlRow, RowError, RowResult, SaveRequest } from '../order-of-execution/types.ts';
@@ -49,6 +50,7 @@ export function saveChecked(host: SaveHost, request: SaveRequest): RowResult[] {
   if (unthrown.length) throw dmlException(host.loc, verb, unthrown, rows);
   if (!refused.size) return save(host, request);
   const keep = rows.filter((_, i) => !refused.has(i));
+  if (keep.length && rows.length > BATCH_SIZE && verb !== 'undelete') throw new NotImplementedError('a partial save of more than 200 records, some of them refused for access', host.loc);
   const saved = keep.length ? save(host, { ...request, rows: keep }) : [];
   let next = 0;
   return rows.map((_, i) => (refused.has(i) ? { id: refusedIds.get(i) ?? null, errors: [refused.get(i)!] } : saved[next++]!));

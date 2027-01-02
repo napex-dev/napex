@@ -1,0 +1,37 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {
+      "name": "Sb_QueryOperators",
+      "problem": {"message":"Illegal assignment from String to Boolean","line":4},
+      "others": [
+        {"message":"Illegal assignment from Account to Boolean","line":7},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":10},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":13},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":16},
+        {"message":"Illegal assignment from Integer to Boolean","line":19},
+        {"message":"Method does not exist or incorrect signature: void get(String) from the type List<Account>","line":25},
+        {"message":"Illegal assignment from Account to Boolean","line":28},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":31},
+        {"message":"Illegal assignment from Schema.SObjectType to Boolean","line":34},
+        {"message":"Illegal assignment from Account to Boolean","line":37},
+        {"message":"Illegal assignment from List<Account> to Boolean","line":40},
+        {"message":"Illegal assignment from Integer to Boolean","line":43},
+        {"message":"Illegal assignment from String to Boolean","line":46},
+        {"message":"Variable does not exist: Name","line":49},
+        {"message":"Method does not exist or incorrect signature: void get(String) from the type List<SObject>","line":52},
+        {"message":"Illegal assignment from Integer to Boolean","line":55},
+        {"message":"Illegal assignment from SObject to Boolean","line":58},
+        {"message":"Illegal assignment from Account to Boolean","line":61},
+        {"message":"Illegal assignment from List<SObject> to Boolean","line":64},
+        {"message":"Illegal assignment from List<SObject> to Boolean","line":67},
+        {"message":"Illegal assignment from Account to List<Account>","line":79},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, Contact","line":82},
+        {"message":"Incompatible types in null coalescing operator: List<Account>, String","line":85},
+        {"message":"Illegal assignment from String to Integer","line":94},
+        {"message":"Variable does not exist: Name","line":106},
+        {"message":"Method does not exist or incorrect signature: void get(String) from the type List<SObject>","line":109}
+      ]
+    }
+  ]
+}

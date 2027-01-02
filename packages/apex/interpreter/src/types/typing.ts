@@ -228,6 +228,8 @@ export function findTypeByName(program: Program, name: string, byName = false): 
 
 const isPrivateInner = (cls: UserClass): boolean => !!cls.outer && !cls.decl.modifiers.some((m) => m === 'public' || m === 'global');
 
+export const foundNoRow = (v: Value): boolean => v?.t === 'Ref' && !!v.v.queryResult && (v.v.native as { items: Value[] }).items.length === 0;
+
 export function onlyRow(list: ApexObject): Value {
   const rows = (list.native as { items: Value[] }).items;
   if (rows.length === 0) throw new ApexException('System.QueryException', 'List has no rows for assignment to SObject');

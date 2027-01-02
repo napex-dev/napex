@@ -15,7 +15,14 @@ Recording cannot run in production or a sandbox. A shortcut that trusts a local 
 ## In the code
 
 - `packages/conformance/src/scratch-orgs/deploy.ts`, `deployPackage`: Deploys a package and waits for it. A deploy that fails changes nothing in the org.
-- `packages/conformance/src/scratch-orgs/deploy.ts`, `holds`: Whether the org holds exactly these sources, compiled. It asks the org, not a note of the last deploy: agents share the scratch orgs, and another one may have deployed since. The org drops whitespace at the end of a body.
+- `packages/conformance/src/scratch-orgs/deploy.ts`, `notHeld`: The sources the org does not hold exactly, compiled. It asks the org, not a note of the last deploy: agents share the scratch orgs, and another one may have deployed since. The org drops whitespace at the end of a body.
+- `packages/conformance/src/scratch-orgs/deploy.ts`, `deployedOf`: The Tooling API gives 200 rows with a Body at a time. When only the first page was read, every run with a test class deployed all of cases/tests again, about a minute each.
+- `packages/conformance/src/suite-classes.ts`, `neededBy`: The classes a case's text reaches by name, in strings too, and every trigger of its suites, since a trigger acts on a case that does not name it. A class nobody names cannot change the outcome, and one that does not compile then stops only its own cases.
+- `packages/conformance/src/scratch-orgs/deploy.ts`, `deploySources`: A class the org holds in an older version can refuse the new version of one it uses, so a refused deploy is tried once with the whole suite.
+- `packages/conformance/src/record/writes-nothing.ts`, `writesNothing`: Ten scripts at once meet each other's committed records and queued jobs. It looks for words, in strings and comments too: a script that is wrongly held to write only runs alone.
+- `packages/conformance/src/record/clean-org.ts`, `cleanOrg`: A run that is killed leaves its records, and the next one would count them. So a run that reads records also cleans before it starts.
+- `packages/conformance/src/ask/packed-runs.ts`, `answersOf`: The org names one compile error a run, and an unclosed brace is reported in a later question, so a refusal counts only for a question asked alone.
+- `packages/conformance/src/ask/question.ts`, `blockOf`: A savepoint around each question that writes keeps its rows from the next one. It counts as a DML statement, so a question about limits runs alone and without company.
 - `packages/conformance/src/record/record.ts`, `decodeLog`: The org's debug log writes `|` in a message as `&#124;`, which would end a log field. No other entity is decoded: a message with `&lt;` is the program's own (case strings/001 prints escapeHtml4).
 - `packages/conformance/src/record/record.ts`, `parseDebugLog`: A log ends with a newline; drop it so it is not added to the last message.
 - `packages/conformance/src/record/record.ts`, `recordTestCase`: deploying compiled the class

@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { suiteClasses, type Case, type ScratchOrg } from '@napex/conformance';
+import type { ApexSource } from './scratch-orgs/deploy.ts';
+import { neededBy } from './suite-classes.ts';
 
 let dir: string;
 beforeEach(() => {
@@ -12,6 +14,7 @@ beforeEach(() => {
     writeFileSync(join(dir, suite, `${suite === 'plain' ? 'A' : 'JSON'}.cls`), 'public class X {}');
   }
   writeFileSync(join(dir, 'shadow', 'shadows-platform'), '');
+  writeFileSync(join(dir, 'case.apex'), 'A.run();');
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -33,7 +36,7 @@ function fakeOrg() {
   return { org, ran };
 }
 
-const caseIn = (suite: string) => ({ kind: 'script', classesDir: join(dir, suite) }) as Case;
+const caseIn = (suite: string) => ({ kind: 'script', path: join(dir, 'case.apex'), classesDir: join(dir, suite) }) as Case;
 
 describe('suiteClasses', () => {
   it('holds classes that shadow platform names only while their own cases record', async () => {
@@ -45,5 +48,20 @@ describe('suiteClasses', () => {
     for (const c of cases) await suites.fit(c);
     await suites.rest();
     expect(ran).toEqual(['deploy plain', 'deploy shadow', 'remove']);
+  });
+});
+
+describe('neededBy', () => {
+  const source = (name: string, body = '', type: ApexSource['type'] = 'ApexClass'): ApexSource => ({ type, name, body, apiVersion: 68 });
+  const suite = [source('A', 'class A { B b; }'), source('B', 'class B {}'), source('Broken', 'class'), source('T', 'trigger T on Account (before insert) { Handler.run(); }', 'ApexTrigger'), source('Handler')];
+  const names = (texts: string[]) => neededBy(texts, suite).map((s) => s.name).sort();
+
+  it('takes the classes a case reaches by name, in any case or in a string, and every trigger with what it calls', () => {
+    expect(names(['a.run();'])).toEqual(['A', 'B', 'Handler', 'T']);
+    expect(names(["Type.forName('B')"])).toEqual(['B', 'Handler', 'T']);
+  });
+
+  it('takes the whole suite for a case that lists the classes of the org', () => {
+    expect(names(['[SELECT Name FROM ApexClass]'])).toHaveLength(suite.length);
   });
 });

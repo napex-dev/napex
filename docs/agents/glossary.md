@@ -51,6 +51,10 @@ _Avoid_: fixture, golden test
 The outcome a scratch org produced for a conformance case: whether it compiled, the debug lines, and the uncaught exception. The answers in `packages/conformance/flow-answers/` are the recordings of the flow hunt, one for each question.
 _Avoid_: snapshot, expected output
 
+**Ask**:
+Many small questions put to a scratch org in a few calls, each with its own answer and Napex's beside it. It writes no recording until its questions are kept as a case.
+_Avoid_: probe, query
+
 **Hunt**:
 A search for every difference between Napex and an org in one rule: questions generated from a map of its inputs, answered by the org in one go and compared. What it finds is fixed by rule and proven on questions held out until then.
 _Avoid_: fuzzing, sweep

@@ -7,7 +7,7 @@ import type { DebugLine, RunResult } from '@napex/apex-interpreter';
 import type { Recording } from './recordings.ts';
 import { CASES_DIR, expectedBeside, readJson, writeJson, type CaseDetails, type CaseKind } from './case.ts';
 import { runtimeForCase, userFor } from './local/case-runtime.ts';
-import { recordCase } from './record/record.ts';
+import { recordCase, recordQuietCases } from './record/record.ts';
 import { parseCaseHeader } from './scratch-orgs/variants.ts';
 import { runSteps } from './steps.ts';
 
@@ -76,6 +76,7 @@ export const scriptKind: CaseKind<Recording, Omit<Recording, 'apiVersion'>> = {
     return actual.notImplemented ? { shown, gap: actual.notImplemented } : { shown, made: actual };
   },
   record: recordCase,
+  recordTogether: recordQuietCases,
   recorded: (c) => readJson<Recording>(c.expectedPath),
   write: (c, recording) => writeJson(c.expectedPath, recording),
   differences: (_c, recorded, made) => compareOutcomes(recorded, made),

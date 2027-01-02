@@ -1,9 +1,32 @@
 # Cases
 
+## Ask first
+
+`conformance ask` gives an org's answers in seconds, with Napex's answer beside each that differs. It writes no file. Ask until the rule is clear, then keep what shows it.
+
+```
+npm run -s napex -- conformance ask - --with n='null | -1 | 0 | 99' <<'APEX'
+'abc'.left($n)
+'abc'.right($n)
+Account a = new Account(Name = 'x'); insert a; System.debug(a.Id != null);
+APEX
+```
+
+- A line is a question: an expression, whose value is shown, or statements, which show their own with `System.debug`. Put `---` lines between questions of several lines.
+- `--with` fills `$name` with each of its values, in every combination. Ask hundreds at once: one call to the org holds 60.
+- Each question has its own answer: a value, an exception, a compile error, or what stops the transaction. What it writes is rolled back.
+- `--setup '<apex>'` goes before the questions, for a class or variable they share.
+- `--keep <area>/<slug>` writes the questions as a case and records it. It names the ones that need a case of their own.
+
+Write a case by hand for what `ask` does not reach: a test class, several transactions, async jobs, triggers, or classes of a suite.
+
+## Writing one
+
 `npm run -s napex -- conformance new <area> <slug>` writes a stub with the next free number in `packages/conformance/cases/<area>/` and prints its path.
 
 - Print each value the case depends on with `System.debug`, one per line, and cover the edges: null, empty, the error message.
 - Put many runtime questions in one script, each with its exception caught so that the next one runs.
+- Record them in one run, with every filter in one command. A run deploys only the classes its cases name, and a long run uses several orgs.
 
 | Kind | File | Good to know |
 | --- | --- | --- |

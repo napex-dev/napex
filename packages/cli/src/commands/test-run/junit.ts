@@ -30,6 +30,7 @@ function methodProblem(m: MethodSummary, allowGaps: boolean): Problem | undefine
   if (m.notImplemented) return { element: allowGaps ? 'skipped' : 'error', message: m.notImplemented, type: m.stoppedBy === 'setup' ? 'Setup' : 'Gap' };
   if (m.outcome === 'Pass') return undefined;
   const message = m.message ?? '';
+  if (m.timedOut) return { element: 'error', message, type: 'Timeout', trace: m.stackTrace };
   return { element: 'failure', message, type: /^([\w.]+): /.exec(message)?.[1], trace: m.stackTrace };
 }
 

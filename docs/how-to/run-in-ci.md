@@ -56,5 +56,6 @@ Point your CI system at the two files. They are written when tests fail too.
 | Every test to pass | Nothing. This is the default |
 | Gaps not to fail it | `--allow-gaps` |
 | A minimum coverage | `--min-coverage 75` |
+| A test that never ends to stop sooner than after 60 seconds | `--timeout 20` |
 
 With `--allow-gaps`, the JUnit file shows a Gap as `skipped`. The [exit codes](../reference/cli/index.md#exit-codes) are in the CLI reference.

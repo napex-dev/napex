@@ -55,6 +55,7 @@ export function nativeContext({ objects = [], program = {}, ...stated }: Partial
       census: undefined,
       tracing: false,
       freshStatics: () => {},
+      checkStop: () => {},
       leavesOut: () => false,
       idCounters: () => undefined,
       orgData: () => [],

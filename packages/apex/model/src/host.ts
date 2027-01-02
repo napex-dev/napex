@@ -31,6 +31,7 @@ export interface ProgramPort {
   adopt(v: Value, types?: Set<string>): Value;
   stackTraceOf(err: ApexException): string;
   freshStatics(): void;
+  checkStop(): void;
   leavesOut(what: Leavable, starts: () => boolean): boolean;
   onOwnStack(loc: SourceLoc, run: (ctx: NativeContext) => void): void;
 }

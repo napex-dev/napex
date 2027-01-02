@@ -13,6 +13,7 @@ export const OWN_FLAGS: Record<string, OwnFlag> = {
   '--seed': { value: true, rc: true, path: true },
   '--jobs': { value: true, rc: true },
   '--heap': { value: true, rc: true },
+  '--timeout': { value: true, rc: true },
   '--target-org': { value: true, rc: true },
   '--output': { value: true },
   '--package-xml': { value: true },

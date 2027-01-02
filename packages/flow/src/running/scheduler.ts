@@ -42,6 +42,7 @@ export function advance(frames: readonly Frame[], flow: CompiledFlow): Failure[]
     for (const iv of active) {
       let wait: Wait<any> | undefined;
       while (iv.at && !wait) {
+        iv.frame.host.checkStop();
         const step = runElement(iv);
         if (step === null) iv.at = null;
         else if (isWait(step)) wait = step;

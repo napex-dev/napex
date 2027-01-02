@@ -22,6 +22,12 @@ Every method runs in a new `Run`, so statics, limits and native-class state star
 
 Apex has no sleep, so tests wait by reading the clock in a loop. After one test method has read it 10,000 times, each further read moves the clock one millisecond ahead. Everything reads this clock, `nowMs()` in the Apex model; never call `Date.now()` in the runtime or standard library. The clock is never set back. Scripts and previews use the machine's.
 
+## A test that never ends is stopped
+
+A method, or the `@TestSetup` of a class, that runs longer than `--timeout` is stopped by Napex. The default is 60 seconds of real time, as in the preview: far above what a test takes, so a slow machine does not change a result. It is a failure and not a Gap, so `--allow-gaps` does not excuse it, and the message says that no org has this limit. It is not a `System.LimitException`: no `catch` takes it and no `finally` runs.
+
+The run looks at the clock itself, at loop turns, calls and flow steps. Ending a worker from outside was rejected: it loses the results of the class's other methods and the line the test was at, and a run on one thread has no worker. The cost is that one call into Napex that never returns is not stopped.
+
 ## `--covering` selects by name
 
 `napex test --covering X` runs the test classes whose own source names X, in code or a string. Selecting by reachability was rejected: in NPSP the median class is reached by 366 of 396 test classes and named by 1. A trigger is covered by the tests that name its object.

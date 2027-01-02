@@ -134,6 +134,8 @@ export interface StackFrame {
   system?: true;
 }
 
+export const stackText = (frames: readonly StackFrame[]): string => frames.map((f) => (f.system ? '(System Code)' : `${f.name}: line ${f.line}, column 1`)).join('\n');
+
 export type TriggerEvent = `${'before' | 'after'} ${'insert' | 'update' | 'delete' | 'undelete'}`;
 
 export interface TriggerFailure {

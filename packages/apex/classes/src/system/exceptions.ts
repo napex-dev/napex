@@ -8,6 +8,7 @@ import {
   defaultObjectString,
   defineNativeClasses,
   integer,
+  stackText,
   string,
   uncatchableException,
   type ApexObject,
@@ -156,7 +157,7 @@ function stackTrace(ctx: NativeContext, self: Value): string {
   const { stack: frames, noApexFrame, untraced, cause, rebuilt } = state(self);
   if (untraced) throw new NotImplementedError('getStackTraceString() of a caught VisualforceException', ctx.loc);
   if (noApexFrame) throw new NotImplementedError('getStackTraceString() of a cause chain without an Apex frame', ctx.loc);
-  const own = rebuilt ? 'External entry point' : frames.map((f) => (f.system ? '(System Code)' : `${f.name}: line ${f.line}, column 1`)).join('\n');
+  const own = rebuilt ? 'External entry point' : stackText(frames);
   return cause === null ? own : `${own}\nCaused by\n${stackTrace(ctx, cause)}`;
 }
 

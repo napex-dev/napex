@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { integer } from '@napex/apex-model';
 import type { Batch, CompiledFlow, Element, Frame } from './compiled.ts';
+import type { FlowHost } from './host.ts';
 import { advance } from './scheduler.ts';
 
-const frame = (id: number): Frame => ({ host: undefined as never, flow: undefined as never, slots: [integer(id)], record: undefined, prior: undefined, recordWritable: true, recordIsCopy: false });
+const frame = (id: number): Frame => ({ host: { checkStop: () => {} } as FlowHost, flow: undefined as never, slots: [integer(id)], record: undefined, prior: undefined, recordWritable: true, recordIsCopy: false });
 const idOf = (fr: Frame): number => (fr.slots[0] as { v: number }).v;
 
 describe('the in-step scheduler', () => {

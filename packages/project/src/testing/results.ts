@@ -11,6 +11,7 @@ export interface MethodSummary {
   ms: number;
   notImplemented?: string;
   stoppedBy?: StoppedBy;
+  timedOut?: true;
   canLeaveOut?: Leavable;
   leftOut?: Leavable[];
   seeAllData?: true;
@@ -51,6 +52,7 @@ export function resultOfRun(target: string, run: TestRun, allDebug = false): Cla
       stackTrace: m.stackTrace,
       ms: m.ms ?? 0,
       ...(m.notImplemented ? { notImplemented: m.notImplemented, stoppedBy: stoppedBy(m.gapKind) } : {}),
+      ...(m.timedOut ? { timedOut: m.timedOut } : {}),
       ...(m.canLeaveOut ? { canLeaveOut: m.canLeaveOut } : {}),
       ...(m.leftOut ? { leftOut: m.leftOut } : {}),
       ...(m.seeAllData ? { seeAllData: true as const } : {}),

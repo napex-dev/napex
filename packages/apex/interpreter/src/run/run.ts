@@ -5,7 +5,7 @@ import { ApexException, NotImplementedError, DEFAULT_USER, type ApexObject, type
 import type { UserClass } from '@napex/apex-type-checker';
 import { type Build, type CodeFrame, type Frame, Names } from '../program/scope.ts';
 import type { Hits } from '../coverage/hits.ts';
-import { checkStop } from './stop.ts';
+import { ApexTimedOut, checkStop, Timer } from './stop.ts';
 import type { Converter } from '../types/convert.ts';
 import { Program } from '../program/program.ts';
 import { heapSize, HeapWalk, type SizeHook } from './heap-size.ts';
@@ -72,6 +72,7 @@ export interface RunSettings {
   readonly hits?: Hits;
   readonly trace?: boolean;
   readonly heap?: LimitMode;
+  readonly timeout?: number;
   readonly warn?: (message: string) => void;
   readonly classStates?: Map<object, unknown>;
   readonly leaveOut?: ReadonlySet<string>;
@@ -146,6 +147,7 @@ export class Run {
   readonly hits: Hits | undefined;
   readonly tracing: boolean;
   readonly heap: HeapMeter | undefined;
+  private readonly timer: Timer | undefined;
   readonly warn: ((message: string) => void) | undefined;
   private readonly leaveOut: ReadonlySet<string>;
   readonly leftOut = new Set<Leavable>();
@@ -166,6 +168,7 @@ export class Run {
     this.tracing = !!settings.trace;
     this.warn = settings.warn;
     this.leaveOut = settings.leaveOut ?? new Set();
+    this.timer = settings.timeout === undefined ? undefined : new Timer(settings.timeout);
     const mode = settings.heap ?? 'warn';
     this.heap = mode === 'off' ? undefined : new HeapMeter(mode, () => this.reachable(), () => this.program.natives.heapLimit?.(this.context(this.location)) ?? Infinity);
   }
@@ -250,8 +253,15 @@ export class Run {
 
   descend(): void {
     if (this.nesting >= MAX_STACK_DEPTH) throw tooDeep();
-    checkStop();
+    this.checkStop(this.location);
     this.nesting++;
+  }
+
+  checkStop(loc: SourceLoc): void {
+    checkStop();
+    if (this.timer === undefined || !this.timer.isOver()) return;
+    this.location = loc;
+    throw new ApexTimedOut(this.timer.seconds, this.callStack());
   }
 
   ascend(): void {

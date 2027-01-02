@@ -1,5 +1,5 @@
 import { ApexSyntaxError, parseAnonymous, parseClass, parseTrigger, type Annotation } from '@napex/apex-parser';
-import { ApexException, Census, CensusAbort, NotImplementedError, type CensusHit, type GapKind, type Leavable, type FeatureParameter, type FlowRunnerPort, type JobRunnerPort, type OrgSchema, type NativeClasses, type SeedRecord, type UserSettings } from '@napex/apex-model';
+import { ApexException, Census, stackText, CensusAbort, NotImplementedError, type CensusHit, type GapKind, type Leavable, type FeatureParameter, type FlowRunnerPort, type JobRunnerPort, type OrgSchema, type NativeClasses, type SeedRecord, type UserSettings } from '@napex/apex-model';
 import { withCensus, type TestMethodResult } from './run/census-verdict.ts';
 import { ended, runAnonymous, runEntry as runMethodEntry, seedStates } from './host/entry.ts';
 import { testFailure } from './run/exceptions.ts';
@@ -14,6 +14,7 @@ import { Checker, allClasses, buildClass, type UserClass, type CheckCache, type 
 import { runHost } from './host/run-host.ts';
 import { NativeBug } from './program/native-bug.ts';
 import type { LimitMode, OverLimit } from './run/heap-meter.ts';
+import { ApexTimedOut } from './run/stop.ts';
 
 export type { DebugLine } from './run/run.ts';
 export type { TestMethodResult } from './run/census-verdict.ts';
@@ -91,6 +92,7 @@ export interface RuntimeOptions {
   trace?: boolean;
   coverage?: boolean;
   heap?: LimitMode;
+  timeout?: number;
   leaveOut?: readonly string[];
 }
 
@@ -306,7 +308,7 @@ function newRuntime(shared: Shared, warn: ((message: string) => void) | undefine
       const seeAllData = (anns: Annotation[]) => anns.find((a) => a.name.toLowerCase() === 'istest')?.params.seealldata?.toLowerCase() === 'true';
       const hits = options.coverage && !census ? new Hits() : undefined;
       const classStates = new Map<object, unknown>();
-      const newRun = (seeAll?: boolean) => new Run(runHost, loaded.program, { ...settings, orgData: visible(seeAll ? (options.orgData ?? []) : []), test: true, isolated: !seeAll, user, census, hits, classStates });
+      const newRun = (seeAll?: boolean) => new Run(runHost, loaded.program, { ...settings, orgData: visible(seeAll ? (options.orgData ?? []) : []), test: true, timeout: options.timeout, isolated: !seeAll, user, census, hits, classStates });
 
       let setup: { states: CarriedStates } | { failure: Omit<TestMethodResult, 'name' | 'ms'> } | undefined;
       let setupHits: CensusHit[] = [];
@@ -381,6 +383,7 @@ function runEntry(interp: Run, fn: () => void): Omit<TestMethodResult, 'name' | 
     fn();
     return { outcome: 'Pass', message: null, stackTrace: null, debug: [...interp.debugLog] };
   } catch (err) {
+    if (err instanceof ApexTimedOut) return { outcome: 'Fail', timedOut: true, message: err.message, stackTrace: stackText(err.frames), debug: [...interp.debugLog] };
     if (err instanceof UnitProblem) return { outcome: 'Fail', message: `compile error: ${err.message}`, stackTrace: null, debug: [...interp.debugLog] };
     try {
       if (err instanceof ApexException) return { outcome: 'Fail', ...testFailure(interp, err), debug: [...interp.debugLog] };

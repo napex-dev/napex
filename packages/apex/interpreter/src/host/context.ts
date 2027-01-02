@@ -71,6 +71,9 @@ export class CallContext implements NativeContext, ProgramPort {
   get census(): Census | undefined {
     return this.rt.census;
   }
+  checkStop(): void {
+    this.rt.checkStop(this.loc);
+  }
   debug(level: string, message: string): void {
     this.rt.debug(this.loc.line, level, message);
   }

@@ -16,7 +16,6 @@ import { loopVariable } from '../coverage/coverage-lines.ts';
 import { after, before, probeOf } from '../coverage/probes.ts';
 import { catchClause, throwValue } from '../run/exceptions.ts';
 import { truthy } from '../operators/value-semantics.ts';
-import { checkStop } from '../run/stop.ts';
 import { conforms, requireType } from '../types/typing.ts';
 
 export const block = (b: Build, s: A.Block): Exec => before(inSequence(innerBlock(b), s.stmts), probeOf(b, s));
@@ -94,7 +93,7 @@ export function whileStmt(b: Build, s: A.WhileStmt): Exec {
   const body = before(compileStmt(innerBlock(b), s.body), probeOf(b, s));
   return (rt, f) => {
     while (cond(rt, f)) {
-      checkStop();
+      rt.checkStop(s.loc);
       const done = body(rt, f);
       if (done === BREAK) break;
       if (done === RETURN) return RETURN;
@@ -108,7 +107,7 @@ export function doWhile(b: Build, s: A.DoWhileStmt): Exec {
   const body = compileStmt(innerBlock(b), s.body);
   return (rt, f) => {
     do {
-      checkStop();
+      rt.checkStop(s.loc);
       const done = body(rt, f);
       if (done === BREAK) break;
       if (done === RETURN) return RETURN;
@@ -126,7 +125,7 @@ export function forStmt(outer: Build, s: A.ForStmt): Exec {
   return (rt, f) => {
     for (const start of init) start(rt, f);
     while (cond(rt, f)) {
-      checkStop();
+      rt.checkStop(s.loc);
       const done = body(rt, f);
       if (done === BREAK) break;
       if (done === RETURN) return RETURN;
@@ -169,7 +168,7 @@ export function forEach(outer: Build, s: A.ForEachStmt): Exec {
     if (it === null) throw nullPointer();
     while (truthy(rt, hasNext(rt, it, []))) {
       f.locals[slot] = conv(rt.program, next(rt, it, []));
-      checkStop();
+      rt.checkStop(s.loc);
       const done = body(rt, f);
       if (done === BREAK) break;
       if (done === RETURN) return RETURN;

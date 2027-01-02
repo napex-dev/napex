@@ -17,6 +17,7 @@ export interface SessionOptions {
   debug?: boolean;
   coverage?: boolean;
   heap?: LimitMode;
+  timeout?: number;
 }
 
 function parseTarget(project: OpenedProject, target: string): { className: string; methods?: string[] } {
@@ -46,7 +47,7 @@ export function openSession(opts: SessionOptions): Session {
   const project = projectOrRefuse(opts);
   const data = readOrgData(project, opts.seedDir);
   const checkCache = !process.env.NAPEX_NO_CACHE ? new CheckCache() : undefined;
-  const assembled = assembleRun(project, { seed: data.records, checkCache, census: opts.census, coverage: opts.coverage, trace: opts.trace, heap: opts.heap });
+  const assembled = assembleRun(project, { seed: data.records, checkCache, census: opts.census, coverage: opts.coverage, trace: opts.trace, heap: opts.heap, timeout: opts.timeout });
 
   return {
     project,

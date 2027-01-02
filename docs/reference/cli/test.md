@@ -23,6 +23,7 @@ napex test --all                        # everything
 | `--census` | Go on past each Gap and list them all |
 | `--jobs <n>` | Number of threads. Default: your CPU cores |
 | `--heap <mode>` | What to do about a test [over the heap limit](#heap): `warn` (default), `strict` or `off` |
+| `--timeout <seconds>` | Stop a test that [takes longer](#timeout). Default: `60`. `off` lets it run on |
 | `--seed <dir>` | [Seed data](../configuration.md#seed-data) for `SeeAllData=true` tests |
 | `--include-packages` | With `--all`, also run the tests in namespaced `--source` folders |
 | `--verbose` | Show every class and method, every Gap and every warning |
@@ -108,6 +109,20 @@ It cannot be combined with coverage or `--junit`.
 | `strict` | `System.LimitException` where an org throws it. An org looks only after every 50 MiB of allocations, so a test can hold more than the limit and pass, with the warning |
 | `off` | Nothing is counted, and `getHeapSize()` returns `0` |
 
+## Timeout
+
+Napex stops a test method that has run for 60 seconds and goes on with the next. The test fails, whatever the code catches, and the report shows the line it was at:
+
+```console
+ ✗ InvoiceServiceTest › retries
+   Napex stopped this test after 60 s, which is no limit of an org. --timeout changes how long a test may take
+   force-app/main/default/classes/InvoiceService.cls:31
+```
+
+Each method has the time to itself, and so has `@TestSetup`, which fails every method of its class when it is stopped. The time is real time on your machine, not the org's CPU time.
+
+Napex looks at the time at each loop turn, call and flow step. One call that never comes back, such as a regular expression that takes forever, is not stopped. A loop that also fills the memory may end the run before the 60 seconds are up; a lower `--timeout` names its test.
+
 ## `--json`
 
 One document, the same for one class and for many. The keys in brackets are there only with their flag.
@@ -116,7 +131,7 @@ One document, the same for one class and for many. The keys in brackets are ther
 | --- | --- |
 | `summary` | Classes: `classes`, `passing`, `failing`, `notImplemented`, `empty`, `compileErrors`, `crashed`. `methods`: `total`, `pass`, `fail`, `notImplemented`, and `setup`, those of `notImplemented` that stopped at a setup problem, and `leftOut`, those that would have started something left out. `gaps`: each `feature`, its `kind` (`gap`, `setup`, `compile-error`), the `classes` and `methods` it blocks, an `example`, and `canLeaveOut` where `--leave-out` gets past it. `setup`: each `problem`, its `fix`, the `classes` and `methods` it blocks, and the class names in `stops`. `ms` |
 | `classes` | By name: `target`, `className`, `status`, `compileProblem`, `error` (`message`, `frames`), `ms` and `methods` |
-| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, `peakHeap` (approximate bytes, not with `--heap off`), and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `canLeaveOut` (what `--leave-out` takes to get past the Gap), `leftOut` (what was left out and would have started), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
+| `classes[].methods` | `name`, `outcome` (`Pass`, `Fail`), `message`, `stackTrace`, `ms`, `peakHeap` (approximate bytes, not with `--heap off`), and where they apply `notImplemented`, `stoppedBy` (`gap` or `setup`), `canLeaveOut` (what `--leave-out` takes to get past the Gap), `leftOut` (what was left out and would have started), `timedOut` (`true` when [`--timeout`](#timeout) stopped it), `seeAllData`, `census` and `debug` (with `--trace` or `--verbose`: `line`, `level`, `message`) |
 | `warnings` | What the run had to say beside the results |
 | [`covering`] | `units` asked for, and the `uncovered` ones no test class names |
 | [`census`] | `methods`, `blocked`, `gaps`, `projectData` and `compileErrors` |

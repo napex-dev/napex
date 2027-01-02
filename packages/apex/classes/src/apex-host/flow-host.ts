@@ -23,6 +23,7 @@ export const flowHost = (ctx: NativeContext) => ({
   get census() {
     return programOf(ctx).census;
   },
+  checkStop: () => programOf(ctx).checkStop(),
   save: (verb: Verb, rows: ApexObject[]) =>
     save(saveHost(ctx), { verb, rows, allOrNone: false, ofFlow: true }).flatMap(({ errors, success }, index) =>
       errors.length && !success ? [{ index, code: errors[0]!.code, message: errors[0]!.message }] : []),

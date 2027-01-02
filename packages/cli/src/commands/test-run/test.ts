@@ -32,6 +32,15 @@ function coverageFlags(inv: Invocation): CoverageFlags {
   return { coverage: true, minimum, lcov: reportFileOf(inv, '--lcov') };
 }
 
+const DEFAULT_TIMEOUT = 60;
+
+function timeoutOf(inv: Invocation): number | undefined {
+  const given = inv.value('--timeout') ?? String(DEFAULT_TIMEOUT);
+  if (given === 'off') return undefined;
+  if (!/^\d+(\.\d+)?$/.test(given) || Number(given) === 0) throw new CliError(`--timeout needs a number of seconds above 0, or off, got ${given}`);
+  return Number(given);
+}
+
 function testRequest(inv: Invocation, { coverage, minimum }: CoverageFlags): TestRequest {
   const all = inv.has('--all');
   const jobsFlag = inv.value('--jobs');
@@ -55,6 +64,7 @@ function testRequest(inv: Invocation, { coverage, minimum }: CoverageFlags): Tes
     minimum,
     trace: inv.has('--trace'),
     heap: limitMode(inv, '--heap'),
+    timeout: timeoutOf(inv),
     debug: inv.verbose,
     allowGaps: inv.has('--allow-gaps'),
   };

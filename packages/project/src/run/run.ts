@@ -18,6 +18,7 @@ export interface RunOptions {
   trace?: boolean;
   coverage?: boolean;
   heap?: LimitMode;
+  timeout?: number;
 }
 
 export interface ProjectRun {
@@ -38,7 +39,7 @@ function runtimeUser(project: OpenedProject): UserSettings | undefined {
   return given && { timeZone: given.timeZone ?? DEFAULT_USER.timeZone, locale: given.locale ?? DEFAULT_USER.locale, ...(given.currency && { currency: given.currency }) };
 }
 
-export function assembleRun(opened: OpenedProject, { seed: given = [], checkCache, census, coverage, trace, heap }: RunOptions = {}): ProjectRun {
+export function assembleRun(opened: OpenedProject, { seed: given = [], checkCache, census, coverage, trace, heap, timeout }: RunOptions = {}): ProjectRun {
   const { project, seed } = withSeededRecordTypes(opened, given);
   const orgData = seed.filter((r) => !isSetupObject(r.sobject));
   const setup = readSetupData(project);
@@ -59,6 +60,7 @@ export function assembleRun(opened: OpenedProject, { seed: given = [], checkCach
     coverage,
     trace,
     heap,
+    timeout,
     leaveOut: project.leaveOut,
   };
   const fakes = fakeClasses(project);

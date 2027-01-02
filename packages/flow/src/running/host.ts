@@ -33,6 +33,7 @@ interface FlowFormulas {
 export interface FlowHost extends FlowSaving, FlowQuerying, FlowFormulas {
   readonly loc: SourceLoc;
   readonly census: Census | undefined;
+  checkStop(): void;
   leavesOut: LeavesOut;
   sobject(name: string): SObjectDescribe | undefined;
   sobjectByKeyPrefix(prefix: string): SObjectDescribe | undefined;

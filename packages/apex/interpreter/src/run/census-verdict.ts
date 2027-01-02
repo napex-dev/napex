@@ -11,6 +11,7 @@ export interface TestMethodResult {
   message: string | null;
   stackTrace: string | null;
   notImplemented?: string;
+  timedOut?: true;
   seeAllData?: true;
   ms?: number;
   debug?: DebugLine[];

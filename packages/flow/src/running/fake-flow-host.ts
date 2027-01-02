@@ -58,6 +58,7 @@ export function fakeFlows(definitions: FlowDefinition[], stated: Partial<FlowHos
   const host: FlowHost = {
     loc: undefined as never,
     census: undefined,
+    checkStop: () => {},
     leavesOut: () => false,
     save: (statement, rows) => {
       saved.push({ statement, rows });

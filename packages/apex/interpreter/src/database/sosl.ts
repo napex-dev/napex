@@ -14,6 +14,7 @@ export function searchText(text: string, loc: SourceLoc, valueOf: (name: string)
     return { ...boundLimits(searchOf(parsed), valueOf), ...(term !== undefined && { term }) };
   } catch (err) {
     if (!(err instanceof ApexSyntaxError)) throw err;
+    if (/^Invalid string literal/.test(err.errors[0]!.message)) throw new ApexException('System.QueryException', err.errors[0]!.message);
     throw new NotImplementedError(`SOSL string the parser rejects: ${text}`, loc);
   }
 }

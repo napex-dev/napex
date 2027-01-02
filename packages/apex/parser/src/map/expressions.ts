@@ -40,10 +40,11 @@ import {
 } from '@apexdevtools/apex-parser';
 import type { ParserRuleContext } from 'antlr4';
 import * as A from '../ast.ts';
-import { Mapper, listOf, unescapeString } from './mapper.ts';
+import { Mapper, listOf } from './mapper.ts';
+import { apexString } from './string-escapes.ts';
 import { arrayDepth } from './array-creator.ts';
 import { mapTypeRef } from './type-ref.ts';
-import { textBlockValue } from './text-block.ts';
+import { textBlockLines } from './text-block.ts';
 import { mapSoql } from './soql.ts';
 import { mapSosl } from './sosl.ts';
 
@@ -220,9 +221,9 @@ function mapLiteral(mp: Mapper, ctx: LiteralContext): A.Literal | A.Unsupported 
     if (/[dD]$/.test(text)) return { kind: 'Literal', type: 'Double', value: text.slice(0, -1), loc };
     return { kind: 'Literal', type: 'Decimal', value: text, loc };
   }
-  if (ctx.StringLiteral()) return { kind: 'Literal', type: 'String', value: unescapeString(text.slice(1, -1)), loc };
+  if (ctx.StringLiteral()) return { kind: 'Literal', type: 'String', value: apexString(mp, text.slice(1, -1), ctx), loc };
   if (ctx.BooleanLiteral()) return { kind: 'Literal', type: 'Boolean', value: text.toLowerCase() === 'true', loc };
   if (ctx.NULL()) return { kind: 'Literal', type: 'Null', value: null, loc };
-  if (ctx.MultilineStringLiteral()) return { kind: 'Literal', type: 'String', value: textBlockValue(text), loc };
+  if (ctx.MultilineStringLiteral()) return { kind: 'Literal', type: 'String', value: apexString(mp, textBlockLines(text), ctx), loc };
   return mp.unsupported(feature`literal`, ctx);
 }

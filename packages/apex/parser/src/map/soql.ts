@@ -18,7 +18,8 @@ import {
 import type { ParserRuleContext, TerminalNode } from 'antlr4';
 import type { AggregateFn, QueryOp } from '@napex/apex-model';
 import type * as A from '../ast.ts';
-import { Mapper, AGGREGATE_IN_WHERE, aggregateOf, unescapeString } from './mapper.ts';
+import { Mapper, AGGREGATE_IN_WHERE, aggregateOf } from './mapper.ts';
+import { queryString } from './string-escapes.ts';
 import { mapExpr } from './expressions.ts';
 import { mapSoqlDateLiteral } from './soql-dates.ts';
 import { mapSoqlFrom, resolveAliases } from './soql-from.ts';
@@ -190,7 +191,7 @@ function mapSoqlCond(mp: Mapper, c: WhereConditionalExpressionContext, col: (ctx
   if (f && label) return mapSoqlCompare(mp, label, f.comparisonOperator(), f.value(), { col, gap, toLabel: true });
   const date = dateFunctionPath(mp, f?.soqlFunction());
   if (f && date) return mapSoqlCompare(mp, date.field, f.comparisonOperator(), f.value(), { col, gap, path: date.path });
-  if (f?.soqlFunction() && f.value()) note(f.soqlFunction(), mapSoqlValue(mp, f.value(), col));
+  if (f?.soqlFunction() && f.value()) note(f.soqlFunction(), mapSoqlValue(mp, f.value(), col, f.comparisonOperator()));
   if (!f || !field) {
     gap('a WHERE condition on a function or formula');
     return { kind: 'and', items: [] };
@@ -211,15 +212,15 @@ function mapSoqlCompare(mp: Mapper, field: FieldNameContext, operator: Compariso
   const ops: Record<string, QueryOp> = { '=': '=', '!=': '!=', '<>': '!=', '<': '<', '>': '>', '<=': '<=', '>=': '>=', like: 'like', in: 'in', notin: 'not in', includes: 'includes', excludes: 'excludes' };
   const op = ops[opText];
   if (!op) gap(`the SOQL operator ${opText}`);
-  return { kind: 'compare', path: path ?? mapSoqlPath(mp, field), col: col(field), op: op ?? '=', value: mapSoqlValue(mp, value, col), ...(fn ? { fn } : {}), ...(toLabel ? { toLabel } : {}) };
+  return { kind: 'compare', path: path ?? mapSoqlPath(mp, field), col: col(field), op: op ?? '=', value: mapSoqlValue(mp, value, col, operator), ...(fn ? { fn } : {}), ...(toLabel ? { toLabel } : {}) };
 }
 
-function mapSoqlValue(mp: Mapper, v: ValueContext, col: (ctx: ParserRuleContext) => number): A.SoqlValue {
+function mapSoqlValue(mp: Mapper, v: ValueContext, col: (ctx: ParserRuleContext) => number, operator: ComparisonOperatorContext): A.SoqlValue {
   const loc = mp.loc(v);
   const lit = (type: A.LiteralType, value: string | boolean | null): A.SoqlValue => ({ kind: 'literal', literal: { kind: 'Literal', type, value, loc } });
   if (v.NULL()) return lit('Null', null);
   if (v.BooleanLiteral()) return lit('Boolean', v.BooleanLiteral().getText().toLowerCase() === 'true');
-  if (v.StringLiteral()) return lit('String', unescapeString(v.StringLiteral().getText().slice(1, -1)));
+  if (v.StringLiteral()) return lit('String', queryString(mp, v.StringLiteral().getText().slice(1, -1), v, !!operator.LIKE()));
   if (v.IntegerLiteral()) return lit('Integer', v.IntegerLiteral().getText());
   if (v.signedNumber()) {
     const t = v.signedNumber().getText();
@@ -234,6 +235,6 @@ function mapSoqlValue(mp: Mapper, v: ValueContext, col: (ctx: ParserRuleContext)
   }
   if (v.subQuery()) return { kind: 'subquery', query: mapQuery(mp, v.subQuery(), col) };
   if (v.boundExpression()) return { kind: 'bind', expr: mapExpr(mp, v.boundExpression().expression()) };
-  if (v.valueList()) return { kind: 'list', items: v.valueList().value_list().map((x) => mapSoqlValue(mp, x, col)) };
+  if (v.valueList()) return { kind: 'list', items: v.valueList().value_list().map((x) => mapSoqlValue(mp, x, col, operator)) };
   return { kind: 'unsupported', feature: `the SOQL value ${v.getText()}` };
 }

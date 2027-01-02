@@ -6,6 +6,7 @@ import type { ParserRuleContext } from 'antlr4';
 import type * as A from '../ast.ts';
 import type { Mapper } from './mapper.ts';
 import { mapExpr } from './expressions.ts';
+import { filterAsQueryText, refuseInFind, unreadString } from './string-escapes.ts';
 import { mapSoqlHaving, mapSoqlPath } from './soql.ts';
 
 const LEAD_LOOKBACK = 200;
@@ -51,11 +52,14 @@ function bindsIn(mp: Mapper, node: ParserRuleContext): A.SoslExpr['boundNames'] 
 
 export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslExpr | A.Unsupported {
   const clauses = s.soslClauses();
+  for (const c of clauses.soslWithClause_list()) if (c.StringLiteral()) unreadString(c.StringLiteral().getText(), 'WITH METADATA', loc);
   if (clauses.UPDATE()) return mp.unsupported(feature`SOSL with UPDATE`, s);
   const group = clauses.searchGroup();
   const scope = group ? (group.getText().toUpperCase().replace(/FIELDS$/, '') as A.SoslScope) : null;
   const withs = [...clauses.soslWithClause_list().map(mapWith), ...(clauses.limitClause() ? [mapLimit(clauses.limitClause())] : [])];
   const bound = s.boundExpression();
+  const term = /'(.*)'$/s.exec(s.FindLiteral()?.getText() ?? '')?.[1];
+  if (term) refuseInFind(mp, term, s);
   const returning: A.SoslReturning[] = [];
   const boundNames: A.SoslExpr['boundNames'] = [];
   const list = clauses.fieldSpecList();
@@ -86,7 +90,7 @@ export function mapSosl(mp: Mapper, s: SoslLiteralContext, loc: A.Loc): A.SoslEx
       query,
       object: spec.soslId_list()[0]!.getText(),
       fields,
-      ...(filter && { where: written(filter) }),
+      ...(filter && { where: filterAsQueryText(filter) }),
       ...(order && { orderBy: written(order) }),
       ...(limit && { limit: written(limit).replace(/^limit\s+/i, '') }),
       ...(offset && { offset: written(offset).replace(/^offset\s+/i, '') }),

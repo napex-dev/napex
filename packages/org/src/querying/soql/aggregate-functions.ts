@@ -39,10 +39,10 @@ const PLACES = 40;
 
 const quotient = ({ unscaled, scale }: Decimal, count: number): number => Number(`${(unscaled * 10n ** BigInt(PLACES)) / BigInt(count)}e-${scale + PLACES}`);
 
-export function groupMatches(c: QueryCondition, holds: (c: Extract<QueryCondition, { kind: 'compare' }>) => boolean): boolean {
-  if (c.kind === 'not') return !groupMatches(c.item, holds);
-  if (c.kind === 'compare') return holds(c);
-  return c.kind === 'and' ? c.items.every((x) => groupMatches(x, holds)) : c.items.some((x) => groupMatches(x, holds));
+export function groupMatches(c: QueryCondition, holds: (c: Extract<QueryCondition, { kind: 'compare' }>, negated: boolean) => boolean, negated = false): boolean {
+  if (c.kind === 'not') return groupMatches(c.item, holds, !negated);
+  if (c.kind === 'compare') return holds(c, negated);
+  return (c.kind === 'and') !== negated ? c.items.every((x) => groupMatches(x, holds, negated)) : c.items.some((x) => groupMatches(x, holds, negated));
 }
 
 function keyOf(v: Value): string {

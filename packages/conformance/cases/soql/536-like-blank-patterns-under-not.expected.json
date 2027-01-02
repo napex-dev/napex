@@ -1,0 +1,278 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null like {4}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null not not {4}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null not or {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null not and {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null parent {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "null parent not {1}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" like {4}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" not not {4}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" not or {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" not and {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" parent {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\" parent not {1}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] like {4}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] not not {4}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] not or {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] not and {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] parent {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null] parent not {1}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] like {24}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] not {134}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] not not {24}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] not or {34}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] not and {134}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] parent {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[null,\"b%\"] parent not {1}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] like {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] not not {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] not or {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] not and {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] parent {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[] parent not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" like {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" not not {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" not or {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" not and {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" parent {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\" \" parent not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] like {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] not not {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] not or {234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] not and {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] parent {}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\" \"] parent not {1234}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Ids {3}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Ids not {124}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id set {3}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Ids with null {34}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "single Id {3}"
+    }
+  ],
+  "exception": null
+}

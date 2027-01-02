@@ -32,7 +32,7 @@ export type QueryOperand = Value | Value[] | { t: 'LastNDays'; days: number; now
 export type QueryCondition =
   | { kind: 'and' | 'or'; items: QueryCondition[] }
   | { kind: 'not'; item: QueryCondition }
-  | { kind: 'compare'; path: string[]; op: QueryOp; value: QueryOperand; semiJoin?: Query; fn?: AggregateFn; literal?: true; toLabel?: true; temporalLiteral?: 'date' | 'datetime' };
+  | { kind: 'compare'; path: string[]; op: QueryOp; value: QueryOperand; elementType?: string; semiJoin?: Query; fn?: AggregateFn; literal?: true; toLabel?: true; temporalLiteral?: 'date' | 'datetime' };
 
 export type QueryOp = '=' | '!=' | '<' | '>' | '<=' | '>=' | 'like' | 'in' | 'not in' | 'includes' | 'excludes';
 

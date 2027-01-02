@@ -1,0 +1,373 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "not not-in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "not not-in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "not not brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "not not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "or in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "or in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "or not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "or not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "not or brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "not or query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "not and brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "not and query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "parent in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "parent in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "parent not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "parent not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "semi-join bind brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "semi-join bind query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "semi-join bind not brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "semi-join bind not query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "anti-join bind brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "anti-join bind query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "toLabel in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "toLabel in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "toLabel not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "toLabel not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "picklist in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "picklist in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "picklist not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "picklist not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "number in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "number in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "number not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "number not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "currency in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "currency in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "currency not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "currency not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "datetime in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "datetime in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "datetime not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "datetime not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "boolean in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "boolean in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "boolean not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "boolean not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "parent id in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "parent id in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "parent id not in brackets System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "parent id not in query System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "no other condition System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "child subquery System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "child subquery not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "count in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 83,
+      "level": "DEBUG",
+      "message": "countQuery in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "countQueryWithBinds in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "locator in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "locator brackets in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "cursor in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "cursorWithBinds in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 89,
+      "level": "DEBUG",
+      "message": "having in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "having query in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "count not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 92,
+      "level": "DEBUG",
+      "message": "countQuery not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "countQueryWithBinds not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "locator not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "locator brackets not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "cursor not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "cursorWithBinds not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "having not in System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "having query not in System.NullPointerException: Attempt to de-reference a null object"
+    }
+  ],
+  "exception": null
+}

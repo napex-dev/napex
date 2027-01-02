@@ -1,0 +1,208 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "field of an object {3}"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "method {3}"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "method not {124}"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "method list System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list field System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "array System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "array field System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "cast to Set {3}"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "cast to List System.NullPointerException: Attempt to de-reference a null object"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "ternary {3}"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "not in {124}"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "not not-in {3}"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "or {13}"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "parent in {234}"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "parent not in {1}"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "semi-join {}"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "semi-join not {1}"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "picklist {1234}"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "picklist not {}"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "toLabel {1234}"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "number {1234}"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "number not {}"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "currency {1234}"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "currency not {}"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "datetime {}"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "datetime not {1234}"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "boolean {1234}"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "boolean not {}"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "Set<Account> on Id {}"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "Set<Account> on Id not {1234}"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "Set<Id> parent {234}"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "Set<Id> parent not {1}"
+    },
+    {
+      "line": 73,
+      "level": "DEBUG",
+      "message": "count in 1"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "locator in 1"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "having in 1"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "child in 0000"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "count not in 3"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "locator not in 3"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "having not in 3"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "child not in 1000"
+    }
+  ],
+  "exception": null
+}

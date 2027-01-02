@@ -1,0 +1,203 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Account id set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Open__c id set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c id set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Account qualifiedapiname set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Open__c qualifiedapiname set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c qualifiedapiname set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Account developername set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Open__c developername set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c developername set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Account namespaceprefix null eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Open__c namespaceprefix null eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c namespaceprefix null eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account label set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Open__c label set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c label set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account masterlabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Open__c masterlabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c masterlabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account plurallabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Open__c plurallabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c plurallabel set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account durableid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Open__c durableid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c durableid set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Account keyprefix set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Open__c keyprefix set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c keyprefix set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Account internalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Open__c internalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c internalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Account externalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Open__c externalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c externalsharingmodel set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Account deploymentstatus null eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Open__c deploymentstatus set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c deploymentstatus set eq=0 ne=1 other=0 isnull=0 notnull=1"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "Account iscustomsetting set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "Sb_Open__c iscustomsetting set eq=1 ne=0 other=0 isnull=1 notnull=0"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c iscustomsetting set eq=1 ne=0 other=0 isnull=0 notnull=1"
+    }
+  ],
+  "exception": null
+}

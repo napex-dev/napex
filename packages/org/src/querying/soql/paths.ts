@@ -23,6 +23,10 @@ export function fieldAt(at: Asking, d: SObjectDescribe, path: readonly string[])
   return lookup && !isPolymorphic(lookup) ? fieldAt(at, describeOf(at, relationshipType(lookup)), rest) : undefined;
 }
 
+export function objectAt(at: Asking, d: SObjectDescribe, path: readonly string[]): SObjectDescribe {
+  return path.length < 2 ? d : objectAt(at, describeOf(at, relationshipType(findRelationship(d, path[0]!)!)), path.slice(1));
+}
+
 export function columnFieldAt(at: Asking, d: SObjectDescribe, path: readonly string[]): FieldDescribe | undefined {
   const lookup = path.length === 2 ? findRelationship(d, path[0]!) : undefined;
   return lookup && isPolymorphic(lookup) ? polymorphicField(at, lookup, path[1]!) : fieldAt(at, d, path);

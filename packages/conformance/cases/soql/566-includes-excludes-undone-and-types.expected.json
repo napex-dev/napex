@@ -1,0 +1,278 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "rolled back joined= notin=rs in= ex=nrs"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "insert failed STRING_TOO_LONG"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "failed insert joined= notin=rs in= ex=nrs"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "only assigned joined=r notin=nrs in= ex=nrs"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "never mentioned joined=r notin=nrs in= ex=nrs"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "stored and kept joined= notin=rs in=k ex=nrs"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Id INCLUDES ('x') -> System.QueryException: invalid operator on id field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Id EXCLUDES ('x') -> System.QueryException: invalid operator on id field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Name INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Name EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Kin__c INCLUDES ('x') -> System.QueryException: invalid operator on id field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Kin__c EXCLUDES ('x') -> System.QueryException: invalid operator on id field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Amount__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Amount__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Money__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Money__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Rate__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Rate__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Day__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Day__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c At__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c At__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Clock__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Clock__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Flag__c INCLUDES ('x') -> System.QueryException: boolean fields can only use the = or != operator"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Flag__c EXCLUDES ('x') -> System.QueryException: boolean fields can only use the = or != operator"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Mail__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Mail__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Phone__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Phone__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Site__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Site__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Memo__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Memo__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Text__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c Text__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c State__c INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c State__c EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c toLabel(Multi__c) INCLUDES ('Red') -> accepted"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "Sb_Prior__c toLabel(Multi__c) EXCLUDES ('Red') -> accepted"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_FiltType__c Long__c INCLUDES ('x') -> System.QueryException: field 'Long__c' can not be filtered in a query call"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Sb_FiltType__c Long__c EXCLUDES ('x') -> System.QueryException: field 'Long__c' can not be filtered in a query call"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account NumberOfEmployees INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account NumberOfEmployees EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account AnnualRevenue INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account AnnualRevenue EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account BillingLatitude INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account BillingLatitude EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account BillingAddress INCLUDES ('x') -> System.QueryException: Address fields can only be filtered using Distance expressions"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Account BillingAddress EXCLUDES ('x') -> System.QueryException: Address fields can only be filtered using Distance expressions"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Task Subject INCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Task Subject EXCLUDES ('x') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Attachment Body INCLUDES ('x') -> System.QueryException: field 'Body' can not be filtered in a query call"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "Attachment Body EXCLUDES ('x') -> System.QueryException: field 'Body' can not be filtered in a query call"
+    }
+  ],
+  "exception": null
+}

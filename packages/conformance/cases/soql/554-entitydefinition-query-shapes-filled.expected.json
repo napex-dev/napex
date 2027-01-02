@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY QualifiedApiName => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY QualifiedApiName DESC => 3 Sb_Open__c Contact Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY NamespacePrefix NULLS LAST, QualifiedApiName DESC => 3 Sb_Open__c Contact Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') LIMIT 2 => 2 Account Contact"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') FOR UPDATE ! System.QueryException: SObject type does not allow locking rows"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ALL ROWS => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') WITH SECURITY_ENFORCED ! System.QueryException: WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead."
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') WITH USER_MODE => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') WITH SYSTEM_MODE => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName, COUNT(Id) FROM EntityDefinition WHERE QualifiedApiName = 'Account' GROUP BY QualifiedApiName ! System.QueryException: field Id does not support aggregate operator COUNT"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) FROM EntityDefinition WHERE QualifiedApiName = 'Account' ! System.QueryException: field Id does not support aggregate operator COUNT"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT MAX(QualifiedApiName) FROM EntityDefinition WHERE QualifiedApiName = 'Account' ! System.QueryException: field QualifiedApiName does not support aggregate operator MAX"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName, Metadata FROM EntityDefinition WHERE QualifiedApiName = 'Nothing' ! System.QueryException: No such column 'Metadata' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names."
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account WHERE Name IN (SELECT QualifiedApiName FROM EntityDefinition) ! System.QueryException: semi join sub selects can only query id fields, cannot use: 'QualifiedApiName'"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "count 1"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "locator ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "loop Account"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "loop Contact"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "limits 1 2"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "System.QueryException: List has no rows for assignment to SObject"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "EntityDefinition:{QualifiedApiName=Account, Id=000000000000000AAA, DurableId=Account}"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"EntityDefinition\",\"url\":\"/services/data/v68.0/sobjects/EntityDefinition/Account\"},\"QualifiedApiName\":\"Account\",\"Id\":\"000000000000000AAA\",\"DurableId\":\"Account\"}"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "000000000000000AAA"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "{DurableId=Account, Id=000000000000000AAA, QualifiedApiName=Account}"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: EntityDefinition.DeveloperName"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "System.SObjectException: Field Label is not editable"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "System.DmlException: Argument must be of internal sObject type. use updateAsync() or updateImmediate() instead"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "EntityDefinition:{Id=000000000000000AAA, DurableId=Account}"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"EntityDefinition\",\"url\":\"/services/data/v68.0/sobjects/EntityDefinition/Account\"},\"Id\":\"000000000000000AAA\",\"DurableId\":\"Account\"}"
+    }
+  ],
+  "exception": null
+}

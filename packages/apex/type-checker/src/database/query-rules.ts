@@ -1,7 +1,7 @@
 // Checker: the rules of a query as a whole — what it may select, group, order, limit and lock (case compile/300).
 
 import type * as A from '@napex/apex-parser';
-import { dateFunctionOf, findField, findRelationship, isCustomMetadata, type AggregateFn, type SObjectDescribe } from '@napex/apex-model';
+import { dateFunctionOf, findField, findRelationship, isEntityDefinition, refusesAggregates, type AggregateFn, type SObjectDescribe } from '@napex/apex-model';
 import { isNamed } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { boundType, columnClass, conditionColumn, filterProblem, valueProblem, type ColumnClass, type Problem } from './filters.ts';
@@ -47,7 +47,7 @@ function operatorProblem({ ck, d }: Query, fn: AggregateFn, path: string[], col:
   const column = columnOf(ck, d, path);
   if (!column) return path.length > 1 || having ? at(col, columnProblem(ck, d, path)) : at(col, d.partial ? undefined : `Invalid field: '${path[0]}'`);
   const wanted = columnClass(column.field);
-  if (isCustomMetadata(column.object)) return at(col, `field ${path.length > 1 ? path.join('.') : column.field.name} does not support aggregate operator ${fn.toUpperCase()}`);
+  if (refusesAggregates(column.object)) return at(col, `field ${path.length > 1 ? path.join('.') : column.field.name} does not support aggregate operator ${fn.toUpperCase()}`);
   if (!wanted) return undefined;
   const refused = fn === 'sum' || fn === 'avg' ? !SUMMED.has(wanted) : UNCOUNTED.has(wanted);
   return refused ? at(col, `field ${column.field.name} does not support aggregate operator ${fn.toUpperCase()}`) : undefined;
@@ -171,6 +171,9 @@ function lockProblem({ q, aggregate }: Query): Problem | undefined {
   if (aggregate) return { message: 'Cannot lock rows for an SObject type that can not be updated: AggregateResult' };
   return q.orderBy.length ? { message: 'Explicit ORDER BY not allowed when locking rows (Id order is implied)' } : undefined;
 }
+
+export const lockRefusals = (q: A.SoqlQuery, d: SObjectDescribe): readonly Problem[] =>
+  q.forUpdate && isEntityDefinition(d) ? [{ message: 'SObject type does not allow locking rows' }, { message: `Cannot lock rows for an SObject type that can not be updated: ${d.name}` }] : [];
 
 export function boundsProblem(ck: Checker, q: A.SoqlQuery): Problem | undefined {
   const refused = (value: A.SoqlValue | undefined, name: string): Problem | undefined => {

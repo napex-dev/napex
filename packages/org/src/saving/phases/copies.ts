@@ -1,7 +1,7 @@
 // Order of execution, phase copies: the trigger copies of a row (prior, outgoing, incoming), and on a new record its record type, field defaults and owner, before any flow or trigger.
 
 import { string } from '@napex/apex-model';
-import { autoNumberFields } from '../../records/index.ts';
+import { autoNumberFields, noteEntries } from '../../records/index.ts';
 import { fillInsertDefaults } from '../order-of-execution/default-fields.ts';
 import { canonicalPicklists } from '../order-of-execution/picklist-values.ts';
 import { record, sobject } from '../order-of-execution/rows.ts';
@@ -18,6 +18,7 @@ function makeCopies(at: Attempt, rows: AttemptRow[]): void {
     row.incoming = row.kind === 'delete' ? undefined : row.kind === 'insert' ? record(d, own) : record(d, new Map([...row.prior!.fields, ...own]));
     const idSlot = row.kind === 'update' && row.id && row.incoming ? sobject(row.incoming).fields.get('id') : undefined;
     if (idSlot) idSlot.value = string(row.id!);
+    if (row.prior) noteEntries(at.host.run, d, row.prior.fields, 'tried');
     if (row.incoming) {
       trimText(d, row.incoming, row.kind === 'insert' && !!at.ofFlow);
       canonicalPicklists(d, row.incoming, store.records, (name) => at.host.sobject(name));

@@ -1,0 +1,583 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m1 holds Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m2 holds Red;Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m3 holds Blue;Dark Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m4 holds null"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m5 holds Red;Green;Blue"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m6 holds Reddish;x y"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m7 holds Green"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m8 holds Red;Dark Red"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "m9 holds Red;Red"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Green') -> m2 m5 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Green') -> m1 m3 m4 m6 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red', 'Blue') -> m1 m2 m3 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red', 'Blue') -> m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;Green') -> m2 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;Green') -> m1 m3 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Green;Red') -> m2 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Green;Red') -> m1 m3 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;Green', 'Blue') -> m2 m3 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;Green', 'Blue') -> m1 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;Blue', 'Green;Blue') -> m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;Blue', 'Green;Blue') -> m1 m2 m3 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('RED;green') -> m2 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('RED;green') -> m1 m3 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('dark red') -> m3 m8"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('dark red') -> m1 m2 m4 m5 m6 m7 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Dark') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Dark') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('ed') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('ed') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Re%') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Re%') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('_ed') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('_ed') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Reddish') -> m6"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Reddish') -> m1 m2 m3 m4 m5 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('x y') -> m6"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('x y') -> m1 m2 m3 m4 m5 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('zzz') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('zzz') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('zzz', 'Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('zzz', 'Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('zzz;Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('zzz;Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (';Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (';Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;;Green') -> m2 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;;Green') -> m1 m3 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (';') -> m4"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (';') -> m1 m2 m3 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (';;') -> m4"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (';;') -> m1 m2 m3 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('') -> m4"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('') -> m1 m2 m3 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (' ') -> m4"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (' ') -> m1 m2 m3 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (' Red ; Green ') -> m2 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (' Red ; Green ') -> m1 m3 m4 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red ') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red ') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (' Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (' Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red,Green') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red,Green') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red\\;Green') -> System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red\\;Green') -> System.QueryException: Invalid Escape Character"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('', 'Red') -> m1 m2 m4 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('', 'Red') -> m1 m2 m3 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (';', 'Red') -> m1 m2 m4 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (';', 'Red') -> m1 m2 m3 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (null) -> System.QueryException: invalid operator"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (null) -> System.QueryException: invalid operator"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (null, 'Red') -> System.QueryException: invalid operator"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (null, 'Red') -> System.QueryException: invalid operator"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red', 'Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red', 'Red') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red;null') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red;null') -> m3 m4 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('null') -> "
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('null') -> m1 m2 m3 m4 m5 m6 m7 m8 m9"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES () -> System.QueryException: unexpected token: ')'"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES () -> System.QueryException: unexpected token: ')'"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES 'Red' -> System.QueryException: missing value at '''"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES 'Red' -> System.QueryException: missing value at '''"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES 'Red;Green' -> System.QueryException: missing value at '''"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES 'Red;Green' -> System.QueryException: missing value at '''"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES null -> System.QueryException: missing value at 'null'"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES null -> System.QueryException: missing value at 'null'"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (1) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (1) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (true) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (true) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red', 1) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES ('Red', 1) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (TODAY) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (TODAY) -> System.QueryException: value of filter criterion for field 'Multi__c' must be of type string and should be enclosed in quotes"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (('Red')) -> System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (('Red')) -> System.QueryException: unexpected token: '('"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES (SELECT Multi__c FROM Sb_FiltType__c) -> System.QueryException: unexpected token: 'SELECT'"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Multi__c EXCLUDES (SELECT Multi__c FROM Sb_FiltType__c) -> System.QueryException: unexpected token: 'SELECT'"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "multi__c includes ('Red') -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c INCLUDES ('Red')) -> m3 m6 m7"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "(NOT Multi__c EXCLUDES ('Red')) -> m1 m2 m5 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red') AND Multi__c INCLUDES ('Green') -> m2 m5"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Red') AND Multi__c EXCLUDES ('Green') -> m1 m8 m9"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "Multi__c INCLUDES ('Blue') OR Multi__c = null -> m3 m4 m5"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Name INCLUDES ('m1') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "Pick__c INCLUDES ('Red') -> System.QueryException: includes or excludes operator only valid on multipicklist field"
+    }
+  ],
+  "exception": null
+}

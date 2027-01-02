@@ -10,6 +10,7 @@ import { literal } from '../operators/literals.ts';
 import { callMethod } from '../calls/calls.ts';
 import { nested } from '../calls/frames.ts';
 import { dateLiteral, datetimeLiteral } from './soql-literals.ts';
+import { picklistValues } from './soql-picklist-values.ts';
 import { syntaxMessage } from './soql-syntax.ts';
 import { memberNamed } from '../program/names.ts';
 import { accessOf } from '../calls/members.ts';
@@ -53,7 +54,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     if (!dynamic) throw new NotImplementedError('inline SOQL with WITH SECURITY_ENFORCED', loc);
     throw new ApexException('System.QueryException', 'WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead.');
   }
-  if (q.accessMode === 'system' && dynamic && !owner) {
+  if (q.accessMode === 'system' && dynamic && !owner && q.from.toLowerCase() !== 'entitydefinition') {
     throw new ApexException('System.SecurityException', 'Cannot use SYSTEM_MODE access level in anonymous execution of Apex.');
   }
   const count = (v: A.SoqlValue | undefined): number | undefined => {
@@ -71,8 +72,11 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     if (bound === null && c.value.kind === 'bind' && binds.declaredType?.(c.value.expr) === 'list') throw nullPointer();
     if (collection) c = { ...c, op: c.op === '=' ? 'in' : 'not in' };
     if (c.op === 'like') return likeCondition(rt, c, binds, loc);
-    const semiJoin = c.value.kind === 'subquery' ? buildQuery(rt, c.value.query, binds, loc) : undefined;
-    const value = c.value.kind === 'subquery'
+    const picks = c.op === 'includes' || c.op === 'excludes';
+    const semiJoin = c.value.kind === 'subquery' && !picks ? buildQuery(rt, c.value.query, binds, loc) : undefined;
+    const value = picks
+      ? picklistValues(c.value, dynamic, (v) => soqlValue(v, binds, loc), loc)
+      : c.value.kind === 'subquery'
       ? []
       : c.value.kind === 'lastNDays'
       ? { t: 'LastNDays' as const, days: c.value.days, now: now ??= nowMs() }
@@ -105,6 +109,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     ...(q.accessMode === 'system' ? { mode: 'system' as const } : {}),
     ...(q.accessMode === 'user' ? { userMode: true as const } : {}),
     ...(q.securityEnforced ? { securityEnforced: true as const } : {}),
+    ...(q.forUpdate ? { forUpdate: true as const } : {}),
     orderBy: q.orderBy,
     limit: count(q.limit),
     offset: count(q.offset),

@@ -26,7 +26,7 @@ These shapes are not org recordings. Changes should be checked against the publi
 - `packages/lightning/data/src/object-info.ts`: The wire adapters getObjectInfo and getObjectInfos: an object's labels, fields, record types and relationships as far as the schema has them. The keys are those of ObjectInfoRepresentation (@salesforce/lds-adapters-uiapi) and of the getObjectInfo test data of trailheadapps/lwc-recipes.
 - `packages/lightning/data/src/object-info.ts`, `fieldInfo.dataType`: The Id field is a String in the recipes' data.
 - `packages/lightning/data/src/object-info.ts`, `fieldInfo.required`: Every field that always has a value, the system's and checkboxes too (the recipes' data).
-- `packages/lightning/data/src/picklists/picker-filter.ts`, `operatorsOf`: The operators of a field's type that are built. `includes` and `excludes` are not: the SOQL engine has neither.
+- `packages/lightning/data/src/picklists/picker-filter.ts`, `operatorsOf`: The operators of a field's type that are built. `includes` and `excludes` are not built for the picker.
 - `packages/lightning/data/src/picklists/picker-filter.ts`, `condition`: SOQL has no empty list: nothing is in it.
 - `packages/lightning/data/src/picklists/picker-filter.ts`, `combine`: `(1 OR 2) AND NOT 3` over the conditions: NOT before AND before OR, and every criterion named.
 - `packages/lightning/data/src/picklists/picker.ts`, `pickerOf`: The request's configuration, checked whole, so that a wrong one is told when the picker loads and not at the first search.

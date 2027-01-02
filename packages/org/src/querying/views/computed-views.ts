@@ -1,18 +1,20 @@
 // Where a query's rows come from: the views the org computes when a query runs, and the org store's records for every other object. A new view is one entry of `VIEWS`.
 
-import { NotImplementedError, isCustomMetadata, isPlatformEvent, type FieldDescribe, type Query, type SObjectDescribe } from '@napex/apex-model';
+import { NotImplementedError, isCustomMetadata, isEntityDefinition, isPlatformEvent, type FieldDescribe, type Query, type SObjectDescribe } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import { reachesParent } from '../../formulas/index.ts';
 import { entityRecord, fieldRecord, hiddenFromQuery, isEntityLookup, isFieldLookup, mdtTarget, type StoredRecord } from '../../records/index.ts';
 import { activityViewRows, isActivityView } from './activity-views.ts';
 import { customMetadataRows } from './custom-metadata-rows.ts';
+import { entityRows, refuseEntityAggregate } from './entity-definitions.ts';
 import { isEventBusSubscriber, refuseSubscriberAggregate, subscriberRows } from './event-bus-subscribers.ts';
 import { accessRows, isUserRecordAccess, refuseAccessAggregate } from './user-record-access.ts';
 
 interface View {
   of(d: SObjectDescribe): boolean;
   rows?(at: Asking, d: SObjectDescribe, q: Query): StoredRecord[];
-  refuseAggregate?(at: Asking, q: Query): never;
+  settled?: true;
+  refuseAggregate?(at: Asking, q: Query): void;
   children?(at: Asking, d: SObjectDescribe, linkField: string, parentId: string, q: Query): StoredRecord[];
 }
 
@@ -23,11 +25,14 @@ function entitlementProcessRows(at: Asking, d: SObjectDescribe, q: Query): Store
 
 const VIEWS: readonly View[] = [
   { of: isCustomMetadata, rows: (at, d) => customMetadataRows(at, d) },
+  { of: isEntityDefinition, rows: entityRows, settled: true, refuseAggregate: refuseEntityAggregate },
   { of: isEventBusSubscriber, rows: subscriberRows, refuseAggregate: refuseSubscriberAggregate },
   { of: isUserRecordAccess, rows: accessRows, refuseAggregate: refuseAccessAggregate },
   { of: (d) => d.name === 'SlaProcess', rows: entitlementProcessRows },
   { of: (d) => isActivityView(d.name), children: activityViewRows },
 ];
+
+export const settlesItsRows = (d: SObjectDescribe): boolean => !!viewOf(d)?.settled;
 
 const viewOf = (d: SObjectDescribe): View | undefined => VIEWS.find((v) => v.of(d));
 

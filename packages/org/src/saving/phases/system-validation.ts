@@ -4,7 +4,7 @@ import { NotImplementedError, isFixedMaster, isPlatformEvent } from '@napex/apex
 import { accessView } from '../../access/index.ts';
 import { badAddress, holdsAddress } from '../checks/email-address.ts';
 import { givenTooLong } from '../checks/field-checks.ts';
-import type { StoredRecord } from '../../records/index.ts';
+import { noteEntries, type StoredRecord } from '../../records/index.ts';
 import { selfReferenceRefusal } from '../order-of-execution/fire.ts';
 import { resolveParents, withLookups } from '../order-of-execution/parent-references.ts';
 import { restrictedPicklistRefusal } from '../order-of-execution/picklist-values.ts';
@@ -72,6 +72,7 @@ function givenRefusal(at: Attempt, row: AttemptRow): RowError | null {
 export const systemValidation: Phase = (at) => {
   const parents = resolveParents(at.host, at.rows.filter((r) => (r.kind === 'insert' || r.kind === 'update') && !at.unfoundParents?.has(r.index)));
   for (const row of at.rows) {
+    noteEntries(at.host.run, at.describe, sobject(row.record).fields, 'tried');
     const lookups = parents.lookups.get(row.index);
     if (lookups) row.record = withLookups(row.record, lookups);
     const refusal = refusalOf(at, row) ?? at.unfoundParents?.get(row.index) ?? parents.refused.get(row.index) ?? givenRefusal(at, row);

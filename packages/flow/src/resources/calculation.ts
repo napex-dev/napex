@@ -9,7 +9,7 @@ import { itemsOf, kindOf } from './collections.ts';
 import { asText } from './converted-text.ts';
 import { doubleForm, heldForm, roundedTo, sum } from './number-scale.ts';
 import { sumText } from './number-text.ts';
-import { resolveReference } from './flow-reference.ts';
+import { ofTriggeringRecord, resolveReference } from './flow-reference.ts';
 import { compileRead, compileWrite, objectHeld } from './references.ts';
 import { slotHolding } from './resource-slot.ts';
 
@@ -52,7 +52,7 @@ function decimalOf(v: Value): Decimal | undefined {
 export function compileCalculation(b: Build, element: string, target: string, operator: Operator, more: Read, origin: Origin | undefined): (fr: Frame) => void {
   const reference = resolveReference(b.def, target);
   const [field, ...deeper] = reference.path;
-  const ofTriggering = reference.kind === 'global' && reference.global === '$record';
+  const ofTriggering = ofTriggeringRecord(reference);
   const slot = slotHolding(b, reference);
   const object = objectHeld(reference);
   const variable = reference.kind === 'variable' ? reference.variable : undefined;

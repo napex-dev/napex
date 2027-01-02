@@ -29,7 +29,7 @@ export function compileRecordCreate(b: Build, el: FlowElement): Element {
   const readInput = input ? compileRead(b, el.name, input) : undefined;
   const output = input ? automaticOutput(b, input) : undefined;
   const stored = output?.element.kind === 'subflows';
-  const holder = output?.element.kind === 'actionCalls' ? output.slot : input ? slotHolding(b, resourceNamed(b.def, input)) : undefined;
+  const holder = output?.slot ?? (input ? slotHolding(b, resourceNamed(b.def, input)) : undefined);
   if (stored && namedMoreThanOnce(b, input!)) return gapElement(b, el.name, feature`Create Records of ${input!}, an output stored under an element's name that the flow names elsewhere too`);
   const idTo = childText(el.node, 'assignRecordIdToReference');
   if (idTo && !input && publishesEvent(el)) return gapElement(b, el.name, feature`the Id of a published platform event`);

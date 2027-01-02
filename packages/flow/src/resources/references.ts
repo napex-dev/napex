@@ -16,7 +16,7 @@ import { dayOf, writeField, writeSavedField } from './field-write.ts';
 import { heldForm } from './number-scale.ts';
 import { atDeclaredScale, sameText, savedField, withoutText, literalNumber } from './number-text.ts';
 import { isDate, isNumber } from './variable-types.ts';
-import { findsFirstRecord, resolveReference, resourceNamed, withPath, type FlowReference, type FlowResource, type Written } from './flow-reference.ts';
+import { findsFirstRecord, ofTriggeringRecord, resolveReference, resourceNamed, withPath, type FlowReference, type FlowResource, type Written } from './flow-reference.ts';
 import { slotHolding } from './resource-slot.ts';
 
 const recordOf = (fr: Frame, head: string): ApexObject | undefined => (head === '$record' ? fr.record : fr.prior);
@@ -29,7 +29,7 @@ export function flowFieldValue(s: SObjectState, f: FieldDescribe): Value {
 }
 
 function readsSavedField(b: Build, reference: FlowReference): boolean {
-  const saved = reference.kind === 'global' ? reference.global === '$record' && b.def.start.triggerType === 'RecordAfterSave' : reference.kind === 'found records';
+  const saved = reference.kind === 'global' ? ofTriggeringRecord(reference) && b.def.start.triggerType === 'RecordAfterSave' : reference.kind === 'found records';
   const writes = (tag: string) => [...b.def.elements.values()].flatMap((el) => childrenNamed(el.node, tag)).some((item) => childText(item, 'assignToReference')?.toLowerCase() === reference.written.toLowerCase());
   return saved && !writes('assignmentItems') && !writes('outputAssignments') && !writes('outputParameters');
 }
@@ -254,7 +254,7 @@ export const objectHeld = (resource: FlowResource): string | undefined => (resou
 export function compileWrite(b: Build, element: string, name: string, startsRecord: ReadonlySet<string> = NONE): Write {
   const reference = resolveReference(b.def, name);
   const { head, path: [field, ...deeper] } = reference;
-  if (reference.kind === 'global' && reference.global === '$record' && field && !deeper.length) {
+  if (ofTriggeringRecord(reference) && field && !deeper.length) {
     if (!RECORD_WRITING.has(b.def.start.triggerType ?? '')) return b.gap(element, feature`assignment to ${referenceName(name)} in a flow that runs for a delete or a platform event`);
     return (fr, v, origin) => {
       if (!fr.record) throw flowGap(fr, element, `assignment to ${name} in a flow without a triggering record`);

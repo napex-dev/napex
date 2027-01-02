@@ -3,12 +3,14 @@
 import { childText, hasChild, type FlowElement } from '@napex/schema';
 import { feature, findField, getField, newSObject, setField, sobjectOf } from '@napex/apex-model';
 import type { Build, Element } from '../../running/compiled.ts';
+import { ofTriggeringRecord, resourceNamed } from '../../resources/flow-reference.ts';
 import { compileVariableDml, dmlBatch } from '../../running/dml-batch.ts';
 import { faultPath } from '../../running/fault.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
 
 export function compileRecordDelete(b: Build, el: FlowElement): Element {
-  if (childText(el.node, 'inputReference')?.toLowerCase() === '$record' && !hasChild(el.node, 'filters')) return compileTriggeringDelete(b, el);
+  const input = resourceNamed(b.def, childText(el.node, 'inputReference') ?? '');
+  if (input && ofTriggeringRecord(input) && !hasChild(el.node, 'filters')) return compileTriggeringDelete(b, el);
   return compileVariableDml(b, el, { statement: 'delete', label: 'Delete Records', unbuilt: ['filters'] });
 }
 

@@ -9,7 +9,7 @@ import { dayOf } from '../resources/field-write.ts';
 import { defaultForm, heldForm, linkedForm } from '../resources/number-scale.ts';
 import { heldByFlow, notInACopy, sameText, withoutText } from '../resources/number-text.ts';
 import { flowFieldValue } from '../resources/references.ts';
-import { resolveReference } from '../resources/flow-reference.ts';
+import { ofTriggeringRecord, resolveReference } from '../resources/flow-reference.ts';
 import { isDate, isNumber } from '../resources/variable-types.ts';
 
 const WHOLE_MERGE = /^\{!(.*)\}$/s;
@@ -120,7 +120,7 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
   const referenced = (v: FlowVariable, name: string, gap: () => Error): Value | Linked => {
     const reference = resolveReference(frame.flow.def, name);
     const [field, ...further] = reference.path;
-    if (reference.kind === 'global' && reference.global === '$record' && field && !further.length) return fieldOfRecord(v, field, gap);
+    if (ofTriggeringRecord(reference) && field && !further.length) return fieldOfRecord(v, field, gap);
     if (field !== undefined) throw gap();
     if (reference.kind === 'variable') {
       const other = reference.variable;

@@ -65,3 +65,13 @@ describe('Create and Delete Records of no record', () => {
     expect(counted).toEqual([]);
   });
 });
+
+describe('Create Records of the record a subflow stored', () => {
+  it('gives that record its Id, so that the next pass does not insert it as a new one', () => {
+    const child = flow('Child', startAt('Say') + '<assignments><name>Say</name><assignmentItems><assignToReference>out.Name</assignToReference><operator>Assign</operator><value><stringValue>made</stringValue></value></assignmentItems></assignments><variables><name>out</name><dataType>SObject</dataType><objectType>Widget__c</objectType><isOutput>true</isOutput></variables>');
+    const body = `${startAt('Sub')}<subflows><name>Sub</name><flowName>Child</flowName><storeOutputAutomatically>true</storeOutputAutomatically><connector><targetReference>Each</targetReference></connector></subflows><loops><name>Each</name><collectionReference>vTexts</collectionReference><nextValueConnector><targetReference>C</targetReference></nextValueConnector></loops><recordCreates><name>C</name><inputReference>Sub.out</inputReference><connector><targetReference>Each</targetReference></connector></recordCreates>${variable('vTexts', 'String', 'input', true)}`;
+    const before: unknown[] = [];
+    fakeFlows([flow('Main', body), child], { save: (_, rows) => (before.push(...rows.map((row) => read(row, 'Id'))), saving.save('', rows)) }).invoke({ vTexts: listValue([string('a'), string('b')]) });
+    expect(before).toEqual([null, 'a00']);
+  });
+});

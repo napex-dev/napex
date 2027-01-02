@@ -9,7 +9,7 @@ import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFailedCreatorName } from './created-id.ts';
 import { compileRead, compileValue } from './references.ts';
-import { findsFirstRecord, resolveReference, resourceNamed } from './flow-reference.ts';
+import { findsFirstRecord, ofTriggeringRecord, resolveReference, resourceNamed } from './flow-reference.ts';
 import { compileComparedValue } from './constants.ts';
 
 export type Test = (fr: Frame) => boolean;
@@ -150,7 +150,7 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
 function compileIsChanged(b: Build, element: string, reference: string, current: (fr: Frame) => Value, right: (fr: Frame) => Value): Test {
   const resolved = resolveReference(b.def, reference);
   const [field] = resolved.path;
-  if (resolved.kind !== 'global' || resolved.global !== '$record' || !field || resolved.path.length > 1) return b.gap(element, feature`condition IsChanged on ${referenceName(reference)}`);
+  if (!ofTriggeringRecord(resolved) || !field || resolved.path.length > 1) return b.gap(element, feature`condition IsChanged on ${referenceName(reference)}`);
   const stored = compileRead(b, element, `$Record__Prior.${field}`);
   return (fr) => {
     const r = right(fr);

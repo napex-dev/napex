@@ -80,7 +80,7 @@ function compileItemRead(b: Build, element: string, formula: FlowFormula, loop: 
   };
 }
 
-function compileHeldRead(b: Build, element: string, formula: FlowFormula, resource: FlowResource): HeldRead | undefined {
+function compileFormulaHeld(b: Build, element: string, formula: FlowFormula, resource: FlowResource): HeldRead | undefined {
   if (resource.kind === 'variable') return compileVariableRead(b, formula.dataType, resource.variable);
   return resource.kind === 'loop item' ? compileItemRead(b, element, formula, resource.element) : undefined;
 }
@@ -119,7 +119,7 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
         if (!seen.includes(lower)) scan(reference.formula, [...seen, lower]);
       } else if (reference.kind === 'created id') createdIdReads.set(lower, compileCreatedId(b, element, reference.element));
       else {
-        const held = compileHeldRead(b, element, reading, reference);
+        const held = compileFormulaHeld(b, element, reading, reference);
         if (held) variableReads.set(lower, held);
         else unread(m[1]!);
       }
@@ -226,7 +226,9 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
   let at = 0;
   for (const m of template.text.matchAll(MERGE_FIELD)) {
     parts.push(template.text.slice(at, m.index));
-    parts.push({ read: readRef(b, element, m[1]!), variable: variableNamed(b.def, m[1]!), ofParent: resolveReference(b.def, m[1]!).path.length > 1 });
+    const reference = resolveReference(b.def, m[1]!);
+    const variable = reference.kind === 'variable' && !reference.path.length ? reference.variable : undefined;
+    parts.push({ read: readRef(b, element, m[1]!), variable, ofParent: reference.path.length > 1 });
     at = m.index + m[0].length;
   }
   parts.push(template.text.slice(at));

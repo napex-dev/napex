@@ -78,6 +78,8 @@ export function resolveReference(def: FlowDefinition, written: string): FlowRefe
   return { ...(known.get(lower) ?? { kind: 'unknown' }), written, head, path };
 }
 
+export const ofTriggeringRecord = (resource: FlowResource): boolean => resource.kind === 'global' && resource.global === '$record';
+
 export function resourceNamed(def: FlowDefinition, name: string): FlowResource | undefined {
   const reference = resolveReference(def, name);
   return reference.path.length ? undefined : reference;

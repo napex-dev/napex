@@ -19,20 +19,26 @@ export class ApexTimedOut extends Error {
 
 const CHECKS_PER_LOOK = 64;
 
-export class Timer {
+const SLOW_MS = 1;
+
+export class Deadline {
   readonly seconds: number;
   private readonly end: number;
-  private untilLook = CHECKS_PER_LOOK;
+  private lastLook: number;
+  private untilLook = 1;
 
   constructor(seconds: number) {
     this.seconds = seconds;
-    this.end = performance.now() + seconds * 1000;
+    this.lastLook = performance.now();
+    this.end = this.lastLook + seconds * 1000;
   }
 
-  isOver(): boolean {
+  isPast(): boolean {
     if (--this.untilLook > 0) return false;
-    if (performance.now() >= this.end) return true;
-    this.untilLook = CHECKS_PER_LOOK;
+    const now = performance.now();
+    if (now >= this.end) return true;
+    this.untilLook = now - this.lastLook > SLOW_MS ? 1 : CHECKS_PER_LOOK;
+    this.lastLook = now;
     return false;
   }
 }
@@ -45,6 +51,6 @@ export function stoppable(shared: Int32Array, run: number): void {
   running = run;
 }
 
-export function checkStop(): void {
+export function checkHostStop(): void {
   if (flag !== undefined && Atomics.load(flag, 0) === running) throw new ApexStopped();
 }

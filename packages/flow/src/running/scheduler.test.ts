@@ -28,6 +28,13 @@ describe('the in-step scheduler', () => {
     expect(trace).toEqual(['end 1']);
   });
 
+  it('asks at each step whether to stop, so steps that lead back to themselves can end', () => {
+    let steps = 0;
+    const fr = { ...frame(1), host: { checkStop: () => { if (++steps > 5) throw new Error('stopped'); } } as FlowHost };
+    const round: Element = { name: 'Round', run: () => round };
+    expect(() => advance([fr], { def: undefined as never, slots: 1, start: round, outcomes: [], entry: null, bindings: new Map(), unbuilt: [] })).toThrow('stopped');
+  });
+
   describe('a fault of a batch', () => {
     const fault = { code: 'APEX_FAILED', message: 'boom', unhandled: 'boom Error ID: 1-1 (1)' };
     const failing: Batch<null> = { perform: (entries) => void (entries.find((e) => idOf(e.frame) === 2)!.fault = fault) };

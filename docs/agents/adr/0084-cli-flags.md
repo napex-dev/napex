@@ -24,4 +24,5 @@ A new flag has to be classified as a standing choice or a per-run request. The w
 - `packages/cli/src/flags.ts`, `OWN_FLAGS.--junit`: The JUnit file of a test run: asked for by one run, like --lcov.
 - `packages/cli/src/flags.ts`, `OWN_FLAGS.--allow-gaps`: Whether a Gap fails a test run (docs/explanation/design/distribution.md): a project's standing choice.
 - `packages/cli/src/flags.ts`, `OWN_FLAGS.--heap`: What a run does about the approximated heap: a project's standing choice.
+- `packages/cli/src/flags.ts`, `OWN_FLAGS.--timeout`: How long a test may take depends on the project and its machines: a standing choice.
 - `packages/cli/src/flags.ts`, `OWN_FLAGS.--fetch-missing`: A switch; the folder to fetch into is `--fetch-missing=<folder>`, never the next word.

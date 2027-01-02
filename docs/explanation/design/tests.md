@@ -26,7 +26,7 @@ Apex has no sleep, so tests wait by reading the clock in a loop. After one test 
 
 A method, or the `@TestSetup` of a class, that runs longer than `--timeout` is stopped by Napex. The default is 60 seconds of real time, as in the preview: far above what a test takes, so a slow machine does not change a result. It is a failure and not a Gap, so `--allow-gaps` does not excuse it, and the message says that no org has this limit. It is not a `System.LimitException`: no `catch` takes it and no `finally` runs.
 
-The run looks at the clock itself, at loop turns, calls and flow steps. Ending a worker from outside was rejected: it loses the results of the class's other methods and the line the test was at, and a run on one thread has no worker. The cost is that one call into Napex that never returns is not stopped.
+The run looks at the clock itself, at loop turns, calls and flow steps. It is the machine's clock and not `nowMs()`, which a waiting test moves ahead. The cost is that one call into Napex that never returns is not stopped ([ADR 0253](../../agents/adr/0253-test-timeout.md)).
 
 ## `--covering` selects by name
 

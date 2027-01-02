@@ -1,0 +1,813 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record getSObject: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record get: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record put: text,any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record addError: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "account getSObjects: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "account field addError:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "account field contains:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text contains: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text replace: text,text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text substring: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text equals: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text split: text,whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list add: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list add at: whole,text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list get: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list remove: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list addAll: texts | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list equals: any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "records add: record | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "set add: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "set contains: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "set addAll: textSet | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map get: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map put: text,text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map putAll: textMap | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map remove: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class plain: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class virtual: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class two: text,whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class equals: any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "interface: any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "object equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "integer equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "long equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "decimal equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "double equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "boolean equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "id equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "date equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "datetime equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "time equals: any | System.NullPointerException Argument 1 cannot be null"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "enum equals: any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "decimal setScale: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "decimal divide: dec,whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "date addDays: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "datetime format: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "time addHours: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "exception setMessage: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "exception initCause: error | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "request setHeader: text,text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "pattern matcher: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type isAssignableFrom: any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "sobject type newSObject: any | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "generator writeString: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parent getSObject: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parent field contains: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "own field contains: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "element contains: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "result get: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "returned receiver: receiver,text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "field of null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "call on a call on null: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "null field: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "cast: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "argument on null: whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "field in a class: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "this field in a class: text | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "static in a class: text,whole | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe field in a class:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record getSObject failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record get failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record put failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record addError failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "account getSObjects failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "account field addError failing:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "account field contains failing:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text contains failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text replace failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text substring failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text equals failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text split failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list add failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list add at failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list get failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list remove failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list addAll failing: texts | Core_NullCall.ArgumentException from texts"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "records add failing: record | Core_NullCall.ArgumentException from record"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "set add failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "set contains failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "set addAll failing: textSet | Core_NullCall.ArgumentException from textSet"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map get failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map put failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map putAll failing: textMap | Core_NullCall.ArgumentException from textMap"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map remove failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class plain failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class virtual failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class two failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "class equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "interface failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "object equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "integer equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "long equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "decimal equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "double equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "boolean equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "id equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "date equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "datetime equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "time equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "enum equals failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "decimal setScale failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "decimal divide failing: dec | Core_NullCall.ArgumentException from dec"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "date addDays failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "datetime format failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "time addHours failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "exception setMessage failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "exception initCause failing: error | Core_NullCall.ArgumentException from error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "request setHeader failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "pattern matcher failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "type isAssignableFrom failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "sobject type newSObject failing: any | Core_NullCall.ArgumentException from any"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "generator writeString failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parent getSObject failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "parent field contains failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "own field contains failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "element contains failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "result get failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "returned receiver failing: receiver,text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "field of null failing:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "call on a call on null failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "null field failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "cast failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "argument on null failing: whole | Core_NullCall.ArgumentException from whole"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "field in a class failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "this field in a class failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "static in a class failing: text | Core_NullCall.ArgumentException from text"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe field in a class failing:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe text:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe record:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe list:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe map:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe class:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe interface:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe object equals:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe integer equals:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe parent:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe returned receiver: receiver | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe rest of the chain:  | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "safe not null: text,body | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text contains null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list addAll null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "map putAll null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "record get null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "request setHeader null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "pattern matcher null:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "field the argument fills:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text the argument fills:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "list the argument fills:  | System.NullPointerException Attempt to de-reference a null object"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "field the argument clears: body | no error"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "text the argument clears:  | no error"
+    }
+  ],
+  "exception": null
+}

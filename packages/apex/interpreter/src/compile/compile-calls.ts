@@ -77,6 +77,7 @@ function valueCall(b: Build, e: A.CallExpr, args: Args, site: CallSite, keep: bo
     if (self === CUT) return cut;
     if (self === null || self === NO_PARENT) {
       if (e.safe) return cut;
+      args(rt, f);
       const compared = bySystem?.(rt, f);
       if (!compared && !asArgument?.(rt, f)) return nullAt(rt, e.loc);
       rt.at(e.loc);

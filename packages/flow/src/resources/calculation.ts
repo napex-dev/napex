@@ -9,8 +9,9 @@ import { itemsOf, kindOf } from './collections.ts';
 import { asText } from './converted-text.ts';
 import { doubleForm, heldForm, roundedTo, sum } from './number-scale.ts';
 import { sumText } from './number-text.ts';
-import { compileRead, compileWrite, recordVariable } from './references.ts';
-import { named } from './resources.ts';
+import { resolveReference } from './flow-reference.ts';
+import { compileRead, compileWrite, objectHeld } from './references.ts';
+import { slotHolding } from './resource-slot.ts';
 
 export type Operator = 'Add' | 'Subtract';
 
@@ -49,18 +50,20 @@ function decimalOf(v: Value): Decimal | undefined {
 }
 
 export function compileCalculation(b: Build, element: string, target: string, operator: Operator, more: Read, origin: Origin | undefined): (fr: Frame) => void {
-  const [head = '', field, ...deeper] = target.split('.');
-  const lower = head.toLowerCase();
-  const slot = b.slotNamed(lower);
-  const object = recordVariable(b, head);
-  const declared = kindOfVariable(named(b.def.variables, head));
-  const isNumberVariable = !field && named(b.def.variables, head)?.dataType === 'Number';
+  const reference = resolveReference(b.def, target);
+  const [field, ...deeper] = reference.path;
+  const ofTriggering = reference.kind === 'global' && reference.global === '$record';
+  const slot = slotHolding(b, reference);
+  const object = objectHeld(reference);
+  const variable = reference.kind === 'variable' ? reference.variable : undefined;
+  const declared = kindOfVariable(variable);
+  const isNumberVariable = !field && variable?.dataType === 'Number';
   const current = compileRead(b, element, target);
   const write = compileWrite(b, element, target, CALCULATED_FROM_NOTHING);
   const gap = (fr: Frame, detail = '') => flowGap(fr, element, `assignment operator ${operator} on ${target}${detail}`);
 
   const describeOf = (fr: Frame): SObjectDescribe | undefined => {
-    if (lower === '$record') return fr.record && sobjectOf(fr.record)?.describe;
+    if (ofTriggering) return fr.record && sobjectOf(fr.record)?.describe;
     const held = slot === undefined ? undefined : fr.slots[slot];
     if (held?.t === 'Ref') return sobjectOf(held.v)?.describe;
     return held === null && object ? fr.host.sobject(object) : undefined;
@@ -71,7 +74,7 @@ export function compileCalculation(b: Build, element: string, target: string, op
     if (!field) return declared;
     const describe = describeOf(fr);
     const kind = describe && kindOfField(findField(describe, field));
-    return lower === '$record' && kind?.holds !== 'text' ? undefined : kind;
+    return ofTriggering && kind?.holds !== 'text' ? undefined : kind;
   };
 
   const numberFrom = (fr: Frame, kind: Extract<Kind, { holds: 'number' }>, start: Decimal, amount: Decimal, ofNothing: boolean): Value => {

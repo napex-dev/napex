@@ -8,9 +8,8 @@ import { automaticOutput, calledSlot } from './automatic-output.ts';
 import { copyToCollect, isCollection, itemsOf } from './collections.ts';
 import { doubleForm } from './number-scale.ts';
 import { compileRead, compileWrite } from './references.ts';
-import { named } from './resources.ts';
 import { isText } from './variable-types.ts';
-import { elementNamed, storesFirstRecord, storesFound } from './names.ts';
+import { findsFirstRecord, resourceNamed, variableNamed } from './flow-reference.ts';
 
 type Item = (fr: Frame) => void;
 
@@ -21,18 +20,23 @@ interface Source {
 function sourceOf(b: Build, node: XmlNode | undefined): Source | undefined {
   const value = node?.children[0];
   if (value?.name !== 'elementReference') return undefined;
-  const variable = named(b.def.variables, value.text);
-  if (variable) return variable.objectType ? { holds: variable.isCollection ? 'records' : 'record' } : undefined;
-  const el = elementNamed(b, value.text);
-  if (el?.kind === 'loops') return { holds: 'record' };
-  if (!el || !storesFound(el)) return undefined;
-  return { holds: storesFirstRecord(el) ? 'record' : 'records' };
+  const resource = resourceNamed(b.def, value.text);
+  switch (resource?.kind) {
+    case 'variable':
+      return resource.variable.objectType ? { holds: resource.variable.isCollection ? 'records' : 'record' } : undefined;
+    case 'loop item':
+      return { holds: 'record' };
+    case 'found records':
+      return { holds: findsFirstRecord(resource.element) ? 'record' : 'records' };
+    default:
+      return undefined;
+  }
 }
 
 const isRecord = (v: Value): boolean => v?.t === 'Ref' && !!sobjectOf(v.v);
 
 export function recordCollection(b: Build, name: string): string | undefined {
-  const variable = named(b.def.variables, name);
+  const variable = variableNamed(b.def, name);
   return variable?.isCollection ? variable.objectType : undefined;
 }
 
@@ -63,7 +67,7 @@ export function compileRecordAdd(b: Build, element: string, target: string, oper
 
 export function compileCount(b: Build, element: string, target: string, value: Read, node: XmlNode | undefined): Item {
   const source = sourceOf(b, node);
-  const variable = named(b.def.variables, target);
+  const variable = variableNamed(b.def, target);
   const write: Write = compileWrite(b, element, target);
   const from = node?.children[0];
   const ofAction = from?.name === 'elementReference' && automaticOutput(b, from.text)?.element.kind === 'actionCalls';
@@ -80,7 +84,7 @@ function holdsRecords(b: Build, reference: string): boolean {
 }
 
 function emptyTextsBeforeCall(b: Build, target: string, value: Read, reference: string): Read {
-  const variable = named(b.def.variables, target);
+  const variable = variableNamed(b.def, target);
   const stored = variable?.isCollection && isText({ ...variable, isCollection: false }) ? automaticOutput(b, reference) : undefined;
   if (stored?.element.kind !== 'actionCalls') return value;
   const called = b.slotOf(calledSlot(stored.element.name));

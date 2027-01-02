@@ -7,9 +7,8 @@ import type { Build, Frame, Origin } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { kindOf } from './collections.ts';
 import { exactly } from './number-text.ts';
-import { named } from './resources.ts';
 import { isText } from './variable-types.ts';
-import { elementNamed, constantNamed } from './names.ts';
+import { resolveReference } from './flow-reference.ts';
 
 export interface Writing {
   frame: Frame;
@@ -30,14 +29,25 @@ export function originOf(b: Build, node: XmlNode | undefined): Origin | undefine
   const value = node?.children[0];
   if (!value) return undefined;
   if (value.name !== 'elementReference') return { from: 'literal' };
-  const [head = '', field] = value.text.split('.');
-  const lower = head.toLowerCase();
-  if (constantNamed(b, value.text, 'String')) return { from: 'constant' };
-  if (lower === '$flow') return declared('variable', { dataType: GLOBAL_DATES[field?.toLowerCase() ?? ''] ?? '' });
-  if (field === undefined) return declared('variable', named(b.def.variables, head)) ?? declared('formula', named(b.def.formulas, head));
-  const holdsRecord = lower === '$record' || lower === '$record__prior' || named(b.def.variables, head)?.objectType !== undefined;
-  const element = elementNamed(b, head);
-  return holdsRecord || element?.kind === 'recordLookups' || element?.kind === 'loops' ? { from: 'field' } : undefined;
+  const reference = resolveReference(b.def, value.text);
+  const [field] = reference.path;
+  const ofRecord: Origin | undefined = field === undefined ? undefined : { from: 'field' };
+  switch (reference.kind) {
+    case 'constant':
+      return field === undefined && reference.constant.dataType === 'String' ? { from: 'constant' } : undefined;
+    case 'variable':
+      return field === undefined ? declared('variable', reference.variable) : reference.variable.objectType === undefined ? undefined : ofRecord;
+    case 'formula':
+      return field === undefined ? declared('formula', reference.formula) : undefined;
+    case 'found records':
+    case 'loop item':
+      return ofRecord;
+    case 'global':
+      if (reference.global === '$flow') return declared('variable', { dataType: GLOBAL_DATES[field?.toLowerCase() ?? ''] ?? '' });
+      return reference.global === '$record' || reference.global === '$record__prior' ? ofRecord : undefined;
+    default:
+      return undefined;
+  }
 }
 
 interface Spelling {

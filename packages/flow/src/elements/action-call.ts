@@ -4,7 +4,7 @@ import { childText, childrenNamed, hasChild, type FlowElement } from '@napex/sch
 import { feature, safeToShow, type Value } from '@napex/apex-model';
 import type { Batch, Build, Element, Frame } from '../running/compiled.ts';
 import { noteGivenItems } from '../resources/collections.ts';
-import { calledSlot, storeActionOutputs, storesAutomatically } from '../resources/automatic-output.ts';
+import { calledSlot, storeActionOutputs } from '../resources/automatic-output.ts';
 import { compileCustomNotification } from './custom-notification.ts';
 import { compileEmailAlert, compileSendEmail } from './email-action.ts';
 import { apexFault, faultPath, isFault, unhandledFault } from '../running/fault.ts';
@@ -12,6 +12,7 @@ import { flowGap, gapElement } from '../running/gap.ts';
 import { hasRecordedScale } from '../resources/number-scale.ts';
 import { withoutText } from '../resources/number-text.ts';
 import { compileActionInput, isEmptyConstant } from '../resources/constants.ts';
+import { kindOfElement } from '../resources/flow-reference.ts';
 import { compileWrite } from '../resources/references.ts';
 
 type Request = Map<string, Value>;
@@ -50,7 +51,7 @@ function compileAction(b: Build, el: FlowElement): Element {
   });
   const emptied = new Set(inputs.filter((i) => i.empty).map((i) => i.name));
   const outputs = childrenNamed(el.node, 'outputParameters').map((p) => ({ name: childText(p, 'name') ?? '', write: compileWrite(b, el.name, childText(p, 'assignToReference') ?? '') }));
-  const automatic = storesAutomatically(el);
+  const automatic = kindOfElement(el) === 'stored outputs';
   if (automatic) b.slotOf(calledSlot(el.name));
   const onFault = hasChild(el.node, 'faultConnector') ? b.link(el.node, 'faultConnector') : undefined;
   const next = b.link(el.node);

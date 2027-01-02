@@ -9,7 +9,7 @@ import type { FlowHost } from '../running/host.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileFailedCreatorName } from './created-id.ts';
 import { compileRead, compileValue } from './references.ts';
-import { elementNamed } from './names.ts';
+import { findsFirstRecord, resolveReference, resourceNamed } from './flow-reference.ts';
 import { compileComparedValue } from './constants.ts';
 
 export type Test = (fr: Frame) => boolean;
@@ -123,8 +123,8 @@ export function joined<E>(join: Join, tests: ((over: E) => boolean)[]): (over: E
 }
 
 function isFoundCollection(b: Build, reference: string): boolean {
-  const el = elementNamed(b, reference);
-  return el?.kind === 'recordLookups' && !childText(el.node, 'outputReference') && childText(el.node, 'getFirstRecordOnly') !== 'true';
+  const resource = resourceNamed(b.def, reference);
+  return resource?.kind === 'found records' && !findsFirstRecord(resource.element);
 }
 
 function compileCondition(b: Build, element: string, node: XmlNode): Test {
@@ -148,8 +148,9 @@ function compileCondition(b: Build, element: string, node: XmlNode): Test {
 }
 
 function compileIsChanged(b: Build, element: string, reference: string, current: (fr: Frame) => Value, right: (fr: Frame) => Value): Test {
-  const field = /^\$Record\.([^.]+)$/i.exec(reference)?.[1];
-  if (!field) return b.gap(element, feature`condition IsChanged on ${referenceName(reference)}`);
+  const resolved = resolveReference(b.def, reference);
+  const [field] = resolved.path;
+  if (resolved.kind !== 'global' || resolved.global !== '$record' || !field || resolved.path.length > 1) return b.gap(element, feature`condition IsChanged on ${referenceName(reference)}`);
   const stored = compileRead(b, element, `$Record__Prior.${field}`);
   return (fr) => {
     const r = right(fr);

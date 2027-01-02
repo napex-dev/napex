@@ -4,13 +4,10 @@ import { childText, type FlowElement, type FlowVariable, type XmlNode } from '@n
 import { boolean, sobjectOf, temporalOf, type InvocableParam, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { GROUPED_FROM, named } from './resources.ts';
-import { elementNamed } from './names.ts';
+import { GROUPED_FROM } from './resources.ts';
+import { resolveReference, variableNamed } from './flow-reference.ts';
 
 const UNRECORDED = { t: 'String', v: 'unrecorded output' } as const satisfies Value;
-
-export const storesAutomatically = (el: FlowElement): boolean =>
-  childText(el.node, 'storeOutputAutomatically') === 'true' && (el.kind === 'subflows' || (el.kind === 'actionCalls' && childText(el.node, 'actionType') === 'apex'));
 
 interface AutomaticOutput {
   element: FlowElement;
@@ -20,12 +17,13 @@ interface AutomaticOutput {
 }
 
 export function automaticOutput(b: Build, reference: string): AutomaticOutput | undefined {
-  const [owner = '', output] = reference.split('.');
-  const element = output === undefined || b.existingSlot(owner) !== undefined ? undefined : elementNamed(b, owner);
-  if (!element || !storesAutomatically(element)) return undefined;
+  const resolved = resolveReference(b.def, reference);
+  const [output] = resolved.path;
+  if (resolved.kind !== 'stored outputs' || output === undefined) return undefined;
+  const { element } = resolved;
   const callee = element.kind === 'subflows' ? b.resolveFlow(childText(element.node, 'flowName') ?? '') : undefined;
-  const variable = callee && named(callee.def.variables, output!);
-  return { element, output: output!, slot: b.outputSlot(owner, output!.toLowerCase()), variable };
+  const variable = callee && variableNamed(callee.def, output);
+  return { element, output, slot: b.outputSlot(element.name, output.toLowerCase()), variable };
 }
 
 export function compileAutomaticRead(b: Build, found: AutomaticOutput): Read {

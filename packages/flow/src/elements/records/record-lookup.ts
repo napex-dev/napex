@@ -8,6 +8,8 @@ import { faultPath, queryFault } from '../../running/fault.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
 import { compileFoundFields } from './found-fields.ts';
 import { compileFilters, conditionOf, filterLogicOf, refusedQuery, type Filter } from './record-filter.ts';
+import { kindOfElement, resourceNamed } from '../../resources/flow-reference.ts';
+import { slotHolding } from '../../resources/resource-slot.ts';
 import { joinOf, type Join } from '../../resources/conditions.ts';
 
 type SelectRule = { kind: 'all' } | { kind: 'id' } | { kind: 'assigned'; fields: string[] } | { kind: 'queried'; fields: string[] };
@@ -75,7 +77,7 @@ export function compileRecordLookup(b: Build, el: FlowElement): Element {
   const first = firstOnly === 'true' || !!found;
   const output = childText(el.node, 'outputReference');
   const assignNull = childText(el.node, 'assignNullValuesIfNoRecordsFound') === 'true';
-  const slot = output ? b.slotNamed(output) : childText(el.node, 'storeOutputAutomatically') === 'true' ? b.slotOf(el.name) : undefined;
+  const slot = slotHolding(b, output ? resourceNamed(b.def, output) : { kind: kindOfElement(el), element: el });
   const queried = childrenNamed(el.node, 'queriedFields').map((n) => n.text ?? '');
   const rule: SelectRule = found ? { kind: 'assigned', fields: found.fields } : queried.length ? { kind: 'queried', fields: queried } : output !== undefined ? { kind: 'id' } : { kind: 'all' };
   const next = b.link(el.node);

@@ -8,6 +8,7 @@ import { faultPath } from '../../running/fault.ts';
 import { flowGap, gapElement } from '../../running/gap.ts';
 import { recordsIn } from '../../resources/collections.ts';
 import { joinOf } from '../../resources/conditions.ts';
+import type { Written } from '../../resources/flow-reference.ts';
 import { compileAssignedFields } from './assigned-fields.ts';
 import { compileFilters, conditionOf, filterLogicOf } from './record-filter.ts';
 import { queryBatch, type Asked } from './query-batch.ts';
@@ -37,9 +38,7 @@ function relatedTo(fr: Frame, element: string, relationship: string, filtered: b
   return { object, by: lookup.name, value: getField(triggering, findField(describe, 'Id')!) };
 }
 
-export function compileRelatedUpdate(b: Build, el: FlowElement): Element {
-  const input = childText(el.node, 'inputReference')!;
-  const [, relationship = '', ...further] = input.split('.');
+export function compileRelatedUpdate(b: Build, el: FlowElement, { written: input, path: [relationship = '', ...further] }: Written): Element {
   const filters = childrenNamed(el.node, 'filters');
   const filtered = !!filters.length;
   const unasked = filters.find((f) => childText(f, 'operator') !== 'EqualTo' || !f.children.some((c) => c.name === 'value' && c.children[0]?.name === 'booleanValue'));

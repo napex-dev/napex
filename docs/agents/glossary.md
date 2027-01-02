@@ -303,6 +303,14 @@ _Avoid_: flow interpreter (Interpreter is the Apex engine), flow engine
 One execution of one flow, with its own variable values, from start to finish. Apex holds one as a `Flow.Interview`.
 _Avoid_: flow run, flow instance, flow execution
 
+**Flow resource**:
+Anything in a flow that a name can stand for: a variable, constant, formula, text template, decision outcome, loop item, what an element stored, or a global such as `$Record`.
+_Avoid_: flow name, merge field
+
+**Flow reference**:
+The written name of a flow resource with the path that follows it, `Get_Row.Owner.Name`.
+_Avoid_: path, dotted name
+
 **Query engine**:
 The function that runs inline SOQL against the org store; the runtime evaluates bind variables and hands it a `Query` (docs/explanation/design/data.md).
 _Avoid_: SOQL driver, database

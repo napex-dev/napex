@@ -6,11 +6,8 @@ import { formatPattern, formatScaled, setScale } from '@napex/apex-values';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
 import { compileCreatedId, compileFailedCreatorName } from './created-id.ts';
-import { elementNamed } from './names.ts';
-
-export function named<T extends { name: string }>(table: ReadonlyMap<string, T>, name: string): T | undefined {
-  return table.get(name) ?? [...table.values()].find((x) => x.name.toLowerCase() === name.toLowerCase());
-}
+import { resolveReference, variableNamed, type FlowResource, type Written } from './flow-reference.ts';
+import { slotHolding } from './resource-slot.ts';
 
 export const GROUPED_FROM = 1000;
 
@@ -64,25 +61,28 @@ const READABLE: Readonly<Record<string, { type: FlowFormulaType; results: readon
   Date: { type: 'date', results: ['DateTime'] },
 };
 
-function compileVariableRead(b: Build, result: string, lower: string): HeldRead | undefined {
-  const variable = [...b.def.variables.values()].find((v) => v.name.toLowerCase() === lower);
-  if (!variable || variable.isCollection) return undefined;
-  if (variable.dataType === 'String') return textRead(b.slotNamed(lower)!);
+function compileVariableRead(b: Build, result: string, variable: FlowVariable): HeldRead | undefined {
+  if (variable.isCollection) return undefined;
+  const slot = b.slotOf(variable.name);
+  if (variable.dataType === 'String') return textRead(slot);
   const readable = READABLE[variable.dataType];
-  return readable?.results.includes(result) ? valueRead(b.slotNamed(lower)!, readable.type) : undefined;
+  return readable?.results.includes(result) ? valueRead(slot, readable.type) : undefined;
 }
 
-function compileItemRead(b: Build, element: string, formula: FlowFormula, lower: string): HeldRead | undefined {
-  const loop = elementNamed(b, lower);
-  const collection = loop?.kind === 'loops' ? childText(loop.node, 'collectionReference') : undefined;
-  const items = collection ? named(b.def.variables, collection) : undefined;
+function compileItemRead(b: Build, element: string, formula: FlowFormula, loop: FlowElement): HeldRead | undefined {
+  const items = variableNamed(b.def, childText(loop.node, 'collectionReference') ?? '');
   if (formula.dataType !== 'String' || !items?.isCollection || items.dataType !== 'String') return undefined;
-  const read = textRead(b.slotOf(loop!.name));
-  const position = b.slotOf(`$position:${loop!.name}`);
+  const read = textRead(b.slotOf(loop.name));
+  const position = b.slotOf(`$position:${loop.name}`);
   return (fr) => {
-    if (!fr.slots[position]) throw flowGap(fr, element, `formula ${formula.name} reading ${loop!.name} outside its loop`);
+    if (!fr.slots[position]) throw flowGap(fr, element, `formula ${formula.name} reading ${loop.name} outside its loop`);
     return read(fr);
   };
+}
+
+function compileHeldRead(b: Build, element: string, formula: FlowFormula, resource: FlowResource): HeldRead | undefined {
+  if (resource.kind === 'variable') return compileVariableRead(b, formula.dataType, resource.variable);
+  return resource.kind === 'loop item' ? compileItemRead(b, element, formula, resource.element) : undefined;
 }
 
 function heldValues(fr: Frame, variableReads: ReadonlyMap<string, HeldRead>, createdIdReads: ReadonlyMap<string, Read>): Held {
@@ -95,7 +95,7 @@ function heldValues(fr: Frame, variableReads: ReadonlyMap<string, HeldRead>, cre
 }
 
 function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups: { name: string; object: string; slot: number }[]; variableReads: Map<string, HeldRead>; createdIdReads: Map<string, Read>; readsRecord: boolean; hasCase: boolean; hasBegins: boolean } {
-  const heads = new Set<string>();
+  const lookups = new Map<string, { name: string; object: string; slot: number }>();
   const variableReads = new Map<string, HeldRead>();
   const createdIdReads = new Map<string, Read>();
   let readsRecord = false;
@@ -106,40 +106,27 @@ function lookupsRead(b: Build, element: string, formula: FlowFormula): { lookups
     hasCase ||= /\bCASE\s*\(/i.test(reading.expression);
     hasBegins ||= /\bBEGINS\s*\(/i.test(reading.expression);
     for (const m of reading.expression.matchAll(MERGE_FIELD)) {
-      const [head, ...path] = m[1]!.split('.');
-      const lower = head!.toLowerCase();
-      const other = path.length === 0 ? named(b.def.formulas, head!) : undefined;
-      if (other) {
-        if (!seen.includes(lower)) scan(other, [...seen, lower]);
-      } else if (lower.startsWith('$record')) readsRecord = true;
-      else if (lower.startsWith('$')) {
-        if (!isGivenToFormula(m[1]!, false)) unread(m[1]!);
-      } else if (path.length) {
-        if (getRecordsNamed(b, lower)) heads.add(lower);
+      const reference = resolveReference(b.def, m[1]!);
+      const lower = reference.head.toLowerCase();
+      if (reference.kind === 'global') {
+        if (lower.startsWith('$record')) readsRecord = true;
+        else if (!isGivenToFormula(m[1]!, false)) unread(m[1]!);
+      } else if (reference.path.length) {
+        const object = reference.kind === 'found records' ? childText(reference.element.node, 'object') : undefined;
+        if (reference.kind === 'found records' && object) lookups.set(lower, { name: reference.element.name, object, slot: slotHolding(b, reference)! });
         else unread(m[1]!);
-      }
+      } else if (reference.kind === 'formula') {
+        if (!seen.includes(lower)) scan(reference.formula, [...seen, lower]);
+      } else if (reference.kind === 'created id') createdIdReads.set(lower, compileCreatedId(b, element, reference.element));
       else {
-        const held = compileVariableRead(b, reading.dataType, lower) ?? compileItemRead(b, element, reading, lower);
-        const createdId = held ? undefined : compileCreatedId(b, element, lower);
+        const held = compileHeldRead(b, element, reading, reference);
         if (held) variableReads.set(lower, held);
-        else if (createdId) createdIdReads.set(lower, createdId);
         else unread(m[1]!);
       }
     }
   };
   scan(formula, [formula.name.toLowerCase()]);
-  const lookups = [...heads].flatMap((lower) => {
-    const el = getRecordsNamed(b, lower);
-    const object = el && childText(el.node, 'object');
-    const slot = el && b.slotNamed(lower);
-    return el && object && slot !== undefined ? [{ name: el.name, object, slot }] : [];
-  });
-  return { lookups, variableReads, createdIdReads, readsRecord, hasCase, hasBegins };
-}
-
-export function getRecordsNamed(b: Build, name: string): FlowElement | undefined {
-  const el = elementNamed(b, name);
-  return el?.kind === 'recordLookups' ? el : undefined;
+  return { lookups: [...lookups.values()], variableReads, createdIdReads, readsRecord, hasCase, hasBegins };
 }
 
 const FIELD_RESULT_TYPE: Record<string, FlowFormulaType> = { boolean: 'boolean', double: 'number', int: 'number', long: 'number', currency: 'number', percent: 'number', date: 'date', datetime: 'datetime' };
@@ -149,10 +136,9 @@ interface Got {
   record: (fr: Frame) => ApexObject | null;
 }
 
-export function compileRelationshipRead(element: string, path: string, got?: Got): Read {
-  const [head, ...parts] = path.split('.');
+export function compileRelationshipRead(element: string, { written: path, head, path: parts }: Written, got?: Got): Read {
   const expression = `{!$Record.${parts.join('.')}}`;
-  const triggering = head!.toLowerCase() === '$record';
+  const triggering = head.toLowerCase() === '$record';
   return (fr) => {
     const object = got ? fr.host.sobject(got.object) : fr.record && sobjectOf(fr.record)?.describe;
     if (!object) throw flowGap(fr, element, got ? `a relationship of ${head} (${path})` : `a relationship of $Record (${path}) in a flow that runs for no record`);
@@ -179,26 +165,27 @@ export function compileRelationshipRead(element: string, path: string, got?: Got
   };
 }
 
-export function compilePriorRelationshipRead(b: Build, element: string, path: string): Read {
+export function compilePriorRelationshipRead(b: Build, element: string, reference: Written): Read {
+  const { written: path } = reference;
   const { object } = b.def.start;
   if (!object || path.includes(':')) return b.gap(element, feature`a relationship of $Record__Prior (${path})`);
   const record = (fr: Frame) => {
     const gap = (detail: string) => flowGap(fr, element, `a relationship of $Record__Prior (${path}) ${detail}`);
     if (!fr.prior) throw gap('in a save that makes the record');
-    if (fr.savedBeside && parentAmong(fr, object, fr.prior, path, fr.savedBeside)) throw gap('after a save that saves that parent too');
+    if (fr.savedBeside && parentAmong(fr, object, fr.prior, reference, fr.savedBeside)) throw gap('after a save that saves that parent too');
     return fr.prior;
   };
-  return compileRelationshipRead(element, path, { object, record });
+  return compileRelationshipRead(element, reference, { object, record });
 }
 
-function parentAmong(fr: Frame, name: string, record: ApexObject, path: string, rows: readonly RecordFlowRow[]): boolean {
+function parentAmong(fr: Frame, name: string, record: ApexObject, { written, path }: Written, rows: readonly RecordFlowRow[]): boolean {
   const object = fr.host.sobject(name);
   if (!object) return false;
   const own = findField(object, 'Id')!;
   const saved = new Set(rows.map((r) => (getField(sobjectOf(r.record)!, own) as { v: string } | null)?.v));
-  const lookups = path.split('.').slice(1, -1);
+  const lookups = path.slice(0, -1);
   return lookups.some((_, i) => {
-    const id = fr.host.evaluateFormula({ object, expression: `{!$Record.${[...lookups.slice(0, i + 1), 'Id'].join('.')}}`, type: 'string', record, what: `flow ${fr.flow.def.name}, ${path}` });
+    const id = fr.host.evaluateFormula({ object, expression: `{!$Record.${[...lookups.slice(0, i + 1), 'Id'].join('.')}}`, type: 'string', record, what: `flow ${fr.flow.def.name}, ${written}` });
     return id !== null && saved.has((id as { v: string }).v);
   });
 }
@@ -239,7 +226,7 @@ export function compileTemplate(b: Build, element: string, template: FlowTextTem
   let at = 0;
   for (const m of template.text.matchAll(MERGE_FIELD)) {
     parts.push(template.text.slice(at, m.index));
-    parts.push({ read: readRef(b, element, m[1]!), variable: named(b.def.variables, m[1]!), ofParent: m[1]!.split('.').length > 2 });
+    parts.push({ read: readRef(b, element, m[1]!), variable: variableNamed(b.def, m[1]!), ofParent: resolveReference(b.def, m[1]!).path.length > 1 });
     at = m.index + m[0].length;
   }
   parts.push(template.text.slice(at));

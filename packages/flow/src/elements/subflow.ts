@@ -5,10 +5,10 @@ import { childText, childrenNamed, hasChild, type FlowDefinition, type FlowEleme
 import type { Batch, Build, Element, Frame, Read, Write } from '../running/compiled.ts';
 import { flowGap, gapElement } from '../running/gap.ts';
 import { interviewFrame, outputsToCaller } from '../running/frame.ts';
-import { storeSubflowOutputs, storesAutomatically } from '../resources/automatic-output.ts';
+import { storeSubflowOutputs } from '../resources/automatic-output.ts';
 import { givenToSubflow, originOf } from '../resources/converted-text.ts';
 import { compileValue, compileWrite } from '../resources/references.ts';
-import { named } from '../resources/resources.ts';
+import { kindOfElement, variableNamed } from '../resources/flow-reference.ts';
 import { isText } from '../resources/variable-types.ts';
 import { advance } from '../running/scheduler.ts';
 
@@ -26,13 +26,13 @@ function refusalOf(flowName: string, callee: FlowDefinition | undefined, unbuilt
 export function compileSubflow(b: Build, el: FlowElement): Element {
   const flowName = childText(el.node, 'flowName') ?? '';
   const callee = b.resolveFlow(flowName);
-  const automatic = storesAutomatically(el);
+  const automatic = kindOfElement(el) === 'stored outputs';
   const unbuilt = hasChild(el.node, 'faultConnector') ? 'faultConnector' : automatic && hasChild(el.node, 'outputAssignments') ? 'storeOutputAutomatically and outputAssignments' : undefined;
   const inputs: { name: string; read: Read }[] = childrenNamed(el.node, 'inputAssignments').map((a) => {
     const name = (childText(a, 'name') ?? '').toLowerCase();
     const value = a.children.find((c) => c.name === 'value');
     const [read, origin] = [compileValue(b, el.name, value), originOf(b, value)];
-    const variable = callee && named(callee.def.variables, name);
+    const variable = callee && variableNamed(callee.def, name);
     return { name, read: variable && isText(variable) ? (fr) => givenToSubflow({ frame: fr, element: el.name, origin }, variable, read(fr)) : read };
   });
   const outputs: { name: string; write: Write }[] = childrenNamed(el.node, 'outputAssignments').map((a) => ({

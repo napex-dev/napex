@@ -4,23 +4,15 @@ import { childText, type FlowElement } from '@napex/schema';
 import { feature, ApexException, type Value } from '@napex/apex-model';
 import type { Build, Frame, Read } from '../running/compiled.ts';
 import { flowGap } from '../running/gap.ts';
-import { elementNamed } from './names.ts';
+import { resourceNamed, type FlowResource } from './flow-reference.ts';
 
 export const NOT_CREATED: Value = { t: 'Boolean', v: false };
 
-export const storesCreatedId = (el: FlowElement): boolean =>
-  el.kind === 'recordCreates' && childText(el.node, 'storeOutputAutomatically') === 'true' && childText(el.node, 'inputReference') === undefined;
-
 export const publishesEvent = (el: FlowElement): boolean => /__e$/i.test(childText(el.node, 'object') ?? '');
 
-function creatorNamed(b: Build, name: string): FlowElement | undefined {
-  const el = elementNamed(b, name);
-  return el && storesCreatedId(el) ? el : undefined;
-}
+const creatorOf = (resource: FlowResource | undefined): FlowElement | undefined => (resource?.kind === 'created id' ? resource.element : undefined);
 
-export function compileCreatedId(b: Build, element: string, name: string): Read | undefined {
-  const creator = creatorNamed(b, name);
-  if (!creator) return undefined;
+export function compileCreatedId(b: Build, element: string, creator: FlowElement): Read {
   if (publishesEvent(creator)) return b.gap(element, feature`the record that ${creator.name} published as a platform event`);
   const slot = b.slotOf(creator.name);
   return (fr) => {
@@ -32,6 +24,6 @@ export function compileCreatedId(b: Build, element: string, name: string): Read 
 }
 
 export function compileFailedCreatorName(b: Build, names: readonly string[]): (fr: Frame) => string | undefined {
-  const creators = names.flatMap((name) => creatorNamed(b, name) ?? []).map(({ name }) => ({ name, slot: b.slotOf(name) }));
+  const creators = names.flatMap((name) => creatorOf(resourceNamed(b.def, name)) ?? []).map(({ name }) => ({ name, slot: b.slotOf(name) }));
   return (fr) => creators.find(({ slot }) => fr.slots[slot] === NOT_CREATED)?.name;
 }

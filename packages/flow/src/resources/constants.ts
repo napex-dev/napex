@@ -3,11 +3,14 @@
 import type { XmlNode } from '@napex/schema';
 import { string, type Value } from '@napex/apex-model';
 import type { Build, Read } from '../running/compiled.ts';
-import { constantNamed } from './names.ts';
+import { resourceNamed } from './flow-reference.ts';
 import { literalNumber } from './number-text.ts';
 import { compileValue } from './references.ts';
 
-const constantLiteral = (b: Build, name: string, dataType: string): XmlNode | undefined => constantNamed(b, name, dataType)?.children.find((c) => c.name === 'value')?.children[0];
+function constantLiteral(b: Build, name: string, dataType: string): XmlNode | undefined {
+  const resource = resourceNamed(b.def, name);
+  return resource?.kind === 'constant' && resource.constant.dataType === dataType ? resource.constant.literal : undefined;
+}
 
 function textConstant(b: Build, node: XmlNode | undefined): string | undefined {
   const lit = node?.children[0];
@@ -31,14 +34,13 @@ export function compileActionInput(b: Build, element: string, node: XmlNode | un
   return () => v;
 }
 
-function numberConstant(b: Build, lower: string): Value | undefined {
-  const held = constantLiteral(b, lower, 'Number');
+function numberConstant(b: Build, name: string): Value | undefined {
+  const held = constantLiteral(b, name, 'Number');
   return held?.name === 'numberValue' ? literalNumber(held.text) : undefined;
 }
 
 export function compileComparedValue(b: Build, element: string, node: XmlNode | undefined): Read {
   const lit = node?.children[0];
-  const lower = lit?.name === 'elementReference' ? lit.text.toLowerCase() : undefined;
-  const constant = lower === undefined ? undefined : numberConstant(b, lower);
+  const constant = lit?.name === 'elementReference' ? numberConstant(b, lit.text) : undefined;
   return constant ? () => constant : compileValue(b, element, node);
 }

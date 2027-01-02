@@ -78,10 +78,8 @@ export interface CompiledFlow {
 export interface Build {
   def: FlowDefinition;
   gap(step: string, reason: Feature): (fr: Frame) => never;
-  existingSlot(name: string): number | undefined;
   outcomeSlot(rule: string): number | undefined;
   slotOf(name: string): number;
-  slotNamed(name: string): number | undefined;
   outputSlot(element: string, output: string): number;
   outputSlots(element: string): ReadonlyMap<string, number>;
   link(node: XmlNode, connector?: string): () => Element | null;

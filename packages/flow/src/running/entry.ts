@@ -4,7 +4,8 @@ import { childText, type XmlNode } from '@napex/schema';
 import { feature, safeToShow, referenceName, type Feature, boolean, double, findField, isGivenToFormula, NotImplementedError, sobjectOf, string, type ApexObject, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { isChanged, joined, joinOf, OPERATORS } from '../resources/conditions.ts';
 import { flowFieldValue } from '../resources/references.ts';
-import { MERGE_FIELD, named } from '../resources/resources.ts';
+import { resolveReference } from '../resources/flow-reference.ts';
+import { MERGE_FIELD } from '../resources/resources.ts';
 import type { Build, EntryConditions } from './compiled.ts';
 import type { FlowHost } from './host.ts';
 
@@ -89,10 +90,10 @@ function compileFilter(b: Build, filter: XmlNode, n: number): Test {
 
 function noteUnreadGlobals(b: Build, expression: string, seen: readonly string[] = []): void {
   for (const [, ref = ''] of expression.matchAll(MERGE_FIELD)) {
-    const lower = ref.split('.')[0]!.toLowerCase();
-    const other = named(b.def.formulas, ref);
-    if (other && !seen.includes(lower)) noteUnreadGlobals(b, other.expression, [...seen, lower]);
-    else if (lower.startsWith('$') && !isGivenToFormula(ref, true)) b.gap(ENTRY, feature`the formula reading ${referenceName(ref)}`);
+    const reference = resolveReference(b.def, ref);
+    const lower = reference.head.toLowerCase();
+    if (reference.kind === 'formula' && !reference.path.length && !seen.includes(lower)) noteUnreadGlobals(b, reference.formula.expression, [...seen, lower]);
+    else if (reference.kind === 'global' && !isGivenToFormula(ref, true)) b.gap(ENTRY, feature`the formula reading ${referenceName(ref)}`);
   }
 }
 

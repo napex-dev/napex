@@ -48,16 +48,11 @@ export function compiledFlow(flows: Flows, def: FlowDefinition): CompiledFlow {
       };
     },
     outcomeSlot: (rule) => outcomes.get(rule.toLowerCase()),
-    existingSlot: (name) => slots.get(name.toLowerCase()),
     slotOf(name) {
       const key = name.toLowerCase();
       let slot = slots.get(key);
       if (slot === undefined) slots.set(key, (slot = slots.size));
       return slot;
-    },
-    slotNamed(name) {
-      const key = name.toLowerCase();
-      return slots.get(key) ?? ([...def.elements.values()].some((e) => e.name.toLowerCase() === key) ? b.slotOf(key) : undefined);
     },
     outputSlot(owner, output) {
       const key = owner.toLowerCase();

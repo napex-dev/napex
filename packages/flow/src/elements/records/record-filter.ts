@@ -7,6 +7,7 @@ import type { RefusedQuery } from '../../running/fault.ts';
 import { flowGap } from '../../running/gap.ts';
 import type { Join } from '../../resources/conditions.ts';
 import { compileTextConstant } from '../../resources/constants.ts';
+import { variableNamed } from '../../resources/flow-reference.ts';
 import { compileValue } from '../../resources/references.ts';
 import { negatable, type Compared } from './compared.ts';
 import { LIST_AND_TEXT_FILTERS, asWritten, isRefused, type Refused, type Source } from './list-and-text-filters.ts';
@@ -24,7 +25,7 @@ function sourceOf(b: Build, value: XmlNode | undefined): Source {
   const given = value?.children[0];
   if (!given) return 'unknown';
   if (given.name !== 'elementReference') return 'single';
-  const variable = [...b.def.variables.values()].find((v) => v.name.toLowerCase() === given.text.toLowerCase());
+  const variable = variableNamed(b.def, given.text);
   if (!variable) return 'unknown';
   if (!variable.isCollection) return 'single';
   return variable.isInput ? 'input collection' : 'collection';

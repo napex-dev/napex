@@ -5,7 +5,7 @@ import { feature, type Feature, findField, sobjectOf, type ApexObject, type Fiel
 import type { Build, Frame, Write } from '../../running/compiled.ts';
 import { flowGap } from '../../running/gap.ts';
 import { compileWrite, flowFieldValue } from '../../resources/references.ts';
-import { named } from '../../resources/resources.ts';
+import { variableNamed } from '../../resources/flow-reference.ts';
 
 const TEXT_FIELDS = ['string', 'textarea', 'picklist', 'phone', 'email', 'url', 'id', 'reference'];
 const NUMBER_FIELDS = ['int', 'currency'];
@@ -34,7 +34,7 @@ export interface FoundFields {
 export function compileFoundFields(b: Build, el: FlowElement): FoundFields | undefined {
   const handed: Handed[] = childrenNamed(el.node, 'outputAssignments').map((a) => {
     const target = childText(a, 'assignToReference') ?? '';
-    return { field: childText(a, 'field') ?? '', target, variable: named(b.def.variables, target), write: compileWrite(b, el.name, target) };
+    return { field: childText(a, 'field') ?? '', target, variable: variableNamed(b.def, target), write: compileWrite(b, el.name, target) };
   });
   if (!handed.length) return undefined;
 

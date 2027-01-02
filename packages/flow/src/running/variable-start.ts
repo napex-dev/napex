@@ -1,6 +1,6 @@
 // Flow runner: what each variable of an interview starts with: the input given for it, or else its default, which may name another resource (cases core/209-215 and 222, dml/1160).
 
-import { childText, childrenNamed, type FlowVariable } from '@napex/schema';
+import { childText, type FlowVariable } from '@napex/schema';
 import { Decimal, boolean, dateValue, datetimeValue, decimal, findField, sobjectOf, string, temporalOf, type ApexObject, type Value } from '@napex/apex-model';
 import { parseIsoDate, parseIsoDatetime } from '@napex/apex-values';
 import type { Frame } from './compiled.ts';
@@ -9,11 +9,10 @@ import { dayOf } from '../resources/field-write.ts';
 import { defaultForm, heldForm, linkedForm } from '../resources/number-scale.ts';
 import { heldByFlow, notInACopy, sameText, withoutText } from '../resources/number-text.ts';
 import { flowFieldValue } from '../resources/references.ts';
-import { named } from '../resources/resources.ts';
+import { resolveReference } from '../resources/flow-reference.ts';
 import { isDate, isNumber } from '../resources/variable-types.ts';
 
 const WHOLE_MERGE = /^\{!(.*)\}$/s;
-const RECORD_FIELD = /^\$Record\.(\w+)$/i;
 const MERGEABLE = /^(\$Record\.)?\w+$/i;
 const DECIMALS = /\.(\d*?)0*$/;
 
@@ -119,12 +118,13 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
   };
 
   const referenced = (v: FlowVariable, name: string, gap: () => Error): Value | Linked => {
-    const field = RECORD_FIELD.exec(name)?.[1];
-    if (field) return fieldOfRecord(v, field, gap);
-    const lower = name.toLowerCase();
-    const i = variables.findIndex((x) => x.name.toLowerCase() === lower);
-    const other = variables[i];
-    if (other) {
+    const reference = resolveReference(frame.flow.def, name);
+    const [field, ...further] = reference.path;
+    if (reference.kind === 'global' && reference.global === '$record' && field && !further.length) return fieldOfRecord(v, field, gap);
+    if (field !== undefined) throw gap();
+    if (reference.kind === 'variable') {
+      const other = reference.variable;
+      const i = variables.indexOf(other);
       if (other.isCollection || other.dataType !== REFERABLE[v.dataType]) throw gap();
       start(i);
       return () => {
@@ -133,10 +133,8 @@ export function startVariables(frame: Frame, inputs: ReadonlyMap<string, Value> 
       };
     }
     if (v.dataType !== 'String') throw gap();
-    const template = named(frame.flow.def.textTemplates, name);
-    if (template) return string(template.text);
-    const constant = childrenNamed(frame.flow.def.node, 'constants').find((c) => childText(c, 'name')?.toLowerCase() === lower);
-    const fixed = constant?.children.find((c) => c.name === 'value')?.children[0];
+    if (reference.kind === 'template') return string(reference.template.text);
+    const fixed = reference.kind === 'constant' ? reference.constant.literal : undefined;
     if (fixed?.name !== 'stringValue' || fixed.text.includes('{!')) throw gap();
     return string(fixed.text);
   };

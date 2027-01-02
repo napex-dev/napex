@@ -34,6 +34,7 @@
       "entry": [
         "org/**/lwc/**/*.js",
         "src/record/probe-record.ts",
+        "src/local/check-worker.ts",
         "src/flow-hunt/questions/*.ts"
       ],
       "ignoreDependencies": [

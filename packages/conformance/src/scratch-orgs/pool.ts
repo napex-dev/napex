@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Case } from '../case.ts';
-import { withFirstFreeLock, type LockOptions } from '@napex/project';
+import { takeFreeLock, withFirstFreeLock, type LockOptions } from '@napex/project';
 import { openScratchOrg, type ScratchOrg } from './scratch-org.ts';
 
 const POOL_FILE = fileURLToPath(new URL('../../org/pool.json', import.meta.url));
@@ -21,10 +21,36 @@ export async function openPool(aliases = poolAliases(), open: (alias: string) =>
   return orgs;
 }
 
+const turnOf = (org: ScratchOrg): string => `record-${org.orgId}`;
+
 export function inPoolTurn<T>(orgs: ScratchOrg[], run: (org: ScratchOrg) => T | Promise<T>, options?: LockOptions): Promise<T> {
   return withFirstFreeLock(
-    orgs.map((o) => `record-${o.orgId}`),
+    orgs.map(turnOf),
     (i) => run(orgs[i]!),
+    options,
+  );
+}
+
+export function inPoolTurns<T>(orgs: ScratchOrg[], most: number, run: (orgs: ScratchOrg[]) => Promise<T>, options?: LockOptions): Promise<T> {
+  const leavingOneFree = Math.min(most, orgs.length - 1);
+  return inPoolTurn(
+    orgs,
+    async (first) => {
+      const taken = [first];
+      const releases: (() => void)[] = [];
+      for (const org of orgs) {
+        if (taken.length >= leavingOneFree) break;
+        const release = org === first ? undefined : takeFreeLock([turnOf(org)], options?.dir);
+        if (!release) continue;
+        taken.push(org);
+        releases.push(release);
+      }
+      try {
+        return await run(taken);
+      } finally {
+        for (const release of releases) release();
+      }
+    },
     options,
   );
 }

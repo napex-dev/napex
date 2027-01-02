@@ -22,9 +22,10 @@ interface Answers {
   debug?: string;
   prefix?: string;
   userFails?: boolean;
+  id?: string;
 }
 
-function fakeScratchOrg({ debug = 'shown', prefix = 'a03', userFails = false }: Answers = {}) {
+function fakeScratchOrg({ debug = 'shown', prefix = 'a03', userFails = false, id = '00D000000000001EAA' }: Answers = {}) {
   const ran: string[] = [];
   const deploys: string[] = [];
   const settings: Record<string, string> = {
@@ -47,7 +48,7 @@ function fakeScratchOrg({ debug = 'shown', prefix = 'a03', userFails = false }: 
     return `<DebuggingInfo><debugLog>10:00:00.0 (1)|USER_DEBUG|[1]|DEBUG|${debug}\n</debugLog></DebuggingInfo><result><compiled>true</compiled><success>true</success></result>`;
   };
   const rest = (request: string): unknown => {
-    if (request.includes('FROM Organization')) return { records: [{ Id: '00D000000000001EAA', IsSandbox: true, TrialExpirationDate: '2027-01-18' }] };
+    if (request.includes('FROM Organization')) return { records: [{ Id: id, IsSandbox: true, TrialExpirationDate: '2027-01-18' }] };
     if (request.includes('/describe')) return { fields: [{ name: 'Id' }] };
     if (request === '/sobjects/') return { sobjects: [{ name: 'Sb_Formula__c', keyPrefix: prefix }] };
     if (request.includes('FROM Domain')) return { records: [{ Domain: 'other-org-1-dev-ed.scratch.my.site.com' }] };
@@ -124,10 +125,26 @@ describe('a recording run', () => {
 
   it('reports its org, each case and each result as data', async () => {
     const { events, results, unrecorded, ran } = await run(script());
-    expect(events.map((e) => e.event)).toEqual(['orgs', 'turn', 'case', 'result', 'done']);
+    expect(events.map((e) => e.event)).toEqual(['orgs', 'turn', 'result', 'done']);
     expect(results).toMatchObject([{ id: 'dml/001-x.apex', status: 'recorded', local: { status: 'fail' }, shown: { debug: [{ message: 'shown' }] } }]);
     expect(unrecorded).toEqual([]);
     expect(ran).toEqual([expect.stringContaining('TimeZoneSidKey'), 'insert new Account();', expect.stringContaining('delete')]);
+  });
+
+  it('spreads a long run over the free orgs of the pool, leaves one free, and records each case once', async () => {
+    for (let i = 10; i < 50; i++) write(`dml/0${i}-x.apex`, 'insert new Account();');
+    const orgs = new Map(['a', 'b', 'c'].map((alias) => [alias, fakeScratchOrg({ id: `00D00000000000${alias}EAA` })]));
+    const events: RecordingEvent[] = [];
+    const { results } = await recordingRun({ cases: casesToRecord([], false, dir), compare: false, pool: [...orgs.keys()], open: (alias) => orgs.get(alias)!.open(), lock: { dir: join(dir, 'locks') } }, (e) => events.push(e));
+    expect(events.filter((e) => e.event === 'turn')).toHaveLength(2);
+    expect(results.map((r) => r.status)).toEqual(Array(40).fill('recorded'));
+    expect([...orgs.values()].map((o) => o.ran.filter((body) => body === 'insert new Account();').length).sort()).toEqual([0, 20, 20]);
+  });
+
+  it('starts in a clean org when a script reads records, since a stopped run leaves its own', async () => {
+    write('a/001-x.apex', 'System.debug([SELECT COUNT() FROM Account]);');
+    const { ran } = await run(casesToRecord([], false, dir));
+    expect(ran.findIndex((body) => body.includes('delete ['))).toBeLessThan(ran.findIndex((body) => body.includes('COUNT()')));
   });
 
   it('puts a switched setting back although leaving the user at rest fails', async () => {

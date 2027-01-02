@@ -4,7 +4,7 @@
 
 A compile rule goes by the skill `hunt`, and a flow by [flow.md](recipes/flow.md). Anything else:
 
-1. **Record.** Write the [cases](recipes/cases.md), then `npm run -s napex -- conformance record <filter>...`, all in one run. `npm run -s napex -- docs <Class.member | topic>` shows what there is to ask. Done when every value, error, null and order the change depends on has a recording or a [Gap](#gaps).
+1. **Record.** [Ask](recipes/cases.md#ask-first) the org with `npm run -s napex -- conformance ask` until the rule is clear. Keep the answers, or write the [cases](recipes/cases.md), then `npm run -s napex -- conformance record <filter>...`, all in one run. `npm run -s napex -- docs <Class.member | topic>` shows what there is to ask. Done when every value, error, null and order the change depends on has a recording or a [Gap](#gaps).
 2. **Red.** `npm run -s napex -- conformance check <filter>` lists the cases that differ. Build one, then open the next.
 3. **Green.** Done when that check passes, and each case that now passes is off `packages/conformance/known-gaps.json`.
 

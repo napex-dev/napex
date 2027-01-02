@@ -25,6 +25,7 @@ export interface AnonymousRun {
   compiled: boolean;
   success: boolean;
   compileProblem: string;
+  line: number | null;
   exceptionMessage: string;
   exceptionStackTrace: string;
   log: string;
@@ -42,6 +43,7 @@ export async function runAnonymousIn(org: ScratchOrg, source: string): Promise<A
     compiled: xmlText(result, 'compiled') === 'true',
     success: xmlText(result, 'success') === 'true',
     compileProblem: xmlText(result, 'compileProblem') ?? '',
+    line: Number(xmlText(result, 'line')) || null,
     exceptionMessage: xmlText(result, 'exceptionMessage') ?? '',
     exceptionStackTrace: xmlText(result, 'exceptionStackTrace') ?? '',
     log: xmlText(response, 'debugLog') ?? '',

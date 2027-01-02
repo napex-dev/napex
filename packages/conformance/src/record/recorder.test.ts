@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { OrgConnection } from '../scratch-orgs/connection.ts';
 import { deployClasses, inPoolTurn, openScratchOrg, orgIoOf, recordCase, recordTestCase, type Case, type ScratchOrg } from '@napex/conformance';
 import { zipOf } from '../scratch-orgs/zip.ts';
+import { writesNothing } from './writes-nothing.ts';
 
 let dir: string;
 beforeEach(() => {
@@ -101,6 +102,19 @@ describe('deployClasses', () => {
     expect(soapBodies[0]).toContain('<rollbackOnError>true</rollbackOnError>');
   });
 
+  it('reads every page of what the org holds, and deploys only what it lacks', async () => {
+    for (const name of ['B', 'C']) writeFileSync(join(dir, `${name}.cls`), 'class A {}');
+    const page = (records: object[], nextRecordsUrl?: string) => ({ records, nextRecordsUrl });
+    const { open, soapBodies } = fakeOrg((request) => {
+      if (request.includes('FROM ApexClass')) return page([deployed], '/services/data/v68.0/tooling/query/01g-1');
+      if (request === '/tooling/query/01g-1') return page([{ ...deployed, Name: 'B' }]);
+      return request.includes('<deploy>') ? '<id>0Af1</id>' : '<result><done>true</done><status>Succeeded</status></result>';
+    });
+    await deployClasses(dir, await open());
+    const zip = Buffer.from(/<ZipFile>(.*)<\/ZipFile>/.exec(soapBodies[0]!)![1]!, 'base64').toString('latin1');
+    expect(['A', 'B', 'C'].filter((name) => zip.includes(`classes/${name}.cls`))).toEqual(['C']);
+  });
+
   it('names what did not compile', async () => {
     const failure = '<details><componentFailures><fileName>classes/A.cls</fileName><lineNumber>3</lineNumber><problem>Missing &apos;;&apos;</problem></componentFailures></details>';
     const { open } = org([], `${failure}<done>true</done><status>Failed</status>`);
@@ -150,6 +164,18 @@ describe('recording', () => {
     await recordCase(caseAt('dml/001', 'x.apex'), await open());
     expect(soapBodies).toHaveLength(2);
     expect(soapBodies[1]).toContain('delete');
+  });
+
+  it.each([
+    ['only computes', 'System.debug(1);', true],
+    ['only reads', 'System.debug([SELECT Id FROM Account]);', true],
+    ['writes', 'insert new Account();', false],
+    ['writes in two transactions', 'System.debug(1);\n// next transaction\nSystem.debug(2);', false],
+    ['calls a class of its suite', 'helper.run();', false],
+  ])('knows that a script %s', (_name, script, quiet) => {
+    mkdirSync(join(dir, 'classes'));
+    writeFileSync(join(dir, 'classes', 'Helper.cls'), '');
+    expect(writesNothing({ classesDir: join(dir, 'classes') }, script)).toBe(quiet);
   });
 
   it('records nothing in an org that has no debug log left today, where a script runs and shows no line', async () => {

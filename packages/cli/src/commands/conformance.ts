@@ -1,23 +1,24 @@
-// `napex conformance check` and `napex conformance record`: the recorded cases against the local runtime, and recording them in a scratch org.
+// `napex conformance check`, `record` and `ask`: the recorded cases against the local runtime, recording them in a scratch org, and asking the org questions no case holds yet.
 
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ora, { type Ora } from 'ora';
 import pc from 'picocolors';
-import { CASES_DIR, cacheCaseParses, casesMatching, casesToRecord, checkCase, isKnownGap, knownGaps, newCase, recordingRun, type CaseResult, type Outcome, type RecordingEvent } from '@napex/conformance';
+import { ask, CASES_DIR, cacheCaseParses, casesMatching, casesToRecord, checkCases, filled, isKnownGap, keep, knownGaps, newCase, questionsIn, recordingRun, slotsIn, type Asked, type Case, type CaseResult, type Outcome, type RecordingEvent } from '@napex/conformance';
 import { inFullRunTurn } from '@napex/project';
 import { header, knownGapLine, outcomeLine, shownBlock, summary, sym } from '../format.ts';
 import { CliError, need, type Invocation } from '../invocation.ts';
 
 export async function conformanceCheckCommand(inv: Invocation): Promise<void> {
-  if (inv.args[0]) checkCases(inv);
-  else await inFullRunTurn(() => checkCases(inv));
+  if (inv.args[0]) await reportCheck(inv);
+  else await inFullRunTurn(() => reportCheck(inv));
 }
 
-function checkCases(inv: Invocation): void {
+async function reportCheck(inv: Invocation): Promise<void> {
   const start = performance.now();
   cacheCaseParses();
   const cases = casesOf(() => casesMatching(inv.args));
-  const outcomes: Outcome[] = cases.map((c) => checkCase(c));
+  const outcomes = await checkCases(cases);
   const elapsed = performance.now() - start;
   const count = (s: Outcome['status']) => outcomes.filter((o) => o.status === s).length;
   if (inv.json) {
@@ -54,10 +55,44 @@ export function conformanceNewCommand(inv: Invocation): void {
   console.log(join('packages/conformance/cases', casesOf(() => newCase(CASES_DIR, area, slug))));
 }
 
+const STDIN = 0;
+
+const indented = (text: string): string => text.replaceAll('\n', '\n      ');
+
+function askedBlock({ question, org, napex, agrees }: Asked): string {
+  return [` ${agrees ? sym.pass : sym.fail} ${indented(question)}`, `    → ${indented(org)}`, ...(agrees ? [] : [pc.red(`    napex: ${indented(napex)}`)])].join('\n');
+}
+
+export async function conformanceAskCommand(inv: Invocation): Promise<void> {
+  need(inv.args[0]);
+  const start = performance.now();
+  const [setup, targetOrg, keepAs] = [inv.value('--setup'), inv.value('--target-org'), inv.value('--keep')];
+  const [area, slug] = keepAs?.split('/') ?? [];
+  if (keepAs && !slug) throw new CliError(`--keep takes <area>/<slug>, not ${keepAs}`);
+  const questions = casesOf(() => filled(inv.args.flatMap((a) => (a === '-' ? questionsIn(readFileSync(STDIN, 'utf8')) : [a])), slotsIn(inv.values('--with'))));
+  if (!questions.length) throw new CliError('no question to ask');
+  cacheCaseParses();
+  const asked = await ask({ questions, setup, targetOrg, lock: { onWait: () => console.error(` ${sym.none} waiting for a free org`) } }).catch((err: Error) => {
+    throw new CliError(err.message, 1);
+  });
+  if (inv.json) console.log(JSON.stringify(asked, null, 2));
+  else {
+    for (const a of asked) console.log(askedBlock(a));
+    const differ = asked.filter((a) => !a.agrees).length;
+    console.log(`\n ${asked.length} questions · ${asked.length - differ} agree · ${differ ? pc.red(`${differ} differ`) : '0 differ'}  ${((performance.now() - start) / 1000).toFixed(1)} s`);
+  }
+  if (!area || !slug) return;
+  const { kept, left } = casesOf(() => keep(asked, area, slug, setup));
+  if (left.length) console.log(` not kept, since each needs a case of its own: ${left.join(' · ')}`);
+  if (kept.length) await recordCases(casesMatching(kept), false, targetOrg);
+}
+
 export async function conformanceRecordCommand(inv: Invocation): Promise<void> {
-  const targetOrg = inv.value('--target-org');
   const compare = inv.has('--compare');
-  const cases = casesOf(() => casesToRecord(inv.args, compare));
+  await recordCases(casesOf(() => casesToRecord(inv.args, compare)), compare, inv.value('--target-org'));
+}
+
+async function recordCases(cases: Case[], compare: boolean, targetOrg: string | undefined): Promise<void> {
   cacheCaseParses();
   console.log(header('record', `${cases.length} cases ${compare ? 'compared ' : ''}in ${targetOrg ?? 'a free org of the pool'}`));
   const guard = ora({ text: `checking that ${targetOrg ?? 'the pool'} is a scratch org`, indent: 1 }).start();
@@ -73,7 +108,6 @@ export async function conformanceRecordCommand(inv: Invocation): Promise<void> {
 }
 
 function printer(guard: Ora, targetOrg: string | undefined): (event: RecordingEvent) => void {
-  let spinner: Ora | undefined;
   return (e) => {
     if (e.event === 'orgs') {
       guard.succeed(`${e.orgs.join(', ')}: scratch org${e.orgs.length > 1 ? 's' : ''}`);
@@ -83,21 +117,20 @@ function printer(guard: Ora, targetOrg: string | undefined): (event: RecordingEv
     } else if (e.event === 'turn') {
       if (!targetOrg) console.log(` ${sym.arrow} recording in ${e.org}`);
     } else if (e.event === 'note') console.log(` ${sym.none} ${e.line}`);
-    else if (e.event === 'case') spinner = ora({ text: `${pc.dim(`[${e.index + 1}/${e.total}]`)} ${e.id}`, indent: 1 }).start();
-    else if (e.event === 'result') printResult(spinner!, e.result);
-    else printTotals(e.org, e.results);
+    else if (e.event === 'result') printResult(e.result);
+    else printTotals(e.orgs.join(', '), e.results);
   };
 }
 
-function printResult(spinner: Ora, r: CaseResult): void {
-  if (r.status === 'same') spinner.stop();
-  else if (r.status === 'differs') {
-    spinner.stopAndPersist({ symbol: sym.arrow, text: `${r.id}  ${pc.red('the org differs from the recording')}` });
+function printResult(r: CaseResult): void {
+  if (r.status === 'same') return;
+  if (r.status === 'differs') {
+    console.log(` ${sym.arrow} ${r.id}  ${pc.red('the org differs from the recording')}`);
     for (const d of r.diff) console.log(`     ${pc.red(d)}`);
-  } else if (r.status !== 'recorded') spinner.fail(`${r.id}  ${r.message}`);
+  } else if (r.status !== 'recorded') console.log(` ${sym.fail} ${r.id}  ${r.message}`);
   else {
     const verdict = r.local.status === 'pass' ? pc.green('local matches') : r.local.status === 'fail' ? pc.red('local differs') : pc.yellow('local not implemented');
-    spinner.stopAndPersist({ symbol: sym.arrow, text: `${r.id}  ${verdict}` });
+    console.log(` ${sym.arrow} ${r.id}  ${verdict}`);
     console.log(shownBlock(r.shown, '     '));
     if (r.local.status === 'fail') for (const d of r.local.diff) console.log(`     ${pc.red(d)}`);
   }

@@ -3,18 +3,17 @@
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { fileURLToPath } from 'node:url';
 import type { DebugLine } from '@napex/apex-interpreter';
+import { cleanOrg } from './clean-org.ts';
 import { recordCoverage } from './coverage.ts';
 import type { Case } from '../case.ts';
 import type { Recording, TestRecording } from '../recordings.ts';
 import { OtherOrgError } from '../scratch-orgs/pool.ts';
 import { runAnonymousIn, runTestClassIn, type ScratchOrg } from '../scratch-orgs/scratch-org.ts';
+import { writesNothing } from './writes-nothing.ts';
 import { stepsOf, uncaughtLine, waitsOf } from '../steps.ts';
 
-const CLEAN_SCRIPT = fileURLToPath(new URL('../../org/clean.apex', import.meta.url));
-
-const NO_LOG_LEFT = 'This org has reached its daily usage limit of apex log headers';
+export const NO_LOG_LEFT = 'This org has reached its daily usage limit of apex log headers';
 const LOG_LINE = /^\d{2}:\d{2}:\d{2}\.\d+ \(\d+\)\|/;
 const USER_DEBUG = /^\d{2}:\d{2}:\d{2}\.\d+ \(\d+\)\|USER_DEBUG\|\[(\d+)\]\|(\w+)\|(.*)$/;
 
@@ -77,9 +76,19 @@ export async function recordCase(c: Case, org: ScratchOrg): Promise<Recording> {
   const source = readFileSync(c.path, 'utf8');
   const steps = stepsOf(source);
   const recording: Recording = { apiVersion: org.apiVersion, ...(await recordedSteps(c, org, steps, waitsOf(source))) };
-  if (/^(dml|order|soql|triggers)\//.test(c.id) && (steps.length > 1 || (recording.compiled && !recording.exception))) {
-    const clean = await runAnonymousIn(org, readFileSync(CLEAN_SCRIPT, 'utf8'));
-    if (!clean.success) throw new Error(`cleaning the org after ${c.id} failed: ${clean.exceptionMessage || clean.compileProblem}`);
-  }
+  if (/^(dml|order|soql|triggers)\//.test(c.id) && (steps.length > 1 || (recording.compiled && !recording.exception)) && !writesNothing(c, source)) await cleanOrg(org, `after ${c.id}`);
   return recording;
+}
+
+const AT_ONCE = 10;
+
+export async function recordQuietCases(cases: Case[], org: ScratchOrg): Promise<Map<string, Recording | Error>> {
+  const quiet = cases.filter((c) => writesNothing(c, readFileSync(c.path, 'utf8')));
+  const made = new Map<string, Recording | Error>();
+  const next = quiet.values();
+  const worker = async () => {
+    for (const c of next) made.set(c.id, await recordCase(c, org).catch((err: Error) => err));
+  };
+  await Promise.all(Array.from({ length: Math.min(AT_ONCE, quiet.length) }, worker));
+  return made;
 }

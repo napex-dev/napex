@@ -73,21 +73,29 @@ interface DeployedApex {
   IsValid: boolean;
 }
 
-async function holds(org: ScratchOrg, sources: ApexSource[]): Promise<boolean> {
-  const byType = (['ApexClass', 'ApexTrigger'] as const).map((type) => ({ type, wanted: sources.filter((s) => s.type === type) }));
-  const matches = await Promise.all(
-    byType.map(async ({ type, wanted }) => {
-      if (!wanted.length) return true;
-      const soql = `SELECT Name, Body, ApiVersion, Status, IsValid FROM ${type} WHERE NamespacePrefix = null AND Name IN (${wanted.map((s) => `'${s.name}'`).join(', ')})`;
-      const { records } = (await org.rest(`/tooling/query?q=${encodeURIComponent(soql)}`)) as { records: DeployedApex[] };
-      const deployed = new Map(records.map((r) => [r.Name, r]));
-      return wanted.every((s) => {
-        const d = deployed.get(s.name);
-        return d !== undefined && d.IsValid && d.Status === 'Active' && d.ApiVersion === s.apiVersion && d.Body.trimEnd() === s.body.trimEnd();
-      });
-    }),
-  );
-  return matches.every(Boolean);
+const NAMES_PER_QUERY = 200;
+
+async function deployedOf(org: ScratchOrg, type: ApexSource['type'], names: string[]): Promise<DeployedApex[]> {
+  const soql = `SELECT Name, Body, ApiVersion, Status, IsValid FROM ${type} WHERE NamespacePrefix = null AND Name IN (${names.map((n) => `'${n}'`).join(', ')})`;
+  const rows: DeployedApex[] = [];
+  for (let path: string | undefined = `/tooling/query?q=${encodeURIComponent(soql)}`; path; ) {
+    const page = (await org.rest(path)) as { records: DeployedApex[]; nextRecordsUrl?: string };
+    rows.push(...page.records);
+    path = page.nextRecordsUrl?.replace(/^\/services\/data\/v[\d.]+/, '');
+  }
+  return rows;
+}
+
+async function notHeld(org: ScratchOrg, sources: ApexSource[]): Promise<ApexSource[]> {
+  const asked = (['ApexClass', 'ApexTrigger'] as const).flatMap((type) => {
+    const names = sources.filter((s) => s.type === type).map((s) => s.name);
+    return Array.from({ length: Math.ceil(names.length / NAMES_PER_QUERY) }, (_, i) => deployedOf(org, type, names.slice(i * NAMES_PER_QUERY, (i + 1) * NAMES_PER_QUERY)).then((rows) => rows.map((row) => [`${type} ${row.Name}`, row] as const)));
+  });
+  const deployed = new Map((await Promise.all(asked)).flat());
+  return sources.filter((s) => {
+    const d = deployed.get(`${s.type} ${s.name}`);
+    return !(d && d.IsValid && d.Status === 'Active' && d.ApiVersion === s.apiVersion && d.Body.trimEnd() === s.body.trimEnd());
+  });
 }
 
 export function packageOf(sources: ApexSource[]): Package {
@@ -135,8 +143,8 @@ function problemsByName(status: string): Map<string, CompileProblem[]> {
   return out;
 }
 
-export async function deployClasses(classesDir: string, org: ScratchOrg): Promise<'deployed' | 'unchanged'> {
-  const sources = [...classFiles(classesDir), ...triggerFiles(classesDir)].map((file): ApexSource => {
+export function sourcesIn(classesDir: string, org: ScratchOrg): ApexSource[] {
+  return [...classFiles(classesDir), ...triggerFiles(classesDir)].map((file): ApexSource => {
     const trigger = file.endsWith('.trigger');
     return {
       type: trigger ? 'ApexTrigger' : 'ApexClass',
@@ -145,11 +153,29 @@ export async function deployClasses(classesDir: string, org: ScratchOrg): Promis
       apiVersion: apiVersionOf(diskFile(file)) ?? Number(org.apiVersion),
     };
   });
-  if (await holds(org, sources)) return 'unchanged';
-  await deployPackage(org, packageOf(sources)).catch((err: Error) => {
+}
+
+export async function deploySources(org: ScratchOrg, needed: ApexSource[], suite = needed): Promise<string[]> {
+  const stale = await notHeld(org, needed);
+  if (!stale.length) return [];
+  try {
+    await deployPackage(org, packageOf(stale));
+    return stale.map((s) => s.name);
+  } catch (refusal) {
+    const all = suite === needed ? [] : await notHeld(org, suite);
+    if (all.length <= stale.length) throw refusal;
+    await deployPackage(org, packageOf(all)).catch(() => {
+      throw refusal;
+    });
+    return all.map((s) => s.name);
+  }
+}
+
+export async function deployClasses(classesDir: string, org: ScratchOrg): Promise<'deployed' | 'unchanged'> {
+  const deployed = await deploySources(org, sourcesIn(classesDir, org)).catch((err: Error) => {
     throw new Error(`deploy of ${classesDir} failed: ${err.message}`);
   });
-  return 'deployed';
+  return deployed.length ? 'deployed' : 'unchanged';
 }
 
 export async function removeClasses(classesDir: string, org: ScratchOrg): Promise<void> {

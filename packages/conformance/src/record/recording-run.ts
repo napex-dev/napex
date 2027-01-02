@@ -1,4 +1,4 @@
-// A recording run: the cases recorded or compared one at a time in a scratch org, fitted to each, and what happened reported as data.
+// A recording run: the cases shared among the free scratch orgs, recorded or compared together where they can be and else one at a time in an org fitted to each, and what happened reported as data.
 
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -6,13 +6,15 @@ import { CASES_DIR, type Case, type Outcome, type Shown } from '../case.ts';
 import { casesMatching, checkCase, kindOf, listCases } from '../kinds.ts';
 import type { LockHolder, LockOptions } from '@napex/project';
 import { orgIoOf } from '../scratch-orgs/deploy.ts';
-import { inPoolTurn, openPool, OtherOrgError, poolAliases, refuseOverEmailLimit } from '../scratch-orgs/pool.ts';
+import { inPoolTurns, openPool, OtherOrgError, poolAliases, refuseOverEmailLimit } from '../scratch-orgs/pool.ts';
 import { openScratchOrg, type ScratchOrg } from '../scratch-orgs/scratch-org.ts';
 import { DEFAULT_VARIANT, prepareOrg, unswitchOrg } from '../scratch-orgs/variants.ts';
-import { suiteClasses } from '../suite-classes.ts';
+import { hasShadows, suiteClasses } from '../suite-classes.ts';
 import { uiSessions } from '../uiapi/uiapi-user.ts';
-import { recordingUser } from './recording-user.ts';
+import { cleanOrg } from './clean-org.ts';
+import { recordingUser, restingUser } from './recording-user.ts';
 import { referenceTerms } from './reference-org.ts';
+import { writesNothing } from './writes-nothing.ts';
 
 export type CaseResult = { id: string } & (
   | { status: 'recorded'; local: Outcome; shown: Shown }
@@ -27,9 +29,8 @@ export type RecordingEvent =
   | { event: 'waiting'; holder?: LockHolder }
   | { event: 'turn'; org: string }
   | { event: 'note'; line: string }
-  | { event: 'case'; id: string; index: number; total: number }
   | { event: 'result'; result: CaseResult }
-  | { event: 'done'; org: string; results: CaseResult[] };
+  | { event: 'done'; orgs: string[]; results: CaseResult[] };
 
 export interface RecordingRequest {
   cases: Case[];
@@ -59,36 +60,70 @@ export function casesToRecord(filters: string[], compare: boolean, dir = CASES_D
   return casesMatching(filters, dir);
 }
 
+const WORTH_AN_ORG = 10;
+
+function worthOf(c: Case): number {
+  if (c.kind === 'test') return 4;
+  const shared = c.kind === 'compile' || (c.kind === 'script' && writesNothing(c, readFileSync(c.path, 'utf8')));
+  return shared ? 0.1 : 1;
+}
+
+const orgsWorth = (cases: Case[]): number => Math.ceil(cases.reduce((sum, c) => sum + worthOf(c), 0) / WORTH_AN_ORG);
+
+function sharesOf(cases: Case[], orgs: ScratchOrg[], tried: ReadonlyMap<string, ReadonlySet<string>> = new Map()): Case[][] {
+  const shares = orgs.map((): Case[] => []);
+  const together = (c: Case) => c.kind === 'compile' || c.switched.length > 0;
+  cases.forEach((c, i) => {
+    const from = together(c) ? 0 : i;
+    const at = orgs.map((_, k) => (from + k) % orgs.length).find((k) => !tried.get(c.id)?.has(orgs[k]!.orgId));
+    if (at !== undefined) shares[at]!.push(c);
+  });
+  return shares;
+}
+
 export async function recordingRun({ cases, compare, targetOrg, pool = poolAliases(), open = openScratchOrg, lock }: RecordingRequest, report: Report): Promise<{ results: CaseResult[]; unrecorded: string[] }> {
   const leftOut: string[] = [];
-  let orgs = targetOrg ? [await open(targetOrg)] : await openPool(pool, open, (line) => leftOut.push(line));
+  const orgs = targetOrg ? [await open(targetOrg)] : await openPool(pool, open, (line) => leftOut.push(line));
   report({ event: 'orgs', orgs: orgs.map((o) => o.targetOrg), leftOut });
   const results = new Map<string, CaseResult>();
+  const tried = new Map(cases.map((c) => [c.id, new Set<string>()]));
+  const used = new Set<string>();
   let remaining = cases;
-  while (remaining.length && orgs.length) {
-    let used!: ScratchOrg;
-    remaining = await inPoolTurn(
-      orgs,
-      async (org) => {
-        used = org;
-        report({ event: 'turn', org: org.targetOrg });
-        const made = await recordInOrg(remaining, org, compare, report);
-        for (const result of made) results.set(result.id, result);
-        report({ event: 'done', org: org.targetOrg, results: made });
-        return remaining.filter((c) => results.get(c.id)?.status === 'other-org');
+  for (;;) {
+    const open = orgs.filter((o) => remaining.some((c) => !tried.get(c.id)!.has(o.orgId)));
+    if (!open.length) break;
+    await inPoolTurns(
+      open,
+      orgsWorth(remaining),
+      async (taken) => {
+        const shares = sharesOf(remaining, taken, tried);
+        const runs = await Promise.allSettled(
+          taken.map(async (org, i) => {
+            const share = shares[i]!;
+            if (!share.length) return;
+            used.add(org.targetOrg);
+            report({ event: 'turn', org: org.targetOrg });
+            for (const c of share) tried.get(c.id)!.add(org.orgId);
+            for (const result of await recordInOrg(share, org, compare, report)) results.set(result.id, result);
+          }),
+        );
+        const failed = runs.find((run) => run.status === 'rejected');
+        if (failed) throw failed.reason;
       },
       { ...lock, onWait: (holder) => report({ event: 'waiting', holder }) },
     );
-    orgs = orgs.filter((o) => o !== used);
+    remaining = remaining.filter((c) => !results.has(c.id) || results.get(c.id)!.status === 'other-org');
   }
-  return { results: [...results.values()], unrecorded: remaining.map((c) => c.id) };
+  const inOrder = cases.flatMap((c) => results.get(c.id) ?? []);
+  report({ event: 'done', orgs: [...used], results: inOrder });
+  return { results: inOrder, unrecorded: remaining.map((c) => c.id) };
 }
 
 async function recordInOrg(cases: Case[], org: ScratchOrg, compare: boolean, report: Report): Promise<CaseResult[]> {
   const suites = suiteClasses(org, (line) => report({ event: 'note', line }));
-  await suites.deployShared(cases);
   const user = recordingUser(org);
-  const terms = await referenceTerms(org);
+  const meetsRecords = cases.some((c) => c.kind === 'script' && /\bSELECT\b/i.test(readFileSync(c.path, 'utf8')));
+  const [terms] = await Promise.all([referenceTerms(org), suites.deployShared(cases), ...(meetsRecords ? [cleanOrg(org, 'before the run')] : [])]);
   const sessionFor = uiSessions(org);
   let prepared = '';
   let switched: Case | undefined;
@@ -110,14 +145,15 @@ async function recordInOrg(cases: Case[], org: ScratchOrg, compare: boolean, rep
   };
   const together = new Map<string, unknown>();
   const recordTogether = async () => {
-    const plain = cases.filter((c) => c.variant === DEFAULT_VARIANT && !c.switched.length);
+    const plain = cases.filter((c) => c.variant === DEFAULT_VARIANT && !c.switched.length && !hasShadows(c) && (c.user ?? restingUser()) === restingUser());
     for (const kind of new Set(plain.map(kindOf))) {
       const members = plain.filter((c) => kindOf(c) === kind);
       if (!kind.recordTogether || members.length < 2) continue;
       try {
+        if (members[0]!.kind !== 'compile') await fit(members[0]!);
         for (const [id, recording] of await kind.recordTogether(members, org)) together.set(id, recording);
       } catch (err) {
-        report({ event: 'note', line: `recorded one at a time, since the shared deploy failed: ${(err as Error).message}` });
+        report({ event: 'note', line: `recorded one at a time, since recording them together failed: ${(err as Error).message}` });
       }
     }
   };
@@ -126,6 +162,7 @@ async function recordInOrg(cases: Case[], org: ScratchOrg, compare: boolean, rep
     const { id } = c;
     const made = async () => {
       const recording = together.get(id) ?? (await kind.record(c, org, sessionFor));
+      if (recording instanceof Error) throw recording;
       return c.variant === DEFAULT_VARIANT ? terms.inReference(recording) : recording;
     };
     if (compare) {
@@ -145,8 +182,7 @@ async function recordInOrg(cases: Case[], org: ScratchOrg, compare: boolean, rep
   const results: CaseResult[] = [];
   try {
     await recordTogether();
-    for (const [index, c] of cases.entries()) {
-      report({ event: 'case', id: c.id, index, total: cases.length });
+    for (const c of cases) {
       let result: CaseResult;
       try {
         if (!together.has(c.id)) await fit(c);

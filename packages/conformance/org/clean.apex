@@ -44,6 +44,7 @@ delete [SELECT Id FROM Sb_Sub__c];
 delete [SELECT Id FROM Sb_Rec__c];
 delete [SELECT Id FROM Sb_Auto__c];
 delete [SELECT Id FROM Sb_Hist__c];
+delete [SELECT Id FROM Sb_Fed__c];
 delete [SELECT Id FROM Sb_Open__c];
 delete [SELECT Id FROM Sb_OpenRead__c];
 // The before-delete flow Sb_Stop_Delete refuses a row by its Mode__c.
@@ -91,6 +92,7 @@ bin.addAll([SELECT Id FROM Sb_RollKid__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_OppKid__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_Auto__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_Hist__c ALL ROWS]);
+bin.addAll([SELECT Id FROM Sb_Fed__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_Open__c ALL ROWS]);
 bin.addAll([SELECT Id FROM Sb_OpenRead__c ALL ROWS]);
 if (!bin.isEmpty()) Database.emptyRecycleBin(bin);

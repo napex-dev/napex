@@ -1,0 +1,1963 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SellerShare|Seller Share|Seller Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProduct|Serialized Product|Serialized Products|0jR|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductChangeEvent|Serialized Product Change Event|Serialized Product Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductFeed|Serialized Product Feed|Serialized Product Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductHistory|Serialized Product History|Serialized Product History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductShare|Serialized Product Share|Serialized Product Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductTransaction|Serialized Product Transaction|Serialized Product Transactions|0jM|1111110110|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductTransactionChangeEvent|Serialized Product Transaction Change Event|Serialized Product Transaction Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductTransactionFeed|Serialized Product Transaction Feed|Serialized Product Transaction Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SerializedProductTransactionHistory|Serialized Product Transaction History|Serialized Product Transaction History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointment|Service Appointment|Service Appointments|08p|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentCapacityUsage|Service Appointment Capacity Usage|Service Appointment Capacity Usages|0VR|1001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentCapacityUsageFeed|Service Appointment Capacity Usage Feed|Service Appointment Capacity Usage Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentCapacityUsageHistory|Service Appointment Capacity Usage History|Service Appointment Capacity Usage History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentChangeEvent|Service Appointment Change Event|Service Appointment Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentFeed|Service Appointment Feed|Service Appointment Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentHistory|Service Appointment History|Service Appointment History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentShare|Service Appointment Share|Service Appointment Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceAppointmentStatus|Service Appointment Status Value|Service Appointment Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceContract|Service Contract|Service Contracts|810|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceContractChangeEvent|Service Contract Change Event|Service Contract Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceContractFeed|Service Contract Feed|Service Contract Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceContractHistory|Service Contract History|Service Contract History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceContractShare|Service Contract Share|Service Contract Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrew|Service Crew|Service Crews|1cr|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewChangeEvent|Service Crew Change Event|Service Crew Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewFeed|Service Crew Feed|Service Crew Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewHistory|Service Crew History|Service Crew History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewMember|Service Crew Member|Service Crew Members|1cm|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewMemberChangeEvent|Service Crew Member Change Event|Service Crew Member Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewMemberFeed|Service Crew Member Feed|Service Crew Member Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewMemberHistory|Service Crew Member History|Service Crew Member History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceCrewShare|Service Crew Share|Service Crew Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceReport|Service Report|Service Reports|1SR|0111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceReportChangeEvent|Service Report Change Event|Service Report Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceReportHistory|Service Report History|Service Report History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceReportLayout|Service Report Layout|Service Report Layouts|0SL|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceReportLayoutChangeEvent|Service Report Layout Change Event|Service Report Layout Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResource|Service Resource|Service Resources|0Hn|1111110110|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceCapacity|Resource Capacity|Resource Capacities|0Hy|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceCapacityChangeEvent|Resource Capacity Change Event|Resource Capacity Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceCapacityFeed|Resource Capacity Feed|Resource Capacity Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceCapacityHistory|Resource Capacity History|Resource Capacity History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceChangeEvent|Service Resource Change Event|Service Resource Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceFeed|Service Resource Feed|Service Resource Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceHistory|Service Resource History|Service Resource History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourcePreference|Service Resource Preference|Service Resource Preferences|0l6|1001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourcePreferenceFeed|__MISSING LABEL__ PropertyFile - val ServiceResourcePreference not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val ServiceResourcePreference not found in section StandardFeedLabel|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourcePreferenceHistory|Service Resource Preference History|Service Resource Preference History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourcePreferenceShare|Service Resource Preference Share|Service Resource Preference Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceShare|Service Resource Share|Service Resource Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceSkill|Service Resource Skill|Service Resource Skills|0Hv|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceSkillChangeEvent|Service Resource Skill Change Event|Service Resource Skill Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceSkillFeed|Service Resource Skill Feed|Service Resource Skill Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceResourceSkillHistory|Service Resource Skill History|Service Resource Skill History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceSetupProvisioning|Service Setup Provisioning|Service Setup Provisionings|9gd|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritory|Service Territory|Service Territories|0Hh|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryChangeEvent|Service Territory Change Event|Service Territory Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryFeed|Service Territory Feed|Service Territory Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryHistory|Service Territory History|Service Territory History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryLocation|Service Territory Location|Service Territory Locations|1Sl|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryLocationChangeEvent|Service Territory Location Change Event|Service Territory Location Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryLocationFeed|Service Territory Location Feed|Service Territory Location Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryLocationHistory|Territory Location History|Territory Location History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryMember|Service Territory Member|Service Territory Members|0Hu|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryMemberChangeEvent|Service Territory Member Change Event|Service Territory Member Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryMemberFeed|Service Territory Member Feed|Service Territory Member Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryMemberHistory|Service Territory Member History|Service Territory Member History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ServiceTerritoryShare|Service Territory Share|Service Territory Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SessionHijackingEvent|Session Hijacking Event|Session Hijacking Events|0Zh|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SessionHijackingEventStore|Session Hijacking Event Store|Session Hijacking Event Stores|0Zj|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SessionHijackingEventStoreFeed|Session Hijacking Event Store Feed|Session Hijacking Event Store Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SessionPermSetActivation|Session Permission Set Activation|Session Permission Set Activations|5Pa|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SetupAssistantStep|Setup Assistant Step|Setup Assistant Steps|3Ys|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SetupAuditTrail|Setup Audit Trail Entry|Setup Audit Trail Entries|0Ym|0001110000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SetupEntityAccess|Setup Entity Access|Setup Entity Access|0J0|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SfdcPartnerSbscrOffer|Partner Subscriber Offer|Partner Offers|1ZD|0001110110|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SfdcPartnerSbscrOfferHistory|Partner Subscriber Offer History|Partner Subscriber Offer History|017|0001010101|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SfdcPartnerSbscrOfferItem|Partner Offer Item|Partner Offer Items|1ZF|0001010110|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SfdcPartnerSbscrOfferItemHistory|Partner Subscriber Offer Item History|Partner Subscriber Offer Item History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SfdcPartnerSbscrOfferShare|Partner Subscriber Offer Share|Partner Subscriber Offer Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Shift|Shift|Shifts|0a0|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftAllocationRequest|Shift Allocation Request|Shift Allocation Requests|1m0|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftAllocationRequestFeed|Shift Allocation Request Feed|Shift Allocation Request Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftChangeEvent|Shift Change Event|Shift Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftFeed|Shift Feed|Shift Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftHistory|Shift History|Shift History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPattern|Shift Pattern|Shift Patterns|1w1|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternChangeEvent|Shift Pattern Change Event|Shift Pattern Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternEntry|Shift Pattern Entry|Shift Pattern Entries|1w2|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternEntryChangeEvent|Shift Pattern Entry Change Event|Shift Pattern Entry Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternEntryFeed|Shift Pattern Entry Feed|Shift Pattern Entry Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternEntryHistory|Shift Pattern Entry History|Shift Pattern Entry History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternFeed|Shift Pattern Feed|Shift Pattern Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternHistory|Shift Pattern History|Shift Pattern History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftPatternShare|Shift Pattern Share|Shift Pattern Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftShare|Shift Share|Shift Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftStatus|Shift Status Value|Shift Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftTemplate|Shift Template|Shift Templates|0iJ|1001110111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftTemplateChangeEvent|Shift Template Change Event|Shift Template Change Event|1CE|0110000111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShiftTemplateShare|Shift Template Share|Shift Template Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Shipment|Shipment|Shipments|0OB|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentChangeEvent|Shipment Change Event|Shipment Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentFeed|Shipment Feed|Shipment Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentHistory|Shipment History|Shipment History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentItem|Shipment Item|Shipment Items|0ob|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentItemFeed|__MISSING LABEL__ PropertyFile - val ShipmentItem not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val ShipmentItem not found in section StandardFeedLabel|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentItemHistory|__MISSING LABEL__ PropertyFile - val ShipmentItem not found in section StandardHistoryLabel|__MISSING LABEL__ PropertyFile - val ShipmentItem not found in section StandardHistoryLabel|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ShipmentShare|Shipment Share|Shipment Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Site|Site|Sites|0DM|0001011111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SiteDetail|Site Detail|Site Details|0GV|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SiteFeed|Site|Site|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SiteHistory|Site History|Site History|017|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SiteIframeWhiteListUrl|Trusted Domains for Inline Frames|Trusted Domains for Inline Frames|0Xs|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SiteRedirectMapping|Site Redirect Mapping|Site Redirect Mapping|0H0|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Skill|Skill|Skills|0C5|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SkillChangeEvent|Skill Change Event|Skill Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SkillRequirement|Skill Requirement|Skill Requirements|0Hx|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SkillRequirementChangeEvent|Skill Requirement Change Event|Skill Requirement Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SkillRequirementFeed|Skill Requirement Feed|Skill Requirement Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SkillRequirementHistory|Skill Requirement History|Skill Requirement History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SkillType|Skill Type|Skill Types|13B|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SlackChannelRelatedRecord|Slack Channel Related Record|Slack Channel Related Records|1NM|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SlaProcess|Entitlement Process|Entitlement Processes|552|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Solution|Solution|Solutions|501|1111110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SolutionFeed|Solution Feed|Solution Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SolutionHistory|Solution History|Solution History|017|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SolutionStatus|Solution Status Value|Solution Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SourceChangeNotification|Source Change Notification|Source Change Notification|0Xv|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Stamp|Stamp|Stamps|1ST|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "StampAssignment|Stamp Assignment|Stamp Assignments|1SA|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "StampLocalization|Translation|Translation|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "StaticResource|Static Resource|Static Resources|081|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "StreamingChannel|Streaming Channel|Streaming Channels|0M6|0111010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "StreamingChannelShare|Streaming Channel Share|Streaming Channel Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Swarm|Swarm|Swarms|0sW|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmFeed|Swarm Feed|Swarm Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmHistory|Swarm History|Swarm History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmMember|Swarm Member|Swarm Members|0sR|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmMemberFeed|Swarm Member Feed|Swarm Member Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmMemberHistory|Swarm Member History|Swarm Member History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmMemberShare|Swarm Member Share|Swarm Member Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "SwarmShare|Swarm Share|Swarm Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TabDefinition|Tab Definition|Tab Definitions|0KD|0001100111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TableauHostMapping|Tableau Host Mapping|Tableau Host Mappings|0ZP|0111010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TableauHostMappingShare|Tableau Host Mapping Share|Tableau Host Mapping Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Task|Task|Tasks|00T|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TaskChangeEvent|Task Change Event|Task Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TaskFeed|Task Feed|Task Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TaskPriority|Task Priority Value|Task Priority Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TaskStatus|Task Status Value|Task Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantScrAIPrmptInjection|Security Center AI Prompt Injection|Security Center AI Prompt Injection|2XY|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantScrIstgnContainment|Security Center Investigation Containment Action|Security Center Investigation Containment Actions|9Xa|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantScrIstgnRmdnPlan|Security Center Investigation Remediation Plan|Security Center Investigation Remediation Plans|2fC|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantScrIstgnRmdnPlanItem|Security Center Investigation Remediation Plan Item|Security Center Investigation Remediation Plan Items|1hC|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecret|Tenant Secret|Tenant Secret|02G|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityAIGtwyUsage|Security Center AI Gateway Usage|Security Center AI Gateway Usage|8OG|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityAlertRuleSelectedTenant|Security Center Alert Rule Selected Tenant|Security Center Alert Rule Selected Tenants|3wq|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityAnomaly|Security Center Anomaly|Security Center Anomalies|2be|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityApiAnomaly|Security Center API Anomaly|Security Center API Anomalies|8aa|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityCertificate|Security Center Certificate|Security Center Certificates|40y|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityClientApp|Security Center Client App|Security Center Client Apps|3CA|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityConfigAgent|Security Center Configured Agent|Security Center Configured Agents|8OH|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityConnectedApp|Security Center Connected App|Security Center Connected Apps|4UI|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityCredentialStuffing|Security Center Credential Stuffing|Security Center Credential Stuffings|8cs|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityCustomMetricDetail|Security Center Custom Metric Detail|Security Center Custom Metric Details|8oc|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityCustomMetricSetup|Security Center Custom Metric Setup|Security Center Custom Metric Setup|4B8|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityCustomMetricStat|Security Center Custom Metric Statistic|Security Center Custom Metric Statistics|4b8|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityEncryptedField|Security Center Encrypted Field|Security Center Encrypted Fields|39y|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityEncryptionPolicy|Security Center Encryption Policy|Security Center Encryption Policies|84j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityFeature|Tenant Security Feature|Tenant Security Features|92r|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityFieldClsfn|Security Center Field Classification|Security Center Field Classifications|1YN|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityFinding|Security Center Finding|Security Center Findings|2DF|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityGuestUserAnomaly|Security Center Guest User Anomaly|Security Center Guest User Anomalies|67A|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityHealthCheckBaselineTrend|Security Center Health Check Baseline Trend|Security Center Health Check Baseline Trends|2Em|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityHealthCheckDetail|Security Center Health Check Detail|Security Center Health Check Details|4T9|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityHealthCheckTrend|Tenant Security Health Check Trend|Tenant Security Health Check Trends|1qt|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityImpactedInst|Security Center Impacted Instance|Security Center Impacted Instances|2NX|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityInvestigation|Security Center Investigation|Security Center Investigations|2NW|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityIstgnFinding|Security Center Investigation Finding|Security Center Investigation Findings|3db|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityIstgnTmlnEntry|Security Investigation Timeline Entry|Security Investigation Timeline Entries|2IE|1111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityLicense|Security Center License|Security Center Licenses|0VN|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityLogin|Tenant Security Login|Tenant Security Logins|7Te|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityLoginIpRangeTrend|Security Center Login IP Range Trend|Security Center Login IP Range Trends|14H|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityMcpServer|Security Center MCP Server|Security Center MCP Servers|9js|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityMetricDetail|Tenant Security Metric Detail|Tenant Security Metric Details|8al|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityMetricDetailLink|Security Center Metric Detail Link|Security Center Metric Detail Links|9oc|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityMobilePolicyTrend|Security Center Mobile Policy Trend|Security Center Mobile Policy Trends|8ih|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityMonitorMetric|Tenant Security Monitor Metric|Tenant Security Monitor Metrics|4a8|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityNotification|Security Center Notification|Security Center Notifications|4ym|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityNotificationRule|Security Center Notification Rule|Security Center Notification Rules|2ZA|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityPackage|Tenant Security Package|Tenant Security Packages|7T2|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityPolicy|Security Center Policy|Security Center Policies|7po|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityPolicyChange|Security Center Policy Change|Security Center Policy Changes|4UK|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityPolicyChangeLog|Security Center Policy Change Log|Security Center Policy Change Logs|7pc|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityPolicyDeployment|Security Center Policy Deployment|Security Center Policy Deployments|7pd|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityPolicySelectedTenant|Security Center Policy Selected Tenant|Security Center Policy Selected Tenants|7ps|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityReportAnomaly|Security Center Report Anomaly|Security Center Report Anomalies|8ra|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityRiskSpec|Security Center Tenant Security Risk Specification|Security Center Tenant Security Risk Specifications|8RS|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecuritySessionHijacking|Security Center Session Hijacking|Security Center Session Hijackings|8sh|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityTenantChangeLog|Security Center Tenant Change Log|Security Center Tenant Change Logs|1wF|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityTenantInfo|Security Center Tenant Information|Security Center Tenant Informations|2Y8|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityTmlnEntry|Security Center Timeline Entry|Security Center Timeline Entries|2TL|1001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityTransactionPolicyTrend|Security Center Transaction Policy Trend|Security Center Transaction Policy Trends|2nd|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityTrigTransactionSecurityPol|Security Center Triggered Transaction Security Policy|Security Center Triggered Transaction Security Policies|8OC|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityTrustedIpRangeTrend|Security Center Trusted IP Range Trend|Security Center Trusted IP Range Trends|8d6|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityUserActivity|Security Center User Activity|Security Center User Activities|4TN|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantSecurityUserPerm|Tenant Security User Perm|Tenant Security User Perms|1Vh|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantUsageEntitlement|Tenant Usage Entitlement|Tenant Usage Entitlements|0UT|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TenantUsageTypeMultiplierDef|Tenant Usage Type Multiplier Definition|Tenant Usage Type Multiplier Definitions|1cq|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TestSuiteMembership|Test Suite Membership|Test Suite Memberships|0Hd|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ThirdPartyAccountLink|Third Party Account Link|Third Party Account Links|0Jr|0001010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ThreatDetectionFeedback|Threat Detection Feedback|Threat Detection Feedback|0hY|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "ThreatDetectionFeedbackFeed|Threat Detection Feedback Feed|Threat Detection Feedback Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheet|Time Sheet|Time Sheets|1ts|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetChangeEvent|Time Sheet Change Event|Time Sheet Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetEntry|Time Sheet Entry|Time Sheet Entries|1te|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetEntryChangeEvent|Time Sheet Entry Change Event|Time Sheet Entry Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetEntryFeed|Time Sheet Entry Feed|Time Sheet Entry Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetEntryHistory|Time Sheet Entry History|Time Sheet Entry History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetFeed|Time Sheet Feed|Time Sheet Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetHistory|Time Sheet History|Time Sheet History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSheetShare|Time Sheet Share|Time Sheet Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSlot|Time Slot|Time Slots|0Gj|1111010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSlotChangeEvent|Time Slot Change Event|Time Slot Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TimeSlotHistory|Time Slot History|Time Slot History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TodayGoal|Goal|Goals|0Jz|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TodayGoalChangeEvent|Goal Change Event|Goal Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TodayGoalShare|Goal Share|Goal Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Topic|Topic|Topics|0TO|0111111111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TopicAssignment|Topic Assignment|Topic Assignments|0FT|0111010101|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TopicFeed|Topic Feed|Topic Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TopicLocalization|Translation|Translation|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TopicUserEvent|Topic User Event|Topic User Events|0te|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TransactionSecurityPolicy|Transaction Security Policy|Transaction Security Policies|0NI|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Translation|Language Translation|Language Translation|01h|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TravelMode|Travel Mode|Travel Modes|5pL|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TravelModeFeed|Travel Mode Feed|Travel Mode Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TravelModeShare|Travel Mode Share|Travel Mode Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TwoFactorInfo|Two Factor Info|Two Factor Infos|0HN|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TwoFactorMethodsInfo|Two Factor Registration|Two Factor Registration|0Kg|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "TwoFactorTempCode|Temporary Verification Code|Temporary Verification Codes|05g|0001010110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UiFormulaCriterion|Ui Formula Criterion|Ui Formula Criteria|0Gp|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UiFormulaRule|Ui Formula Rule|Ui Formula Rules|09t|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UndecidedEventRelation|Undecided Event Relation|Undecided Event Relations||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UnitOfMeasure|Unit of Measure|Units of Measure|0hE|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UnitOfMeasureChangeEvent|Unit of Measure Change Event|Unit of Measure Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UnitOfMeasureShare|Unit of Measure Share|Unit of Measure Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UniversalAnomalyEvent|Universal Anomaly Event|Universal Anomaly Events|1f1|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UniversalAnomalyEventStore|Universal Anomaly Event Store|Universal Anomaly Event Stores|1f2|0111010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UniversalAnomalyEventStoreFeed|Universal Anomaly Event Store Feed|Universal Anomaly Event Store Feed|0D5|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UnstructuredStorageSpace|UnstructuredStorageSpace|UnstructuredStorageSpaces|1GU|1111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UnstructuredStorageSpaceShare|UnstructuredStorageSpace Share|UnstructuredStorageSpace Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UriEvent|URI Event|URI Events|0Uw|0001000001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UriEventStream|URI Event Stream|URI Event Streams|0Ux|0000000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "User|User|Users|005|1111111110|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserAppInfo|Last Used App|Last Used App|0Ds|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserAppInfoChangeEvent|Last Used App Change Event|Last Used App Change Event|1CE|0110000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserAppMenuCustomization|UserAppMenuCustomization|UserAppMenuCustomizations|0Nw|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserAppMenuCustomizationShare|UserAppMenuCustomization Share|UserAppMenuCustomization Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserAppMenuItem|Application|Applications|07p|0001110110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserChangeEvent|User Change Event|User Change Event|1CE|0110000111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserDefinedLabel|Label|Labels|0vm|0001110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserDefinedLabelAssignment|Label Assignment|Label Assignments|0vn|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserDefinedLabelAssignmentShare|Label Assignment Share|Label Assignment Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserDefinedLabelShare|Label Share|Label Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserEmailPreferredPerson|User Email Preferred Person|User Email Preferred People|0UV|0001110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserEmailPreferredPersonChangeEvent|User Email Preferred Person Change Event|User Email Preferred Person Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserEmailPreferredPersonShare|User Email Preferred Person Share|User Email Preferred Person Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserEntityAccess|User Entity Access|User Entity Access|07u|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserFeed|User Feed|User Feed|0D5|0001010001|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserFieldAccess|User Field Access|User Field Access|4fp|0001000111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserHistory|User History|User History|017|0001010101|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserLicense|User License|User Licenses|100|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserListView|User List View|User List View|0Na|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserListViewCriterion|User List View Criteria|User List View Criteria|0JU|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserLocalWebServerIdentity|User Local Web Server Identity|User Local Web Server Identities|1I9|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserLocalWebServerIdentityShare|User Local Web Server Identity Share|User Local Web Server Identity Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserLogin|User Login|User Login|0Yw|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserPackageLicense|User Package License|User Package License|051|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserPermissionAccess|User Permission Access|User Permission Access|0up|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserPreference|User Preference|User Preferences|03u|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvAccount|User Provisioning Account|User Provisioning Accounts|0Ni|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvAccountStaging|User Provisioning Account Staging|User Provisioning Account Stagings|0HY|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvisioningConfig|User Provisioning Configuration|User Provisioning Configurations|0Je|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvisioningLog|User Provisioning Log|User Provisioning Logs|0Hs|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvisioningRequest|User Provisioning Request|User Provisioning Requests|0HP|1111010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvisioningRequestShare|User Provisioning Request Share|User Provisioning Request Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserProvMockTarget|User Provisioning Mock Target|User Provisioning Mock Targets|0HX|0111010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserRecordAccess|User Record Access|User Record Access||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserRole|Role|Role|00E|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserSetupEntityAccess|User Setup Entity Access|User Permission Access|0g2|0001000110|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserShare|User Share|User Share|0N2|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "UserSharedFeature|User Shared Feature|User Shared Features|2US|0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "VerificationHistory|Identity Verification History|Identity Verification History|0Qt|0001010001|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "VisualforceAccessMetrics|Visualforce Access Metric|Visualforce Access Metrics|0OP|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Vote|Vote|Votes|083|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WarrantyTerm|Warranty Term|Warranty Terms|4V3|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WarrantyTermChangeEvent|Warranty Term Change Event|Warranty Term Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WarrantyTermFeed|Warranty Term Feed|Warranty Term Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WarrantyTermHistory|Warranty Term History|Warranty Term History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WarrantyTermShare|Warranty Term Share|Warranty Term Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WebLink|Custom Button or Link|Custom Buttons or Links|00b|0001110111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WebLinkLocalization|Custom Link Localization|Custom Link Localization|01j|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkAccess|Access|Access|0W5|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkAccessChangeEvent|Access Change Event|Access Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkAccessShare|Access Share|Access Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadge|Badge Received|Badges Received|0W2|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadgeChangeEvent|Badge Received Change Event|Badge Received Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadgeDefinition|Badge|Badges|0W1|1111110111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadgeDefinitionChangeEvent|Badge Change Event|Badge Change Event|1CE|0110000111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadgeDefinitionFeed|Badge Feed|Badge Feed|0D5|0001010001|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadgeDefinitionHistory|Badge History|Badge History|017|0001010101|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkBadgeDefinitionShare|Badge Share|Badge Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityAvailability|Work Capacity Availability|Work Capacity Availabilities|3kq|0111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityAvailabilityFeed|__MISSING LABEL__ PropertyFile - val WorkCapacityAvailability not found in section StandardFeedLabel|__MISSING LABEL__ PropertyFile - val WorkCapacityAvailability not found in section StandardFeedLabel|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityAvailabilityShare|Work Capacity Availability Share|Work Capacity Availability Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityLimit|Work Capacity Limit|Work Capacity Limits|0VQ|0111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityLimitChangeEvent|Work Capacity Limit Change Event|Work Capacity Limit Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityLimitFeed|Work Capacity Limit Feed|Work Capacity Limit Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityLimitHistory|Work Capacity Limit Feed|Work Capacity Limit Feed|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityLimitShare|Work Capacity Limit Share|Work Capacity Limit Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityUsage|Work Capacity Usage|Work Capacity Usages|0VP|0111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityUsageFeed|Work Capacity Usage Feed|Work Capacity Usage Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkCapacityUsageShare|Work Capacity Usage Share|Work Capacity Usage Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkDemographic|Work Demographic|Work Demographics|0cL|0001010111|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkforceCapacity|Workforce Capacity|Workforce Capacities|0YF|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkforceCapacityShare|Workforce Capacity Share|Workforce Capacity Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkforceCapacityUnit|Work Capacity Unit|Work Capacity Units|0YP|0001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkForecastDemogRun|Work Forecast Run Segment|Work Forecast Run Segments|0ba|0001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkForecastRun|Intelligent Forecast|Intelligent Forecasts|0ZN|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkForecastRunShare|Intelligent Forecast Share|Intelligent Forecast Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkItemEvent|Work Item Event|Work Item Event|1nZ|0110000100|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Workload|Workload|Workloads|08S|1001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkloadShare|Workload Share|Workload Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkloadUnit|Workload Unit|Workload Units|0Y9|0001010111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrder|Work Order|Work Orders|0WO|1111111111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderChangeEvent|Work Order Change Event|Work Order Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderFeed|Work Order Feed|Work Order Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderHistory|Work Order History|Work Order History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderLineItem|Work Order Line Item|Work Order Line Items|1WL|1111111111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderLineItemChangeEvent|Work Order Line Item Change Event|Work Order Line Item Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderLineItemFeed|Work Order Line Item Feed|Work Order Line Item Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderLineItemHistory|Work Order Line Item History|Work Order Line Item History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderLineItemStatus|Work Order Line Item Status Value|Work Order Line Item Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderShare|Work Order Share|Work Order Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkOrderStatus|Work Order Status Value|Work Order Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlan|Work Plan|Work Plans|0gq|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanChangeEvent|Work Plan Change Event|Work Plan Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanFeed|Work Plan Feed|Work Plan Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanHistory|Work Plan History|Work Plan History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanSelectionRule|Work Plan Selection Rule|Work Plan Selection Rules|0gr|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanSelectionRuleChangeEvent|Work Plan Selection Rule Change Event|Work Plan Selection Rule Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanSelectionRuleFeed|Work Plan Selection Rule Feed|Work Plan Selection Rule Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanSelectionRuleHistory|Work Plan Selection Rule History|Work Plan Selection Rule History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanSelectionRuleShare|Work Plan Selection Rule Share|Work Plan Selection Rule Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanShare|Work Plan Share|Work Plan Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplate|Work Plan Template|Work Plan Templates|7Iy|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateChangeEvent|Work Plan Template Change Event|Work Plan Template Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateEntry|Work Plan Template Entry|Work Plan Template Entries|8xu|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateEntryChangeEvent|Work Plan Template Entry Change Event|Work Plan Template Entry Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateEntryFeed|Work Plan Template Entry Feed|Work Plan Template Entry Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateEntryHistory|Work Plan Template Entry History|Work Plan Template Entry History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateFeed|Work Plan Template Feed|Work Plan Template Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateHistory|Work Plan Template History|Work Plan Template History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkPlanTemplateShare|Work Plan Template Share|Work Plan Template Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStep|Work Step|Work Steps|0hF|1111110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepChangeEvent|Work Step Change Event|Work Step Change Event|1CE|0110000111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepFeed|Work Step Feed|Work Step Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepHistory|Work Step History|Work Step History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepStatus|Work Step Status Value|Work Step Status Value||0001010000|ReadWrite|ReadWrite|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepTemplate|Work Step Template|Work Step Templates|4L0|1111110111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepTemplateChangeEvent|Work Step Template Change Event|Work Step Template Change Event|1CE|0110000111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepTemplateFeed|Work Step Template Feed|Work Step Template Feed|0D5|0001010001|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepTemplateHistory|Work Step Template History|Work Step Template History|017|0001010101|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkStepTemplateShare|Work Step Template Share|Work Step Template Share|02c|0001010111|Private|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkThanks|Thanks|Thanks|0W0|1111010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkThanksChangeEvent|Thanks Change Event|Thanks Change Event|1CE|0110000111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkThanksShare|Thanks Share|Thanks Share|02c|0001010111|Read|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkType|Work Type|Work Types|08q|1001110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeChangeEvent|Work Type Change Event|Work Type Change Event|1CE|0110000111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeFeed|Work Type Feed|Work Type Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroup|Work Type Group|Work Type Groups|0VS|1111110111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroupFeed|Work Type Group Feed|Work Type Group Feed|0D5|0001010001|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroupHistory|Work Type Group History|Work Type Group History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroupMember|Work Type Group Member|Work Type Group Members|0Wz|1001110111|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroupMemberFeed|Work Type Group Member Feed|Work Type Group Member Feed|0D5|0001010001|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroupMemberHistory|Work Type Group Member History|Work Type Group Member History|017|0001010101|ControlledByParent|ControlledByParent|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeGroupShare|Work Type Group Share|Work Type Group Share|02c|0001010111|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeHistory|Work Type History|Work Type History|017|0001010101|ReadWrite|Private|System"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "WorkTypeShare|Work Type Share|Work Type Share|02c|0001010111|ReadWrite|Private|System"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "7 [] standard 1444 null 1415 empty 0 filled true failed null"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "7 query standard 1444 null 1415 empty 0 filled true failed null"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "7 LIMIT 1 1"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "7 LIMIT 200 200"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "7 LIMIT 201 201"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "7 LIMIT 2000 over 1500 true"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "7 without the subquery 1444"
+    },
+    {
+      "line": 109,
+      "level": "DEBUG",
+      "message": "getSObjects of an unqueried Fields ! System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: EntityDefinition.Fields"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "Sb_Formula__c (IsMine Formula (Checkbox), AtDay Formula (Date), AtHour Formula (Number), AtMonth Formula (Number), AtText Formula (Text), Due Formula (Date), HasNote Formula (Checkbox), Label Formula (Text), ParentScore Formula (Number), Price Formula (Currency), ...)"
+    }
+  ],
+  "exception": null
+}

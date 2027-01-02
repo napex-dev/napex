@@ -92,7 +92,7 @@ export type Value =
   | { t: 'Long'; v: bigint }
   | { t: 'Decimal'; v: Decimal }
   | { t: 'Double'; v: number }
-  | { t: 'String'; v: string; id?: true }
+  | { t: 'String'; v: string; id?: true; short?: true }
   | { t: 'Boolean'; v: boolean }
   | { t: 'Ref'; v: ApexObject };
 
@@ -112,7 +112,6 @@ export const decimal = (v: Decimal): Value => ({ t: 'Decimal', v });
 export const double = (v: number): Value => ({ t: 'Double', v });
 export const string = (v: string): Value => ({ t: 'String', v });
 export const idValue = (v: string): Value => ({ t: 'String', v, id: true });
-export const asString = (v: Value): Value => (v?.t === 'String' && v.id ? string(v.v) : v);
 export const isId = (v: Value): boolean => v?.t === 'String' && v.id === true;
 export const asId = (v: Value, read: (text: string) => string = (text) => text): Value => (v?.t === 'String' && !v.id ? idValue(read(v.v)) : v);
 
@@ -172,8 +171,9 @@ export function toApexString(value: Value): string {
     case 'Integer':
     case 'Long':
     case 'Boolean':
-    case 'String':
       return String(value.v);
+    case 'String':
+      return value.short ? value.v.slice(0, 15) : value.v;
     case 'Decimal':
       return value.v.toString();
     case 'Double':

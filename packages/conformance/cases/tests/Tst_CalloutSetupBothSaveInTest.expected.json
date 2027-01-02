@@ -1,0 +1,13 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "beforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: 2 sent",
+      "stackTrace": "Class.Tst_CalloutSetupBothSaveInTest.beforeStartTest: line 37, column 1"
+    }
+  ]
+}

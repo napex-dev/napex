@@ -42,12 +42,6 @@ describe('a limit context', () => {
     inLimitContext(run, 'event', () => expect(() => callOut(run, loc)).toThrow('Callout from triggers are currently not supported.'));
   });
 
-  it('of an event delivery leaves what a subscriber wrote pending', () => {
-    const run = createOrgRun(fakeOrgHost());
-    inLimitContext(run, 'event', () => markDml(run));
-    expect(() => callOut(run, loc)).toThrow('You have uncommitted work pending');
-  });
-
   it('of a batch transaction counts everything afresh and leaves nothing pending', () => {
     const run = usedRun();
     markDml(run);
@@ -57,7 +51,35 @@ describe('a limit context', () => {
       callOut(run, loc);
     });
     expect(counted(run)).toEqual(USED);
+    expect(() => callOut(run, loc)).not.toThrow();
+  });
+
+  it.each(['queueable', 'future', 'batch', 'scheduled', 'event'] as const)('of a %s leaves what it wrote pending', (kind) => {
+    const run = createOrgRun(fakeOrgHost());
+    inLimitContext(run, kind, () => markDml(run));
     expect(() => callOut(run, loc)).toThrow('You have uncommitted work pending');
+  });
+
+  it('of a batch leaves only what its last transaction wrote pending', () => {
+    const pendingAfter = (writes: boolean[]) => {
+      const run = createOrgRun(fakeOrgHost());
+      inLimitContext(run, 'batch', () => writes.forEach((write) => inBatchTransaction(run, () => void (write && markDml(run)))));
+      return run.callouts.pendingDml;
+    };
+    expect(pendingAfter([true, false])).toBe(false);
+    expect(pendingAfter([false, true])).toBe(true);
+  });
+
+  it('of a finalizer leaves what it wrote pending, beside what its job did', () => {
+    const pendingAfter = (job: boolean, finalizer: boolean) => {
+      const run = createOrgRun(fakeOrgHost());
+      inLimitContext(run, 'queueable', () => {
+        if (job) markDml(run);
+        inFinalizerContext(run, () => void (finalizer && markDml(run)));
+      });
+      return run.callouts.pendingDml;
+    };
+    expect([pendingAfter(false, false), pendingAfter(true, false), pendingAfter(false, true)]).toEqual([false, true, true]);
   });
 
   it('of a finalizer counts everything afresh and keeps what is pending', () => {

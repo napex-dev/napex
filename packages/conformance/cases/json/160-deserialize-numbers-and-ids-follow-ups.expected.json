@@ -1,0 +1,403 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483648  Integer !System.JSONException: Numeric value (2147483648) out of range of int at [line:1, column:11]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483648  Long 2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483648      Integer !System.JSONException: Numeric value (2147483648) out of range of int at [line:1, column:11]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483648      Long 2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": " 2147483648  Integer !System.JSONException: Numeric value (2147483648) out of range of int at [line:1, column:12]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": " 2147483648  Long 2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483648;x Integer !System.JSONException: Numeric value (2147483648) out of range of int at [line:1, column:11]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483648;x Long 2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"2147483648\"  Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"2147483648\"  Long 2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  \"2147483648\" Integer !System.JSONException: Value does not match expected type at [line:1, column:3]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  \"2147483648\" Long 2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"abc\" Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"abc\" Long !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"5.0\" Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"5.0\" Long !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"5 \" Integer 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"5 \" Long 5"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\" \" Integer null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\" \" Long null"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"-\" Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"-\" Long !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"1_0\" Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"1_0\" Long !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[\"abc\"] List<Integer> !System.JSONException: For input string: \"abc\" at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[\"abc\"] List<Long> !System.JSONException: For input string: \"abc\" at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[\"-\"] List<Integer> !System.JSONException: For input string: \"-\" at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[\"-\"] List<Long> !System.JSONException: For input string: \"-\" at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[\"1_0\"] List<Integer> !System.JSONException: For input string: \"1_0\" at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[\"1_0\"] List<Long> !System.JSONException: For input string: \"1_0\" at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"abc\"  Id !System.JSONException: bad id abc at [line:1, column:6]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "  \"abc\"   Id !System.JSONException: bad id abc at [line:1, column:8]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "5  Id !System.JSONException: bad id 5 at [line:1, column:2]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"001-00000000001AAA\" Id 001-00000000001"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"abcdefghijklmnoAAA\" Id abcdefghijklmno"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"abcdefghijklmnopqr\" Id !System.JSONException: malformed id abcdefghijklmnopqr at [line:1, column:21]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"Abc000000000001EAA\" Id !System.JSONException: malformed id Abc000000000001EAA at [line:1, column:21]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"001-00000000001!!!\" Id !System.JSONException: malformed id 001-00000000001!!! at [line:1, column:21]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"                  \" Id !System.JSONException: malformed id                    at [line:1, column:21]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "\"001000000000001AAA \" Id !System.JSONException: bad id 001000000000001AAA  at [line:1, column:22]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9007199254740993.0 Integer !System.JSONException: Numeric value (9007199254740993.0) out of range of int (-2147483648 - 2147483647) at [line:1, column:37]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9007199254740993.0 Long 9007199254740992"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1234567890123456789.0 Integer !System.JSONException: Numeric value (1234567890123456789.0) out of range of int (-2147483648 - 2147483647) at [line:1, column:43]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "1234567890123456789.0 Long 1234567890123456768"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9223372036854777856.0 Integer !System.JSONException: Numeric value (9223372036854777856.0) out of range of int (-2147483648 - 2147483647) at [line:1, column:43]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9223372036854777856.0 Long !System.JSONException: Numeric value (9223372036854777856.0) out of range of long (-9223372036854775808 - 9223372036854775807) at [line:1, column:43]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-9223372036854775809.0 Integer !System.JSONException: Numeric value (-9223372036854775809.0) out of range of int (-2147483648 - 2147483647) at [line:1, column:45]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-9223372036854775809.0 Long -9223372036854775808"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-9223372036854777856.0 Integer !System.JSONException: Numeric value (-9223372036854777856.0) out of range of int (-2147483648 - 2147483647) at [line:1, column:45]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-9223372036854777856.0 Long !System.JSONException: Numeric value (-9223372036854777856.0) out of range of long (-9223372036854775808 - 9223372036854775807) at [line:1, column:45]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9007199254740993e0 Integer !System.JSONException: Numeric value (9007199254740993e0) out of range of int (-2147483648 - 2147483647) at [line:1, column:37]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "9007199254740993e0 Long 9007199254740992"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-2147483648.0 Integer -2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-2147483648.0 Long -2147483648"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483647.0 Integer 2147483647"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "2147483647.0 Long 2147483647"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-0.5 Integer 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "-0.5 Long 0"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SObject \"2147483648\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2147483648 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject -2147483649 2147483647"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 9223372036854775807 -1"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 9223372036854775808 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 99999999999999999999 1661992959"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 2147483648.0 2147483647"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 2147483647.9 2147483647"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 1e10 2147483647"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SObject \"1.5\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 1.5 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "SObject \"abc\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value abc or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "SObject 4294967296 0"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[{\"attributes\":{\"type\":\"Account\"},\"NumberOfEmployees\":2147483648}] List<SObject> (Account:{NumberOfEmployees=-2147483648})"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "[{\"NumberOfEmployees\":2147483648}] List<SObject> !System.JSONException: Nested object for polymorphic foreign key must have an attributes field before any other fields."
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"acc\":{\"NumberOfEmployees\":2147483648}} Row !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:39]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"Account\":{\"NumberOfEmployees\":2147483648}} Contact !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:43]"
+    },
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "{\"Account\":{\"attributes\":{\"type\":\"Account\"},\"NumberOfEmployees\":2147483648}} Contact !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:75]"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "001000000000001AAA root 15 object 15 map 15 assigned 15 list 15 equal true true json \"001000000000001AAA\""
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "001000000000001 root 15 object 15 map 15 assigned 15 list 15 equal true true json \"001000000000001AAA\""
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "001A0000000001aIAA root 15 object 15 map 15 assigned 15 list 15 equal true true json \"001A0000000001aIAA\""
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "000000000000000AAA root 15 object 15 map 15 assigned 15 list 15 equal true true json \"000000000000000AAA\""
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": " root 0 object 0 map 0 assigned 0 list 0 equal true true json \"\""
+    }
+  ],
+  "exception": null
+}

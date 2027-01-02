@@ -1,7 +1,7 @@
 // Test.startTest and Test.stopTest: limits, callouts and email of their own between them, and at stopTest the queued jobs run and events reach their triggers; the flows they trigger count in the limits outside (case events/Tst_EventFlow).
 
 import { ApexException } from '@napex/apex-model';
-import { closeTestContext, openTestContext, type OrgRun } from '../records/index.ts';
+import { closeTestContext, commitWork, openTestContext, type OrgRun } from '../records/index.ts';
 import { deliverBeforeFlows } from '../saving/index.ts';
 import type { JobHost } from './job-host.ts';
 import { runQueued } from './queue.ts';
@@ -25,12 +25,12 @@ export function stopTest(host: JobHost): void {
   if (!state.started) throw finalError('Testing has not started');
   if (state.stopped) throw finalError('Testing already stopped');
   state.stopped = true;
-  let startFlows: () => void;
   try {
     runQueued(host);
-    startFlows = deliverBeforeFlows(run, host.delivery);
   } finally {
     closeTestContext(run);
   }
+  const startFlows = deliverBeforeFlows(run, host.delivery);
+  commitWork(run);
   startFlows();
 }

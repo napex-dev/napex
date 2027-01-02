@@ -1,0 +1,423 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":2147483647} Account [2147483647] 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"2147483647\"} Account [2147483647] 10"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":2147483648} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:32]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"2147483648\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2147483648 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":-2147483648} Account [-2147483648] 11"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"-2147483648\"} Account [-2147483648] 11"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":-2147483649} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value -2147483649 or request may be missing a required field at [line:1, column:33]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"-2147483649\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value -2147483649 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":9223372036854775807} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 9223372036854775807 or request may be missing a required field at [line:1, column:41]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"9223372036854775807\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 9223372036854775807 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":9223372036854775808} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 9223372036854775808 or request may be missing a required field at [line:1, column:41]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"9223372036854775808\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 9223372036854775808 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":2147483647.9} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_FLOAT value 2147483647.9 or request may be missing a required field at [line:1, column:34]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"2147483647.9\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2147483647.9 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":2147483648.0} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_FLOAT value 2147483648.0 or request may be missing a required field at [line:1, column:34]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"2147483648.0\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2147483648.0 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":-2147483649.5} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_FLOAT value -2147483649.5 or request may be missing a required field at [line:1, column:35]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"-2147483649.5\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value -2147483649.5 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":1e10} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_FLOAT value 1e10 or request may be missing a required field at [line:1, column:26]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"1e10\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 1e10 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":1e3} Account [1000] 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"1e3\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 1e3 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":1.7} Account [1] 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"NumberOfEmployees\":\"1.7\"} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 1.7 or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[{\"NumberOfEmployees\":2147483648}] List<Account> !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:33]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"k\":{\"NumberOfEmployees\":2147483648}} Map<String,Account> !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:37]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\"},\"NumberOfEmployees\":2147483648} SObject [-2147483648] 11"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Name\":\"x\",\"NumberOfEmployees\":2147483648} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:43]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"001000000000001\"} Account [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"001000000000001\"} Contact [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"001000000000001\"} Account [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"001000000000001AAA\"} Account [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"001000000000001AAA\"} Contact [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"001000000000001AAA\"} Account [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"001000000000001AAB\"} Account [001000000000001AAB] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"001000000000001AAB\"} Contact [001000000000001AAB] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"001000000000001AAB\"} Account [001000000000001AAB] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"001000000000001aaa\"} Account [001000000000001aaa] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"001000000000001aaa\"} Contact [001000000000001aaa] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"001000000000001aaa\"} Account [001000000000001aaa] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"00100000000000\"} Account [00100000000000] 14"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"00100000000000\"} Contact [00100000000000] 14"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"00100000000000\"} Account [00100000000000] 14"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"0010000000000011\"} Account [0010000000000011] 16"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"0010000000000011\"} Contact [0010000000000011] 16"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"0010000000000011\"} Account [0010000000000011] 16"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"0010000000000001AAA\"} Account [0010000000000001AAA] 19"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"0010000000000001AAA\"} Contact [0010000000000001AAA] 19"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"0010000000000001AAA\"} Account [0010000000000001AAA] 19"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"001-00000000001\"} Account [001-00000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"001-00000000001\"} Contact [001-00000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"001-00000000001\"} Account [001-00000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"abc\"} Account [abc] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"abc\"} Contact [abc] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"abc\"} Account [abc] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"abcdefghijklmno\"} Account [abcdefghijklmno] 15"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"abcdefghijklmno\"} Contact [abcdefghijklmno] 15"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"abcdefghijklmno\"} Account [abcdefghijklmno] 15"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"zzz000000000001\"} Account [zzz000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"zzz000000000001\"} Contact [zzz000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"zzz000000000001\"} Account [zzz000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"000000000000000\"} Account [000000000000000AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"000000000000000\"} Contact [000000000000000AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"000000000000000\"} Account [000000000000000AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"\"} Account [] 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"\"} Contact [] 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"\"} Account [] 0"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"003000000000001AAA\"} Account [003000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"AccountId\":\"003000000000001AAA\"} Contact [003000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"OwnerId\":\"003000000000001AAA\"} Account [003000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":5} Account [5] 1"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":1.5} Account [1.5] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":true} Account [true] 4"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":{}} Account !System.JSONException: Cannot deserialize instance of id from START_OBJECT value { or request may be missing a required field at [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":[]} Account !System.JSONException: Cannot deserialize instance of id from START_ARRAY value [line:1, column:2]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":null} Account null"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"WhoId\":\"001000000000001AAA\"} Task [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"WhatId\":\"003000000000001AAA\"} Task [003000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Id\":\"001000000000001AAA\"} Contact [001000000000001AAA] 18"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "[{\"Id\":\"bad\"}] List<Account> [bad] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"k\":{\"Id\":\"bad\"}} Map<String,Account> [bad] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"attributes\":{\"type\":\"Account\"},\"Id\":\"bad\"} SObject [bad] 3"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "{\"Name\":\"x\",\"AccountId\":\"bad\"} Contact [bad] 3"
+    }
+  ],
+  "exception": null
+}

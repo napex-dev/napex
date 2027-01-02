@@ -188,7 +188,7 @@ A source line the org includes in code coverage, covered or not. A comment, a br
 _Avoid_: executable line, statement
 
 **Carried state**:
-Run state a native class copies from `@TestSetup` into each test method, by passing `carry` to `runState`: the org run, for one, which carries its records and Platform Cache (docs/explanation/design/tests.md).
+Run state a native class copies from `@TestSetup` into each test method, by passing `carry` to `runState`: the org run, for one, which carries its records, its Platform Cache and whether DML is pending for a callout (docs/explanation/design/tests.md).
 _Avoid_: shared state, setup snapshot
 
 **Seed data**:

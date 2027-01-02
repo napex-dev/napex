@@ -1,0 +1,538 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "normal 001000000000001AAA 18"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "root object valueOf 001000000000001 concat 001000000000001"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "map object valueOf 001000000000001 concat 001000000000001"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "list object valueOf 001000000000001 concat 001000000000001"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "root direct valueOf 001000000000001 concat 001000000000001"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "map direct valueOf 001000000000001 concat 001000000000001"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "list direct valueOf 001000000000001 concat 001000000000001"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "root == true equals true ==String true equalsString true !=  false"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "map == true equals true ==String true equalsString true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "list == true equals true ==String true equalsString true"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "reversed true true hash true object true short true"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "get found found found containsKey true"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "contains true true true list true 0"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "put 1 {001000000000001AAA=n} get n"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "set add 1 {001000000000001AAA}"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "deserialized set true map 1"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "root field 15 param 15 list (001000000000001AAA) element 001000000000001AAA string 001000000000001AAA 18 acc 001000000000001AAA 001000000000001AAA local 15"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "map field 15 param 15 list (001000000000001AAA) element 001000000000001AAA string 001000000000001AAA 18 acc 001000000000001AAA 001000000000001AAA local 15"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "list field 15 param 15 list (001000000000001AAA) element 001000000000001AAA string 001000000000001AAA 18 acc 001000000000001AAA 001000000000001AAA local 15"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "to15 001000000000001 001000000000001 001000000000001"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "type Account Account Account"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "json root \"001000000000001AAA\" list [\"001000000000001AAA\"] map {\"k\":\"001000000000001AAA\"} set [\"001000000000001AAA\"] keyed {\"001000000000001AAA\":1}"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "valueOf list (001000000000001AAA) set {001000000000001AAA} map {k=001000000000001} keyed {001000000000001AAA=1}"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "concat list (001000000000001AAA) set {001000000000001AAA} map {k=001000000000001} keyed {001000000000001AAA=1}"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "for list 001000000000001AAA 18"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "for set 001000000000001AAA 18"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "for keys 001000000000001AAA 18"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "root direct 15"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "root declared 15"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "root assigned 15"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "root object 15"
+    },
+    {
+      "line": 80,
+      "level": "DEBUG",
+      "message": "root field 15"
+    },
+    {
+      "line": 85,
+      "level": "DEBUG",
+      "message": "root param 15"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "root add 15"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "root literal 15"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "root set 15"
+    },
+    {
+      "line": 105,
+      "level": "DEBUG",
+      "message": "root value 15"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "root string 18"
+    },
+    {
+      "line": 115,
+      "level": "DEBUG",
+      "message": "root sobject 18"
+    },
+    {
+      "line": 120,
+      "level": "DEBUG",
+      "message": "root after string 15"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "root after add 15"
+    },
+    {
+      "line": 130,
+      "level": "DEBUG",
+      "message": "root after set 15"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "root after equals 15"
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "root after valueOf 15"
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "001000000000001"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "root after debug 15"
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "root after json 15"
+    },
+    {
+      "line": 155,
+      "level": "DEBUG",
+      "message": "map direct 15"
+    },
+    {
+      "line": 160,
+      "level": "DEBUG",
+      "message": "map declared 15"
+    },
+    {
+      "line": 165,
+      "level": "DEBUG",
+      "message": "map assigned 15"
+    },
+    {
+      "line": 170,
+      "level": "DEBUG",
+      "message": "map object 15"
+    },
+    {
+      "line": 175,
+      "level": "DEBUG",
+      "message": "map field 15"
+    },
+    {
+      "line": 180,
+      "level": "DEBUG",
+      "message": "map param 15"
+    },
+    {
+      "line": 185,
+      "level": "DEBUG",
+      "message": "map add 15"
+    },
+    {
+      "line": 190,
+      "level": "DEBUG",
+      "message": "map literal 15"
+    },
+    {
+      "line": 195,
+      "level": "DEBUG",
+      "message": "map set 15"
+    },
+    {
+      "line": 200,
+      "level": "DEBUG",
+      "message": "map value 15"
+    },
+    {
+      "line": 205,
+      "level": "DEBUG",
+      "message": "map string 18"
+    },
+    {
+      "line": 210,
+      "level": "DEBUG",
+      "message": "map sobject 18"
+    },
+    {
+      "line": 215,
+      "level": "DEBUG",
+      "message": "map after string 15"
+    },
+    {
+      "line": 220,
+      "level": "DEBUG",
+      "message": "map after add 15"
+    },
+    {
+      "line": 225,
+      "level": "DEBUG",
+      "message": "map after set 15"
+    },
+    {
+      "line": 230,
+      "level": "DEBUG",
+      "message": "map after equals 15"
+    },
+    {
+      "line": 235,
+      "level": "DEBUG",
+      "message": "map after valueOf 15"
+    },
+    {
+      "line": 239,
+      "level": "DEBUG",
+      "message": "001000000000001"
+    },
+    {
+      "line": 240,
+      "level": "DEBUG",
+      "message": "map after debug 15"
+    },
+    {
+      "line": 245,
+      "level": "DEBUG",
+      "message": "map values 18"
+    },
+    {
+      "line": 250,
+      "level": "DEBUG",
+      "message": "map after printing map 15"
+    },
+    {
+      "line": 255,
+      "level": "DEBUG",
+      "message": "map after json map 15"
+    },
+    {
+      "line": 260,
+      "level": "DEBUG",
+      "message": "map after values 15"
+    },
+    {
+      "line": 265,
+      "level": "DEBUG",
+      "message": "list direct 15"
+    },
+    {
+      "line": 270,
+      "level": "DEBUG",
+      "message": "list declared 15"
+    },
+    {
+      "line": 275,
+      "level": "DEBUG",
+      "message": "list assigned 15"
+    },
+    {
+      "line": 280,
+      "level": "DEBUG",
+      "message": "list object 15"
+    },
+    {
+      "line": 285,
+      "level": "DEBUG",
+      "message": "list field 15"
+    },
+    {
+      "line": 290,
+      "level": "DEBUG",
+      "message": "list param 15"
+    },
+    {
+      "line": 295,
+      "level": "DEBUG",
+      "message": "list add 15"
+    },
+    {
+      "line": 300,
+      "level": "DEBUG",
+      "message": "list literal 15"
+    },
+    {
+      "line": 305,
+      "level": "DEBUG",
+      "message": "list set 15"
+    },
+    {
+      "line": 310,
+      "level": "DEBUG",
+      "message": "list value 15"
+    },
+    {
+      "line": 315,
+      "level": "DEBUG",
+      "message": "list string 18"
+    },
+    {
+      "line": 320,
+      "level": "DEBUG",
+      "message": "list sobject 18"
+    },
+    {
+      "line": 325,
+      "level": "DEBUG",
+      "message": "list after string 15"
+    },
+    {
+      "line": 330,
+      "level": "DEBUG",
+      "message": "list after add 15"
+    },
+    {
+      "line": 335,
+      "level": "DEBUG",
+      "message": "list after set 15"
+    },
+    {
+      "line": 340,
+      "level": "DEBUG",
+      "message": "list after equals 15"
+    },
+    {
+      "line": 345,
+      "level": "DEBUG",
+      "message": "list after valueOf 15"
+    },
+    {
+      "line": 349,
+      "level": "DEBUG",
+      "message": "001000000000001"
+    },
+    {
+      "line": 350,
+      "level": "DEBUG",
+      "message": "list after debug 15"
+    },
+    {
+      "line": 355,
+      "level": "DEBUG",
+      "message": "list get 15"
+    },
+    {
+      "line": 360,
+      "level": "DEBUG",
+      "message": "list for 15"
+    },
+    {
+      "line": 365,
+      "level": "DEBUG",
+      "message": "list indexed 15"
+    },
+    {
+      "line": 370,
+      "level": "DEBUG",
+      "message": "list clone 15"
+    },
+    {
+      "line": 375,
+      "level": "DEBUG",
+      "message": "list after printing list 18"
+    },
+    {
+      "line": 380,
+      "level": "DEBUG",
+      "message": "list after json list 18"
+    },
+    {
+      "line": 385,
+      "level": "DEBUG",
+      "message": "list after contains 15"
+    },
+    {
+      "line": 390,
+      "level": "DEBUG",
+      "message": "list after for 15"
+    },
+    {
+      "line": 395,
+      "level": "DEBUG",
+      "message": "list after clone 15"
+    },
+    {
+      "line": 400,
+      "level": "DEBUG",
+      "message": "fresh set for 15"
+    },
+    {
+      "line": 405,
+      "level": "DEBUG",
+      "message": "fresh keys for 18"
+    },
+    {
+      "line": 409,
+      "level": "DEBUG",
+      "message": "fresh keys list 18"
+    },
+    {
+      "line": 413,
+      "level": "DEBUG",
+      "message": "fresh set print {001000000000001AAA}"
+    },
+    {
+      "line": 417,
+      "level": "DEBUG",
+      "message": "fresh keys print {001000000000001AAA=1}"
+    },
+    {
+      "line": 421,
+      "level": "DEBUG",
+      "message": "fresh list print (001000000000001AAA)"
+    },
+    {
+      "line": 425,
+      "level": "DEBUG",
+      "message": "(001000000000001AAA)"
+    },
+    {
+      "line": 426,
+      "level": "DEBUG",
+      "message": "fresh list after debug of list 18"
+    }
+  ],
+  "exception": null
+}

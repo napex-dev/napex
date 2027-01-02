@@ -1,7 +1,7 @@
 // System.schedule and System.scheduleBatch: the job's rows, and in a test what they become at Test.stopTest (cases async/008, async/009, tests/Tst_ScheduleBatch).
 
 import { ApexException, shortId, string, uncatchableException, type Value } from '@napex/apex-model';
-import { countAsyncCall, inLimitContext, rowsNamed, type OrgRun } from '../records/index.ts';
+import { countAsyncCall, inLimitContext, markDml, rowsNamed, type OrgRun } from '../records/index.ts';
 import { abortScheduled } from './abort-job.ts';
 import { executeBatch } from './batch/batch.ts';
 import { checkCron } from './cron-expression.ts';
@@ -25,6 +25,7 @@ export function schedule(host: JobHost, name: string, cron: string, job: Value):
   const row = jobRecord(run, string(run.store.records.mint('707')), job, 'ScheduledApex', undefined, (id as { v: string }).v);
   run.jobs.scheduledNames.push(name);
   countAsyncCall(run, false, host.loc);
+  markDml(run);
   if (!run.host.runningLive()) enqueueScheduled(host, job, id, name, run.jobs.droppedNames.has(name), row);
   return string(shortId((id as { v: string }).v));
 }
@@ -51,6 +52,7 @@ export function scheduleBatch(host: JobHost, job: Value, name: string | null, mi
   delayedCronRecord(run, id, name, minutes);
   run.jobs.scheduledNames.push(name);
   countAsyncCall(run, false, host.loc);
+  markDml(run);
   const key = (id as { v: string }).v;
   if (host.runningTest) enqueueScheduledBatch(host, job, key, run.jobs.droppedNames.has(name));
   else if (minutes === 0) enqueueDueBatch(host, job, key, size);
@@ -68,6 +70,7 @@ function enqueueScheduledBatch(host: JobHost, job: Value, triggerId: string, nev
   enqueue(host, {
     kind: 'scheduled',
     name: 'job',
+    aborted: (at) => !stillScheduled(at, triggerId),
     run: (at) => {
       if (!stillScheduled(at.run, triggerId)) return;
       if (neverRuns) return abortScheduled(at.run, triggerId);
@@ -91,7 +94,8 @@ function enqueueDueBatch(host: JobHost, job: Value, triggerId: string, size: num
 
 function enqueueScheduled(host: JobHost, job: Value, id: Value, name: string, neverRuns: boolean, row: JobRow): void {
   const { type } = (job as { v: { type: { name: string } } }).v;
-  if (type.name.includes('.')) return;
+  const aborted = (run: OrgRun) => !nameScheduled(run, name);
+  if (type.name.includes('.')) return enqueue(host, { kind: 'scheduled', name: 'job', aborted, run: () => {} });
   const held = serialized(host, job);
   if (held.refused !== undefined) {
     if (!host.runningTest) return;
@@ -101,8 +105,9 @@ function enqueueScheduled(host: JobHost, job: Value, id: Value, name: string, ne
   enqueue(host, {
     kind: 'scheduled',
     name: 'job',
+    aborted,
     run: (at) => {
-      if (!nameScheduled(at.run, name)) return;
+      if (aborted(at.run)) return;
       if (neverRuns) return abortScheduled(at.run, (id as { v: string }).v);
       const { seq } = at.run.jobs;
       inLimitContext(at.run, 'scheduled', () => at.call(held.copy, 'execute', [at.newObject('SchedulableContext', { id })]));

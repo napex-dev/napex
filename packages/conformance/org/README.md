@@ -198,6 +198,7 @@ A scratch org allows 15 single emails a day (`sf limits api display`, `SingleEma
 - `Sb_NpspVal__c` (`Pct__c` percent 9,6, `Num__c` number 10,2, `Stamp__c` datetime) with the record type `Sb_NpspLone`, which no profile or permission set lists, and the permission set `Sb_NpspValues` (its fields, CRUD on the object, and `Contact.GenderIdentity` and `Contact.Pronouns`): assign it to the running user. For cases/numbers/155, cases/dates/114 and cases/describe/246-248
 - the static resource `Sb_Npsp_Text` (`staticresources/`, a public JSON file), for cases/soql/317
 - the static resources `Sb_Csv_*` (`staticresources/`), one CSV for each thing `Test.loadData` reads or refuses (tests/Tst_LoadData*). `.gitattributes` keeps their line ends: `Sb_Csv_Crlf` depends on them
+- the static resources `Sb_Mock_*` (`staticresources/`: UTF-8 text, a UTF-8 byte order mark, ISO-8859-1 bytes, bytes that are no text and an empty file), for the static resource callout mocks (cases/tests/Tst_StaticResourceMock*, cases/http/012)
 
 Deploy additively: other recordings share the org.
 

@@ -1,0 +1,508 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n  \"a\": 2147483648\\n} Row !System.JSONException: For input string: \"2147483648\" at [line:2, column:3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n  \"a\": 1,\\n  \"i\": \"bad\"\\n} Row !System.JSONException: bad id bad at [line:3, column:13]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n  \"i\": \"bad\"\\n} Row !System.JSONException: bad id bad at [line:2, column:13]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\\n  2147483648\\n] List<Integer> !System.JSONException: For input string: \"2147483648\" at [line:2, column:3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n \"bad\": 1\\n} Map<Id,Integer> !System.JSONException: bad id bad at [line:2, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n \"NumberOfEmployees\": 2147483648\\n} Account !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:2, column:33]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n \"NumberOfEmployees\": \"abc\"\\n} Account !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value abc or request may be missing a required field at [line:2, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"+5\":1} Map<Integer,Integer> {5=1}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"+5\":1} Map<Long,Integer> {5=1}"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"\":1} Map<Integer,Integer> !System.JSONException: For input string: \"\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"\":1} Map<Long,Integer> !System.JSONException: For input string: \"\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"abc\":1} Map<Integer,Integer> !System.JSONException: For input string: \"abc\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"abc\":1} Map<Long,Integer> !System.JSONException: For input string: \"abc\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"1\":1,\"x\":2} Map<Integer,Integer> !System.JSONException: For input string: \"x\" at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"1\":1,\"x\":2} Map<Long,Integer> !System.JSONException: For input string: \"x\" at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"x\":1,\"y\":2} Map<Integer,Integer> !System.JSONException: For input string: \"x\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"x\":1,\"y\":2} Map<Long,Integer> !System.JSONException: For input string: \"x\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"-\":1} Map<Integer,Integer> !System.JSONException: For input string: \"-\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\"-\":1} Map<Long,Integer> !System.JSONException: For input string: \"-\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{ \"abc\" : 1 } Map<Integer,Integer> !System.JSONException: For input string: \"abc\" at [line:1, column:3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{ \"abc\" : 1 } Map<Long,Integer> !System.JSONException: For input string: \"abc\" at [line:1, column:3]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n \"abc\": 1\\n} Map<Integer,Integer> !System.JSONException: For input string: \"abc\" at [line:2, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "{\\n \"abc\": 1\\n} Map<Long,Integer> !System.JSONException: For input string: \"abc\" at [line:2, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "nested Map<String,Map<Integer,Integer>> !System.JSONException: For input string: \"abc\" at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "nested long Map<String,Map<Long,Integer>> !System.JSONException: For input string: \"abc\" at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "nested int Map<Integer,Map<Integer,Integer>> !System.JSONException: For input string: \"abc\" at [line:1, column:7]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\\"b\"] List<Integer> !System.JSONException: For input string: \"a\"b\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\\"b\"] List<Id> !System.JSONException: bad id a\"b at [line:1, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\\\b\"] List<Integer> !System.JSONException: For input string: \"a\\b\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\\\b\"] List<Id> !System.JSONException: bad id a\\b at [line:1, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\tb\"] List<Integer> !System.JSONException: For input string: \"a\tb\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\tb\"] List<Id> !System.JSONException: bad id a\tb at [line:1, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\/b\"] List<Integer> !System.JSONException: For input string: \"a/b\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\/b\"] List<Id> !System.JSONException: bad id a/b at [line:1, column:8]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\u0041\"] List<Integer> !System.JSONException: For input string: \"aA\" at [line:1, column:2]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "[\"a\\u0041\"] List<Id> !System.JSONException: bad id aA at [line:1, column:11]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\\t5\" Integer 5"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\\t5\" Long 5"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"\\t5\" Id !System.JSONException: bad id \t5 at [line:1, column:6]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"+\" Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"+\" Long !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"+\" Id !System.JSONException: bad id + at [line:1, column:4]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"a\\\"b\" Integer !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"a\\\"b\" Long !System.JSONException: Value does not match expected type at [line:1, column:1]"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "\"a\\\"b\" Id !System.JSONException: bad id a\"b at [line:1, column:7]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account 2147483648 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:43]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent 2147483648 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:53]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent typed 2147483648 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:117]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Account.ChildAccounts 2147483648 !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_INT value 2147483648 or request may be missing a required field at [line:1, column:87]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Task.What 2147483648 [-2147483648] 11"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Contact.Account 2147483648 [-2147483648] 11"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Account.ChildAccounts 2147483648 [-2147483648] 11"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account 1e10 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_FLOAT value 1e10 or request may be missing a required field at [line:1, column:37]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent 1e10 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_FLOAT value 1e10 or request may be missing a required field at [line:1, column:47]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent typed 1e10 !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_NUMBER_FLOAT value 1e10 or request may be missing a required field at [line:1, column:111]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Account.ChildAccounts 1e10 !System.JSONException: Cannot deserialize instance of int from VALUE_NUMBER_FLOAT value 1e10 or request may be missing a required field at [line:1, column:81]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Task.What 1e10 [2147483647] 10"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Contact.Account 1e10 [2147483647] 10"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Account.ChildAccounts 1e10 [2147483647] 10"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value abc or request may be missing a required field at [line:1, column:13]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value abc or request may be missing a required field at [line:1, column:23]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent typed \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value abc or request may be missing a required field at [line:1, column:86]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Account.ChildAccounts \"abc\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value abc or request may be missing a required field at [line:1, column:57]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Task.What \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Contact.Account \"abc\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value abc or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Account.ChildAccounts \"abc\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value abc or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account \"2147483648\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 2147483648 or request may be missing a required field at [line:1, column:13]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent \"2147483648\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 2147483648 or request may be missing a required field at [line:1, column:23]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Contact.Account.Parent typed \"2147483648\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 2147483648 or request may be missing a required field at [line:1, column:86]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Account.ChildAccounts \"2147483648\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2147483648 or request may be missing a required field at [line:1, column:57]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "Task.What \"2147483648\" !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Contact.Account \"2147483648\" !System.JSONException: Cannot deserialize instance of <unknown> from VALUE_STRING value 2147483648 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "SObject Account.ChildAccounts \"2147483648\" !System.JSONException: Cannot deserialize instance of int from VALUE_STRING value 2147483648 or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id \"Abc000000000001\" [Abc000000000001] 15"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId \"Abc000000000001\" [Abc000000000001] 15"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class \"Abc000000000001\" Id !System.JSONException: bad id Abc000000000001 at [line:1, column:18]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id \"001 00000000001\" [001 00000000001AAA] 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId \"001 00000000001\" [001 00000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class \"001 00000000001\" Id !System.JSONException: bad id 001 00000000001 at [line:1, column:18]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id \"001AAA000000001\" [001AAA000000001YBA] 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId \"001AAA000000001\" [001AAA000000001YBA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class \"001AAA000000001\" Id 001AAA000000001"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id \"001A0AA00000001\" [001A0AA00000001IDA] 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId \"001A0AA00000001\" [001A0AA00000001IDA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class \"001A0AA00000001\" Id 001A0AA00000001"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id \"001A0A000000001\" [001A0A000000001IBA] 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId \"001A0A000000001\" [001A0A000000001IBA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class \"001A0A000000001\" Id 001A0A000000001"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id \"001AAAAA0000001\" [001AAAAA0000001] 15"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId \"001AAAAA0000001\" [001AAAAA0000001] 15"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class \"001AAAAA0000001\" Id !System.JSONException: bad id 001AAAAA0000001 at [line:1, column:18]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id 5 [5] 1"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId 5 [5] 1"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class 5 Id !System.JSONException: bad id 5 at [line:1, column:3]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id true [true] 4"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId true [true] 4"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class true Id !System.JSONException: bad id true at [line:1, column:9]"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "Id 100000000000001 [100000000000001AAA] 18"
+    },
+    {
+      "line": 77,
+      "level": "DEBUG",
+      "message": "AccountId 100000000000001 [100000000000001AAA] 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Id.class 100000000000001 Id 100000000000001"
+    }
+  ],
+  "exception": null
+}

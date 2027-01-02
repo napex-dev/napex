@@ -14,6 +14,7 @@ import { boundCollection, picklistValues } from './soql-picklist-values.ts';
 import { syntaxMessage } from './soql-syntax.ts';
 import { memberNamed } from '../program/names.ts';
 import { accessOf } from '../calls/members.ts';
+import { spelledItemsOf } from '@napex/apex-values';
 
 export interface Binds {
   owner: UserClass | undefined;
@@ -181,6 +182,8 @@ function nullCollection(v: A.SoqlValue, binds: Binds, loc: A.Loc): Value[] {
 }
 
 function elementsOf(rt: Run, c: Exclude<Value, null>, loc: A.Loc): Value[] {
+  const items = spelledItemsOf(c);
+  if (items) return [...items];
   const out: Value[] = [];
   const it = callMethod(rt, c, 'iterator', [], loc)!;
   while ((callMethod(rt, it, 'hasNext', [], loc) as { v: boolean }).v) out.push(callMethod(rt, it, 'next', [], loc));

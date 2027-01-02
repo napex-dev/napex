@@ -1,0 +1,368 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 4: a..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 5: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 10: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 16: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 17: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 19: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 20: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 21: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "4 99: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 4: abc..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 5: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 10: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 16: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 17: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 19: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 20: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 21: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "6 99: System.StringException: Minimum abbreviation width with offset is 7"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 4: abcd..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 5: ...f..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 10: ...k..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 16: ...qrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 17: ...qrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 19: ...qrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 20: ...qrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 21: ...qrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "7 99: ...qrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 4: abcde..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 5: ...fg..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 10: ...kl..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 16: ...pqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 17: ...pqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 19: ...pqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 20: ...pqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 21: ...pqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "8 99: ...pqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 4: abcdefg..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 5: ...fghi..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 10: ...klmn..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 16: ...nopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 17: ...nopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 19: ...nopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 20: ...nopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 21: ...nopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "10 99: ...nopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 4: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 5: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 10: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 16: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 17: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 19: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 20: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 21: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "19 99: abcdefghijklmnop..."
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 4: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 5: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 10: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 16: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 17: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 19: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 20: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 21: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "20 99: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 4: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 5: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 10: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 16: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 17: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 19: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 20: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 21: abcdefghijklmnopqrst"
+    },
+    {
+      "line": 5,
+      "level": "DEBUG",
+      "message": "21 99: abcdefghijklmnopqrst"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,61 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "alone",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.alone: line 46, column 1"
+    },
+    {
+      "name": "calloutFirst",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then 1",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.calloutFirst: line 127, column 1"
+    },
+    {
+      "name": "idleJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.idleJob: line 86, column 1"
+    },
+    {
+      "name": "insertAndIdleJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.insertAndIdleJob: line 97, column 1"
+    },
+    {
+      "name": "insertBeforeStartTest",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.insertBeforeStartTest: line 56, column 1"
+    },
+    {
+      "name": "insertInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.insertInside: line 66, column 1"
+    },
+    {
+      "name": "savepointInside",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.savepointInside: line 107, column 1"
+    },
+    {
+      "name": "savingJob",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: sent count 1 then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.savingJob: line 76, column 1"
+    },
+    {
+      "name": "twoThatSave",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: (sent count 1, System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out, System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out count 1, System.CalloutException You have uncommitted work pending. Please commit or rollback before calling out) then sent",
+      "stackTrace": "Class.Tst_PublishCallbackCallout.twoThatSave: line 137, column 1"
+    }
+  ]
+}

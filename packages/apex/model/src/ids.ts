@@ -1,6 +1,6 @@
 // Record Ids: the 15- and 18-character forms, their checksum and their key prefix (docs/explanation/design/data.md).
 import { ApexException } from './errors.ts';
-import { idValue, type Value } from './values.ts';
+import { idValue, string, type Value } from './values.ts';
 
 const SUFFIX = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ012345';
 
@@ -36,6 +36,34 @@ export const ID18 = /\b[0-9A-Za-z]{18}\b/g;
 
 export function isIdText(text: string): boolean {
   return /^[0-9A-Za-z]{15}([0-9A-Za-z]{3})?$/.test(text) && text !== NO_ID && isRecordKey(text.slice(0, 15));
+}
+
+export function idOfAnyForm(text: string): string {
+  return text.length === 15 && isRecordKey(text) ? text + idSuffix(text) : text;
+}
+
+export const shortIdValue = (v: string): Value => ({ t: 'String', v, id: true, short: true });
+
+export const fullId = (v: Value): Value => (v?.t === 'String' && v.short ? idValue(v.v) : v);
+
+function spelledText(id: string): string {
+  const short = shortId(id);
+  return short === NO_ID ? short : idOfAnyForm(short);
+}
+
+export function asString(v: Value): Value {
+  return v?.t === 'String' && v.id ? string(v.short ? spelledText(v.v) : v.v) : v;
+}
+
+export function spelledOut(v: Value): Value {
+  if (v?.t !== 'String' || !v.short) return v;
+  const text = spelledText(v.v);
+  return text.length === 18 ? idValue(text) : string(text);
+}
+
+export function asFieldId(v: Value): Value {
+  if (v?.t !== 'String' || !v.short) return v;
+  return shortId(v.v) === NO_ID ? idValue(v.v) : idValue(spelledText(v.v));
 }
 
 function isRecordKey(id15: string): boolean {

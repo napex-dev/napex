@@ -33,7 +33,10 @@ Using a JavaScript built-in in their place silently changes results.
 - `packages/apex/values/src/strings/string.ts`, `format.impl.objects`: An object argument is turned into text once, in order, whether or not the pattern uses it (case strings/010).
 - `packages/apex/values/src/strings/string.ts`, `register.statics.join`: tests/Tst_Batch: elements as String.valueOf prints them; a null element is an empty string (case strings/008).
 - `packages/apex/classes/src/system/sobject-types.ts`, `getSObjectType`: An Id's methods: Ids are held as Strings (case describe/004).
-- `packages/apex/values/src/strings/string.ts`, `instance.abbreviate.impl`: strings/020: an empty string answers whatever the width; any other string refuses a width under 4.
+- `packages/apex/values/src/strings/string-index.ts`, `abbreviate`: An empty string answers whatever the width; any other string refuses a width under 4, and under 7 when the offset drops its start (strings/020, 262, 263).
+- `packages/apex/values/src/strings/string-index.ts`, `substring`: The start is checked before the end. Only `substring`, `charAt`, `abbreviate` and the code point methods refuse a number out of range; `left`, `right`, `mid`, the pads and the searches clamp it (strings/256 to 264).
+- `packages/apex/values/src/strings/string-index.ts`, `offsetByCodePoints`: The org checks the index plus the offset against the length in UTF-16 units. An offset that passes this check and runs past the code points is a Gap: the org answers with an uncatchable internal error.
+- `packages/apex/values/src/strings/string-index.ts`, `charOf`: A search for half a surrogate pair, or for a character above U+FFFF, is a Gap: nothing records it.
 - `packages/apex/values/src/strings/string.ts`, `register.instance.removeStartIgnoreCase`: The IgnoreCase pair refuses a null argument (case strings/092).
 - `packages/apex/values/src/strings/string.ts`, `register.instance.escapeEcmaScript`: strings/030: quotes, backslash and slash get a backslash, `<` and `>` a hex escape, the controls their letter, and a character above 126 `\uXXXX`.
 - `packages/apex/values/src/strings/string.ts`, `register.instance.unescapeJava`: strings/011: an unknown escape and a trailing backslash lose the backslash.

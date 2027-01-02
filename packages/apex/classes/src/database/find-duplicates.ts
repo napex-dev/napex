@@ -2,6 +2,7 @@
 
 import { saveHost } from '../apex-host/index.ts';
 import { boolean, defineNativeClasses, sobjectOf, type ApexObject, type NativeContext, type Value } from '@napex/apex-model';
+import { spelledItemsOf } from '@napex/apex-values';
 import { findDuplicates, givenToCheck, storedToCheck, type Checked, type DuplicateFound } from '@napex/org/saving';
 
 
@@ -12,7 +13,7 @@ function resultsOf(ctx: NativeContext, records: Checked[]): Value {
 
 const given = (ctx: NativeContext, list: Value | undefined) => givenToCheck(saveHost(ctx), (ctx.items(list ?? null) ?? []).map((item) => (item?.t === 'Ref' ? sobjectOf(item.v) : undefined)));
 
-const stored = (ctx: NativeContext, list: Value | undefined) => storedToCheck(saveHost(ctx), ctx.items(list ?? null) ?? [], (prefix) => ctx.sobjectByKeyPrefix(prefix));
+const stored = (ctx: NativeContext, list: Value | undefined) => storedToCheck(saveHost(ctx), spelledItemsOf(list ?? null) ?? [], (prefix) => ctx.sobjectByKeyPrefix(prefix));
 
 const findingsOf = (self: Value) => (self as { v: ApexObject }).v.native as DuplicateFound[];
 

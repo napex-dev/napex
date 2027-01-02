@@ -6,6 +6,7 @@ import { ApexException, NotImplementedError, defineNativeClasses, nullPointer, s
 import { merge, type Merged } from '@napex/org/saving';
 import { accessFlag, withAccessLevels } from './access-level.ts';
 import { allOrNone } from './dml-call.ts';
+import { spelledItemsOf } from '@napex/apex-values';
 
 const AL = 'System.AccessLevel';
 
@@ -29,7 +30,7 @@ function duplicateIds(ctx: NativeContext, v: Value | undefined): string[] {
   if (v.t === 'String') return [v.v];
   if (v.t !== 'Ref') throw new NotImplementedError(`merge of a ${v.t}`, ctx.loc);
   if (sobjectOf(v.v)) return [one(v, 0)];
-  const items = ctx.items(v);
+  const items = spelledItemsOf(v);
   if (!items) throw new NotImplementedError(`merge of a ${v.v.type.name}`, ctx.loc);
   return items.map(one);
 }

@@ -2,7 +2,7 @@
 
 import type { Run, Code, Test } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { NotImplementedError, boolean, idFromText, idsBesideTexts, integer, isIdText, readAsIds, isShortAndLongId, sameBoxed, string, sobjectOf, type Value } from '@napex/apex-model';
+import { NotImplementedError, boolean, idFromText, idsBesideTexts, integer, isIdText, readAsIds, isShortAndLongId, sameBoxed, string, sobjectOf, toApexString, type Value } from '@napex/apex-model';
 import type { UserClass } from '@napex/apex-type-checker';
 import { bitwiseNot } from '../operators/bitwise.ts';
 import { compileExpr } from './compile.ts';
@@ -58,7 +58,7 @@ export function binaryCode(b: Build, e: A.BinaryExpr): Code {
       const x = left(rt, f);
       const y = right(rt, f);
       if (x !== null && y !== null) {
-        if (x.t === 'String' && y.t === 'String') return joined(rt, x.v + y.v);
+        if (x.t === 'String' && y.t === 'String') return joined(rt, toApexString(x) + toApexString(y));
         if (x.t === 'Integer' && y.t === 'Integer') return integer(x.v + y.v);
       }
       rt.at(e.loc);

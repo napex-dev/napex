@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "What !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "What.Parent !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "What.ChildAccounts !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "Tasks.What !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Parent.Tasks.What !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "What.Parent.Parent !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "What.Parent.ChildAccounts !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "What.ChildAccounts.Parent !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "What.ChildAccounts.ChildAccounts !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "Tasks.What.Parent !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Tasks.What.ChildAccounts !System.JSONException: Cannot deserialize instance of <unknown> from null value null or request may be missing a required field at [Source: N/A; line: -1, column: -1][line:-1, column:-1]"
+    },
+    {
+      "line": 24,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 2103488400-369886 (-1746916812) (-1746916812)"
+    },
+    {
+      "line": 26,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 97717424-574336 (-1138878832) (-1138878832)"
+    },
+    {
+      "line": 28,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1311574799-356169 (-1275786344) (-1275786344)"
+    },
+    {
+      "line": 30,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 717845206-540475 (-1138878832) (-1138878832)"
+    },
+    {
+      "line": 32,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Salesforce System Error: 1195245553-702455 (-1138878832) (-1138878832)"
+    }
+  ],
+  "exception": null
+}

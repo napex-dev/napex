@@ -1,10 +1,14 @@
 // The hash table behind Set and Map (cases collections/014-023): Apex equality, insertion order, equals-based lookup.
 
-import { holdsNaN, type NativeContext, type Value } from '@napex/apex-model';
+import { holdsNaN, spelledOut, type NativeContext, type Value } from '@napex/apex-model';
+
+type Text = Extract<Value, { t: 'String' }>;
+
+const sameSpelledOut = (a: Text, b: Text): boolean => (a.short || b.short ? (spelledOut(a) as Text).v === (spelledOut(b) as Text).v : false);
 
 export function sameValue(ctx: Pick<NativeContext, 'equals'>, a: Value, b: Value): boolean {
   if (a === null || b === null) return a === b;
-  if (a.t === 'String' && b.t === 'String') return a.v === b.v;
+  if (a.t === 'String' && b.t === 'String') return a.v === b.v || sameSpelledOut(a, b);
   if (holdsNaN(a) || holdsNaN(b)) return holdsNaN(a) && holdsNaN(b);
   if (a.t === 'Decimal' && b.t === 'Decimal') return a.v.unscaled === b.v.unscaled && a.v.scale === b.v.scale;
   if (a.t === 'Ref' && b.t === 'Ref' && a.v === b.v) return true;
@@ -43,7 +47,7 @@ export class HashStore {
   }
 
   protected hashOf(ctx: NativeContext, key: Value): number {
-    return ctx.hashCode(key);
+    return ctx.hashCode(spelledOut(key));
   }
 
   protected matches(ctx: NativeContext, key: Value, held: Value): boolean {

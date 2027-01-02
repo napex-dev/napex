@@ -1,7 +1,7 @@
 // System.enqueueJob, a Queueable's run with its finalizer, and attaching one (cases tests/Tst_Finalizer).
 
 import { ApexException, NotImplementedError, string, type Value } from '@napex/apex-model';
-import { claimSignature, countAsyncCall, countQueueable, inFinalizerContext, inLimitContext, jobAborted, type JobScope, type OrgRun } from '../records/index.ts';
+import { claimSignature, countAsyncCall, countQueueable, inFinalizerContext, inLimitContext, jobAborted, markDml, type JobScope, type OrgRun } from '../records/index.ts';
 import type { JobHost } from './job-host.ts';
 import { jobRecord, type JobRow } from './job-rows.ts';
 import { calloutRefusal, enqueue, serializedCopy } from './queue.ts';
@@ -54,6 +54,7 @@ export function enqueueQueueable(host: JobHost, job: Value, opts: QueueableOptio
   const signature = opts?.signature ?? null;
   if (signature !== null && !claimSignature(run, signature)) throw duplicateSignature(host.runningTest);
   countAsyncCall(run, false, host.loc);
+  markDml(run);
   const id = string(run.store.records.mint('707'));
   const copy = serializedCopy(host, job);
   const row = jobRecord(run, id, job, 'Queueable');
@@ -61,6 +62,7 @@ export function enqueueQueueable(host: JobHost, job: Value, opts: QueueableOptio
   enqueue(host, {
     kind: 'queueable',
     name: (job as { v: { type: { name: string } } }).v.type.name,
+    aborted: (at) => jobAborted(at, id),
     run: (at) => inLimitContext(at.run, 'queueable', () => runQueueable(at, copy, { id, depth, max, finalizer: null, inFinalizer: false }, signature, row, () => void (stuck = true)), calloutRefusal(at, copy, 'undeclared')),
     failed: (at, error) => row(at.run, stuck ? { status: 'Processing' } : { status: 'Failed', detail: error }),
   });

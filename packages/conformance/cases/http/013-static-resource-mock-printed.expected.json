@@ -1,0 +1,28 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 4,
+      "level": "DEBUG",
+      "message": "StaticResourceCalloutMock:[res=System.HttpResponse[Status=OK, StatusCode=200], staticResourceName=null]"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "null StaticResourceCalloutMock:[res=System.HttpResponse[Status=OK, StatusCode=200], staticResourceName=null]"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "empty StaticResourceCalloutMock:[res=System.HttpResponse[Status=OK, StatusCode=200], staticResourceName=]"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "missing StaticResourceCalloutMock:[res=System.HttpResponse[Status=OK, StatusCode=200], staticResourceName=Sb_NoSuch]"
+    }
+  ],
+  "exception": null
+}

@@ -30,6 +30,7 @@ export { continuationClasses } from './http/continuation.ts';
 export { domainClasses } from './http/domain.ts';
 export { httpClasses } from './http/http.ts';
 export { restClasses } from './http/rest.ts';
+export { staticResourceMockClasses } from './http/static-resource-mock.ts';
 export { urlClasses } from './http/url.ts';
 export { webServiceCalloutClasses } from './http/web-service-callout.ts';
 export { approvalResultsClasses } from './json/approval-results.ts';

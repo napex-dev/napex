@@ -1,5 +1,6 @@
 // SOSL: Test.setFixedSearchResults and Search.query (cases tests/Tst_Sosl, tests/Tst_SearchQueryAccessLevel); unrecorded search shapes outside a test are a gap.
-import { ApexException, NotImplementedError, defineNativeClasses, type NativeContext, type SoslSearch, type Value } from '@napex/apex-model';
+import { ApexException, NotImplementedError, defineNativeClasses, stringIn, type NativeContext, type SoslSearch, type Value } from '@napex/apex-model';
+import { spelledItemsOf } from '@napex/apex-values';
 import { checkSearchText, find } from '@napex/org/querying';
 import { orgRun } from '../apex-host/index.ts';
 import { checkAccessLevel, modeOf } from './access-level.ts';
@@ -27,10 +28,7 @@ export const searchClasses = defineNativeClasses({
         setFixedSearchResults: {
           params: ['List<Id>'],
           returns: 'void',
-          impl: (_ctx, [ids]) => {
-            const items = _ctx.items(ids ?? null) ?? [];
-            orgRun(_ctx).search.fixedIds = items.flatMap((v) => (v?.t === 'String' ? [v.v] : []));
-          },
+          impl: (ctx, [ids]) => void (orgRun(ctx).search.fixedIds = (spelledItemsOf(ids ?? null) ?? []).flatMap((v) => stringIn(v) ?? [])),
         },
       },
     });

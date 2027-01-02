@@ -17,7 +17,7 @@ export class ApexTimedOut extends Error {
   }
 }
 
-const CHECKS_PER_LOOK = 64;
+const MOST_CHECKS_PER_LOOK = 64;
 
 const SLOW_MS = 1;
 
@@ -25,6 +25,7 @@ export class Deadline {
   readonly seconds: number;
   private readonly end: number;
   private lastLook: number;
+  private checksPerLook = 1;
   private untilLook = 1;
 
   constructor(seconds: number) {
@@ -37,7 +38,8 @@ export class Deadline {
     if (--this.untilLook > 0) return false;
     const now = performance.now();
     if (now >= this.end) return true;
-    this.untilLook = now - this.lastLook > SLOW_MS ? 1 : CHECKS_PER_LOOK;
+    this.checksPerLook = now - this.lastLook > SLOW_MS ? 1 : Math.min(this.checksPerLook * 2, MOST_CHECKS_PER_LOOK);
+    this.untilLook = this.checksPerLook;
     this.lastLook = now;
     return false;
   }

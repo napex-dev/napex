@@ -17,6 +17,6 @@ A loop that runs Apex or flow steps without `Run.checkStop` is not stopped. A na
 ## In the code
 
 - `packages/apex/interpreter/src/run/stop.ts`, `ApexTimedOut`: Carries the stack from where it was thrown, as the frames are gone when the test's result is made.
-- `packages/apex/interpreter/src/run/stop.ts`, `CHECKS_PER_LOOK`: Reading the clock costs more than a loop turn, so only every 64th check reads it, and every check once turns are slow: 64 large saves would overrun the limit by minutes. Past the end every check throws.
+- `packages/apex/interpreter/src/run/stop.ts`, `MOST_CHECKS_PER_LOOK`: Reading the clock costs more than a loop turn, so a run of fast turns reads it at every 64th check. The number doubles from 1 and goes back to 1 when turns are slow: 64 large saves would overrun the limit by minutes. Past the end every check throws.
 - `packages/apex/interpreter/src/run/run.ts`, `Run.checkStop`: Takes the place of the loop, since an empty loop never moves `here`.
 - `packages/flow/src/running/scheduler.ts`, `advance`: A flow whose connectors lead back to an earlier element runs no Apex, so each step checks.

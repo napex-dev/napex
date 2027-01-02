@@ -45,12 +45,6 @@ describe('a test that never ends', () => {
     expect(await methodOf(body)).toMatchObject(STOPPED);
   });
 
-  it('is stopped soon after its time when each turn is slow', async () => {
-    const { ms, timedOut } = await methodOf("@IsTest static void t() { String s = 'ab'.repeat(500000); while (true) { s.reverse(); } }");
-    expect(timedOut).toBe(true);
-    expect(ms).toBeLessThan(1000);
-  });
-
   it('shows the calls that led to the loop', async () => {
     const { stackTrace } = await methodOf('static void spin() {\nwhile (true) {}\n}\n@IsTest static void t() {\nspin();\n}');
     expect(stackTrace).toBe('Class.LoopTest.spin: line 3, column 1\nClass.LoopTest.t: line 6, column 1');

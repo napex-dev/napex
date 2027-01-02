@@ -22,5 +22,6 @@ The calculation belongs to the org part and knows only hours, a time zone and ho
 - `packages/org/src/records/business-hours/calculation.ts`, `openSpans`: The search for open time ends after 400 years (Gap `business hours counted over more than 400 years`).
 - `packages/org/src/records/business-hours/hours-of-run.ts`, `hoursClosedBy`: The link comes from the seed record, because no field of Holiday holds it.
 - `packages/org/src/records/store/holiday-hours.ts`, `startWithTime`: The fraction that a timed start date carries.
-- `packages/org/src/saving/checks/refused-objects.ts`, `refuseObject`: Only the insert of one record is recorded (case dates/127).
+- `packages/org/src/saving/checks/refused-objects.ts`, `refusedObject`: BusinessHours takes no DML: one record throws, and so does a list, unless the save is partial, when each row fails (cases dates/127, 134).
+- `packages/org/src/saving/objects/holidays.ts`, `erase`: A deleted Holiday is purged, because the org keeps none in a recycle bin (case order/060).
 - `packages/apex/type-checker/src/walk/calls.ts`, `call`: The bare name is the class only as the target of a static call, and the object everywhere else (cases compile/318, 319).

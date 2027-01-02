@@ -1,0 +1,148 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "partial delete Account in List<Account> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "partial update Account in List<Account> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "partial delete Account in List<SObject> row true "
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "partial delete Account in List<SObject> row true "
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "partial update Account in List<SObject> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "all-or-none delete Account in List<Account> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "all-or-none update Account in List<Account> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "all-or-none delete Account in List<SObject> row true "
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "all-or-none delete Account in List<SObject> row true "
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "all-or-none update Account in List<SObject> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "partial delete Account, List<Account> held as List<SObject> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "rolled back, accounts 0"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "partial delete Holiday in List<Holiday> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "partial update Holiday in List<Holiday> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "partial delete Holiday in List<SObject> row true "
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "partial delete Holiday in List<SObject> row true "
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "partial update Holiday in List<SObject> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "all-or-none delete Holiday in List<Holiday> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "all-or-none update Holiday in List<Holiday> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "all-or-none delete Holiday in List<SObject> row true "
+    },
+    {
+      "line": 100,
+      "level": "DEBUG",
+      "message": "all-or-none delete Holiday in List<SObject> row true "
+    },
+    {
+      "line": 97,
+      "level": "DEBUG",
+      "message": "all-or-none update Holiday in List<SObject> System.ListException: Duplicate id in list: <id18>, id length 18, equals own18 true, equals own15 false"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "all-day update to timed, end before start, with date: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [ActivityDateTime] | (ActivityDateTime)"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "all-day update to timed, end before start, no date: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [ActivityDateTime] | (ActivityDateTime)"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "recurring all-day update to timed, end before start, with date: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes)"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "recurring all-day update to timed, end before start, no date: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes)"
+    },
+    {
+      "line": 159,
+      "level": "DEBUG",
+      "message": "new timed, end before start, no date: REQUIRED_FIELD_MISSING | Required fields are missing: [ActivityDate] | (ActivityDate) ;; FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 170,
+      "level": "DEBUG",
+      "message": "rolled back, holidays 0"
+    }
+  ],
+  "exception": null
+}

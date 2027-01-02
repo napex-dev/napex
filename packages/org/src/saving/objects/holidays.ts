@@ -8,6 +8,8 @@
 // | A recurrence with no day before its end is refused                                    | before customValidation | none       | dates/130 | object_reference: Holiday |
 // | A Holiday that stops recurring loses its recurrence                                   | before customValidation | none       | dates/131 | none                      |
 // | A delete of a Holiday that business hours use is refused                              | after systemValidation | none        | dates/127 | none                      |
+// | A Holiday refused for its time also misses the fields the org reckons from it        | before customValidation | none       | order/060, dates/135 | none                      |
+// | A deleted Holiday is gone: no recycle bin, and a second delete finds no such Id       | after write            | none        | order/060 | none                      |
 
 import { boolean, dateValue, NotImplementedError, temporalOf, type Value } from '@napex/apex-model';
 import { firstOccurrence, hoursClosedBy, putField, recurrenceOf, startWithTime, type Recurrence, type StoredFields } from '../../records/index.ts';
@@ -16,8 +18,7 @@ import { sobject } from '../order-of-execution/rows.ts';
 import { STANDARD, type PlatformFamily } from '../order-of-execution/save-plan.ts';
 import { liveRows, type Attempt, type AttemptRow, type Phase, type RowError } from '../order-of-execution/types.ts';
 
-const PROBE = 'dates/131-business-hours-holiday-updates.apex';
-const LINKED = 'dates/127-business-hours-holiday-dml.apex';
+const PROBE = 'order/060-plan-probe-holidays.apex';
 
 const RECURRENCE_FIELDS = ['RecurrenceType', 'RecurrenceStartDate', 'RecurrenceEndDateOnly', 'RecurrenceInterval', 'RecurrenceDayOfWeekMask', 'RecurrenceDayOfMonth', 'RecurrenceInstance', 'RecurrenceMonthOfYear'];
 const touches = ['IsAllDay', 'StartTimeInMinutes', 'EndTimeInMinutes', 'ActivityDate', 'IsRecurrence', ...RECURRENCE_FIELDS];
@@ -46,20 +47,25 @@ const minutesOf = (fields: StoredFields, name: string): number | null => {
 };
 const isTrue = (fields: StoredFields, name: string): boolean => valueOf(fields, name)?.v === true;
 
-function settleTime(at: Attempt, row: AttemptRow, fields: StoredFields): RowError | undefined {
+function unsettled(at: Attempt, row: AttemptRow, fields: StoredFields): RowError[] {
+  const recurs = isTrue(fields, 'IsRecurrence');
+  if (row.kind === 'insert') return [missing('DurationInMinutes'), ...(recurs ? [missing('RecurrenceStartDateTime')] : [])];
+  return recurs || !isTrue(row.prior!.fields, 'IsAllDay') ? [] : [missing('ActivityDateTime')];
+}
+
+function settleTime(at: Attempt, row: AttemptRow, fields: StoredFields): RowError[] {
   if (row.kind === 'insert' && !sobject(row.record).fields.has('isallday')) putField(fields, at.describe, 'IsAllDay', boolean(true));
   if (isTrue(fields, 'IsAllDay')) {
     putField(fields, at.describe, 'StartTimeInMinutes', null);
     putField(fields, at.describe, 'EndTimeInMinutes', null);
-    return undefined;
+    return [];
   }
   const [start, end] = [minutesOf(fields, 'StartTimeInMinutes'), minutesOf(fields, 'EndTimeInMinutes')];
-  if (start === null) return missing('StartTimeInMinutes');
-  if (end === null) return missing('EndTimeInMinutes');
+  if (start === null || end === null) return [...(start === null ? [missing('StartTimeInMinutes')] : []), ...(end === null ? [missing('EndTimeInMinutes')] : []), ...unsettled(at, row, fields)];
   if (start < 0 || end < 0 || start >= MINUTES_PER_DAY) throw new NotImplementedError('a Holiday whose time in minutes lies outside the day', at.host.loc);
-  if (end >= MINUTES_PER_DAY) return refuse('NUMBER_OUTSIDE_VALID_RANGE', 'The holiday end time must be between 0 and 1440 minute (24 hour)', 'EndTimeInMinutes');
-  if (end <= start) return refuse('FIELD_INTEGRITY_EXCEPTION', 'The holiday end time must occur after the start time: End Time In Minutes From Midnight', 'EndTimeInMinutes');
-  return undefined;
+  if (end >= MINUTES_PER_DAY) return [refuse('NUMBER_OUTSIDE_VALID_RANGE', 'The holiday end time must be between 0 and 1440 minute (24 hour)', 'EndTimeInMinutes'), ...unsettled(at, row, fields)];
+  if (end <= start) return [refuse('FIELD_INTEGRITY_EXCEPTION', 'The holiday end time must occur after the start time: End Time In Minutes From Midnight', 'EndTimeInMinutes'), ...unsettled(at, row, fields)];
+  return [];
 }
 
 function startOf(at: Attempt, fields: StoredFields): number {
@@ -90,14 +96,18 @@ function settleDays(at: Attempt, fields: StoredFields): RowError | undefined {
 const settle: Phase = (at) => {
   for (const row of liveRows(at)) {
     const { fields } = sobject(row.incoming!);
-    const refused = settleTime(at, row, fields) ?? settleDays(at, fields);
-    if (refused) failRow(at, row, [refused]);
+    const late = settleTime(at, row, fields);
+    const untimed = late.length && row.kind === 'insert' && !isTrue(fields, 'IsRecurrence') && !valueOf(fields, 'ActivityDate') ? [missing('ActivityDate'), ...late] : late;
+    const undated = untimed.length ? undefined : settleDays(at, fields);
+    const refused = undated ? [undated] : untimed;
+    if (refused.length) failRow(at, row, refused);
   }
 };
 
 const refuseLinked: Phase = (at) => {
   for (const row of at.rows) {
     const held = at.refused.has(row.index) || !row.id ? undefined : at.store.records.get(row.id);
+    if (row.id && !at.store.records.get(row.id)) at.errors.set(row.index, [{ code: 'INVALID_CROSS_REFERENCE_KEY', message: 'id does not exist', fields: [] }]);
     if (!held || held.deleted || !hoursClosedBy(at.host.run, held, at.host.loc).length) continue;
     const page = `<A href=/${held.id.slice(0, 15)}>holiday detail page</A>`;
     const message = `The holiday you are attempting to delete is in use by business hours. To delete the holiday, you must first remove it from all business hours through the ${page}.: \n`;
@@ -106,9 +116,13 @@ const refuseLinked: Phase = (at) => {
   }
 };
 
+const erase: Phase = (at) => {
+  for (const row of liveRows(at)) at.store.records.purge(row.id!);
+};
+
 const settled = STANDARD.before('customValidation', settle, { touches }).pinnedBy(PROBE);
 
 export const holidays: PlatformFamily = {
   family: 'Holiday',
-  objects: [{ object: 'Holiday', plans: { insert: settled, update: settled, delete: STANDARD.after('systemValidation', refuseLinked, { touches: [] }).pinnedBy(LINKED), undelete: { plain: LINKED } } }],
+  objects: [{ object: 'Holiday', plans: { insert: settled, update: settled, delete: STANDARD.after('systemValidation', refuseLinked, { touches: [] }).after('write', erase, { touches: [] }).pinnedBy(PROBE) } }],
 };

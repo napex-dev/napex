@@ -38,11 +38,11 @@ function refuseTriggers(host: SaveHost, rows: readonly ApexObject[]): void {
   throw new NotImplementedError(`triggers of a statement of a flow that writes one ${name} twice`, host.loc);
 }
 
-export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, entry, ofFlow, asSObjects, uncounted, once, plan }: PlannedRequest): RowResult[] {
+export function save(host: SaveHost, { verb, rows, allOrNone, options, matchOn, entry, ofFlow, asSObjects, single, uncounted, once, plan }: PlannedRequest): RowResult[] {
   if (verb === 'merge') throw new NotImplementedError('merge', host.loc);
   eventRefusal(host, { verb, rows, allOrNone, entry });
   return nested(host, () => {
-    const refused = checkCall(host, { verb, rows, allOrNone, options, uncounted });
+    const refused = checkCall(host, { verb, rows, allOrNone, options, uncounted, single, asSObjects, ofFlow });
     if (refused) {
       refused.forEach((r, index) => r.errors.length && traceRefused(host, sobject(rows[index]!).describe.name, verb, 'before the save', index, r.errors));
       return refused;

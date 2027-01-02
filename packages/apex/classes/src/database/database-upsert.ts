@@ -3,7 +3,7 @@ import { saveHost } from '../apex-host/index.ts';
 import { resultValue } from './database-results.ts';
 import { ApexException, NotImplementedError, defineNativeClasses, sobjectFieldOf, type NativeContext, type Value } from '@napex/apex-model';
 import { accessFlag, checkAccessLevel, withAccessLevels } from './access-level.ts';
-import { allOrNone, asSObjectsOf, recordsOf } from './dml-call.ts';
+import { allOrNone, shapeOf, recordsOf } from './dml-call.ts';
 import { type RowResult, saveChecked } from '@napex/org/saving';
 
 const FIELD = 'Schema.SObjectField';
@@ -14,7 +14,7 @@ function upsertMatched(ctx: NativeContext, records: Value, token: Value | undefi
   if (token === null || token === undefined) throw new ApexException('System.NullPointerException', 'Argument 2 cannot be null');
   const matchOn = token.t === 'Ref' ? sobjectFieldOf(token.v) : undefined;
   if (!matchOn) throw new NotImplementedError('Database.upsert with a field token that is no SObjectField', ctx.loc);
-  return saveChecked(saveHost(ctx), { verb: 'upsert', rows: recordsOf(ctx, records), allOrNone: all, matchOn, ...asSObjectsOf(records) });
+  return saveChecked(saveHost(ctx), { verb: 'upsert', rows: recordsOf(ctx, records), allOrNone: all, matchOn, ...shapeOf(records) });
 }
 
 function overloads(): { params: string[]; returns: string; impl: Impl }[] {
